@@ -20,7 +20,7 @@ like `one-seat-rides`' `--csv-out`, and rewriting one would miss every entry.
 
 from pathlib import Path
 
-from mta_od_data.analyze.path_riders import DEFAULT_FARE_EVASION
+from mta_od_data.analyze.path_riders import DEFAULT_FARE_EVASION, fetch_fare_evasion
 from mta_od_data.artifacts import CACHE, PACKAGE, cached_value, files, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR
@@ -40,6 +40,8 @@ DATA_INPUTS = [DEFAULT_GTFS_DIR, DEFAULT_FARE_EVASION]
 
 def key(args: tuple[object, ...], paths: list[Path]) -> str:
     """What `compute`'s rows for `args` could depend on, hashed."""
+    # Fetched before it's keyed on: `compute` only fetches it after.
+    fetch_fare_evasion()
     code = [f for f in modules(COMPUTE) if f not in RENDER_ONLY]
     data = [
         f

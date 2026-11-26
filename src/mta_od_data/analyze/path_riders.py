@@ -110,10 +110,17 @@ class FareEvasion:
         return self.rates[key]
 
 
+def fetch_fare_evasion(path: Path = DEFAULT_FARE_EVASION) -> Path:
+    """The quarterly evasion rates' CSV, downloaded to `path` when missing."""
+    if not path.exists():
+        fetch_csv(FARE_EVASION_URL, path, force=False)
+    return path
+
+
 def load_fare_evasion(
     year: int | None, path: Path = DEFAULT_FARE_EVASION
 ) -> FareEvasion:
-    fetch_csv(FARE_EVASION_URL, path, force=False)
+    fetch_fare_evasion(path)
     rates: dict[tuple[int, int], float] = {}
     with path.open() as f:
         for row in DictReader(f):
