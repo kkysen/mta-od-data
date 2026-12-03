@@ -8,7 +8,8 @@ with the argv handed in rather than taken from `sys.argv`:
 costs one parse rather than one interpreter.
 
 Each command builds what it reads when it's missing or out of date:
-the OD Parquet (`downloads.od_parquet`), and for `free-transfers` and `ridership`,
+the OD Parquet (`downloads.od_parquet`),
+and for `free-transfers`, `wait-times`, and `ridership`,
 the routing and OD factors, through the cache (`builds.routed`, `builds.od_factors`).
 So a commit changing what routes reruns the routing here.
 
@@ -142,6 +143,11 @@ SNAPSHOTS = [
         "free-transfers",
         ["mta-od-data", "analyze", "free-transfers"],
         ANALYZE_DIR / "free_transfers.md",
+    ),
+    *routed_snapshots(
+        "wait-times",
+        ["mta-od-data", "analyze", "wait-times"],
+        ANALYZE_DIR / "wait_times.md",
     ),
     *(
         snapshot

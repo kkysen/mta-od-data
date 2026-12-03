@@ -87,6 +87,16 @@ August to December 2025 is 25 dates, Monday to Friday.
     riders entering wait from when they enter, evenly over their hour, until their train,
     and transfers from when their last train reaches the stop, or they walk to it.
     Only minutes with any.
+- **`wait-histogram-<date>.parquet`**: riders by how long they wait, by the hour they enter.
+  - `hour`: on the service day's clock, 4 to 27, as the paths'.
+  - `kind`: `total`, the paths' `wait_s`, or `first_platform`,
+    from entering, less the walks to it, until the first train leaves;
+    the total less the first is the transfers'.
+  - `bin_s`: where its 10 s bin starts; 10800 (3 hours) is one bin of every longer wait.
+  - `riders`, and `mean_s`, their mean wait, so a mean over bins is exact.
+    Riders entering between two departures wait evenly over a range,
+    so every rider's wait is counted, not each path's mean.
+    Only bins with any.
 - **`street-transfers-<date>.csv`**: with `--street-walks`,
   the walks between complexes on the streets it adds, out one entrance and in another,
   walked each run at `assign.json5`'s speeds.

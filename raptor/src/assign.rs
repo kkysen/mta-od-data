@@ -11,6 +11,7 @@
 use std::collections::BTreeMap;
 use std::ops::Index;
 use std::path::Path;
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicI64, AtomicU64, Ordering};
 
 use anyhow::{Context, Result};
@@ -25,7 +26,9 @@ use crate::gtfs::Secs;
 use crate::od::{ComplexId, Complexes, OdRow, Riders};
 use crate::raptor::{DEFAULT_MAX_RIDES, Journey, Leg, Legs, Router};
 use crate::speeds::Speeds;
-use crate::timetable::{DEPARTURES_UNTIL, Pattern, SERVICE_DAY_START, StopIdx, Timetable};
+use crate::timetable::{
+    DEPARTURES_UNTIL, Pattern, SERVICE_DAY_END, SERVICE_DAY_START, StopIdx, Timetable,
+};
 
 const HOUR: Secs = 60 * 60;
 
@@ -240,6 +243,7 @@ pub struct TripLoads<'a> {
     /// Each slot's first pattern and stop position boarding there.
     boardings: Vec<(u32, u16)>,
     waits: Waits,
+    histogram: WaitHistogram,
 }
 
 /// Riders waiting to board each slot's trains at the start of each minute,
@@ -318,6 +322,175 @@ impl Waits {
     }
 }
 
+/// Which of a rider's waits a wait histogram counts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WaitKind {
+    /// From entering until leaving the train at the destination, less riding and walking:
+    /// the path Parquet's `wait_s`, the first platform's and every transfer's.
+    Total,
+    /// From entering, less the walks to it, until the first train leaves.
+    FirstPlatform,
+}
+
+impl WaitKind {
+    pub const ALL: [Self; 2] = [Self::Total, Self::FirstPlatform];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Total => "total",
+            Self::FirstPlatform => "first_platform",
+        }
+    }
+}
+
+/// Seconds of waiting a wait histogram tells apart;
+/// riders waiting longer are one open-ended bin, with their exact mean.
+/// The subway runs all night, so few journeys' waits are anywhere near this.
+pub const WAIT_SECS: usize = 3 * 60 * 60;
+
+/// Width of a wait histogram's bins, in seconds:
+/// fine enough that a percentile read within one is off by a few seconds at most,
+/// in a report of whole seconds,
+/// and coarse enough for a date's bins to be ~50k rows.
+pub const WAIT_BIN: usize = 10;
+
+const _: () = assert!(WAIT_SECS.is_multiple_of(WAIT_BIN));
+
+/// The service day's hours, 4 to 27, indexed as themselves.
+const WAIT_HOURS: usize = (SERVICE_DAY_END / HOUR) as usize;
+
+/// Riders entering each hour, by how long they wait, of each `WaitKind`,
+/// in billionths of a rider.
+/// A choice's riders over an interval enter evenly, so wait evenly over a range of seconds,
+/// and each second's riders are kept as differences, as `Waits`' minutes are,
+/// so a range is a few additions however long it is.
+struct WaitHistogram {
+    /// `WAIT_SECS` seconds for each (kind, hour).
+    steps: Vec<AtomicI64>,
+    /// Each (kind, hour)'s riders waiting `WAIT_SECS` or longer,
+    /// and twice their rider-seconds, both in billionths:
+    /// too few to be worth atomics, and the seconds can pass 2^63.
+    over: Mutex<Vec<(i64, i128)>>,
+}
+
+/// A wait histogram's bin: riders entering in `hour`
+/// who wait from `start` seconds for `WAIT_BIN`,
+/// or from `WAIT_SECS` for as long as the longest wait.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct WaitBin {
+    pub kind: WaitKind,
+    pub hour: u8,
+    pub start: u32,
+    pub riders: f64,
+    /// Their mean wait, in seconds.
+    pub mean: f64,
+}
+
+impl WaitHistogram {
+    fn new() -> Self {
+        let rows = WaitKind::ALL.len() * WAIT_HOURS;
+        Self {
+            steps: (0..rows * WAIT_SECS).map(|_| AtomicI64::new(0)).collect(),
+            over: Mutex::new(vec![(0, 0); rows]),
+        }
+    }
+
+    fn row(kind: WaitKind, hour: u8) -> usize {
+        let hour = usize::from(hour);
+        assert!(hour < WAIT_HOURS, "hour {hour}: past the service day");
+        kind as usize * WAIT_HOURS + hour
+    }
+
+    /// `nano` riders entering in `hour`, waiting evenly from `from` seconds to `until`.
+    fn spread(&self, kind: WaitKind, hour: u8, from: Secs, until: Secs, nano: i64) {
+        assert!(
+            0 <= from && from < until,
+            "{kind:?} waits from {from} s to {until} s"
+        );
+        let seconds = i64::from(until - from);
+        let each = nano / seconds;
+        self.add(kind, hour, from, until, each);
+        // What `each`'s rounding left, a billionth a second from the first:
+        // fewer than `seconds` of them.
+        let left = Secs::try_from(nano - each * seconds).expect("under `seconds`");
+        self.add(kind, hour, from, from + left, 1);
+    }
+
+    /// `each` riders waiting each second from `from` to `until`.
+    fn add(&self, kind: WaitKind, hour: u8, from: Secs, until: Secs, each: i64) {
+        if each == 0 || from >= until {
+            return;
+        }
+        let row = Self::row(kind, hour);
+        let first = row * WAIT_SECS;
+        let (from, until) = (from as usize, until as usize);
+        if from < WAIT_SECS {
+            self.steps[first + from].fetch_add(each, Ordering::Relaxed);
+            if until < WAIT_SECS {
+                self.steps[first + until].fetch_sub(each, Ordering::Relaxed);
+            }
+        }
+        if until > WAIT_SECS {
+            // Second `s`'s riders wait `s + 0.5` on average, so `2s + 1` in halves.
+            let from = from.max(WAIT_SECS);
+            let seconds = (until - from) as i128;
+            let mut over = self.over.lock().expect("no thread panicked holding it");
+            over[row].0 += each * seconds as i64;
+            over[row].1 += i128::from(each) * seconds * (from + until) as i128;
+        }
+    }
+
+    /// Every bin with riders, by kind, hour, and start.
+    fn bins(&self) -> Vec<WaitBin> {
+        let over = self.over.lock().expect("no thread panicked holding it");
+        let mut bins = Vec::new();
+        for kind in WaitKind::ALL {
+            for hour in 0..WAIT_HOURS as u8 {
+                let row = Self::row(kind, hour);
+                let steps = &self.steps[row * WAIT_SECS..(row + 1) * WAIT_SECS];
+                let mut each = 0i64;
+                for (b, bin) in steps.chunks(WAIT_BIN).enumerate() {
+                    let start = b * WAIT_BIN;
+                    let (mut nano, mut halves) = (0i64, 0.0);
+                    for (s, step) in bin.iter().enumerate() {
+                        each += step.load(Ordering::Relaxed);
+                        nano += each;
+                        halves += each as f64 * (2 * (start + s) + 1) as f64;
+                    }
+                    if nano != 0 {
+                        bins.push(WaitBin {
+                            kind,
+                            hour,
+                            start: start as u32,
+                            riders: nano as f64 / NANO,
+                            mean: halves / 2.0 / nano as f64,
+                        });
+                    }
+                }
+                let (nano, halves) = over[row];
+                if nano != 0 {
+                    bins.push(WaitBin {
+                        kind,
+                        hour,
+                        start: WAIT_SECS as u32,
+                        riders: nano as f64 / NANO,
+                        mean: halves as f64 / 2.0 / nano as f64,
+                    });
+                }
+            }
+        }
+        bins
+    }
+}
+
+/// A footpath's duration, from `tt`'s footpaths as the router took it.
+fn footpath(tt: &Timetable, from: StopIdx, to: StopIdx) -> Secs {
+    tt.footpaths[from as usize]
+        .iter()
+        .find(|&&(s, _)| s == to)
+        .map_or(0, |&(_, d)| d)
+}
+
 /// Billionths of a rider: an OD row's share on a choice is often well under 1e-4,
 /// the riders' precision elsewhere, and rounding each to that would lose them.
 pub const NANO: f64 = 1e9;
@@ -355,6 +528,7 @@ impl<'a> TripLoads<'a> {
             on: zeros(),
             off: zeros(),
             waits: Waits::new(boardings.len()),
+            histogram: WaitHistogram::new(),
             board_slots,
             boardings,
         }
@@ -395,10 +569,7 @@ impl<'a> TripLoads<'a> {
                 // Changing within a station isn't waiting time, as when it was one stop.
                 LegKey::Walk { from, to } if self.tt.same_station(from, to) => {}
                 LegKey::Walk { from, to } => {
-                    let duration = self.tt.footpaths[from as usize]
-                        .iter()
-                        .find(|&&(s, _)| s == to)
-                        .map_or(0, |&(_, d)| d);
+                    let duration = footpath(self.tt, from, to);
                     match &mut ready {
                         None => walked += duration,
                         Some(t) => *t += duration,
@@ -406,6 +577,56 @@ impl<'a> TripLoads<'a> {
                 }
             }
         }
+    }
+
+    /// `nano` riders entering in `hour` evenly from `from` to `to`, on `choice`,
+    /// whose legs and trains are `legs` and `trains`, by how long they wait.
+    /// A rider entering at `t` waits `c - t` for some `c` of the choice's,
+    /// so evenly from `c - to` to `c - from`.
+    #[allow(clippy::too_many_arguments)]
+    fn add_wait_histogram(
+        &self,
+        hour: u8,
+        choice: &Choice,
+        legs: &[LegKey],
+        trains: &[Train],
+        from: Secs,
+        to: Secs,
+        nano: u64,
+    ) {
+        let nano = i64::try_from(nano).expect("under 2^63 billionths");
+        let total = choice.arrive - choice.in_vehicle - choice.walk;
+        let first = self.first_departure(legs, trains);
+        for (kind, c) in [(WaitKind::Total, total), (WaitKind::FirstPlatform, first)] {
+            self.histogram.spread(kind, hour, c - to, c - from, nano);
+        }
+    }
+
+    /// When the first of `legs`' trains, on `trains`, leaves,
+    /// less the walks before it.
+    /// Every walk, even within a station, as `in_vehicle_and_walk` counts them in `walk`,
+    /// and its change times only come between rides,
+    /// so the total wait less this one is exactly the transfers'.
+    fn first_departure(&self, legs: &[LegKey], trains: &[Train]) -> Secs {
+        let mut walked = 0;
+        for leg in legs {
+            match *leg {
+                LegKey::Ride {
+                    pattern, board_pos, ..
+                } => {
+                    let train = usize::from(trains[0]);
+                    let times = &self.tt.patterns[pattern as usize].trips[train].times;
+                    return times[usize::from(board_pos)].1 - walked;
+                }
+                LegKey::Walk { from, to } => walked += footpath(self.tt, from, to),
+            }
+        }
+        unreachable!("a choice has a ride")
+    }
+
+    /// Riders entering each hour, by how long they wait, of each `WaitKind`.
+    pub fn wait_histogram(&self) -> Vec<WaitBin> {
+        self.histogram.bins()
     }
 
     /// Riders waiting to board each minute, by where they board:
@@ -937,6 +1158,7 @@ fn assign_row(
                     loads.add(ride, train, nano);
                 }
                 loads.add_waits(legs.legs(o.legs), these, lo, hi, nano);
+                loads.add_wait_histogram(row.hour, o, legs.legs(o.legs), these, lo, hi, nano);
             }
             let acc = accs.entry(legs.path(o.legs)).or_default();
             acc.rides = o.rides;
@@ -1290,6 +1512,62 @@ pub fn write_platform_waits(
     Ok(())
 }
 
+/// Writes `loads`' wait histogram as zstd Parquet, with `metadata` as its key-value metadata:
+/// riders entering each `hour` by how long they wait, of each `kind`,
+/// in bins of `WAIT_BIN` seconds from `bin_s`, with their mean wait, `mean_s`,
+/// so a mean over bins is exact, and riders waiting `WAIT_SECS` or longer in one bin from it.
+pub fn write_wait_histogram(
+    out: &Path,
+    loads: &TripLoads,
+    metadata: Vec<(String, String)>,
+    zstd_level: i32,
+) -> Result<()> {
+    use std::sync::Arc;
+
+    use arrow_array::{ArrayRef, Float64Array, RecordBatch, StringArray, UInt8Array, UInt32Array};
+    use parquet::arrow::ArrowWriter;
+
+    let bins = loads.wait_histogram();
+    for b in &bins {
+        anyhow::ensure!(
+            b.riders > 0.0,
+            "{} riders in a wait histogram's bin: {b:?}",
+            b.riders
+        );
+    }
+    let batch = RecordBatch::try_from_iter([
+        (
+            "hour",
+            Arc::new(UInt8Array::from_iter_values(bins.iter().map(|b| b.hour))) as ArrayRef,
+        ),
+        (
+            "kind",
+            Arc::new(StringArray::from_iter_values(
+                bins.iter().map(|b| b.kind.name()),
+            )),
+        ),
+        (
+            "bin_s",
+            Arc::new(UInt32Array::from_iter_values(bins.iter().map(|b| b.start))),
+        ),
+        (
+            "riders",
+            Arc::new(Float64Array::from_iter_values(
+                bins.iter().map(|b| b.riders),
+            )),
+        ),
+        (
+            "mean_s",
+            Arc::new(Float64Array::from_iter_values(bins.iter().map(|b| b.mean))),
+        ),
+    ])?;
+    let props = properties(metadata, zstd_level)?.build();
+    let mut writer = ArrowWriter::try_new(create(out)?, batch.schema(), Some(props))?;
+    writer.write(&batch)?;
+    writer.close()?;
+    Ok(())
+}
+
 /// Creates `out` and its directory.
 fn create(out: &Path) -> Result<std::fs::File> {
     if let Some(dir) = out.parent() {
@@ -1485,6 +1763,109 @@ mod tests {
         let ten = |m: usize| (waits[&(8 * 60 + m)] - 10.0).abs() < 1e-6;
         assert!(ten(20) && ten(21));
         assert_eq!(waits.keys().copied().collect::<Vec<_>>(), [500, 501]);
+    }
+
+    /// `rows`' paths, and their wait histogram's bins of `kind`, all in hour 8.
+    fn wait_bins(tt: &Timetable, rows: &[OdRow], kind: WaitKind) -> (Vec<PathRow>, Vec<WaitBin>) {
+        let loads = TripLoads::new(tt);
+        let (paths, _) = split(
+            &route(tt, &complexes(tt), DEFAULT_MAX_RIDES),
+            &complexes(tt),
+            rows,
+            &NEUTRAL,
+            &loads,
+        );
+        let bins: Vec<WaitBin> = loads
+            .wait_histogram()
+            .into_iter()
+            .filter(|b| b.kind == kind)
+            .collect();
+        assert!(bins.iter().all(|b| b.hour == 8), "{bins:?}");
+        (paths, bins)
+    }
+
+    /// `bins`' riders and their mean wait.
+    /// Means are within a millisecond: each spread's rounding is in its first seconds.
+    fn riders_and_mean(bins: &[WaitBin]) -> (f64, f64) {
+        let riders: f64 = bins.iter().map(|b| b.riders).sum();
+        let mean = bins.iter().map(|b| b.riders * b.mean).sum::<f64>() / riders;
+        (riders, mean)
+    }
+
+    #[test]
+    fn wait_histogram_spreads_riders_evenly_over_their_waits() {
+        // A to C at 08:10 and 08:40, as `riders_spread_over_departures_in_the_hour`:
+        // the 10 entering by 08:10 wait 0 to 10 min, the 30 after 0 to 30.
+        let trips = "route_id,trip_id,service_id\n1,t1,W\n1,t2,W\n";
+        let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
+            t1,A,08:10:00,08:10:00,1\nt1,C,08:30:00,08:30:00,2\n\
+            t2,A,08:40:00,08:40:00,1\nt2,C,09:00:00,09:00:00,2\n";
+        let tt = timetable(trips, stop_times, NO_TRANSFERS);
+        let (paths, total) = wait_bins(&tt, &[row(0, 2)], WaitKind::Total);
+        assert_eq!(total.len(), 30 * 60 / WAIT_BIN);
+        for b in &total {
+            // A sixth of a rider a second of each's range, so 1/60 a second each.
+            let each = if b.start < 600 { 2.0 } else { 1.0 } / 60.0;
+            assert!((b.riders - each * WAIT_BIN as f64).abs() < 1e-6, "{b:?}");
+            assert!((b.mean - (f64::from(b.start) + 5.0)).abs() < 1e-3, "{b:?}");
+        }
+        let (riders, mean) = riders_and_mean(&total);
+        assert!((riders - 40.0).abs() < 1e-6);
+        assert!((mean - f64::from(paths[0].wait)).abs() < 1e-3, "{mean}");
+        // One ride: its only wait is the first platform's.
+        let (_, first) = wait_bins(&tt, &[row(0, 2)], WaitKind::FirstPlatform);
+        assert_eq!(
+            first,
+            total
+                .iter()
+                .map(|&b| WaitBin {
+                    kind: WaitKind::FirstPlatform,
+                    ..b
+                })
+                .collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn wait_histogram_tells_the_first_platform_from_transfers() {
+        // As `transfers_wait_from_their_last_train_until_their_next`:
+        // the 10 riders entering by 08:10 wait 0 to 10 min for the 2,
+        // then 2 min at B, less the 1 min change time, for the 5.
+        let trips = "route_id,trip_id,service_id\n2,feeder,W\n5,fast,W\n";
+        let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
+            feeder,A,08:10:00,08:10:00,1\nfeeder,B,08:20:00,08:20:00,2\n\
+            fast,B,08:22:00,08:22:00,1\nfast,C,08:30:00,08:30:00,2\n";
+        let transfers = "from_stop_id,to_stop_id,transfer_type,min_transfer_time\nB,B,2,60\n";
+        let tt = timetable(trips, stop_times, transfers);
+        let (paths, total) = wait_bins(&tt, &[row(0, 2)], WaitKind::Total);
+        let (_, first) = wait_bins(&tt, &[row(0, 2)], WaitKind::FirstPlatform);
+        assert_eq!(paths.len(), 1);
+        let (riders, mean) = riders_and_mean(&total);
+        assert!((riders - 10.0).abs() < 1e-6);
+        assert!((mean - 360.0).abs() < 1e-3, "{mean}");
+        assert_eq!(paths[0].wait, 360);
+        let (riders, mean) = riders_and_mean(&first);
+        assert!((riders - 10.0).abs() < 1e-6);
+        assert!((mean - 300.0).abs() < 1e-3, "{mean}");
+        assert_eq!((total[0].start, total.last().unwrap().start), (60, 650));
+        assert_eq!((first[0].start, first.last().unwrap().start), (0, 590));
+    }
+
+    #[test]
+    fn wait_histogram_keeps_long_waits_exactly() {
+        let histogram = WaitHistogram::new();
+        let max = WAIT_SECS as Secs;
+        // 3 riders from 10 s before the bins end to 20 s after.
+        histogram.spread(WaitKind::Total, 8, max - 10, max + 20, 3_000_000_000);
+        let bins = histogram.bins();
+        assert_eq!(bins.len(), 2);
+        assert_eq!(
+            (bins[0].start, bins[1].start),
+            ((WAIT_SECS - WAIT_BIN) as u32, WAIT_SECS as u32)
+        );
+        assert!((bins[0].riders - 1.0).abs() < 1e-9 && (bins[1].riders - 2.0).abs() < 1e-9);
+        assert!((bins[0].mean - f64::from(max - 5)).abs() < 1e-6);
+        assert!((bins[1].mean - f64::from(max + 10)).abs() < 1e-6);
     }
 
     #[test]

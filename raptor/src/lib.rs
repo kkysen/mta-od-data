@@ -30,7 +30,7 @@ use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 use crate::assign::{
     Config, DEFAULT_FARE_GATE_PENALTY_MIN, Transfers, TripLoads, Unassigned, route, split,
-    write_path_texts, write_paths, write_platform_waits, write_trips,
+    write_path_texts, write_paths, write_platform_waits, write_trips, write_wait_histogram,
 };
 use crate::batch::{Version, load_versions, pick_dates};
 use crate::gtfs::{Feed, Secs, parse_time};
@@ -380,6 +380,8 @@ pub fn assign_dates(
                 let trips_metadata = metadata.clone();
                 let waits = waits_out(&job.out, job.date);
                 let waits_metadata = metadata.clone();
+                let histogram = histogram_out(&job.out, job.date);
+                let histogram_metadata = metadata.clone();
                 writing.push_back(scope.spawn(move || -> Result<()> {
                     let start = Instant::now();
                     write_paths(&job.out, &paths, job.date, metadata, zstd_level)?;
@@ -390,6 +392,9 @@ pub fn assign_dates(
                     let start = Instant::now();
                     write_platform_waits(&waits, tt, &loads, waits_metadata, zstd_level)?;
                     eprintln!("wrote {} in {:.1?}", waits.display(), start.elapsed());
+                    let start = Instant::now();
+                    write_wait_histogram(&histogram, &loads, histogram_metadata, zstd_level)?;
+                    eprintln!("wrote {} in {:.1?}", histogram.display(), start.elapsed());
                     Ok(())
                 }));
             }
@@ -413,6 +418,11 @@ pub fn trips_out(out: &Path, date: Date) -> PathBuf {
 /// Where a date's platform waits go: beside its paths, `out`.
 pub fn waits_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("platform-waits-{date}.parquet"))
+}
+
+/// Where a date's wait histogram goes: beside its paths, `out`.
+pub fn histogram_out(out: &Path, date: Date) -> PathBuf {
+    out.with_file_name(format!("wait-histogram-{date}.parquet"))
 }
 
 /// Where a group's path texts go: beside its first date's paths, `out`.

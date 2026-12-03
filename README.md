@@ -279,6 +279,21 @@ Both routings are built first if they haven't been on what routing reads now.
 Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#free-transfers),
 e.g. [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md).
 
+## `analyze wait-times`
+
+How long riders wait for trains, in all and on the first platform alone:
+mean and percentiles of every rider's wait,
+all day, at the peaks, and overnight.
+
+```sh
+uv run mta-od-data analyze wait-times
+```
+
+The routing is built first if it hasn't been on what routing reads now.
+
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#wait-times),
+e.g. [`wait_times.md`](src/mta_od_data/analyze/wait_times.md).
+
 ## Tests
 
 `pre-commit install` installs the git hooks in [`.pre-commit-config.yaml`](.pre-commit-config.yaml):
@@ -299,7 +314,7 @@ because they can route, which takes very long.
 They are their own hook, `pytest-e2e`, beside `pytest` for every other test (`-m "not e2e"`),
 so `SKIP=pytest-e2e git commit` runs only the cheap tests.
 
-The reports that route, `ridership`'s and `free-transfers`',
+The reports that route, `ridership`'s, `free-transfers`', and `wait-times`',
 are checked on each commit for September 2025 alone (`--month 2025-09`),
 from copies of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.

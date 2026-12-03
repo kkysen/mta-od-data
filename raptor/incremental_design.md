@@ -94,7 +94,7 @@ By the kind of change, comparing the new timetable with the previous run's:
 
 Each affected origin is rerouted with the new timetable;
 every other origin's routes and split rows are copied from the previous run,
-and the date's `trips` and `platform-waits` are recomputed from the loads,
+and the date's `trips`, `platform-waits`, and `wait-histogram` are recomputed from the loads,
 as the sum of every origin's riders on each train,
 or updated by the changed origins' old and new riders.
 

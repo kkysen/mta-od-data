@@ -158,3 +158,28 @@ and grouped by the two complexes each joins, either way.
 Every transfer is free at once, so two serving the same riders split them.
 
 Report: [`free_transfers.md`](free_transfers.md).
+
+## `wait-times`
+
+How long riders wait for trains:
+in all, from entering until leaving the train at the destination, less riding and walking
+(the paths' `wait_s`),
+and on the first platform alone, from entering, less the walk to it, until the first train.
+Mean, median, P75, P90, and P95, all day, at the AM and PM peaks, and overnight,
+on an average weekday.
+The routing is built first if it hasn't been on what routing reads now.
+
+```sh
+uv run mta-od-data analyze wait-times
+```
+
+Read from each date's `wait-histogram-<date>.parquet`,
+which `mta-od-data raptor assign-range` writes beside its paths:
+riders by how long they wait, in 10 s bins, by the hour they enter.
+Riders enter evenly over their hour, so a journey's riders entering between two departures
+wait evenly over a range, and the histogram counts every rider's wait,
+where the paths' per-path means would understate the tail.
+That uniform arrival overstates waits where trains are infrequent,
+since riders there time their arrival to the schedule.
+
+Report: [`wait_times.md`](wait_times.md).
