@@ -125,6 +125,7 @@ from the MTA's and OpenStreetMap's data:
 `build platforms` each route's stops' OSM platforms (`platforms.csv` and the areas beside it),
 `build station-access` each entrance's time to the platforms (`station_access.csv` and `platform_edges.csv`),
 and `build mbta-fixture` the small MBTA GTFS fixture `raptor`'s tests read.
+[`tests/test_built_files.py`](tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
 
 ```sh
 uv run mta-od-data build platforms

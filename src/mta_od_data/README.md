@@ -71,6 +71,7 @@ uv run mta-od-data fetch mbta
 Everything `build` writes is checked in, to review and commit:
 what the MTA or OSM change doesn't change routing until it's rebuilt and committed.
 Each command fetches the inputs it reads when they're missing.
+[`tests/test_built_files.py`](../../tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
 
 ### `build platforms`
 

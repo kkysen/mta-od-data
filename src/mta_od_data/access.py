@@ -50,7 +50,7 @@ from itertools import pairwise
 from math import atan2, cos, hypot, isnan, nan, pi, radians
 from pathlib import Path
 from statistics import median
-from typing import Any
+from typing import Annotated, Any
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -66,7 +66,7 @@ from shapely import (
     unary_union,
 )
 from shapely.ops import nearest_points, substring
-from typer import Typer
+from typer import Option, Typer
 
 from mta_od_data import DATA
 from mta_od_data.analyze.common import CACHE
@@ -983,19 +983,27 @@ def _drop_misattributed(rows: list[dict[str, object]]) -> list[dict[str, object]
 
 
 @app.command("station-access")
-def build_station_access() -> None:
+def build_station_access(
+    out: Annotated[Path, Option(help="Each entrance's time to the platforms")] = TABLE,
+    edges_out: Annotated[
+        Path, Option(help="Each stop's length of platform edge")
+    ] = EDGES,
+) -> None:
     """
     Rebuild each station entrance's time to the platforms, `data/station_access.csv`,
     and each stop's platform edge's length, `data/platform_edges.csv`,
     from the MTA's and OSM's data now, to review and commit.
     """
     rows, edges = build(fetch_stations(), fetch_extract())
-    TABLE.parent.mkdir(parents=True, exist_ok=True)
-    for path, columns, table in [(TABLE, COLUMNS, rows), (EDGES, EDGE_COLUMNS, edges)]:
+    for path, columns, table in [
+        (out, COLUMNS, rows),
+        (edges_out, EDGE_COLUMNS, edges),
+    ]:
+        path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", newline="") as f:
-            out = DictWriter(f, columns, lineterminator="\n")
-            out.writeheader()
-            out.writerows(table)
+            writer = DictWriter(f, columns, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(table)
     print(
         f"{len(rows)} entrances of {len({r['station'] for r in rows})} stations,"
         f" and {len(edges)} stops' platform edges"
