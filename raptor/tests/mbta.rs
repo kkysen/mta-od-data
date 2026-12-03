@@ -1,5 +1,5 @@
 //! Pathways transfers on the MBTA's GTFS, which has `pathways.txt`:
-//! `tests/data/mbta-downtown`, cut by `mta-od-data fetch-mbta`,
+//! `tests/data/mbta-downtown`, cut by `mta-od-data build mbta-fixture`,
 //! and the whole pinned version, if fetched, by `cargo test -- --ignored`.
 
 use std::collections::HashMap;
@@ -96,7 +96,7 @@ fn government_center_to_downtown_crossing() {
 }
 
 #[test]
-#[ignore = "needs the full feed, from `mta-od-data fetch-mbta`"]
+#[ignore = "needs the full feed, from `mta-od-data fetch mbta`"]
 fn whole_feed() {
     let feed = Feed::open(Path::new(FULL)).unwrap();
     let mut tt = Timetable::build(&feed, day()).unwrap();

@@ -1,7 +1,7 @@
 //! Walks between stations, and from origins to them, in seconds,
 //! on OpenStreetMap's streets (the `streets` crate),
 //! through stations' entrances, each with its own time between the street and the platforms
-//! (`mta-od-data fetch-station-access`'s `data/station_access.csv`),
+//! (`mta-od-data build station-access`'s `data/station_access.csv`),
 //! timed for the edge of the platform each stop's trains stop at (`platform_edges.csv`),
 //! or, where a 3D model measures them, each platform's own, in and out (`lidar::access`).
 //!
@@ -270,7 +270,7 @@ impl AccessRow {
     }
 }
 
-/// Each station's entrances in `mta-od-data fetch-station-access`'s `station_access.csv`,
+/// Each station's entrances in `mta-od-data build station-access`'s `station_access.csv`,
 /// in the order it first lists them, timed by `AccessRow::entrance`;
 /// then again, as its own, for each stop `platform_edges.csv` beside it lists
 /// at an edge of its platform other than as long as the station's,

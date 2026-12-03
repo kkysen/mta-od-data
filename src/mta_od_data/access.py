@@ -744,7 +744,7 @@ class _RelationStop:
 
 def _relation_stops(members: list[tuple[str, int, str]]) -> list[tuple[int, str]]:
     """A route relation's stops on the tracks, each with the platform after it,
-    as `platforms.fetch_platforms` pairs them."""
+    as `platforms.build_platforms` pairs them."""
     out = []
     stop = None
     for kind, ref, role in members:
@@ -982,8 +982,8 @@ def _drop_misattributed(rows: list[dict[str, object]]) -> list[dict[str, object]
     ]
 
 
-@app.command()
-def fetch_station_access() -> None:
+@app.command("station-access")
+def build_station_access() -> None:
     """
     Rebuild each station entrance's time to the platforms, `data/station_access.csv`,
     and each stop's platform edge's length, `data/platform_edges.csv`,

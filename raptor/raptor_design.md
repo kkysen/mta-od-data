@@ -485,7 +485,7 @@ switch to McRAPTOR with generalized cost as a third criterion.
 Each phase is its own commit(s), verified before the next.
 Complexity is added only once the simple version works end to end.
 
-1. **GTFS fetch**: `mta-od-data fetch-gtfs` downloads every
+1. **GTFS fetch**: `mta-od-data fetch gtfs` downloads every
    Mobility Database version listed in
    `src/mta_od_data/gtfs_versions.json5` into `data/gtfs/`.
    A hand-kept manifest for now; the Mobility Database API
@@ -620,7 +620,7 @@ Complexity is added only once the simple version works end to end.
    reads the manifest
    and averages each path's riders over its dates, weighted by `days`,
    then totals them by what `--by` names:
-   a place's riders on and off (a platform's from OSM, `mta-od-data fetch-platforms`),
+   a place's riders on and off (a platform's from OSM, `mta-od-data build platforms`),
    a route's journeys,
    or a named line's (`src/mta_od_data/ridership/lines.json5`) journeys
    with a ride between two consecutive stops both on it,

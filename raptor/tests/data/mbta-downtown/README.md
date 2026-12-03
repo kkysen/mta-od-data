@@ -1,4 +1,4 @@
-A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data fetch-mbta`:
+A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data build mbta-fixture`:
 its stations place-dwnxg, place-gover, place-north, place-pktrm, and their light rail and subway trips
 stopping there from 07:00:00 to 10:00:00 on 2026-10-28, only at those stations.
 

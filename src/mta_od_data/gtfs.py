@@ -58,7 +58,7 @@ def fetch_version(dataset_id: str, out_dir: Path, *, force: bool) -> None:
     print(f"{out}: service {start} to {end}")
 
 
-@app.command()
+@app.command("gtfs")
 def fetch_gtfs(
     out_dir: Annotated[
         Path, Option(help="Directory to download feed zips into")
@@ -72,8 +72,8 @@ def fetch_gtfs(
 
     \b
     Examples:
-        mta-od-data fetch-gtfs
-        mta-od-data fetch-gtfs --force
+        mta-od-data fetch gtfs
+        mta-od-data fetch gtfs --force
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     for dataset_id in load_versions(versions_file):

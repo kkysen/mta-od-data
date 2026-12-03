@@ -63,7 +63,7 @@ def test_the_same_extract_and_filter_is_queried_once(extract: Path) -> None:
 
 
 def test_a_rewritten_extract_is_queried_again(extract: Path) -> None:
-    """`prepare` writing a new extract to the same path,
+    """`fetch od` writing a new extract to the same path,
     which a key of the path alone would go on answering for."""
     before = DayCoverage.query(extract, WEEKDAY_FILTER, WEEKDAYS)
     write_extract(extract, [(2026, m, "Monday") for m in (1, 2, 3)])

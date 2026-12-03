@@ -4,7 +4,7 @@ and the MTA's or the Mobility Database's copy can change or go.
 Geofabrik's extract and the station ridership spreadsheet are fetched beside
 what reads them (`platforms.fetch_extract`, `scale_od.fetch_spreadsheet`).
 
-The OD Parquet is here too: it's converted from a 27 GB CSV by `prepare`
+The OD Parquet is here too: it's converted from a 27 GB CSV by `fetch od`
 or downloaded from the `od-data` release, and both give the same file.
 Apart from `builds`, so that the `analyze` commands reading only it
 don't import all that routing does.

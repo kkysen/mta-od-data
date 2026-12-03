@@ -60,7 +60,7 @@ HERE = Path(__file__).parent
 DEFAULT_SCALED_TO = 2019
 DEFAULT_LINES = HERE / "lines.json5"
 DIRECTION_LABELS = HERE / "direction_labels.json5"
-# Each platform's area, from OpenStreetMap (`mta-od-data fetch-platforms`).
+# Each platform's area, from OpenStreetMap (`mta-od-data build platforms`).
 PLATFORM_AREAS = HERE / "platform_areas.csv"
 DEFAULT_STATIONS = DATA / "stations.csv"
 DEFAULT_COMPLEXES = DATA / "complexes.csv"
@@ -868,7 +868,7 @@ def render(
             [
                 "Platforms are from OpenStreetMap's subway routes "
                 "(© OpenStreetMap contributors, ODbL), "
-                "by `mta-od-data fetch-platforms`.",
+                "by `mta-od-data build platforms`.",
                 "A platform's area is its OpenStreetMap outline's, "
                 "and its On + Off per m² is its riders getting on or off "
                 "over the day, or the peak hour, per m² of it: "

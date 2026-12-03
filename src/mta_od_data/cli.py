@@ -16,15 +16,22 @@ from mta_od_data import (
 )
 from mta_od_data.invocation import InvocationGroup
 
+fetch_app = Typer(help="Download the data into `data/`.")
+fetch_app.add_typer(prepare.app)
+fetch_app.add_typer(gtfs.app)
+fetch_app.add_typer(mbta.fetch_app)
+
+build_app = Typer(help="Rebuild the checked-in files, to review and commit.")
+build_app.add_typer(platforms.app)
+build_app.add_typer(access.app)
+build_app.add_typer(mbta.build_app)
+
 app = Typer(cls=InvocationGroup)
-app.add_typer(prepare.app)
-app.add_typer(gtfs.app)
-app.add_typer(platforms.app)
-app.add_typer(access.app)
+app.add_typer(fetch_app, name="fetch")
+app.add_typer(build_app, name="build")
 app.add_typer(lidar.app)
 app.add_typer(lidar_model.app)
 app.add_typer(osm_walks.app)
-app.add_typer(mbta.app)
 app.add_typer(scale_od.app)
 app.add_typer(ridership.app)
 app.add_typer(raptor.app, name="raptor")

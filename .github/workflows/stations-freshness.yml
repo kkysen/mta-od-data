@@ -25,7 +25,7 @@ jobs:
           enable-cache: true
 
       - name: refetch station reference data
-        run: uv run mta-od-data prepare --stations-only
+        run: uv run mta-od-data fetch od --stations-only
 
       - name: diff against what's checked in
         id: diff

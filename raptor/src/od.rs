@@ -77,7 +77,7 @@ pub fn day_of_week(date: Date) -> &'static str {
     }
 }
 
-/// Rows of the OD Parquet (`mta-od-data prepare`'s output)
+/// Rows of the OD Parquet (`mta-od-data fetch od`'s output)
 /// for `date`'s service day (see `SERVICE_DAY_START`):
 /// its (year, month, day of week)'s hours from the start,
 /// and the next date's before it, as hours from 24.

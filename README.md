@@ -34,10 +34,10 @@ Run `uv run mta-od-data --help`, or any subcommand's `--help`, for every option.
   (not committed here, see [`.gitignore`](.gitignore): it's a 27GB CSV).
   Each row is an (origin station complex, destination station complex, date, hour)
   with an estimated rider count.
-  `prepare` downloads it from data.ny.gov to `data/mta_od_<year>.csv` when missing
+  `fetch od` downloads it from data.ny.gov to `data/mta_od_<year>.csv` when missing
   (2025 vintage used here; there's a separate dataset per year, 2021 on),
-  or skip it and download the Parquet `prepare` builds from it (below).
-- **Station reference data**: fetched automatically from data.ny.gov by `prepare`.
+  or skip it and download the Parquet `fetch od` builds from it (below).
+- **Station reference data**: fetched automatically from data.ny.gov by `fetch od`.
   The "Subway Stations and Complexes" dataset
   (resource `5f5g-n3cz`, one row per station complex:
   borough, routes served, lat/long),
@@ -58,12 +58,12 @@ Anyone (including a fresh clone) can get it without rebuilding from the 27GB CSV
 gh release download od-data --pattern mta_od_2025.parquet --dir data
 ```
 
-Publish (or replace) it from a machine that has run `prepare`:
+Publish (or replace) it from a machine that has run `fetch od`:
 
 ```sh
 # first time only
 gh release create od-data --title 'OD dataset' \
-    --notes 'Parquet built by `mta-od-data prepare` from the 2025 extract.'
+    --notes 'Parquet built by `mta-od-data fetch od` from the 2025 extract.'
 
 gh release upload od-data data/mta_od_2025.parquet --clobber
 ```
@@ -72,7 +72,7 @@ Other years' extracts are assets beside it, each built to its own Parquet,
 e.g. 2026's (January to August, 242MB, from a 16GB CSV):
 
 ```sh
-uv run mta-od-data prepare --year 2026
+uv run mta-od-data fetch od --year 2026
 gh release upload od-data data/mta_od_2026.parquet --clobber
 
 gh release download od-data --pattern mta_od_2026.parquet --dir data
@@ -81,12 +81,12 @@ gh release download od-data --pattern mta_od_2026.parquet --dir data
 ## How the pieces fit together
 
 ```text
-OD CSV ──prepare──> data/mta_od_2025.parquet ──analyze──> src/mta_od_data/analyze/*.md
+OD CSV ──fetch od──> data/mta_od_2025.parquet ──analyze──> src/mta_od_data/analyze/*.md
                               │
-GTFS (fetch-gtfs) ──raptor assign-range──> routed paths
+GTFS (fetch gtfs) ──raptor assign-range──> routed paths
                                                   │
 entry counts ──scale-od──> OD factors             │
-OSM (fetch-platforms) ──> platforms.csv           │
+OSM (build platforms) ──> platforms.csv           │
                          └──────────ridership──> src/mta_od_data/ridership/*.md
 ```
 
@@ -102,82 +102,35 @@ so it's built again only when one of those changes
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 
-## `prepare`
+## `fetch`
 
-Fetches the station reference CSVs
-and converts a year's OD CSV into Parquet (`data/mta_od_<year>.parquet`)
-for fast repeated querying.
-`--year` picks the year (default 2025, 2021 on),
-and the CSV is downloaded to `data/mta_od_<year>.csv` when missing;
-`--out` moves the Parquet.
-To skip it, download its output instead ([above](#the-prepared-parquet-as-a-release-asset)).
-
-```sh
-uv run mta-od-data prepare
-```
-
-Details: [why the Parquet is smaller](src/mta_od_data/README.md#prepare), and `--help`.
-
-## `fetch-gtfs`
-
-Downloads every static GTFS feed version listed in
-[`gtfs_versions.json5`](src/mta_od_data/gtfs_versions.json5) to `data/gtfs/`,
-the timetables `raptor` routes on and `fetch-platforms` maps.
-Those fetch any missing themselves, so this is only to fetch them ahead.
+Downloads data into the gitignored `data/`:
+`fetch od` the OD extract and station reference data, converted to Parquet,
+`fetch gtfs` the GTFS timetables `raptor` routes on,
+and `fetch mbta` the MBTA's GTFS, which has the pathways the MTA's doesn't.
+Every other command fetches what it reads when it's missing,
+so these are only to fetch ahead.
+To skip `fetch od`, download its output instead ([above](#the-prepared-parquet-as-a-release-asset)).
 
 ```sh
-uv run mta-od-data fetch-gtfs
+uv run mta-od-data fetch od
 ```
 
-Details: [`raptor/README.md`](raptor/README.md#running-it).
+Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#fetch), and `--help`.
 
-## `fetch-platforms`
+## `build`
 
-Maps each route's consecutive stops, in every feed version,
-to the OpenStreetMap platforms its trains stop at
-(© OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright)),
-read from [Geofabrik's New York extract](https://download.geofabrik.de/north-america/us/new-york.html)
-of the 1st of a month, pinned by name and checksum in `platforms.py`
-(fetched to `data/osm/` if missing, ~500MB),
-writing the checked-in [`platforms.csv`](src/mta_od_data/ridership/platforms.csv)
-that `ridership --by platform` reads.
+Rebuilds the files checked in to review and commit,
+from the MTA's and OpenStreetMap's data:
+`build platforms` each route's stops' OSM platforms (`platforms.csv` and the areas beside it),
+`build station-access` each entrance's time to the platforms (`station_access.csv` and `platform_edges.csv`),
+and `build mbta-fixture` the small MBTA GTFS fixture `raptor`'s tests read.
 
 ```sh
-uv run mta-od-data fetch-platforms
+uv run mta-od-data build platforms
 ```
 
-Details: [`raptor/README.md`](raptor/README.md).
-
-## `fetch-station-access`
-
-Times each station entrance between the street and the platforms,
-for changing trains between complexes on the streets,
-writing the checked-in [`station_access.csv`](data/station_access.csv) to review,
-and [`platform_edges.csv`](data/platform_edges.csv), each stop's length of platform edge:
-the climb from the MTA's [entrances](https://data.ny.gov/d/i9wp-a4ja)
-and the heights of its [elevators and escalators](https://data.ny.gov/d/94fv-bak7),
-depths published elsewhere where those are blank,
-and the levels OSM puts platforms on.
-
-```sh
-uv run mta-od-data fetch-station-access
-```
-
-Details: [`access.py`](src/mta_od_data/access.py).
-
-## `fetch-mbta`
-
-Fetches a pinned MBTA GTFS version to `data/mbta-gtfs/` (~22MB; it has `pathways.txt`, unlike MTA's)
-and cuts from it the checked-in fixture RAPTOR's pathways tests read,
-four downtown Boston stations
-(data provided by MassDOT, under its [Developers License Agreement](https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf)).
-With the whole version fetched, `cargo test -- --ignored` in `raptor/` checks it too.
-
-```sh
-uv run mta-od-data fetch-mbta
-```
-
-Details: [`raptor/tests/data/mbta-downtown/README.md`](raptor/tests/data/mbta-downtown/README.md).
+Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#build), and `--help`.
 
 ## `scale-od`
 

@@ -274,7 +274,7 @@ def route_groups_table(groups: dict[str, list[str]]) -> None:
 
 def directions_table(manifest: Path) -> None:
     """Each route's consecutive stops' platform directions, from every date's feed,
-    and their physical platforms (`platforms.csv`, `mta-od-data fetch-platforms`'s),
+    and their physical platforms (`platforms.csv`, `mta-od-data build platforms`'s),
     as a temp table `directions`: `route`, `a`, `b`, `da`, `db`, `pa`, `pb`.
     A ride's text lists no stop before its first or after its last,
     so each of `pa` and `pb` is the known platform

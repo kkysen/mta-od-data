@@ -266,7 +266,7 @@ def resolve_pairs(
         raise MissingComplexError(
             f"station complex {past_end} not found in "
             f"{complexes_path}; refetch station reference data with "
-            "`mta-od-data prepare --force-stations`"
+            "`mta-od-data fetch od --force-stations`"
         ) from None
 
 

@@ -256,7 +256,7 @@ def query_key(query: str, params: Sequence[object], reads: Collection[Path]) -> 
     """What a query's rows could depend on, hashed:
     its text and parameters, DuckDB's version,
     and each file it reads, by its size and modification time,
-    as `prepare` rewrites the extract at the same path."""
+    as `fetch od` rewrites the extract at the same path."""
     h = sha256()
     h.update(duckdb.__version__.encode())
     h.update(query.encode())
@@ -371,7 +371,7 @@ class MissingComplex(Complex):
         raise MissingComplexError(
             f"station complex {self.missing_id} not found in "
             f"{self.complexes_path}; refetch station reference data with "
-            "`mta-od-data prepare --force-stations`"
+            "`mta-od-data fetch od --force-stations`"
         )
 
 
@@ -643,7 +643,7 @@ class DayCoverage:
 
 
 # The extract as a cache key. Not the path alone, which goes on naming
-# the same file after `prepare` has rewritten it with another month's
+# the same file after `fetch od` has rewritten it with another month's
 # data in it.
 type ExtractVersion = tuple[Path, int, int]
 

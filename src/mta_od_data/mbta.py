@@ -21,7 +21,8 @@ from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
 
-app = Typer()
+fetch_app = Typer()
+build_app = Typer()
 
 # "Fall 2026, 2026-10-27T19:47:13+00:00, version D", from 2026-10-20 to 2026-12-12,
 # from https://cdn.mbta.com/archive/archived_feeds.txt.
@@ -41,7 +42,7 @@ FROM, UNTIL = "07:00:00", "10:00:00"
 ROUTE_TYPES = {"0", "1"}
 
 README = f"""\
-A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data fetch-mbta`:
+A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data build mbta-fixture`:
 its stations {", ".join(sorted(STATIONS))}, and their light rail and subway trips
 stopping there from {FROM} to {UNTIL} on {DAY}, only at those stations.
 
@@ -87,15 +88,8 @@ def services_on(feed: ZipFile, day: date) -> set[str]:
     return services
 
 
-@app.command()
-def fetch_mbta(
-    fixture: Annotated[
-        Path, Option(help="Where the subset for `cargo test` goes")
-    ] = DEFAULT_FIXTURE,
-) -> None:
-    """Fetch the pinned MBTA GTFS version,
-    and cut from it the fixture RAPTOR's pathways tests read."""
-    feed = DEFAULT_FEED
+def fetch_feed(feed: Path = DEFAULT_FEED) -> Path:
+    """The pinned MBTA GTFS version, fetched if missing and checked against its hash."""
     if not feed.exists():
         feed.parent.mkdir(parents=True, exist_ok=True)
         print(f"fetching {URL}")
@@ -103,6 +97,24 @@ def fetch_mbta(
     digest = hashlib.sha256(feed.read_bytes()).hexdigest()
     if digest != SHA256:
         raise SystemExit(f"{feed}: sha256 {digest}, not the pinned {SHA256}")
+    return feed
+
+
+@fetch_app.command("mbta")
+def fetch_mbta() -> None:
+    """Fetch the pinned MBTA GTFS version to `data/mbta-gtfs/`."""
+    fetch_feed()
+
+
+@build_app.command("mbta-fixture")
+def build_mbta_fixture(
+    fixture: Annotated[
+        Path, Option(help="Where the subset for `cargo test` goes")
+    ] = DEFAULT_FIXTURE,
+) -> None:
+    """Cut from the pinned MBTA GTFS version, fetched if missing,
+    the fixture RAPTOR's pathways tests read."""
+    feed = fetch_feed()
     fixture.mkdir(parents=True, exist_ok=True)
 
     with ZipFile(feed) as z:

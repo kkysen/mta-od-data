@@ -1,10 +1,31 @@
 # The `mta-od-data` package
 
 The CLI's subcommands are overviewed in the [top-level `README.md`](../../README.md).
+`fetch`'s and `build`'s are detailed here, in their modules beside this file.
 `analyze`'s are detailed in [`analyze/README.md`](analyze/README.md),
 and `raptor`'s and `ridership`'s in [`raptor/README.md`](../../raptor/README.md).
 
-## `prepare`
+## `fetch`
+
+Everything `fetch` downloads goes under the gitignored `data/`.
+Every other command fetches what it reads when it's missing,
+so these are only to fetch ahead, or to refresh.
+
+### `fetch od`
+
+Fetches the station reference CSVs
+and converts a year's OD CSV into Parquet (`data/mta_od_<year>.parquet`)
+for fast repeated querying.
+`--year` picks the year (default 2025, 2021 on),
+and the CSV is downloaded to `data/mta_od_<year>.csv` when missing;
+`--out` moves the Parquet.
+`--stations-only` refetches just the station reference data.
+To skip the conversion, download its output instead
+([the release asset](../../README.md#the-prepared-parquet-as-a-release-asset)).
+
+```sh
+uv run mta-od-data fetch od
+```
 
 The Parquet comes out considerably smaller than the extract it's built from
 (1.5GB to 358MB for 2025), losslessly:
@@ -21,3 +42,80 @@ The Parquet comes out considerably smaller than the extract it's built from
   and packed as an integer rather than as a `DOUBLE` that never compresses.
 - Rows are sorted by origin/destination pair,
   which runs the ID columns into long constant stretches: ~190MB by itself.
+
+### `fetch gtfs`
+
+Downloads every static GTFS feed version listed in
+[`gtfs_versions.json5`](gtfs_versions.json5) to `data/gtfs/`,
+the timetables `raptor` routes on and `build platforms` maps.
+Those fetch any missing themselves, so this is only to fetch them ahead.
+
+```sh
+uv run mta-od-data fetch gtfs
+```
+
+See also [`raptor/README.md`](../../raptor/README.md#running-it).
+
+### `fetch mbta`
+
+Fetches a pinned MBTA GTFS version to `data/mbta-gtfs/` (~22MB; it has `pathways.txt`, unlike MTA's),
+checked against its pinned hash.
+With the whole version fetched, `cargo test -- --ignored` in `raptor/` checks its pathways tests too.
+
+```sh
+uv run mta-od-data fetch mbta
+```
+
+## `build`
+
+Everything `build` writes is checked in, to review and commit:
+what the MTA or OSM change doesn't change routing until it's rebuilt and committed.
+Each command fetches the inputs it reads when they're missing.
+
+### `build platforms`
+
+Maps each route's consecutive stops, in every feed version,
+to the OpenStreetMap platforms its trains stop at
+(© OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright)),
+read from [Geofabrik's New York extract](https://download.geofabrik.de/north-america/us/new-york.html)
+of the 1st of a month, pinned by name and checksum in `platforms.py`
+(fetched to `data/osm/` if missing, ~500MB),
+writing the checked-in [`platforms.csv`](ridership/platforms.csv)
+that `ridership --by platform` reads,
+and the platforms' areas, stacked platforms, and levels beside it.
+
+```sh
+uv run mta-od-data build platforms
+```
+
+See also [`raptor/README.md`](../../raptor/README.md).
+
+### `build station-access`
+
+Times each station entrance between the street and the platforms,
+for changing trains between complexes on the streets,
+writing the checked-in [`station_access.csv`](../../data/station_access.csv) to review,
+and [`platform_edges.csv`](../../data/platform_edges.csv), each stop's length of platform edge:
+the climb from the MTA's [entrances](https://data.ny.gov/d/i9wp-a4ja)
+and the heights of its [elevators and escalators](https://data.ny.gov/d/94fv-bak7),
+depths published elsewhere where those are blank,
+and the levels OSM puts platforms on.
+
+```sh
+uv run mta-od-data build station-access
+```
+
+See also [`access.py`](access.py).
+
+### `build mbta-fixture`
+
+Cuts from the pinned MBTA GTFS version (fetched if missing, as `fetch mbta` does)
+the checked-in fixture RAPTOR's pathways tests read,
+four downtown Boston stations
+(data provided by MassDOT, under its [Developers License Agreement](https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf)).
+
+```sh
+uv run mta-od-data build mbta-fixture
+```
+
+See also [`raptor/tests/data/mbta-downtown/README.md`](../../raptor/tests/data/mbta-downtown/README.md).

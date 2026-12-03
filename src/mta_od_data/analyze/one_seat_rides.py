@@ -1129,7 +1129,7 @@ def one_seat_rides(
             print(
                 f"error: destination complex {dest_id} not found in "
                 f"{complexes_path}; refetch station reference data with "
-                "`mta-od-data prepare --force-stations`",
+                "`mta-od-data fetch od --force-stations`",
                 file=sys.stderr,
             )
             raise SystemExit(1)

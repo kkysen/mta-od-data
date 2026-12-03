@@ -148,8 +148,8 @@ def convert_od_to_parquet(
     print(f"wrote {out}: {row_count:,} rows, year*100+month range {min_ym}-{max_ym}")
 
 
-@app.command()
-def prepare(
+@app.command("od")
+def fetch_od(
     year: Annotated[
         int,
         Option(
@@ -210,11 +210,11 @@ def prepare(
 
     \b
     Examples:
-        mta-od-data prepare
-        mta-od-data prepare --year 2024
-        mta-od-data prepare --force-stations
-        mta-od-data prepare --stations-only
-        mta-od-data prepare --ridership-decimals 2
+        mta-od-data fetch od
+        mta-od-data fetch od --year 2024
+        mta-od-data fetch od --force-stations
+        mta-od-data fetch od --stations-only
+        mta-od-data fetch od --ridership-decimals 2
     """
     DATA.mkdir(exist_ok=True)
     force_stations = force_stations or stations_only

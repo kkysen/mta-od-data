@@ -1,5 +1,5 @@
 //! Each route's stops' physical platforms, from OpenStreetMap
-//! (`platforms.csv`, `mta-od-data fetch-platforms`'s),
+//! (`platforms.csv`, `mta-od-data build platforms`'s),
 //! and which are stacked one right over another (`stacked_platforms.csv`, beside it).
 
 use std::collections::HashMap;

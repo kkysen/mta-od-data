@@ -239,8 +239,8 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
     return extract
 
 
-@app.command()
-def fetch_platforms(
+@app.command("platforms")
+def build_platforms(
     out: Annotated[
         Path, Option(help="The platform of each route's stops")
     ] = DEFAULT_OUT,

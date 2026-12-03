@@ -345,7 +345,7 @@ def regional_flow(
             print(
                 f"error: station complex {missing_id} not found in "
                 f"{complexes_path}; refetch station reference data with "
-                "`mta-od-data prepare --force-stations`",
+                "`mta-od-data fetch od --force-stations`",
                 file=sys.stderr,
             )
             raise SystemExit(1)
