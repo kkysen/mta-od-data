@@ -45,6 +45,9 @@ Run `uv run mta-od-data --help`, or any subcommand's `--help`, for every option.
   which is needed because a complex can merge multiple physical stations
   (e.g. Times Sq-42 St/Port Authority Bus Terminal)
   whose combined centroid can sit well away from any actual platform.
+  And every subway entrance (resource `i9wp-a4ja`)
+  and every elevator and escalator (resource `94fv-bak7`),
+  which `build station-access` reads.
 
 ### The prepared Parquet, as a release asset
 
@@ -125,6 +128,10 @@ from the MTA's and OpenStreetMap's data:
 `build platforms` each route's stops' OSM platforms (`platforms.csv` and the areas beside it),
 `build station-access` each entrance's time to the platforms (`station_access.csv` and `platform_edges.csv`),
 and `build mbta-fixture` the small MBTA GTFS fixture `raptor`'s tests read.
+Each reads only pinned inputs:
+Geofabrik's extract of one date, the pinned GTFS versions,
+and the data.ny.gov CSVs checked in to `data/`,
+so they build the same files on every checkout until those are moved.
 [`tests/test_built_files.py`](tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
 
 ```sh

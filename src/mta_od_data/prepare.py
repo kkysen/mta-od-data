@@ -37,6 +37,12 @@ DEFAULT_STATIONS_CSV = DATA / "stations.csv"
 COMPLEXES_URL = "https://data.ny.gov/resource/5f5g-n3cz.csv?$limit=1000"
 # Per-station coordinates; see `Station.load_individual`.
 STATIONS_URL = "https://data.ny.gov/resource/39hk-dx4f.csv?$limit=1000"
+# Every subway entrance, and every elevator and escalator,
+# that `build station-access` reads.
+DEFAULT_ENTRANCES_CSV = DATA / "entrances.csv"
+DEFAULT_LIFTS_CSV = DATA / "lifts.csv"
+ENTRANCES_URL = "https://data.ny.gov/resource/i9wp-a4ja.csv?$limit=10000"
+LIFTS_URL = "https://data.ny.gov/resource/94fv-bak7.csv?$limit=10000"
 
 # Every one of these is functionally determined by the complex ID next to it
 # (verified over all 121M rows: one distinct value per ID), so they're the
@@ -204,6 +210,8 @@ def fetch_od(
 ) -> None:
     """Fetch station reference data and convert a year's MTA OD CSV to Parquet.
 
+    The station reference data is the complexes and stations,
+    and the entrances and elevators and escalators `build station-access` reads.
     Downloads the year's extract from data.ny.gov when `data/` lacks it.
     To pick up months released since, delete `data/mta_od_<year>.csv`
     and run again with --force.
@@ -220,6 +228,8 @@ def fetch_od(
     force_stations = force_stations or stations_only
     fetch_csv(COMPLEXES_URL, complexes_out, force=force_stations)
     fetch_csv(STATIONS_URL, stations_out, force=force_stations)
+    fetch_csv(ENTRANCES_URL, DEFAULT_ENTRANCES_CSV, force=force_stations)
+    fetch_csv(LIFTS_URL, DEFAULT_LIFTS_CSV, force=force_stations)
     if stations_only:
         return
     convert_od_to_parquet(

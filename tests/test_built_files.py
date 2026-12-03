@@ -7,8 +7,9 @@ the failure says which command to run to review and commit the difference.
 Each fetches the inputs it reads when they're missing
 (Geofabrik's ~500MB New York extract, the GTFS feeds, data.ny.gov, the MBTA's feed),
 so they're marked `e2e`, like the reports, and skipped by `SKIP=pytest-e2e`.
-`build station-access` reads data.ny.gov and OSM as they are now,
-so this also fails when the MTA or OSM change what it reads, until it's rebuilt.
+Every input is pinned:
+the extract, the feeds' versions, and data.ny.gov's CSVs checked in to `data/`,
+so this fails only when a command or one of those inputs changes, until it's rebuilt.
 """
 
 from pathlib import Path

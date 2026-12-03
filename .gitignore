@@ -22,6 +22,10 @@ data/*
 # so checked in rather than refetched from `data.ny.gov` by `mta-od-data prepare`.
 !data/complexes.csv
 !data/stations.csv
+# What `build station-access` reads from `data.ny.gov` (~900K),
+# so checked in, so that every checkout builds the same `station_access.csv`.
+!data/entrances.csv
+!data/lifts.csv
 # Reviewed on each rebuild by `mta-od-data access`, so checked in:
 # what the MTA or OSM change doesn't change routing until then.
 !data/station_access.csv

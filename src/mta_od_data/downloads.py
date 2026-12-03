@@ -18,9 +18,13 @@ from mta_od_data.gtfs import load_versions as load_version_ids
 from mta_od_data.prepare import (
     COMPLEXES_URL,
     DEFAULT_COMPLEXES_CSV,
+    DEFAULT_ENTRANCES_CSV,
+    DEFAULT_LIFTS_CSV,
     DEFAULT_PARQUET,
     DEFAULT_STATIONS_CSV,
     DEFAULT_YEAR,
+    ENTRANCES_URL,
+    LIFTS_URL,
     STATIONS_URL,
     convert_od_to_parquet,
     fetch_csv,
@@ -67,6 +71,16 @@ def complexes_csv() -> Path:
 def stations_csv() -> Path:
     """The station reference CSV, fetched from data.ny.gov if it's missing."""
     return fetch_reference(STATIONS_URL, DEFAULT_STATIONS_CSV)
+
+
+def entrances_csv() -> Path:
+    """Every subway entrance, fetched from data.ny.gov if it's missing."""
+    return fetch_reference(ENTRANCES_URL, DEFAULT_ENTRANCES_CSV)
+
+
+def lifts_csv() -> Path:
+    """Every elevator and escalator, fetched from data.ny.gov if it's missing."""
+    return fetch_reference(LIFTS_URL, DEFAULT_LIFTS_CSV)
 
 
 def fetch_reference(url: str, path: Path) -> Path:

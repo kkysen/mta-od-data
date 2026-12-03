@@ -14,6 +14,7 @@ so these are only to fetch ahead, or to refresh.
 ### `fetch od`
 
 Fetches the station reference CSVs
+(the complexes, the stations, and the entrances and elevators and escalators `build station-access` reads)
 and converts a year's OD CSV into Parquet (`data/mta_od_<year>.parquet`)
 for fast repeated querying.
 `--year` picks the year (default 2025, 2021 on),
@@ -101,6 +102,11 @@ the climb from the MTA's [entrances](https://data.ny.gov/d/i9wp-a4ja)
 and the heights of its [elevators and escalators](https://data.ny.gov/d/94fv-bak7),
 depths published elsewhere where those are blank,
 and the levels OSM puts platforms on.
+It reads only pinned inputs,
+so it builds the same files on every checkout:
+the entrances and the elevators and escalators checked in as `data/entrances.csv` and `data/lifts.csv`
+(refetched by `fetch od --stations-only`),
+and OSM's platforms from Geofabrik's pinned extract, as `build platforms` does.
 
 ```sh
 uv run mta-od-data build station-access

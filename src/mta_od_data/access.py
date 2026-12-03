@@ -37,10 +37,13 @@ and since walking along the platform too.
 
 OSM's platforms are read from Geofabrik's New York extract
 (`platforms.DEFAULT_EXTRACT`),
-each station's as `platforms.csv` matches them to its stops.
+each station's as `platforms.csv` matches them to its stops,
+and their levels from it too (`platform_levels`),
+and the MTA's entrances and elevators and escalators
+from their copies checked in to `data/`,
+so every input is pinned.
 """
 
-import json
 import re
 from collections import Counter, defaultdict
 from csv import DictReader, DictWriter
@@ -50,13 +53,13 @@ from itertools import pairwise
 from math import atan2, cos, hypot, isnan, nan, pi, radians
 from pathlib import Path
 from statistics import median
-from typing import Annotated, Any
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from typing import Annotated
 
 import numpy as np
 import osmium
-from osmium.osm import Node, Way
+from osmium import FileProcessor
+from osmium.filter import IdFilter, KeyFilter
+from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
 from shapely import (
     LineString,
     MultiPolygon,
@@ -69,24 +72,21 @@ from shapely.ops import nearest_points, substring
 from typer import Option, Typer
 
 from mta_od_data import DATA
-from mta_od_data.analyze.common import CACHE
+from mta_od_data.downloads import entrances_csv as fetch_entrances
+from mta_od_data.downloads import lifts_csv as fetch_lifts
 from mta_od_data.downloads import stations_csv as fetch_stations
 from mta_od_data.platforms import DEFAULT_EXTRACT, Relations, fetch_extract
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
-from mta_od_data.prepare import DEFAULT_STATIONS_CSV
+from mta_od_data.prepare import (
+    DEFAULT_ENTRANCES_CSV,
+    DEFAULT_LIFTS_CSV,
+    DEFAULT_STATIONS_CSV,
+)
 
 app = Typer()
 
-DIR = CACHE / "access"
-# The MTA's open data: every subway entrance, and every elevator and escalator.
-ENTRANCES_URL = "https://data.ny.gov/resource/i9wp-a4ja.csv?$limit=10000"
-LIFTS_URL = "https://data.ny.gov/resource/94fv-bak7.csv?$limit=10000"
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-# Subway platforms and their levels, over the city.
-OVERPASS_QUERY = """[out:json][timeout:120];
-(nwr["railway"="platform"](40.49,-74.27,40.92,-73.68);
- nwr["public_transport"="platform"]["subway"="yes"](40.49,-74.27,40.92,-73.68););
-out tags center;"""
+# The city, as `(south, west, north, east)`, for the platforms whose levels are read.
+CITY = (40.49, -74.27, 40.92, -73.68)
 
 # What routing reads: committed,
 # so that what the MTA or OSM change doesn't change routing
@@ -208,16 +208,6 @@ STRUCTURE_FT = {
 }
 
 
-def _download(url: str, dest: Path, data: dict[str, str] | None = None) -> Path:
-    if not dest.exists():
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        body = urlencode(data).encode() if data else None
-        request = Request(url, data=body, headers={"User-Agent": "mta-od-data"})
-        with urlopen(request, timeout=180) as response:
-            dest.write_bytes(response.read())
-    return dest
-
-
 def _rows(path: Path) -> list[dict[str, str]]:
     with path.open(newline="") as f:
         return list(DictReader(f))
@@ -294,18 +284,86 @@ def lift_depths(lifts: list[dict[str, str]]) -> dict[str, LiftDepths]:
     }
 
 
-def osm_levels(stations: list[dict[str, str]], osm: dict[str, Any]) -> list[float]:
-    """The level of the platform OSM puts nearest each station, within 150 m."""
+def _is_platform(tags: TagList) -> bool:
+    return tags.get("railway") == "platform" or (
+        tags.get("public_transport") == "platform" and tags.get("subway") == "yes"
+    )
+
+
+def platform_levels(extract: Path = DEFAULT_EXTRACT) -> list[tuple[float, float, str]]:
+    """Every platform OSM gives a `level`, in the city:
+    its middle's `(lat, lon)`, and its `level` tag.
+
+    A platform is tagged `railway=platform`,
+    or `public_transport=platform` and `subway=yes`;
+    it's a node, a way, or a multipolygon relation of ways,
+    in the city if any of its nodes is,
+    and its middle is that of the box around its nodes,
+    as the Overpass API's `out center` puts it.
+    The extract is read three times, by `osmium`'s filters,
+    for the platforms, then their relations' ways' nodes, then the nodes' locations.
+    """
+    south, west, north, east = CITY
+    found: list[tuple[list[int], str]] = []
+    relations: list[tuple[list[int], list[int], str]] = []
+    for o in FileProcessor(extract, NODE | WAY | RELATION).with_filter(
+        KeyFilter("level")
+    ):
+        if not _is_platform(o.tags):
+            continue
+        level = o.tags["level"]
+        if isinstance(o, Node):
+            found.append(([o.id], level))
+        elif isinstance(o, Way):
+            found.append(([n.ref for n in o.nodes], level))
+        elif isinstance(o, Relation):
+            ways = [m.ref for m in o.members if m.type == "w"]
+            nodes = [m.ref for m in o.members if m.type == "n"]
+            relations.append((ways, nodes, level))
+    member_ways = {
+        w.id: [n.ref for n in w.nodes]
+        for w in FileProcessor(extract, WAY).with_filter(
+            IdFilter({w for ways, _, _ in relations for w in ways})
+        )
+        if isinstance(w, Way)
+    }
+    found += [
+        ([n for w in ways for n in member_ways.get(w, [])] + nodes, level)
+        for ways, nodes, level in relations
+    ]
+    at = {
+        n.id: (n.location.lat, n.location.lon)
+        for n in FileProcessor(extract, NODE).with_filter(
+            IdFilter({n for nodes, _ in found for n in nodes})
+        )
+        if isinstance(n, Node)
+    }
+    out = []
+    for nodes, level in found:
+        points = [at[n] for n in nodes if n in at]
+        if points and any(
+            south <= lat <= north and west <= lon <= east for lat, lon in points
+        ):
+            lats = [lat for lat, _ in points]
+            lons = [lon for _, lon in points]
+            out.append(
+                ((min(lats) + max(lats)) / 2, (min(lons) + max(lons)) / 2, level)
+            )
+    return out
+
+
+def osm_levels(
+    stations: list[dict[str, str]], osm: list[tuple[float, float, str]]
+) -> list[float]:
+    """The level of the platform OSM puts nearest each station, within 150 m,
+    of `platform_levels`."""
     platforms = []
-    for element in osm["elements"]:
-        tags = element.get("tags", {})
-        center = element.get("center", element)
-        if "level" in tags and "lat" in center:
-            try:
-                level = float(tags["level"].split(";")[0])
-            except ValueError:
-                continue
-            platforms.append((center["lat"], center["lon"], level))
+    for lat, lon, tag in osm:
+        try:
+            level = float(tag.split(";")[0])
+        except ValueError:
+            continue
+        platforms.append((lat, lon, level))
 
     def nearest(lat: float, lon: float) -> float:
         best = (150.0, nan)
@@ -819,7 +877,9 @@ class Depth:
 
 
 def depths(
-    stations: list[dict[str, str]], lifts: dict[str, LiftDepths], osm: dict[str, Any]
+    stations: list[dict[str, str]],
+    lifts: dict[str, LiftDepths],
+    osm: list[tuple[float, float, str]],
 ) -> dict[str, Depth]:
     """Each station's `Depth`, by GTFS stop ID."""
     levels = osm_levels(stations, osm)
@@ -857,20 +917,18 @@ def depths(
 
 
 def build(
-    stations_csv: Path = DEFAULT_STATIONS_CSV, extract: Path = DEFAULT_EXTRACT
+    stations_csv: Path = DEFAULT_STATIONS_CSV,
+    entrances_csv: Path = DEFAULT_ENTRANCES_CSV,
+    lifts_csv: Path = DEFAULT_LIFTS_CSV,
+    extract: Path = DEFAULT_EXTRACT,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     """Every entrance's time between the street and its station's platforms,
     without the walk along them,
     and the length of the edge of each platform each stop's trains stop at,
     by direction."""
-    entrances = _rows(_download(ENTRANCES_URL, DIR / "entrances.csv"))
-    lifts = lift_depths(_rows(_download(LIFTS_URL, DIR / "lifts.csv")))
-    osm = json.loads(
-        _download(
-            OVERPASS_URL, DIR / "platforms.json", {"data": OVERPASS_QUERY}
-        ).read_text()
-    )
-    by_id = depths(_rows(stations_csv), lifts, osm)
+    entrances = _rows(entrances_csv)
+    lifts = lift_depths(_rows(lifts_csv))
+    by_id = depths(_rows(stations_csv), lifts, platform_levels(extract))
     lengths = osm_lengths(extract, stations=stations_csv)
 
     def row(gtfs_id: str, lat: float, lon: float, kind: str) -> dict[str, object]:
@@ -992,9 +1050,12 @@ def build_station_access(
     """
     Rebuild each station entrance's time to the platforms, `data/station_access.csv`,
     and each stop's platform edge's length, `data/platform_edges.csv`,
-    from the MTA's and OSM's data now, to review and commit.
+    from the MTA's data checked in to `data/` and OSM's pinned extract,
+    to review and commit.
     """
-    rows, edges = build(fetch_stations(), fetch_extract())
+    rows, edges = build(
+        fetch_stations(), fetch_entrances(), fetch_lifts(), fetch_extract()
+    )
     for path, columns, table in [
         (out, COLUMNS, rows),
         (edges_out, EDGE_COLUMNS, edges),

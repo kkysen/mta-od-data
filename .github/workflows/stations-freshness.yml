@@ -4,6 +4,9 @@ name: Station data freshness
 # when the MTA edits a station upstream. Refetch them on a schedule
 # and open a PR with the fresh data, rather than failing every PR's
 # CI on an unrelated upstream edit (or on `data.ny.gov` being down).
+# They include the entrances and the elevators and escalators
+# that `build station-access` reads, so a change to those
+# fails `tests/test_built_files.py` until `station_access.csv` is rebuilt in the PR.
 on:
   schedule:
     # Mondays at 12:00 UTC.
