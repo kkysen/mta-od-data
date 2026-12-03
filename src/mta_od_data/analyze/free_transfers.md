@@ -11,10 +11,10 @@ Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/a
 | Measure | Value |
 | --- | ---: |
 | Riders on an average weekday | 4,054,989 |
-| Riders making a free transfer out of the system | (6.4%) 260,584 |
-| Rider time saved a day (h:mm) | 10,592:26 |
-| By riders making a free transfer | 7,109:19 |
-| By the rest, splitting differently (not attributed) | 3,483:08 |
+| Riders making a free transfer out of the system | (6.4%) 260,591 |
+| Rider time saved a day (h:mm) | 10,592:40 |
+| By riders making a free transfer | 7,109:24 |
+| By the rest, splitting differently (not attributed) | 3,483:16 |
 | Time saved per rider making one | 1:38 |
 
 ## The 50 transfers saving the most
@@ -29,7 +29,7 @@ Each way's riders are in the order the transfer names its complexes.
 | 4 | Hunts Point Av (6) ↔ Simpson St (2,5) | 8:01 | 2,923 | 1,365 / 1,558 | 410:44 | 8:26 |
 | 5 | Hoyt-Schermerhorn Sts (A,C,G) ↔ Hoyt St (2,3) | 3:55 | 7,715 | 4,596 / 3,119 | 375:12 | 2:55 |
 | 6 | Whitlock Av (6) ↔ Freeman St (2,5) | 9:32 | 1,459 | 810 / 648 | 326:15 | 13:25 |
-| 7 | 59 St-Columbus Circle (1,A,B,C,D) ↔ 57 St-7 Av (N,Q,R,W) | 5:50 | 10,857 | 5,448 / 5,409 | 294:26 | 1:38 |
+| 7 | 59 St-Columbus Circle (1,A,B,C,D) ↔ 57 St-7 Av (N,Q,R,W) | 5:50 | 10,856 | 5,447 / 5,409 | 294:24 | 1:38 |
 | 8 | 50 St (C,E) ↔ 50 St (1) | 3:12 | 11,490 | 7,081 / 4,409 | 221:16 | 1:09 |
 | 9 | Chambers St/WTC/Park Pl/Cortlandt St (2,3,A,C,E,R,W) ↔ Fulton St (2,3,4,5,A,C,J,Z) | 2:11 | 9,503 | 4,228 / 5,275 | 216:40 | 1:22 |
 | 10 | 7 Av (B,D,E) ↔ 57 St-7 Av (N,Q,R,W) | 3:34 | 10,580 | 5,619 / 4,961 | 215:26 | 1:13 |

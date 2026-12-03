@@ -137,6 +137,7 @@ Maps each route's consecutive stops, in every feed version,
 to the OpenStreetMap platforms its trains stop at
 (© OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright)),
 read from [Geofabrik's New York extract](https://download.geofabrik.de/north-america/us/new-york.html)
+of the 1st of a month, pinned by name and checksum in `platforms.py`
 (fetched to `data/osm/` if missing, ~500MB),
 writing the checked-in [`platforms.csv`](src/mta_od_data/ridership/platforms.csv)
 that `ridership --by platform` reads.

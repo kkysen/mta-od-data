@@ -11,10 +11,10 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 | Measure | Value |
 | --- | ---: |
 | Riders on an average weekday | 4,181,290 |
-| Riders making a free transfer out of the system | (6.3%) 264,359 |
-| Rider time saved a day (h:mm) | 10,816:14 |
-| By riders making a free transfer | 7,297:41 |
-| By the rest, splitting differently (not attributed) | 3,518:33 |
+| Riders making a free transfer out of the system | (6.3%) 264,367 |
+| Rider time saved a day (h:mm) | 10,816:30 |
+| By riders making a free transfer | 7,297:42 |
+| By the rest, splitting differently (not attributed) | 3,518:48 |
 | Time saved per rider making one | 1:39 |
 
 ## The 50 transfers saving the most
@@ -29,7 +29,7 @@ Each way's riders are in the order the transfer names its complexes.
 | 4 | Hunts Point Av (6) ↔ Simpson St (2,5) | 8:01 | 3,101 | 1,416 / 1,685 | 424:00 | 8:12 |
 | 5 | Hoyt-Schermerhorn Sts (A,C,G) ↔ Hoyt St (2,3) | 3:55 | 8,105 | 4,779 / 3,326 | 385:09 | 2:51 |
 | 6 | Whitlock Av (6) ↔ Freeman St (2,5) | 9:32 | 1,537 | 857 / 680 | 353:11 | 13:47 |
-| 7 | 59 St-Columbus Circle (1,A,B,C,D) ↔ 57 St-7 Av (N,Q,R,W) | 5:50 | 11,082 | 5,544 / 5,538 | 298:18 | 1:37 |
+| 7 | 59 St-Columbus Circle (1,A,B,C,D) ↔ 57 St-7 Av (N,Q,R,W) | 5:50 | 11,082 | 5,543 / 5,538 | 298:16 | 1:37 |
 | 8 | 50 St (C,E) ↔ 50 St (1) | 3:12 | 11,725 | 7,272 / 4,454 | 227:51 | 1:10 |
 | 9 | Chambers St/WTC/Park Pl/Cortlandt St (2,3,A,C,E,R,W) ↔ Fulton St (2,3,4,5,A,C,J,Z) | 2:11 | 9,561 | 4,332 / 5,229 | 217:42 | 1:22 |
 | 10 | 116 St (B,C) ↔ 116 St (2,3) | 7:46 | 2,052 | 906 / 1,147 | 203:03 | 5:56 |
@@ -69,7 +69,7 @@ Each way's riders are in the order the transfer names its complexes.
 | 44 | Parsons Blvd (F) ↔ Jamaica Center-Parsons/Archer (E,J,Z) | 9:43 | 752 | 402 / 349 | 46:05 | 3:41 |
 | 45 | Tremont Av (B,D) ↔ Burnside Av (4) | 7:05 | 817 | 517 / 300 | 44:07 | 3:14 |
 | 46 | City Hall (R,W) ↔ Chambers St/WTC/Park Pl/Cortlandt St (2,3,A,C,E,R,W) | 3:11 | 2,273 | 1,456 / 817 | 42:42 | 1:08 |
-| 47 | 57 St (M) ↔ 59 St-Columbus Circle (1,A,B,C,D) | 8:49 | 2,720 | 1,781 / 939 | 40:50 | 0:54 |
+| 47 | 57 St (M) ↔ 59 St-Columbus Circle (1,A,B,C,D) | 8:49 | 2,719 | 1,781 / 938 | 40:49 | 0:54 |
 | 48 | Nostrand Av (A,C) ↔ Franklin Av (C,S) | 6:54 | 1,102 | 428 / 674 | 39:59 | 2:11 |
 | 49 | Sutphin Blvd (F) ↔ Sutphin Blvd-Archer Av-JFK Airport (E,J,Z) | 8:34 | 1,177 | 584 / 593 | 38:09 | 1:57 |
 | 50 | 103 St (B,C) ↔ 103 St (1) | 10:23 | 649 | 258 / 390 | 37:48 | 3:30 |

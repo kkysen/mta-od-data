@@ -43,6 +43,7 @@ import csv
 from collections import Counter, defaultdict
 from contextlib import suppress
 from dataclasses import dataclass
+from hashlib import sha256
 from itertools import pairwise
 from math import cos, hypot, radians
 from pathlib import Path
@@ -63,8 +64,12 @@ from mta_od_data.ridership.service import Feed, load_feed
 
 app = Typer()
 
-EXTRACT_URL = "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf"
-DEFAULT_EXTRACT = DATA / "osm" / "new-york-latest.osm.pbf"
+# Geofabrik's New York extract of the 1st of a month, which it keeps a few months,
+# pinned so every checkout builds from the same map; a newer one moves both lines.
+EXTRACT = "new-york-261101.osm.pbf"
+EXTRACT_SHA256 = "08e1f52bbb7c2c349bbfc8c5afad0e45092139be71ba6103473ce30d7127582c"
+EXTRACT_URL = f"https://download.geofabrik.de/north-america/us/new-york/{EXTRACT}"
+DEFAULT_EXTRACT = DATA / "osm" / EXTRACT
 DEFAULT_OUT = Path(__file__).parent / "ridership" / "platforms.csv"
 DEFAULT_AREAS_OUT = Path(__file__).parent / "ridership" / "platform_areas.csv"
 # Beside `platforms.csv`, where RAPTOR looks for it.
@@ -214,13 +219,22 @@ def stop_coords(feed_zip: Path) -> dict[str, tuple[float, float]]:
 
 
 def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
-    """Geofabrik's New York extract, fetched if missing."""
+    """Geofabrik's pinned New York extract, fetched if missing."""
     if not extract.exists():
         extract.parent.mkdir(parents=True, exist_ok=True)
         print(f"fetching {EXTRACT_URL}")
-        # Beside it and renamed into place, so an interrupted fetch leaves no extract.
+        # Beside it and renamed into place, so an interrupted fetch leaves no extract,
+        # and only once its checksum is the pinned one.
         part = extract.with_name(f"{extract.name}.part")
         urlretrieve(EXTRACT_URL, part)
+        digest = sha256()
+        with part.open("rb") as f:
+            while chunk := f.read(1 << 20):
+                digest.update(chunk)
+        if digest.hexdigest() != EXTRACT_SHA256:
+            raise SystemExit(
+                f"{part}: sha256 {digest.hexdigest()}, not the pinned {EXTRACT_SHA256}"
+            )
         part.replace(extract)
     return extract
 
