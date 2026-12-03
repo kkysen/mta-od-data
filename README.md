@@ -159,8 +159,9 @@ It routes the reports' dates first if they haven't been on what routing reads no
 uv run mta-od-data ridership --by line
 ```
 
-Details: [the reports and how to read them](raptor/README.md#the-reports-in-srcmta_od_dataridership),
-e.g. [`by_line.md`](src/mta_od_data/ridership/by_line.md).
+Details: [the reports and how to read them](raptor/README.md#the-reports-in-srcmta_od_dataridership).
+
+Example report: [`by_line.md`](src/mta_od_data/ridership/by_line.md).
 
 ## `raptor`
 
@@ -188,8 +189,9 @@ what share end a short walk from the other trunk anyway?
 uv run mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-routes B,D,N,Q --trunk-b N,Q,R
 ```
 
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#one-seat-rides),
-e.g. [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md).
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#one-seat-rides).
+
+Example report: [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md).
 
 ## `analyze regional-flow`
 
@@ -200,8 +202,9 @@ what share of riders enter it, leave it, stay within it, or never touch it?
 uv run mta-od-data analyze regional-flow --region cbd
 ```
 
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#regional-flow),
-e.g. [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md).
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#regional-flow).
+
+Example report: [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md).
 
 ## `analyze deinterlining`
 
@@ -214,8 +217,9 @@ selected by `--category`.
 uv run mta-od-data analyze deinterlining --category Nostrand
 ```
 
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#deinterlining),
-e.g. [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md).
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#deinterlining).
+
+Example report: [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md).
 
 ## `analyze free-transfers`
 
@@ -229,8 +233,9 @@ uv run mta-od-data analyze free-transfers
 
 Both routings are built first if they haven't been on what routing reads now.
 
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#free-transfers),
-e.g. [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md).
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#free-transfers).
+
+Example report: [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md).
 
 ## `analyze wait-times`
 
@@ -244,8 +249,9 @@ uv run mta-od-data analyze wait-times
 
 The routing is built first if it hasn't been on what routing reads now.
 
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#wait-times),
-e.g. [`wait_times.md`](src/mta_od_data/analyze/wait_times.md).
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#wait-times).
+
+Example report: [`wait_times.md`](src/mta_od_data/analyze/wait_times.md).
 
 ## Tests
 
