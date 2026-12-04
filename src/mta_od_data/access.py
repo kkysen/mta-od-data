@@ -58,7 +58,7 @@ from typing import Annotated
 import numpy as np
 import osmium
 from osmium import FileProcessor
-from osmium.filter import IdFilter, KeyFilter
+from osmium.filter import IdFilter, KeyFilter, TagFilter
 from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
 from shapely import (
     LineString,
@@ -668,7 +668,8 @@ def osm_lengths(
     as locals and expresses at an island between them,
     or the platform's longest edge where no relation's stop is on either.
 
-    The extract is read twice, for the ways' nodes and then their locations,
+    The extract is read twice: for the tracks, platforms, and route relations,
+    picked out by `osmium`'s filters, and then for their nodes' locations,
     not with every node's location at hand, which takes over a gigabyte.
     """
     # `lidar` reads this module's table.
@@ -680,7 +681,11 @@ def osm_lengths(
         for s in _rows(stations)
     }
     outlined = _PlatformWays()
-    outlined.apply_file(str(extract))
+    ways = TagFilter(*(("railway", r) for r in ("platform", *TRACKS)))
+    ways.enable_for(WAY)
+    relations = TagFilter(("route", "subway"))
+    relations.enable_for(RELATION)
+    outlined.apply_file(str(extract), filters=[ways, relations])
     pieces = {
         w: outlined.pieces(w)
         for w in {r["platform"] for r in rows}
