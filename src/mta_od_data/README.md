@@ -22,11 +22,32 @@ and the CSV is downloaded to `data/mta_od_<year>.csv` when missing;
 `--out` moves the Parquet.
 `--stations-only` refetches just the station reference data.
 To skip the conversion, download its output instead
-([the release asset](../../README.md#the-prepared-parquet-as-a-release-asset)).
+([the release asset](#the-prepared-parquet-as-a-release-asset)).
 
 ```sh
 uv run mta-od-data fetch od
 ```
+
+What it reads:
+
+- **OD ridership**: MTA's "Subway Origin-Destination Ridership Estimate" extract
+  (not committed here, see [`.gitignore`](../../.gitignore): it's a 27GB CSV).
+  Each row is an (origin station complex, destination station complex, date, hour)
+  with an estimated rider count.
+  `fetch od` downloads it from data.ny.gov to `data/mta_od_<year>.csv` when missing
+  (2025 vintage used here; there's a separate dataset per year, 2021 on),
+  or skip it and download the Parquet `fetch od` builds from it (below).
+- **Station reference data**: fetched automatically from data.ny.gov by `fetch od`.
+  The "Subway Stations and Complexes" dataset
+  (resource `5f5g-n3cz`, one row per station complex:
+  borough, routes served, lat/long),
+  plus the per-physical-station dataset (resource `39hk-dx4f`),
+  which is needed because a complex can merge multiple physical stations
+  (e.g. Times Sq-42 St/Port Authority Bus Terminal)
+  whose combined centroid can sit well away from any actual platform.
+  And every subway entrance (resource `i9wp-a4ja`)
+  and every elevator and escalator (resource `94fv-bak7`),
+  which `build station-access` reads.
 
 The Parquet comes out considerably smaller than the extract it's built from
 (1.5GB to 358MB for 2025), losslessly:
@@ -43,6 +64,38 @@ The Parquet comes out considerably smaller than the extract it's built from
   and packed as an integer rather than as a `DOUBLE` that never compresses.
 - Rows are sorted by origin/destination pair,
   which runs the ID columns into long constant stretches: ~190MB by itself.
+
+#### The prepared Parquet, as a release asset
+
+`data/mta_od_2025.parquet` is too big to commit (358MB for the 2025 extract),
+but small enough to download in seconds, so it lives as an asset on the `od-data` GitHub release.
+Any command reading it downloads it when it's missing,
+in CI too, where `pytest` runs every report, routing included, and skips none.
+Anyone (including a fresh clone) can get it without rebuilding from the 27GB CSV:
+
+```sh
+gh release download od-data --pattern mta_od_2025.parquet --dir data
+```
+
+Publish (or replace) it from a machine that has run `fetch od`:
+
+```sh
+# first time only
+gh release create od-data --title 'OD dataset' \
+    --notes 'Parquet built by `mta-od-data fetch od` from the 2025 extract.'
+
+gh release upload od-data data/mta_od_2025.parquet --clobber
+```
+
+Other years' extracts are assets beside it, each built to its own Parquet,
+e.g. 2026's (January to August, 242MB, from a 16GB CSV):
+
+```sh
+uv run mta-od-data fetch od --year 2026
+gh release upload od-data data/mta_od_2026.parquet --clobber
+
+gh release download od-data --pattern mta_od_2026.parquet --dir data
+```
 
 ### `fetch gtfs`
 
