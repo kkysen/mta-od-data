@@ -15,29 +15,29 @@ and [the snapshot tests](#tests) keep them from drifting.
 
 ## Results
 
-### Ridership, from the routed paths
+### Ridership
 
 Average weekday riders by where they actually ride, with fare evaders added back,
 over August to December 2025,
 from [`ridership`](#ridership), with how to read them in
 [`raptor/README.md`](raptor/README.md#the-reports-in-srcmta_od_dataridership).
-Each also has a copy for September 2025 alone, which the commit hooks check.
+Each also has a version over September 2025 alone, which the commit hooks check on every commit.
 
-| Report | Riders by | Sep 2025 |
+| Report | Riders by | September 2025 only |
 | --- | --- | --- |
-| [`by_complex.md`](src/mta_od_data/ridership/by_complex.md) | station complex | [copy](src/mta_od_data/ridership/2025-09/by_complex.md) |
-| [`by_station.md`](src/mta_od_data/ridership/by_station.md) | station | [copy](src/mta_od_data/ridership/2025-09/by_station.md) |
-| [`by_station_direction.md`](src/mta_od_data/ridership/by_station_direction.md) | station and direction | [copy](src/mta_od_data/ridership/2025-09/by_station_direction.md) |
-| [`by_platform.md`](src/mta_od_data/ridership/by_platform.md) | platform, and per m² of it | [copy](src/mta_od_data/ridership/2025-09/by_platform.md) |
-| [`by_route.md`](src/mta_od_data/ridership/by_route.md) | route, and per km | [copy](src/mta_od_data/ridership/2025-09/by_route.md) |
-| [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [copy](src/mta_od_data/ridership/2025-09/by_line.md) |
-| [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [copy](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
-| [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [copy](src/mta_od_data/ridership/2025-09/by_trip.md) |
+| [`by_complex.md`](src/mta_od_data/ridership/by_complex.md) | station complex | [Sep 2025](src/mta_od_data/ridership/2025-09/by_complex.md) |
+| [`by_station.md`](src/mta_od_data/ridership/by_station.md) | station | [Sep 2025](src/mta_od_data/ridership/2025-09/by_station.md) |
+| [`by_station_direction.md`](src/mta_od_data/ridership/by_station_direction.md) | station and direction | [Sep 2025](src/mta_od_data/ridership/2025-09/by_station_direction.md) |
+| [`by_platform.md`](src/mta_od_data/ridership/by_platform.md) | platform, and per m² of it | [Sep 2025](src/mta_od_data/ridership/2025-09/by_platform.md) |
+| [`by_route.md`](src/mta_od_data/ridership/by_route.md) | route, and per km | [Sep 2025](src/mta_od_data/ridership/2025-09/by_route.md) |
+| [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |
+| [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
+| [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
 
 ### Analyses
 
 From [`analyze`](#analyze), detailed in [`analyze/README.md`](src/mta_od_data/analyze/README.md).
-The last two route, and have a September 2025 copy too.
+The last two route, and have a version over September 2025 alone too.
 
 | Report | Question |
 | --- | --- |
@@ -254,7 +254,7 @@ so `SKIP=pytest-e2e git commit` runs only the cheap tests.
 
 The reports that route, `ridership`'s, `free-transfers`', and `wait-times`',
 are checked on each commit for September 2025 alone (`--month 2025-09`),
-from copies of them in a `2025-09/` folder beside each:
+from versions of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
 Their full reports are checked by `pytest-full` (`-m full`) before each push instead,
 which `pre-commit install` sets up beside the commit hooks.
