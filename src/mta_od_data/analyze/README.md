@@ -1,8 +1,10 @@
 # `mta-od-data analyze`: OD analyses
 
-These read only the OD Parquet (`data/mta_od_2025.parquet`),
-built by `mta-od-data fetch od` or downloaded when it's missing,
-so they run without any routing.
+These read the OD Parquet (`data/mta_od_2025.parquet`),
+built by `mta-od-data fetch od` or downloaded when it's missing.
+Most read only that, so they run without any routing;
+`free-transfers` and `wait-times` read the routed paths too,
+and route first if they haven't been on what routing reads now.
 Each takes `--csv-out` for row-level detail and `--markdown-out` for a report,
 and every committed report here has its own `Produced by` line with its exact invocation.
 Run any subcommand's `--help` for every option.
