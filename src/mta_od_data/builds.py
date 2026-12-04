@@ -4,7 +4,9 @@ so no command has to be run first, and none reads a stale earlier one's output.
 - Downloads, and the OD Parquet, are fetched or built when missing, and kept in `data/`
   (`downloads`, `platforms.fetch_extract`, `scale_od.fetch_spreadsheet`).
 - What's derived from them is keyed on everything it's built from:
-  the streets cut for walking (`streets`), `scale-od`'s factors (`od_factors`),
+  the streets cut for walking (`streets`),
+  the subway cut for the platforms (`platforms.subway_map`),
+  `scale-od`'s factors (`od_factors`),
   and a routing run (`routed`).
 - What a `build` command writes, built again into the cache
   for the tests to check the checked-in files against (`built_platforms` and the rest),

@@ -37,6 +37,7 @@ and since walking along the platform too.
 
 OSM's platforms are read from Geofabrik's New York extract
 (`platforms.DEFAULT_EXTRACT`),
+through the subway cut from it (`platforms.subway_map`),
 each station's as `platforms.csv` matches them to its stops,
 and their levels from it too (`platform_levels`),
 and the MTA's entrances and elevators and escalators
@@ -57,8 +58,8 @@ from typing import Annotated
 
 import numpy as np
 from osmium import FileProcessor
-from osmium.filter import IdFilter, KeyFilter, TagFilter
-from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
+from osmium.filter import KeyFilter, TagFilter
+from osmium.osm import NODE, RELATION, WAY, Node, Relation, Way
 from shapely import (
     LineString,
     MultiPolygon,
@@ -74,7 +75,14 @@ from mta_od_data import DATA
 from mta_od_data.downloads import entrances_csv as fetch_entrances
 from mta_od_data.downloads import lifts_csv as fetch_lifts
 from mta_od_data.downloads import stations_csv as fetch_stations
-from mta_od_data.platforms import DEFAULT_EXTRACT, Relations, fetch_extract
+from mta_od_data.platforms import (
+    DEFAULT_EXTRACT,
+    TRACKS,
+    Relations,
+    fetch_extract,
+    is_platform,
+    subway_map,
+)
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.prepare import (
     DEFAULT_ENTRANCES_CSV,
@@ -134,14 +142,6 @@ WALK_FT_PER_S = 3 * 5280 / 3600
 B_DIVISION_FT = 600
 A_DIVISION_FT = 510
 SIR_FT = 300
-# The ways OSM maps a platform's trains' tracks as.
-TRACKS = {"subway", "rail", "light_rail"}
-# `osmium`'s `IdFilter` keeps a 4 MiB bitmap for each run of 2**ID_RUN_BITS IDs
-# it holds any of, as `libosmium`'s `IdSetDense` does.
-ID_RUN_BITS = 25
-# How many of those runs `_node_locations` looks up nodes in at once:
-# each pass reads every node again, but each run takes 4 MiB while it's read.
-ID_RUNS_PER_PASS = 105
 # How far a track beside a platform is from its outline, at most, in metres:
 # a train's side is about 1.6 m from its track's middle,
 # with room for OSM's tracks and outlines being a little off.
@@ -289,32 +289,24 @@ def lift_depths(lifts: list[dict[str, str]]) -> dict[str, LiftDepths]:
     }
 
 
-def _is_platform(tags: TagList) -> bool:
-    return tags.get("railway") == "platform" or (
-        tags.get("public_transport") == "platform" and tags.get("subway") == "yes"
-    )
-
-
-def platform_levels(extract: Path = DEFAULT_EXTRACT) -> list[tuple[float, float, str]]:
+def platform_levels(osm: Path) -> list[tuple[float, float, str]]:
     """Every platform OSM gives a `level`, in the city:
     its middle's `(lat, lon)`, and its `level` tag.
 
     A platform is tagged `railway=platform`,
-    or `public_transport=platform` and `subway=yes`;
+    or `public_transport=platform` and `subway=yes` (`platforms.is_platform`);
     it's a node, a way, or a multipolygon relation of ways,
     in the city if any of its nodes is,
     and its middle is that of the box around its nodes,
     as the Overpass API's `out center` puts it.
-    The extract is read three times, by `osmium`'s filters,
+    The subway map (`platforms.subway_map`) is read three times,
     for the platforms, then their relations' ways' nodes, then the nodes' locations.
     """
     south, west, north, east = CITY
     found: list[tuple[list[int], str]] = []
     relations: list[tuple[list[int], list[int], str]] = []
-    for o in FileProcessor(extract, NODE | WAY | RELATION).with_filter(
-        KeyFilter("level")
-    ):
-        if not _is_platform(o.tags):
+    for o in FileProcessor(osm, NODE | WAY | RELATION).with_filter(KeyFilter("level")):
+        if not is_platform(o.tags):
             continue
         level = o.tags["level"]
         if isinstance(o, Node):
@@ -325,23 +317,21 @@ def platform_levels(extract: Path = DEFAULT_EXTRACT) -> list[tuple[float, float,
             ways = [m.ref for m in o.members if m.type == "w"]
             nodes = [m.ref for m in o.members if m.type == "n"]
             relations.append((ways, nodes, level))
+    wanted_ways = {w for ways, _, _ in relations for w in ways}
     member_ways = {
         w.id: [n.ref for n in w.nodes]
-        for w in FileProcessor(extract, WAY).with_filter(
-            IdFilter({w for ways, _, _ in relations for w in ways})
-        )
-        if isinstance(w, Way)
+        for w in FileProcessor(osm, WAY)
+        if isinstance(w, Way) and w.id in wanted_ways
     }
     found += [
         ([n for w in ways for n in member_ways.get(w, [])] + nodes, level)
         for ways, nodes, level in relations
     ]
+    wanted_nodes = {n for nodes, _ in found for n in nodes}
     at = {
         n.id: (n.location.lat, n.location.lon)
-        for n in FileProcessor(extract, NODE).with_filter(
-            IdFilter({n for nodes, _ in found for n in nodes})
-        )
-        if isinstance(n, Node)
+        for n in FileProcessor(osm, NODE)
+        if isinstance(n, Node) and n.id in wanted_nodes
     }
     out = []
     for nodes, level in found:
@@ -441,30 +431,6 @@ class _PlatformWays(Relations):
                         found.add(w)
                         todo.append(w)
         return found
-
-
-def _node_locations(extract: Path, nodes: set[int]) -> dict[int, tuple[float, float]]:
-    """Each of `nodes`' `(lon, lat)`, picked out of the extract by `IdFilter`s.
-
-    An `IdFilter` keeps a bitmap of 4 MiB for each run of 2**ID_RUN_BITS IDs
-    it holds any of, and the tracks' nodes are in nearly all of them,
-    so one filter for all the nodes would take about 1.6 GiB.
-    The nodes are looked up in passes instead,
-    each over the nodes in at most `ID_RUNS_PER_PASS` of those runs.
-    Each pass reads every node, but in `osmium`, not in Python,
-    which would take several times as long.
-    """
-    runs = sorted({n >> ID_RUN_BITS for n in nodes})
-    at: dict[int, tuple[float, float]] = {}
-    for i in range(0, len(runs), ID_RUNS_PER_PASS):
-        these = set(runs[i : i + ID_RUNS_PER_PASS])
-        # The filter is freed with its pass, before the next one's is made.
-        for n in FileProcessor(extract, NODE).with_filter(
-            IdFilter(n for n in nodes if n >> ID_RUN_BITS in these)
-        ):
-            if isinstance(n, Node):
-                at[n.id] = (n.location.lon, n.location.lat)
-    return at
 
 
 @dataclass(frozen=True, slots=True)
@@ -668,7 +634,7 @@ class OsmLengths:
 
 
 def osm_lengths(
-    extract: Path = DEFAULT_EXTRACT,
+    osm: Path,
     platforms: Path = DEFAULT_PLATFORMS,
     stations: Path = DEFAULT_STATIONS_CSV,
 ) -> OsmLengths:
@@ -684,10 +650,9 @@ def osm_lengths(
     as locals and expresses at an island between them,
     or the platform's longest edge where no relation's stop is on either.
 
-    The extract is read for the tracks, platforms, and route relations,
-    picked out by `osmium`'s filters, and then for their nodes' locations,
-    in a few passes by `_node_locations`, also by `osmium`'s filters,
-    not with every node's location at hand, which takes over a gigabyte.
+    The subway map (`platforms.subway_map`) is read twice,
+    for the tracks, platforms, and route relations,
+    then for their nodes' locations.
     """
     # `lidar` reads this module's table.
     from mta_od_data.lidar import PlatformAxis, ground_outline
@@ -702,7 +667,7 @@ def osm_lengths(
     ways.enable_for(WAY)
     relations = TagFilter(("route", "subway"))
     relations.enable_for(RELATION)
-    outlined.apply_file(str(extract), filters=[ways, relations])
+    outlined.apply_file(str(osm), filters=[ways, relations])
     pieces = {
         w: outlined.pieces(w)
         for w in {r["platform"] for r in rows}
@@ -721,8 +686,7 @@ def osm_lengths(
                     listed[i + 1][0] if i + 1 < len(listed) else node,
                 )
             )
-    located = _node_locations(
-        extract,
+    wanted = (
         {n for ps in pieces.values() for p in ps for n in outlined.nodes[p]}
         | set(outlined.joined)
         | {
@@ -730,8 +694,13 @@ def osm_lengths(
             for ss in stops_at.values()
             for s in ss
             for n in (s.node, s.before, s.after)
-        },
+        }
     )
+    located = {
+        n.id: (n.location.lon, n.location.lat)
+        for n in FileProcessor(osm, NODE)
+        if isinstance(n, Node) and n.id in wanted
+    }
     track_nodes = [n for n in outlined.joined if n in located]
     track_at = np.array([located[n] for n in track_nodes]).reshape(-1, 2)
 
@@ -948,8 +917,9 @@ def build(
     by direction."""
     entrances = _rows(entrances_csv)
     lifts = lift_depths(_rows(lifts_csv))
-    by_id = depths(_rows(stations_csv), lifts, platform_levels(extract))
-    lengths = osm_lengths(extract, stations=stations_csv)
+    osm = subway_map(extract)
+    by_id = depths(_rows(stations_csv), lifts, platform_levels(osm))
+    lengths = osm_lengths(osm, stations=stations_csv)
 
     def row(gtfs_id: str, lat: float, lon: float, kind: str) -> dict[str, object]:
         depth = by_id[gtfs_id]

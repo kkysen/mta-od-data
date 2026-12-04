@@ -36,7 +36,8 @@ but not 59 St-Columbus Circle's 1 and A/B/C/D, crossing at an angle,
 nor 74 St-Broadway's 7, on the el.
 
 Read from Geofabrik's New York extract, not the Overpass API,
-whose public servers were too busy to answer.
+whose public servers were too busy to answer,
+through the subway cut from it once (`subway_map`).
 """
 
 import csv
@@ -52,15 +53,17 @@ from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 import osmium
-from osmium import FileProcessor
-from osmium.filter import IdFilter, TagFilter
-from osmium.osm import NODE, WAY, Node, Relation, Way
+from osmium import BackReferenceWriter, FileProcessor
+from osmium.filter import TagFilter
+from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
 from shapely import STRtree, union_all
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
 from typer import Option, Typer
 
 from mta_od_data import DATA
+from mta_od_data.artifacts import CACHE, cached, modules
+from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import gtfs_feeds
 from mta_od_data.ridership.service import Feed, load_feed
 
@@ -77,6 +80,8 @@ DEFAULT_AREAS_OUT = Path(__file__).parent / "ridership" / "platform_areas.csv"
 # Beside `platforms.csv`, where RAPTOR looks for it.
 DEFAULT_STACKED_OUT = Path(__file__).parent / "ridership" / "stacked_platforms.csv"
 DEFAULT_LEVELS_OUT = Path(__file__).parent / "ridership" / "platform_levels.csv"
+# The ways OSM maps a platform's trains' tracks as.
+TRACKS = {"subway", "rail", "light_rail"}
 
 # Two platforms on different levels overlapping by at least this much of the smaller
 # are stacked: on OSM's, those a level apart overlap 68% or more, or 28% or less.
@@ -125,12 +130,11 @@ class Locations:
     """Each wanted node's location, and each wanted way's centroid,
     and its area if it's closed.
 
-    The extract is read twice, by `osmium`'s filters,
-    for the ways, then their nodes' and the wanted nodes' locations,
-    not with every node's location at hand, which takes over a gigabyte.
+    The subway map (`subway_map`) is read twice,
+    for the ways, then their nodes' and the wanted nodes' locations.
     """
 
-    def __init__(self, extract: Path, nodes: set[int], ways: set[int]) -> None:
+    def __init__(self, osm: Path, nodes: set[int], ways: set[int]) -> None:
         self.at: dict[str, tuple[float, float]] = {}
         self.areas: dict[str, float] = {}
         # Each closed way's outline, in `(lat, lon)`, and its `level`, if a number.
@@ -139,15 +143,14 @@ class Locations:
         # Each wanted way's nodes and `level` tag.
         outlines = {
             w.id: ([n.ref for n in w.nodes], w.tags.get("level") or "")
-            for w in FileProcessor(extract, WAY).with_filter(IdFilter(ways))
-            if isinstance(w, Way)
+            for w in FileProcessor(osm, WAY)
+            if isinstance(w, Way) and w.id in ways
         }
+        wanted = nodes | {n for refs, _ in outlines.values() for n in refs}
         located = {
             n.id: (n.location.lat, n.location.lon)
-            for n in FileProcessor(extract, NODE).with_filter(
-                IdFilter(nodes | {n for refs, _ in outlines.values() for n in refs})
-            )
-            if isinstance(n, Node) and n.location.valid()
+            for n in FileProcessor(osm, NODE)
+            if isinstance(n, Node) and n.id in wanted and n.location.valid()
         }
         for n in nodes & located.keys():
             self.at[f"n{n}"] = located[n]
@@ -253,6 +256,47 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
     return extract
 
 
+def is_platform(tags: TagList) -> bool:
+    """Whether OSM tags an object a subway platform."""
+    return tags.get("railway") == "platform" or (
+        tags.get("public_transport") == "platform" and tags.get("subway") == "yes"
+    )
+
+
+def subway_map(extract: Path = DEFAULT_EXTRACT) -> Path:
+    """The subway, cut from Geofabrik's extract, fetched if missing,
+    and kept in the cache, keyed on the extract by its size and time
+    and on this module, which picks what it keeps:
+    the platforms (`is_platform`), the tracks (`TRACKS`),
+    and the subway's route relations,
+    with the ways and nodes they're made of, with their tags,
+    so `build platforms` and `build station-access` read a few megabytes
+    instead of the extract's 500, in each of their passes over it.
+    """
+    extract = fetch_extract(extract)
+    entry = artifact_key(modules("mta_od_data.platforms"), [extract.resolve()], ())
+
+    def build(tmp: Path) -> None:
+        tagged = TagFilter(
+            ("railway", "platform"),
+            ("public_transport", "platform"),
+            *(("railway", t) for t in TRACKS),
+            ("route", "subway"),
+        )
+        with BackReferenceWriter(
+            tmp, ref_src=extract, overwrite=True, remove_tags=False
+        ) as writer:
+            for o in FileProcessor(extract, NODE | WAY | RELATION).with_filter(tagged):
+                if (
+                    is_platform(o.tags)
+                    or (isinstance(o, Way) and o.tags.get("railway") in TRACKS)
+                    or (isinstance(o, Relation) and o.tags.get("route") == "subway")
+                ):
+                    writer.add(o)
+
+    return cached(CACHE / "subway-map" / f"{entry}.osm.pbf", build)
+
+
 @app.command("platforms")
 def build_platforms(
     out: Annotated[
@@ -270,12 +314,12 @@ def build_platforms(
 ) -> None:
     """Map each route's consecutive stops, in every feed version,
     to the OSM platforms its trains stop at there."""
-    extract = fetch_extract()
+    osm = subway_map()
     relations = Relations()
-    relations.apply_file(str(extract), filters=[TagFilter(("route", "subway"))])
+    relations.apply_file(str(osm), filters=[TagFilter(("route", "subway"))])
     members = [m for _, ms in relations.relations for m in ms]
     locations = Locations(
-        extract,
+        osm,
         {ref for t, ref, _ in members if t == "n"},
         {ref for t, ref, _ in members if t == "w"},
     )

@@ -86,6 +86,7 @@ to the OpenStreetMap platforms its trains stop at
 read from [Geofabrik's New York extract](https://download.geofabrik.de/north-america/us/new-york.html)
 of the 1st of a month, pinned by name and checksum in `platforms.py`
 (fetched to `data/osm/` if missing, ~500MB),
+through its subway, cut from it once and kept in the cache (`platforms.subway_map`),
 writing the checked-in [`platforms.csv`](ridership/platforms.csv)
 that `ridership --by platform` reads,
 and the platforms' areas, stacked platforms, and levels beside it.
