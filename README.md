@@ -9,11 +9,46 @@ analyzes it directly (deinterlining scenarios, flows across a region),
 routes it onto the GTFS timetable's trains,
 and from the routed paths counts riders by station, platform, route, line, and train.
 
-This is an overview, one section per subcommand;
-each links to the details.
 Every committed `.md` report is generated, not hand-written:
 each has its own `Produced by` line with its exact invocation,
 and [the snapshot tests](#tests) keep them from drifting.
+
+## Results
+
+### Ridership, from the routed paths
+
+Average weekday riders by where they actually ride, with fare evaders added back,
+over August to December 2025,
+from [`ridership`](#ridership), with how to read them in
+[`raptor/README.md`](raptor/README.md#the-reports-in-srcmta_od_dataridership).
+Each also has a copy for September 2025 alone, which the commit hooks check.
+
+| Report | Riders by | Sep 2025 |
+| --- | --- | --- |
+| [`by_complex.md`](src/mta_od_data/ridership/by_complex.md) | station complex | [copy](src/mta_od_data/ridership/2025-09/by_complex.md) |
+| [`by_station.md`](src/mta_od_data/ridership/by_station.md) | station | [copy](src/mta_od_data/ridership/2025-09/by_station.md) |
+| [`by_station_direction.md`](src/mta_od_data/ridership/by_station_direction.md) | station and direction | [copy](src/mta_od_data/ridership/2025-09/by_station_direction.md) |
+| [`by_platform.md`](src/mta_od_data/ridership/by_platform.md) | platform, and per m² of it | [copy](src/mta_od_data/ridership/2025-09/by_platform.md) |
+| [`by_route.md`](src/mta_od_data/ridership/by_route.md) | route, and per km | [copy](src/mta_od_data/ridership/2025-09/by_route.md) |
+| [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [copy](src/mta_od_data/ridership/2025-09/by_line.md) |
+| [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [copy](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
+| [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [copy](src/mta_od_data/ridership/2025-09/by_trip.md) |
+
+### Analyses
+
+From [`analyze`](#analyze), detailed in [`analyze/README.md`](src/mta_od_data/analyze/README.md).
+The last two route, and have a September 2025 copy too.
+
+| Report | Question |
+| --- | --- |
+| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the B, D, N, and Q at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
+| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the 2, 3, 4, and 5 at Nostrand/Rogers Junction |
+| [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) | One-seat rides and transfers under each DeKalb Av scenario |
+| [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md) | One-seat rides and transfers under each Nostrand/Rogers Junction scenario |
+| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an F/M swap |
+| [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md) | What share of riders enter, leave, or stay within the Congestion Relief Zone? |
+| [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md)) | Which transfers out of the system would save the most time if free? |
+| [`wait_times.md`](src/mta_od_data/analyze/wait_times.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md)) | How long do riders wait for trains? |
 
 ## Setup
 
@@ -27,6 +62,12 @@ pre-commit install  # the git hooks, see Tests below
 built by `maturin`, which compiles the [`raptor`](raptor/) crate as the `mta_od_data._raptor` extension,
 so `uv sync` needs a Rust toolchain.
 Run `uv run mta-od-data --help`, or any subcommand's `--help`, for every option.
+
+Then run any report's command, e.g.:
+
+```sh
+uv run mta-od-data ridership --by line
+```
 
 ## How the pieces fit together
 
@@ -55,7 +96,106 @@ so it's built again only when one of those changes
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 
-## `fetch`
+## Commands
+
+### `ridership`
+
+Average weekday riders by where they actually ride,
+over `raptor assign-range`'s routed dates,
+`--by` complex, station, station direction, platform, route, line, or trip,
+with fare evaders added back and a column per OD scaling.
+It routes the reports' dates first if they haven't been on what routing reads now.
+
+```sh
+uv run mta-od-data ridership --by line
+```
+
+Details: [the reports and how to read them](raptor/README.md#the-reports-in-srcmta_od_dataridership).
+
+### `raptor`
+
+Routes each OD row onto the journeys a rider could have taken
+(trains, transfers, walks) on that day's GTFS timetable, using RAPTOR,
+and splits its riders across them.
+`assign-range` routes a representative date per (month, weekday) into `data/raptor/`
+(the reports route their own, into the cache);
+the other subcommands inspect one step at a time.
+
+```sh
+uv run mta-od-data raptor assign-range --from 2025-08-11 --to 2025-12-31
+```
+
+Details: [`raptor/README.md`](raptor/README.md), and the design in [`raptor/raptor_design.md`](raptor/raptor_design.md).
+
+### `analyze`
+
+These read only the OD Parquet, so they run without any routing,
+except `free-transfers` and `wait-times`,
+which build the routing first if it hasn't been on what routing reads now.
+Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md).
+
+- [`one-seat-rides`](src/mta_od_data/analyze/README.md#one-seat-rides):
+  for weekday trips crossing one junction,
+  what share are one-seat rides,
+  and of riders who'd lose one under a deinterlining scenario,
+  what share end a short walk from the other trunk anyway?
+
+  ```sh
+  uv run mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-routes B,D,N,Q --trunk-b N,Q,R
+  ```
+
+- [`deinterlining`](src/mta_od_data/analyze/README.md#deinterlining):
+  classifies every OD pair on the selected scenarios' routes as one-seat or transfer,
+  under today's routing and each route-override scenario
+  in [`scenarios.json5`](src/mta_od_data/analyze/scenarios.json5),
+  selected by `--category`.
+
+  ```sh
+  uv run mta-od-data analyze deinterlining --category Nostrand
+  ```
+
+- [`regional-flow`](src/mta_od_data/analyze/README.md#regional-flow):
+  for any region (the Congestion Relief Zone, a borough, a bounding box),
+  what share of riders enter it, leave it, stay within it, or never touch it?
+
+  ```sh
+  uv run mta-od-data analyze regional-flow --region cbd
+  ```
+
+- [`free-transfers`](src/mta_od_data/analyze/README.md#free-transfers):
+  which transfers out of the system would save riders the most time if they were free,
+  and how much:
+  routed as today, against with every walk between complexes on the streets free.
+
+  ```sh
+  uv run mta-od-data analyze free-transfers
+  ```
+
+- [`wait-times`](src/mta_od_data/analyze/README.md#wait-times):
+  how long riders wait for trains, in all and on the first platform alone:
+  mean and percentiles of every rider's wait,
+  all day, at the peaks, and overnight.
+
+  ```sh
+  uv run mta-od-data analyze wait-times
+  ```
+
+### `scale-od`
+
+Fits factors, per complex and (month, weekday) slice,
+scaling the OD data's trips to another year's counted station entries
+(from mta.info's ridership spreadsheet),
+or with `--to-counts`, leveling it to its own year's counts.
+`ridership` fits the ones it scales to 2019 by itself, through the cache,
+so it needs no `scale-od` run first.
+
+```sh
+uv run mta-od-data scale-od --year 2019 --out data/mta_od_scaled_to_2019.factors.parquet
+```
+
+Details: [`scale_od.py`](src/mta_od_data/scale_od.py) and `--help`.
+
+### `fetch`
 
 Downloads data into the gitignored `data/`:
 `fetch od` the OD extract and station reference data, converted to Parquet,
@@ -71,7 +211,7 @@ uv run mta-od-data fetch od
 
 Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#fetch), and `--help`.
 
-## `build`
+### `build`
 
 Rebuilds the files checked in to review and commit,
 from the MTA's and OpenStreetMap's data:
@@ -91,127 +231,6 @@ uv run mta-od-data build platforms
 ```
 
 Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#build), and `--help`.
-
-## `scale-od`
-
-Fits factors, per complex and (month, weekday) slice,
-scaling the OD data's trips to another year's counted station entries
-(from mta.info's ridership spreadsheet),
-or with `--to-counts`, leveling it to its own year's counts.
-`ridership` fits the ones it scales to 2019 by itself, through the cache,
-so it needs no `scale-od` run first.
-
-```sh
-uv run mta-od-data scale-od --year 2019 --out data/mta_od_scaled_to_2019.factors.parquet
-```
-
-Details: [`scale_od.py`](src/mta_od_data/scale_od.py) and `--help`.
-
-## `ridership`
-
-Average weekday riders by where they actually ride,
-over `raptor assign-range`'s routed dates,
-`--by` complex, station, station direction, platform, route, line, or trip,
-with fare evaders added back and a column per OD scaling.
-It routes the reports' dates first if they haven't been on what routing reads now.
-
-```sh
-uv run mta-od-data ridership --by line
-```
-
-Details: [the reports and how to read them](raptor/README.md#the-reports-in-srcmta_od_dataridership).
-
-Example report: [`by_line.md`](src/mta_od_data/ridership/by_line.md).
-
-## `raptor`
-
-Routes each OD row onto the journeys a rider could have taken
-(trains, transfers, walks) on that day's GTFS timetable, using RAPTOR,
-and splits its riders across them.
-`assign-range` routes a representative date per (month, weekday) into `data/raptor/`
-(the reports route their own, into the cache);
-the other subcommands inspect one step at a time.
-
-```sh
-uv run mta-od-data raptor assign-range --from 2025-08-11 --to 2025-12-31
-```
-
-Details: [`raptor/README.md`](raptor/README.md), and the design in [`raptor/raptor_design.md`](raptor/raptor_design.md).
-
-## `analyze one-seat-rides`
-
-For weekday trips crossing one junction,
-what share are one-seat rides,
-and of riders who'd lose one under a deinterlining scenario,
-what share end a short walk from the other trunk anyway?
-
-```sh
-uv run mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-routes B,D,N,Q --trunk-b N,Q,R
-```
-
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#one-seat-rides).
-
-Example report: [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md).
-
-## `analyze regional-flow`
-
-For any region (the Congestion Relief Zone, a borough, a bounding box),
-what share of riders enter it, leave it, stay within it, or never touch it?
-
-```sh
-uv run mta-od-data analyze regional-flow --region cbd
-```
-
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#regional-flow).
-
-Example report: [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md).
-
-## `analyze deinterlining`
-
-Classifies every OD pair on the selected scenarios' routes as one-seat or transfer,
-under today's routing and each route-override scenario
-in [`scenarios.json5`](src/mta_od_data/analyze/scenarios.json5),
-selected by `--category`.
-
-```sh
-uv run mta-od-data analyze deinterlining --category Nostrand
-```
-
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#deinterlining).
-
-Example report: [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md).
-
-## `analyze free-transfers`
-
-Which transfers out of the system would save riders the most time if they were free,
-and how much:
-routed as today, against with every walk between complexes on the streets free.
-
-```sh
-uv run mta-od-data analyze free-transfers
-```
-
-Both routings are built first if they haven't been on what routing reads now.
-
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#free-transfers).
-
-Example report: [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md).
-
-## `analyze wait-times`
-
-How long riders wait for trains, in all and on the first platform alone:
-mean and percentiles of every rider's wait,
-all day, at the peaks, and overnight.
-
-```sh
-uv run mta-od-data analyze wait-times
-```
-
-The routing is built first if it hasn't been on what routing reads now.
-
-Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md#wait-times).
-
-Example report: [`wait_times.md`](src/mta_od_data/analyze/wait_times.md).
 
 ## Tests
 
@@ -239,3 +258,12 @@ from copies of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
 Their full reports are checked by `pytest-full` (`-m full`) before each push instead,
 which `pre-commit install` sets up beside the commit hooks.
+
+## Design docs
+
+- [`raptor/raptor_design.md`](raptor/raptor_design.md):
+  RAPTOR journey assignment for the OD data.
+- [`raptor/incremental_design.md`](raptor/incremental_design.md):
+  rerouting and recounting only what a commit's change can reach.
+- [`src/mta_od_data/analyze/deinterlining_design.md`](src/mta_od_data/analyze/deinterlining_design.md):
+  the systemwide, scenario-based deinterlining comparator.
