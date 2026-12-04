@@ -6,6 +6,11 @@ so no command has to be run first, and none reads a stale earlier one's output.
 - What's derived from them is keyed on everything it's built from:
   the streets cut for walking (`streets`), `scale-od`'s factors (`od_factors`),
   and a routing run (`routed`).
+- What a `build` command writes, built again into the cache
+  for the tests to check the checked-in files against (`built_platforms` and the rest),
+  keyed on its code, checked-in inputs, and GTFS feeds by content,
+  and the OSM extract or the MBTA's feed by size and modification time,
+  so a commit that changes none of them checks them in no time.
 
 A routing run is keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
@@ -27,11 +32,25 @@ from pathlib import Path
 
 from typer import BadParameter
 
-from mta_od_data.access import EDGES
+from mta_od_data.access import EDGES, build_station_access
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
 from mta_od_data.artifacts import CACHE, REPO, cached, files, git_files, key, modules
-from mta_od_data.downloads import gtfs_feeds, od_parquet
-from mta_od_data.platforms import DEFAULT_EXTRACT, fetch_extract
+from mta_od_data.downloads import (
+    entrances_csv,
+    gtfs_feeds,
+    lifts_csv,
+    od_parquet,
+    stations_csv,
+)
+from mta_od_data.mbta import build_mbta_fixture, fetch_feed
+from mta_od_data.platforms import (
+    DEFAULT_AREAS_OUT,
+    DEFAULT_EXTRACT,
+    DEFAULT_LEVELS_OUT,
+    DEFAULT_STACKED_OUT,
+    build_platforms,
+    fetch_extract,
+)
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
 from mta_od_data.routing import route_range
@@ -170,3 +189,52 @@ def routed(
         )
 
     return cached(run, build) / "manifest.csv"
+
+
+def built_platforms() -> Path:
+    """`build platforms`'s files, built into the cache rather than the package,
+    for the tests to check the checked-in ones against."""
+    extract = fetch_extract().resolve()
+    # Every feed version it reads, by content, as `routed` keys them.
+    feeds = sorted(gtfs_feeds().resolve().glob("*.zip"))
+    entry = key([*modules("mta_od_data.platforms"), *feeds], [extract], ())
+
+    def build(tmp: Path) -> None:
+        tmp.mkdir(exist_ok=True)
+        build_platforms(
+            tmp / DEFAULT_PLATFORMS.name,
+            tmp / DEFAULT_AREAS_OUT.name,
+            tmp / DEFAULT_STACKED_OUT.name,
+            tmp / DEFAULT_LEVELS_OUT.name,
+        )
+
+    return cached(CACHE / "platforms" / entry, build)
+
+
+def built_station_access() -> Path:
+    """`build station-access`'s files, built into the cache rather than `data/`,
+    for the tests to check the checked-in ones against."""
+    extract = fetch_extract().resolve()
+    contents = [
+        *modules("mta_od_data.access"),
+        stations_csv().resolve(),
+        entrances_csv().resolve(),
+        lifts_csv().resolve(),
+        # The checked-in platforms, which `osm_lengths` matches to stops.
+        DEFAULT_PLATFORMS.resolve(),
+    ]
+    entry = key(contents, [extract], ())
+
+    def build(tmp: Path) -> None:
+        build_station_access(tmp / DEFAULT_ACCESS.name, tmp / EDGES.name)
+
+    return cached(CACHE / "station-access" / entry, build)
+
+
+def built_mbta_fixture() -> Path:
+    """`build mbta-fixture`'s files, built into the cache rather than `raptor/`,
+    for the tests to check the checked-in ones against."""
+    # By its size and time, as `fetch_feed` checks it against its pinned hash.
+    feed = fetch_feed().resolve()
+    entry = key(modules("mta_od_data.mbta"), [feed], ())
+    return cached(CACHE / "mbta-fixture" / entry, build_mbta_fixture)

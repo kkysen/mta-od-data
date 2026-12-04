@@ -133,6 +133,8 @@ Geofabrik's extract of one date, the pinned GTFS versions,
 and the data.ny.gov CSVs checked in to `data/`,
 so they build the same files on every checkout until those are moved.
 [`tests/test_built_files.py`](tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
+It builds into the cache, keyed on what each command reads,
+so a commit that changes none of a command's inputs checks its files in no time.
 
 ```sh
 uv run mta-od-data build platforms
