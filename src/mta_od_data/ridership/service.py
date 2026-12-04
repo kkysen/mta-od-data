@@ -98,30 +98,58 @@ def parse_date(s: str) -> date:
     return date(int(s[:4]), int(s[4:6]), int(s[6:]))
 
 
+# A feed's trips' route, service, shape, and the platforms they stop at, in order.
+type TripStops = tuple[str, str, str, tuple[str, ...]]
+
+
+def rows(z: ZipFile, name: str) -> Iterable[dict[str, str]]:
+    """The rows of the feed's table `name`."""
+    with z.open(name) as f:
+        yield from DictReader(TextIOWrapper(f, encoding="utf-8-sig"))
+
+
+def trip_stops(z: ZipFile) -> Counter[TripStops]:
+    """The feed's trips, counted by route, service, shape,
+    and the platforms they stop at, e.g. `101N`, `103N`."""
+    trips = {
+        r["trip_id"]: (r["route_id"], r["service_id"], r["shape_id"])
+        for r in rows(z, "trips.txt")
+    }
+    stop_times: defaultdict[str, list[tuple[int, str]]] = defaultdict(list)
+    for r in rows(z, "stop_times.txt"):
+        stop_times[r["trip_id"]].append((int(r["stop_sequence"]), r["stop_id"]))
+    keys: Counter[TripStops] = Counter()
+    for trip, times in stop_times.items():
+        route, service, shape = trips[trip]
+        keys[route, service, shape, tuple(s for _, s in sorted(times))] += 1
+    return keys
+
+
+def stop_directions(
+    keys: Iterable[TripStops],
+) -> dict[tuple[str, str, str], tuple[str, str]]:
+    """Each route's consecutive parent stops to their platforms' directions,
+    as in `Feed.directions`."""
+    directions: dict[tuple[str, str, str], tuple[str, str]] = {}
+    for route, _, _, stops in keys:
+        for a, b in pairwise(stops):
+            directions[route, a[:-1], b[:-1]] = (a[-1], b[-1])
+    return directions
+
+
 @cache
 def load_feed(path: Path) -> Feed:
     with ZipFile(path) as z:
-
-        def rows(name: str) -> Iterable[dict[str, str]]:
-            with z.open(name) as f:
-                yield from DictReader(TextIOWrapper(f, encoding="utf-8-sig"))
-
         coords = {
             r["stop_id"]: Coord(float(r["stop_lat"]), float(r["stop_lon"]))
-            for r in rows("stops.txt")
+            for r in rows(z, "stops.txt")
         }
         points: defaultdict[str, list[tuple[int, Coord]]] = defaultdict(list)
-        for r in rows("shapes.txt"):
+        for r in rows(z, "shapes.txt"):
             coord = Coord(float(r["shape_pt_lat"]), float(r["shape_pt_lon"]))
             points[r["shape_id"]].append((int(r["shape_pt_sequence"]), coord))
         shapes = {s: [c for _, c in sorted(ps)] for s, ps in points.items()}
-        trips = {
-            r["trip_id"]: (r["route_id"], r["service_id"], r["shape_id"])
-            for r in rows("trips.txt")
-        }
-        stop_times: defaultdict[str, list[tuple[int, str]]] = defaultdict(list)
-        for r in rows("stop_times.txt"):
-            stop_times[r["trip_id"]].append((int(r["stop_sequence"]), r["stop_id"]))
+        keys = trip_stops(z)
         calendar = [
             (
                 r["service_id"],
@@ -143,27 +171,20 @@ def load_feed(path: Path) -> Feed:
                 parse_date(r["start_date"]),
                 parse_date(r["end_date"]),
             )
-            for r in rows("calendar.txt")
+            for r in rows(z, "calendar.txt")
         ]
         exceptions = {
             (r["service_id"], parse_date(r["date"])): r["exception_type"] == "1"
-            for r in rows("calendar_dates.txt")
+            for r in rows(z, "calendar_dates.txt")
         }
 
-    keys: Counter[tuple[str, str, str, tuple[str, ...]]] = Counter()
-    for trip, times in stop_times.items():
-        route, service, shape = trips[trip]
-        keys[route, service, shape, tuple(s for _, s in sorted(times))] += 1
     patterns: Counter[Pattern] = Counter()
-    directions: dict[tuple[str, str, str], tuple[str, str]] = {}
     for (route, service, shape, stops), n in keys.items():
-        for a, b in pairwise(stops):
-            directions[route, a[:-1], b[:-1]] = (a[-1], b[-1])
         lengths = along_shape(shapes.get(shape, []), [coords[s] for s in stops])
         # Parent stops: `101N` is `101`'s northbound platform.
         parents = tuple(s[:-1] for s in stops)
         patterns[Pattern(route, service, parents, tuple(lengths))] += n
-    return Feed(dict(patterns), calendar, exceptions, directions)
+    return Feed(dict(patterns), calendar, exceptions, stop_directions(keys))
 
 
 def segment_lengths(patterns: Iterable[Pattern]) -> dict[Segment, float]:

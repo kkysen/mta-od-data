@@ -87,6 +87,7 @@ read from [Geofabrik's New York extract](https://download.geofabrik.de/north-ame
 of the 1st of a month, pinned by name and checksum in `platforms.py`
 (fetched to `data/osm/` if missing, ~500MB),
 through its subway, cut from it once and kept in the cache (`platforms.subway_map`),
+as are each feed's trips' stops (`platforms.feed_stops`),
 writing the checked-in [`platforms.csv`](ridership/platforms.csv)
 that `ridership --by platform` reads,
 and the platforms' areas, stacked platforms, and levels beside it.

@@ -38,12 +38,14 @@ nor 74 St-Broadway's 7, on the el.
 Read from Geofabrik's New York extract, not the Overpass API,
 whose public servers were too busy to answer,
 through the subway cut from it once (`subway_map`).
+Each GTFS feed's trips' stops are read once too, and kept (`feed_stops`).
 """
 
 import csv
 from collections import Counter, defaultdict
 from contextlib import suppress
 from dataclasses import dataclass
+from functools import cache
 from hashlib import sha256
 from itertools import pairwise
 from math import cos, hypot, radians
@@ -62,10 +64,10 @@ from shapely.geometry.base import BaseGeometry
 from typer import Option, Typer
 
 from mta_od_data import DATA
-from mta_od_data.artifacts import CACHE, cached, modules
+from mta_od_data.artifacts import CACHE, cached, cached_value, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import gtfs_feeds
-from mta_od_data.ridership.service import Feed, load_feed
+from mta_od_data.ridership.service import stop_directions, trip_stops
 
 app = Typer()
 
@@ -214,7 +216,47 @@ def stacked(
     return pairs
 
 
-def direction(feed: Feed, route: str, prev: str, stop: str, next_: str) -> str | None:
+@dataclass(frozen=True, slots=True)
+class FeedStops:
+    """What `build_platforms` reads of a GTFS feed."""
+
+    # Each route's parent stops, in order, and its trains stopping at them.
+    trains: dict[tuple[str, tuple[str, ...]], int]
+    # Each route's consecutive parent stops to their platforms' directions,
+    # as in `Feed.directions`.
+    directions: dict[tuple[str, str, str], tuple[str, str]]
+    # Each parent stop's location.
+    coords: dict[str, tuple[float, float]]
+
+
+@cache
+def source() -> tuple[Path, ...]:
+    """This module's code, and what it imports, found once for every feed's key."""
+    return tuple(modules(__name__))
+
+
+def feed_stops(feed_zip: Path) -> FeedStops:
+    """`FeedStops` of a feed, read once and kept in the cache,
+    keyed on the feed by content and on this module's code:
+    its trips' stops and its stops, not its shapes,
+    which `load_feed` measures each trip along, for most of its time."""
+
+    def read() -> FeedStops:
+        with ZipFile(feed_zip) as z:
+            trips = trip_stops(z)
+        trains: Counter[tuple[str, tuple[str, ...]]] = Counter()
+        for (route, _, _, stops), n in trips.items():
+            # Parent stops: `101N` is `101`'s northbound platform.
+            trains[route, tuple(s[:-1] for s in stops)] += n
+        return FeedStops(dict(trains), stop_directions(trips), stop_coords(feed_zip))
+
+    entry = artifact_key([*source(), feed_zip.resolve()], [], ())
+    return cached_value(CACHE / "feed-stops" / f"{entry}.pickle", read)
+
+
+def direction(
+    feed: FeedStops, route: str, prev: str, stop: str, next_: str
+) -> str | None:
     """The direction `route`'s trains stopping at `stop` between those go there."""
     if (d := feed.directions.get((route, stop, next_))) is not None:
         return d[0]
@@ -341,19 +383,19 @@ def build_platforms(
     trains: Counter[tuple[str, str, str, str]] = Counter()
     directions: dict[tuple[str, str, str, str], str] = {}
     for feed_zip in sorted(gtfs_feeds().glob("*.zip")):
-        feed = load_feed(feed_zip)
-        coords = stop_coords(feed_zip)
+        feed = feed_stops(feed_zip)
+        coords = feed.coords
         served: defaultdict[str, set[str]] = defaultdict(set)
         # This feed's trains stopping at each (route, previous stop, stop, next stop).
         feed_trains: Counter[tuple[str, str, str, str]] = Counter()
 
-        for p, n in feed.patterns.items():
-            served[p.route].update(s for s in p.stops if s in coords)
-            padded = ("", *p.stops, "")
+        for (route, sequence), n in feed.trains.items():
+            served[route].update(s for s in sequence if s in coords)
+            padded = ("", *sequence, "")
             for key in zip(padded, padded[1:], padded[2:], strict=False):
-                feed_trains[p.route, *key] += n
-                if (d := direction(feed, p.route, *key)) is not None:
-                    directions[p.route, *key] = d
+                feed_trains[route, *key] += n
+                if (d := direction(feed, route, *key)) is not None:
+                    directions[route, *key] = d
         trains += feed_trains
 
         for route, ms in relations.relations:
