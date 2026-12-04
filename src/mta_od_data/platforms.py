@@ -52,7 +52,9 @@ from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 import osmium
-from osmium.osm import Node, Relation, Way
+from osmium import FileProcessor
+from osmium.filter import IdFilter, TagFilter
+from osmium.osm import NODE, WAY, Node, Relation, Way
 from shapely import STRtree, union_all
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
@@ -119,36 +121,48 @@ class Relations(osmium.SimpleHandler):
         self.relations.append((route, members))
 
 
-class Locations(osmium.SimpleHandler):
+class Locations:
     """Each wanted node's location, and each wanted way's centroid,
-    and its area if it's closed."""
+    and its area if it's closed.
 
-    def __init__(self, nodes: set[int], ways: set[int]) -> None:
-        super().__init__()
-        self.wanted_nodes, self.wanted_ways = nodes, ways
+    The extract is read twice, by `osmium`'s filters,
+    for the ways, then their nodes' and the wanted nodes' locations,
+    not with every node's location at hand, which takes over a gigabyte.
+    """
+
+    def __init__(self, extract: Path, nodes: set[int], ways: set[int]) -> None:
         self.at: dict[str, tuple[float, float]] = {}
         self.areas: dict[str, float] = {}
         # Each closed way's outline, in `(lat, lon)`, and its `level`, if a number.
         self.rings: dict[str, list[tuple[float, float]]] = {}
         self.levels: dict[str, float] = {}
-
-    def node(self, n: Node) -> None:
-        if n.id in self.wanted_nodes:
-            self.at[f"n{n.id}"] = (n.location.lat, n.location.lon)
-
-    def way(self, w: Way) -> None:
-        if w.id in self.wanted_ways:
-            points = [(nd.lat, nd.lon) for nd in w.nodes if nd.location.valid()]
+        # Each wanted way's nodes and `level` tag.
+        outlines = {
+            w.id: ([n.ref for n in w.nodes], w.tags.get("level") or "")
+            for w in FileProcessor(extract, WAY).with_filter(IdFilter(ways))
+            if isinstance(w, Way)
+        }
+        located = {
+            n.id: (n.location.lat, n.location.lon)
+            for n in FileProcessor(extract, NODE).with_filter(
+                IdFilter(nodes | {n for refs, _ in outlines.values() for n in refs})
+            )
+            if isinstance(n, Node) and n.location.valid()
+        }
+        for n in nodes & located.keys():
+            self.at[f"n{n}"] = located[n]
+        for w, (refs, level) in outlines.items():
+            points = [located[n] for n in refs if n in located]
             if points:
-                self.at[f"w{w.id}"] = (
+                self.at[f"w{w}"] = (
                     sum(p[0] for p in points) / len(points),
                     sum(p[1] for p in points) / len(points),
                 )
-            if w.is_closed() and len(points) == len(w.nodes) > 3:
-                self.areas[f"w{w.id}"] = square_metres(points)
-                self.rings[f"w{w.id}"] = points
+            if len(points) == len(refs) > 3 and refs[0] == refs[-1]:
+                self.areas[f"w{w}"] = square_metres(points)
+                self.rings[f"w{w}"] = points
             with suppress(ValueError):
-                self.levels[f"w{w.id}"] = float(w.tags.get("level") or "")
+                self.levels[f"w{w}"] = float(level)
 
 
 def metres(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -258,13 +272,13 @@ def build_platforms(
     to the OSM platforms its trains stop at there."""
     extract = fetch_extract()
     relations = Relations()
-    relations.apply_file(str(extract))
+    relations.apply_file(str(extract), filters=[TagFilter(("route", "subway"))])
     members = [m for _, ms in relations.relations for m in ms]
     locations = Locations(
+        extract,
         {ref for t, ref, _ in members if t == "n"},
         {ref for t, ref, _ in members if t == "w"},
     )
-    locations.apply_file(str(extract), locations=True)
     print(f"{len(relations.relations)} route relations")
 
     # (route, previous stop, stop, next stop) -> platform -> trains, over every feed,
