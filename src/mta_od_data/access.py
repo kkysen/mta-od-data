@@ -56,7 +56,6 @@ from statistics import median
 from typing import Annotated
 
 import numpy as np
-import osmium
 from osmium import FileProcessor
 from osmium.filter import IdFilter, KeyFilter, TagFilter
 from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
@@ -137,6 +136,12 @@ A_DIVISION_FT = 510
 SIR_FT = 300
 # The ways OSM maps a platform's trains' tracks as.
 TRACKS = {"subway", "rail", "light_rail"}
+# `osmium`'s `IdFilter` keeps a 4 MiB bitmap for each run of 2**ID_RUN_BITS IDs
+# it holds any of, as `libosmium`'s `IdSetDense` does.
+ID_RUN_BITS = 25
+# How many of those runs `_node_locations` looks up nodes in at once:
+# each pass reads every node again, but each run takes 4 MiB while it's read.
+ID_RUNS_PER_PASS = 105
 # How far a track beside a platform is from its outline, at most, in metres:
 # a train's side is about 1.6 m from its track's middle,
 # with room for OSM's tracks and outlines being a little off.
@@ -438,17 +443,28 @@ class _PlatformWays(Relations):
         return found
 
 
-class _NodeLocations(osmium.SimpleHandler):
-    """Each wanted node's `(lon, lat)`."""
+def _node_locations(extract: Path, nodes: set[int]) -> dict[int, tuple[float, float]]:
+    """Each of `nodes`' `(lon, lat)`, picked out of the extract by `IdFilter`s.
 
-    def __init__(self, nodes: set[int]) -> None:
-        super().__init__()
-        self.wanted = nodes
-        self.at: dict[int, tuple[float, float]] = {}
-
-    def node(self, n: Node) -> None:
-        if n.id in self.wanted:
-            self.at[n.id] = (n.location.lon, n.location.lat)
+    An `IdFilter` keeps a bitmap of 4 MiB for each run of 2**ID_RUN_BITS IDs
+    it holds any of, and the tracks' nodes are in nearly all of them,
+    so one filter for all the nodes would take about 1.6 GiB.
+    The nodes are looked up in passes instead,
+    each over the nodes in at most `ID_RUNS_PER_PASS` of those runs.
+    Each pass reads every node, but in `osmium`, not in Python,
+    which would take several times as long.
+    """
+    runs = sorted({n >> ID_RUN_BITS for n in nodes})
+    at: dict[int, tuple[float, float]] = {}
+    for i in range(0, len(runs), ID_RUNS_PER_PASS):
+        these = set(runs[i : i + ID_RUNS_PER_PASS])
+        # The filter is freed with its pass, before the next one's is made.
+        for n in FileProcessor(extract, NODE).with_filter(
+            IdFilter(n for n in nodes if n >> ID_RUN_BITS in these)
+        ):
+            if isinstance(n, Node):
+                at[n.id] = (n.location.lon, n.location.lat)
+    return at
 
 
 @dataclass(frozen=True, slots=True)
@@ -668,8 +684,9 @@ def osm_lengths(
     as locals and expresses at an island between them,
     or the platform's longest edge where no relation's stop is on either.
 
-    The extract is read twice: for the tracks, platforms, and route relations,
+    The extract is read for the tracks, platforms, and route relations,
     picked out by `osmium`'s filters, and then for their nodes' locations,
+    in a few passes by `_node_locations`, also by `osmium`'s filters,
     not with every node's location at hand, which takes over a gigabyte.
     """
     # `lidar` reads this module's table.
@@ -704,7 +721,8 @@ def osm_lengths(
                     listed[i + 1][0] if i + 1 < len(listed) else node,
                 )
             )
-    locations = _NodeLocations(
+    located = _node_locations(
+        extract,
         {n for ps in pieces.values() for p in ps for n in outlined.nodes[p]}
         | set(outlined.joined)
         | {
@@ -712,15 +730,14 @@ def osm_lengths(
             for ss in stops_at.values()
             for s in ss
             for n in (s.node, s.before, s.after)
-        }
+        },
     )
-    locations.apply_file(str(extract))
-    track_nodes = [n for n in outlined.joined if n in locations.at]
-    track_at = np.array([locations.at[n] for n in track_nodes]).reshape(-1, 2)
+    track_nodes = [n for n in outlined.joined if n in located]
+    track_at = np.array([located[n] for n in track_nodes]).reshape(-1, 2)
 
     def outline(way: str) -> list[tuple[float, float]] | None:
         nodes = outlined.nodes[way]
-        at = [locations.at[n] for n in nodes if n in locations.at]
+        at = [located[n] for n in nodes if n in located]
         # Outlined, not mapped as a line or with nodes missing.
         return at if len(at) == len(nodes) > 3 and nodes[0] == nodes[-1] else None
 
@@ -763,14 +780,12 @@ def osm_lengths(
             return 0
         going = _metres(np.array([after]), before)[0]
         for s in stops_at.get((r["route"], r["platform"]), []):
-            if not {s.node, s.before, s.after} <= locations.at.keys():
+            if not {s.node, s.before, s.after} <= located.keys():
                 continue
-            travel = _metres(np.array([locations.at[s.after]]), locations.at[s.before])[
-                0
-            ]
+            travel = _metres(np.array([located[s.after]]), located[s.before])[0]
             if travel @ going <= 0:
                 continue
-            node = Point(_metres(np.array([locations.at[s.node]]), origin)[0])
+            node = Point(_metres(np.array([located[s.node]]), origin)[0])
             apart, i = min((e.track.distance(node), i) for i, e in enumerate(edges))
             # On its track, not another.
             if apart < 1:
