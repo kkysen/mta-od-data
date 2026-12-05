@@ -156,6 +156,11 @@ The columns:
 - **On**, **Off**: those separately.
 - **Transfers On + Off**: boardings and alightings that are transfers,
   not the journey's first boarding or last alighting.
+- **Riders Transferring**: riders changing from one ride to the next there,
+  each change once at the place it gets off at and once at the place it gets on at,
+  or once if those are the same place.
+  So a change from the 7 to the N at Queensboro Plaza counts once at each of its two stations,
+  and once at its complex.
 - **Staying On**: riders on trains that stop there and who stay on.
 
 For platforms only, how busy each is for its size:

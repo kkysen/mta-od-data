@@ -11,6 +11,8 @@ all with fare evaders unless `--no-fare-evasion`.
 - A place (complex, station, station direction)
   counts each ride's boarding and alighting there,
   which of those are transfers (not the journey's first boarding or last alighting),
+  riders transferring there, each change from one ride to the next once
+  at each place it gets off or on at (once if both),
   and riders staying on a train stopping there.
   With `--route` but not `--by route`, consecutive rides on `--route`'s routes
   changing at the same stop are one ride: an N to R change at 59 St is neither.
@@ -227,11 +229,13 @@ def place_table(
     hours: list[tuple[Any, ...]],
     platforms: list[tuple[Any, ...]],
     loads: list[tuple[Any, ...]],
+    changes: list[tuple[Any, ...]],
     cols: list[Column],
     names_: Names,
 ) -> list[str]:
     """`place_rows`' rows as a table, with each place's busiest hour
     from `hours`, `(stop, dir, platform, [route,] hour, riders on + off)` rows,
+    its riders changing trains there from `change_rows`' `changes`,
     and for a platform, its area and its riders on and off per m² of it,
     and its most riders on it at once,
     from `loads`, `(stop, dir, platform, minute, riders)` rows."""
@@ -261,8 +265,10 @@ def place_table(
     # Complexes sum their stations' rows.
     k = len(cols)
     merged: defaultdict[tuple[str, ...], list[float]] = defaultdict(
-        lambda: [0.0] * (k + 4)
+        lambda: [0.0] * (k + 5)
     )
+    # Where in `merged` riders changing trains go: after transfers on and off.
+    changing = k + 3
 
     def identity(stop: str, d: str, platform: str) -> tuple[str, ...]:
         """The place a row is at, which its name must be unique to."""
@@ -296,7 +302,20 @@ def place_table(
             if named.setdefault(key, place) != place:
                 raise ValueError(f"{named[key]} and {place} are both named {key}")
             for j, v in enumerate(rest):
-                merged[key][j] += v or 0.0
+                merged[key][j + (j >= changing)] += v or 0.0
+    # Each change once at each place it gets off or on at, by the place's identity:
+    # once where it's off and on at the same place, or at a virtual complex
+    # that both its places are part of.
+    for *ends, riders in sorted(changes, key=as_text):
+        touched: dict[tuple[str, ...], tuple[str, ...]] = {}
+        for stop, d, platform, groups in (ends[:4], ends[4:]):
+            if stop is None:
+                continue
+            for grp in [(g,) for g in groups] if with_route else [()]:
+                for name, place in places(stop, d, platform):
+                    touched[(*place, *grp)] = (*name, *grp)
+        for key in touched.values():
+            merged[key][changing] += riders
     peaks = busiest(
         (*name, *rest) for stop, d, p, *rest in hours for name, _ in places(stop, d, p)
     )
@@ -316,6 +335,7 @@ def place_table(
             f"On, {cols[0].label}",
             f"Off, {cols[0].label}",
             f"Transfers On + Off, {cols[0].label}",
+            f"Riders Transferring, {cols[0].label}",
             f"Staying On, {cols[0].label}",
             "Peak Hour",
             f"On + Off in Peak Hour, {cols[0].label}",
@@ -340,7 +360,7 @@ def place_table(
         ),
         table_rule(
             "l" * len(head)
-            + "r" * (k + 4)
+            + "r" * (k + 5)
             + "lr"
             + "rrr" * bool(areas)
             + "lrr" * bool(most)
@@ -574,6 +594,7 @@ def ridership(
             got.hours,
             got.platforms,
             got.loads,
+            got.changes,
             cols,
             load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
         )

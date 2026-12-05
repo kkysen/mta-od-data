@@ -178,7 +178,7 @@ def load_legs(cols: Sequence[Column]) -> list[str]:
     # `stops` was 81M strings. Each lists its values in text order,
     # so any order by them is the text's, and casting a value not listed fails.
     # From the distinct legs, far fewer than the paths' legs.
-    for table in ["staying", "events", "legs", "leg_stops", "paths"]:
+    for table in ["changes", "staying", "events", "legs", "leg_stops", "paths"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
     db.execute(
         f"""
@@ -357,7 +357,9 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
     riders per column by stop, platform direction, route,
     and whether it's a boarding and a transfer;
     and the first column's riders staying on at each stop between, as `staying`,
-    by stop, platform direction, and route.
+    by stop, platform direction, and route;
+    and the first column's riders changing from one ride to the next, as `changes`,
+    by where they get off and where they get on.
     With `merge`, consecutive rides on `routes` changing at a stop are one ride,
     staying on there.
 
@@ -370,7 +372,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
     # Directions and platforms as `ENUM`s, as `load_legs` does routes and stops:
     # every one of `events`' rows had both as text.
     # Listed from `directions`, the only place they come from, and `''` for none.
-    for table in ["staying", "events"]:
+    for table in ["changes", "staying", "events"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
     for name, a, b in [("dir_id", "da", "db"), ("platform_id", "pa", "pb")]:
         db.execute(f"DROP TYPE IF EXISTS {name}")
@@ -401,7 +403,8 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             FROM l
             WINDOW p AS (PARTITION BY path ORDER BY i)
         )
-        SELECT * FROM w WHERE f
+        -- Every ride, kept or not, for `changes` to pair each with the next.
+        SELECT * FROM w WHERE route != 'walk'
         """,
         {"routes": list(routes), "merge": merge},
     )
@@ -420,7 +423,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             FROM rides w
             LEFT JOIN directions d
                 ON d.route = w.route AND d.a = stops[1] AND d.b = stops[2]
-            WHERE NOT cont_in
+            WHERE f AND NOT cont_in
             UNION ALL
             SELECT stops[-1], coalesce(d.db, '')::dir_id,
                 coalesce(d.pb, '')::platform_id, w.route,
@@ -428,7 +431,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             FROM rides w
             LEFT JOIN directions d
                 ON d.route = w.route AND d.a = stops[-2] AND d.b = stops[-1]
-            WHERE NOT cont_out
+            WHERE f AND NOT cont_out
         )
         GROUP BY ALL
         """
@@ -439,7 +442,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         CREATE OR REPLACE TEMP TABLE staying AS
         WITH between AS (
             SELECT route, stops, {first}, unnest(range(2, len(stops))) AS j
-            FROM rides
+            FROM rides WHERE f
         )
         SELECT stops[j] AS stop, coalesce(d.da, '')::dir_id AS dir,
             coalesce(d.pa, '')::platform_id AS platform, b.route, sum({first}) AS riders
@@ -454,6 +457,40 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         LEFT JOIN directions d
             ON d.route = w.route AND d.a = stops[-2] AND d.b = stops[-1]
         WHERE cont_out
+        GROUP BY ALL
+        """
+    )
+    # A change is getting off a ride, then on the journey's next ride,
+    # past any walk between; not where `merge` makes the two one ride (`cont_out`).
+    # Each side by stop, platform direction, platform, and route,
+    # or all `NULL` where its ride isn't on `routes`.
+    db.execute(
+        f"""
+        CREATE OR REPLACE TEMP TABLE changes AS
+        WITH n AS (
+            SELECT route, f, cont_out, {first},
+                stops[-2] AS last_a, stops[-1] AS last_b,
+                lead(route) OVER p AS next_route, lead(stops[1]) OVER p AS next_a,
+                lead(stops[2]) OVER p AS next_b, lead(f) OVER p AS next_f
+            FROM rides
+            WINDOW p AS (PARTITION BY path ORDER BY i)
+        )
+        SELECT
+            if(f, last_b, NULL) AS off_stop,
+            if(f, coalesce(d.db, ''), NULL)::dir_id AS off_dir,
+            if(f, coalesce(d.pb, ''), NULL)::platform_id AS off_platform,
+            if(f, n.route, NULL) AS off_route,
+            if(next_f, next_a, NULL) AS on_stop,
+            if(next_f, coalesce(e.da, ''), NULL)::dir_id AS on_dir,
+            if(next_f, coalesce(e.pa, ''), NULL)::platform_id AS on_platform,
+            if(next_f, next_route, NULL) AS on_route,
+            sum({first}) AS riders
+        FROM n
+        LEFT JOIN directions d
+            ON d.route = n.route AND d.a = n.last_a AND d.b = n.last_b
+        LEFT JOIN directions e
+            ON e.route = n.next_route AND e.a = n.next_a AND e.b = n.next_b
+        WHERE next_route IS NOT NULL AND NOT cont_out AND (f OR next_f)
         GROUP BY ALL
         """
     )
@@ -492,6 +529,30 @@ def place_rows(with_route: bool, names: list[str]) -> list[tuple[Any, ...]]:
             -- Full, for stops riders only stay on at.
             SELECT stop, dir, platform{grp}, {values}, coalesce(staying, 0)
             FROM e FULL JOIN s USING (stop, dir, platform{grp})
+            """
+        )
+        .fetchall()
+    )
+
+
+def change_rows(with_route: bool) -> list[tuple[Any, ...]]:
+    """`changes` by where riders get off and where they get on:
+    `(stop, dir, platform, groups)` for each, its stop `None` for a ride off `--route`,
+    `groups` its route's `--by route` rows if `with_route` (else empty),
+    then the first column's riders."""
+    groups = "list(grp ORDER BY grp)" if with_route else "[]::VARCHAR[]"
+    return (
+        connection()
+        .execute(
+            f"""
+            WITH g AS (SELECT route, {groups} AS grps FROM route_groups GROUP BY route)
+            SELECT off_stop, off_dir, off_platform, coalesce(o.grps, []),
+                on_stop, on_dir, on_platform, coalesce(n.grps, []),
+                sum(riders)::DOUBLE
+            FROM changes c
+            LEFT JOIN g o ON o.route = c.off_route
+            LEFT JOIN g n ON n.route = c.on_route
+            GROUP BY ALL
             """
         )
         .fetchall()
@@ -748,6 +809,8 @@ class Computed:
     # `--by platform`: `platform_routes`, and `platform_loads`.
     platforms: list[tuple[Any, ...]] = field(default_factory=list)
     loads: list[tuple[Any, ...]] = field(default_factory=list)
+    # A place's riders changing trains, by `change_rows`.
+    changes: list[tuple[Any, ...]] = field(default_factory=list)
     # `--by route`: each row's service.
     service: dict[str, RouteService] = field(default_factory=dict)
     # `--by trip`: each route's most crowded trains.
@@ -801,6 +864,7 @@ def compute(
             loads=platform_loads(manifest, evasion, days)
             if place is By.PLATFORM and not with_route
             else [],
+            changes=change_rows(with_route),
         )
     if By.LINE in dims:
         line_hops_table(load_lines(lines))
