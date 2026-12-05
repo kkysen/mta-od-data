@@ -2,7 +2,8 @@
 
 Both `mta-od-data ridership` and `mta-od-data analyze free-transfers` use this,
 so they count changes the same way.
-It's its own module so `free-transfers`' cache key doesn't cover all of `ridership/`.
+It's its own module so the cache key of `free-transfers`,
+on `free_transfers_compute.py`, doesn't cover all of `ridership/`.
 """
 
 
