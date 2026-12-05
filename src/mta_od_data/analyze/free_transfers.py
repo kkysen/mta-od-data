@@ -22,7 +22,7 @@ and either alone would save more than its share here.
 
 Each complex's riders changing trains there, today and with free transfers,
 pair each ride with the journey's next one as `mta-od-data ridership` does,
-by `ridership.compute.next_rides`,
+by `analyze.changes.next_rides`,
 and count each change once at each complex it gets off or on at (once if both).
 """
 
@@ -36,6 +36,7 @@ from typing import Annotated
 from duckdb import DuckDBPyConnection
 from typer import Context, Option, Typer
 
+from mta_od_data.analyze.changes import next_rides
 from mta_od_data.analyze.common import connection, load_names
 from mta_od_data.analyze.markdown import table_row, table_rule
 from mta_od_data.analyze.path_riders import DatePaths, date_paths, read_manifest
@@ -43,7 +44,6 @@ from mta_od_data.artifacts import CACHE, cached_value, files, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import complexes_csv, stations_csv
 from mta_od_data.invocation import produced_by
-from mta_od_data.ridership.compute import next_rides
 
 app = Typer()
 
@@ -271,8 +271,7 @@ def cached_compare(today: Path, free: Path, stations: Path) -> Compared:
     this module's source and what it imports, `stations` by content,
     and every file of both routing runs by size and modification time,
     as its DuckDB passes read every path of both.
-    The `raptor` extension it imports, through `builds`, by its sources,
-    and `ridership.compute`, whose `next_rides` pairs rides into changes."""
+    The `raptor` extension it imports, through `builds`, by its sources."""
     # Here, not at the top, as in `free_transfers`.
     from mta_od_data.builds import EXTENSION, crate_sources
 

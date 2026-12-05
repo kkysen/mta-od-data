@@ -17,6 +17,7 @@ from typing import Any
 import json5
 from typer import BadParameter
 
+from mta_od_data.analyze.changes import next_rides
 from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import (
     AveragePaths,
@@ -350,26 +351,6 @@ def directions_table(manifest: Path) -> None:
         },
     )
     built["directions"] = manifest
-
-
-def next_rides(rides: str, keep: str) -> str:
-    """A `SELECT` of each ride in `rides` with the journey's next ride, past any walk:
-    a change is getting off the one, then on the other.
-    `rides` has every path's rides but not its walks, by `path` and their order `i`,
-    each with its `route` and `stops`.
-    Each ride keeps `keep`, which can use the window `p`, each path's rides in order,
-    and gets its last two stops, `last_a` and `last_b`, where riders get off,
-    and the next ride's `next_route` and first two stops, `next_a` and `next_b`.
-    After a journey's last ride, which makes no change, `next_route` is `NULL`.
-
-    `mta-od-data analyze free-transfers` counts changes by this too."""
-    return f"""
-        SELECT {keep}, stops[-2] AS last_a, stops[-1] AS last_b,
-            lead(route) OVER p AS next_route, lead(stops[1]) OVER p AS next_a,
-            lead(stops[2]) OVER p AS next_b
-        FROM {rides}
-        WINDOW p AS (PARTITION BY path ORDER BY i)
-    """
 
 
 def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
