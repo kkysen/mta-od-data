@@ -180,8 +180,9 @@ nor the train-based steps, without also diffing the trips files.
 
 That saves about 10 s, and only on a commit that changes routing,
 out of a regeneration that takes minutes, so stage 2 is held.
-Platform directions (7% of `compute`, and independent of routing)
-are instead being cached separately by the GTFS feeds.
+Platform directions and route service (7% of `compute`, and independent of routing)
+spent their time parsing the GTFS feeds,
+which are instead cached by content.
 
 ## Proving it equal to a full run
 
