@@ -11,16 +11,34 @@ Measured in this session (2026-11-18):
 - Full routing, 25 dates, two runs (as today and with `--street-walks`): about 8:30,
   roughly 10 s a date, most of it `assign::route` over every origin.
 - September alone, 5 dates, two runs: 1:17.
-- A September regeneration of every report: 3:14 to 4:37,
-  most of it `ridership`'s `compute` recounting its rows
-  over every date's paths, not the routing.
+- A September regeneration of every report: 3:14 to 4:37.
+  The earlier reading, that most of it was `ridership`'s `compute`, doesn't hold, see below.
 - A commit changing nothing the reports read: about 5 s (all cached).
 
-So a change that reaches the routing costs routing plus recounting,
-and recounting is now the bigger part on a September commit.
+Measured later (2026-12-05, `main` at `d40914f`, September 2025),
+all eight September `ridership` reports' `compute` in one process,
+as the commit's snapshot tests run them:
+
+- Uncached: 536 G instructions (`instructions:u`), 22.6 s wall, 72 s CPU, on 4 DuckDB threads.
+  Instruction counts repeat within 0.5% from run to run.
+- With path riders cached, as on a commit that doesn't change routing: 362 G, 16.2 s.
+- By step, uncached:
+  averaging path riders 32% (8.1 s),
+  building ride and change events 26% (3.3 s),
+  loading legs 8% (2.3 s),
+  platform directions from the GTFS feeds 7% (2.6 s, independent of routing),
+  route and line rows 11% (3.8 s),
+  and train-based sums, platform loads, and crowded trains about 14% (about 2 s).
+- With everything cached, the commit hook's September snapshot tests
+  (`pytest -m "e2e and not full"`) take 5.6 s in all.
+
+So `compute` is about 22 s of a September regeneration that takes minutes,
+and isn't most of it.
+What dominates an uncached regeneration is most likely routing itself,
+but that hasn't been measured (it needs a September reroute).
 Stage 1 below was measured on two real changes and dropped:
 it would save at most about a fifth of the routing.
-Stage 2 is the plan.
+Stage 2 is held, see its Measured section.
 
 ## How routing is split today
 
@@ -147,6 +165,24 @@ which stays in the cache.
 - `DISTINCT` lists (routes, legs, lines used): kept with counts, dropping a name at zero.
 - Anything truly not decomposable, if one turns up: recomputed in full.
 
+### Measured
+
+Profiled on the same run as "Where the time goes now".
+One real routing change (2026-11-18, the level climbs) changed the riders of 0.9% of the
+2.89M averaged September paths (25,809), carrying 0.6% of riders.
+
+Stage 2 could skip loading legs, building events, and route and line rows for unchanged paths:
+about 46% of `compute`, from about 536 G to about 290 G instructions,
+and from about 22 s to about 12 s.
+It can't skip averaging path riders,
+which reads every path to find the changes,
+nor the train-based steps, without also diffing the trips files.
+
+That saves about 10 s, and only on a commit that changes routing,
+out of a regeneration that takes minutes, so stage 2 is held.
+Platform directions (7% of `compute`, and independent of routing)
+are instead being cached separately by the GTFS feeds.
+
 ## Proving it equal to a full run
 
 The incremental path is only an optimization,
@@ -167,16 +203,23 @@ so every result must be byte-identical to a full run's.
    That's the most stage 1 can save on that change,
    and shows whether it's worth building.
    Done: most origins change (stage 1's Measured), so stage 1 is dropped.
-2. **Stage 2 for the `ridership` recount**, now the larger cost on a September commit,
-   from the rows that changed between the previous routing run of the same dates and the new one.
-   Then OD-only and report-only changes, where the changed rows are easy to find.
+2. **Stage 2 for the `ridership` recount**, held:
+   it would save about 10 s of about 22 s, only on a commit that changes routing (Stage 2's Measured).
+   Revisit if routing is made fast, or if a September reroute shows `compute` is most of a regeneration.
+   It would work from the rows that changed between the previous routing run of the same dates and the new one,
+   then OD-only and report-only changes, where the changed rows are easy to find.
 3. ~~**Stage 1 for removed or longer walks**, the exact case.~~ Dropped with stage 1.
 4. ~~**Stage 1 for added or shorter walks**, with the bound, measuring how many origins it keeps.~~ Dropped with stage 1.
 5. ~~**Timetable changes within a feed version.**~~ Dropped with stage 1.
 
 ## Open questions
 
-These were all stage 1's, moot now it's dropped.
+- What dominates an uncached September regeneration:
+  routing is the likely answer, but that hasn't been measured,
+  and it needs a September reroute timed alongside the `compute` and test times above.
+  Until then stage 2 stays held.
+
+These were stage 1's, moot now it's dropped.
 
 - How many origins the added-walk bound rules out in practice:
   if it keeps most of them, stage 1 needs exact per-departure labels instead,
