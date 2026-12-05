@@ -158,6 +158,8 @@ Each OD row's time saved is its mean journey as today less each of its paths' wi
 split evenly between the transfers out of the system a path makes,
 and grouped by the two complexes each joins, either way.
 Every transfer is free at once, so two serving the same riders split them.
+It also lists the complexes whose riders changing trains there change the most,
+counted as `mta-od-data ridership`'s Riders Transferring counts them.
 
 Report: [`free_transfers.md`](free_transfers.md).
 

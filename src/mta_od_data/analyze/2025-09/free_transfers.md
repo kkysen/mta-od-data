@@ -73,3 +73,60 @@ Each way's riders are in the order the transfer names its complexes.
 | 48 | Nostrand Av (A,C) ↔ Franklin Av (C,S) | 6:54 | 1,102 | 428 / 674 | 39:59 | 2:11 |
 | 49 | Sutphin Blvd (F) ↔ Sutphin Blvd-Archer Av-JFK Airport (E,J,Z) | 8:34 | 1,177 | 584 / 593 | 38:09 | 1:57 |
 | 50 | 103 St (B,C) ↔ 103 St (1) | 10:23 | 649 | 258 / 390 | 37:48 | 3:30 |
+
+## The 50 complexes whose transfers change the most
+
+Riders changing trains at each complex, today and with free walks: each change from one ride to the next counted once at each complex it gets off or on at (once if both), as `mta-od-data ridership`'s Riders Transferring counts them, but of the riders above, as routed, without fare evaders, and by the MTA's complexes alone, not combined ones like Times Sq's.
+
+| # | Complex | Riders transferring today | With free walks | Change |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Times Sq-42 St/PABT (1,2,3,7,A,C,E,N,Q,R,S,W) | 270,201 | 213,678 | -56,523 |
+| 2 | 50 St (1) | 11 | 23,216 | +23,205 |
+| 3 | 57 St-7 Av (N,Q,R,W) | 10,972 | 31,966 | +20,994 |
+| 4 | Fulton St (G) | 0 | 15,308 | +15,308 |
+| 5 | 14 St-Union Sq (4,5,6,L,N,Q,R,W) | 214,465 | 200,186 | -14,279 |
+| 6 | Chambers St/WTC/Park Pl/Cortlandt St (2,3,A,C,E,R,W) | 11,938 | 26,154 | +14,216 |
+| 7 | Hoyt St (2,3) | 0 | 13,322 | +13,322 |
+| 8 | 50 St (C,E) | 9,025 | 21,999 | +12,974 |
+| 9 | Broadway (G) | 0 | 12,510 | +12,510 |
+| 10 | 42 St-Bryant Pk/5 Av (7,B,D,F,M) | 46,408 | 35,425 | -10,984 |
+| 11 | Hoyt-Schermerhorn Sts (A,C,G) | 32,980 | 43,867 | +10,888 |
+| 12 | 14 St/6 Av (1,2,3,F,L,M) | 73,347 | 62,508 | -10,839 |
+| 13 | 49 St (N,R,W) | 89 | 10,361 | +10,272 |
+| 14 | 161 St-Yankee Stadium (4,B,D) | 22,974 | 14,123 | -8,852 |
+| 15 | 149 St-Hostos (2,4,5) | 33,923 | 25,217 | -8,706 |
+| 16 | Jay St-MetroTech (A,C,F,R) | 68,621 | 60,444 | -8,177 |
+| 17 | Lorimer St (J,M) | 88 | 7,750 | +7,662 |
+| 18 | 125 St (4,5,6) | 60,567 | 53,334 | -7,233 |
+| 19 | Lexington Av/63 St (M,Q) | 71,123 | 63,911 | -7,212 |
+| 20 | 7 Av (B,D,E) | 47,485 | 54,426 | +6,941 |
+| 21 | Lafayette Av (C) | 0 | 6,919 | +6,919 |
+| 22 | Wall St (4,5) | 0 | 6,463 | +6,463 |
+| 23 | Lexington Av/59 St (4,5,6,N,R,W) | 107,042 | 100,716 | -6,326 |
+| 24 | 4 Av-9 St (F,G,R) | 18,318 | 11,997 | -6,321 |
+| 25 | Hewes St (J,M) | 60 | 6,351 | +6,292 |
+| 26 | Grand Central-42 St (4,5,6,7,S) | 105,401 | 99,592 | -5,809 |
+| 27 | Canal St (A,C,E) | 2,684 | 8,484 | +5,800 |
+| 28 | Christopher St-Stonewall (1) | 0 | 5,624 | +5,624 |
+| 29 | 168 St-Washington Hts (1,A,C) | 20,034 | 14,530 | -5,505 |
+| 30 | DeKalb Av (B,Q,R) | 28,501 | 33,871 | +5,370 |
+| 31 | Rector St (1) | 0 | 5,235 | +5,235 |
+| 32 | Brooklyn Bridge-City Hall/Chambers St (4,5,6,J,Z) | 13,387 | 18,576 | +5,188 |
+| 33 | Queens Plaza (E,F,R) | 14,345 | 19,479 | +5,134 |
+| 34 | Atlantic Av (2,3,4,5,B,D,N,Q,R) | 109,135 | 114,251 | +5,116 |
+| 35 | 34 St-Penn Station (1,2,3) | 4,349 | 9,168 | +4,819 |
+| 36 | Nevins St (2,3,4,5) | 10,339 | 15,055 | +4,716 |
+| 37 | Queensboro Plaza (7,N,W) | 59,468 | 64,043 | +4,576 |
+| 38 | 116 St (2,3) | 32 | 4,605 | +4,574 |
+| 39 | Prince St (R,W) | 6 | 4,496 | +4,490 |
+| 40 | 23 St (1) | 0 | 4,487 | +4,487 |
+| 41 | 145 St (1) | 0 | 4,415 | +4,415 |
+| 42 | Fulton St (2,3,4,5,A,C,J,Z) | 59,525 | 55,194 | -4,330 |
+| 43 | City Hall (R,W) | 0 | 4,278 | +4,278 |
+| 44 | 57 St (M) | 244 | 4,318 | +4,074 |
+| 45 | Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R) | 145,545 | 141,564 | -3,981 |
+| 46 | Court Sq-23 St (7,E,F,G) | 54,833 | 58,664 | +3,831 |
+| 47 | Myrtle-Wyckoff Avs (L,M) | 15,865 | 12,035 | -3,829 |
+| 48 | Broadway Junction (A,C,J,L,Z) | 64,118 | 60,547 | -3,571 |
+| 49 | W 4 St-Wash Sq (A,B,C,D,E,F,M) | 82,099 | 85,643 | +3,544 |
+| 50 | Delancey St-Essex St (F,J,M,Z) | 17,854 | 14,399 | -3,455 |

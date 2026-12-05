@@ -19,9 +19,15 @@ those are counted, not attributed.
 
 Every transfer is free at once, so two that serve the same riders split them,
 and either alone would save more than its share here.
+
+Each complex's riders changing trains there, today and with free transfers,
+pair each ride with the journey's next one as `mta-od-data ridership` does,
+by `ridership.compute.next_rides`,
+and count each change once at each complex it gets off or on at (once if both).
 """
 
 import sys
+from collections import defaultdict
 from csv import DictReader, DictWriter
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,6 +43,7 @@ from mta_od_data.artifacts import CACHE, cached_value, files, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import complexes_csv, stations_csv
 from mta_od_data.invocation import produced_by
+from mta_od_data.ridership.compute import next_rides
 
 app = Typer()
 
@@ -87,6 +94,37 @@ _FREE = """
     JOIN today t USING (hour, origin, destination)
 """
 
+# Riders changing from each ride of a run's paths to the next,
+# by the stop they get off at and the one they get on at,
+# as `mta-od-data ridership` pairs them, by `next_rides`.
+_CHANGES = f"""
+    WITH legs AS (
+        SELECT path_id AS path,
+            unnest(string_split(path, ' | ')) AS leg,
+            unnest(range(1, len(string_split(path, ' | ')) + 1)) AS i
+        FROM read_parquet($texts)
+    ),
+    rides AS (
+        SELECT path, i, split_part(leg, ' ', 1) AS route,
+            string_split(split_part(leg, ' ', 2), '>') AS stops
+        FROM legs
+        WHERE split_part(leg, ' ', 1) != 'walk'
+    ),
+    n AS ({next_rides("rides", "path")}),
+    riders AS (
+        SELECT path_id AS path, sum(riders)::DOUBLE AS riders
+        FROM read_parquet($paths)
+        WHERE origin <> destination
+        GROUP BY ALL
+    )
+    SELECT last_b, next_a, sum(riders)
+    FROM n JOIN riders USING (path)
+    WHERE next_route IS NOT NULL
+    GROUP BY ALL
+    -- In a set order, so each complex's floating-point sum is too.
+    ORDER BY ALL
+"""
+
 
 @dataclass(slots=True)
 class Pair:
@@ -113,6 +151,35 @@ class Totals:
     saved_without: float = 0.0
 
 
+@dataclass(slots=True)
+class Transferring:
+    """Riders changing trains at a complex, averaged over a day,
+    each change once at each complex it gets off or on at (once if both),
+    as `mta-od-data ridership` counts them."""
+
+    complex: str
+    today: float = 0.0
+    # With every walk between complexes free.
+    free: float = 0.0
+
+    @property
+    def change(self) -> float:
+        return self.free - self.today
+
+
+@dataclass(slots=True)
+class Compared:
+    """`compare`'s result."""
+
+    # By the two complexes, in order.
+    pairs: dict[tuple[str, str], Pair]
+    totals: Totals
+    # By complex.
+    transferring: dict[str, Transferring]
+    # The weekdays averaged over.
+    days: int
+
+
 def _complex_of(stations: Path) -> dict[str, str]:
     with stations.open(newline="") as f:
         return {r["gtfs_stop_id"]: r["complex_id"] for r in DictReader(f)}
@@ -125,11 +192,23 @@ def _one(db: DuckDBPyConnection, query: str) -> tuple[float, float]:
     return float(row[0]), float(row[1])
 
 
-def compare(
-    today: Path, free: Path, stations: Path
-) -> tuple[dict[tuple[str, str], Pair], Totals, int]:
+def _transferring(
+    db: DuckDBPyConnection, d: DatePaths, complex_of: dict[str, str]
+) -> defaultdict[str, float]:
+    """`d`'s riders changing trains at each complex,
+    each change once at each complex it gets off or on at (once if both)."""
+    by_complex: defaultdict[str, float] = defaultdict(float)
+    params = {"texts": str(d.texts), "paths": str(d.paths)}
+    for off, on, riders in db.execute(_CHANGES, params).fetchall():
+        for c in {complex_of[off], complex_of[on]}:
+            by_complex[c] += riders
+    return by_complex
+
+
+def compare(today: Path, free: Path, stations: Path) -> Compared:
     """Each pair of complexes' transfers out of the system,
-    and the totals, averaged over the dates both manifests route, by their days,
+    the totals, and each complex's riders changing trains, today and with them,
+    averaged over the dates both manifests route, by their days,
     and how many days that is."""
     complex_of = _complex_of(stations)
     today_rows = {row["date"]: row for row in read_manifest(today)}
@@ -139,11 +218,16 @@ def compare(
     days = sum(int(row["days"]) for row in free_rows)
     pairs: dict[tuple[str, str], Pair] = {}
     totals = Totals()
+    transferring: dict[str, Transferring] = {}
     db = connection()
     for row in free_rows:
         weight = int(row["days"]) / days
         base = date_paths(today, today_rows[row["date"]])
         d = date_paths(free, row)
+        for c, riders in _transferring(db, base, complex_of).items():
+            transferring.setdefault(c, Transferring(c)).today += weight * riders
+        for c, riders in _transferring(db, d, complex_of).items():
+            transferring.setdefault(c, Transferring(c)).free += weight * riders
         added = street_transfers(d)
         db.execute(_TODAY, {"paths": str(base.paths)})
         db.execute(_TRANSFERS, {"texts": str(d.texts), "added": str(added)})
@@ -179,17 +263,16 @@ def compare(
                 if (pair := pairs.get(key)) is not None:
                     walk = int(r["walk"])
                     pair.walk = walk if pair.walk is None else min(pair.walk, walk)
-    return pairs, totals, days
+    return Compared(pairs, totals, transferring, days)
 
 
-def cached_compare(
-    today: Path, free: Path, stations: Path
-) -> tuple[dict[tuple[str, str], Pair], Totals, int]:
+def cached_compare(today: Path, free: Path, stations: Path) -> Compared:
     """`compare`'s result, from the cache if it's there for the same inputs:
     this module's source and what it imports, `stations` by content,
     and every file of both routing runs by size and modification time,
-    as its 50 DuckDB passes over them take about 25 s.
-    The `raptor` extension it imports, through `builds`, by its sources."""
+    as its DuckDB passes read every path of both.
+    The `raptor` extension it imports, through `builds`, by its sources,
+    and `ridership.compute`, whose `next_rides` pairs rides into changes."""
     # Here, not at the top, as in `free_transfers`.
     from mta_od_data.builds import EXTENSION, crate_sources
 
@@ -218,7 +301,11 @@ def _hours(secs: float) -> str:
 
 
 def render_markdown(
-    pairs: list[Pair], totals: Totals, names: dict[str, str], top_n: int
+    pairs: list[Pair],
+    totals: Totals,
+    transferring: list[Transferring],
+    names: dict[str, str],
+    top_n: int,
 ) -> str:
     saved = totals.saved_with + totals.saved_without
     lines = [
@@ -264,6 +351,31 @@ def render_markdown(
                 _duration(p.saved / p.total_riders),
             )
         )
+    lines += [
+        "",
+        f"## The {min(top_n, len(transferring))} complexes "
+        "whose transfers change the most",
+        "",
+        "Riders changing trains at each complex, today and with free walks: "
+        "each change from one ride to the next counted once "
+        "at each complex it gets off or on at (once if both), "
+        "as `mta-od-data ridership`'s Riders Transferring counts them, "
+        "but of the riders above, as routed, without fare evaders, "
+        "and by the MTA's complexes alone, not combined ones like Times Sq's.",
+        "",
+        "| # | Complex | Riders transferring today | With free walks | Change |",
+        table_rule("rlrrr"),
+    ]
+    for i, t in enumerate(transferring[:top_n], 1):
+        lines.append(
+            table_row(
+                str(i),
+                names.get(t.complex, t.complex),
+                f"{t.today:,.0f}",
+                f"{t.free:,.0f}",
+                f"{t.change:+,.0f}",
+            )
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -283,7 +395,9 @@ CSV_FIELDS = [
 @app.command()
 def free_transfers(
     ctx: Context,
-    top_n: Annotated[int, Option(help="Transfers to list in the report")] = 50,
+    top_n: Annotated[
+        int, Option(help="Transfers, and complexes, to list in the report")
+    ] = 50,
     csv_out: Annotated[Path | None, Option(help="Every transfer, as CSV")] = None,
     month: Annotated[
         str | None,
@@ -299,14 +413,17 @@ def free_transfers(
 
     start, end = report_dates(month)
     stations = stations_csv()
-    pairs_by_key, totals, days = cached_compare(
+    compared = cached_compare(
         routed(start=start, end=end),
         routed(street_walks=True, start=start, end=end),
         stations,
     )
-    pairs = sorted(pairs_by_key.values(), key=lambda p: (-p.saved, p.complexes))
+    pairs = sorted(compared.pairs.values(), key=lambda p: (-p.saved, p.complexes))
+    transferring = sorted(
+        compared.transferring.values(), key=lambda t: (-abs(t.change), t.complex)
+    )
     names = load_names(stations, complexes_csv()).complex
-    report = render_markdown(pairs, totals, names, top_n)
+    report = render_markdown(pairs, compared.totals, transferring, names, top_n)
     print(report)
     if csv_out:
         with csv_out.open("w", newline="") as f:
@@ -334,7 +451,7 @@ def free_transfers(
             "",
             "Which transfers out of the system would save riders the most time "
             "if they were free, on an average weekday "
-            f"({days} weekdays, as `assign-range` routes them): "
+            f"({compared.days} weekdays, as `assign-range` routes them): "
             "routed as today, where the only free ones are "
             "Lexington Av/59 St and 63 St's and Junius St and Livonia Av's, "
             "and with every walk between complexes on the streets free, "
