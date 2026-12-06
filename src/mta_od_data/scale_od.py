@@ -20,7 +20,6 @@ from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Annotated
-from urllib.request import urlretrieve
 
 from openpyxl import load_workbook
 from typer import Option, Typer
@@ -28,6 +27,7 @@ from typer import Option, Typer
 from mta_od_data import DATA
 from mta_od_data.analyze.common import connection
 from mta_od_data.downloads import od_parquet
+from mta_od_data.retry import retrieve
 
 app = Typer()
 
@@ -152,7 +152,7 @@ def fetch_spreadsheet(spreadsheet: Path = DEFAULT_SPREADSHEET) -> Path:
         print(f"fetching {SPREADSHEET_URL}")
         spreadsheet.parent.mkdir(parents=True, exist_ok=True)
         part = spreadsheet.with_name(f"{spreadsheet.name}.part")
-        urlretrieve(SPREADSHEET_URL, part)
+        retrieve(SPREADSHEET_URL, part)
         part.replace(spreadsheet)
     return spreadsheet
 

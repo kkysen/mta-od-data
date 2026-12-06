@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from mta_od_data import downloads
+from mta_od_data import retry
 from mta_od_data.downloads import od_parquet
 
 
@@ -15,7 +15,7 @@ def test_kept_when_there(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     def no_download(*args: object, **kwargs: object) -> None:
         raise AssertionError("downloaded again")
 
-    monkeypatch.setattr(downloads.subprocess, "run", no_download)
+    monkeypatch.setattr(retry.subprocess, "run", no_download)
     assert od_parquet(path) == path
 
 
@@ -27,7 +27,7 @@ def test_downloaded_whole(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
         calls.append(args)
         Path(args[args.index("--output") + 1]).write_bytes(b"rows")
 
-    monkeypatch.setattr(downloads.subprocess, "run", download)
+    monkeypatch.setattr(retry.subprocess, "run", download)
     assert od_parquet(path) == path
     assert path.read_bytes() == b"rows"
     assert not path.with_name(f"{path.name}.part").exists()

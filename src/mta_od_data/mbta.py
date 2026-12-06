@@ -14,12 +14,12 @@ from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 from typing import Annotated
-from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
+from mta_od_data.retry import retrieve
 
 fetch_app = Typer()
 build_app = Typer()
@@ -93,7 +93,7 @@ def fetch_feed(feed: Path = DEFAULT_FEED) -> Path:
     if not feed.exists():
         feed.parent.mkdir(parents=True, exist_ok=True)
         print(f"fetching {URL}")
-        urlretrieve(URL, feed)
+        retrieve(URL, feed)
     digest = hashlib.sha256(feed.read_bytes()).hexdigest()
     if digest != SHA256:
         raise SystemExit(f"{feed}: sha256 {digest}, not the pinned {SHA256}")

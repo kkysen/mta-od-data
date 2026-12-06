@@ -51,7 +51,6 @@ from itertools import pairwise
 from math import cos, hypot, radians
 from pathlib import Path
 from typing import Annotated
-from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 import osmium
@@ -67,6 +66,7 @@ from mta_od_data import DATA
 from mta_od_data.artifacts import CACHE, cached, cached_value, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import gtfs_feeds
+from mta_od_data.retry import retrieve
 from mta_od_data.ridership.service import stop_directions, trip_stops
 
 app = Typer()
@@ -285,7 +285,7 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
         # Beside it and renamed into place, so an interrupted fetch leaves no extract,
         # and only once its checksum is the pinned one.
         part = extract.with_name(f"{extract.name}.part")
-        urlretrieve(EXTRACT_URL, part)
+        retrieve(EXTRACT_URL, part)
         digest = sha256()
         with part.open("rb") as f:
             while chunk := f.read(1 << 20):

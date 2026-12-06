@@ -10,7 +10,6 @@ Apart from `builds`, so that the `analyze` commands reading only it
 don't import all that routing does.
 """
 
-import subprocess
 from pathlib import Path
 
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR, VERSIONS_FILE, fetch_version
@@ -30,6 +29,7 @@ from mta_od_data.prepare import (
     fetch_csv,
     od_csv,
 )
+from mta_od_data.retry import run_download
 
 # The release the OD Parquet is an asset of (see `README.md`).
 OD_RELEASE = "od-data"
@@ -45,7 +45,7 @@ def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
         return path
     print(f"downloading {path.name} from the {OD_RELEASE} release")
     part = path.with_name(f"{path.name}.part")
-    subprocess.run(
+    run_download(
         [
             "gh",
             "release",
@@ -57,7 +57,7 @@ def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
             str(part),
             "--clobber",
         ],
-        check=True,
+        f"downloading {path.name}",
     )
     part.replace(path)
     return path

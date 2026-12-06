@@ -4,13 +4,13 @@ from csv import DictReader
 from io import TextIOWrapper
 from pathlib import Path
 from typing import Annotated
-from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 import json5
 from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
+from mta_od_data.retry import retrieve
 
 app = Typer()
 
@@ -52,7 +52,7 @@ def fetch_version(dataset_id: str, out_dir: Path, *, force: bool) -> None:
         # Downloaded beside `out` and renamed into place,
         # so an interrupted fetch never leaves a truncated zip that looks done.
         part = out.with_suffix(".zip.part")
-        urlretrieve(url, part)
+        retrieve(url, part)
         part.replace(out)
     start, end = service_range(out)
     print(f"{out}: service {start} to {end}")
