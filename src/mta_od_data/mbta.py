@@ -24,10 +24,10 @@ from mta_od_data import DATA, ROOT
 fetch_app = Typer()
 build_app = Typer()
 
-# "Fall 2026, 2026-10-27T19:47:13+00:00, version D", from 2026-10-20 to 2026-12-12,
+# "Fall 2026, 2026-10-27T19:47:13+00:00, version D", from 2026-10-20 to 2026-10-22,
 # from https://cdn.mbta.com/archive/archived_feeds.txt.
 URL = "https://cdn.mbtace.com/archive/20261020.zip"
-SHA256 = "fdbbe7903ee7519edf3728df9ba65da18e17cb193545169daaf0763d1e44131c"
+SHA256 = "ccebf640bb8980f14602127946cfac6f06631ac11c89f773669fb82f59b82f77"
 DEFAULT_FEED = DATA / "mbta-gtfs" / "20261020.zip"
 DEFAULT_FIXTURE = ROOT / "raptor" / "tests" / "data" / "mbta-downtown"
 
