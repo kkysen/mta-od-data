@@ -1,6 +1,9 @@
 """The MBTA's GTFS, which has `pathways.txt` as the MTA's doesn't yet,
 for testing RAPTOR's pathways transfers:
 a pinned version, and a small fixture cut from it for `cargo test`.
+
+The pinned version is fetched from the `mbta-gtfs` release,
+not the MBTA's server, which `fetch_from_mbta` is for.
 """
 
 import csv
@@ -15,6 +18,7 @@ from zipfile import ZipFile
 from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
+from mta_od_data.downloads import release_asset
 from mta_od_data.retry import retrieve
 
 fetch_app = Typer()
@@ -24,6 +28,11 @@ build_app = Typer()
 # from https://cdn.mbta.com/archive/archived_feeds.txt.
 URL = "https://cdn.mbtace.com/archive/20261020.zip"
 SHA256 = "ccebf640bb8980f14602127946cfac6f06631ac11c89f773669fb82f59b82f77"
+# The release holding every pinned version,
+# each as `<feed date>-<first 8 hex of its sha256>.zip`, never overwritten:
+# a repin uploads a new asset beside the old ones.
+RELEASE = "mbta-gtfs"
+ASSET = f"20261020-{SHA256[:8]}.zip"
 DEFAULT_FEED = DATA / "mbta-gtfs" / "20261020.zip"
 DEFAULT_FIXTURE = ROOT / "raptor" / "tests" / "data" / "mbta-downtown"
 
@@ -82,16 +91,29 @@ def services_on(feed: ZipFile, day: date) -> set[str]:
     return services
 
 
-def fetch_feed(feed: Path = DEFAULT_FEED) -> Path:
-    """The pinned MBTA GTFS version, fetched if missing and checked against its hash."""
-    if not feed.exists():
-        feed.parent.mkdir(parents=True, exist_ok=True)
-        print(f"fetching {URL}")
-        retrieve(URL, feed)
+def check(feed: Path) -> Path:
     digest = hashlib.sha256(feed.read_bytes()).hexdigest()
     if digest != SHA256:
         raise SystemExit(f"{feed}: sha256 {digest}, not the pinned {SHA256}")
     return feed
+
+
+def fetch_from_mbta(feed: Path) -> Path:
+    """The version at `URL`, downloaded from the MBTA to `feed`, for what checks
+    the MBTA's feeds (the pinned copy is read from the release, not from here)."""
+    feed.parent.mkdir(parents=True, exist_ok=True)
+    print(f"fetching {URL}")
+    retrieve(URL, feed)
+    return feed
+
+
+def fetch_feed(feed: Path = DEFAULT_FEED) -> Path:
+    """The pinned MBTA GTFS version, downloaded from the release if missing
+    and checked against its hash."""
+    if not feed.exists():
+        feed.parent.mkdir(parents=True, exist_ok=True)
+        release_asset(RELEASE, ASSET, feed)
+    return check(feed)
 
 
 @fetch_app.command("mbta")

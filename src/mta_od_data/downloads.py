@@ -40,6 +40,28 @@ from mta_od_data.retry import run_download
 OD_RELEASE = "od-data"
 
 
+def release_asset(release: str, asset: str, path: Path) -> Path:
+    """The release's `asset`, downloaded whole to `path`, with retries."""
+    print(f"downloading {asset} from the {release} release")
+    part = path.with_name(f"{path.name}.part")
+    run_download(
+        [
+            "gh",
+            "release",
+            "download",
+            release,
+            "--pattern",
+            asset,
+            "--output",
+            str(part),
+            "--clobber",
+        ],
+        f"downloading {asset}",
+    )
+    part.replace(path)
+    return path
+
+
 def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
     """An OD Parquet, built from the 2025 extract's CSV if it's missing and that one,
     or else downloaded from the release, which has each year's by its name."""
@@ -48,24 +70,7 @@ def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
     if path == DEFAULT_PARQUET and od_csv(DEFAULT_YEAR).exists():
         convert_od_to_parquet(od_csv(DEFAULT_YEAR), path, False, None)
         return path
-    print(f"downloading {path.name} from the {OD_RELEASE} release")
-    part = path.with_name(f"{path.name}.part")
-    run_download(
-        [
-            "gh",
-            "release",
-            "download",
-            OD_RELEASE,
-            "--pattern",
-            path.name,
-            "--output",
-            str(part),
-            "--clobber",
-        ],
-        f"downloading {path.name}",
-    )
-    part.replace(path)
-    return path
+    return release_asset(OD_RELEASE, path.name, path)
 
 
 def complexes_csv() -> Path:

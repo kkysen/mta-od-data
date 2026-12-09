@@ -116,6 +116,9 @@ See also [`raptor/README.md`](../../raptor/README.md#running-it).
 
 Fetches a pinned MBTA GTFS version to `data/mbta-gtfs/` (~22MB; it has `pathways.txt`, unlike MTA's),
 checked against its pinned hash.
+It comes from the `mbta-gtfs` release, not the MBTA's server,
+whose assets are named `<feed date>-<first 8 hex of the sha256>.zip` and never overwritten:
+a repin uploads a new asset beside the old ones.
 With the whole version fetched, `cargo test -- --ignored` in `raptor/` checks its pathways tests too.
 
 ```sh
