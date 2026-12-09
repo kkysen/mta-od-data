@@ -1,12 +1,12 @@
-name: Station data freshness
+name: Data freshness
 
-# The station reference CSVs are checked in, so they go stale silently
-# when the MTA edits a station upstream. Refetch them on a schedule
-# and open a PR with the fresh data, rather than failing every PR's
-# CI on an unrelated upstream edit (or on `data.ny.gov` being down).
-# They include the entrances and the elevators and escalators
-# that `build station-access` reads, so a change to those
-# fails `tests/test_built_files.py` until `station_access.csv` is rebuilt in the PR.
+# Each upstream source is pinned, so it goes stale silently when upstream moves on.
+# Check each on a schedule and open a PR moving its pin,
+# rather than failing every PR's CI on an unrelated upstream edit
+# (or on an upstream server being down).
+# One job per source, so one source's failure doesn't block the others,
+# each with a single reused branch, force-pushed:
+# successive weeks of drift belong in one open PR, not one PR per week.
 on:
   schedule:
     # Mondays at 12:00 UTC.
@@ -18,7 +18,11 @@ permissions:
   pull-requests: write
 
 jobs:
-  check:
+  # The station reference CSVs are checked in.
+  # They include the entrances and the elevators and escalators
+  # that `build station-access` reads, so a change to those
+  # fails `tests/test_built_files.py` until `station_access.csv` is rebuilt in the PR.
+  stations:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +45,7 @@ jobs:
             git diff --stat -- data/
           fi
 
-      # Not `continue-on-error`, since the PR body reports the outcome:
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome:
       # drift that breaks the analyses is exactly what needs a human.
       - name: run the tests against the fresh data
         if: steps.diff.outputs.stale == 'true'
@@ -59,12 +63,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
-          # A single reused branch, force-pushed: successive weeks of drift
-          # belong in one open PR, not one PR per week.
           git switch -c "$branch"
           git commit -m "refresh the station reference data" -- data/
           git push --force origin "$branch"
 
+          # The format's backticks are Markdown, not a substitution.
+          # shellcheck disable=SC2016
           body="$(printf '%s\n\n%s\n\n```\n%s\n```\n' \
             "\`data.ny.gov\` has edited the station reference data since it was checked in." \
             "\`pytest\` against the fresh data: **$TESTS**." \
