@@ -1,7 +1,7 @@
 # The `mta-od-data` package
 
 The CLI's subcommands are overviewed in the [top-level `README.md`](../../README.md).
-`fetch`'s and `build`'s are detailed here, in their modules beside this file.
+`fetch`'s, `build`'s, and `repin`'s are detailed here, in their modules beside this file.
 `analyze`'s are detailed in [`analyze/README.md`](analyze/README.md),
 and `raptor`'s and `ridership`'s in [`raptor/README.md`](../../raptor/README.md).
 
@@ -189,3 +189,27 @@ uv run mta-od-data build mbta-fixture
 ```
 
 See also [`raptor/tests/data/mbta-downtown/README.md`](../../raptor/tests/data/mbta-downtown/README.md).
+
+## `repin`
+
+Each upstream source is pinned, so it goes stale silently when upstream moves on.
+[`data-freshness.yml`](../../.github/workflows/data-freshness.yml) checks each weekly, in a job of its own,
+and opens a PR moving its pin, with what the move rebuilds and the tests' outcome,
+on one branch per source, force-pushed, so each has at most one open PR.
+The station reference CSVs are refetched with `fetch od --stations-only`;
+the rest are checked by a `repin` command, in [`repin/`](repin/),
+which moves the pin only when upstream has moved on.
+
+### `repin mbta`
+
+Refetches the pinned MBTA GTFS version from the MBTA, which sometimes edits a feed in place.
+If its sha256 has changed, it uploads it to the `mbta-gtfs` release as a new asset
+(unless an earlier run has, never over one),
+moves it to `data/mbta-gtfs/`, and repins `mbta.py` to it.
+`build mbta-fixture` then rebuilds the fixture from it.
+Only edits to the pinned version are tracked, not newer feeds.
+It needs `gh` signed in with permission to upload to the release.
+
+```sh
+uv run mta-od-data repin mbta
+```

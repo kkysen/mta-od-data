@@ -81,3 +81,75 @@ jobs:
             gh pr create --base main --head "$branch" \
               --title "Refresh the station reference data" --body "$body"
           fi
+
+  # The pinned MBTA GTFS, which the MBTA sometimes edits in place:
+  # a repin uploads the edited file as a new `mbta-gtfs` release asset
+  # (as soon as it's seen, since the PR's pin downloads it from there)
+  # and rebuilds the fixture cut from it.
+  # Newer MBTA feeds aren't tracked: the fixture's day and stations are chosen for this one.
+  mbta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+
+      - name: refetch the pinned MBTA GTFS, repinning it if edited
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run mta-od-data repin mbta
+
+      - name: diff against the pin
+        id: diff
+        run: |
+          if git diff --quiet -- src/mta_od_data/mbta.py; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: rebuild the fixture
+        if: steps.diff.outputs.stale == 'true'
+        run: uv run mta-od-data build mbta-fixture
+
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome.
+      # The pathways tests, on the fixture and on the whole feed, now in `data/`.
+      - name: run the MBTA tests against the edited feed
+        if: steps.diff.outputs.stale == 'true'
+        id: tests
+        continue-on-error: true
+        run: cargo test -p raptor --test mbta -- --include-ignored
+
+      - name: open a PR
+        if: steps.diff.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+        run: |
+          branch="mbta-gtfs/repin"
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- src/mta_od_data/mbta.py raptor/tests/data/mbta-downtown/
+          git commit -m "repin the MBTA GTFS to its edited version"
+          git push --force origin "$branch"
+
+          # The format's backticks are Markdown, not a substitution.
+          # shellcheck disable=SC2016
+          body="$(printf '%s\n\n%s\n\n%s\n\n```diff\n%s\n```\n\n```\n%s\n```\n' \
+            "The MBTA has edited the pinned GTFS (\`URL\` in \`src/mta_od_data/mbta.py\`) since it was pinned, so it's uploaded to the \`mbta-gtfs\` release as a new asset, repinned, and \`mta-od-data build mbta-fixture\` has rebuilt the fixture from it." \
+            "\`cargo test -p raptor --test mbta -- --include-ignored\` against it: **$TESTS**." \
+            "Check the version comment above \`URL\` against https://cdn.mbta.com/archive/archived_feeds.txt." \
+            "$(git diff HEAD~1 -- src/mta_od_data/mbta.py)" \
+            "$(git diff --stat HEAD~1 -- raptor/tests/data/mbta-downtown/)")"
+          existing="$(gh pr list --head "$branch" --state open \
+            --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh pr comment "$existing" --body "$body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "Repin the MBTA GTFS to its edited version" --body "$body"
+          fi

@@ -232,6 +232,19 @@ uv run mta-od-data build platforms
 
 Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#build), and `--help`.
 
+### `repin`
+
+Moves a pinned upstream source to what upstream publishes now, if it's moved on,
+for [`data-freshness.yml`](.github/workflows/data-freshness.yml),
+which checks each source weekly and opens a PR per stale one:
+`repin mbta` the MBTA GTFS version, when the MBTA edits it in place.
+
+```sh
+uv run mta-od-data repin mbta
+```
+
+Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#repin), and `--help`.
+
 ## Tests
 
 `pre-commit install` installs the git hooks in [`.pre-commit-config.yaml`](.pre-commit-config.yaml):
