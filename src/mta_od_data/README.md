@@ -179,8 +179,7 @@ See also [`access.py`](access.py).
 
 Cuts from the pinned MBTA GTFS version (fetched if missing, as `fetch mbta` does)
 the checked-in fixture RAPTOR's pathways tests read,
-four downtown Boston stations
-(data provided by MassDOT, under its [Developers License Agreement](https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf)).
+four downtown Boston stations.
 
 ```sh
 uv run mta-od-data build mbta-fixture

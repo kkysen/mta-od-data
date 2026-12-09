@@ -1,10 +1,6 @@
 """The MBTA's GTFS, which has `pathways.txt` as the MTA's doesn't yet,
 for testing RAPTOR's pathways transfers:
 a pinned version, and a small fixture cut from it for `cargo test`.
-
-The data is MassDOT's, under its Developers License Agreement
-(https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf),
-which lets us reproduce and redistribute it, acknowledging MassDOT as its provider.
 """
 
 import csv
@@ -46,8 +42,6 @@ A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data build mbta-fi
 its stations {", ".join(sorted(STATIONS))}, and their light rail and subway trips
 stopping there from {FROM} to {UNTIL} on {DAY}, only at those stations.
 
-Data provided by MassDOT, under its Developers License Agreement:
-https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf
 From {URL}
 (sha256 {SHA256}).
 """
