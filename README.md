@@ -237,10 +237,11 @@ Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#build), and `--
 Moves a pinned upstream source to what upstream publishes now, if it's moved on,
 for [`data-freshness.yml`](.github/workflows/data-freshness.yml),
 which checks each source weekly and opens a PR per stale one:
-`repin mbta` the MBTA GTFS version, when the MBTA edits it in place.
+`repin mbta` the MBTA GTFS version, when the MBTA edits it in place,
+and `repin osm` Geofabrik's extract, to its newest of the 1st of a month.
 
 ```sh
-uv run mta-od-data repin mbta
+uv run mta-od-data repin osm
 ```
 
 Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#repin), and `--help`.

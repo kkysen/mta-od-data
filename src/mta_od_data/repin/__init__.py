@@ -7,7 +7,8 @@ don't change when only how they're checked does.
 
 from typer import Typer
 
-from mta_od_data.repin import mbta
+from mta_od_data.repin import mbta, osm
 
 app = Typer(help="Move a pin to what upstream publishes now, if it's moved on.")
 app.add_typer(mbta.app)
+app.add_typer(osm.app)

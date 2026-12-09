@@ -213,3 +213,17 @@ It needs `gh` signed in with permission to upload to the release.
 ```sh
 uv run mta-od-data repin mbta
 ```
+
+### `repin osm`
+
+Looks in [Geofabrik's listing](https://download.geofabrik.de/north-america/us/new-york/)
+for a New York extract of the 1st of a month newer than the one pinned in `platforms.py`.
+If there is one, it fetches it to `data/osm/` (~500MB, as Geofabrik publishes no sha256 to pin it by),
+checks it against Geofabrik's md5, and repins `platforms.py` to it by name and sha256.
+`build platforms` and `build station-access` then rebuild their files from it;
+the reports that route, and the walks cut from OSM
+(`osm-walks`, `lidar-walks`, and `lidar-access`), are left for a local run.
+
+```sh
+uv run mta-od-data repin osm
+```
