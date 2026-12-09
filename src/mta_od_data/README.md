@@ -103,6 +103,8 @@ Downloads every static GTFS feed version listed in
 [`gtfs_versions.json5`](gtfs_versions.json5) to `data/gtfs/`,
 the timetables `raptor` routes on and `build platforms` maps.
 Those fetch any missing themselves, so this is only to fetch them ahead.
+Each version has a sha256 in that file, and every zip, fetched or already there, is checked against it:
+a mismatch stops with an error, and a bad download is never kept as the zip.
 
 ```sh
 uv run mta-od-data fetch gtfs

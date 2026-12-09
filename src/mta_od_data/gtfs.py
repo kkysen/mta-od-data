@@ -1,6 +1,7 @@
 """Fetch static GTFS feed versions for RAPTOR (see `raptor/raptor_design.md`)."""
 
 from csv import DictReader
+from hashlib import sha256
 from io import TextIOWrapper
 from pathlib import Path
 from typing import Annotated
@@ -19,11 +20,21 @@ DEFAULT_GTFS_DIR = DATA / "gtfs"
 MOBILITY_DATABASE_FILES = "https://files.mobilitydatabase.org"
 
 
-def load_versions(path: Path) -> list[str]:
+def load_versions(path: Path) -> dict[str, str]:
+    """Each dataset ID in `path`, with its zip's sha256."""
     versions = json5.loads(path.read_text(), allow_duplicate_keys=False)
-    if not (isinstance(versions, list) and all(isinstance(v, str) for v in versions)):
-        raise ValueError(f"{path}: expected a list of dataset ID strings")
+    if not (
+        isinstance(versions, dict)
+        and all(isinstance(k, str) and isinstance(v, str) for k, v in versions.items())
+    ):
+        raise ValueError(f"{path}: expected dataset IDs mapped to sha256 strings")
     return versions
+
+
+def check_sha256(zip_path: Path, expected: str) -> None:
+    digest = sha256(zip_path.read_bytes()).hexdigest()
+    if digest != expected:
+        raise SystemExit(f"{zip_path}: sha256 {digest}, not the pinned {expected}")
 
 
 def dataset_url(dataset_id: str) -> str:
@@ -42,10 +53,15 @@ def service_range(zip_path: Path) -> tuple[str, str]:
     return min(r["start_date"] for r in rows), max(r["end_date"] for r in rows)
 
 
-def fetch_version(dataset_id: str, out_dir: Path, *, force: bool) -> None:
+def fetch_version(
+    dataset_id: str, expected_sha256: str, out_dir: Path, *, force: bool
+) -> None:
+    """The zip of `dataset_id` in `out_dir`, fetched if missing or `force`d,
+    and checked against `expected_sha256` either way."""
     out = out_dir / f"{dataset_id}.zip"
     if out.exists() and not force:
         print(f"skip: {out} already exists (use --force to refetch)")
+        check_sha256(out, expected_sha256)
     else:
         url = dataset_url(dataset_id)
         print(f"fetching {url}")
@@ -53,6 +69,8 @@ def fetch_version(dataset_id: str, out_dir: Path, *, force: bool) -> None:
         # so an interrupted fetch never leaves a truncated zip that looks done.
         part = out.with_suffix(".zip.part")
         retrieve(url, part)
+        # A bad download is left as `.zip.part`, never as the zip.
+        check_sha256(part, expected_sha256)
         part.replace(out)
     start, end = service_range(out)
     print(f"{out}: service {start} to {end}")
@@ -64,7 +82,7 @@ def fetch_gtfs(
         Path, Option(help="Directory to download feed zips into")
     ] = DEFAULT_GTFS_DIR,
     versions_file: Annotated[
-        Path, Option(help="JSON5 list of Mobility Database dataset IDs")
+        Path, Option(help="JSON5 map of Mobility Database dataset IDs to sha256")
     ] = VERSIONS_FILE,
     force: Annotated[bool, Option(help="Refetch zips that already exist")] = False,
 ) -> None:
@@ -76,5 +94,5 @@ def fetch_gtfs(
         mta-od-data fetch gtfs --force
     """
     out_dir.mkdir(parents=True, exist_ok=True)
-    for dataset_id in load_versions(versions_file):
-        fetch_version(dataset_id, out_dir, force=force)
+    for dataset_id, digest in load_versions(versions_file).items():
+        fetch_version(dataset_id, digest, out_dir, force=force)
