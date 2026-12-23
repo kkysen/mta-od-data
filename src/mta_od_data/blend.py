@@ -79,6 +79,7 @@ class Blend:
         if head[7:9] != b"-v":
             raise ValueError(f"{path}: not saved by 64-bit little-endian Blender")
         raw: list[tuple[bytes, int, int, int, int, int]] = []
+        structs: list[Struct] | None = None
         at = 12
         while at < len(self.data):
             code, size, address, sdna, count = struct.unpack_from(
@@ -90,8 +91,11 @@ class Blend:
                 break
             raw.append((code, at, size, address, sdna, count))
             if code == b"DNA1":
-                self.structs = self._catalog(at)
+                structs = self._catalog(at)
             at += size
+        if structs is None:
+            raise ValueError(f"{path}: no DNA1 block")
+        self.structs = structs
         self.blocks: dict[bytes, list[Block]] = defaultdict(list)
         self.at: dict[int, Block] = {}
         for code, start, size, address, sdna, count in raw:

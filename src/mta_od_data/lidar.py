@@ -836,7 +836,7 @@ class Flights:
         if p[1] > 0:
             p = -p
         if axis_page is None:
-            hull = np.asarray(MultiPoint(pts).convex_hull.exterior.coords)
+            hull = np.asarray(as_polygon(MultiPoint(pts).convex_hull).exterior.coords)
             edges = np.diff(hull, axis=0)
             lens = np.linalg.norm(edges, axis=1)
             ends = abs(edges @ d) < 0.9 * lens
@@ -1003,6 +1003,12 @@ class Walk:
         )
 
 
+def as_polygon(shape: BaseGeometry) -> Polygon:
+    """`shape`, a hull or box, which is a line or point if its points are in one."""
+    assert isinstance(shape, Polygon), shape.geom_type
+    return shape
+
+
 @dataclass(frozen=True, slots=True)
 class PlatformAxis:
     """A platform's length, along its outline's longest side, in metres,
@@ -1014,7 +1020,8 @@ class PlatformAxis:
 
     @staticmethod
     def of(outline: Polygon) -> PlatformAxis:
-        corners = np.asarray(outline.minimum_rotated_rectangle.exterior.coords)[:4]
+        box = as_polygon(outline.minimum_rotated_rectangle)
+        corners = np.asarray(box.exterior.coords)[:4]
         sides = np.diff(np.vstack([corners, corners[:1]]), axis=0)
         side = sides[np.argmax(np.linalg.norm(sides, axis=1))]
         unit = side / np.linalg.norm(side)
