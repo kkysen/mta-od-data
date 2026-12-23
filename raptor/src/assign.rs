@@ -8,7 +8,7 @@
 //! and every journey's cost depends on `t` the same way (waiting longer at the origin),
 //! so the shares are constant between consecutive departures.
 
-use std::ops::Index;
+use std::ops::{Index, Range};
 use std::path::Path;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicI64, AtomicU64, Ordering};
@@ -895,7 +895,7 @@ impl FirstWaits {
     }
 }
 
-/// One path of a row, summed over the intervals its riders enter in.
+/// One path of an hour, summed over the intervals its riders enter in.
 struct Sum {
     path: u32,
     /// A choice of it, for its text.
@@ -905,6 +905,35 @@ struct Sum {
     wait: f64,
     in_vehicle: f64,
     walk: f64,
+}
+
+/// The share of an hour's riders who enter in `(lo, hi]` and take one choice,
+/// with what of the choice counting them takes.
+#[derive(Clone, Copy)]
+struct Entering {
+    choice: ChoiceIdx,
+    lo: Secs,
+    hi: Secs,
+    share: f64,
+    walk_in: Secs,
+    first_platform: u32,
+    first_depart: Secs,
+    /// Less when a rider enters, how long they wait in all, and on the first platform.
+    total_wait: Secs,
+    first_wait: Secs,
+}
+
+/// How an hour's riders to a destination split, the same on every date routed alike:
+/// each only has its own number of them.
+/// `Worker::entering` and `Worker::sums` up to its ends, from the hour before's.
+#[derive(Clone, Copy)]
+struct HourSplit {
+    hour: u8,
+    entering_end: usize,
+    sums_end: usize,
+    /// The share of its riders assigned:
+    /// short of 1 by those entering after the last departure.
+    assigned: f64,
 }
 
 /// A thread's scratch, for one origin at a time.
@@ -926,6 +955,9 @@ struct Worker<'a> {
     intervals: Vec<Interval>,
     candidates: Vec<ChoiceIdx>,
     shares: Vec<f64>,
+    /// The destination's hours with riders on any date, in order, and how each splits.
+    splits: Vec<HourSplit>,
+    entering: Vec<Entering>,
     sums: Vec<Sum>,
     first_waits: FirstWaits,
     /// Each date's riders of every origin on this thread.
@@ -957,6 +989,8 @@ impl<'a> Worker<'a> {
             intervals: Vec::new(),
             candidates: Vec::new(),
             shares: Vec::new(),
+            splits: Vec::new(),
+            entering: Vec::new(),
             sums: Vec::new(),
             first_waits: FirstWaits::default(),
             histograms: job.loads.iter().map(|_| WaitHistogram::new()).collect(),
@@ -1012,6 +1046,7 @@ impl<'a> Worker<'a> {
         let mut rest: Vec<&[OdRow]> = rows.to_vec();
         for (t, (&(destination, hours), stops)) in destinations.iter().zip(&targets).enumerate() {
             self.set_intervals(job, t, hours);
+            self.set_splits(job, hours);
             for (day, rest) in rest.iter_mut().enumerate() {
                 let end = rest.partition_point(|r| r.destination == destination);
                 let (rows, later) = rest.split_at(end);
@@ -1210,54 +1245,34 @@ impl<'a> Worker<'a> {
         *text += line.ride(ride.board_pos.into(), ride.alight_pos.into());
     }
 
-    /// Assigns one destination's `rows` on date `day`, by hour, over `intervals`,
-    /// adding each's paths to `paths`.
-    fn assign_rows(
-        &mut self,
-        job: &Assigning<'a>,
-        day: usize,
-        rows: &[OdRow],
-        paths: &mut Vec<PathRow>,
-        unassigned: &mut Unassigned,
-    ) {
+    /// Sets `splits` to each of `hours`' over `intervals`.
+    fn set_splits(&mut self, job: &Assigning<'a>, hours: u32) {
+        self.splits.clear();
+        self.entering.clear();
+        self.sums.clear();
         // `intervals[..left]` are those ending after the hour's start, the earliest last.
         let mut left = self.intervals.len();
-        for row in rows {
-            let (start, end) = (Secs::from(row.hour) * HOUR, Secs::from(row.hour + 1) * HOUR);
+        let mut rest = hours;
+        while rest != 0 {
+            let hour = rest.trailing_zeros() as u8;
+            rest &= rest - 1;
+            let (start, end) = (Secs::from(hour) * HOUR, Secs::from(hour + 1) * HOUR);
             while left > 0 && self.intervals[left - 1].until <= start {
                 left -= 1;
             }
-            let assigned = self.assign_row(job, day, row, left, start, end);
-            unassigned.no_departure += row.riders.to_f64() * (1.0 - assigned);
-            let mut sums = std::mem::take(&mut self.sums);
-            paths.extend(sums.drain(..).map(|a| PathRow {
-                hour: row.hour,
-                origin: row.origin,
-                destination: row.destination,
-                path: self.path_id(job.names, a.path, a.choice),
-                rides: a.rides,
-                riders: Riders::from_f64(a.share * row.riders.to_f64()),
-                wait: (a.wait / a.share).round() as u32,
-                in_vehicle: (a.in_vehicle / a.share).round() as u32,
-                walk: (a.walk / a.share).round() as u32,
-            }));
-            self.sums = sums;
+            let assigned = self.split_hour(job, left, start, end);
+            self.splits.push(HourSplit {
+                hour,
+                entering_end: self.entering.len(),
+                sums_end: self.sums.len(),
+                assigned,
+            });
         }
     }
 
-    /// Sums one row's paths into `sums`, and returns the share of its riders assigned:
-    /// short of 1 by those entering after the last departure.
-    fn assign_row(
-        &mut self,
-        job: &Assigning<'a>,
-        day: usize,
-        row: &OdRow,
-        left: usize,
-        start: Secs,
-        end: Secs,
-    ) -> f64 {
-        let days = job.loads.len();
-        let riders = row.riders.to_f64();
+    /// Adds an hour's split to `entering` and `sums`, and returns the share assigned.
+    fn split_hour(&mut self, job: &Assigning<'a>, left: usize, start: Secs, end: Secs) -> f64 {
+        let first_sum = self.sums.len();
         let mut assigned = 0.0;
         for interval in self.intervals[..left].iter().rev() {
             let (lo, hi) = (interval.after.max(start), interval.until.min(end));
@@ -1275,24 +1290,20 @@ impl<'a> Worker<'a> {
             for (&choice, &s) in candidates.iter().zip(&self.shares) {
                 let c = &self.choices[choice as usize];
                 let share = weight * s;
-                let nano = (share * riders * NANO).round() as u64;
-                if nano > 0 {
-                    self.riders[choice as usize * days + day] += nano;
-                    let nano = i64::try_from(nano).expect("under 2^63 billionths");
-                    let (steps, slopes) = self.first_waits.counts(c.first_platform, day);
-                    let (from, to) = (lo + c.walk_in, hi + c.walk_in);
-                    ramp(steps, slopes, from, to, c.first_depart, nano);
-                    // A rider entering at `t` waits `w - t` for some `w` of the choice's,
-                    // so evenly from `w - hi` to `w - lo`.
-                    let total = c.arrive - c.in_vehicle - c.walk;
-                    let histogram = &mut self.histograms[day];
-                    for (kind, w) in [(WaitKind::Total, total), (WaitKind::FirstPlatform, c.first)]
-                    {
-                        histogram.spread(kind, row.hour, w - hi, w - lo, nano);
-                    }
-                }
-                let sum = match self.sums.iter_mut().position(|a| a.path == c.path) {
-                    Some(i) => &mut self.sums[i],
+                self.entering.push(Entering {
+                    choice,
+                    lo,
+                    hi,
+                    share,
+                    walk_in: c.walk_in,
+                    first_platform: c.first_platform,
+                    first_depart: c.first_depart,
+                    total_wait: c.arrive - c.in_vehicle - c.walk,
+                    first_wait: c.first,
+                });
+                let known = self.sums[first_sum..].iter().position(|a| a.path == c.path);
+                let sum = match known {
+                    Some(i) => &mut self.sums[first_sum + i],
                     None => {
                         self.sums.push(Sum {
                             path: c.path,
@@ -1313,6 +1324,79 @@ impl<'a> Worker<'a> {
             }
         }
         assigned
+    }
+
+    /// Assigns one destination's `rows` on date `day`, by hour, as `splits` has each,
+    /// adding each's paths to `paths`.
+    fn assign_rows(
+        &mut self,
+        job: &Assigning<'a>,
+        day: usize,
+        rows: &[OdRow],
+        paths: &mut Vec<PathRow>,
+        unassigned: &mut Unassigned,
+    ) {
+        let mut rows = rows.iter().peekable();
+        let (mut entering, mut sum) = (0, 0);
+        for i in 0..self.splits.len() {
+            let split = self.splits[i];
+            let (first_entering, first_sum) = (entering, sum);
+            (entering, sum) = (split.entering_end, split.sums_end);
+            while let Some(row) = rows.next_if(|r| r.hour == split.hour) {
+                let riders = row.riders.to_f64();
+                self.count(
+                    job.loads.len(),
+                    day,
+                    row.hour,
+                    riders,
+                    first_entering..entering,
+                );
+                unassigned.no_departure += riders * (1.0 - split.assigned);
+                for s in first_sum..sum {
+                    let a = &self.sums[s];
+                    let (path, choice) = (a.path, a.choice);
+                    let path = self.path_id(job.names, path, choice);
+                    let a = &self.sums[s];
+                    paths.push(PathRow {
+                        hour: row.hour,
+                        origin: row.origin,
+                        destination: row.destination,
+                        path,
+                        rides: a.rides,
+                        riders: Riders::from_f64(a.share * riders),
+                        wait: (a.wait / a.share).round() as u32,
+                        in_vehicle: (a.in_vehicle / a.share).round() as u32,
+                        walk: (a.walk / a.share).round() as u32,
+                    });
+                }
+            }
+        }
+        debug_assert!(rows.next().is_none(), "a row in an hour with no split");
+    }
+
+    /// Counts `riders` entering in `hour` on date `day`, of `days`,
+    /// on each choice of `self.entering[entering]`, and waiting for it.
+    fn count(&mut self, days: usize, day: usize, hour: u8, riders: f64, entering: Range<usize>) {
+        let histogram = &mut self.histograms[day];
+        for e in &self.entering[entering] {
+            let nano = (e.share * riders * NANO).round() as u64;
+            if nano == 0 {
+                continue;
+            }
+            self.riders[e.choice as usize * days + day] += nano;
+            let nano = i64::try_from(nano).expect("under 2^63 billionths");
+            let (steps, slopes) = self.first_waits.counts(e.first_platform, day);
+            let (from, to) = (e.lo + e.walk_in, e.hi + e.walk_in);
+            ramp(steps, slopes, from, to, e.first_depart, nano);
+            // A rider entering at `t` waits `w - t` for some `w` of the choice's,
+            // so evenly from `w - hi` to `w - lo`.
+            for (kind, w) in [
+                (WaitKind::Total, e.total_wait),
+                (WaitKind::FirstPlatform, e.first_wait),
+            ] {
+                histogram.spread(kind, hour, w - e.hi, w - e.lo, nano);
+            }
+        }
     }
 
     /// Adds every choice's riders to its trains' loads and platforms' waits.

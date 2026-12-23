@@ -186,6 +186,40 @@ Platform directions and route service (7% of `compute`, and independent of routi
 spent their time parsing the GTFS feeds,
 which are instead cached by content.
 
+## Finer than an origin
+
+Measured on 2026-12-23, on a full regeneration with nothing cached
+(`pytest -m full`, 105 date runs on 23 timetables, 3:16),
+by where its instructions go:
+
+- splitting riders over paths, 30%;
+- searching (`Labels::range`), 24%;
+- the reports' sums, reading and writing Parquet, and the rest, 46%.
+
+So no way of searching less can save more than about a quarter,
+as dates whose trains are the same already share one search.
+
+- **Rerouting only the destinations or hours a changed walk reaches**: not built.
+  One search finds an origin's journeys to every destination,
+  and nearly every origin has some that change (Stage 1's Measured),
+  so they'd nearly all be searched still, to find which.
+  Skipping even all the searching and splitting would save at most about half,
+  and would take keeping every origin's journeys from the run before.
+- **Sharing the hours two timetables have in common**: not built.
+  A Friday's trains are the other weekdays' exactly until about 22:00, in the feeds from 2025-08 to 2026-11,
+  so by departures, 43% (2025) to 48% (2026) of searching repeats another timetable's,
+  allowing 3 hours for each journey.
+  That's at most about 11% of a regeneration,
+  less searching the evening again to start the shared hours from,
+  and proving no journey kept in them arrives after the trains differ.
+- **Splitting once for all of a timetable's dates**: built (`Worker::set_splits`).
+  How an hour's riders split depends on the timetable and weights, not the date,
+  whose own riders are only multiplied by it.
+  Routing 8 dates alike takes 8.6% fewer instructions and about 10% fewer cycles,
+  and one date the same as before.
+  Also counting every date's waits at once, side by side in memory,
+  made no clear difference in cycles, so it's not done.
+
 ## Proving it equal to a full run
 
 The incremental path is only an optimization,
