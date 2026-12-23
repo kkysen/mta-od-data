@@ -26,8 +26,10 @@ Where OSM outlines none of the station's platforms, it's a full-length train's:
 and 300 ft on the Staten Island Railway, whose trains are half as long.
 
 The depth comes from, in order:
+depths published or counted elsewhere, for the few stations
+whose heights the MTA leaves blank or gives only part of (`DEPTHS`),
 the heights of the MTA's elevators and escalators,
-depths published elsewhere for the few deep stations the MTA leaves blank (`DEPTHS`),
+or if they cover only one part of the depth, that and a level (`ONE_PART_FT`),
 the levels OpenStreetMap puts the station's platforms on,
 in feet as the MTA's heights fit them,
 and last the station's structure.
@@ -156,7 +158,8 @@ RUN_ON_M = 100.0
 # sharper is another track crossing it, or a way doubling back.
 MAX_TURN_DEG = 30.0
 
-# Depths the MTA's heights leave blank, as published, in feet to the platform.
+# Depths the MTA's heights leave blank, or give only part of,
+# as published or counted, in feet to the platform.
 DEPTHS = {
     # https://en.wikipedia.org/wiki/72nd_Street_station_(Second_Avenue_Subway),
     # https://subwaynut.com/second_ave_subway/72_street/index.php
@@ -168,6 +171,26 @@ DEPTHS = {
     # https://en.wikipedia.org/wiki/190th_Street_station,
     # https://untappedcities.com/deepest-highest-subway-stations-nyc
     "A05": (140.0, "about 140 ft: Wikipedia, Untapped Cities"),
+    # 125 St's (A,B,C,D): the MTA's heights are only from the mezzanine down.
+    "A15": (24.5, "46 steps down, counted"),
+}
+
+# Stations whose elevators and escalators have heights for only one of the parts
+# between the street, the mezzanine, and the platform, by those heights in feet:
+# the other part is taken as a level. Those lifts' heights are blank in `LIFT_FIXES`.
+# Taking 125 St's (A,B,C,D) so gives 26 ft, against 24.5 ft counted.
+ONE_PART_FT = {
+    # Mezzanine to platform: 14 St's (A,C,E), EL222 and EL223, 9'-6" and 9'-2.5".
+    "A31": 9.5,
+    # Westchester Sq's, EL514.
+    "604": 14.8,
+    # 7 Av's (B,D,E) lower platform, ES237 and ES238.
+    "D14": 24.0,
+    # East Broadway's, ES329, 29' 8.75".
+    # OSM has 4 levels, one of them the closed mezzanine between.
+    "F16": 29.7,
+    # Street to mezzanine: Greenpoint Av's, EL763, 16' 11".
+    "G26": 16.9,
 }
 
 
@@ -204,11 +227,22 @@ LIFT_FIXES = {
     "EL480": {"elevator_rise": ""},
     # Only from the mezzanine to the platform, at stations where
     # no rise from the street to the mezzanine is given, so not the whole depth:
-    # Beach 67 St's other, 14 St's (F,M), and Court Sq's (G).
+    # Beach 67 St's other, 14 St's (F,M), Court Sq's (G), 14 St's (A,C,E),
+    # Westchester Sq's, 7 Av's (B,D,E), East Broadway's, and 125 St's (A,B,C,D).
     "EL481": {"elevator_rise": ""},
     "EL613": {"elevator_rise": ""},
     "EL614": {"elevator_rise": ""},
     "EL469": {"elevator_rise": ""},
+    "EL143": {"elevator_rise": ""},
+    "EL144": {"elevator_rise": ""},
+    "EL222": {"elevator_rise": ""},
+    "EL223": {"elevator_rise": ""},
+    "EL514": {"elevator_rise": ""},
+    "ES237": {"escalator_rise": ""},
+    "ES238": {"escalator_rise": ""},
+    "ES329": {"escalator_rise": ""},
+    # Only from the street to the mezzanine: Greenpoint Av's.
+    "EL763": {"elevator_rise": ""},
 }
 
 # Entrances reached by a long walk inside the station,
@@ -910,6 +944,9 @@ def depths(
     ) -> tuple[float, str]:
         if station["gtfs_stop_id"] in DEPTHS:
             return DEPTHS[station["gtfs_stop_id"]]
+        if station["gtfs_stop_id"] in ONE_PART_FT:
+            ft = ONE_PART_FT[station["gtfs_stop_id"]] + ft_per_level
+            return ft, "MTA elevators and escalators, and a level"
         if not isnan(mta_ft):
             return mta_ft, "MTA elevators and escalators"
         if not isnan(level) and level != 0:

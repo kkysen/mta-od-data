@@ -11,6 +11,7 @@ from mta_od_data.access import (
     SIR_FT,
     Tracks,
     Walk,
+    depths,
     entrance_secs,
     lift_depths,
     osm_lengths,
@@ -307,3 +308,33 @@ def test_entrance_secs_stop_where_the_stairs_reach_the_platform():
     assert entrance_secs("Stair", 30.0, False, Walk(440, 10, "")) == approx(
         100 + 10 + GATES_S
     )
+
+
+def test_depths_adds_a_level_to_stations_measured_only_in_part():
+    def station(mta: str, gtfs: str, lat: float) -> dict[str, str]:
+        return {
+            "station_id": mta,
+            "gtfs_stop_id": gtfs,
+            "gtfs_latitude": str(lat),
+            "gtfs_longitude": "-73.95",
+            "structure": "Subway",
+        }
+
+    def elevator(code: str, mta: str, rise: str) -> dict[str, str]:
+        return {
+            "equipment_code": code,
+            "elevator_or_escalator": "Elevator",
+            "station_mrn": mta,
+            "street_access": "NO",
+            "elevator_rise": rise,
+            "escalator_rise": "",
+        }
+
+    # One 2 levels down and 32 ft, so 16 ft a level,
+    # and 14 St's (A,C,E), whose elevators only go from the mezzanine.
+    stations = [station("1", "X01", 40.70), station("166", "A31", 40.80)]
+    lifts = lift_depths([elevator("X", "1", "32'"), elevator("EL222", "166", "9'-6in")])
+    osm = [(40.70, -73.95, "-2"), (40.80, -73.95, "-2")]
+    found = depths(stations, lifts, osm)
+    assert found["X01"].ft == approx(32)
+    assert found["A31"].ft == approx(9.5 + 16)
