@@ -56,7 +56,13 @@
   // they walk to the stairs or escalator (`raptor/src/cars.rs`):
   // a share plan their car, in a bell curve around the quickest way off,
   // so many metres either side, and the rest anywhere along the train.
-  // Placeholders: no source gives either.
+  // On Seoul's Line 7 in the morning peak, 53.4% of riders asked said
+  // they picked their car to walk least where they get off,
+  // and 12.7% to walk least where they got on:
+  // Kim, Kwon, Wu, and Sohn (2014), https://doi.org/10.1016/j.tra.2014.02.015,
+  // as https://discovery.ucl.ac.uk/id/eprint/10075998/ cites it.
+  // Off-peak riders, less often on a trip they know, may plan less.
+  // How far they spread is a placeholder: no source gives it.
   cars: {
     plan_share: 0.5,
     plan_sigma_m: 18.0,
