@@ -186,7 +186,7 @@ Details: [`analyze/README.md`](src/mta_od_data/analyze/README.md).
 
 Fits factors, per complex and (month, weekday) slice,
 scaling the OD data's trips to another year's counted station entries
-(from mta.info's ridership spreadsheet),
+(from mta.info's ridership spreadsheet, a pinned copy of it on the `station-ridership` release),
 or with `--to-counts`, leveling it to its own year's counts.
 `ridership` fits the ones it scales to 2019 by itself, through the cache,
 so it needs no `scale-od` run first.
