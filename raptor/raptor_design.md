@@ -260,6 +260,15 @@ as Atlantic Av-Barclays Ctr's from the mezzanine down to the 2/3.
 Only 66 of 720 pairs of platforms whose outlines are within 150 m are joined so far:
 most stations' insides aren't in OSM, as Jay St-MetroTech's or Court Sq's,
 and ways with only a `layer`, no `level`, are left out, as they're often the street's.
+Over OSM's come walks read by hand off Candy Chan's station drawings
+(`raptor/drawn_walks.csv`, `mta-od-data drawn-walks`),
+from a table a station of where along each platform its stairs land,
+what they join, and how high each level is (`src/mta_od_data/station_drawings/`):
+Grand Central-42 St, whose view from above fits OSM's 4/5/6 platforms within 1 m,
+with the MTA's heights for its elevators and escalators, not the drawing's, a sixth deeper,
+and 4 Av-9 St, whose halls at street level are the way between its F/G and R.
+From the 4/5/6 to the 7 is 48 to 60s from the nearest stairs,
+and from the shuttle to the 4/5/6 about 2 minutes, mostly its passage.
 Pathways come over those, and walks measured off LiDAR maps and 3D models (`raptor/lidar_walks.csv`) over all.
 
 OSM's and LiDAR's walks may have several paths between two platforms,
@@ -406,8 +415,8 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Read Candy Chan's station drawings:
-   Grand Central first, then 96 St's underpass and overpass, and 4 Av-9 St.
+1. Measure 96 St's underpass and overpass, which Candy Chan has no drawing of,
+   and more of the complexes she does, where OSM joins no platforms.
 2. Check how much riders crowd near the stairs (`cars`, now half within about a car)
    against timed transfers.
 

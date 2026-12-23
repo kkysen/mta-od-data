@@ -1,0 +1,163 @@
+// Grand Central-42 St, read off Candy Chan's drawings of Grand Central Terminal:
+// where things are off the view from above,
+// which stairs join what off the view from the side.
+//
+// Heights are from the main mezzanine, inside the fare gates,
+// by the MTA's elevators and escalators (`data/lifts.csv`):
+// 51 ft 4 in down to the 7 (EL244), 40 ft down to the passage over it (ES205 and ES206),
+// and 19 ft 8 in to the western mezzanine over it (ES208 and ES210).
+// The MTA gives none for the 4/5/6. By the colors of her legend it's 28 ft down,
+// but the same colors put the passage 46 ft down and the 7 60,
+// 1.16 times what they are, so it's taken as 24 ft down;
+// and the landing under the downtown platform, 37 ft by its color, as 32.
+{
+  station: "Grand Central-42 St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_456: {
+      way: "w907544335",
+      start: "west",
+      ft: -24,
+      page: [[1336, 1723], [1608, 1453]],
+      stairs: {
+        downtown_1: 0.28,
+        downtown_2: 0.35,
+        downtown_3: 0.46,
+        downtown_4: 0.53,
+        downtown_5: 0.79,
+        downtown_6: 0.935,
+        // Down toward the 7.
+        downtown_7_west: 0.43,
+        downtown_7_east: 0.57,
+      },
+    },
+    uptown_456: {
+      way: "w907544336",
+      start: "west",
+      ft: -24,
+      page: [[1359, 1749], [1633, 1478]],
+      stairs: {
+        uptown_1: 0.28,
+        uptown_2: 0.35,
+        uptown_3: 0.47,
+        uptown_4: 0.54,
+        uptown_5: 0.81,
+        uptown_6: 0.935,
+        uptown_7_west: 0.44,
+        uptown_7_east: 0.57,
+      },
+    },
+    // Drawn some 12 to 30 m from where OSM has it, so not fit by,
+    // and walks down to it are given their lengths on the level.
+    flushing: {
+      way: "w903249947",
+      start: "west",
+      ft: -51.3,
+      stairs: {
+        flushing_escalators: 0.03,
+        flushing_1: 0.37,
+        flushing_2: 0.44,
+        flushing_3: 0.48,
+        flushing_4: 0.545,
+      },
+    },
+    // Its trains are met at its east end, on one level with the hall there.
+    shuttle: {
+      way: "w911683972",
+      start: "west",
+      ft: 0,
+      stairs: { shuttle_end: 1.0 },
+    },
+  },
+  points: {
+    // The mezzanine's ends of the stairs to the 4/5/6.
+    mezzanine_downtown_1: { ft: 0, page: [1421, 1638] },
+    mezzanine_downtown_2: { ft: 0, page: [1439, 1620] },
+    mezzanine_downtown_3: { ft: 0, page: [1450, 1610] },
+    mezzanine_downtown_4: { ft: 0, page: [1485, 1574] },
+    mezzanine_uptown_1: { ft: 0, page: [1446, 1664] },
+    mezzanine_uptown_2: { ft: 0, page: [1464, 1646] },
+    mezzanine_uptown_3: { ft: 0, page: [1474, 1635] },
+    mezzanine_uptown_4: { ft: 0, page: [1509, 1600] },
+    // The north mezzanine, behind fare gates of its own.
+    north_downtown_5: { ft: 0, page: [1561, 1499] },
+    north_downtown_6: { ft: 0, page: [1578, 1482] },
+    north_uptown_5: { ft: 0, page: [1593, 1517] },
+    north_uptown_6: { ft: 0, page: [1603, 1507] },
+    // The passage from the shuttle, a ramp down to the mezzanine, walked on the level.
+    passage_shuttle: { ft: 0, page: [1112, 1606] },
+    passage_mezzanine: { ft: 0, page: [1371, 1622] },
+    // The escalators to the 7's west end, by the western mezzanine.
+    escalators_west: { ft: 0, page: [1389, 1606] },
+    western_mezzanine_top: { ft: -19.7, page: [1406, 1608] },
+    // The escalators to the passage over the 7.
+    escalators_east: { ft: 0, page: [1549, 1630] },
+    over_flushing_escalators: { ft: -40, page: [1564, 1613] },
+    // The stairs down from the 4/5/6 to that passage,
+    // the downtown platform's by a landing.
+    under_downtown: { ft: -32, page: [1472, 1588] },
+    over_flushing_west: { ft: -40, page: [1496, 1614] },
+    // Its two landings over the 7, each with stairs down either way.
+    over_flushing_1: { ft: -40, page: [1576, 1599] },
+    over_flushing_2: { ft: -40, page: [1624, 1599] },
+  },
+  floors: {
+    mezzanine: [
+      "mezzanine_downtown_1",
+      "mezzanine_downtown_2",
+      "mezzanine_downtown_3",
+      "mezzanine_downtown_4",
+      "mezzanine_uptown_1",
+      "mezzanine_uptown_2",
+      "mezzanine_uptown_3",
+      "mezzanine_uptown_4",
+      "passage_mezzanine",
+      "escalators_west",
+      "escalators_east",
+    ],
+    north_mezzanine: [
+      "north_downtown_5",
+      "north_downtown_6",
+      "north_uptown_5",
+      "north_uptown_6",
+    ],
+    shuttle_hall: ["shuttle_end", "passage_shuttle"],
+    shuttle_passage: ["passage_shuttle", "passage_mezzanine"],
+    over_flushing: [
+      "over_flushing_west",
+      "over_flushing_escalators",
+      "over_flushing_1",
+      "over_flushing_2",
+    ],
+  },
+  climbs: [
+    { between: ["downtown_1", "mezzanine_downtown_1"], by: "stairs" },
+    { between: ["downtown_2", "mezzanine_downtown_2"], by: "stairs" },
+    { between: ["downtown_3", "mezzanine_downtown_3"], by: "stairs" },
+    { between: ["downtown_4", "mezzanine_downtown_4"], by: "stairs" },
+    { between: ["downtown_5", "north_downtown_5"], by: "stairs" },
+    { between: ["downtown_6", "north_downtown_6"], by: "stairs" },
+    { between: ["uptown_1", "mezzanine_uptown_1"], by: "stairs" },
+    { between: ["uptown_2", "mezzanine_uptown_2"], by: "stairs" },
+    { between: ["uptown_3", "mezzanine_uptown_3"], by: "stairs" },
+    { between: ["uptown_4", "mezzanine_uptown_4"], by: "stairs" },
+    { between: ["uptown_5", "north_uptown_5"], by: "stairs" },
+    { between: ["uptown_6", "north_uptown_6"], by: "stairs" },
+    { between: ["downtown_7_west", "under_downtown"], by: "stairs" },
+    { between: ["downtown_7_east", "under_downtown"], by: "stairs" },
+    { between: ["under_downtown", "over_flushing_west"], by: "stairs" },
+    { between: ["uptown_7_west", "over_flushing_west"], by: "stairs" },
+    { between: ["uptown_7_east", "over_flushing_west"], by: "stairs" },
+    { between: ["escalators_east", "over_flushing_escalators"], by: "escalators" },
+    { between: ["escalators_west", "western_mezzanine_top"], by: "escalators" },
+    {
+      between: ["western_mezzanine_top", "flushing_escalators"],
+      by: "escalators",
+      level_m: 5,
+    },
+    { between: ["over_flushing_1", "flushing_1"], by: "stairs", level_m: 0 },
+    { between: ["over_flushing_1", "flushing_2"], by: "stairs", level_m: 0 },
+    { between: ["over_flushing_2", "flushing_3"], by: "stairs", level_m: 0 },
+    { between: ["over_flushing_2", "flushing_4"], by: "stairs", level_m: 0 },
+  ],
+}
