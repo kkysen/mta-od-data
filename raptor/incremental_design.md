@@ -225,7 +225,7 @@ as dates whose trains are the same already share one search.
 The incremental path is only an optimization,
 so every result must be byte-identical to a full run's.
 
-- CI, on each PR, reroutes and recounts in full and compares the reports (`pytest -m full`),
+- CI, on each PR changing what they read, reroutes and recounts in full and compares the reports (`pytest -m full`),
   so an incremental result that differs fails it.
 - A test running both paths on a small fixture (a few origins, one changed walk)
   and comparing the outputs exactly, for every kind of change above.

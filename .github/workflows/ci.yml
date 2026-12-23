@@ -67,6 +67,46 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: uv run pytest --ignore tests/test_analyze_snapshots.py --durations 10
 
+  # What the reports are made from, hashed, and whether they've passed on the same before,
+  # in this PR or on `main`, which `reports-passed` records.
+  inputs:
+    runs-on: ubuntu-latest
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+      passed: ${{ steps.passed.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Everything tracked but what's listed here as not going into the reports,
+      # so that a new file counts until it's listed: missing one would pass a stale report.
+      # This file counts, so that a change to these jobs runs them.
+      # And the OD Parquets, by their hashes on the release.
+      # Not `rustc`, or the MTA's ridership spreadsheet, fetched unpinned (`scale_od.py`):
+      # only `main`, which always checks the reports, notices those change.
+      - name: hash
+        id: key
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hash=$({
+            git ls-files --stage -- . \
+              ':!README.md' ':!src/mta_od_data/README.md' ':!raptor/*.md' \
+              ':!scripts' ':!tests' ':!raptor/tests' ':!streets/examples' \
+              ':!.github/workflows/data-freshness.yml' ':!.pre-commit-config.yaml'
+            git ls-files --stage -- tests/conftest.py tests/test_analyze_snapshots.py
+            gh release view od-data --json assets \
+              --jq '.assets | sort_by(.name)[] | "\(.name) \(.digest)"'
+          } | sha256sum | cut -d ' ' -f 1)
+          echo "key=reports-passed-$hash" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@v6.1.0
+        id: passed
+        with:
+          path: reports-passed
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+
   # Every report builds what it reads, as its command does:
   # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
   # the GTFS feeds and OSM extract, and the routings.
@@ -74,7 +114,10 @@ jobs:
   # Split by the routing they read, so that no two jobs route the same dates:
   # `junctions` reads its own, of 2026, and the rest share 2025's.
   # Between them, `-k` and its opposite leave no report out.
+  # A PR skips them if they've passed on the same inputs; `main` never does.
   reports:
+    needs: inputs
+    if: github.event_name != 'pull_request' || needs.inputs.outputs.passed != 'true'
     strategy:
       # One's failing says nothing of the other's.
       fail-fast: false
@@ -121,3 +164,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SELECT: ${{ matrix.select }}
         run: uv run pytest tests/test_analyze_snapshots.py -k "$SELECT" --durations 0
+
+  # Records that every report passed on these inputs: an empty file, cached by their hash.
+  # Skipped when `reports` failed or was itself skipped.
+  reports-passed:
+    needs: [inputs, reports]
+    runs-on: ubuntu-latest
+    steps:
+      - run: touch reports-passed
+
+      - uses: actions/cache/save@v6.1.0
+        with:
+          path: reports-passed
+          key: ${{ needs.inputs.outputs.key }}
