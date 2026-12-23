@@ -244,6 +244,10 @@ as OSM doesn't map fare gates, so a walk it finds between complexes
 may cross an unpaid mezzanine; free transfers are the MTA's complexes, and the passages.
 Two indoor floors a level apart sharing a side
 are a passage sloping from one level to the next, as 42 St-Port Authority's to Times Sq.
+OSM draws many flights with their landings and the floor up to them as one,
+up to 23 m at 14 St-Union Sq where the 3D model has 11 m of stairs and 11 m on the level,
+so a flight is as long as its levels climb at 30 degrees, 6.6 m each, whatever OSM draws,
+and what it's drawn longer than that is walked on the level.
 A flight with no `incline` and no tagged footway at either end
 climbs toward the end that's only in an area on its upper level,
 as Atlantic Av-Barclays Ctr's from the mezzanine down to the 2/3.
@@ -396,14 +400,11 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Fix OSM's over-long stairs,
-   checked against the measured stations and the depths measured by hand
-   (Lenox Av about 14 ft, St Nicholas Av's southbound 46 steps, about 24.5 ft).
-2. Measure the passage between 42 St-Port Authority and Times Sq,
+1. Measure the passage between 42 St-Port Authority and Times Sq,
    and check it against a timed 164s, by a fast walker.
-3. Read Candy Chan's station drawings:
+2. Read Candy Chan's station drawings:
    Grand Central first, then 96 St's underpass and overpass, and 4 Av-9 St.
-4. Check how much riders crowd near the stairs (`cars`, now half within about a car)
+3. Check how much riders crowd near the stairs (`cars`, now half within about a car)
    against timed transfers.
 
 Settled, so not to be asked again:

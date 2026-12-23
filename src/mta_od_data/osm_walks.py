@@ -20,7 +20,10 @@ a way never the quickest from any spot is left out (`lidar.useful`).
 
 It stays inside the fare gates: never through a turnstile, gate, or entrance node.
 A flight climbs as many levels as its `level` spans, each `lidar.DEFAULT_RISE`,
-its run its length on the map;
+at the 30 degrees stairs are built at, whatever length OSM draws it:
+what it's drawn longer than that is walked on the level,
+as OSM draws a flight's landings and the floor to it as part of it,
+and one drawn shorter still climbs all of it;
 which end is up is from its `incline`, or else the levels of the ways at each end,
 or else of the areas each end is in or by, on one of its levels and not the other,
 as a flight drawn from a mezzanine's floor, its top end in it only,
@@ -56,7 +59,14 @@ from shapely import STRtree, contains_xy
 from shapely.geometry import Point, Polygon
 from typer import Option, Typer
 
-from mta_od_data.lidar import DEFAULT_RISE, PlatformAxis, Walk, WayOff, useful
+from mta_od_data.lidar import (
+    DEFAULT_RISE,
+    DEFAULT_RUN,
+    PlatformAxis,
+    Walk,
+    WayOff,
+    useful,
+)
 from mta_od_data.platforms import DEFAULT_AREAS_OUT, fetch_extract
 
 app = Typer()
@@ -167,6 +177,9 @@ class Edge:
     # `nan` where which end is up is unknown.
     climb: float | None = None
     escalator: bool = False
+    # Whether its climb is a slope across floors, their run walked apart from it,
+    # not a flight of stairs.
+    slope: bool = False
     # Whether it can be walked from `b` to `a` too.
     both: bool = True
 
@@ -321,7 +334,7 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
             for b in across[k + 1 :]
         )
     for n, low, high in level_changes(areas):
-        out.append(Edge(copy(n, low), copy(n, high), 0.0, 1.0))
+        out.append(Edge(copy(n, low), copy(n, high), 0.0, 1.0, slope=True))
     return out, level_of
 
 
@@ -375,15 +388,19 @@ def walk_of(e: Edge, forward: bool) -> Walk:
     if e.climb is None:
         return Walk(e.metres)
     rise_levels = abs(e.climb) if e.climb == e.climb else 1.0
-    slope = hypot(e.metres, rise_levels * DEFAULT_RISE)
+    if e.slope:
+        slope, level = rise_levels * DEFAULT_RISE, 0.0
+    else:
+        slope = rise_levels * hypot(DEFAULT_RISE, DEFAULT_RUN)
+        level = max(0.0, e.metres - rise_levels * DEFAULT_RUN)
     kind = "escalator" if e.escalator else "stairs"
     if e.climb != e.climb:
         # Which end is up is unknown: half each.
-        w = Walk(0.0)
+        w = Walk(level)
         half = slope / 2
         return w.climb(kind, 1, _f(half)).climb(kind, -1, _f(half))
     up = (e.climb > 0) == forward
-    return Walk(0.0).climb(kind, 1 if up else -1, _f(slope))
+    return Walk(level).climb(kind, 1 if up else -1, _f(slope))
 
 
 def _f(slope: float):

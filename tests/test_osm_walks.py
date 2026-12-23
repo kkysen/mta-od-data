@@ -1,7 +1,15 @@
+import pytest
 from shapely import STRtree
 from shapely.geometry import Polygon
 
-from mta_od_data.osm_walks import Ways, level_changes, platform_walks, way_of_areas
+from mta_od_data.osm_walks import (
+    Edge,
+    Ways,
+    level_changes,
+    platform_walks,
+    walk_of,
+    way_of_areas,
+)
 
 
 def floor(level: str, ring: list[int], corners: list[tuple[float, float]], **tags: str):
@@ -82,3 +90,16 @@ def test_flights_drawn_top_first_with_no_incline_join_the_platforms() -> None:
     for _, _, way in walks:
         assert way.walk.stairs_up > 0
         assert way.walk.stairs_down > 0
+
+
+def test_a_flight_drawn_with_its_landings_climbs_only_its_levels() -> None:
+    # 23.6 m drawn for one level: 5.7 m of run at 30 degrees, the rest level.
+    up = walk_of(Edge(1, 2, 23.6, 1.0), forward=True)
+    assert up.stairs_up == pytest.approx(6.6)
+    assert up.metres == pytest.approx(23.6 - 3.3 * 3**0.5)
+    # One drawn shorter still climbs all of it, both ways.
+    down = walk_of(Edge(1, 2, 5.0, 1.0), forward=False)
+    assert (down.metres, down.stairs_down) == (0.0, pytest.approx(6.6))
+    # A slope between floors has its run in the floors.
+    slope = walk_of(Edge(1, 2, 0.0, 1.0, slope=True), forward=True)
+    assert (slope.metres, slope.stairs_up) == (0.0, pytest.approx(3.3))
