@@ -167,6 +167,23 @@ def test_flags_are_their_own_runs(runs: list[list[date]]) -> None:
     assert runs[1] == runs[0]
 
 
+@pytest.mark.parametrize("name", ["osm_walks.csv", "passages.json5"])
+def test_routed_again_for_what_raptor_reads_beside_its_config(
+    runs: list[list[date]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    name: str,
+) -> None:
+    config = tmp_path / "inputs" / "raptor" / "assign.json5"
+    config.parent.mkdir()
+    config.write_text("config")
+    (config.parent / name).write_text("walks")
+    monkeypatch.setattr(builds, "DEFAULT_CONFIG", config)
+    first = routed()
+    (config.parent / name).write_text("other walks")
+    assert routed() != first
+
+
 def test_entrances_only_with_street_walks(
     runs: list[list[date]], tmp_path: Path
 ) -> None:

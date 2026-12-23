@@ -184,6 +184,10 @@ def routed(
         platforms.with_name(DEFAULT_STACKED_OUT.name),
         platforms.with_name(DEFAULT_LEVELS_OUT.name),
         config,
+        # The measured walks and passages it reads beside its config.
+        *sorted(
+            {*config.parent.glob("*.csv"), *config.parent.glob("*.json5")} - {config}
+        ),
         *(walks or ()),
         # And the stops' platform edges `raptor` reads beside the entrances.
         *([access.with_name(EDGES.name)] if walks else []),
