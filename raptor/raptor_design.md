@@ -275,6 +275,7 @@ OSM's and LiDAR's walks may have several paths between two platforms,
 one for each way off the first, each with where along the platform it leaves (`along_m`, of `platform_m`).
 Riders changing trains are a mix (`cars` in `raptor/assign.json5`, `raptor/src/cars.rs`):
 a share plan their car, in a bell curve around where the quickest path leaves,
+half of them, as 53.4% did for the walk where they get off by a survey of Seoul's morning peak,
 and the rest are anywhere along the train, taken to fill the platform.
 From each spot a rider walks along the platform to whichever path is quickest from there,
 and the transfer takes the average, with no need to track which car each rider is in.
@@ -417,8 +418,12 @@ In order:
 
 1. Measure 96 St's underpass and overpass, which Candy Chan has no drawing of,
    and more of the complexes she does, where OSM joins no platforms.
-2. Check how much riders crowd near the stairs (`cars`, now half within about a car)
-   against timed transfers.
+2. Find how near the stairs riders who plan their car stand (`plan_sigma_m`, now about a car),
+   by counting riders by car.
+
+The transfers timed so far can't tell how many riders plan their car (`cars`):
+they're all of one rider, who does, so only counts of riders by car could,
+and they include waiting for the train and pacing the platform.
 
 Settled, so not to be asked again:
 

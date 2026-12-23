@@ -29,7 +29,8 @@ pub struct Cars {
 }
 
 impl Default for Cars {
-    /// Placeholders: half plan their car, within about a car, 60 ft, of the stairs.
+    /// Half plan their car, as 53.4% of riders asked in Seoul's morning peak did
+    /// (`raptor/assign.json5`), within about a car, 60 ft, of the stairs, a placeholder.
     fn default() -> Self {
         Self {
             plan_share: 0.5,
