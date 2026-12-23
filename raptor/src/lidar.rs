@@ -15,7 +15,7 @@
 //! each flight measured off the map where its drawing shows it whole, or the model.
 //! It's timed here by `Speeds`.
 //! A pair of platforms may have several rows, one for each way off the first,
-//! each with its foot's spot along it, `along_m`, of `platform_m`:
+//! each with where along the platform it leaves, `along_m`, of `platform_m`:
 //! a transfer takes the average over riders' spots along the train (`Cars`).
 //!
 //! The models give walks between stations' street entrances and their platforms too
@@ -42,7 +42,7 @@ pub struct LidarWalk {
     pub stairs_down_m: f64,
     pub escalator_up_m: f64,
     pub escalator_down_m: f64,
-    /// Where its foot is along the first platform, from one end, if known,
+    /// Where along the first platform it leaves, from one end, if known,
     #[serde(default)]
     pub along_m: Option<f64>,
     /// of the first platform's length.
@@ -94,7 +94,7 @@ fn parse(text: &str, name: &str) -> Result<LidarWalks> {
 }
 
 impl LidarWalk {
-    /// Its time from its foot, at `speeds`.
+    /// Its time from where it leaves the platform, at `speeds`.
     pub fn secs(&self, speeds: &Speeds) -> f64 {
         let at = |metres: f64, mph: f64| metres / m_per_s(mph);
         at(self.metres, speeds.walk_mph)
@@ -106,8 +106,8 @@ impl LidarWalk {
 }
 
 /// The time to change trains by any of `paths` off one platform:
-/// on average from riders' spots along the train if each path's foot is known,
-/// or else the quickest, from its foot.
+/// on average from riders' spots along the train if where each path leaves it is known,
+/// or else the quickest, from where it leaves.
 pub fn transfer_secs(paths: &[LidarWalk], speeds: &Speeds, cars: &Cars) -> Secs {
     let timed: Vec<(&LidarWalk, f64)> = paths.iter().map(|w| (w, w.secs(speeds))).collect();
     expected_secs(&timed, speeds, cars).round() as Secs
@@ -115,7 +115,7 @@ pub fn transfer_secs(paths: &[LidarWalk], speeds: &Speeds, cars: &Cars) -> Secs 
 
 /// `transfer_secs`, but of `paths` each already timed.
 fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f64 {
-    let feet: Option<Vec<Path>> = paths
+    let placed: Option<Vec<Path>> = paths
         .iter()
         .map(|&(w, secs)| {
             Some(Path {
@@ -124,8 +124,8 @@ fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f
             })
         })
         .collect();
-    match (feet, paths.first().and_then(|(w, _)| w.platform_m)) {
-        (Some(feet), Some(platform_m)) => cars.expected_secs(platform_m, &feet, speeds),
+    match (placed, paths.first().and_then(|(w, _)| w.platform_m)) {
+        (Some(placed), Some(platform_m)) => cars.expected_secs(platform_m, &placed, speeds),
         _ => paths
             .iter()
             .map(|&(_, secs)| secs)

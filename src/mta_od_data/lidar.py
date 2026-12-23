@@ -14,7 +14,7 @@ so the fit is the view, not a distortion of it.
 
 Along each platform, the stairs and escalators touching it are found by color:
 gray steps, black escalators, wider than the map's dashed drop lines.
-Each meets the platform at its foot, the end of it lowest on the page.
+Each meets the platform at its bottom, the end of it lowest on the page.
 Stairs off the N/Q/R/W rise to the upper mezzanine, and off the 7 to the lower;
 the 1/2/3's go both ways, so theirs were read one by one
 (`lidar_maps/times_sq_123_connectors.csv`).
@@ -23,13 +23,13 @@ Each stair and escalator drawn whole is measured to scale (`Flights`):
 how far it rises, and runs on the level.
 
 A walk between two platforms is the quickest over a connector off each
-reaching mezzanines: the straight line between their feet,
+reaching mezzanines: the straight line between where they meet the platforms,
 and how far up and down stairs and escalators along their slopes,
 which `raptor` times by its speeds (`raptor/src/lidar.rs`).
 Where corridors are long and bent, like Court Sq's,
 a walk instead follows the map's floors (`corridor_walks`).
 Each way off the first platform is kept, the quickest from each connector,
-with its foot's spot along the platform,
+with where along the platform it leaves,
 but those never the quickest from any spot along it (`useful`),
 for `raptor` to spread riders along the train (`raptor/src/cars.rs`).
 
@@ -139,7 +139,7 @@ OUTSIDE = ("outside", "street")
 GRID_M = 0.5
 NEIGHBOUR_M = 0.75
 LEVEL_DZ_M = 0.25
-# A stair or escalator's foot and top join the nearest floor point this near them
+# A stair or escalator's bottom and top join the nearest floor point this near them
 # on the level, and this near the height of its lowest or highest point.
 FLIGHT_REACH_M = 2.5
 FLIGHT_DZ_M = 0.6
@@ -187,7 +187,7 @@ class StationMap:
     # which `corridor_walks` then follows up from each stair's top.
     exploded: bool = False
     # Fare-controlled areas apart from the station's main one, as `(name, x_min)`:
-    # a connector whose foot is right of `x_min` on the full-size map reaches
+    # a connector meeting its platform right of `x_min` on the full-size map reaches
     # the first that it's right of.
     # A walk only joins two connectors reaching one area.
     side_areas: tuple[tuple[str, float], ...] = ()
@@ -323,7 +323,7 @@ UNION_SQ = StationModel(
         ("Q uptown", "w509025035"),
     ),
     # Which way escalators side by side run is assumed, not checked:
-    # the right one, standing at the foot facing up, runs up.
+    # the right one, standing at the bottom facing up, runs up.
     # The model's frame is right-handed, z up, and its fit to OSM doesn't mirror it,
     # so facing up the L's, toward +x, the right one is toward -y: 2, at y -35.7 m.
     # At the 14 St east exit's north side, of three side by side,
@@ -608,11 +608,11 @@ def fit(
     return Projection(sol[:4].reshape(2, 2), sol[4:6], offsets, rms, match)
 
 
-def feet(
+def stairs_touching(
     img: np.ndarray, pts: np.ndarray, platform_mask: np.ndarray
 ) -> list[tuple[str, np.ndarray, np.ndarray]]:
     """Each stair or escalator touching a platform, by kind,
-    where its foot meets the platform, in full-size map coordinates,
+    where its bottom meets the platform, in full-size map coordinates,
     and its pixels near the platform, on the reduced map, as `(x, y)` rows."""
     r, g, b = (img[..., i].astype(np.int16) for i in range(3))
     grey = (abs(r - g) < 16) & (abs(g - b) < 16)
@@ -649,10 +649,10 @@ def feet(
         if r[on].mean() > 175:
             continue
         kind = "escalator" if black[on].mean() > 0.5 else "stairs"
-        foot = si[ti >= np.percentile(ti, 97)]
-        s_foot = ss[int(round(foot.mean()))]
+        bottom_si = si[ti >= np.percentile(ti, 97)]
+        s_bottom = ss[int(round(bottom_si.mean()))]
         out.append(
-            (kind, (mean + s_foot * ax) * REDUCE, np.stack([x[si, ti], y[si, ti]], 1))
+            (kind, (mean + s_bottom * ax) * REDUCE, np.stack([x[si, ti], y[si, ti]], 1))
         )
     return out
 
@@ -664,7 +664,7 @@ class Flight:
 
     run: float
     rise: float
-    # Drawn from its foot to its top, in px on the full-size map, where measured.
+    # Drawn from its bottom to its top, in px on the full-size map, where measured.
     page: tuple[float, float] = (0.0, 0.0)
 
 
@@ -792,7 +792,7 @@ class Flights:
         risers = int(np.median(counts))
         t = (pts - c) @ d
         span = (np.percentile(t, 99.5) - np.percentile(t, 0.5)) / period
-        # A flat floor drawn joined to its foot or top makes it longer, never shorter.
+        # A flat floor drawn joined to its bottom or top makes it longer, never shorter.
         if risers < 3 or risers > span + 1.5:
             return None
         inner = faces & ndimage.binary_erosion(stair, iterations=12)
@@ -906,7 +906,9 @@ def connectors(
         if p.reaches is None:
             continue
         _, ax, _ = axis(pieces[piece])
-        for kind, pxy, px in feet(img, pieces[piece], colour_mask(img, p.color)):
+        for kind, pxy, px in stairs_touching(
+            img, pieces[piece], colour_mask(img, p.color)
+        ):
             e, n = proj.to_ground(pxy, p.group)
             flight = flights.measure(kind, px, ax)
             out.append(
@@ -921,7 +923,7 @@ def connectors(
                 p = by_way[row["osm_way"]]
                 piece = pieces[piece_of[p.way]]
                 _, ax, _ = axis(piece)
-                found = feet(img, piece, colour_mask(img, p.color))
+                found = stairs_touching(img, piece, colour_mask(img, p.color))
                 for x, y in zip(
                     row["landing_x"].split(";"),
                     row["landing_y"].split(";"),
@@ -1035,8 +1037,8 @@ class PlatformAxis:
 
 @dataclass(frozen=True, slots=True)
 class WayOff:
-    """One way from one platform to another, from its foot `along` the first,
-    of `length`, if known."""
+    """One way from one platform to another,
+    leaving the first `along` its `length`, if known."""
 
     walk: Walk
     along: float | None = None
@@ -1053,7 +1055,7 @@ class WayOff:
 
 def useful(paths: list[WayOff]) -> list[WayOff]:
     """`paths` but those never the quickest from any spot along the platform,
-    within `USEFUL_SECS`: as quick to reach another's foot and take it,
+    within `USEFUL_SECS`: as quick to walk along to another and take it,
     as from a floor drawn all along a platform, like Court Sq's G."""
     out = []
     for p in sorted(paths, key=lambda p: p.walk.secs()):
@@ -1111,7 +1113,7 @@ def walks(
 ) -> list[tuple[str, str, WayOff]]:
     """Every way between every two platforms, each way round,
     the quickest from each connector off the first to one off the second:
-    the straight line between their feet,
+    the straight line between where they meet the platforms,
     and each connector's flight, as measured or the station's typical one,
     with typical stairs between the levels they reach;
     but those never the quickest from any spot along the first (`useful`)."""
@@ -1246,17 +1248,17 @@ def corridor_walks(
         }
         for piece, way in proj.pieces.items():
             own[way] = set()
-            for _, _, px in feet(img, pieces[piece], masks[way]):
+            for _, _, px in stairs_touching(img, pieces[piece], masks[way]):
                 ids = steps[px[:, 1], px[:, 0]]
                 own[way] |= set(ids[(ids > 0) & (sizes[ids] <= FLIGHT_MAX_PX)].tolist())
         # One drawn touching two platforms, as where Port Authority's are
-        # drawn end to end, is the one's at its foot, the end lowest on the page,
+        # drawn end to end, is the one's at its bottom, the end lowest on the page,
         # not a way between them.
         for sid in set.intersection(*own.values()) if len(own) > 1 else set():
             ys_s, xs_s = np.nonzero(steps == sid)
-            foot = ys_s >= ys_s.max() - 2
+            bottom = ys_s >= ys_s.max() - 2
             at = {
-                w: int(near_of[w][ys_s[foot], xs_s[foot]].sum())
+                w: int(near_of[w][ys_s[bottom], xs_s[bottom]].sum())
                 for w in own
                 if sid in own[w]
             }
@@ -1567,8 +1569,8 @@ def model_graph(
 ) -> tuple[ModelGraph, list[str]]:
     """A grid of points `GRID_M` apart on each floor, at its height,
     each a step from those within `NEIGHBOUR_M`, on its floor or another
-    meeting it at about one height, as a ramp meets the floor at its foot.
-    Each stair's foot and top, a mesh named `stairs ...` or one of `stairs`,
+    meeting it at about one height, as a ramp meets the floor at its bottom.
+    Each stair's bottom and top, a mesh named `stairs ...` or one of `stairs`,
     join the floor nearest them at their heights,
     one step each way, the straight line between those points;
     an escalator's too, one way, but its top, which takes in its balustrade,
@@ -1600,16 +1602,16 @@ def model_graph(
         up = escalators.get(name)
         if up is None and not (name.lower().startswith("stairs ") or name in stairs):
             continue
-        foot = nearest_at(points, tree, mesh["foot"], mesh["min"][2])
+        bottom = nearest_at(points, tree, mesh["bottom"], mesh["min"][2])
         top = (
             nearest_at(points, tree, mesh["top"], mesh["max"][2])
             if up is None
             else highest_under(points, tree, mesh["top"], mesh["max"][2])
         )
-        if foot is None or top is None:
+        if bottom is None or top is None:
             unjoined.append(name)
             continue
-        both = [(foot, top, "up"), (top, foot, "down")]
+        both = [(bottom, top, "up"), (top, bottom, "down")]
         kind, ways = ("stairs", both) if up is None else ("escalator", [both[not up]])
         for a, b, going in ways:
             src.append(np.array([a]))

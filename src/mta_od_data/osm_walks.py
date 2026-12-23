@@ -14,8 +14,8 @@ from any node on one platform's level, on or in it,
 to any on or in another's, timed at `raptor`'s default speeds
 to pick it, the same as LiDAR walks (`lidar.Walk`).
 It's searched from each 20 m stretch of the first platform in turn,
-for every way off it, each from its foot, the last node on the platform,
-and its foot's spot along it, for `raptor` to spread riders along the train;
+for every way off it, each from its last node on the platform,
+and how far along the platform that is, for `raptor` to spread riders along the train;
 a way never the quickest from any spot is left out (`lidar.useful`).
 
 It stays inside the fare gates: never through a turnstile, gate, or entrance node.
@@ -406,7 +406,7 @@ def platform_walks(
     outlines: dict[str, Polygon], platform_levels: dict[str, list[float]], ways: Ways
 ) -> list[tuple[str, str, WayOff]]:
     """Every way between each two platforms near each other,
-    each from its foot, where it leaves the first,
+    each from where it leaves the first,
     found from each stretch of it in turn."""
     all_edges, level_of = edges(ways)
     es = [e for e in all_edges if e.a not in ways.blocked and e.b not in ways.blocked]
@@ -463,7 +463,7 @@ def platform_walks(
                 t = targets[np.argmin(dist[targets])]
                 if not np.isfinite(dist[t]):
                     continue
-                # Back to where it leaves the platform: its foot.
+                # Back to where it leaves the platform.
                 walk = Walk(0.0)
                 node = t
                 while not on_a[node] and pred[node] >= 0:
@@ -475,8 +475,8 @@ def platform_walks(
                     paths[b][node] = WayOff(
                         walk, float(axis.along(coords[node])), axis.length
                     )
-        for b, by_foot in paths.items():
-            out.extend((a, b, p) for p in useful(list(by_foot.values())))
+        for b, by_exit in paths.items():
+            out.extend((a, b, p) for p in useful(list(by_exit.values())))
     return out
 
 

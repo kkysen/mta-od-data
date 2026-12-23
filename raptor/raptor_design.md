@@ -244,13 +244,13 @@ and ways with only a `layer`, no `level`, are left out, as they're often the str
 Pathways come over those, and walks measured off LiDAR maps and 3D models (`raptor/lidar_walks.csv`) over all.
 
 OSM's and LiDAR's walks may have several paths between two platforms,
-one for each way off the first, each with its foot's spot along it (`along_m`, of `platform_m`).
+one for each way off the first, each with where along the platform it leaves (`along_m`, of `platform_m`).
 Riders changing trains are a mix (`cars` in `raptor/assign.json5`, `raptor/src/cars.rs`):
-a share plan their car, in a bell curve around the quickest path's foot,
+a share plan their car, in a bell curve around where the quickest path leaves,
 and the rest are anywhere along the train, taken to fill the platform.
 From each spot a rider walks along the platform to whichever path is quickest from there,
 and the transfer takes the average, with no need to track which car each rider is in.
-A walk without its feet's spots is the quickest path from its foot, as if riders were right there.
+A walk without those spots is the quickest path from where it leaves, as if riders were right there.
 
 `pathways.txt`, where a feed has it, comes first under either,
 which the MTA's doesn't yet, so it's tested on the MBTA's.
@@ -386,20 +386,18 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Rename words the code invented for things that have plain names,
-   like a flight's "foot" for the bottom of the stairs.
-2. Give transfers with no known stairs an average walk along the platform,
+1. Give transfers with no known stairs an average walk along the platform,
    as from riders spread along the train:
    a quarter of the platform,
    or 0.3 of it, as the measured transfers average.
-3. Fix OSM's over-long stairs,
+2. Fix OSM's over-long stairs,
    checked against the measured stations and the depths measured by hand
    (Lenox Av about 14 ft, St Nicholas Av's southbound 46 steps, about 24.5 ft).
-4. Measure the passage between 42 St-Port Authority and Times Sq,
+3. Measure the passage between 42 St-Port Authority and Times Sq,
    and check it against a timed 164s, by a fast walker.
-5. Read Candy Chan's station drawings:
+4. Read Candy Chan's station drawings:
    Grand Central first, then 96 St's underpass and overpass, and 4 Av-9 St.
-6. Check how much riders crowd near the stairs (`cars`, now half within about a car)
+5. Check how much riders crowd near the stairs (`cars`, now half within about a car)
    against timed transfers.
 
 Settled, so not to be asked again:

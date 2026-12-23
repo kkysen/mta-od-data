@@ -4,7 +4,7 @@
 //! (`raptor/lidar_walks.csv` and `raptor/osm_walks.csv`'s `along_m`).
 //!
 //! Riders are a mix: some plan their car, so they're in a bell curve
-//! around the foot of the quickest path's stairs or escalator;
+//! around where the quickest path's stairs or escalator meet the platform;
 //! the rest are anywhere along the train, which fills the platform.
 //! From each spot, a rider takes whichever path is quickest from there,
 //! and a transfer takes the average over all of them,
@@ -19,7 +19,7 @@ use crate::speeds::Speeds;
 pub struct Cars {
     /// The share of riders who plan their car.
     pub plan_share: f64,
-    /// How far those riders spread around the path's foot, a standard deviation,
+    /// How far those riders spread around where the path leaves, a standard deviation,
     /// in metres.
     pub plan_sigma_m: f64,
 }
@@ -34,7 +34,7 @@ impl Default for Cars {
     }
 }
 
-/// One way off a platform: its foot `along` metres along it,
+/// One way off a platform, leaving it `along` metres along it,
 /// and `secs` from there on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Path {
