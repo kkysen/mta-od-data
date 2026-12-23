@@ -67,6 +67,24 @@ def module_file(name: str) -> Path | None:
     return None
 
 
+@cache
+def imports(source: bytes, package: str) -> list[tuple[str, str | None]]:
+    """What Python `source` in `package` imports: each module,
+    and the name from it, if only that. Once a process for the same source,
+    as every key follows the same few modules."""
+    found: list[tuple[str, str | None]] = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            found += ((a.name, None) for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module or ""
+            if node.level:
+                up = package.rsplit(".", node.level - 1)[0]
+                base = f"{up}.{base}" if base else up
+            found += ((base, a.name) for a in node.names)
+    return found
+
+
 def modules(
     root: str, extensions: Mapping[str, Sequence[Path]] | None = None
 ) -> list[Path]:
@@ -92,19 +110,14 @@ def modules(
             raise ValueError(f"{name} has no source to key a cache on")
         found[name] = file
         package = name if file.name == "__init__.py" else name.rpartition(".")[0]
-        for node in ast.walk(ast.parse(file.read_text(), str(file))):
-            if isinstance(node, ast.Import):
-                todo += (a.name for a in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                base = node.module or ""
-                if node.level:
-                    up = package.rsplit(".", node.level - 1)[0]
-                    base = f"{up}.{base}" if base else up
-                for a in node.names:
-                    # `from package import module`, or just a name in it.
-                    module = f"{base}.{a.name}"
-                    is_module = module in extensions or module_file(module) is not None
-                    todo.append(module if is_module else base)
+        for base, imported in imports(file.read_bytes(), package):
+            if imported is None:
+                todo.append(base)
+                continue
+            # `from package import module`, or just a name in it.
+            module = f"{base}.{imported}"
+            is_module = module in extensions or module_file(module) is not None
+            todo.append(module if is_module else base)
     return sorted({*found.values(), *built})
 
 
@@ -132,9 +145,11 @@ def label(path: Path) -> str:
     return str(path)
 
 
+@cache
 def code(source: bytes) -> bytes:
-    """What Python `source` does: its syntax tree, which has no comments or layout,
-    less its docstrings, which nothing in the package reads."""
+    """What Python `source` does, hashed: its syntax tree,
+    which has no comments or layout, less its docstrings,
+    which nothing in the package reads. Once a process for the same source."""
     tree = ast.parse(source)
     for node in ast.walk(tree):
         match node:
@@ -147,13 +162,13 @@ def code(source: bytes) -> bytes:
                 node.body = rest
             case _:
                 pass
-    return ast.dump(tree).encode()
+    return sha256(ast.dump(tree).encode()).digest()
 
 
 def digest(path: Path) -> bytes:
     """`path`'s content, hashed, or for Python, what it does (`code`)."""
     if path.suffix == ".py":
-        return sha256(code(path.read_bytes())).digest()
+        return code(path.read_bytes())
     with path.open("rb") as f:
         return file_digest(f, "sha256").digest()
 
