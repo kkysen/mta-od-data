@@ -63,6 +63,8 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyrefly]
 preset = "strict"
+# The tests' helpers are imported from beside them, as `pytest` does.
+search-path = ["src", "tests"]
 
 [tool.ty.rules]
 blanket-ignore-comment = "warn"

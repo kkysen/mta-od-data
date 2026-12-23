@@ -1,11 +1,11 @@
 from pathlib import Path
 from typing import Annotated
-from urllib.request import urlretrieve
 
 import duckdb
 from typer import Option, Typer
 
 from mta_od_data import DATA
+from mta_od_data.retry import retrieve
 
 app = Typer()
 
@@ -69,7 +69,7 @@ def fetch_csv(url: str, out: Path, *, force: bool) -> None:
         print(f"skip: {out} already exists (use --force-stations to refetch)")
         return
     print(f"fetching {url}")
-    urlretrieve(url, out)
+    retrieve(url, out)
     n = sum(1 for _ in out.open()) - 1
     print(f"wrote {out} ({n} rows)")
 
@@ -80,12 +80,12 @@ def fetch_od_csv(year: int) -> Path:
     if out.exists():
         return out
     dataset = OD_DATASETS[year]
-    url = f"https://data.ny.gov/api/views/{dataset}/rows.csv?accessType=DOWNLOAD"
+    url = f"https://data.ny.gov/api/v3/views/{dataset}/export.csv?accessType=DOWNLOAD"
     print(f"fetching {url} (large: up to ~16GB)")
     # Written beside `out` and renamed, so an interrupted download is never
     # mistaken for the finished file.
     partial = out.with_suffix(".csv.part")
-    urlretrieve(url, partial)
+    retrieve(url, partial)
     partial.rename(out)
     return out
 

@@ -12,18 +12,19 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import StrEnum
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 import json5
 from typer import BadParameter
 
-from mta_od_data.analyze.changes import next_rides
+from mta_od_data._raptor import PathRiders
 from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import (
-    AveragePaths,
-    average_path_riders,
+    Counting,
     counting,
     load_fare_evasion,
+    load_path_riders,
     read_manifest,
 )
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR
@@ -102,10 +103,9 @@ def base_route(group: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Column:
-    """One way of counting riders, and each path's average under it."""
+    """One way of counting riders."""
 
     label: str
-    average: AveragePaths
     # The year its OD data is scaled to the counted entries of, if scaled.
     scaled_to: int | None = None
 
@@ -123,127 +123,89 @@ def period(manifest: Path) -> str:
 
 def columns(
     manifest: Path, od_factors: Sequence[Path], fare_evasion: bool, unscaled: bool
-) -> list[Column]:
-    # One at a time: `counting` loads its factors into the tables
-    # `average_path_riders` reads, so each is averaged before the next loads.
-    cols: list[Column] = []
+) -> list[tuple[Column, Counting]]:
+    cols: list[tuple[Column, Counting]] = []
     if unscaled:
-        c = counting(None, fare_evasion)
-        cols.append(Column(period(manifest), average_path_riders(manifest, c)))
+        cols.append((Column(period(manifest)), counting(None, fare_evasion)))
     for factors in od_factors:
         c = counting(factors, fare_evasion)
         assert c.scale is not None, "counting with factors scales"
-        year = c.scale.year
-        cols.append(Column(str(year), average_path_riders(manifest, c), year))
-    days = {col.average.days for col in cols}
-    assert len(days) == 1, f"one manifest, one number of days: {days}"
+        cols.append((Column(str(c.scale.year), c.scale.year), c))
     return cols
 
 
 # What each temp table was last built from, so a process running several reports
-# (the snapshot tests) builds each once: `legs` takes ~3 s, `events` ~5 s,
-# and `directions` reads every feed, ~8 s.
+# (the snapshot tests) builds each once.
 built: dict[str, object] = {}
-# A path's riders, exactly: see `load_legs`.
-RIDERS = "DECIMAL(18, 10)"
+# The paths `load_paths` last read, and what from.
+_loaded: dict[object, PathRiders] = {}
 
 
-def load_legs(cols: Sequence[Column]) -> list[str]:
-    """Each path's legs as a temp table `legs`: `path`, `i`, and `leg`,
-    with each leg's `route`, or `walk`, and `stops`, its parent stops in order,
-    in `leg_stops`, and each path's riders per column in `paths`,
-    as `r0`, `r1`, and so on; returns those names.
+def load_paths(
+    manifest: Path, od_factors: Sequence[Path], fare_evasion: bool, unscaled: bool
+) -> tuple[list[Column], PathRiders]:
+    """The reports' columns, and each path's riders by them, read once a process:
+    every report but `--by trip` sums the same."""
+    cols = columns(manifest, od_factors, fare_evasion, unscaled)
+    key = (manifest, tuple(od_factors), fare_evasion, unscaled)
+    if key not in _loaded:
+        _loaded.clear()
+        _loaded[key] = load_path_riders(manifest, [c for _, c in cols])
+    return [col for col, _ in cols], _loaded[key]
 
-    `path` is a number for each path, not its text, which every query here
-    only partitions or counts by: the text is a few hundred bytes,
-    and on every leg of millions of paths it was most of the table,
-    more than DuckDB's memory limit, so it spilled to disk.
-    """
+
+def load_legs(riders: PathRiders) -> list[str]:
+    """`riders`' paths' legs and rides as temp tables,
+    a few hundred thousand rows from millions of paths:
+    - `leg_stops`: each different `leg`'s `route`, or `walk`,
+      and `stops`, its parent stops in order;
+    - `boards` and `alights`: riders by each ride and the legs around it,
+      as `PathRiders.write_rides` says, per column, as `r0`, `r1`, and so on;
+    returns those names."""
     db = connection()
-    names = [f"r{k}" for k in range(len(cols))]
-    files = [str(col.average.file) for col in cols]
-    if built.get("legs") == files:
+    names = [f"r{k}" for k in range(riders.columns)]
+    if built.get("legs") is riders:
         return names
     built.pop("events", None)
-    union = " UNION ".join(f"SELECT path FROM read_parquet('{f}')" for f in files)
-    joins = " ".join(
-        f"LEFT JOIN read_parquet('{f}') c{k} USING (path)" for k, f in enumerate(files)
-    )
-    # Riders exactly, as `average_path_riders` gives them, but in 8 bytes, not 16:
-    # a path has at most a few thousand, far under `RIDERS`' 10^8,
-    # and DuckDB sums them as `DECIMAL(38, 10)`, so totals stay exact.
-    riders = ", ".join(
-        f"coalesce(c{k}.riders, 0)::{RIDERS} AS {n}" for k, n in enumerate(names)
-    )
-    # Routes and stops as `ENUM`s, 1 or 2 bytes each, not their text:
-    # `stops` was 81M strings. Each lists its values in text order,
-    # so any order by them is the text's, and casting a value not listed fails.
-    # From the distinct legs, far fewer than the paths' legs.
-    for table in ["changes", "staying", "events", "legs", "leg_stops", "paths"]:
+    # Routes and stops as `ENUM`s, 1 or 2 bytes each, not their text.
+    # Each lists its values in text order, so any order by them is the text's,
+    # and casting a value not listed fails.
+    for table in ["changes", "staying", "events", "leg_stops", "boards", "alights"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
-    db.execute(
-        f"""
-        CREATE OR REPLACE TEMP TABLE distinct_legs AS
-        SELECT DISTINCT unnest(string_split(path, ' | ')) AS leg FROM ({union})
-        """
-    )
     db.execute("DROP TYPE IF EXISTS route_id")
-    db.execute(
-        "CREATE TYPE route_id AS ENUM ("
-        "SELECT DISTINCT split_part(leg, ' ', 1) AS r FROM distinct_legs ORDER BY r)"
-    )
     db.execute("DROP TYPE IF EXISTS stop_id")
-    db.execute(
-        "CREATE TYPE stop_id AS ENUM ("
-        "SELECT DISTINCT unnest(string_split(split_part(leg, ' ', 2), '>')) AS s "
-        "FROM distinct_legs ORDER BY s)"
-    )
-    # Each distinct leg's route and stops once, in `leg_stops`, and its number,
-    # `leg`, on the paths' legs: the routes and stops of all 13M legs,
-    # and their riders, the same on each of a path's legs, were most of `legs`,
-    # resident through every later report and pushing those to spill.
-    db.execute(
-        """
-        CREATE OR REPLACE TEMP TABLE leg_stops AS
-        SELECT (row_number() OVER ())::INTEGER AS leg, leg AS text,
-            split_part(leg, ' ', 1)::route_id AS route,
-            string_split(split_part(leg, ' ', 2), '>')::stop_id[] AS stops
-        FROM distinct_legs
-        """
-    )
-    db.execute("DROP TABLE distinct_legs")
-    db.execute(
-        f"""
-        CREATE OR REPLACE TEMP TABLE path_legs AS
-        SELECT id AS path, {", ".join(names)}, i, s.leg
-        FROM (
-            SELECT
-                id, {", ".join(names)},
-                unnest(string_split(path, ' | ')) AS text,
-                unnest(range(1, len(string_split(path, ' | ')) + 1))::SMALLINT AS i
-            FROM (
-                SELECT (row_number() OVER ())::INTEGER AS id, p.path, {riders}
-                FROM ({union}) p {joins}
-            )
+    with TemporaryDirectory() as tmp:
+        legs, boards, alights = (
+            Path(tmp) / f"{name}.parquet" for name in ["legs", "boards", "alights"]
         )
-        JOIN leg_stops s USING (text)
-        """
-    )
-    db.execute("ALTER TABLE leg_stops DROP COLUMN text")
-    db.execute(
-        f"CREATE OR REPLACE TEMP TABLE paths AS "
-        f"SELECT path, {', '.join(names)} FROM path_legs WHERE i = 1"
-    )
-    db.execute(
-        "CREATE OR REPLACE TEMP TABLE legs AS SELECT path, i, leg FROM path_legs"
-    )
-    db.execute("DROP TABLE path_legs")
-    built["legs"] = files
+        riders.write_rides(legs, boards, alights)
+        db.execute(
+            "CREATE TYPE route_id AS ENUM ("
+            f"SELECT DISTINCT route FROM read_parquet('{legs}') ORDER BY route)"
+        )
+        db.execute(
+            "CREATE TYPE stop_id AS ENUM ("
+            "SELECT DISTINCT unnest(string_split(stops, '>')) AS s "
+            f"FROM read_parquet('{legs}') ORDER BY s)"
+        )
+        db.execute(
+            f"""
+            CREATE TEMP TABLE leg_stops AS
+            SELECT leg, route::route_id AS route,
+                string_split(stops, '>')::stop_id[] AS stops
+            FROM read_parquet('{legs}')
+            """
+        )
+        for table, file in [("boards", boards), ("alights", alights)]:
+            db.execute(
+                f"CREATE TEMP TABLE {table} AS SELECT * FROM read_parquet('{file}')"
+            )
+    built["legs"] = riders
     return names
 
 
 def ride_routes(routes: Sequence[str]) -> tuple[list[str], dict[str, list[str]]]:
-    """The GTFS routes of `legs`' rides that `--route` keeps (all, if none),
+    """The GTFS routes of `leg_stops`' rides that `--route` keeps (all, if none),
     and each one's `--by route` rows."""
     every = [
         r
@@ -370,8 +332,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
     if built.get("events") == key:
         return
     db = connection()
-    # Directions and platforms as `ENUM`s, as `load_legs` does routes and stops:
-    # every one of `events`' rows had both as text.
+    # Directions and platforms as `ENUM`s, as `load_legs` does routes and stops.
     # Listed from `directions`, the only place they come from, and `''` for none.
     for table in ["changes", "staying", "events"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
@@ -382,36 +343,31 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             f"SELECT v FROM (SELECT {a} FROM directions UNION SELECT {b} "
             "FROM directions UNION SELECT '') t(v) WHERE v IS NOT NULL ORDER BY v)"
         )
+    # Each ride's boardings and alightings, on `routes` or not (`f`),
+    # and whether it goes on from the one before (`cont_in`) or on to the next
+    # (`cont_out`) as one ride: only if there's no walk between.
     db.execute(
         """
-        CREATE OR REPLACE TEMP TABLE rides AS
-        WITH l AS (
-            SELECT *, route IN $routes AS f
-            FROM legs JOIN leg_stops USING (leg) JOIN paths USING (path)
-        ),
-        -- Over every leg, then only `routes`' rides kept:
-        -- a journey's first and last rides, and the legs beside one, may be off them.
-        w AS (
-            SELECT *,
-                $merge AND f AND coalesce(lag(f) OVER p, false)
-                    AND lag(stops[-1]) OVER p = stops[1] AS cont_in,
-                $merge AND f AND coalesce(lead(f) OVER p, false)
-                    AND lead(stops[1]) OVER p = stops[-1] AS cont_out,
-                min(if(route != 'walk', i, NULL)) OVER (PARTITION BY path)
-                    AS first_ride,
-                max(if(route != 'walk', i, NULL)) OVER (PARTITION BY path)
-                    AS last_ride
-            FROM l
-            WINDOW p AS (PARTITION BY path ORDER BY i)
-        )
-        -- Every ride, kept or not, for `changes` to pair each with the next.
-        SELECT * FROM w WHERE route != 'walk'
+        CREATE OR REPLACE TEMP TABLE rides_on AS
+        SELECT b.*, s.route, s.stops, s.route IN $routes AS f,
+            $merge AND s.route IN $routes AND coalesce(p.route IN $routes, false)
+                AND p.stops[-1] = s.stops[1] AS cont_in
+        FROM boards b JOIN leg_stops s USING (leg)
+        LEFT JOIN leg_stops p ON p.leg = b.before
         """,
         {"routes": list(routes), "merge": merge},
     )
-    # Summed by all `place_rows` groups or filters by, not one row per ride's end:
-    # 19M rows of those stayed resident through every later report,
-    # and pushed `platform_loads` to spill. Exact, as `RIDERS` sum exactly.
+    db.execute(
+        """
+        CREATE OR REPLACE TEMP TABLE rides_off AS
+        SELECT a.*, s.route, s.stops, s.route IN $routes AS f,
+            $merge AND s.route IN $routes AND coalesce(n.route IN $routes, false)
+                AND n.stops[1] = s.stops[-1] AS cont_out
+        FROM alights a JOIN leg_stops s USING (leg)
+        LEFT JOIN leg_stops n ON n.leg = a.after
+        """,
+        {"routes": list(routes), "merge": merge},
+    )
     sums = ", ".join(f"sum({n}) AS {n}" for n in names)
     db.execute(
         f"""
@@ -420,16 +376,16 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         FROM (
             SELECT stops[1] AS stop, coalesce(d.da, '')::dir_id AS dir,
                 coalesce(d.pa, '')::platform_id AS platform, w.route,
-                {", ".join(names)}, true AS boarding, i > first_ride AS transfer
-            FROM rides w
+                {", ".join(names)}, true AS boarding, transfer
+            FROM rides_on w
             LEFT JOIN directions d
                 ON d.route = w.route AND d.a = stops[1] AND d.b = stops[2]
             WHERE f AND NOT cont_in
             UNION ALL
             SELECT stops[-1], coalesce(d.db, '')::dir_id,
                 coalesce(d.pb, '')::platform_id, w.route,
-                {", ".join(names)}, false, i < last_ride
-            FROM rides w
+                {", ".join(names)}, false, next_ride IS NOT NULL
+            FROM rides_off w
             LEFT JOIN directions d
                 ON d.route = w.route AND d.a = stops[-2] AND d.b = stops[-1]
             WHERE f AND NOT cont_out
@@ -442,11 +398,13 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         f"""
         CREATE OR REPLACE TEMP TABLE staying AS
         WITH between AS (
-            SELECT route, stops, {first}, unnest(range(2, len(stops))) AS j
-            FROM rides WHERE f
+            SELECT route, stops, unnest(range(2, len(stops))) AS j, riders
+            FROM (
+                SELECT leg, sum({first}) AS riders FROM rides_off WHERE f GROUP BY leg
+            ) JOIN leg_stops USING (leg)
         )
         SELECT stops[j] AS stop, coalesce(d.da, '')::dir_id AS dir,
-            coalesce(d.pa, '')::platform_id AS platform, b.route, sum({first}) AS riders
+            coalesce(d.pa, '')::platform_id AS platform, b.route, sum(riders) AS riders
         FROM between b
         LEFT JOIN directions d
             ON d.route = b.route AND d.a = stops[j] AND d.b = stops[j + 1]
@@ -454,7 +412,7 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         UNION ALL
         SELECT stops[-1], coalesce(d.db, '')::dir_id,
             coalesce(d.pb, '')::platform_id, w.route, sum({first})
-        FROM rides w
+        FROM rides_off w
         LEFT JOIN directions d
             ON d.route = w.route AND d.a = stops[-2] AND d.b = stops[-1]
         WHERE cont_out
@@ -465,11 +423,16 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
     # past any walk between; not where `merge` makes the two one ride (`cont_out`).
     # Each side by stop, platform direction, platform, and route,
     # or all `NULL` where its ride isn't on `routes`.
-    n = next_rides("rides", f"route, f, cont_out, {first}, lead(f) OVER p AS next_f")
     db.execute(
         f"""
         CREATE OR REPLACE TEMP TABLE changes AS
-        WITH n AS ({n})
+        WITH n AS (
+            SELECT w.f, w.route, w.stops[-2] AS last_a, w.stops[-1] AS last_b,
+                n.route IN $routes AS next_f, n.route AS next_route,
+                n.stops[1] AS next_a, n.stops[2] AS next_b, {first}
+            FROM rides_off w JOIN leg_stops n ON n.leg = w.next_ride
+            WHERE NOT cont_out
+        )
         SELECT
             if(f, last_b, NULL) AS off_stop,
             if(f, coalesce(d.db, ''), NULL)::dir_id AS off_dir,
@@ -485,11 +448,13 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             ON d.route = n.route AND d.a = n.last_a AND d.b = n.last_b
         LEFT JOIN directions e
             ON e.route = n.next_route AND e.a = n.next_a AND e.b = n.next_b
-        WHERE next_route IS NOT NULL AND NOT cont_out AND (f OR next_f)
+        WHERE f OR next_f
         GROUP BY ALL
-        """
+        """,
+        {"routes": list(routes)},
     )
-    db.execute("DROP TABLE rides")
+    for table in ["rides_on", "rides_off"]:
+        db.execute(f"DROP TABLE {table}")
     built["events"] = key
 
 
@@ -607,27 +572,29 @@ def route_service(
     }
 
 
-def route_rows(names: list[str], with_line: bool) -> list[tuple[Any, ...]]:
+def by_label(riders: PathRiders, labels: str) -> list[tuple[Any, ...]]:
+    """Riders by label, each journey once for each label any of its legs has,
+    however many of them do: each label's columns, then its riders'.
+    `labels` is a query of each `leg`'s: its number, then the label's columns."""
+    numbers: dict[tuple[Any, ...], int] = {}
+    of_legs = [
+        (row[0], numbers.setdefault(row[1:], len(numbers)))
+        for row in connection().execute(labels).fetchall()
+    ]
+    names = list(numbers)
+    return [(*names[n], *sums) for n, sums in riders.by_label(of_legs)]
+
+
+def route_rows(riders: PathRiders, with_line: bool) -> list[tuple[Any, ...]]:
     line = ", name" if with_line else ""
-    on_line = "JOIN leg_lines USING (leg)" if with_line else ""
-    sums = ", ".join(f"sum({n})::DOUBLE" for n in names)
-    return (
-        connection()
-        .execute(
-            f"""
-            WITH {LEG_LINES if with_line else "x AS (SELECT 1)"},
-            journeys AS (
-                SELECT DISTINCT path, grp{line}
-                FROM legs JOIN leg_stops USING (leg)
-                JOIN route_groups USING (route) {on_line}
-            )
-            -- As in `line_rows`, riders from `paths`.
-            SELECT grp{line}, {sums}
-            FROM journeys JOIN paths USING (path)
-            GROUP BY ALL
-            """,
-        )
-        .fetchall()
+    return by_label(
+        riders,
+        f"""
+        WITH {LEG_LINES if with_line else "x AS (SELECT 1)"}
+        SELECT DISTINCT leg, grp{line}
+        FROM leg_stops JOIN route_groups USING (route)
+        {"JOIN leg_lines USING (leg)" if with_line else ""}
+        """,
     )
 
 
@@ -724,24 +691,8 @@ def line_hops_table(hops: list[Hop]) -> None:
     )
 
 
-def line_rows(names: list[str]) -> list[tuple[Any, ...]]:
-    sums = ", ".join(f"sum({n})::DOUBLE" for n in names)
-    return (
-        connection()
-        .execute(
-            f"""
-            WITH {LEG_LINES},
-            journeys AS (
-                SELECT DISTINCT path, name FROM legs JOIN leg_lines USING (leg)
-            )
-            -- A path's riders from `paths`, not carried through the `DISTINCT`.
-            SELECT name, {sums}
-            FROM journeys JOIN paths USING (path)
-            GROUP BY ALL
-            """
-        )
-        .fetchall()
-    )
+def line_rows(riders: PathRiders) -> list[tuple[Any, ...]]:
+    return by_label(riders, f"WITH {LEG_LINES} SELECT leg, name FROM leg_lines")
 
 
 def platform_routes() -> list[tuple[Any, ...]]:
@@ -840,8 +791,8 @@ def compute(
     if By.TRIP in dims:
         days = load_trip_stops(manifest, evasion).days
         return Computed(days, trains=crowded_trains(trip_routes(route), top))
-    cols = columns(manifest, od_factors, fare_evasion, unscaled)
-    names = load_legs(cols)
+    cols, riders = load_paths(manifest, od_factors, fare_evasion, unscaled)
+    names = load_legs(riders)
     kept, groups = ride_routes(route)
     route_groups_table(groups)
     with_route = By.ROUTE in dims and len(dims) > 1
@@ -867,14 +818,14 @@ def compute(
             return Computed(
                 days,
                 cols,
-                route_rows(names, with_line=True),
+                route_rows(riders, with_line=True),
                 line_hours(True, days),
             )
-        return Computed(days, cols, line_rows(names), line_hours(False, days))
+        return Computed(days, cols, line_rows(riders), line_hours(False, days))
     return Computed(
         days,
         cols,
-        route_rows(names, with_line=False),
+        route_rows(riders, with_line=False),
         route_hours(days),
         service=route_service(manifest, groups),
     )

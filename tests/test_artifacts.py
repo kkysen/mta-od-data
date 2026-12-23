@@ -6,12 +6,21 @@ from pathlib import Path
 import pytest
 
 from mta_od_data import artifacts
-from mta_od_data.artifacts import cached, cached_value, key, modules, partial
+from mta_od_data.artifacts import (
+    cached,
+    cached_value,
+    code,
+    key,
+    modules,
+    packages,
+    partial,
+)
 
 
 @pytest.fixture
 def package(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A fake `mta_od_data`: `a` imports `b` and the extension `_ext`, `c` is apart."""
+    """A fake `mta_od_data`: `a` imports `b` and the extension `_ext`,
+    but not `c`, nor `sub`, only what's in it."""
     root = tmp_path / "src" / "mta_od_data"
     (root / "sub").mkdir(parents=True)
     (root / "__init__.py").write_text("")
@@ -39,7 +48,6 @@ def test_modules_follow_imports(
         [
             package / "__init__.py",
             package / "a.py",
-            package / "sub" / "__init__.py",
             package / "sub" / "b.py",
             *extension["mta_od_data._ext"],
         ]
@@ -63,19 +71,55 @@ def test_key_changes_with_inputs(
     before = code_key(extension, data, ("2025-09-17", True))
     assert code_key(extension, data, ("2025-09-17", True)) == before
 
-    # Not by a module nothing imports, nor `sub/__init__.py`'s own imports.
+    # Not by a module nothing imports, nor a package for one of its modules.
     (package / "c.py").write_text("x = 1\n")
+    (package / "sub" / "__init__.py").write_text("x = 1\n")
     assert code_key(extension, data, ("2025-09-17", True)) == before
 
     for changed in [package / "sub" / "b.py", *extension["mta_od_data._ext"]]:
         text = changed.read_text()
-        changed.write_text(text + "# changed\n")
+        changed.write_text(text + "x = 1\n")
         assert code_key(extension, data, ("2025-09-17", True)) != before
         changed.write_text(text)
         assert code_key(extension, data, ("2025-09-17", True)) == before
 
     data.write_bytes(b"other rows")
     assert code_key(extension, data, ("2025-09-17", True)) != before
+
+
+def test_code_is_what_it_does() -> None:
+    before = code(
+        b"""'Doc.'
+class C:
+    'Doc.'
+    def f(self) -> str:
+        'Doc.'
+        return 'text'
+"""
+    )
+    assert before == code(
+        b"""# A comment.
+class C:
+    '''Another doc.'''
+
+    def f(self) -> str:  # Another.
+        return "text"
+"""
+    )
+    assert before != code(
+        b"""class C:
+    def f(self) -> str:
+        return 'other text'
+"""
+    )
+
+
+def test_packages_are_those_needed_to_run() -> None:
+    names = packages().decode()
+    # Its own, and one of theirs, but no development tool.
+    assert "'duckdb'" in names
+    assert "'shellingham'" in names
+    assert "'pytest'" not in names
 
 
 def test_key_changes_with_args(
@@ -129,6 +173,14 @@ def test_interrupted_build_leaves_no_entry(tmp_path: Path) -> None:
     # The next build writes over the partial one.
     assert cached_value(entry, lambda: 3) == 3
     assert cached_value(entry, lambda: 4) == 3
+
+
+def test_interrupted_directory_is_built_afresh(tmp_path: Path) -> None:
+    entry = tmp_path / "abc"
+    partial(entry).mkdir()
+    (partial(entry) / "half").write_text("half")
+    assert cached(entry, Path.mkdir) == entry
+    assert not list(entry.iterdir())
 
 
 def test_entry_read_by_content_not_its_key(

@@ -11,17 +11,18 @@ Likewise fare evaders, missing from the OD data (counted from swipes and taps):
 each path's riders over 1 less the evasion rate counts them too.
 """
 
+from collections.abc import Sequence
 from csv import DictReader
 from dataclasses import dataclass
 from datetime import date, timedelta
-from hashlib import sha256
 from pathlib import Path
 from typing import Annotated
 
 from typer import Option
 
 from mta_od_data import DATA
-from mta_od_data.analyze.common import CACHE, connection
+from mta_od_data._raptor import PathRiders
+from mta_od_data.analyze.common import connection
 from mta_od_data.prepare import fetch_csv
 
 
@@ -53,14 +54,24 @@ def slice_of(d: date) -> Slice:
     return (d.month, f"{d:%A}")
 
 
+type ScaleFactors = tuple[dict[int, float], dict[int, float]]
+"""A slice's origin and destination factors, by complex:
+a complex with none in it had no trips from or to it there."""
+
+type DayFactors = tuple[float, ScaleFactors | None]
+"""What a day's riders are multiplied by: for fare evaders, and to scale them."""
+
+type Factors = tuple[DayFactors, DayFactors]
+"""A service day's, before midnight and after."""
+
+
 @dataclass(frozen=True, slots=True)
 class OdScale:
-    """`mta-od-data scale-od`'s factors, as `load_factors` loaded them:
-    their file, the year scaled to, and the slices scaled (weekdays only)."""
+    """`mta-od-data scale-od`'s factors:
+    the year scaled to, and each slice's scaled (weekdays only)."""
 
-    path: Path
     year: int
-    slices: frozenset[Slice]
+    slices: dict[Slice, ScaleFactors]
 
 
 OdFactors = Annotated[
@@ -90,7 +101,7 @@ FareEvasionOption = Annotated[
 # "MTA NYCT Subway Fare Evasion: Beginning 2018": quarterly subway evasion rates,
 # estimated from traffic checkers' surveys, as on https://metrics.mta.info.
 FARE_EVASION_URL = (
-    "https://data.ny.gov/api/views/6kj3-ijvb/rows.csv?accessType=DOWNLOAD"
+    "https://data.ny.gov/resource/6kj3-ijvb.csv?$limit=1000&$order=time_period"
 )
 DEFAULT_FARE_EVASION = DATA / "fare_evasion.csv"
 
@@ -125,9 +136,9 @@ def load_fare_evasion(
     with path.open() as f:
         for row in DictReader(f):
             # "2025-Q3"; a quarter not surveyed (2020-Q2) has no rate.
-            y, q = row["Time Period"].split("-Q")
-            if row["Fare Evasion"]:
-                rates[int(y), int(q)] = float(row["Fare Evasion"])
+            y, q = row["time_period"].split("-Q")
+            if row["fare_evasion"]:
+                rates[int(y), int(q)] = float(row["fare_evasion"])
     return FareEvasion(rates=rates, year=year)
 
 
@@ -160,232 +171,63 @@ def read_manifest(manifest: Path) -> list[dict[str, str]]:
         return list(DictReader(f))
 
 
-# A service day's hours 24 to 27 are the next date's 0 to 3, in its own OD slice,
-# and with its own fare evasion.
-# A complex with no factor in a slice had no trips from or to it there.
-_SCALED = """
-    SELECT path_id, hour, riders * coalesce(o.f, 0) * coalesce(d.f, 0) AS riders
-    FROM (
-        SELECT
-            path_id, hour, origin, destination,
-            riders * if(hour < 24, $evasion, $next_evasion) AS riders,
-            if(hour < 24, $month, $next_month) AS month,
-            if(hour < 24, $dow, $next_dow) AS dow
-        FROM read_parquet($paths)
-    ) p
-    LEFT JOIN od_origin_factors o
-        ON o.month = p.month AND o.dow = p.dow AND o.c = p.origin
-    LEFT JOIN od_destination_factors d
-        ON d.month = p.month AND d.dow = p.dow AND d.c = p.destination
-"""
-
-
 def load_factors(path: Path) -> OdScale:
-    """Load `mta-od-data scale-od`'s factors, for `_SCALED`."""
-    db = connection()
-    for side in ["Origin", "Destination"]:
-        db.execute(
-            f"""
-            CREATE OR REPLACE TEMP TABLE od_{side.lower()}_factors AS
-            SELECT "Month" AS month, "Day of Week" AS dow,
-                "Station Complex ID" AS c, "{side} Factor" AS f
-            FROM read_parquet($path) WHERE "{side} Factor" IS NOT NULL
+    """`mta-od-data scale-od`'s factors."""
+    rows = (
+        connection()
+        .execute(
+            """
+            SELECT "Scaled To Year", "Month", "Day of Week", "Station Complex ID",
+                "Origin Factor", "Destination Factor"
+            FROM read_parquet($path)
             """,
             {"path": str(path)},
         )
-    rows = db.execute(
-        """
-        SELECT DISTINCT "Scaled To Year", "Month", "Day of Week"
-        FROM read_parquet($path)
-        """,
-        {"path": str(path)},
-    ).fetchall()
-    years = {y for y, _, _ in rows}
+        .fetchall()
+    )
+    years = {year for year, *_ in rows}
     if len(years) != 1:
         raise ValueError(f"{path}: not scaled to one year: {sorted(years)}")
-    return OdScale(
-        path=path,
-        year=years.pop(),
-        slices=frozenset((m, dow) for _, m, dow in rows),
-    )
+    slices: dict[Slice, ScaleFactors] = {}
+    for _, month, dow, c, origin, destination in rows:
+        origins, destinations = slices.setdefault((month, dow), ({}, {}))
+        if origin is not None:
+            origins[c] = origin
+        if destination is not None:
+            destinations[c] = destination
+    return OdScale(year=years.pop(), slices=slices)
 
 
-_UNSCALED = """
-    SELECT path_id, hour, riders * if(hour < 24, $evasion, $next_evasion) AS riders
-    FROM read_parquet($paths)
-"""
-
-
-def paths_query(c: Counting) -> str:
-    """A query of `path_id`, `hour`, and `riders`, with `paths_params`' parameters."""
-    return _UNSCALED if c.scale is None else _SCALED
-
-
-def paths_params(d: DatePaths, c: Counting) -> dict[str, object]:
-    next_day = d.day + timedelta(days=1)
-
-    # Riders and evaders, over the paid riders that are 1 less the evasion rate.
-    def evasion(day: date) -> float:
-        return 1.0 if c.evasion is None else 1 / (1 - c.evasion.rate(day))
-
-    params: dict[str, object] = {
-        "paths": str(d.paths),
-        "evasion": evasion(d.day),
-        "next_evasion": evasion(next_day),
-    }
-    if (scale := c.scale) is not None:
-        here = slice_of(d.day)
-        if here not in scale.slices:
-            raise ValueError(f"{d.day}: no OD factors for {here}")
+def factors(day: date, c: Counting) -> Factors:
+    """What `day`'s paths' riders are multiplied by, before and after midnight:
+    a service day's hours 24 to 27 are the next date's 0 to 3, in its own OD slice,
+    and with its own fare evasion."""
+    next_day = day + timedelta(days=1)
+    here, after = slice_of(day), slice_of(next_day)
+    if c.scale is not None:
+        if here not in c.scale.slices:
+            raise ValueError(f"{day}: no OD factors for {here}")
         # Scaling is weekdays only, so a Friday's late night,
         # Saturday's early hours, scales as Friday does.
-        after = slice_of(next_day)
-        after = after if after in scale.slices else here
-        params |= {
-            "month": here[0],
-            "dow": here[1],
-            "next_month": after[0],
-            "next_dow": after[1],
-        }
-    return params
+        after = after if after in c.scale.slices else here
+
+    def on(d: date, s: Slice) -> DayFactors:
+        # Riders and evaders, over the paid riders that are 1 less the evasion rate.
+        evasion = 1.0 if c.evasion is None else 1 / (1 - c.evasion.rate(d))
+        return evasion, None if c.scale is None else c.scale.slices[s]
+
+    return on(day, here), on(next_day, after)
 
 
-# Bumped by hand whenever `average_path_riders`' output changes for the same inputs,
-# so caches written before don't pass for it.
-AVERAGE_VERSION = 2
-
-
-def _stat(path: Path) -> tuple[str, int, int]:
-    st = path.stat()
-    return (str(path), st.st_size, st.st_mtime_ns)
-
-
-def _average_key(manifest: Path, rows: list[DatePaths], c: Counting) -> str:
-    """What `average_path_riders`' output depends on, hashed:
-    a cache is only ever read back for the same inputs."""
-    parts: list[object] = [AVERAGE_VERSION, manifest.read_text()]
-    parts += [(_stat(d.paths), _stat(d.texts)) for d in rows]
-    if c.scale is not None:
-        parts.append(_stat(c.scale.path))
-    if c.evasion is not None:
-        parts += [sorted(c.evasion.rates.items()), c.evasion.year]
-    return sha256(repr(parts).encode()).hexdigest()[:16]
-
-
-# Riders summed exactly, not as `DOUBLE`s: DuckDB sums in parallel, in no set order,
-# so floating-point sums differ in their last bits run to run,
-# reordering tied rows of a report and, rarely, rounding a total differently.
-# Each term is first rounded to 1e-10 of a rider, far below any reported digit.
-EXACT = "DECIMAL(38, 10)"
-
-
-@dataclass(frozen=True, slots=True)
-class AveragePaths:
-    """Each path's riders, averaged over a manifest's dates:
-    a Parquet of `path` (its text) and `riders` (`EXACT`), and the days it averages."""
-
-    file: Path
-    days: int
-
-
-def average_path_riders(manifest: Path, c: Counting = AS_ROUTED) -> AveragePaths:
-    """Each path's average riders over `manifest`'s dates, each weighted by its `days`.
+def load_path_riders(manifest: Path, ways: Sequence[Counting]) -> PathRiders:
+    """Each path's average riders over `manifest`'s dates, each weighted by its `days`,
+    counted in each of `ways`, a column each.
 
     Every ridership measure is a sum of paths' riders,
-    so averaging per path first gives each measure's average,
-    with one read of the dates' paths for any number of measures.
-    Paths are by text, not id: ids are per routing, and texts say what a path is.
-
-    Cached under `CACHE`, keyed by everything it depends on:
-    the dates' files are ~25 s to read, and the reports, snapshot tests included,
-    read the same average over and over.
-    """
-    manifest_rows = read_manifest(manifest)
-    dates = [date_paths(manifest, row) for row in manifest_rows]
-    days = sum(int(row["days"]) for row in manifest_rows)
-    out = CACHE / "path-riders" / f"{_average_key(manifest, dates, c)}.parquet"
-    if out.exists():
-        return AveragePaths(file=out, days=days)
-
-    db = connection()
-    db.execute(f"CREATE TYPE IF NOT EXISTS EXACT AS {EXACT}")
-    # Each text once, numbered as first seen, so the routings' sums are by number:
-    # holding every routing's texts until they're summed spilled gigabytes,
-    # and so did a `DISTINCT` and sort over all of them to number them in text order.
-    # Only the summed paths are sorted, at the end.
-    by_texts: dict[str, list[tuple[DatePaths, int]]] = {}
-    for row, d in zip(manifest_rows, dates, strict=True):
-        by_texts.setdefault(str(d.texts), []).append((d, int(row["days"])))
-    all_texts = sorted(by_texts)
-    db.execute("CREATE OR REPLACE TEMP TABLE path_texts (path VARCHAR, n UINTEGER)")
-    db.execute("CREATE OR REPLACE TEMP TABLE by_n (n UINTEGER, riders EXACT)")
-    for texts in all_texts:
-        # One join by text per file, mapping its ids to numbers;
-        # the routing's sums then join by id.
-        # Unseen texts are numbered per id:
-        # a file has each text once (`raptor` interns them), under one id.
-        db.execute(
-            """
-            CREATE OR REPLACE TEMP TABLE ids AS
-            SELECT t.path_id, if(p.n IS NULL, t.path, NULL) AS path, p.n
-            FROM read_parquet($texts) t
-            LEFT JOIN path_texts p USING (path)
-            """,
-            {"texts": texts},
-        )
-        db.execute(
-            """
-            CREATE OR REPLACE TEMP TABLE fresh AS
-            SELECT path_id, path,
-                ((SELECT count(*) FROM path_texts) + row_number() OVER ())::UINTEGER
-                    AS n
-            FROM ids WHERE n IS NULL
-            """
-        )
-        db.execute("INSERT INTO path_texts BY NAME SELECT path, n FROM fresh")
-        # This routing's dates, summed by id first (a few million integers per date,
-        # far cheaper than by text), then into `by_n` once per routing:
-        # holding every routing's dates until all texts were numbered took ~1 GiB.
-        db.execute(
-            "CREATE OR REPLACE TEMP TABLE by_id (path_id UINTEGER, riders EXACT)"
-        )
-        for d, weight in by_texts[texts]:
-            db.execute(
-                f"""
-                INSERT INTO by_id BY NAME
-                SELECT path_id, sum(riders::EXACT) * $days AS riders
-                FROM ({paths_query(c)})
-                GROUP BY path_id
-                """,
-                paths_params(d, c) | {"days": weight},
-            )
-        db.execute(
-            """
-            INSERT INTO by_n BY NAME
-            SELECT coalesce(i.n, f.n) AS n, sum(b.riders) AS riders
-            FROM by_id b
-            JOIN ids i USING (path_id)
-            LEFT JOIN fresh f USING (path_id)
-            GROUP BY ALL
-            """
-        )
-    # To a temporary name, then renamed: an interrupted write leaves no cache behind.
-    out.parent.mkdir(parents=True, exist_ok=True)
-    partial = out.with_suffix(".partial")
-    db.execute(
-        f"""
-        COPY (
-            SELECT p.path, s.riders
-            FROM (
-                SELECT n, (sum(riders) / {days})::EXACT AS riders
-                FROM by_n GROUP BY n
-            ) s
-            JOIN path_texts p USING (n)
-            ORDER BY p.path
-        ) TO '{partial}' (FORMAT parquet, COMPRESSION zstd)
-        """
-    )
-    for table in ["by_id", "by_n", "path_texts", "ids", "fresh"]:
-        db.execute(f"DROP TABLE {table}")
-    partial.rename(out)
-    return AveragePaths(file=out, days=days)
+    so one read of the dates' paths gives any number of measures."""
+    dates: list[tuple[Path, Path, int, list[Factors]]] = []
+    for row in read_manifest(manifest):
+        d = date_paths(manifest, row)
+        by_way = [factors(d.day, c) for c in ways]
+        dates.append((d.paths, d.texts, int(row["days"]), by_way))
+    return PathRiders.load(dates)

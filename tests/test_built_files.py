@@ -34,7 +34,7 @@ pytestmark = pytest.mark.e2e
 
 def assert_unchanged(checked_in: Path, fresh: Path, command: str) -> None:
     assert fresh.read_text() == checked_in.read_text(), (
-        f"{checked_in.relative_to(ROOT)} is stale: "
+        f"{checked_in.resolve().relative_to(ROOT.resolve())} is stale: "
         f"run `uv run mta-od-data build {command}` and commit the result"
     )
 

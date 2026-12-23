@@ -11,6 +11,7 @@ from mta_od_data import (
     platforms,
     prepare,
     raptor,
+    repin,
     ridership,
     scale_od,
 )
@@ -29,6 +30,7 @@ build_app.add_typer(mbta.build_app)
 app = Typer(cls=InvocationGroup)
 app.add_typer(fetch_app, name="fetch")
 app.add_typer(build_app, name="build")
+app.add_typer(repin.app, name="repin")
 app.add_typer(lidar.app)
 app.add_typer(lidar_model.app)
 app.add_typer(osm_walks.app)

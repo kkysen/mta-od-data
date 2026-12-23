@@ -91,8 +91,8 @@ rather than built from MTA's 27GB CSV
 What's derived from them, like the routing and the OD factors the reports read,
 is cached on disk outside the repo, in `~/.cache/mta-od-data/`,
 each keyed on everything it was built from,
-so it's built again only when one of those changes
-(about 5:00 for a routing run).
+so it's built again only when one of those changes,
+and routing only the dates it changes.
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 
@@ -231,6 +231,20 @@ uv run mta-od-data build platforms
 ```
 
 Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#build), and `--help`.
+
+### `repin`
+
+Moves a pinned upstream source to what upstream publishes now, if it's moved on,
+for [`data-freshness.yml`](.github/workflows/data-freshness.yml),
+which checks each source weekly and opens a PR per stale one:
+`repin mbta` the MBTA GTFS version, when the MBTA edits it in place,
+and `repin osm` Geofabrik's extract, to its newest of the 1st of a month.
+
+```sh
+uv run mta-od-data repin osm
+```
+
+Details: [`src/mta_od_data/README.md`](src/mta_od_data/README.md#repin), and `--help`.
 
 ## Tests
 

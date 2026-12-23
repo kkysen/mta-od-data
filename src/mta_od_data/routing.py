@@ -4,13 +4,28 @@ writing the paths and a manifest of the dates run.
 Apart from `raptor.py`, which is the command line around it,
 so that what a cached run (`builds.routed`) is keyed on is the code that routes,
 not every module the commands import for their defaults.
+
+A run is a directory of each date's files and the manifest naming them,
+which can be split into runs of one date each (`split_run`),
+for `builds.routed` to keep, and those joined into a run of any dates (`join_runs`),
+without copying a file: each is a hard link to the one `raptor` wrote.
 """
 
-from csv import DictWriter
+from collections.abc import Mapping, Sequence
+from csv import DictReader, DictWriter
 from datetime import date
+from os import link
 from pathlib import Path
 
-from mta_od_data._raptor import assign_dates, load_versions, pick_weekdays
+from mta_od_data._raptor import (
+    Version,
+    assign_dates,
+    load_versions,
+    pick_weekdays,
+)
+
+# A date routed, the feed version it's routed on, and how many days it stands for.
+type Pick = tuple[date, Version, int]
 
 MANIFEST_FIELDS = [
     "date",
@@ -30,10 +45,14 @@ MANIFEST_FIELDS = [
 ]
 
 
+def pick_dates(gtfs_dir: Path, start: date, end: date) -> list[Pick]:
+    """A representative date per (month, weekday) from `start` to `end`,
+    with the latest feed version in `gtfs_dir` covering it."""
+    return pick_weekdays(load_versions(gtfs_dir), start, end)
+
+
 def route_range(
-    start: date,
-    end: date,
-    gtfs_dir: Path,
+    picks: list[Pick],
     od: Path,
     stations: Path,
     platforms: Path,
@@ -41,15 +60,10 @@ def route_range(
     zstd_level: int,
     walks: tuple[Path, Path] | None,
     out_dir: Path,
-    named: Path | None = None,
 ) -> Path:
-    """Route a representative date per (month, weekday) from `start` to `end`
-    into `out_dir`, with the latest feed version covering it,
-    and write a manifest of the dates run and how many days each stands for,
-    naming their files as in `named` if given, where `out_dir` will be moved to.
+    """Route each of `picks` (`pick_dates`) into `out_dir`,
+    and write a manifest of the dates run and how many days each stands for.
     Returns the manifest's path."""
-    named = named or out_dir
-    picks = pick_weekdays(load_versions(gtfs_dir), start, end)
     out_dir.mkdir(parents=True, exist_ok=True)
     outs = [out_dir / f"paths-{day}.parquet" for day, _, _ in picks]
     summaries = assign_dates(
@@ -71,7 +85,6 @@ def route_range(
         for (day, version, days), out, s in zip(picks, outs, summaries, strict=True):
             print(f"== {day} ({day:%A})")
             print(s.report, end="")
-            paths = named / out.name
             manifest.writerow(
                 {
                     "date": day,
@@ -80,10 +93,10 @@ def route_range(
                     "day_of_week": f"{day:%A}",
                     "days": days,
                     "feed": version.path,
-                    "paths": paths,
-                    "path_texts": named / s.path_texts.name,
+                    "paths": out,
+                    "path_texts": s.path_texts,
                     # Beside its paths, as `assign_dates` writes it (`trips_out`).
-                    "trips": paths.with_name(f"trips-{day}.parquet"),
+                    "trips": out.with_name(f"trips-{day}.parquet"),
                     "riders_in": s.riders_in,
                     "riders_assigned": s.riders_assigned,
                     "unassigned_no_stops": s.unassigned_no_stops,
@@ -93,3 +106,61 @@ def route_range(
             )
     print(f"wrote {manifest_path}")
     return manifest_path
+
+
+def read_rows(run: Path) -> list[dict[str, str]]:
+    with (run / "manifest.csv").open(newline="") as f:
+        return list(DictReader(f))
+
+
+def write_rows(run: Path, rows: Sequence[Mapping[str, str]]) -> None:
+    with (run / "manifest.csv").open("w", newline="") as f:
+        manifest = DictWriter(f, MANIFEST_FIELDS)
+        manifest.writeheader()
+        manifest.writerows(rows)
+
+
+def split_run(run: Path, day: date, out_dir: Path) -> None:
+    """`day`'s part of `run`, as a run of its own in `out_dir`.
+    The texts of its paths may be shared with other dates, and named for one.
+    Its manifest names its files where `run` had them:
+    only their names are read (`path_riders.read_manifest`)."""
+    [row] = [r for r in read_rows(run) if r["date"] == str(day)]
+    out_dir.mkdir(parents=True)
+    texts = run / Path(row["path_texts"]).name
+    for file in {texts, *run.glob(f"*-{day}.*")}:
+        # Another date's texts, if named for this one but not what it uses.
+        if file == texts or not file.name.startswith("path-texts-"):
+            link(file, out_dir / file.name)
+    write_rows(out_dir, [row])
+
+
+def join_runs(runs: Sequence[tuple[Path, int]], out_dir: Path, named: Path) -> None:
+    """Runs of one date each, and the days each date stands for, as one in `out_dir`,
+    whose manifest names its files as in `named`, where `out_dir` will be moved to.
+    Texts that dates share stay shared, for them to be read once,
+    each named for the first date that uses it:
+    `runs` routed at different times can have different texts of the same name."""
+    out_dir.mkdir(parents=True)
+    texts: dict[int, str] = {}
+    rows: list[dict[str, str]] = []
+    for run, days in runs:
+        [row] = read_rows(run)
+        own = run / Path(row["path_texts"]).name
+        for file in run.iterdir():
+            if file.name != "manifest.csv" and file != own:
+                link(file, out_dir / file.name)
+        inode = own.stat().st_ino
+        if inode not in texts:
+            texts[inode] = f"path-texts-{row['date']}.parquet"
+            link(own, out_dir / texts[inode])
+        rows.append(
+            row
+            | {
+                "days": str(days),
+                "paths": str(named / Path(row["paths"]).name),
+                "path_texts": str(named / texts[inode]),
+                "trips": str(named / Path(row["trips"]).name),
+            }
+        )
+    write_rows(out_dir, rows)

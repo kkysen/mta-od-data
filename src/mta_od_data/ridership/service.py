@@ -23,6 +23,8 @@ from statistics import median
 from zipfile import ZipFile
 
 from mta_od_data.analyze.common import Coord, haversine
+from mta_od_data.artifacts import CACHE, cached_value, modules
+from mta_od_data.artifacts import key as artifact_key
 
 # The share of a route's weekday trips a segment needs to count towards its route km.
 REGULAR_SHARE = 0.10
@@ -139,6 +141,14 @@ def stop_directions(
 
 @cache
 def load_feed(path: Path) -> Feed:
+    """The feed, parsed once and kept in the cache,
+    keyed on the feed by content and on this module's code,
+    and read once more in each process."""
+    entry = artifact_key([*modules(__name__), path.resolve()], [], ())
+    return cached_value(CACHE / "feeds" / f"{entry}.pickle", lambda: parse_feed(path))
+
+
+def parse_feed(path: Path) -> Feed:
     with ZipFile(path) as z:
         coords = {
             r["stop_id"]: Coord(float(r["stop_lat"]), float(r["stop_lon"]))

@@ -14,29 +14,34 @@ so no command has to be run first, and none reads a stale earlier one's output.
   and the OSM extract or the MBTA's feed by size and modification time,
   so a commit that changes none of them checks them in no time.
 
-A routing run is keyed on its code and everything it reads:
+Each date routed is an entry of its own (`routed-dates/`),
+so a run routes only its dates no run has yet, together:
+a month's run after all the reports' routes nothing,
+and theirs after a month's routes only the other months.
+It's keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
-all of the `raptor` crate and the crates it depends on by path
-but their tests and docs, as git sees them, so not their builds (`crate_sources`),
-`pyproject.toml`, for how `maturin` builds it,
-and the built extension itself (`extension_file`),
-as a stale build, or one built differently, routes differently from the same sources,
-the stations, the platform CSVs, the GTFS feed versions,
+the built `raptor` extension (`extension.extensions`),
+the stations, the GTFS feed version it's routed on,
+what it reads of the platform CSVs (`platform_rows`),
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
-and its dates and flags.
+and its flags.
+A run (`routing/`) is hard links to its dates' files,
+keyed on those entries and the days each date stands for,
+so a new feed version routes again only the dates it's picked for.
 """
 
-import tomllib
+from csv import DictReader
 from datetime import date
-from importlib.util import find_spec
+from functools import partial
 from pathlib import Path
+from shutil import rmtree
 
 from typer import BadParameter
 
 from mta_od_data.access import EDGES, build_station_access
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
-from mta_od_data.artifacts import CACHE, REPO, cached, files, git_files, key, modules
+from mta_od_data.artifacts import CACHE, cached, key, locked, modules
 from mta_od_data.downloads import (
     entrances_csv,
     gtfs_feeds,
@@ -44,7 +49,9 @@ from mta_od_data.downloads import (
     od_parquet,
     stations_csv,
 )
+from mta_od_data.extension import extensions
 from mta_od_data.mbta import build_mbta_fixture, fetch_feed
+from mta_od_data.osm_cuts import filter_streets, station_bounds
 from mta_od_data.platforms import (
     DEFAULT_AREAS_OUT,
     DEFAULT_EXTRACT,
@@ -55,14 +62,12 @@ from mta_od_data.platforms import (
 )
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
-from mta_od_data.routing import route_range
+from mta_od_data.routing import join_runs, pick_dates, route_range, split_run
 from mta_od_data.scale_od import MAPPING, fetch_spreadsheet, fit_factors
-from mta_od_data.street_walks import filter_streets, station_bounds
 
 # The dates the reports route, as `assign-range` picks a weekday of each month in them.
 REPORT_FROM = date(2025, 8, 11)
 REPORT_TO = date(2025, 12, 31)
-EXTENSION = "mta_od_data._raptor"
 
 
 def report_dates(month: str | None) -> tuple[date, date]:
@@ -83,15 +88,12 @@ def report_dates(month: str | None) -> tuple[date, date]:
 def streets(stations: Path = DEFAULT_STATIONS, extract: Path = DEFAULT_EXTRACT) -> Path:
     """The streets near `stations`, cut from Geofabrik's extract."""
     extract = fetch_extract(extract)
+    bounds = station_bounds(stations)
     # The extract by its size and time, as it's 500 MB.
-    entry = key(
-        [*modules("mta_od_data.street_walks"), stations.resolve()],
-        [extract.resolve()],
-        (),
-    )
+    entry = key(modules("mta_od_data.osm_cuts"), [extract.resolve()], bounds)
 
     def build(tmp: Path) -> None:
-        kept = filter_streets(extract, tmp, station_bounds(stations))
+        kept = filter_streets(extract, tmp, bounds)
         print(f"cut {kept} ways from {extract}")
 
     return cached(CACHE / "streets" / f"{entry}.osm.pbf", build)
@@ -114,30 +116,15 @@ def od_factors(
     )
 
 
-def crate_sources(crate: Path = REPO / "raptor") -> list[Path]:
-    """What `crate` is built from: its files but its tests, docs, and builds,
-    and the same of every crate it depends on by path, with the workspace's."""
-    skip = [crate / d for d in ("tests", "examples", "benches")]
-    found = [
-        f
-        for f in git_files(crate)
-        if f.suffix != ".md" and not any(s in f.parents for s in skip)
-    ]
-    manifest = tomllib.loads((crate / "Cargo.toml").read_text())
-    for dep in manifest.get("dependencies", {}).values():
-        if isinstance(dep, dict) and "path" in dep:
-            found += crate_sources((crate / dep["path"]).resolve())
-    if crate == REPO / "raptor":
-        found += [REPO / "Cargo.toml", REPO / "Cargo.lock", REPO / "pyproject.toml"]
-        found += git_files(REPO / ".cargo")
-    return sorted(set(found))
+# The columns of `platforms.csv` that `raptor` reads (`platforms.rs`).
+PLATFORM_COLUMNS = ["route", "prev_stop", "stop", "next_stop", "platform"]
 
 
-def extension_file() -> Path:
-    """The `raptor` extension this process loads, built from `crate_sources`."""
-    spec = find_spec(EXTENSION)
-    assert spec is not None and spec.origin is not None, f"{EXTENSION} isn't built"
-    return Path(spec.origin)
+def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
+    """What routing reads of `platforms.csv`: not how many trains stop at each,
+    which every new feed version changes."""
+    with platforms.open(newline="") as f:
+        return [tuple(row[c] for c in PLATFORM_COLUMNS) for row in DictReader(f)]
 
 
 def routed(
@@ -149,7 +136,7 @@ def routed(
     """`raptor assign-range --from start --to end`'s manifest,
     with `--street-walks` if `street_walks`,
     routed first if it hasn't been on these inputs."""
-    gtfs_dir = gtfs_feeds().resolve()
+    picks = pick_dates(gtfs_feeds().resolve(), start, end)
     od = od_parquet().resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()
@@ -157,38 +144,60 @@ def routed(
     access = DEFAULT_ACCESS.resolve()
     walks = (streets(stations).resolve(), access) if street_walks else None
     contents = [
-        *modules("mta_od_data.routing", {EXTENSION: crate_sources()}),
-        extension_file(),
+        *modules("mta_od_data.routing", extensions()),
         stations,
-        # And the platforms `raptor` reads beside it.
-        *sorted(platforms.parent.glob("*.csv")),
+        # The platforms `raptor` reads beside `platforms.csv`.
+        platforms.with_name(DEFAULT_STACKED_OUT.name),
+        platforms.with_name(DEFAULT_LEVELS_OUT.name),
         config,
-        *files(gtfs_dir),
         *(walks or ()),
         # And the stops' platform edges `raptor` reads beside the entrances.
         *([access.with_name(EDGES.name)] if walks else []),
     ]
     level = ZSTD_LEVELS[zstd_level]
-    entry = key(
-        contents, [od], (start.isoformat(), end.isoformat(), street_walks, level)
+    dates = CACHE / "routed-dates"
+    # Hashed once for all the dates, as the extension and the streets are big.
+    shared = key(contents, [od], (street_walks, level, platform_rows(platforms)))
+    entries = [
+        dates / key([version.path], [], (shared, day.isoformat()))
+        for day, version, _ in picks
+    ]
+    weighed = [
+        (entry, days) for entry, (_, _, days) in zip(entries, picks, strict=True)
+    ]
+    run = (
+        CACHE / "routing" / key([], [], [(entry.name, days) for entry, days in weighed])
     )
-    run = CACHE / "routing" / entry
 
     def build(tmp: Path) -> None:
-        print(f"routing {start} to {end} into {run}")
-        route_range(
-            start,
-            end,
-            gtfs_dir,
-            od,
-            stations,
-            platforms,
-            config,
-            level,
-            walks,
-            tmp,
-            run,
-        )
+        # One run routes at a time, as each takes most of the memory there is,
+        # and another may be routing the same dates.
+        with locked(dates / "routing.lock"):
+            missing = [
+                (pick, entry)
+                for pick, entry in zip(picks, entries, strict=True)
+                if not entry.exists()
+            ]
+            if missing:
+                print(f"routing {len(missing)} of {len(picks)} dates, {start} to {end}")
+                # Together, as dates whose trains are the same are routed once.
+                together = dates / f"{run.name}.partial"
+                if together.exists():
+                    rmtree(together)
+                route_range(
+                    [pick for pick, _ in missing],
+                    od,
+                    stations,
+                    platforms,
+                    config,
+                    level,
+                    walks,
+                    together,
+                )
+                for (day, _, _), entry in missing:
+                    cached(entry, partial(split_run, together, day))
+                rmtree(together)
+        join_runs(weighed, tmp, run)
 
     return cached(run, build) / "manifest.csv"
 

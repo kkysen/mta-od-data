@@ -14,7 +14,7 @@
 //! from its first departure to its last arrival there on the date,
 //! and walked only when started then.
 
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use anyhow::{Context, Result};
@@ -90,7 +90,9 @@ impl Timetable {
             if from.iter().any(|f| theirs.contains(f)) {
                 (ours, theirs) = (theirs, ours);
             }
-            let mut walks: HashMap<(StopIdx, StopIdx), Secs> = HashMap::new();
+            // In a set order, so dates whose timetables route alike have the same footpaths,
+            // and share one routing (`Timetable::routes_like`).
+            let mut walks: BTreeMap<(StopIdx, StopIdx), Secs> = BTreeMap::new();
             for &a in ours {
                 for &b in theirs {
                     for &(f, t, secs) in &through {
@@ -164,11 +166,73 @@ impl Timetable {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashMap;
+
+    use jiff::civil::date;
+
     use super::*;
+    use crate::gtfs::Feed;
 
     #[test]
     fn passages_parse() {
         let passages = load(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
         assert_eq!(passages[0].complexes, [611, 609]);
+    }
+
+    #[test]
+    fn timetables_built_alike_route_alike() {
+        let files = HashMap::from([
+            (
+                "stops.txt",
+                "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\n\
+                 A,Alpha,40.75,-73.98,1,\nAN,Alpha,40.75,-73.98,,A\nAS,Alpha,40.75,-73.98,,A\n\
+                 B,Beta,40.75,-73.99,1,\nBN,Beta,40.75,-73.99,,B\nBS,Beta,40.75,-73.99,,B\n",
+            ),
+            (
+                "trips.txt",
+                "route_id,trip_id,service_id,direction_id\nGS,n,Weekday,0\nGS,s,Weekday,1\n",
+            ),
+            (
+                "stop_times.txt",
+                "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
+                 n,AN,08:00:00,08:00:00,1\nn,BN,08:10:00,08:10:00,2\n\
+                 s,BS,08:00:00,08:00:00,1\ns,AS,08:10:00,08:10:00,2\n",
+            ),
+            (
+                "calendar.txt",
+                "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,\
+                 start_date,end_date\nWeekday,1,1,1,1,1,0,0,20250811,20251101\n",
+            ),
+        ]);
+        let feed = Feed::load(&mut { files }).unwrap();
+        let passage = Passage {
+            name: "Passage".into(),
+            complexes: [1, 2],
+            from: "A".into(),
+            to: "B".into(),
+            levels: 1,
+            open_with_route: "GS".into(),
+        };
+        let build = || {
+            let mut tt = Timetable::build(&feed, date(2025, 9, 3)).unwrap();
+            let complexes = Complexes {
+                stops: [(1, "A"), (2, "B")]
+                    .map(|(c, id)| (c, tt.stops_at(id).to_vec()))
+                    .into(),
+                unknown_stops: Vec::new(),
+                unserved_stops: Vec::new(),
+            };
+            let before = tt.footpaths[0].len();
+            tt.use_passages(
+                std::slice::from_ref(&passage),
+                &complexes,
+                &Speeds::default(),
+            );
+            assert_eq!(tt.footpaths[0].len(), before + 2);
+            tt
+        };
+        let first = build();
+        // Several, as an order that varies can come out the same.
+        assert!((0..20).all(|_| first.routes_like(&build())));
     }
 }

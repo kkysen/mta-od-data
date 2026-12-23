@@ -10,11 +10,15 @@ Apart from `builds`, so that the `analyze` commands reading only it
 don't import all that routing does.
 """
 
-import subprocess
 from pathlib import Path
 
-from mta_od_data.gtfs import DEFAULT_GTFS_DIR, VERSIONS_FILE, fetch_version
-from mta_od_data.gtfs import load_versions as load_version_ids
+from mta_od_data.gtfs import (
+    DEFAULT_GTFS_DIR,
+    VERSIONS_FILE,
+    check_sha256,
+    fetch_version,
+    load_versions,
+)
 from mta_od_data.prepare import (
     COMPLEXES_URL,
     DEFAULT_COMPLEXES_CSV,
@@ -30,9 +34,32 @@ from mta_od_data.prepare import (
     fetch_csv,
     od_csv,
 )
+from mta_od_data.retry import run_download
 
 # The release the OD Parquet is an asset of (see `README.md`).
 OD_RELEASE = "od-data"
+
+
+def release_asset(release: str, asset: str, path: Path) -> Path:
+    """The release's `asset`, downloaded whole to `path`, with retries."""
+    print(f"downloading {asset} from the {release} release")
+    part = path.with_name(f"{path.name}.part")
+    run_download(
+        [
+            "gh",
+            "release",
+            "download",
+            release,
+            "--pattern",
+            asset,
+            "--output",
+            str(part),
+            "--clobber",
+        ],
+        f"downloading {asset}",
+    )
+    part.replace(path)
+    return path
 
 
 def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
@@ -43,24 +70,7 @@ def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
     if path == DEFAULT_PARQUET and od_csv(DEFAULT_YEAR).exists():
         convert_od_to_parquet(od_csv(DEFAULT_YEAR), path, False, None)
         return path
-    print(f"downloading {path.name} from the {OD_RELEASE} release")
-    part = path.with_name(f"{path.name}.part")
-    subprocess.run(
-        [
-            "gh",
-            "release",
-            "download",
-            OD_RELEASE,
-            "--pattern",
-            path.name,
-            "--output",
-            str(part),
-            "--clobber",
-        ],
-        check=True,
-    )
-    part.replace(path)
-    return path
+    return release_asset(OD_RELEASE, path.name, path)
 
 
 def complexes_csv() -> Path:
@@ -91,9 +101,13 @@ def fetch_reference(url: str, path: Path) -> Path:
 
 
 def gtfs_feeds(gtfs_dir: Path = DEFAULT_GTFS_DIR) -> Path:
-    """`gtfs_dir`, with every feed version in `gtfs_versions.json5` fetched into it."""
+    """`gtfs_dir`, with every feed version in `gtfs_versions.json5` fetched into it,
+    each checked against its pinned sha256."""
     gtfs_dir.mkdir(parents=True, exist_ok=True)
-    for dataset_id in load_version_ids(VERSIONS_FILE):
-        if not (gtfs_dir / f"{dataset_id}.zip").exists():
-            fetch_version(dataset_id, gtfs_dir, force=False)
+    for dataset_id, digest in load_versions(VERSIONS_FILE).items():
+        zip_path = gtfs_dir / f"{dataset_id}.zip"
+        if zip_path.exists():
+            check_sha256(zip_path, digest)
+        else:
+            fetch_version(dataset_id, digest, gtfs_dir, force=False)
     return gtfs_dir

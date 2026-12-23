@@ -26,6 +26,9 @@ data/*
 # so checked in, so that every checkout builds the same `station_access.csv`.
 !data/entrances.csv
 !data/lifts.csv
+# The fare evasion rates (~700B), so that a report counting evaders
+# only changes with them when they're refetched and committed.
+!data/fare_evasion.csv
 # Reviewed on each rebuild by `mta-od-data access`, so checked in:
 # what the MTA or OSM change doesn't change routing until then.
 !data/station_access.csv

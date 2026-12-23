@@ -166,6 +166,12 @@ impl Timetable {
         self.places.get(id).map_or(&[], Vec::as_slice)
     }
 
+    /// How long the footpath from `from` to `to` takes, if there is one.
+    pub fn footpath(&self, from: StopIdx, to: StopIdx) -> Option<Secs> {
+        let mut paths = self.footpaths[from as usize].iter();
+        paths.find(|&&(s, _)| s == to).map(|&(_, walk)| walk)
+    }
+
     /// Whether `a` and `b` are at one station.
     pub fn same_station(&self, a: StopIdx, b: StopIdx) -> bool {
         self.stops[a as usize].station == self.stops[b as usize].station

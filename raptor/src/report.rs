@@ -4,9 +4,9 @@ use std::collections::{BTreeSet, HashSet};
 use std::fmt::Write;
 use std::time::Duration;
 
-use crate::assign::{PathRow, Unassigned};
+use crate::assign::DayPaths;
 use crate::gtfs::{DAY, Feed, Secs};
-use crate::od::{ComplexId, Complexes, OdRow};
+use crate::od::{ComplexId, Complexes, OdRow, Riders};
 use crate::pathways;
 use crate::raptor::{Journey, Leg, Legs};
 use crate::timetable::{DEPARTURES_UNTIL, SERVICE_DAY_START, Timetable};
@@ -249,39 +249,37 @@ pub fn riders<'a>(rows: impl Iterator<Item = &'a OdRow>) -> f64 {
     rows.fold(0.0, |sum, r| sum + r.riders.to_f64())
 }
 
-pub fn assigned(paths: &[PathRow]) -> f64 {
-    paths.iter().fold(0.0, |sum, p| sum + p.riders.to_f64())
+/// Riders on every path, summed exactly.
+pub fn assigned(paths: &DayPaths) -> f64 {
+    ten_thousandths(paths.iter().map(|p| u64::from(p.riders.0)).sum())
 }
 
-/// How long each stage took.
-/// Loading and routing may be shared with other dates on a timetable routing alike.
+fn ten_thousandths(n: u64) -> f64 {
+    n as f64 / 10f64.powi(Riders::SCALE.into())
+}
+
+/// How long each stage took,
+/// which may be shared with other dates on a timetable routing alike.
 pub struct Timings {
     pub loaded: Duration,
-    pub routed: Duration,
+    pub assigned: Duration,
     /// How many dates shared the routing.
     pub dates: usize,
-    pub split: Duration,
 }
 
-pub fn assignment(
-    rows: &[OdRow],
-    paths: &[PathRow],
-    unassigned: &Unassigned,
-    max_rides: usize,
-    timings: &Timings,
-) -> String {
+pub fn assignment(rows: &[OdRow], paths: &DayPaths, max_rides: usize, timings: &Timings) -> String {
     let mut out = String::new();
     line!(out, "loaded in {:.1?}", timings.loaded);
     line!(
         out,
-        "routed in {:.1?}, for {} date(s)",
-        timings.routed,
+        "assigned in {:.1?}, for {} date(s)",
+        timings.assigned,
         timings.dates
     );
-    line!(out, "split in {:.1?}", timings.split);
     line!(out, "{} paths", paths.len());
     let input = riders(rows.iter());
     let assigned = assigned(paths);
+    let unassigned = &paths.unassigned;
     line!(
         out,
         "riders: {input:.4} in, {assigned:.4} assigned, {:.4} unassigned",
@@ -303,15 +301,21 @@ pub fn assignment(
         "  conservation error: {:.6} (paths' riders rounded to 0.0001)",
         input - assigned - unassigned.total()
     );
-    let mut by_rides = vec![0.0; max_rides + 1];
-    let mut minutes = 0.0;
-    for p in paths {
-        by_rides[p.rides as usize] += p.riders.to_f64();
-        minutes += p.riders.to_f64() * f64::from(p.total()) / 60.0;
+    let mut by_rides = vec![0; max_rides + 1];
+    let mut seconds = 0;
+    for p in paths.iter() {
+        let riders = u64::from(p.riders.0);
+        by_rides[p.rides as usize] += riders;
+        seconds += riders * u64::from(p.total());
     }
-    for (k, r) in by_rides.iter().enumerate().skip(1) {
-        line!(out, "  {k} rides: {:.1}%", 100.0 * r / assigned);
+    for (k, &r) in by_rides.iter().enumerate().skip(1) {
+        line!(
+            out,
+            "  {k} rides: {:.1}%",
+            100.0 * ten_thousandths(r) / assigned
+        );
     }
+    let minutes = ten_thousandths(seconds) / 60.0;
     line!(out, "  mean journey: {:.1} min", minutes / assigned);
     out
 }

@@ -3,7 +3,7 @@ or line,
 from `mta-od-data raptor assign-range`'s paths.
 
 Each measure is a sum of paths' riders, so it's taken over
-`average_path_riders`' average of each path over the manifest's dates,
+each path's average over the manifest's dates (`load_path_riders`),
 once per way of counting riders (a column each):
 as in the OD data, and scaled to 2019's counted entries (`scale-od`'s factors),
 all with fare evaders unless `--no-fare-evasion`.

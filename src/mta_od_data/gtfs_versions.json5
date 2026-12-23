@@ -1,19 +1,21 @@
 // Mobility Database dataset versions of the regular NYC Subway GTFS feed
 // (`mdb-516`, https://mobilitydatabase.org/feeds/gtfs/mdb-516),
 // fetched by `mta-od-data fetch gtfs`.
-// Listed by hand from that page, oldest first;
-// a new version is a new line here.
+// Dataset ID to sha256, listed by hand from that page, oldest first;
+// a new version is a new line here, with its zip's sha256
+// (`sha256sum` of the download),
+// which `fetch gtfs` checks the zip against, failing on a mismatch.
 // The comment on each is its `calendar.txt` service range, inclusive,
 // as `fetch gtfs` prints it.
-[
-  "mdb-516-202510180014", // 2025-08-11 to 2025-11-01
-  "mdb-516-202510310045", // 2025-11-02 to 2025-12-07
-  "mdb-516-202511010043", // 2025-11-02 to 2025-12-07
-  "mdb-516-202512050000", // 2025-12-08 to 2026-05-16
-  "mdb-516-202602270137", // 2026-03-01 to 2026-05-16
-  "mdb-516-202605140138", // 2026-05-17 to 2026-09-07
-  "mdb-516-202605270017", // 2026-05-26 to 2026-09-07
-  "mdb-516-202608010139", // 2026-05-26 to 2026-09-07
-  "mdb-516-202608080035", // 2026-05-26 to 2026-10-31
-  "mdb-516-202608280038", // 2026-05-26 to 2026-10-31
-]
+{
+  "mdb-516-202510180014": "a6b10f6fdff9ea11c09b3a3008120c78fc65c43cff97c8c307cbce376d33ac87", // 2025-08-11 to 2025-11-01
+  "mdb-516-202510310045": "9d67e5d82c8cd16d5bfa21746a37958ba0ff632673ff987504d76891e434d9a8", // 2025-11-02 to 2025-12-07
+  "mdb-516-202511010043": "956530776d2d09192329f72906f61f0eb388206ab32760b8d16360e92b5db13d", // 2025-11-02 to 2025-12-07
+  "mdb-516-202512050000": "25849da08cf08a8b4e2d3877be7b5364e60f417e15a66e75858636d3478def71", // 2025-12-08 to 2026-05-16
+  "mdb-516-202602270137": "f17612e9586f2f621af0e2c1f987d7a8eda01abb52769ee0599a975514ec59a1", // 2026-03-01 to 2026-05-16
+  "mdb-516-202605140138": "bf7a36d35d4707d9981c9b18920ac44e7a83b5192fa513ac092c531312480f12", // 2026-05-17 to 2026-09-07
+  "mdb-516-202605270017": "c9c3366cdd16a27b3be8f4fcf3de5433bc65ca744c9c91f7c9cb4ec3267a5f40", // 2026-05-26 to 2026-09-07
+  "mdb-516-202608010139": "eef256a4852f76ced20978834b8921467222f915e03680dbb4f805d9aa95804f", // 2026-05-26 to 2026-09-07
+  "mdb-516-202608080035": "056d1fc821f26e859c41ffb227197bdd45dbf4a0c3ef41b3509a5ff6dda4602e", // 2026-05-26 to 2026-10-31
+  "mdb-516-202608280038": "2c9e69b82ac596a2fe660b56656509570cfba3c2e4c50be75eaf624eee1bc6f8", // 2026-05-26 to 2026-10-31
+}

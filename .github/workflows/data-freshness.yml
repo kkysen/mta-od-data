@@ -1,0 +1,228 @@
+name: Data freshness
+
+# Each upstream source is pinned, so it goes stale silently when upstream moves on.
+# Check each on a schedule and open a PR moving its pin,
+# rather than failing every PR's CI on an unrelated upstream edit
+# (or on an upstream server being down).
+# One job per source, so one source's failure doesn't block the others,
+# each with a single reused branch, force-pushed:
+# successive weeks of drift belong in one open PR, not one PR per week.
+on:
+  schedule:
+    # Mondays at 12:00 UTC.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # The station reference CSVs are checked in.
+  # They include the entrances and the elevators and escalators
+  # that `build station-access` reads, so a change to those
+  # fails `tests/test_built_files.py` until `station_access.csv` is rebuilt in the PR.
+  stations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+
+      - name: refetch station reference data
+        run: uv run mta-od-data fetch od --stations-only
+
+      - name: diff against what's checked in
+        id: diff
+        run: |
+          if git diff --quiet -- data/; then
+            echo "station reference data is up to date"
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- data/
+          fi
+
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome:
+      # drift that breaks the analyses is exactly what needs a human.
+      - name: run the tests against the fresh data
+        if: steps.diff.outputs.stale == 'true'
+        id: tests
+        continue-on-error: true
+        run: uv run pytest
+
+      - name: open a PR
+        if: steps.diff.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+        run: |
+          branch="station-data/refresh"
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "refresh the station reference data" -- data/
+          git push --force origin "$branch"
+
+          # The format's backticks are Markdown, not a substitution.
+          # shellcheck disable=SC2016
+          body="$(printf '%s\n\n%s\n\n```\n%s\n```\n' \
+            "\`data.ny.gov\` has edited the station reference data since it was checked in." \
+            "\`pytest\` against the fresh data: **$TESTS**." \
+            "$(git diff --stat HEAD~1 -- data/)")"
+          existing="$(gh pr list --head "$branch" --state open \
+            --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh pr comment "$existing" --body "$body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "Refresh the station reference data" --body "$body"
+          fi
+
+  # The pinned MBTA GTFS, which the MBTA sometimes edits in place:
+  # a repin uploads the edited file as a new `mbta-gtfs` release asset
+  # (as soon as it's seen, since the PR's pin downloads it from there)
+  # and rebuilds the fixture cut from it.
+  # Newer MBTA feeds aren't tracked: the fixture's day and stations are chosen for this one.
+  mbta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+
+      - name: refetch the pinned MBTA GTFS, repinning it if edited
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run mta-od-data repin mbta
+
+      - name: diff against the pin
+        id: diff
+        run: |
+          if git diff --quiet -- src/mta_od_data/mbta.py; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: rebuild the fixture
+        if: steps.diff.outputs.stale == 'true'
+        run: uv run mta-od-data build mbta-fixture
+
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome.
+      # The pathways tests, on the fixture and on the whole feed, now in `data/`.
+      - name: run the MBTA tests against the edited feed
+        if: steps.diff.outputs.stale == 'true'
+        id: tests
+        continue-on-error: true
+        run: cargo test -p raptor --test mbta -- --include-ignored
+
+      - name: open a PR
+        if: steps.diff.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+        run: |
+          branch="mbta-gtfs/repin"
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- src/mta_od_data/mbta.py raptor/tests/data/mbta-downtown/
+          git commit -m "repin the MBTA GTFS to its edited version"
+          git push --force origin "$branch"
+
+          # The format's backticks are Markdown, not a substitution.
+          # shellcheck disable=SC2016
+          body="$(printf '%s\n\n%s\n\n%s\n\n```diff\n%s\n```\n\n```\n%s\n```\n' \
+            "The MBTA has edited the pinned GTFS (\`URL\` in \`src/mta_od_data/mbta.py\`) since it was pinned, so it's uploaded to the \`mbta-gtfs\` release as a new asset, repinned, and \`mta-od-data build mbta-fixture\` has rebuilt the fixture from it." \
+            "\`cargo test -p raptor --test mbta -- --include-ignored\` against it: **$TESTS**." \
+            "Check the version comment above \`URL\` against https://cdn.mbta.com/archive/archived_feeds.txt." \
+            "$(git diff HEAD~1 -- src/mta_od_data/mbta.py)" \
+            "$(git diff --stat HEAD~1 -- raptor/tests/data/mbta-downtown/)")"
+          existing="$(gh pr list --head "$branch" --state open \
+            --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh pr comment "$existing" --body "$body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "Repin the MBTA GTFS to its edited version" --body "$body"
+          fi
+
+  # Geofabrik's New York extract, pinned to the 1st of a month:
+  # Geofabrik keeps those only a few months, so a pin left alone stops downloading.
+  # A repin rebuilds the `build` commands' checked-in files from it,
+  # which `tests/test_built_files.py` checks, but not what routes:
+  # the reports' snapshots, and the walks, are left for a local run.
+  osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+
+      - name: look for a newer monthly extract, repinning to it if there is
+        run: uv run mta-od-data repin osm
+
+      - name: diff against the pin
+        id: diff
+        run: |
+          if git diff --quiet -- src/mta_od_data/platforms.py; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: rebuild the platforms and station access
+        if: steps.diff.outputs.stale == 'true'
+        run: |
+          uv run mta-od-data build platforms
+          uv run mta-od-data build station-access
+
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome.
+      # Not the e2e tests, which route.
+      - name: run the tests that don't route against the new map
+        if: steps.diff.outputs.stale == 'true'
+        id: tests
+        continue-on-error: true
+        run: uv run pytest -m "not e2e"
+
+      - name: open a PR
+        if: steps.diff.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+        run: |
+          branch="osm/repin"
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          # The pin and what the `build` commands rewrote, all tracked files.
+          git add --update
+          git commit -m "repin the OSM extract to Geofabrik's newest monthly one"
+          git push --force origin "$branch"
+
+          # The format's backticks are Markdown, not a substitution.
+          # shellcheck disable=SC2016
+          body="$(printf '%s\n\n%s\n\n%s\n\n```diff\n%s\n```\n\n```\n%s\n```\n' \
+            "Geofabrik has a New York extract of the 1st of a month newer than the pinned one, so it's repinned (checked against Geofabrik's md5), and \`build platforms\` and \`build station-access\` have rebuilt their checked-in files from it. \`pytest -m \"not e2e\"\` against it: **$TESTS**." \
+            "Not rebuilt here, as they route or need more than CI has: the reports' snapshots (\`uv run pytest -m e2e\` names the command regenerating each one out of date, and \`pytest -m full\` the full ones), \`raptor/osm_walks.csv\` (\`mta-od-data osm-walks\`), and \`raptor/lidar_walks.csv\` and \`raptor/lidar_access.csv\` (\`mta-od-data lidar-walks\` and \`lidar-access\`). Rebuild them locally on a branch of your own from this one, since this one is force-pushed each week until the pin moves on \`main\`." \
+            "The extract is fetched from Geofabrik when missing, so no release upload is needed." \
+            "$(git diff HEAD~1 -- src/mta_od_data/platforms.py)" \
+            "$(git diff --stat HEAD~1)")"
+          existing="$(gh pr list --head "$branch" --state open \
+            --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh pr comment "$existing" --body "$body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "Repin the OSM extract to Geofabrik's newest monthly one" --body "$body"
+          fi

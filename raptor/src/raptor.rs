@@ -4,8 +4,9 @@
 //! Round `k` finds journeys of exactly `k` rides,
 //! kept only if they arrive earlier than any journey with fewer,
 //! so the rounds that reach a stop give its Pareto set over (arrival, rides).
-//! Every label has its own backpointer per round,
-//! so a journey is always extracted from the round that computed it.
+//! Every label is a `Reach` of its own, with the one it was boarded from,
+//! so a journey is always the one the label's round computed,
+//! whatever lowers the labels before it later.
 
 use std::ops::{Index, IndexMut, Range};
 
@@ -18,18 +19,6 @@ use crate::timetable::{Pattern, StopIdx, Timetable};
 pub const DEFAULT_MAX_RIDES: usize = 5;
 
 const NEVER: Secs = Secs::MAX;
-
-/// How a stop came to be ready to board from.
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum Ready {
-    Origin,
-    /// Alighted here in the same round, then waited out the stop's change time.
-    Change,
-    /// Walked here from another stop, after alighting there (or from an origin in round 0).
-    Walk {
-        from: StopIdx,
-    },
-}
 
 /// A ride on one trip of a pattern, between two of its stops:
 /// how a stop was reached by train, and a journey's leg on one.
@@ -108,11 +97,72 @@ impl Legs {
     }
 }
 
+/// A `Reach`'s index in its `Labels`.
+pub(crate) type ReachIdx = u32;
+
+/// No `Reach`, or no stop.
+pub(crate) const NONE: u32 = u32::MAX;
+
+/// A stop reached by train: the last ride there, and how it was boarded.
+/// A journey is a chain of these, from its last ride back to its first.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Reach {
+    pub ride: Ride,
+    pub arrive: Secs,
+    /// The ride before, or `NONE` for the first.
+    pub before: ReachIdx,
+    /// The stop walked from to board, after the ride before or from an origin,
+    /// or `NONE` if boarded where that ride alighted, or at an origin.
+    pub walked_from: StopIdx,
+}
+
+/// How a stop came to be ready to board from: `Reach::before` and `Reach::walked_from`.
+#[derive(Clone, Copy, Debug)]
+struct Ready {
+    before: ReachIdx,
+    walked_from: StopIdx,
+}
+
+/// A train leaving a stop, among all the stop's, in order.
+#[derive(Clone, Copy, Debug)]
+struct Departure {
+    depart: Secs,
+    /// Where in its pattern, by `Router::positions`.
+    position: u32,
+    trip: u32,
+}
+
+/// A stop's appearance in a pattern.
+#[derive(Clone, Copy, Debug)]
+struct Position {
+    stop: StopIdx,
+    pattern: u32,
+}
+
+/// Where a pattern's positions and times are in its `Router`'s flat arrays:
+/// a `Vec` a trip was a cache miss for each trip looked at.
+#[derive(Clone, Copy, Debug)]
+struct PatternTimes {
+    /// Its first position's index in `Router::positions`, and its last's plus one.
+    first: u32,
+    end: u32,
+    /// Where its trips' arrivals start in `Router::arrives`.
+    arrives: u32,
+}
+
 /// Per-timetable indices, built once and shared by every query.
 pub struct Router<'a> {
     tt: &'a Timetable,
-    /// `(pattern, position)` of each stop's every appearance in a pattern.
-    stop_patterns: Vec<Vec<(u32, u32)>>,
+    /// Every pattern's stops, pattern by pattern.
+    positions: Vec<Position>,
+    patterns: Vec<PatternTimes>,
+    /// Each stop's trains, by when they leave, from `first_departure[s]`.
+    departures: Vec<Departure>,
+    first_departure: Vec<u32>,
+    /// Each pattern's trips' arrivals at each of their stops in order, trip by trip.
+    arrives: Vec<Secs>,
+    /// Each position's pattern's trip count: `Labels::ridden` with none ridden.
+    none_ridden: Vec<u32>,
     /// Most rides in a journey: queries run this many rounds.
     max_rides: usize,
     /// How long before a train leaves a rider must be ready to board it,
@@ -126,24 +176,87 @@ pub struct Router<'a> {
 /// so after runs at departures `d1 > d2 > ...`,
 /// a label lowered in the run at `d` is a journey leaving at `d`
 /// that beats every journey leaving later with no more rides.
+///
+/// Likewise a train ridden from a stop in a run, or in an earlier round,
+/// has lowered every label it can, and so has every later train of its pattern
+/// (none overtakes another):
+/// `ridden` keeps the earliest such train, and only earlier ones are ridden again.
+/// Nearly every train a run could board is one a later departure already rode,
+/// so this is what makes a run cost what it changes, not what it reaches.
+/// It changes no label, not even which of two rides arriving at once is kept:
+/// that's only between rides that first lower a label in the same run and round,
+/// and a train as late as a ridden one arrives no earlier than a label already there.
+///
+/// So a ride is only boarded at a stop the same run got ready at,
+/// and every ride of a journey is one its own run found.
 pub struct Labels<'a> {
     router: &'a Router<'a>,
-    /// The latest run's departure.
+    /// The latest run's departure, and how many `reaches` there were before it.
     depart: Secs,
-    /// `ride_arrival[(k, s)]`: arriving at `s` on the `k`th ride.
-    ride_arrival: Rounds<Secs>,
-    ride_from: Rounds<Option<Ride>>,
-    /// The departure of the run that set each `ride_arrival`.
-    ride_run: Rounds<Secs>,
-    /// `ready[(k, s)]`: able to board at `s` after `k` rides.
-    ready: Rounds<Secs>,
-    ready_from: Rounds<Option<Ready>>,
-    /// Scratch for a round: each pattern's earliest marked position,
-    /// `UNMARKED` for a pattern no marked stop serves.
-    scan_from: Vec<u32>,
+    before_run: ReachIdx,
+    reaches: Vec<Reach>,
+    /// `reached[(k, s)]`: at `s` on the `k`th ride, or `NONE`.
+    reached: Rounds<ReachIdx>,
+    /// The earliest arrival at each stop on at most `k` rides,
+    /// and the earliest a rider's ready to board there after them.
+    best_arrival: Rounds<Secs>,
+    best_ready: Rounds<Secs>,
+    /// How the latest to lower `best_ready` in round `k` itself did.
+    ready: Rounds<Ready>,
+    /// Which of each stop's trains, and every later one, were caught
+    /// after at most `k` rides, as an index in `Router::departures`.
+    caught: Rounds<u32>,
+    /// The earliest trip of its pattern ridden on from each position,
+    /// on at most the `k`th ride, or how many trips it has for none.
+    ridden: Rounds<u32>,
+    /// Each round's stops the latest run lowered `reached` at, in order,
+    /// where each round's end.
+    lowered: Vec<StopIdx>,
+    lowered_ends: Vec<usize>,
+    /// Scratch for a round: the stops it's ready at,
+    /// the positions a train worth riding is boarded at, and which,
+    /// and the stops rides lower.
+    marked: Vec<StopIdx>,
+    boarding: BitSet,
+    boarding_trip: Vec<u32>,
+    improved: BitSet,
 }
 
-const UNMARKED: u32 = u32::MAX;
+/// Small integers, taken out in order.
+#[derive(Debug)]
+struct BitSet(Vec<u64>);
+
+impl BitSet {
+    fn new(len: usize) -> Self {
+        Self(vec![0; len.div_ceil(64)])
+    }
+
+    fn insert(&mut self, i: usize) {
+        self.0[i / 64] |= 1 << (i % 64);
+    }
+
+    /// Takes `i` out, and whether it was in.
+    fn remove(&mut self, i: usize) -> bool {
+        let (word, bit) = (&mut self.0[i / 64], 1 << (i % 64));
+        let was = *word & bit != 0;
+        *word &= !bit;
+        was
+    }
+
+    /// Takes the least out, none being in the words before `word`,
+    /// which it moves on to the least's.
+    fn pop(&mut self, word: &mut usize) -> Option<usize> {
+        while let Some(bits) = self.0.get_mut(*word) {
+            if *bits != 0 {
+                let i = *word * 64 + bits.trailing_zeros() as usize;
+                *bits &= *bits - 1;
+                return Some(i);
+            }
+            *word += 1;
+        }
+        None
+    }
+}
 
 /// A label per (round, stop), indexed `[(k, s)]`.
 /// One `Vec`, not one per round: routing ran ~5% fewer instructions.
@@ -164,12 +277,37 @@ impl<T: Clone> Rounds<T> {
             stops,
         }
     }
+}
 
-    /// Stop `s`'s labels in rounds `0..=k`.
-    fn up_to(&self, k: usize, s: usize) -> impl Iterator<Item = &T> {
-        self.labels[s..=k * self.stops + s]
-            .iter()
+impl<T: Copy + PartialOrd> Rounds<T> {
+    /// Each round's labels, all `labels`.
+    fn repeat(rounds: usize, labels: &[T]) -> Self {
+        Self {
+            labels: labels.repeat(rounds),
+            rounds,
+            stops: labels.len(),
+        }
+    }
+
+    /// Sets each round's labels to `labels`, as `repeat`.
+    fn reset_to(&mut self, labels: &[T]) {
+        for round in 0..self.rounds {
+            self.labels[round * self.stops..][..self.stops].copy_from_slice(labels);
+        }
+    }
+
+    /// Lowers `s`'s labels in rounds `k..` to `label`, where each is the least
+    /// of its round's and those before, so none is above an earlier round's.
+    fn lower_from(&mut self, k: usize, s: usize, label: T) {
+        for l in self.labels[k * self.stops + s..]
+            .iter_mut()
             .step_by(self.stops)
+        {
+            if *l <= label {
+                break;
+            }
+            *l = label;
+        }
     }
 }
 
@@ -189,6 +327,58 @@ impl<T> IndexMut<(usize, usize)> for Rounds<T> {
     }
 }
 
+/// Where a query starts: its origins, and the stops walked to from them,
+/// `(from, to, walk)`, before the first train.
+struct Starts<'q> {
+    origins: &'q [StopIdx],
+    walks: Vec<(StopIdx, StopIdx, Secs)>,
+}
+
+/// A journey to one of a range query's target sets, as its last `Reach`.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Found {
+    pub depart: Secs,
+    pub reach: ReachIdx,
+    pub rides: u8,
+}
+
+/// A range query's sets of stops to find journeys to.
+pub(crate) struct Targets {
+    /// The sets each stop is in, from `first_set[s]`: almost always one or none.
+    sets: Vec<u32>,
+    first_set: Vec<u32>,
+    len: usize,
+}
+
+impl Targets {
+    pub fn new(tt: &Timetable, targets: &[&[StopIdx]]) -> Self {
+        let mut of: Vec<(StopIdx, u32)> = targets
+            .iter()
+            .enumerate()
+            .flat_map(|(i, stops)| stops.iter().map(move |&s| (s, i as u32)))
+            .collect();
+        of.sort_unstable();
+        of.dedup();
+        let mut first_set = vec![0; tt.stops.len() + 1];
+        for &(s, _) in &of {
+            first_set[s as usize + 1] += 1;
+        }
+        for s in 0..tt.stops.len() {
+            first_set[s + 1] += first_set[s];
+        }
+        Self {
+            sets: of.into_iter().map(|(_, i)| i).collect(),
+            first_set,
+            len: targets.len(),
+        }
+    }
+
+    fn of(&self, s: StopIdx) -> &[u32] {
+        let s = s as usize;
+        &self.sets[self.first_set[s] as usize..self.first_set[s + 1] as usize]
+    }
+}
+
 impl<'a> Router<'a> {
     pub fn new(tt: &'a Timetable) -> Self {
         Self::with_max_rides(tt, DEFAULT_MAX_RIDES)
@@ -200,20 +390,56 @@ impl<'a> Router<'a> {
             (1..=usize::from(u8::MAX)).contains(&max_rides),
             "max rides {max_rides}: a journey's rides are a `u8`, and at least 1"
         );
-        let mut stop_patterns = vec![Vec::new(); tt.stops.len()];
+        let index = |i: usize| u32::try_from(i).expect("under 2^32 stop times");
+        let mut patterns = Vec::with_capacity(tt.patterns.len());
+        let (mut positions, mut none_ridden) = (Vec::new(), Vec::new());
+        let mut arrives = Vec::new();
+        let mut leaving = vec![Vec::new(); tt.stops.len()];
         for (p, pattern) in tt.patterns.iter().enumerate() {
             assert!(
                 u16::try_from(pattern.stops.len()).is_ok(),
                 "a pattern with {} stops: `Ride` positions are `u16`",
                 pattern.stops.len()
             );
-            for (pos, &s) in pattern.stops.iter().enumerate() {
-                stop_patterns[s as usize].push((p as u32, pos as u32));
+            let first = positions.len();
+            patterns.push(PatternTimes {
+                first: index(first),
+                end: index(first + pattern.stops.len()),
+                arrives: index(arrives.len()),
+            });
+            for (pos, &stop) in pattern.stops.iter().enumerate() {
+                positions.push(Position {
+                    stop,
+                    pattern: index(p),
+                });
+                none_ridden.push(index(pattern.trips.len()));
+                let trips = pattern.trips.iter().enumerate();
+                leaving[stop as usize].extend(trips.map(|(trip, t)| Departure {
+                    depart: t.times[pos].1,
+                    position: index(first + pos),
+                    trip: index(trip),
+                }));
             }
+            for trip in &pattern.trips {
+                arrives.extend(trip.times.iter().map(|&(arrive, _)| arrive));
+            }
+        }
+        let mut departures = Vec::with_capacity(arrives.len());
+        let mut first_departure = vec![0];
+        for mut trains in leaving {
+            // A pattern's trips leaving at once stay in order, so the first is caught last.
+            trains.sort_unstable_by_key(|d| (d.depart, d.position, d.trip));
+            departures.extend(trains);
+            first_departure.push(index(departures.len()));
         }
         Self {
             tt,
-            stop_patterns,
+            positions,
+            patterns,
+            departures,
+            first_departure,
+            arrives,
+            none_ridden,
             max_rides,
             board_slack: 0,
         }
@@ -239,12 +465,28 @@ impl<'a> Router<'a> {
         Labels {
             router: self,
             depart: NEVER,
-            ride_arrival: Rounds::new(rounds, n, NEVER),
-            ride_from: Rounds::new(rounds, n, None),
-            ride_run: Rounds::new(rounds, n, NEVER),
-            ready: Rounds::new(rounds, n, NEVER),
-            ready_from: Rounds::new(rounds, n, None),
-            scan_from: vec![UNMARKED; self.tt.patterns.len()],
+            before_run: 0,
+            reaches: Vec::new(),
+            reached: Rounds::new(rounds, n, NONE),
+            best_arrival: Rounds::new(rounds, n, NEVER),
+            best_ready: Rounds::new(rounds, n, NEVER),
+            ready: Rounds::new(
+                rounds,
+                n,
+                Ready {
+                    before: NONE,
+                    walked_from: NONE,
+                },
+            ),
+            // None caught: each stop's trains end where the next's start.
+            caught: Rounds::repeat(rounds, &self.first_departure[1..]),
+            ridden: Rounds::repeat(rounds, &self.none_ridden),
+            lowered: Vec::new(),
+            lowered_ends: Vec::new(),
+            marked: Vec::new(),
+            boarding: BitSet::new(self.positions.len()),
+            boarding_trip: vec![0; self.positions.len()],
+            improved: BitSet::new(n),
         }
     }
 
@@ -255,30 +497,45 @@ impl<'a> Router<'a> {
         labels
     }
 
+    fn starts<'q>(&self, origins: &'q [StopIdx]) -> Starts<'q> {
+        let tt = self.tt;
+        let walks = origins
+            .iter()
+            .flat_map(|&o| {
+                tt.footpaths[o as usize]
+                    .iter()
+                    .map(move |&(s, w)| (o, s, w))
+            })
+            .filter(|&(o, s, _)| !tt.changes_only.contains(&(o, s)))
+            .collect();
+        Starts { origins, walks }
+    }
+
+    /// Stop `s`'s trains, in order.
+    fn leaving(&self, s: StopIdx) -> &[Departure] {
+        let s = s as usize;
+        let (first, end) = (self.first_departure[s], self.first_departure[s + 1]);
+        &self.departures[first as usize..end as usize]
+    }
+
     /// Every time in `[from, until)` a journey from `origins` can start
     /// by boarding a train, at an origin or after a footpath from one,
     /// with the board slack to spare, latest first, as range RAPTOR runs them.
     pub fn departures(&self, origins: &[StopIdx], from: Secs, until: Secs) -> Vec<Secs> {
-        let mut starts: Vec<(StopIdx, Secs)> = origins.iter().map(|&o| (o, 0)).collect();
-        for &o in origins {
-            // Not to another origin, already a start without the walk:
-            // its departures less the walk would be runs finding nothing new.
-            starts.extend(self.tt.footpaths[o as usize].iter().filter(|&&(s, _)| {
-                !origins.contains(&s) && !self.tt.changes_only.contains(&(o, s))
-            }));
-        }
-        let mut times = Vec::new();
-        for (s, walk) in starts {
-            for &(p, pos) in &self.stop_patterns[s as usize] {
-                let trips = &self.tt.patterns[p as usize].trips;
-                times.extend(
-                    trips
-                        .iter()
-                        .map(|t| t.times[pos as usize].1 - walk - self.board_slack)
-                        .filter(|t| (from..until).contains(t)),
-                );
-            }
-        }
+        let Starts { walks, .. } = self.starts(origins);
+        // Not walking to another origin, already a start without the walk:
+        // its departures less the walk would be runs finding nothing new.
+        let walks = walks.iter().filter(|(_, s, _)| !origins.contains(s));
+        let starts = origins.iter().map(|&o| (o, 0));
+        let mut times: Vec<Secs> = starts
+            .chain(walks.map(|&(_, s, walk)| (s, walk)))
+            .flat_map(|(s, walk)| {
+                self.leaving(s)
+                    .iter()
+                    .map(move |d| d.depart - walk - self.board_slack)
+            })
+            .filter(|t| (from..until).contains(t))
+            .collect();
         times.sort_unstable_by(|a, b| b.cmp(a));
         times.dedup();
         times
@@ -295,55 +552,124 @@ impl<'a> Router<'a> {
         targets: &[&[StopIdx]],
     ) -> (Legs, Vec<Vec<Journey>>) {
         let mut labels = self.labels();
+        let mut found = Vec::new();
+        let sets = Targets::new(self.tt, targets);
+        labels.range(origins, from, until, &sets, &mut found);
         let mut legs = Legs::default();
-        let mut journeys = vec![Vec::new(); targets.len()];
-        // Each target set's earliest arrival per round, over the runs so far.
-        let mut best = vec![vec![NEVER; self.max_rides + 1]; targets.len()];
-        for depart in self.departures(origins, from, until) {
-            labels.run(origins, depart);
-            for ((target, best), journeys) in targets.iter().zip(&mut best).zip(&mut journeys) {
-                let mut fewer = NEVER;
-                for (k, best) in best.iter_mut().enumerate().skip(1) {
-                    let (arrive, stop) = labels.earliest(k, target);
-                    // Lowered this run, so it leaves now,
-                    // and beats every journey with fewer rides leaving now or later.
-                    if arrive < *best && arrive < fewer {
-                        journeys.push(labels.extract(k, stop, &mut legs));
-                    }
-                    *best = arrive;
-                    fewer = fewer.min(arrive);
-                }
-            }
-        }
+        let journeys = found
+            .iter()
+            .map(|found| {
+                let journey = |f: &Found| labels.extract(f.depart, f.rides, f.reach, &mut legs);
+                found.iter().map(journey).collect()
+            })
+            .collect();
         (legs, journeys)
     }
 }
 
 impl Labels<'_> {
+    /// Forgets every run, to start another range query without allocating.
+    pub(crate) fn reset(&mut self) {
+        self.depart = NEVER;
+        self.before_run = 0;
+        self.reaches.clear();
+        self.reached.labels.fill(NONE);
+        self.best_arrival.labels.fill(NEVER);
+        self.best_ready.labels.fill(NEVER);
+        self.caught.reset_to(&self.router.first_departure[1..]);
+        self.ridden.reset_to(&self.router.none_ridden);
+    }
+
+    /// `Router::profile`, from labels with no runs yet:
+    /// each of `targets`' journeys, latest departure first and then fewest rides,
+    /// into `found`, each of whose `Vec`s it clears first.
+    pub(crate) fn range(
+        &mut self,
+        origins: &[StopIdx],
+        from: Secs,
+        until: Secs,
+        targets: &Targets,
+        found: &mut Vec<Vec<Found>>,
+    ) {
+        found.iter_mut().for_each(Vec::clear);
+        found.resize_with(targets.len, Vec::new);
+        // Each target set's earliest arrival on at most `k` rides, over the runs so far.
+        let mut best = Rounds::new(self.reached.rounds, targets.len, NEVER);
+        let router = self.router;
+        let starts = router.starts(origins);
+        for depart in router.departures(origins, from, until) {
+            self.run_from(&starts, depart);
+            let mut first = 0;
+            for (k, &end) in (1..).zip(&self.lowered_ends) {
+                for &s in &self.lowered[first..end] {
+                    let reach = self.reached[(k, s as usize)];
+                    let arrive = self.reaches[reach as usize].arrive;
+                    for &t in targets.of(s) {
+                        let (t, found) = (t as usize, &mut found[t as usize]);
+                        let new = Found {
+                            depart,
+                            reach,
+                            rides: k as u8,
+                        };
+                        // Lowered this run, so it leaves now,
+                        // and beats every journey with no more rides leaving now or later.
+                        if arrive < best[(k, t)] {
+                            best.lower_from(k, t, arrive);
+                            match found.last_mut() {
+                                // An earlier arrival at another of the set's stops this round.
+                                Some(f) if (f.depart, f.rides) == (depart, k as u8) => *f = new,
+                                _ => found.push(new),
+                            }
+                        } else if arrive == best[(k, t)]
+                            && let Some(f) = found.last_mut()
+                            && (f.depart, f.rides) == (depart, k as u8)
+                            && self.boarded(reach) < self.boarded(f.reach)
+                        {
+                            *f = new;
+                        }
+                    }
+                }
+                first = end;
+            }
+        }
+    }
+
+    /// When `reach`'s ride leaves:
+    /// of rides arriving at once, `lower_ride` and `earliest` keep the one boarded first.
+    fn boarded(&self, reach: ReachIdx) -> Secs {
+        self.reaches[reach as usize].ride.depart(self.router.tt)
+    }
+
+    /// Every stop reached, by its `ReachIdx`.
+    pub(crate) fn reaches(&self) -> &[Reach] {
+        &self.reaches
+    }
+
     /// Lowers labels with journeys from `origins` leaving at `depart`.
     /// Runs of a range query must go latest first.
     pub fn run(&mut self, origins: &[StopIdx], depart: Secs) {
+        self.run_from(&self.router.starts(origins), depart);
+    }
+
+    fn start_run(&mut self, depart: Secs) {
         debug_assert!(depart <= self.depart, "runs must go latest first");
         self.depart = depart;
-        let tt = self.router.tt;
+        self.before_run = u32::try_from(self.reaches.len()).expect("under 2^32 stops reached");
+        self.marked.clear();
+    }
 
-        let mut marked = Vec::new();
-        for &o in origins {
-            if self.lower_ready(0, o, depart, Ready::Origin) {
-                marked.push(o);
+    fn run_from(&mut self, starts: &Starts, depart: Secs) {
+        self.start_run(depart);
+        let tt = self.router.tt;
+        for &o in starts.origins {
+            self.lower_ready(0, o, depart, NONE, NONE);
+        }
+        for &(o, to, walk) in &starts.walks {
+            if tt.walk_open(o, to, depart) {
+                self.lower_ready(0, to, depart + walk, NONE, o);
             }
         }
-        for &o in origins {
-            for &(to, walk) in &tt.footpaths[o as usize] {
-                if !tt.changes_only.contains(&(o, to))
-                    && tt.walk_open(o, to, depart)
-                    && self.lower_ready(0, to, depart + walk, Ready::Walk { from: o })
-                {
-                    marked.push(to);
-                }
-            }
-        }
-        self.rounds(marked);
+        self.rounds();
     }
 
     /// Lowers labels with journeys leaving at `depart`
@@ -352,220 +678,231 @@ impl Labels<'_> {
     /// the walks already go to every stop worth starting from, so no footpaths follow.
     /// Runs of a range query must go latest first.
     pub fn run_access(&mut self, access: &[(StopIdx, Secs)], depart: Secs) {
-        debug_assert!(depart <= self.depart, "runs must go latest first");
-        self.depart = depart;
-        let mut marked = Vec::new();
+        self.start_run(depart);
         for &(s, walk) in access {
-            if self.lower_ready(0, s, depart + walk, Ready::Origin) {
-                marked.push(s);
-            }
+            self.lower_ready(0, s, depart + walk, NONE, NONE);
         }
-        marked.sort_unstable();
-        marked.dedup();
-        self.rounds(marked);
+        self.rounds();
     }
 
     /// Each stop's earliest arrival by train, on any number of rides, `NEVER` if none:
     /// after runs of a range query, of journeys leaving at the latest run's departure or later.
     pub fn arrivals(&self) -> impl Iterator<Item = Secs> {
-        let k = self.ride_arrival.rounds - 1;
-        (0..self.ride_arrival.stops).map(move |s| {
-            self.ride_arrival
-                .up_to(k, s)
-                .copied()
-                .min()
-                .unwrap_or(NEVER)
-        })
+        let k = self.best_arrival.rounds - 1;
+        (0..self.best_arrival.stops).map(move |s| self.best_arrival[(k, s)])
     }
 
     /// Rounds `1..` from the stops `marked` ready in round 0.
-    fn rounds(&mut self, mut marked: Vec<StopIdx>) {
-        let tt = self.router.tt;
-
-        for k in 1..self.ride_arrival.rounds {
-            if marked.is_empty() {
+    fn rounds(&mut self) {
+        self.lowered.clear();
+        self.lowered_ends.clear();
+        for k in 1..self.reached.rounds {
+            self.board(k);
+            self.ride(k);
+            let first = self.lowered.len();
+            let mut word = 0;
+            while let Some(s) = self.improved.pop(&mut word) {
+                self.lowered.push(s as StopIdx);
+            }
+            self.lowered_ends.push(self.lowered.len());
+            if self.lowered.len() == first {
                 break;
             }
-            // Each pattern serving a marked stop, from its earliest marked position.
-            let mut scan: Vec<(u32, u32)> = Vec::new();
-            let mut patterns = Vec::new();
-            for &s in &marked {
-                for &(p, pos) in &self.router.stop_patterns[s as usize] {
-                    let from = &mut self.scan_from[p as usize];
-                    if *from == UNMARKED {
-                        patterns.push(p);
-                    }
-                    *from = (*from).min(pos);
-                }
+            // No round follows the last to board in.
+            if k + 1 < self.reached.rounds {
+                self.change(k, first);
             }
-            for p in patterns {
-                let from = std::mem::replace(&mut self.scan_from[p as usize], UNMARKED);
-                scan.push((p, from));
-            }
-            scan.sort_unstable();
-
-            let mut improved = Vec::new();
-            for (p, from) in scan {
-                let pattern = &tt.patterns[p as usize];
-                // The trip being ridden, and where it was boarded.
-                let mut riding: Option<(usize, u16)> = None;
-                for pos in from as usize..pattern.stops.len() {
-                    let s = pattern.stops[pos];
-                    if let Some((trip, board_pos)) = riding {
-                        let arrive = pattern.trips[trip].times[pos].0;
-                        let ride = Ride {
-                            pattern: p,
-                            trip: trip as u32,
-                            board_pos,
-                            alight_pos: pos as u16,
-                        };
-                        if self.lower_ride(k, s, arrive, ride) {
-                            improved.push(s);
-                        }
-                    }
-                    // Catch an earlier trip here, if the previous round makes one reachable.
-                    let ready = self.ready[(k - 1, s as usize)];
-                    if ready == NEVER {
-                        continue;
-                    }
-                    let ready = ready + self.router.board_slack;
-                    if riding.is_none_or(|(trip, _)| ready < pattern.trips[trip].times[pos].1) {
-                        // FIFO patterns are sorted by departure at every stop.
-                        let trip = pattern.trips.partition_point(|t| t.times[pos].1 < ready);
-                        if trip < pattern.trips.len() && riding.is_none_or(|(r, _)| trip < r) {
-                            riding = Some((trip, pos as u16));
-                        }
-                    }
-                }
-            }
-
-            marked.clear();
-            improved.sort_unstable();
-            improved.dedup();
-            for &s in &improved {
-                let arrive = self.ride_arrival[(k, s as usize)];
-                if self.lower_ready(k, s, arrive + tt.min_change[s as usize], Ready::Change) {
-                    marked.push(s);
-                }
-            }
-            for &s in &improved {
-                let arrive = self.ride_arrival[(k, s as usize)];
-                for &(to, walk) in &tt.footpaths[s as usize] {
-                    if tt.walk_open(s, to, arrive)
-                        && self.lower_ready(k, to, arrive + walk, Ready::Walk { from: s })
-                    {
-                        marked.push(to);
-                    }
-                }
-            }
-            marked.sort_unstable();
-            marked.dedup();
         }
     }
 
-    /// Lowers `ride_arrival[(k, s)]` if `arrive` beats it
-    /// and every arrival there with fewer rides.
+    /// Finds every train caught at the stops marked in round `k - 1`
+    /// that's earlier than any ridden on from there on at most `k` rides.
+    /// Only at a stop marked: any other's were caught and ridden once it was.
+    fn board(&mut self, k: usize) {
+        let router = self.router;
+        for &s in &self.marked {
+            let at = (k - 1, s as usize);
+            let ready = self.best_ready[at] + router.board_slack;
+            let (first, end) = (router.first_departure[s as usize], self.caught[at]);
+            let uncaught = &router.departures[first as usize..end as usize];
+            let mut caught = 0;
+            // Latest first, so a position is left with its pattern's earliest.
+            for d in uncaught.iter().rev().take_while(|d| d.depart >= ready) {
+                caught += 1;
+                let position = d.position as usize;
+                if d.trip < self.ridden[(k, position)] {
+                    self.boarding.insert(position);
+                    self.boarding_trip[position] = d.trip;
+                }
+            }
+            if caught > 0 {
+                self.caught.lower_from(k - 1, s as usize, end - caught);
+            }
+        }
+        self.marked.clear();
+    }
+
+    /// Rides each of the trains `board` found, patterns in order,
+    /// to keep the same one of rides arriving at once,
+    /// changing to an earlier one of its pattern where that's caught,
+    /// until one as early was ridden from there before.
+    fn ride(&mut self, k: usize) {
+        let router = self.router;
+        let mut word = 0;
+        while let Some(first) = self.boarding.pop(&mut word) {
+            let pattern = router.positions[first].pattern;
+            let times = router.patterns[pattern as usize];
+            let (start, end) = (times.first as usize, times.end as usize);
+            let arrives = &router.arrives[times.arrives as usize..];
+            let (mut board, mut trip) = (first, self.boarding_trip[first]);
+            let mut at = first;
+            loop {
+                // From here on, no train as late lowers anything it hasn't.
+                if self.ridden[(k, at)] <= trip {
+                    break;
+                }
+                self.ridden.lower_from(k, at, trip);
+                at += 1;
+                if at == end {
+                    break;
+                }
+                let arrive = arrives[trip as usize * (end - start) + at - start];
+                let s = router.positions[at].stop as usize;
+                if arrive <= self.best_arrival[(k, s)] {
+                    let ride = Ride {
+                        pattern,
+                        trip,
+                        board_pos: (board - start) as u16,
+                        alight_pos: (at - start) as u16,
+                    };
+                    self.lower_ride(k, s, arrive, ride, router.positions[board].stop);
+                }
+                if self.boarding.remove(at) && self.boarding_trip[at] < trip {
+                    (board, trip) = (at, self.boarding_trip[at]);
+                }
+            }
+        }
+    }
+
+    /// Lowers the `k`th ride's arrival at `s` to `arrive`,
+    /// no later than any there on as many rides or fewer, if it beats them.
     /// Of rides arriving at once in one run, keeps the one boarded first:
     /// changing trains at the first chance, not riding on to change later,
     /// like from a 1 to a 2 at 96 St rather than at 72 St, going downtown.
-    /// Only true if `arrive` is earlier: an equal one changes no later label's time.
-    fn lower_ride(&mut self, k: usize, s: StopIdx, arrive: Secs, ride: Ride) -> bool {
-        let tt = self.router.tt;
-        let s = s as usize;
-        if self.ride_arrival.up_to(k, s).any(|&a| a < arrive) {
-            return false;
-        }
-        let current = self.ride_arrival[(k, s)];
-        if current == arrive {
-            let boards_first =
-                self.ride_from[(k, s)].is_some_and(|r| ride.depart(tt) < r.depart(tt));
-            if self.ride_run[(k, s)] == self.depart && boards_first {
-                self.ride_from[(k, s)] = Some(ride);
+    fn lower_ride(&mut self, k: usize, s: usize, arrive: Secs, ride: Ride, board_stop: StopIdx) {
+        let current = self.reached[(k, s)];
+        // Lowered already in this round of this run, so no later round has used it yet.
+        let this_round = current != NONE && current >= self.before_run;
+        if arrive == self.best_arrival[(k, s)] {
+            let tt = self.router.tt;
+            let ties = this_round && self.reaches[current as usize].arrive == arrive;
+            if !ties || ride.depart(tt) >= self.boarded(current) {
+                return;
             }
-            return false;
+        } else {
+            self.best_arrival.lower_from(k, s, arrive);
+            self.improved.insert(s);
         }
-        if self.ride_arrival.up_to(k, s).any(|&a| a <= arrive) {
-            return false;
+        let ready = self.ready[(k - 1, board_stop as usize)];
+        let reach = Reach {
+            ride,
+            arrive,
+            before: ready.before,
+            walked_from: ready.walked_from,
+        };
+        if this_round {
+            self.reaches[current as usize] = reach;
+        } else {
+            self.reached[(k, s)] =
+                u32::try_from(self.reaches.len()).expect("under 2^32 stops reached");
+            self.reaches.push(reach);
         }
-        self.ride_arrival[(k, s)] = arrive;
-        self.ride_from[(k, s)] = Some(ride);
-        self.ride_run[(k, s)] = self.depart;
-        true
     }
 
-    /// Lowers `ready[(k, s)]` if `t` beats it and every readiness there with fewer rides.
-    fn lower_ready(&mut self, k: usize, s: StopIdx, t: Secs, how: Ready) -> bool {
-        let s = s as usize;
-        if self.ready.up_to(k, s).any(|&r| r <= t) {
-            return false;
-        }
-        self.ready[(k, s)] = t;
-        self.ready_from[(k, s)] = Some(how);
-        true
-    }
-
-    /// The earliest arrival at any of `targets` on the `k`th ride, and where:
-    /// of those arriving at once, the one whose last ride boarded first, as `lower_ride`.
-    fn earliest(&self, k: usize, targets: &[StopIdx]) -> (Secs, StopIdx) {
+    /// Gets ready to board again at each stop round `k` lowered, `lowered[first..]`,
+    /// after its change time, and at each it's walked to from there.
+    fn change(&mut self, k: usize, first: usize) {
         let tt = self.router.tt;
-        targets
-            .iter()
-            .map(|&t| {
-                let boarded = self.ride_from[(k, t as usize)].map_or(NEVER, |r| r.depart(tt));
-                (self.ride_arrival[(k, t as usize)], boarded, t)
-            })
-            .min()
-            .map_or((NEVER, 0), |(arrive, _, t)| (arrive, t))
+        for i in first..self.lowered.len() {
+            let s = self.lowered[i];
+            let reach = self.reached[(k, s as usize)];
+            let arrive = self.reaches[reach as usize].arrive;
+            self.lower_ready(k, s, arrive + tt.min_change[s as usize], reach, NONE);
+        }
+        for i in first..self.lowered.len() {
+            let s = self.lowered[i];
+            let reach = self.reached[(k, s as usize)];
+            let arrive = self.reaches[reach as usize].arrive;
+            for &(to, walk) in &tt.footpaths[s as usize] {
+                if arrive + walk < self.best_ready[(k, to as usize)] && tt.walk_open(s, to, arrive)
+                {
+                    self.lower_ready(k, to, arrive + walk, reach, s);
+                }
+            }
+        }
+    }
+
+    /// Lowers when a rider's ready to board at `s` after `k` rides to `t`,
+    /// if it beats every time there after as many or fewer, and marks it.
+    fn lower_ready(&mut self, k: usize, s: StopIdx, t: Secs, before: ReachIdx, from: StopIdx) {
+        let at = (k, s as usize);
+        if self.best_ready[at] <= t {
+            return;
+        }
+        self.best_ready.lower_from(k, s as usize, t);
+        self.ready[at] = Ready {
+            before,
+            walked_from: from,
+        };
+        self.marked.push(s);
     }
 
     /// The Pareto set of journeys to any of `targets`, fewest rides first:
     /// each arrives strictly earlier than every one with fewer rides.
+    /// Of those arriving at once on as many, the one whose last ride boarded first.
     pub fn journeys(&self, targets: &[StopIdx]) -> (Legs, Vec<Journey>) {
         let mut legs = Legs::default();
         let mut journeys = Vec::new();
         let mut fewer = NEVER;
-        for k in 1..self.ride_arrival.rounds {
-            let (arrive, stop) = self.earliest(k, targets);
-            if arrive < fewer {
-                journeys.push(self.extract(k, stop, &mut legs));
+        for k in 1..self.reached.rounds {
+            let earliest = targets
+                .iter()
+                .map(|&t| (self.reached[(k, t as usize)], t))
+                .filter(|&(reach, _)| reach != NONE)
+                .map(|(r, t)| (self.reaches[r as usize].arrive, self.boarded(r), t, r))
+                .min();
+            if let Some((arrive, _, _, reach)) = earliest
+                && arrive < fewer
+            {
+                journeys.push(self.extract(self.depart, k as u8, reach, &mut legs));
                 fewer = arrive;
             }
         }
         (legs, journeys)
     }
 
-    /// The journey on `rides` rides to `target`, its legs appended to `legs`.
-    fn extract(&self, rides: usize, target: StopIdx, Legs(legs): &mut Legs) -> Journey {
+    /// The journey leaving at `depart` whose last of its `rides` is `last`,
+    /// its legs appended to `legs`.
+    fn extract(&self, depart: Secs, rides: u8, last: ReachIdx, Legs(legs): &mut Legs) -> Journey {
         let tt = self.router.tt;
         let start = legs.len();
-        let mut stop = target;
-        for k in (1..=rides).rev() {
-            let r = self.ride_from[(k, stop as usize)].expect("a reached stop has a ride label");
-            legs.push(Leg::Ride(r));
-            stop = r.board_stop(tt);
-            match self.ready_from[(k - 1, stop as usize)].expect("a boarded stop has a ready label")
-            {
-                Ready::Origin | Ready::Change => {}
-                Ready::Walk { from } => {
-                    let duration = tt.footpaths[from as usize]
-                        .iter()
-                        .find(|&&(to, _)| to == stop)
-                        .expect("a walk label has its footpath")
-                        .1;
-                    legs.push(Leg::Walk {
-                        from,
-                        to: stop,
-                        duration,
-                    });
-                    stop = from;
-                }
+        let mut next = last;
+        while next != NONE {
+            let reach = self.reaches[next as usize];
+            legs.push(Leg::Ride(reach.ride));
+            let from = reach.walked_from;
+            if from != NONE {
+                let to = reach.ride.board_stop(tt);
+                let duration = tt.footpath(from, to).expect("a walk has its footpath");
+                legs.push(Leg::Walk { from, to, duration });
             }
+            next = reach.before;
         }
         legs[start..].reverse();
         let journey = Journey {
-            depart: self.depart,
-            arrive: self.ride_arrival[(rides, target as usize)],
-            rides: u8::try_from(rides).expect("`Router::max_rides` fits a `u8`"),
+            depart,
+            arrive: self.reaches[last as usize].arrive,
+            rides,
             legs: u32::try_from(start).expect("under 2^32 legs")
                 ..u32::try_from(legs.len()).expect("under 2^32 legs"),
         };

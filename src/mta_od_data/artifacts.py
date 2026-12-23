@@ -4,10 +4,12 @@ so a command builds what it needs itself, and builds it again only when that cha
 
 A key hashes what it's built from, found rather than listed where it can be,
 since a missed input is a silently stale result, and an extra one only a rebuild:
-- Python's version and `uv.lock`, for every package's version;
-- code and checked-in data, by content: the source of the module building it
-  and of every module of the package it imports, transitively (`modules`),
-  and any other files the caller names;
+- Python's version, and that of every package the project needs to run (`packages`),
+  but not of its development tools, like `ruff`;
+- code, by what it does, not its comments, docstrings, or layout (`code`):
+  the source of the module building it
+  and of every module of the package it imports, transitively (`modules`);
+- checked-in data, and any other files the caller names, by content;
 - big files that aren't checked in, like downloads and other builds' outputs,
   by their size and modification time (`stat`), as reading them all would take long;
 - its arguments.
@@ -16,19 +18,22 @@ since a checkout or a rebase rewrites the time of every file it touches.
 
 An entry is built under a temporary name beside it and renamed into place,
 so an interrupted build leaves no entry behind, only its partial build,
-which the next build of the same key writes over.
+which the next build of the same key replaces.
 Entries are never deleted: one whose inputs changed is just never read again.
 """
 
 import ast
 import os
 import pickle
-import subprocess
 import sys
-from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
+import tomllib
+from collections.abc import Callable, Collection, Generator, Iterable, Mapping, Sequence
+from contextlib import contextmanager
 from fcntl import LOCK_EX, flock
-from hashlib import sha256
+from functools import cache
+from hashlib import file_digest, sha256
 from pathlib import Path
+from shutil import rmtree
 
 # The package's source, and the repository it's in.
 PACKAGE = Path(__file__).resolve().parent
@@ -51,21 +56,6 @@ def files(root: Path, skip: Collection[Path] = ()) -> list[Path]:
     return [f for f in found if not any(s in f.parents for s in skip)]
 
 
-def git_files(root: Path) -> list[Path]:
-    """Every file under `root` git would see, in a set order:
-    tracked, or untracked but not ignored, like a new source not yet added,
-    so `.gitignore` leaves out builds such as `target/` without listing them here."""
-    out = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-        cwd=root,
-        capture_output=True,
-        check=True,
-    ).stdout
-    # `--cached` lists a tracked file deleted from the working tree too.
-    found = (root / name for name in out.decode().split("\0") if name)
-    return sorted(f for f in found if f.is_file())
-
-
 def module_file(name: str) -> Path | None:
     """A module of the package's source, or `None` if it's not one."""
     if name.split(".")[0] != PACKAGE.name:
@@ -81,8 +71,9 @@ def modules(
     root: str, extensions: Mapping[str, Sequence[Path]] | None = None
 ) -> list[Path]:
     """The source of `root` and of every module of the package it imports,
-    transitively, with their packages' `__init__.py`s,
-    whose own imports aren't followed: they're for the CLI, not what's imported.
+    transitively. A package's `__init__.py` is one only if a name in it is imported,
+    not a module in the package: `ridership/__init__.py` is a command's,
+    whose wording and layout `ridership/compute.py` doesn't depend on.
     An extension module is the source it's built from, in `extensions`;
     an import of one with no source to hash is an error rather than left out."""
     extensions = extensions or {}
@@ -100,10 +91,6 @@ def modules(
         if file is None:
             raise ValueError(f"{name} has no source to key a cache on")
         found[name] = file
-        parts = name.split(".")
-        for i in range(1, len(parts)):
-            parent = ".".join(parts[:i])
-            found.setdefault(parent, PACKAGE.parent.joinpath(*parts[:i], "__init__.py"))
         package = name if file.name == "__init__.py" else name.rpartition(".")[0]
         for node in ast.walk(ast.parse(file.read_text(), str(file))):
             if isinstance(node, ast.Import):
@@ -113,14 +100,11 @@ def modules(
                 if node.level:
                     up = package.rsplit(".", node.level - 1)[0]
                     base = f"{up}.{base}" if base else up
-                todo.append(base)
-                # `from package import module`, not just a name in it.
-                todo += (
-                    f"{base}.{a.name}"
-                    for a in node.names
-                    if module_file(f"{base}.{a.name}") is not None
-                    or f"{base}.{a.name}" in extensions
-                )
+                for a in node.names:
+                    # `from package import module`, or just a name in it.
+                    module = f"{base}.{a.name}"
+                    is_module = module in extensions or module_file(module) is not None
+                    todo.append(module if is_module else base)
     return sorted({*found.values(), *built})
 
 
@@ -148,15 +132,65 @@ def label(path: Path) -> str:
     return str(path)
 
 
+def code(source: bytes) -> bytes:
+    """What Python `source` does: its syntax tree, which has no comments or layout,
+    less its docstrings, which nothing in the package reads."""
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        match node:
+            case (
+                ast.Module(body=[ast.Expr(ast.Constant(str())), *rest])
+                | ast.ClassDef(body=[ast.Expr(ast.Constant(str())), *rest])
+                | ast.FunctionDef(body=[ast.Expr(ast.Constant(str())), *rest])
+                | ast.AsyncFunctionDef(body=[ast.Expr(ast.Constant(str())), *rest])
+            ):
+                node.body = rest
+            case _:
+                pass
+    return ast.dump(tree).encode()
+
+
+def digest(path: Path) -> bytes:
+    """`path`'s content, hashed, or for Python, what it does (`code`)."""
+    if path.suffix == ".py":
+        return sha256(code(path.read_bytes())).digest()
+    with path.open("rb") as f:
+        return file_digest(f, "sha256").digest()
+
+
+@cache
+def packages() -> bytes:
+    """Every package the project needs to run, transitively, with its version,
+    from `uv.lock`, by which an environment is installed."""
+    locked: dict[str, list[dict[str, object]]] = {}
+    for package in tomllib.loads((REPO / "uv.lock").read_text())["package"]:
+        # One can be locked at several versions, for different platforms.
+        locked.setdefault(package["name"], []).append(package)
+    found: set[str] = set()
+    todo = ["mta-od-data"]
+    while todo:
+        name = todo.pop()
+        if name in found:
+            continue
+        found.add(name)
+        for package in locked[name]:
+            dependencies = package.get("dependencies", [])
+            assert isinstance(dependencies, list)
+            todo += (d["name"] for d in dependencies)
+    versions = [(n, [p.get("version") for p in locked[n]]) for n in sorted(found)]
+    return repr(versions).encode()
+
+
 def key(contents: Iterable[Path], stats: Iterable[Path], args: object) -> str:
     """What an entry could depend on, hashed:
-    `contents` by their names and bytes, `stats` by `stat`, and `args` by `repr`."""
+    `contents` by their names and what's in them (`digest`),
+    `stats` by `stat`, and `args` by `repr`."""
     h = sha256()
     h.update(sys.version.encode())
-    h.update((REPO / "uv.lock").read_bytes())
+    h.update(packages())
     for f in contents:
         h.update(label(f).encode())
-        h.update(f.read_bytes())
+        h.update(digest(f))
     for f in stats:
         h.update(repr(stat(f)).encode())
     h.update(repr(args).encode())
@@ -171,6 +205,15 @@ def partial(entry: Path) -> Path:
     return entry.with_name(f"{head}.partial{dot}{rest}")
 
 
+@contextmanager
+def locked(path: Path) -> Generator[None]:
+    """Holds the lock file `path`, once any other process holding it is done."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w") as lock:
+        flock(lock, LOCK_EX)
+        yield
+
+
 def cached(entry: Path, build: Callable[[Path], None]) -> Path:
     """`entry`, a file or a directory, built first if it isn't there yet:
     `build` writes it to the path it's handed, `partial(entry)`,
@@ -178,11 +221,12 @@ def cached(entry: Path, build: Callable[[Path], None]) -> Path:
     One process builds an entry at a time; another waits, then finds it built."""
     if entry.exists():
         return entry
-    entry.parent.mkdir(parents=True, exist_ok=True)
-    with entry.with_name(f"{entry.name}.lock").open("w") as lock:
-        flock(lock, LOCK_EX)
+    with locked(entry.with_name(f"{entry.name}.lock")):
         if not entry.exists():
             tmp = partial(entry)
+            # What an interrupted build left.
+            if tmp.is_dir():
+                rmtree(tmp)
             build(tmp)
             tmp.rename(entry)
     return entry

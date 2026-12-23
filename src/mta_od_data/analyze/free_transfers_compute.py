@@ -24,101 +24,27 @@ Every transfer is free at once, so two that serve the same riders split them,
 and either alone would save more than its share here.
 
 Each complex's riders changing trains there, today and with free transfers,
-pair each ride with the journey's next one as `mta-od-data ridership` does,
-by `analyze.changes.next_rides`,
+pair each ride with the journey's next one, past any walk,
+as `mta-od-data ridership` does,
 and count each change once at each complex it gets off or on at (once if both).
 """
 
-from collections import defaultdict
+import sys
+from collections.abc import Iterator
 from csv import DictReader
 from dataclasses import dataclass
 from pathlib import Path
 
-from duckdb import DuckDBPyConnection
-
-from mta_od_data.analyze.changes import next_rides
-from mta_od_data.analyze.common import connection
+from mta_od_data._raptor import compare_dates
 from mta_od_data.analyze.path_riders import DatePaths, date_paths, read_manifest
 from mta_od_data.artifacts import CACHE, cached_value, files, modules
 from mta_od_data.artifacts import key as artifact_key
+from mta_od_data.extension import extensions
 
 
 def street_transfers(d: DatePaths) -> Path:
     """The transfers `--street-walks` added on `d`'s date, beside its paths."""
     return d.paths.with_name(f"street-transfers-{d.day}.csv")
-
-
-# Each OD row's riders and mean journey as today, in seconds.
-_TODAY = """
-    CREATE OR REPLACE TEMP TABLE today AS
-    SELECT hour, origin, destination,
-        sum(riders)::DOUBLE AS riders,
-        sum(riders * (wait_s + in_vehicle_s + walk_s))::DOUBLE / sum(riders) AS secs
-    FROM read_parquet($paths)
-    WHERE origin <> destination
-    GROUP BY ALL
-"""
-
-# Each path with free transfers' transfers out of the system, by station,
-# and how many it makes.
-_TRANSFERS = """
-    CREATE OR REPLACE TEMP TABLE transfers AS
-    WITH legs AS (
-        SELECT path_id, unnest(string_split(path, ' | ')) AS leg
-        FROM read_parquet($texts)
-    ),
-    walks AS (
-        SELECT path_id,
-            regexp_extract(leg, '^walk ([^>]+)>(.+)$', 1) AS a,
-            regexp_extract(leg, '^walk ([^>]+)>(.+)$', 2) AS b
-        FROM legs
-        WHERE leg LIKE 'walk %'
-    )
-    SELECT path_id, a, b, count(*) OVER (PARTITION BY path_id) AS n
-    FROM walks
-    SEMI JOIN read_csv($added, all_varchar = true) x
-        ON x.from_stop_id = walks.a AND x.to_stop_id = walks.b
-"""
-
-# Each path with free transfers' riders and their seconds saved, by OD row.
-_FREE = """
-    CREATE OR REPLACE TEMP TABLE free AS
-    SELECT f.path_id, f.riders::DOUBLE AS riders,
-        f.riders::DOUBLE * (t.secs - (f.wait_s + f.in_vehicle_s + f.walk_s)) AS saved
-    FROM read_parquet($paths) f
-    JOIN today t USING (hour, origin, destination)
-"""
-
-# Riders changing from each ride of a run's paths to the next,
-# by the stop they get off at and the one they get on at,
-# as `mta-od-data ridership` pairs them, by `next_rides`.
-_CHANGES = f"""
-    WITH legs AS (
-        SELECT path_id AS path,
-            unnest(string_split(path, ' | ')) AS leg,
-            unnest(range(1, len(string_split(path, ' | ')) + 1)) AS i
-        FROM read_parquet($texts)
-    ),
-    rides AS (
-        SELECT path, i, split_part(leg, ' ', 1) AS route,
-            string_split(split_part(leg, ' ', 2), '>') AS stops
-        FROM legs
-        WHERE split_part(leg, ' ', 1) != 'walk'
-    ),
-    n AS ({next_rides("rides", "path")}),
-    riders AS (
-        SELECT path_id AS path, sum(riders)::DOUBLE AS riders
-        FROM read_parquet($paths)
-        WHERE origin <> destination
-        GROUP BY ALL
-    )
-    SELECT last_b, next_a, sum(riders)
-    FROM n JOIN riders USING (path)
-    WHERE next_route IS NOT NULL
-    GROUP BY ALL
-    -- In a set order, so each complex's floating-point sum is too.
-    ORDER BY ALL
-"""
 
 
 @dataclass(slots=True)
@@ -180,24 +106,15 @@ def _complex_of(stations: Path) -> dict[str, str]:
         return {r["gtfs_stop_id"]: r["complex_id"] for r in DictReader(f)}
 
 
-def _one(db: DuckDBPyConnection, query: str) -> tuple[float, float]:
-    """`query`'s one row, of two numbers."""
-    row = db.execute(query).fetchone()
-    assert row is not None
-    return float(row[0]), float(row[1])
-
-
-def _transferring(
-    db: DuckDBPyConnection, d: DatePaths, complex_of: dict[str, str]
-) -> defaultdict[str, float]:
-    """`d`'s riders changing trains at each complex,
-    each change once at each complex it gets off or on at (once if both)."""
-    by_complex: defaultdict[str, float] = defaultdict(float)
-    params = {"texts": str(d.texts), "paths": str(d.paths)}
-    for off, on, riders in db.execute(_CHANGES, params).fetchall():
-        for c in {complex_of[off], complex_of[on]}:
-            by_complex[c] += riders
-    return by_complex
+def _added(transfers: Path) -> dict[tuple[str, str], int]:
+    """The seconds each of `street_transfers`' takes, by the stations it joins,
+    the shortest if there's more than one, between their platforms."""
+    walks: dict[tuple[str, str], int] = {}
+    with transfers.open(newline="") as f:
+        for r in DictReader(f):
+            key = (r["from_stop_id"], r["to_stop_id"])
+            walks[key] = min(int(r["walk"]), walks.get(key, sys.maxsize))
+    return walks
 
 
 def compare(today: Path, free: Path, stations: Path) -> Compared:
@@ -206,6 +123,11 @@ def compare(today: Path, free: Path, stations: Path) -> Compared:
     averaged over the dates both manifests route, by their days,
     and how many days that is."""
     complex_of = _complex_of(stations)
+
+    def joined(a: str, b: str) -> tuple[str, str]:
+        ca, cb = complex_of[a], complex_of[b]
+        return (ca, cb) if ca < cb else (cb, ca)
+
     today_rows = {row["date"]: row for row in read_manifest(today)}
     free_rows = [row for row in read_manifest(free) if row["date"] in today_rows]
     if not free_rows:
@@ -214,62 +136,54 @@ def compare(today: Path, free: Path, stations: Path) -> Compared:
     pairs: dict[tuple[str, str], Pair] = {}
     totals = Totals()
     transferring: dict[str, Transferring] = {}
-    db = connection()
-    for row in free_rows:
+
+    def changing(changes: list[tuple[str, str, float]]) -> Iterator[tuple[str, float]]:
+        """Each change once at each complex it gets off or on at (once if both)."""
+        for off, on, riders in changes:
+            for c in sorted({complex_of[off], complex_of[on]}):
+                yield c, riders
+
+    dates = [
+        (date_paths(today, today_rows[row["date"]]), date_paths(free, row))
+        for row in free_rows
+    ]
+    added = [_added(street_transfers(d)) for _, d in dates]
+    compared = compare_dates(
+        [
+            ((base.paths, base.texts), (d.paths, d.texts), set(walks))
+            for (base, d), walks in zip(dates, added, strict=True)
+        ]
+    )
+    for row, date, walks in zip(free_rows, compared, added, strict=True):
         weight = int(row["days"]) / days
-        base = date_paths(today, today_rows[row["date"]])
-        d = date_paths(free, row)
-        for c, riders in _transferring(db, base, complex_of).items():
+        for c, riders in changing(date.changes_today):
             transferring.setdefault(c, Transferring(c)).today += weight * riders
-        for c, riders in _transferring(db, d, complex_of).items():
+        for c, riders in changing(date.changes_free):
             transferring.setdefault(c, Transferring(c)).free += weight * riders
-        added = street_transfers(d)
-        db.execute(_TODAY, {"paths": str(base.paths)})
-        db.execute(_TRANSFERS, {"texts": str(d.texts), "added": str(added)})
-        db.execute(_FREE, {"paths": str(d.paths)})
-        riders, saved = _one(db, "SELECT sum(riders), sum(saved) FROM free")
-        with_riders, with_saved = _one(
-            db,
-            "SELECT coalesce(sum(riders), 0), coalesce(sum(saved), 0) FROM free "
-            "SEMI JOIN transfers USING (path_id)",
-        )
-        totals.riders += weight * riders
-        totals.with_transfers += weight * with_riders
-        totals.saved_with += weight * with_saved
-        totals.saved_without += weight * (saved - with_saved)
-        by_stations = db.execute(
-            """
-            SELECT t.a, t.b, sum(f.riders), sum(f.saved / t.n)
-            FROM free f JOIN transfers t USING (path_id)
-            GROUP BY ALL
-            """
-        ).fetchall()
-        for a, b, riders, saved in by_stations:
-            ca, cb = complex_of[a], complex_of[b]
-            key = (ca, cb) if ca < cb else (cb, ca)
+        totals.riders += weight * date.riders
+        totals.with_transfers += weight * date.riders_with
+        totals.saved_with += weight * date.saved_with
+        totals.saved_without += weight * (date.saved - date.saved_with)
+        for a, b, riders, saved in date.transfers:
+            key = joined(a, b)
             pair = pairs.setdefault(key, Pair(key, [0.0, 0.0]))
-            pair.riders[0 if key[0] == ca else 1] += weight * riders
+            pair.riders[0 if key[0] == complex_of[a] else 1] += weight * riders
             pair.saved += weight * saved
-        with added.open(newline="") as f:
-            for r in DictReader(f):
-                ca = complex_of[r["from_stop_id"]]
-                cb = complex_of[r["to_stop_id"]]
-                key = (ca, cb) if ca < cb else (cb, ca)
-                if (pair := pairs.get(key)) is not None:
-                    walk = int(r["walk"])
-                    pair.walk = walk if pair.walk is None else min(pair.walk, walk)
+        for (a, b), walk in walks.items():
+            if (pair := pairs.get(joined(a, b))) is not None:
+                pair.walk = walk if pair.walk is None else min(pair.walk, walk)
     return Compared(pairs, totals, transferring, days)
 
 
 def cached_compare(today: Path, free: Path, stations: Path) -> Compared:
     """`compare`'s result, from the cache if it's there for the same inputs:
-    this module's source and what it imports, `stations` by content,
-    and every file of both routing runs by size and modification time,
-    as its DuckDB passes read every path of both.
-    Not `builds` or the `raptor` extension, which only make those files:
-    a change to either that matters rewrites them, and so changes the key."""
+    this module's source and what it imports, `raptor` included, which compares them,
+    `stations` by content,
+    and every file of both routing runs by size and modification time.
+    Not `builds`, which only makes those files:
+    a change to it that matters rewrites them, and so changes the key."""
     entry = artifact_key(
-        [*modules(__name__), stations],
+        [*modules(__name__, extensions()), stations],
         [*files(today.parent), *files(free.parent)],
         (),
     )

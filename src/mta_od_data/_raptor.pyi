@@ -1,11 +1,17 @@
 """RAPTOR journey assignment, from the `raptor` crate (`raptor/src/lib.rs`)."""
 
+from collections.abc import Mapping, Sequence
 from datetime import date
 from os import PathLike
 from pathlib import Path
 from typing import final
 
 type StrPath = str | PathLike[str]
+
+# As `mta_od_data.analyze.path_riders`' own.
+type ScaleFactors = tuple[Mapping[int, float], Mapping[int, float]]
+type DayFactors = tuple[float, ScaleFactors | None]
+type Factors = tuple[DayFactors, DayFactors]
 
 DEFAULT_MAX_RIDES: int
 
@@ -57,6 +63,46 @@ def assign_dates(
     zstd_level: int,
     streets: tuple[StrPath, StrPath] | None = None,
 ) -> list[AssignSummary]: ...
+
+@final
+class PathRiders:
+    """The average riders on each path of a routing run's dates,
+    counted in one way or more: a column each."""
+
+    @staticmethod
+    def load(
+        dates: Sequence[tuple[StrPath, StrPath, int, Sequence[Factors]]],
+    ) -> PathRiders:
+        """Each date's path Parquet, its texts', the days it stands for,
+        and what each column's riders are multiplied by."""
+        ...
+
+    @property
+    def days(self) -> int: ...
+    @property
+    def columns(self) -> int: ...
+    def write_rides(self, legs: StrPath, boards: StrPath, alights: StrPath) -> None: ...
+    def by_label(
+        self, labels: Sequence[tuple[int, int]]
+    ) -> list[tuple[int, list[float]]]: ...
+
+@final
+class DateCompared:
+    """A date routed as today and with `--street-walks`, compared."""
+
+    riders: float
+    saved: float
+    riders_with: float
+    saved_with: float
+    transfers: list[tuple[str, str, float, float]]
+    changes_today: list[tuple[str, str, float]]
+    changes_free: list[tuple[str, str, float]]
+
+def compare_dates(
+    dates: Sequence[
+        tuple[tuple[StrPath, StrPath], tuple[StrPath, StrPath], set[tuple[str, str]]]
+    ],
+) -> list[DateCompared]: ...
 def feed_report(feed: StrPath) -> str: ...
 def timetable_report(feed: StrPath, date: date) -> str: ...
 def route_report(

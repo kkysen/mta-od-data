@@ -75,12 +75,11 @@ from mta_od_data import DATA
 from mta_od_data.downloads import entrances_csv as fetch_entrances
 from mta_od_data.downloads import lifts_csv as fetch_lifts
 from mta_od_data.downloads import stations_csv as fetch_stations
+from mta_od_data.osm_cuts import TRACKS, is_platform
 from mta_od_data.platforms import (
     DEFAULT_EXTRACT,
-    TRACKS,
     Relations,
     fetch_extract,
-    is_platform,
     subway_map,
 )
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
@@ -294,7 +293,7 @@ def platform_levels(osm: Path) -> list[tuple[float, float, str]]:
     its middle's `(lat, lon)`, and its `level` tag.
 
     A platform is tagged `railway=platform`,
-    or `public_transport=platform` and `subway=yes` (`platforms.is_platform`);
+    or `public_transport=platform` and `subway=yes` (`osm_cuts.is_platform`);
     it's a node, a way, or a multipolygon relation of ways,
     in the city if any of its nodes is,
     and its middle is that of the box around its nodes,
