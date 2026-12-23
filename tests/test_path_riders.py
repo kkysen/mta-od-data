@@ -1,15 +1,35 @@
 from datetime import date
 from pathlib import Path
 
+import pytest
+from routed_paths import write_paths, write_texts
+
+from mta_od_data._raptor import PathRiders
 from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import (
+    AS_ROUTED,
     Counting,
-    DatePaths,
     FareEvasion,
+    factors,
     load_factors,
-    paths_params,
-    paths_query,
 )
+
+
+def riders_by_path(
+    tmp_path: Path, day: date, paths: list[tuple[int, int, float]], c: Counting
+) -> list[float]:
+    """Riders on each of `paths`, `(hour, origin, riders)`s to complex 9, by `c`."""
+    write_paths(
+        tmp_path / "paths.parquet",
+        [(h, o, 9, i, riders, 0) for i, (h, o, riders) in enumerate(paths)],
+    )
+    # Each with a leg of its own, so by leg is by path.
+    write_texts(tmp_path / "texts.parquet", [f"{i} A>B" for i in range(len(paths))])
+    loaded = PathRiders.load(
+        [(tmp_path / "paths.parquet", tmp_path / "texts.parquet", 1, [factors(day, c)])]
+    )
+    by_leg = dict(loaded.by_label([(i, i) for i in range(len(paths))]))
+    return [round(riders, 9) for i in range(len(paths)) for riders in by_leg[i]]
 
 
 def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
@@ -26,7 +46,7 @@ def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
     values = ", ".join(
         f"({m}, '{dow}', {c}, {o or 'NULL'}, {d or 'NULL'})" for m, dow, c, o, d in rows
     )
-    factors = tmp_path / "factors.parquet"
+    file = tmp_path / "factors.parquet"
     connection().execute(
         f"""
         COPY (
@@ -34,64 +54,51 @@ def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
                 c AS "Station Complex ID",
                 o::DOUBLE AS "Origin Factor", d::DOUBLE AS "Destination Factor"
             FROM (VALUES {values}) t(m, dow, c, o, d)
-        ) TO '{factors}' (FORMAT parquet)
+        ) TO '{file}' (FORMAT parquet)
         """
     )
-    paths = tmp_path / "paths.parquet"
-    connection().execute(
-        f"""
-        COPY (
-            SELECT path_id, h AS hour, o AS origin, 9 AS destination,
-                r::DECIMAL(9, 4) AS riders
-            FROM (
-                VALUES (0, 8, 1, 6.0), (1, 8, 1, 4.0), (2, 25, 1, 4.0), (3, 8, 2, 4.0)
-            ) t(path_id, h, o, r)
-        ) TO '{paths}' (FORMAT parquet)
-        """
-    )
+    scale = load_factors(file)
+    assert scale.year == 2019
     # Tuesday, 2025-09-30: its hours 24 to 27 are Wednesday, October 1's 0 to 3.
-    d = DatePaths(date(2025, 9, 30), paths, tmp_path / "texts.parquet")
-    c = Counting(scale=load_factors(factors))
-    assert c.scale is not None and c.scale.year == 2019
-    result = (
-        connection()
-        .execute(
-            f"SELECT path_id, riders FROM ({paths_query(c)}) ORDER BY path_id",
-            paths_params(d, c),
-        )
-        .fetchall()
-    )
     # x3 on September Tuesday's, x0.5 on October Wednesday's,
     # and none from a complex with no trips in the slice.
-    assert [(i, float(r)) for i, r in result] == [
-        (0, 18.0),
-        (1, 12.0),
-        (2, 2.0),
-        (3, 0.0),
-    ]
+    assert riders_by_path(
+        tmp_path,
+        date(2025, 9, 30),
+        [(8, 1, 6.0), (8, 1, 4.0), (25, 1, 4.0), (8, 2, 4.0)],
+        Counting(scale=scale),
+    ) == [18.0, 12.0, 2.0, 0.0]
+    with pytest.raises(ValueError, match="no OD factors"):
+        factors(date(2025, 9, 29), Counting(scale=scale))
 
 
 def test_fare_evaders_by_each_hours_quarter(tmp_path: Path) -> None:
-    paths = tmp_path / "paths.parquet"
-    connection().execute(
-        f"""
-        COPY (
-            SELECT path_id, h AS hour, riders::DECIMAL(9, 4) AS riders
-            FROM (VALUES (0, 8, 9.0), (1, 25, 8.0)) t(path_id, h, riders)
-        ) TO '{paths}' (FORMAT parquet)
-        """
-    )
     # Tuesday, 2025-09-30, in Q3; its hours 24 to 27 are October 1's, in Q4.
-    d = DatePaths(date(2025, 9, 30), paths, tmp_path / "texts.parquet")
     rates = {(2025, 3): 0.1, (2025, 4): 0.2, (2019, 3): 0.25, (2019, 4): 0.5}
     for year, expected in [(None, [10.0, 10.0]), (2019, [12.0, 16.0])]:
         c = Counting(evasion=FareEvasion(rates=rates, year=year))
-        rows = (
-            connection()
-            .execute(
-                f"SELECT riders FROM ({paths_query(c)}) ORDER BY path_id",
-                paths_params(d, c),
-            )
-            .fetchall()
-        )
-        assert [round(float(r), 9) for (r,) in rows] == expected
+        paths = [(8, 1, 9.0), (25, 1, 8.0)]
+        assert riders_by_path(tmp_path, date(2025, 9, 30), paths, c) == expected
+
+
+def test_dates_average_by_their_days(tmp_path: Path) -> None:
+    # The first two dates share their paths; the third's are its own,
+    # one of them the same path by another id.
+    write_texts(tmp_path / "a.parquet", ["1 A>B", "1 A>B>C"])
+    write_texts(tmp_path / "b.parquet", ["2 A>B", "1 A>B"])
+    by_date = [
+        ("a", 4, [(8, 1, 2, 0, 1.0, 0), (9, 1, 2, 0, 1.0, 0), (9, 1, 3, 1, 5.0, 0)]),
+        ("a", 5, [(8, 1, 2, 0, 4.0, 0)]),
+        ("b", 1, [(8, 1, 2, 0, 7.0, 0), (8, 1, 2, 1, 2.0, 0)]),
+    ]
+    once = factors(date(2025, 9, 30), AS_ROUTED)
+    dates = []
+    for i, (texts, days, rows) in enumerate(by_date):
+        paths = tmp_path / f"paths-{i}.parquet"
+        write_paths(paths, rows)
+        dates.append((paths, tmp_path / f"{texts}.parquet", days, [once, once]))
+    loaded = PathRiders.load(dates)
+    assert (loaded.days, loaded.columns) == (10, 2)
+    # Legs as first seen: `1 A>B`, `1 A>B>C`, `2 A>B`.
+    got = loaded.by_label([(0, 0), (1, 1), (2, 2)])
+    assert got == [(0, [3.0, 3.0]), (1, [2.0, 2.0]), (2, [0.7, 0.7])]

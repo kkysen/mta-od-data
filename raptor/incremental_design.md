@@ -31,6 +31,8 @@ as the commit's snapshot tests run them:
   platform directions from the GTFS feeds 7% (2.6 s, independent of routing),
   route and line rows 11% (3.8 s),
   and train-based sums, platform loads, and crowded trains about 14% (about 2 s).
+- Since `raptor` does the sums over paths (`sums.rs`, 2026-12-22):
+  167 G instructions uncached, from 471 G just before, and 5.5 s wall, from 29.
 - With everything cached, the commit hook's September snapshot tests
   (`pytest -m "e2e and not full"`) take 5.6 s in all.
 

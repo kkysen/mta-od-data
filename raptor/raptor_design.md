@@ -635,6 +635,11 @@ Complexity is added only once the simple version works end to end.
    or a named line's (`src/mta_od_data/ridership/lines.json5`) journeys
    with a ride between two consecutive stops both on it,
    e.g. Second Av Subway Phase 1's R14, B08, Q03, Q04, and Q05.
+   `raptor` does the sums over paths (`sums.rs`), as it does `analyze free-transfers`',
+   with a path as its legs' numbers and riders as integers,
+   and SQL only the rest, over a few hundred thousand rows by leg:
+   splitting, joining, and grouping millions of paths' texts in SQL
+   took most of the reports' time.
    Its reports for each `--by` are committed beside it.
    `--by trip` reads the trips files instead:
    each route's most crowded trains by their average load at their busiest,

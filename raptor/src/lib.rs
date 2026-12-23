@@ -14,6 +14,7 @@ pub mod platforms;
 pub mod raptor;
 pub mod report;
 pub mod speeds;
+pub mod sums;
 pub mod timetable;
 pub mod walks;
 
@@ -37,6 +38,7 @@ use crate::od::{Complexes, OdRow, load_service_day, load_service_days};
 use crate::platforms::Platforms;
 use crate::raptor::Router;
 use crate::report::Timings;
+use crate::sums::{DateCompared, PathRiders, py_compare_dates};
 use crate::timetable::{StopIdx, Timetable};
 use crate::walks::{StreetWalks, Walks};
 
@@ -672,11 +674,14 @@ fn od_report(
 fn raptor_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Version>()?;
     m.add_class::<AssignSummary>()?;
+    m.add_class::<PathRiders>()?;
+    m.add_class::<DateCompared>()?;
     m.add("DEFAULT_MAX_RIDES", raptor::DEFAULT_MAX_RIDES)?;
     m.add_function(wrap_pyfunction!(py_load_versions, m)?)?;
     m.add_function(wrap_pyfunction!(py_pick_weekdays, m)?)?;
     m.add_function(wrap_pyfunction!(py_assign_date, m)?)?;
     m.add_function(wrap_pyfunction!(py_assign_dates, m)?)?;
+    m.add_function(wrap_pyfunction!(py_compare_dates, m)?)?;
     m.add_function(wrap_pyfunction!(feed_report, m)?)?;
     m.add_function(wrap_pyfunction!(timetable_report, m)?)?;
     m.add_function(wrap_pyfunction!(route_report, m)?)?;

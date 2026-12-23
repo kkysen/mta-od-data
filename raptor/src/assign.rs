@@ -1813,6 +1813,16 @@ pub fn write_wait_histogram(
 }
 
 /// Creates `out` and its directory.
+/// Writes `columns` as a Parquet, zstd at its fastest.
+pub(crate) fn write_table(out: &Path, columns: Vec<(String, arrow_array::ArrayRef)>) -> Result<()> {
+    let batch = arrow_array::RecordBatch::try_from_iter(columns)?;
+    let props = properties(Vec::new(), 1)?.build();
+    let mut writer = ArrowWriter::try_new(create(out)?, batch.schema(), Some(props))?;
+    writer.write(&batch)?;
+    writer.close()?;
+    Ok(())
+}
+
 fn create(out: &Path) -> Result<std::fs::File> {
     if let Some(dir) = out.parent() {
         std::fs::create_dir_all(dir)?;

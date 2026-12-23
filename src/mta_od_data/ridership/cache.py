@@ -6,6 +6,7 @@ A cache is read back only if nothing its rows could depend on has changed:
 - the source of `compute.py` and every module of the package it imports,
   transitively (`modules`): not the rest of `analyze/`, say,
   nor `ridership/__init__.py`, which only names and lays out rows;
+  and all of `raptor`, which sums the paths, with its built extension;
 - every data file in the package (like `platforms.csv`)
   but its `.md` reports, their `.svg` charts, and `RENDER_ONLY`'s;
 - `uv.lock`, for DuckDB's version and the rest, and Python's version;
@@ -23,6 +24,7 @@ from pathlib import Path
 from mta_od_data.analyze.path_riders import DEFAULT_FARE_EVASION, fetch_fare_evasion
 from mta_od_data.artifacts import CACHE, PACKAGE, cached_value, files, modules
 from mta_od_data.artifacts import key as artifact_key
+from mta_od_data.extension import extensions
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR
 from mta_od_data.ridership.compute import By, Computed, compute
 
@@ -42,7 +44,7 @@ def key(args: tuple[object, ...], paths: list[Path]) -> str:
     """What `compute`'s rows for `args` could depend on, hashed."""
     # Fetched before it's keyed on: `compute` only fetches it after.
     fetch_fare_evasion()
-    code = [f for f in modules(COMPUTE) if f not in RENDER_ONLY]
+    code = [f for f in modules(COMPUTE, extensions()) if f not in RENDER_ONLY]
     data = [
         f
         for f in files(PACKAGE, skip=[ROWS])
