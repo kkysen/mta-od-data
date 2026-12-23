@@ -186,6 +186,13 @@ SNAPSHOTS = [
         ["mta-od-data", "peak-loads"],
         RIDERSHIP_DIR / "peak_loads.md",
     ),
+    # The F and M swapped their tunnels to Queens on weekdays in December 2025,
+    # after most of the other reports' dates.
+    Snapshot(
+        name="peak-loads-2026-10",
+        cmd=["mta-od-data", "peak-loads", "--month", "2026-10"],
+        path=RIDERSHIP_DIR / "2026-10" / "peak_loads.md",
+    ),
     *(
         snapshot
         for by in [

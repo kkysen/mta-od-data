@@ -17,6 +17,7 @@ counts between each two stations of its tracks that it goes past.
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from itertools import pairwise
 from pathlib import Path
 from typing import TypedDict
@@ -120,11 +121,19 @@ class Car:
 
 
 @dataclass(frozen=True, slots=True)
+class Makeup:
+    """How a route's trains are made up, and what share of them are."""
+
+    cars: int
+    car: Car
+    share: float
+
+
+@dataclass(frozen=True, slots=True)
 class Config:
     # Each kind of car, by name.
     cars: dict[str, Car]
-    # Each route's trains: how many of which car, in equal shares.
-    trains: dict[str, list[tuple[int, Car]]]
+    trains: dict[str, list[Makeup]]
     # In hours.
     peak_periods: list[tuple[float, float]]
     # Each route's schedule, if it shares one, by any name.
@@ -143,9 +152,8 @@ class Config:
         out = Capacity()
         for route, n in trains.items():
             headway = 60 / by_schedule[self.schedule(route)] if at_peak and n else None
-            makeups = self.trains[route]
-            for cars, car in makeups:
-                out += car.capacity(headway) * (cars * n / len(makeups))
+            for m in self.trains[route]:
+                out += m.car.capacity(headway) * (m.cars * n * m.share)
         return out
 
     def schedule(self, route: str) -> str:
@@ -153,7 +161,18 @@ class Config:
         return self.schedules.get(base, base)
 
 
-def load_config(path: Path = CONFIG) -> Config:
+def makeups(
+    trains: list[tuple[int, str] | tuple[int, str, int]], cars: dict[str, Car]
+) -> list[Makeup]:
+    counts = [train[2] if len(train) == 3 else 1 for train in trains]
+    return [
+        Makeup(train[0], cars[train[1]], n / sum(counts))
+        for train, n in zip(trains, counts, strict=True)
+    ]
+
+
+def load_config(on: date, path: Path = CONFIG) -> Config:
+    """`path`'s, with each route's trains as they were `on` a date."""
     raw = json5.loads(path.read_text(), allow_duplicate_keys=False)
     guidelines = {
         name: Guideline(
@@ -166,12 +185,13 @@ def load_config(path: Path = CONFIG) -> Config:
         name: Car(guidelines[car["guideline"]], car["seats"])
         for name, car in raw["cars"].items()
     }
+    trains = dict(raw["trains"])
+    for since, changed in sorted(raw["trains_since"].items()):
+        if date.fromisoformat(since) <= on:
+            trains |= changed
     return Config(
         cars=cars,
-        trains={
-            route: [(n, cars[kind]) for n, kind in trains]
-            for route, trains in raw["trains"].items()
-        },
+        trains={route: makeups(t, cars) for route, t in trains.items()},
         peak_periods=[(start, end) for start, end in raw["peak_periods"]],
         schedules={r: routes[0] for routes in raw["one_schedule"] for r in routes},
         passes=[tuple(p) for p in raw["passes"]],

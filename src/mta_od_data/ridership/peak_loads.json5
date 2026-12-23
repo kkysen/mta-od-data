@@ -37,7 +37,8 @@
     "R211": {guideline: "60 ft", seats: 30},
     "R46, R68, or R68A": {guideline: "75 ft", seats: 72},
   },
-  // Each route's trains, `[cars, kind]`, in equal shares if more than one.
+  // Each route's trains, `[cars, kind]`,
+  // with how many trains there are of each, if more than one.
   // From NYCT's car assignments effective November 2, 2025
   // (Electric Railroaders' Association Bulletin, November 2025),
   // but the A and B, which run mostly R211s.
@@ -55,9 +56,9 @@
     "GS": [[6, "A Division"]],
     "A": [[10, "R211"]],
     "B": [[10, "R211"]],
-    // As many of its cars were in 8-car trains as full-length ones
-    // in the plan's Table 15 (December 2022).
-    "C": [[8, "R143, R160, or R179"], [10, "R211"]],
+    // 9 trains of 8 R179s and 10 of 10 R211s: New York Daily News, October 2025,
+    // https://www.yahoo.com/news/articles/nyc-subway-cars-mean-return-223300707.html
+    "C": [[8, "R143, R160, or R179", 9], [10, "R211", 10]],
     "D": [[8, "R46, R68, or R68A"]],
     "E": [[10, "R143, R160, or R179"]],
     "F": [[10, "R143, R160, or R179"]],
@@ -73,6 +74,15 @@
     "W": [[8, "R46, R68, or R68A"]],
     "FS": [[2, "R46, R68, or R68A"]],
     "H": [[5, "R143, R160, or R179"]],
+  },
+  // Routes' trains since, by when they changed.
+  // The D has had some R211s since July 1, 2026, but how many isn't published,
+  // so it's still all R68s here: 10 R211s hold 1,450 at AW2, against 8 R68s' 1,400.
+  trains_since: {
+    // https://railway-news.com/new-york-mta-introduces-r211-train-cars-on-rockaway-park-shuttle/
+    "2026-06-22": {
+      "H": [[5, "R211"]],
+    },
   },
   // Routes on one schedule, whose trains count as one route's for the guidelines,
   // as the same document says, besides each route and its own express.
