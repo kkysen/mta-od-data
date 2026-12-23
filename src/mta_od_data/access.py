@@ -654,7 +654,7 @@ def osm_lengths(
     then for their nodes' locations.
     """
     # `lidar` reads this module's table.
-    from mta_od_data.lidar import PlatformAxis, ground_outline
+    from mta_od_data.lidar import PlatformAxis, as_polygon, ground_outline
 
     rows = [r for r in _rows(platforms) if r["platform"].startswith("w")]
     coords = {
@@ -732,9 +732,12 @@ def osm_lengths(
         if outline(way) and outlines:
             origin = outlines[0][0]
             whole = unary_union([ground_outline(o, origin) for o in outlines])
+            assert isinstance(whole, Polygon | MultiPolygon), whole.geom_type
             # Or straight, along the longest side of its pieces' hull.
             edges = track_edges(whole, tracks(origin)) or [
-                TrackEdge(PlatformAxis.of(whole.convex_hull).length, LineString())
+                TrackEdge(
+                    PlatformAxis.of(as_polygon(whole.convex_hull)).length, LineString()
+                )
             ]
             measured[way] = (edges, origin)
 
