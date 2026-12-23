@@ -244,6 +244,12 @@ as OSM doesn't map fare gates, so a walk it finds between complexes
 may cross an unpaid mezzanine; free transfers are the MTA's complexes, and the passages.
 Two indoor floors a level apart sharing a side
 are a passage sloping from one level to the next, as 42 St-Port Authority's to Times Sq.
+That one's walk from the downtown A, C, and E to the uptown 1, 2, and 3 is 285 m on the level,
+13.2 m of stairs up, and 6.6 m down, near the 293 m between the two stations' GTFS coordinates.
+At `speeds` it's 4:08, and to the uptown N, Q, R, and W 5:36, over 350 m with an escalator up.
+A fast walker timed them once each, from getting off to getting on, waits for the train included,
+at 2:44 and 4:17, 66% and 76% of those,
+as at 4 to 4.5 mph, not 3, so they bear out its length, not `speeds`.
 OSM draws many flights with their landings and the floor up to them as one,
 up to 23 m at 14 St-Union Sq where the 3D model has 11 m of stairs and 11 m on the level,
 so a flight is as long as its levels climb at 30 degrees, 6.6 m each, whatever OSM draws,
@@ -400,11 +406,9 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Measure the passage between 42 St-Port Authority and Times Sq,
-   and check it against a timed 164s, by a fast walker.
-2. Read Candy Chan's station drawings:
+1. Read Candy Chan's station drawings:
    Grand Central first, then 96 St's underpass and overpass, and 4 Av-9 St.
-3. Check how much riders crowd near the stairs (`cars`, now half within about a car)
+2. Check how much riders crowd near the stairs (`cars`, now half within about a car)
    against timed transfers.
 
 Settled, so not to be asked again:
