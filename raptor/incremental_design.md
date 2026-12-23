@@ -6,7 +6,9 @@ with results proven equal to a full run.
 
 ## Where the time goes now
 
-Measured in this session (2026-11-18):
+Measured on 2026-11-18, before routing took a fifth of the CPU it did then
+(see `assign_days` in [`raptor_design.md`](raptor_design.md)),
+which makes Stage 1 below, already dropped, worth still less:
 
 - Full routing, 25 dates, two runs (as today and with `--street-walks`): about 8:30,
   roughly 10 s a date, most of it `assign::route` over every origin.
@@ -43,18 +45,16 @@ Stage 2 is held, see its Measured section.
 ## How routing is split today
 
 `assign_dates` (`raptor/src/lib.rs`) groups the dates whose timetables route alike
-(`Timetable::routes_like`), routes each group once with `assign::route`,
-then splits each date's OD rows over the routes and writes its files.
+(`Timetable::routes_like`), and assigns each group's OD rows at once with `assign_days`.
 
-`assign::route` (`raptor/src/assign.rs`) runs `route_origin` for each origin complex,
+`assign_days` (`raptor/src/assign.rs`) takes each origin complex
 independently and in parallel:
-a range query (`Router::profile`) over the whole service day from that origin's stops
+a range query (`Labels::range`) over the whole service day from that origin's stops
 to every destination's,
-then each destination's journeys turned into departure intervals and interned paths.
-`split` then shares each OD row's riders over its origin's intervals,
-again one origin at a time (`split_origin`),
-and adds each ride's riders to its train's loads (`TripLoads`),
-which only accumulate: no origin's split reads another's loads.
+then for each destination with riders, its journeys turned into departure intervals,
+each date's OD rows' riders shared over them,
+and each ride's riders added to its train's loads (`TripLoads`),
+which only accumulate: no origin reads another's loads.
 
 So the natural unit of incremental work is an (origin complex, timetable group):
 about 430 origins a group,
@@ -68,8 +68,8 @@ Dropped, as measured below (Measured): kept as the record of what it would take.
 
 ### What to keep from the previous run
 
-For each timetable group, each origin's `OriginRoutes` (intervals, path texts, legs),
-which the run's `paths-*.parquet` and `path-texts-*.parquet` already hold in another form,
+For each timetable group, each origin's intervals, path texts, and legs,
+some of which the run's `paths-*.parquet` and `path-texts-*.parquet` already hold in another form,
 plus, for the tests below, a small summary per (origin, stop, round):
 
 - the fewest seconds from leaving the origin to reaching the stop on that many rides,

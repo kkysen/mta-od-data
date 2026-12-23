@@ -517,9 +517,10 @@ Complexity is added only once the simple version works end to end.
    or at a stop one footpath away less the walk.
    `mta-od-data raptor profile --date <date> --origin <stop> --destination <stop> --after <time> --before <time>`
    prints a window's journeys.
-   An hour from one origin takes ~25ms on one core
-   (after ~0.2s to load the feed),
-   so every origin for every hour of a date is minutes before parallelizing.
+   A journey is a chain of the rides that reached each stop, each the one its run found,
+   so journeys sharing rides share their records, and none is copied out until it's needed.
+   Each stop's trains are one sorted list,
+   and a round only looks at those caught since the last run, later by departure.
 5. **OD slice**: `mta-od-data raptor od --date <date>`
    reads the OD Parquet's rows for the date's (year, month, day of week)
    with the `parquet` crate,
@@ -551,7 +552,7 @@ Complexity is added only once the simple version works end to end.
    not inferred from where they board or alight.
    Each date's `trips-<date>.parquet` has every train's riders at each of its stops:
    boarding, alighting, and on board as it leaves (its trip ID the date's own),
-   from each ride's train, kept with its choice through `split`.
+   from each ride's train.
    Riders add up as integer billionths, the same in any order,
    so each train's load ends at exactly 0, as writing it checks.
    A train's riders at a stop match the paths' rides starting and ending there.
@@ -597,13 +598,22 @@ Complexity is added only once the simple version works end to end.
    (date, feed, the paths and their texts' files, how many of the month's dates in the range share its weekday,
    and the run's rider totals),
    so an average over the range weights each date by its `days`.
-   Routing depends only on the timetable, not the config:
-   it finds each interval's journeys, and splitting weighs them by the config,
-   so one routing serves any cost weights.
+   Routing depends only on the timetable, not the config,
+   and only splitting weighs its journeys by the config.
+   But an origin's rows are split as soon as it's routed, on the same thread (`assign_days`),
+   and its journeys are then dropped:
+   most are for hours or destinations nobody goes in or to,
+   and keeping every origin's took over 4 GB, and most of the time.
+   Riders are added up along the journeys' shared rides, from the last back to the first,
+   rather than along each journey in turn,
+   and a path only gets a text and a `path_id` if a rider takes it.
+   For 2025-09-16, loading, assigning, and writing took 2.1s in all on 12 cores,
+   and 4.2s with `--street-walks`, 17 s and 26 s of CPU,
+   from 79 s and 135 s when each date's journeys were all found first.
    Dates whose timetables route alike
    (the same stops, patterns, trip times, and transfers,
    whatever the trip IDs or feed version)
-   share one routing, and only split their own OD rows over it:
+   are routed once, each origin's journeys taking all of their OD rows from it:
    a feed version's Mondays to Thursdays mostly share one,
    and Fridays, running into Saturday, another.
    August 2025 to December 2025 is 25 dates on 6 distinct timetables.
@@ -678,10 +688,9 @@ The calls release the GIL, so `rayon` gets every core.
 Python drives it: the `mta-od-data raptor` commands,
 and `assign-range`'s picking of dates and its manifest.
 `assign_dates` takes all of a range's dates at once, to group them by timetable;
-it routes every pair of complexes, not just the OD rows' pairs (~98% of them),
-so routing needs no OD rows, which load while it runs,
-and the next timetable's while this one's split;
-it writes several dates' paths while splitting the next's.
+the next timetable's OD rows load while this one's dates are assigned,
+and it writes several dates' paths while assigning the next's.
+A path Parquet's row groups are encoded in parallel.
 
 Layout: a Cargo crate at `raptor/`,
 with GTFS loading, timetable building, transfers, rRAPTOR,

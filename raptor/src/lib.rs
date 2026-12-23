@@ -19,7 +19,6 @@ pub mod walks;
 
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use std::time::Instant;
 
 use anyhow::{Context, Result};
@@ -29,12 +28,12 @@ use pyo3::{Bound, PyResult, Python, pyclass, pyfunction, pymethods, pymodule, wr
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 use crate::assign::{
-    Config, DEFAULT_FARE_GATE_PENALTY_MIN, Transfers, TripLoads, Unassigned, route, split,
+    Config, DEFAULT_FARE_GATE_PENALTY_MIN, Transfers, TripLoads, Unassigned, assign_days,
     write_path_texts, write_paths, write_platform_waits, write_trips, write_wait_histogram,
 };
 use crate::batch::{Version, load_versions, pick_dates};
 use crate::gtfs::{Feed, Secs, parse_time};
-use crate::od::{Complexes, load_service_day, load_service_days};
+use crate::od::{Complexes, OdRow, load_service_day, load_service_days};
 use crate::platforms::Platforms;
 use crate::raptor::Router;
 use crate::report::Timings;
@@ -272,32 +271,38 @@ pub fn assign_dates(
 
     let mut summaries: Vec<Option<AssignSummary>> = jobs.iter().map(|_| None).collect();
     let dates = |group: &Group| -> Vec<Date> { group.jobs.iter().map(|&i| jobs[i].date).collect() };
-    // Loading and writing each take one core, routing and splitting every core:
-    // a timetable's dates load while it routes, which doesn't need them,
-    // and the next's while its dates split and write,
-    // and up to `WRITERS` dates write while the next split.
+    // A timetable's dates load while the one before's are assigned,
+    // and up to `WRITERS` dates write while the next are.
     std::thread::scope(|scope| -> Result<()> {
         let load = |group: &Group| {
             let dates = dates(group);
             scope.spawn(move || -> Result<_> {
                 let start = Instant::now();
-                let slices = load_service_days(od, &dates)?;
-                Ok((slices, start.elapsed()))
+                let days = load_service_days(od, &dates)?;
+                Ok((days, start.elapsed()))
             })
         };
         let mut loading = groups.first().map(load);
         let mut writing = VecDeque::new();
         for (g, group) in groups.iter().enumerate() {
-            let start = Instant::now();
-            let routes = route(&group.tt, &group.complexes, config.max_rides);
-            let routed = start.elapsed();
-            let (slices, loaded) = join(loading.take().expect("loading this group"))?;
+            let (days, loaded) = join(loading.take().expect("loading this group"))?;
             loading = groups.get(g + 1).map(load);
+            let start = Instant::now();
+            let tt = &group.tt;
+            let loads: Vec<TripLoads> = days.iter().map(|_| TripLoads::new(tt)).collect();
+            let rows: Vec<&[OdRow]> = days.iter().map(Vec::as_slice).collect();
+            let (assigned, texts) = assign_days(tt, &group.complexes, &rows, &config, &loads);
             let dates = dates(group);
+            let timings = Timings {
+                loaded,
+                assigned: start.elapsed(),
+                dates: dates.len(),
+            };
             eprintln!(
-                "routed timetable {} of {} in {routed:.1?}, for {}",
+                "assigned timetable {} of {} in {:.1?}, for {}",
                 g + 1,
                 groups.len(),
+                timings.assigned,
                 dates
                     .iter()
                     .map(Date::to_string)
@@ -306,13 +311,10 @@ pub fn assign_dates(
             );
             let first = &jobs[group.jobs[0]];
             let path_texts = path_texts_out(&first.out, first.date);
-            // Written with the dates' paths, as they split.
-            let routes = Arc::new(routes);
             while writing.len() >= WRITERS {
                 join(writing.pop_front().expect("WRITERS > 0"))?;
             }
             writing.push_back({
-                let routes = Arc::clone(&routes);
                 let path_texts = path_texts.clone();
                 let metadata = vec![
                     ("feed".to_string(), first.version.path.display().to_string()),
@@ -328,22 +330,15 @@ pub fn assign_dates(
                 ];
                 scope.spawn(move || -> Result<()> {
                     let start = Instant::now();
-                    write_path_texts(&path_texts, &routes, metadata, zstd_level)?;
+                    write_path_texts(&path_texts, &texts, metadata, zstd_level)?;
                     eprintln!("wrote {} in {:.1?}", path_texts.display(), start.elapsed());
                     Ok(())
                 })
             });
-            for (&i, rows) in group.jobs.iter().zip(&slices) {
+            for (((&i, rows), paths), loads) in
+                group.jobs.iter().zip(&days).zip(assigned).zip(loads)
+            {
                 let job = &jobs[i];
-                let start = Instant::now();
-                let loads = TripLoads::new(&group.tt);
-                let (paths, unassigned) = split(&routes, &group.complexes, rows, &config, &loads);
-                let timings = Timings {
-                    loaded,
-                    routed,
-                    dates: dates.len(),
-                    split: start.elapsed(),
-                };
                 let metadata = vec![
                     ("feed".to_string(), job.version.path.display().to_string()),
                     ("date".to_string(), job.date.to_string()),
@@ -354,7 +349,7 @@ pub fn assign_dates(
                     no_stops,
                     unreachable,
                     no_departure,
-                } = unassigned;
+                } = paths.unassigned;
                 summaries[i] = Some(AssignSummary {
                     riders_in: report::riders(rows.iter()),
                     riders_assigned: report::assigned(&paths),
@@ -363,18 +358,11 @@ pub fn assign_dates(
                     unassigned_no_departure: no_departure,
                     paths: paths.len(),
                     path_texts: path_texts.clone(),
-                    report: report::assignment(
-                        rows,
-                        &paths,
-                        &unassigned,
-                        config.max_rides,
-                        &timings,
-                    ),
+                    report: report::assignment(rows, &paths, config.max_rides, &timings),
                 });
                 while writing.len() >= WRITERS {
                     join(writing.pop_front().expect("WRITERS > 0"))?;
                 }
-                let tt = &group.tt;
                 let ids = &job_trip_ids[i];
                 let trips = trips_out(&job.out, job.date);
                 let trips_metadata = metadata.clone();
@@ -385,6 +373,7 @@ pub fn assign_dates(
                 writing.push_back(scope.spawn(move || -> Result<()> {
                     let start = Instant::now();
                     write_paths(&job.out, &paths, job.date, metadata, zstd_level)?;
+                    drop(paths);
                     eprintln!("wrote {} in {:.1?}", job.out.display(), start.elapsed());
                     let start = Instant::now();
                     write_trips(&trips, tt, ids, &loads, trips_metadata, zstd_level)?;
