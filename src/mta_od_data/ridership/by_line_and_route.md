@@ -112,13 +112,14 @@ Produced by `mta-od-data ridership --by line --by route --markdown-out src/mta_o
 | Eastern Pkwy local | 4 | 8,064 | 11,074 | 5:00 AM | 1,882 |
 | Eastern Pkwy local | 5 | 177 | 253 | 5:00 AM | 162 |
 | Far Rockaway branch | A | 16,535 | 34,093 | 7:00 AM | 1,570 |
-| Flushing | 7 | 489,580 | 563,104 | 5:00 PM | 54,208 |
-| Flushing | 7L | 400,542 | 460,827 | 5:00 PM | 36,427 |
-| Flushing | 7X | 92,104 | 105,865 | 5:00 PM | 17,780 |
-| Flushing express | 7 | 35,270 | 40,510 | 5:00 PM | 5,894 |
-| Flushing express | 7X | 35,270 | 40,510 | 5:00 PM | 5,894 |
-| Flushing local | 7 | 220,720 | 246,096 | 4:00 PM | 16,279 |
-| Flushing local | 7L | 220,720 | 246,096 | 4:00 PM | 16,279 |
+| Flushing | 7 | 498,454 | 573,820 | 5:00 PM | 48,649 |
+| Flushing | 7L | 406,275 | 468,266 | 5:00 PM | 33,047 |
+| Flushing | 7X | 96,481 | 110,767 | 5:00 PM | 15,602 |
+| Flushing express | 7 | 41,287 | 46,639 | 5:00 PM | 7,089 |
+| Flushing express | 7X | 41,287 | 46,639 | 5:00 PM | 7,089 |
+| Flushing local | 7 | 250,726 | 281,315 | 5:00 PM | 20,848 |
+| Flushing local | 7L | 232,300 | 260,417 | 4:00 PM | 17,238 |
+| Flushing local | 7X | 19,201 | 21,780 | 5:00 PM | 4,822 |
 | Franklin Av Shuttle | FS | 13,210 | 17,611 | 8:00 AM | 1,166 |
 | Fulton St | A | 172,739 | 242,671 | 5:00 PM | 16,172 |
 | Fulton St | C | 88,981 | 116,381 | 5:00 PM | 7,995 |
@@ -142,7 +143,9 @@ Produced by `mta-od-data ridership --by line --by route --markdown-out src/mta_o
 | Jamaica local | J | 66,840 | 90,589 | 4:00 PM | 5,168 |
 | Jamaica local | M | 49,115 | 65,183 | 8:00 AM | 5,006 |
 | Jamaica local | Z | 4,248 | 5,838 | 8:00 AM | 1,523 |
-| Jerome Av | 4 | 156,185 | 222,315 | 4:00 PM | 12,796 |
+| Jerome Av | 4 | 156,193 | 222,328 | 4:00 PM | 12,796 |
+| Jerome Av express | 4 | 386 | 570 | 10:00 AM | 141 |
+| Jerome Av local | 4 | 156,185 | 222,315 | 4:00 PM | 12,796 |
 | Lefferts branch | A | 16,087 | 24,484 | 7:00 AM | 1,668 |
 | Lenox Av | 2 | 96,552 | 142,106 | 8:00 AM | 8,345 |
 | Lenox Av | 3 | 32,734 | 48,206 | 8:00 AM | 2,995 |
@@ -237,10 +240,10 @@ Produced by `mta-od-data ridership --by line --by route --markdown-out src/mta_o
 | West End | W | 69 | 88 | 10:00 AM | 43 |
 | West End | R | 33 | 42 | 9:00 AM | 33 |
 | White Plains Rd | 2 | 99,103 | 151,568 | 7:00 AM | 8,831 |
-| White Plains Rd | 5 | 77,404 | 112,564 | 7:00 AM | 8,942 |
-| White Plains Rd express | 5 | 20,596 | 30,611 | 7:00 AM | 4,609 |
-| White Plains Rd local | 2 | 74,742 | 113,042 | 7:00 AM | 6,405 |
-| White Plains Rd local | 5 | 32,976 | 47,077 | 3:00 PM | 4,543 |
+| White Plains Rd | 5 | 77,408 | 112,569 | 7:00 AM | 8,942 |
+| White Plains Rd express | 5 | 20,600 | 30,617 | 7:00 AM | 4,609 |
+| White Plains Rd local | 2 | 84,398 | 129,013 | 7:00 AM | 7,665 |
+| White Plains Rd local | 5 | 37,970 | 55,301 | 3:00 PM | 4,543 |
 
 </details>
 
