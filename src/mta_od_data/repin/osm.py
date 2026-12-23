@@ -1,6 +1,7 @@
 """`repin osm`: Geofabrik publishes a New York extract of the 1st of each month,
 so look in its listing for one newer than the pinned one,
 and if there is, fetch it, check it against Geofabrik's md5,
+upload it to the `osm-extract` release,
 and repin `platforms.py` to it by name and sha256.
 
 Only the listing is read to find it;
@@ -17,7 +18,13 @@ from urllib.request import urlopen
 from typer import Typer
 
 from mta_od_data import ROOT
-from mta_od_data.platforms import DEFAULT_EXTRACT, EXTRACT, EXTRACT_URL
+from mta_od_data.platforms import (
+    DEFAULT_EXTRACT,
+    EXTRACT,
+    EXTRACT_RELEASE,
+    EXTRACT_URL,
+)
+from mta_od_data.repin.release import upload_new
 from mta_od_data.retry import is_transient, retrieve, with_retries
 
 app = Typer()
@@ -93,7 +100,7 @@ def repin(
     data: Path = DEFAULT_EXTRACT.parent,
 ) -> bool:
     """Whether Geofabrik has a newer monthly extract than `pinned`;
-    if it has, it's fetched into `data` and `pin_file` is repinned to it."""
+    if it has, it's fetched into `data`, uploaded, and `pin_file` is repinned to it."""
     newest = newest_monthly(fetch_text(LISTING), pinned)
     if newest is None:
         print(f"{pinned} is the newest monthly extract in {LISTING}")
@@ -102,6 +109,8 @@ def repin(
     print(f"{newest} is newer than the pinned {pinned}")
     expected_md5 = listed_md5(fetch_text(f"{url}.md5"), newest)
     digest = fetch_checked(url, data / newest, expected_md5)
+    # Before it's pinned, so a pin is never moved to an asset that isn't there.
+    upload_new(EXTRACT_RELEASE, data / newest)
     pin_file.write_text(repinned(pin_file.read_text(), newest, digest))
     print(f"repinned {pin_file} to {newest}, sha256 {digest}")
     return True
@@ -110,6 +119,7 @@ def repin(
 @app.command("osm")
 def repin_osm() -> None:
     """Look in Geofabrik's listing for a New York extract of the 1st of a month
-    newer than the pinned one, and if there is, fetch it to `data/osm/`
-    and repin `platforms.py` to it."""
+    newer than the pinned one, and if there is, fetch it to `data/osm/`,
+    upload it to the `osm-extract` release, and repin `platforms.py` to it.
+    Needs `gh` signed in with permission to upload to the release."""
     repin()

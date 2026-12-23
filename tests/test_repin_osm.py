@@ -82,12 +82,14 @@ NEWER = "new-york-261201.osm.pbf"
 
 
 class Geofabrik:
-    """Geofabrik serving `pages` and `extract`, recording the URLs fetched."""
+    """Geofabrik serving `pages` and `extract`, recording the URLs fetched,
+    and what's uploaded, by its release and name."""
 
     def __init__(
         self, monkeypatch: pytest.MonkeyPatch, pages: dict[str, str], extract: bytes
     ) -> None:
         self.fetched: list[str] = []
+        self.uploaded: list[tuple[str, str, bytes]] = []
 
         def fetch_text(url: str) -> str:
             self.fetched.append(url)
@@ -98,7 +100,12 @@ class Geofabrik:
             path.write_bytes(extract)
 
         monkeypatch.setattr(repin_osm, "fetch_text", fetch_text)
+
+        def upload_new(release: str, asset: Path) -> None:
+            self.uploaded.append((release, asset.name, asset.read_bytes()))
+
         monkeypatch.setattr(repin_osm, "retrieve", retrieve)
+        monkeypatch.setattr(repin_osm, "upload_new", upload_new)
 
 
 @pytest.fixture
@@ -115,6 +122,7 @@ def test_up_to_date_reads_only_the_listing(
     before = pin_file.read_text()
     assert not repin(pin_file, PINNED, tmp_path / "osm")
     assert geofabrik.fetched == [BASE]
+    assert geofabrik.uploaded == []
     assert pin_file.read_text() == before
     assert not (tmp_path / "osm").exists()
 
@@ -131,6 +139,7 @@ def test_newer_fetched_and_repinned(
     assert repin(pin_file, PINNED, tmp_path / "osm")
     assert geofabrik.fetched == [BASE, f"{BASE}{NEWER}.md5", f"{BASE}{NEWER}"]
     assert (tmp_path / "osm" / NEWER).read_bytes() == extract
+    assert geofabrik.uploaded == [(platforms.EXTRACT_RELEASE, NEWER, extract)]
     assert pin_file.read_text() == (
         f'EXTRACT = "{NEWER}"\nEXTRACT_SHA256 = "{sha256(extract).hexdigest()}"\n'
     )
@@ -143,9 +152,10 @@ def test_md5_mismatch_refused(
         BASE: listing(PINNED, NEWER),
         f"{BASE}{NEWER}.md5": f"{md5(b'other').hexdigest()}  {NEWER}\n",
     }
-    Geofabrik(monkeypatch, pages, b"extract")
+    geofabrik = Geofabrik(monkeypatch, pages, b"extract")
     before = pin_file.read_text()
     with pytest.raises(SystemExit, match="not Geofabrik's"):
         repin(pin_file, PINNED, tmp_path / "osm")
+    assert geofabrik.uploaded == []
     assert pin_file.read_text() == before
     assert not (tmp_path / "osm" / NEWER).exists()

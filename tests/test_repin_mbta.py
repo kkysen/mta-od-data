@@ -8,6 +8,7 @@ import pytest
 
 from mta_od_data import mbta
 from mta_od_data.repin import mbta as repin_mbta
+from mta_od_data.repin import release
 from mta_od_data.repin.mbta import PIN_FILE, asset_name, repin, repinned
 
 PINNED = hashlib.sha256(b"pinned").hexdigest()
@@ -53,7 +54,7 @@ class Upstream:
             return ""
 
         monkeypatch.setattr(repin_mbta, "fetch_from_mbta", fetch)
-        monkeypatch.setattr(repin_mbta, "gh", gh)
+        monkeypatch.setattr(release, "gh", gh)
 
 
 @pytest.fixture
