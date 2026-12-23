@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="1828" viewBox="0 0 884 1828" role="img" aria-label="Each route&#x27;s peak load point, each way">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Each route&#x27;s peak load point, each way</text>
+<text x="16.0" y="51.0">Average weekday with fare evaders, 2026-10-15 to 2026-10-21</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Riders per hour</text>
+<rect class="s1" x="153.0" y="64" width="12" height="12" rx="2"/>
+<text x="171.0" y="74.0">Guideline capacity</text>
+<line class="grid" x1="342.2" x2="342.2" y1="84" y2="1788"/>
+<text x="342.2" y="1804.0" text-anchor="middle">0</text>
+<line class="grid" x1="462.2" x2="462.2" y1="84" y2="1788"/>
+<text x="462.2" y="1804.0" text-anchor="middle">10,000</text>
+<line class="grid" x1="582.2" x2="582.2" y1="84" y2="1788"/>
+<text x="582.2" y="1804.0" text-anchor="middle">20,000</text>
+<line class="grid" x1="702.2" x2="702.2" y1="84" y2="1788"/>
+<text x="702.2" y="1804.0" text-anchor="middle">30,000</text>
+<line class="grid" x1="822.2" x2="822.2" y1="84" y2="1788"/>
+<text x="822.2" y="1804.0" text-anchor="middle">40,000</text>
+<text x="29.2" y="109.0" class="label" text-anchor="end">L</text>
+<text x="37.2" y="109.0" class="label" text-anchor="start">1 Av to 3 Av</text>
+<path class="s0" d="M342.2,92.0h224.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-224.0z"><title>L 1 Av to 3 Av, Riders per hour: 18,996</title></path>
+<text x="574.2" y="102.0">18,996</text>
+<path class="s1" d="M342.2,106.0h288.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-288.3z"><title>L 1 Av to 3 Av, Guideline capacity: 24,360</title></path>
+<text x="638.5" y="116.0">24,360</text>
+<text x="29.2" y="143.0" class="label" text-anchor="end">F</text>
+<text x="37.2" y="143.0" class="label" text-anchor="start">Court Sq-23 St to Lexington Av/53 St</text>
+<path class="s0" d="M342.2,126.0h213.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.0z"><title>F Court Sq-23 St to Lexington Av/53 St, Riders per hour: 18,084</title></path>
+<text x="563.2" y="136.0">18,084</text>
+<path class="s1" d="M342.2,140.0h257.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-257.0z"><title>F Court Sq-23 St to Lexington Av/53 St, Guideline capacity: 21,750</title></path>
+<text x="607.2" y="150.0">21,750</text>
+<text x="29.2" y="177.0" class="label" text-anchor="end">L</text>
+<text x="37.2" y="177.0" class="label" text-anchor="start">3 Av to 1 Av</text>
+<path class="s0" d="M342.2,160.0h210.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-210.4z"><title>L 3 Av to 1 Av, Riders per hour: 17,867</title></path>
+<text x="560.6" y="170.0">17,867</text>
+<path class="s1" d="M342.2,174.0h246.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.6z"><title>L 3 Av to 1 Av, Guideline capacity: 20,880</title></path>
+<text x="596.8" y="184.0">20,880</text>
+<text x="29.2" y="211.0" class="label" text-anchor="end">7</text>
+<text x="37.2" y="211.0" class="label" text-anchor="start">Queensboro Plaza to 33 St-Rawson St</text>
+<path class="s0" d="M342.2,194.0h177.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-177.5z"><title>7 Queensboro Plaza to 33 St-Rawson St, Riders per hour: 15,127</title></path>
+<text x="527.7" y="204.0">15,127</text>
+<path class="s1" d="M342.2,208.0h359.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-359.0z"><title>7 Queensboro Plaza to 33 St-Rawson St, Guideline capacity: 30,250</title></path>
+<text x="709.2" y="218.0">30,250</text>
+<text x="29.2" y="245.0" class="label" text-anchor="end">E</text>
+<text x="37.2" y="245.0" class="label" text-anchor="start">Jackson Hts-Roosevelt Av to Queens Plaza</text>
+<path class="s0" d="M342.2,228.0h175.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.0z"><title>E Jackson Hts-Roosevelt Av to Queens Plaza, Riders per hour: 14,919</title></path>
+<text x="525.2" y="238.0">14,919</text>
+<path class="s1" d="M342.2,242.0h257.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-257.0z"><title>E Jackson Hts-Roosevelt Av to Queens Plaza, Guideline capacity: 21,750</title></path>
+<text x="607.2" y="252.0">21,750</text>
+<text x="29.2" y="279.0" class="label" text-anchor="end">7</text>
+<text x="37.2" y="279.0" class="label" text-anchor="start">40 St-Lowery St to 33 St-Rawson St</text>
+<path class="s0" d="M342.2,262.0h161.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-161.1z"><title>7 40 St-Lowery St to 33 St-Rawson St, Riders per hour: 13,759</title></path>
+<text x="511.3" y="272.0">13,759</text>
+<path class="s1" d="M342.2,276.0h388.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-388.0z"><title>7 40 St-Lowery St to 33 St-Rawson St, Guideline capacity: 32,670</title></path>
+<text x="738.2" y="286.0">32,670</text>
+<text x="29.2" y="313.0" class="label" text-anchor="end">F</text>
+<text x="37.2" y="313.0" class="label" text-anchor="start">Lexington Av/53 St to Court Sq-23 St</text>
+<path class="s0" d="M342.2,296.0h148.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-148.9z"><title>F Lexington Av/53 St to Court Sq-23 St, Riders per hour: 12,738</title></path>
+<text x="499.1" y="306.0">12,738</text>
+<path class="s1" d="M342.2,310.0h257.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-257.0z"><title>F Lexington Av/53 St to Court Sq-23 St, Guideline capacity: 21,750</title></path>
+<text x="607.2" y="320.0">21,750</text>
+<text x="29.2" y="347.0" class="label" text-anchor="end">A</text>
+<text x="37.2" y="347.0" class="label" text-anchor="start">Nostrand Av to Hoyt-Schermerhorn Sts</text>
+<path class="s0" d="M342.2,330.0h144.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.6z"><title>A Nostrand Av to Hoyt-Schermerhorn Sts, Riders per hour: 12,387</title></path>
+<text x="494.8" y="340.0">12,387</text>
+<path class="s1" d="M342.2,344.0h274.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.4z"><title>A Nostrand Av to Hoyt-Schermerhorn Sts, Guideline capacity: 23,200</title></path>
+<text x="624.6" y="354.0">23,200</text>
+<text x="29.2" y="381.0" class="label" text-anchor="end">A</text>
+<text x="37.2" y="381.0" class="label" text-anchor="start">Jay St-MetroTech to Hoyt-Schermerhorn Sts</text>
+<path class="s0" d="M342.2,364.0h144.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.6z"><title>A Jay St-MetroTech to Hoyt-Schermerhorn Sts, Riders per hour: 12,380</title></path>
+<text x="494.8" y="374.0">12,380</text>
+<path class="s1" d="M342.2,378.0h257.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-257.0z"><title>A Jay St-MetroTech to Hoyt-Schermerhorn Sts, Guideline capacity: 21,750</title></path>
+<text x="607.2" y="388.0">21,750</text>
+<text x="29.2" y="415.0" class="label" text-anchor="end">E</text>
+<text x="37.2" y="415.0" class="label" text-anchor="start">Lexington Av/53 St to Court Sq-23 St</text>
+<path class="s0" d="M342.2,398.0h143.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.1z"><title>E Lexington Av/53 St to Court Sq-23 St, Riders per hour: 12,255</title></path>
+<text x="493.3" y="408.0">12,255</text>
+<path class="s1" d="M342.2,412.0h257.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-257.0z"><title>E Lexington Av/53 St to Court Sq-23 St, Guideline capacity: 21,750</title></path>
+<text x="607.2" y="422.0">21,750</text>
+<text x="29.2" y="449.0" class="label" text-anchor="end">6</text>
+<text x="37.2" y="449.0" class="label" text-anchor="start">51 St to Grand Central-42 St</text>
+<path class="s0" d="M342.2,432.0h131.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-131.1z"><title>6 51 St to Grand Central-42 St, Riders per hour: 11,257</title></path>
+<text x="481.3" y="442.0">11,257</text>
+<path class="s1" d="M342.2,446.0h246.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.8z"><title>6 51 St to Grand Central-42 St, Guideline capacity: 20,900</title></path>
+<text x="597.0" y="456.0">20,900</text>
+<text x="29.2" y="483.0" class="label" text-anchor="end">5</text>
+<text x="37.2" y="483.0" class="label" text-anchor="start">14 St-Union Sq to Grand Central-42 St</text>
+<path class="s0" d="M342.2,466.0h115.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-115.7z"><title>5 14 St-Union Sq to Grand Central-42 St, Riders per hour: 9,978</title></path>
+<text x="465.9" y="476.0">9,978</text>
+<path class="s1" d="M342.2,480.0h162.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-162.8z"><title>5 14 St-Union Sq to Grand Central-42 St, Guideline capacity: 13,900</title></path>
+<text x="513.0" y="490.0">13,900</text>
+<text x="29.2" y="517.0" class="label" text-anchor="end">5</text>
+<text x="37.2" y="517.0" class="label" text-anchor="start">Grand Central-42 St to 14 St-Union Sq</text>
+<path class="s0" d="M342.2,500.0h109.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.2z"><title>5 Grand Central-42 St to 14 St-Union Sq, Riders per hour: 9,432</title></path>
+<text x="459.4" y="510.0">9,432</text>
+<path class="s1" d="M342.2,514.0h147.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.2z"><title>5 Grand Central-42 St to 14 St-Union Sq, Guideline capacity: 12,600</title></path>
+<text x="497.4" y="524.0">12,600</text>
+<text x="29.2" y="551.0" class="label" text-anchor="end">6</text>
+<text x="37.2" y="551.0" class="label" text-anchor="start">Grand Central-42 St to 51 St</text>
+<path class="s0" d="M342.2,534.0h106.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.4z"><title>6 Grand Central-42 St to 51 St, Riders per hour: 9,204</title></path>
+<text x="456.6" y="544.0">9,204</text>
+<path class="s1" d="M342.2,548.0h246.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.8z"><title>6 Grand Central-42 St to 51 St, Guideline capacity: 20,900</title></path>
+<text x="597.0" y="558.0">20,900</text>
+<text x="29.2" y="585.0" class="label" text-anchor="end">4</text>
+<text x="37.2" y="585.0" class="label" text-anchor="start">14 St-Union Sq to Grand Central-42 St</text>
+<path class="s0" d="M342.2,568.0h106.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.4z"><title>4 14 St-Union Sq to Grand Central-42 St, Riders per hour: 9,199</title></path>
+<text x="456.6" y="578.0">9,199</text>
+<path class="s1" d="M342.2,582.0h147.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.2z"><title>4 14 St-Union Sq to Grand Central-42 St, Guideline capacity: 12,600</title></path>
+<text x="497.4" y="592.0">12,600</text>
+<text x="29.2" y="619.0" class="label" text-anchor="end">2</text>
+<text x="37.2" y="619.0" class="label" text-anchor="start">96 St to 72 St</text>
+<path class="s0" d="M342.2,602.0h105.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-105.1z"><title>2 96 St to 72 St, Riders per hour: 9,089</title></path>
+<text x="455.3" y="612.0">9,089</text>
+<path class="s1" d="M342.2,616.0h147.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.2z"><title>2 96 St to 72 St, Guideline capacity: 12,600</title></path>
+<text x="497.4" y="626.0">12,600</text>
+<text x="29.2" y="653.0" class="label" text-anchor="end">1</text>
+<text x="37.2" y="653.0" class="label" text-anchor="start">103 St to 96 St</text>
+<path class="s0" d="M342.2,636.0h104.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.9z"><title>1 103 St to 96 St, Riders per hour: 9,074</title></path>
+<text x="455.1" y="646.0">9,074</text>
+<path class="s1" d="M342.2,650.0h220.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-220.4z"><title>1 103 St to 96 St, Guideline capacity: 18,700</title></path>
+<text x="570.6" y="660.0">18,700</text>
+<text x="29.2" y="687.0" class="label" text-anchor="end">Q</text>
+<text x="37.2" y="687.0" class="label" text-anchor="start">72 St to Lexington Av/63 St</text>
+<path class="s0" d="M342.2,670.0h103.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-103.2z"><title>Q 72 St to Lexington Av/63 St, Riders per hour: 8,935</title></path>
+<text x="453.4" y="680.0">8,935</text>
+<path class="s1" d="M342.2,684.0h144.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.8z"><title>Q 72 St to Lexington Av/63 St, Guideline capacity: 12,400</title></path>
+<text x="495.0" y="694.0">12,400</text>
+<text x="29.2" y="721.0" class="label" text-anchor="end">1</text>
+<text x="37.2" y="721.0" class="label" text-anchor="start">96 St to 103 St</text>
+<path class="s0" d="M342.2,704.0h102.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.8z"><title>1 96 St to 103 St, Riders per hour: 8,903</title></path>
+<text x="453.0" y="714.0">8,903</text>
+<path class="s1" d="M342.2,718.0h194.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-194.0z"><title>1 96 St to 103 St, Guideline capacity: 16,500</title></path>
+<text x="544.2" y="728.0">16,500</text>
+<text x="29.2" y="755.0" class="label" text-anchor="end">4</text>
+<text x="37.2" y="755.0" class="label" text-anchor="start">Grand Central-42 St to 14 St-Union Sq</text>
+<path class="s0" d="M342.2,738.0h99.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.9z"><title>4 Grand Central-42 St to 14 St-Union Sq, Riders per hour: 8,656</title></path>
+<text x="450.1" y="748.0">8,656</text>
+<path class="s1" d="M342.2,752.0h116.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.0z"><title>4 Grand Central-42 St to 14 St-Union Sq, Guideline capacity: 10,000</title></path>
+<text x="466.2" y="762.0">10,000</text>
+<text x="29.2" y="789.0" class="label" text-anchor="end">Q</text>
+<text x="37.2" y="789.0" class="label" text-anchor="start">DeKalb Av to Canal St</text>
+<path class="s0" d="M342.2,772.0h96.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.4z"><title>Q DeKalb Av to Canal St, Riders per hour: 8,369</title></path>
+<text x="446.6" y="782.0">8,369</text>
+<path class="s1" d="M342.2,786.0h144.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.8z"><title>Q DeKalb Av to Canal St, Guideline capacity: 12,400</title></path>
+<text x="495.0" y="796.0">12,400</text>
+<text x="29.2" y="823.0" class="label" text-anchor="end">3</text>
+<text x="37.2" y="823.0" class="label" text-anchor="start">14 St to 34 St-Penn Station</text>
+<path class="s0" d="M342.2,806.0h90.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.9z"><title>3 14 St to 34 St-Penn Station, Riders per hour: 7,908</title></path>
+<text x="441.1" y="816.0">7,908</text>
+<path class="s1" d="M342.2,820.0h131.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-131.6z"><title>3 14 St to 34 St-Penn Station, Guideline capacity: 11,300</title></path>
+<text x="481.8" y="830.0">11,300</text>
+<text x="29.2" y="857.0" class="label" text-anchor="end">B</text>
+<text x="37.2" y="857.0" class="label" text-anchor="start">7 Av to Atlantic Av</text>
+<path class="s0" d="M342.2,840.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>B 7 Av to Atlantic Av, Riders per hour: 7,797</title></path>
+<text x="439.8" y="850.0">7,797</text>
+<path class="s1" d="M342.2,854.0h146.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.0z"><title>B 7 Av to Atlantic Av, Guideline capacity: 12,500</title></path>
+<text x="496.2" y="864.0">12,500</text>
+<text x="29.2" y="891.0" class="label" text-anchor="end">B</text>
+<text x="37.2" y="891.0" class="label" text-anchor="start">34 St-Herald Sq to W 4 St-Wash Sq</text>
+<path class="s0" d="M342.2,874.0h89.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.5z"><title>B 34 St-Herald Sq to W 4 St-Wash Sq, Riders per hour: 7,795</title></path>
+<text x="439.7" y="884.0">7,795</text>
+<path class="s1" d="M342.2,888.0h126.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.2z"><title>B 34 St-Herald Sq to W 4 St-Wash Sq, Guideline capacity: 10,850</title></path>
+<text x="476.4" y="898.0">10,850</text>
+<text x="29.2" y="925.0" class="label" text-anchor="end">2</text>
+<text x="37.2" y="925.0" class="label" text-anchor="start">34 St-Penn Station to Times Sq-42 St</text>
+<path class="s0" d="M342.2,908.0h89.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.4z"><title>2 34 St-Penn Station to Times Sq-42 St, Riders per hour: 7,786</title></path>
+<text x="439.6" y="918.0">7,786</text>
+<path class="s1" d="M342.2,922.0h116.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.0z"><title>2 34 St-Penn Station to Times Sq-42 St, Guideline capacity: 10,000</title></path>
+<text x="466.2" y="932.0">10,000</text>
+<text x="29.2" y="959.0" class="label" text-anchor="end">N</text>
+<text x="37.2" y="959.0" class="label" text-anchor="start">36 St to Atlantic Av</text>
+<path class="s0" d="M342.2,942.0h86.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.3z"><title>N 36 St to Atlantic Av, Riders per hour: 7,523</title></path>
+<text x="436.5" y="952.0">7,523</text>
+<path class="s1" d="M342.2,956.0h126.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.1z"><title>N 36 St to Atlantic Av, Guideline capacity: 10,840</title></path>
+<text x="476.3" y="966.0">10,840</text>
+<text x="29.2" y="993.0" class="label" text-anchor="end">D</text>
+<text x="37.2" y="993.0" class="label" text-anchor="start">W 4 St-Wash Sq to 34 St-Herald Sq</text>
+<path class="s0" d="M342.2,976.0h76.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-76.8z"><title>D W 4 St-Wash Sq to 34 St-Herald Sq, Riders per hour: 6,735</title></path>
+<text x="427.0" y="986.0">6,735</text>
+<path class="s1" d="M342.2,990.0h144.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.8z"><title>D W 4 St-Wash Sq to 34 St-Herald Sq, Guideline capacity: 12,400</title></path>
+<text x="495.0" y="1000.0">12,400</text>
+<text x="29.2" y="1027.0" class="label" text-anchor="end">R</text>
+<text x="37.2" y="1027.0" class="label" text-anchor="start">Atlantic Av to DeKalb Av</text>
+<path class="s0" d="M342.2,1010.0h76.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-76.3z"><title>R Atlantic Av to DeKalb Av, Riders per hour: 6,692</title></path>
+<text x="426.5" y="1020.0">6,692</text>
+<path class="s1" d="M342.2,1024.0h146.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.0z"><title>R Atlantic Av to DeKalb Av, Guideline capacity: 12,500</title></path>
+<text x="496.2" y="1034.0">12,500</text>
+<text x="29.2" y="1061.0" class="label" text-anchor="end">N</text>
+<text x="37.2" y="1061.0" class="label" text-anchor="start">Canal St to Atlantic Av</text>
+<path class="s0" d="M342.2,1044.0h73.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-73.3z"><title>N Canal St to Atlantic Av, Riders per hour: 6,445</title></path>
+<text x="423.5" y="1054.0">6,445</text>
+<path class="s1" d="M342.2,1058.0h126.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.1z"><title>N Canal St to Atlantic Av, Guideline capacity: 10,840</title></path>
+<text x="476.3" y="1068.0">10,840</text>
+<text x="29.2" y="1095.0" class="label" text-anchor="end">D</text>
+<text x="37.2" y="1095.0" class="label" text-anchor="start">34 St-Herald Sq to W 4 St-Wash Sq</text>
+<path class="s0" d="M342.2,1078.0h73.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-73.3z"><title>D 34 St-Herald Sq to W 4 St-Wash Sq, Riders per hour: 6,438</title></path>
+<text x="423.5" y="1088.0">6,438</text>
+<path class="s1" d="M342.2,1092.0h144.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.8z"><title>D 34 St-Herald Sq to W 4 St-Wash Sq, Guideline capacity: 12,400</title></path>
+<text x="495.0" y="1102.0">12,400</text>
+<text x="29.2" y="1129.0" class="label" text-anchor="end">3</text>
+<text x="37.2" y="1129.0" class="label" text-anchor="start">72 St to Times Sq-42 St</text>
+<path class="s0" d="M342.2,1112.0h73.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-73.2z"><title>3 72 St to Times Sq-42 St, Riders per hour: 6,431</title></path>
+<text x="423.4" y="1122.0">6,431</text>
+<path class="s1" d="M342.2,1126.0h116.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.0z"><title>3 72 St to Times Sq-42 St, Guideline capacity: 10,000</title></path>
+<text x="466.2" y="1136.0">10,000</text>
+<text x="29.2" y="1163.0" class="label" text-anchor="end">W</text>
+<text x="37.2" y="1163.0" class="label" text-anchor="start">Queensboro Plaza to Lexington Av/59 St</text>
+<path class="s0" d="M342.2,1146.0h65.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-65.8z"><title>W Queensboro Plaza to Lexington Av/59 St, Riders per hour: 5,820</title></path>
+<text x="416.0" y="1156.0">5,820</text>
+<path class="s1" d="M342.2,1160.0h107.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.4z"><title>W Queensboro Plaza to Lexington Av/59 St, Guideline capacity: 9,280</title></path>
+<text x="457.6" y="1170.0">9,280</text>
+<text x="29.2" y="1197.0" class="label" text-anchor="end">M</text>
+<text x="37.2" y="1197.0" class="label" text-anchor="start">Delancey St-Essex St to Broadway-Lafayette St</text>
+<path class="s0" d="M342.2,1180.0h62.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.1z"><title>M Delancey St-Essex St to Broadway-Lafayette St, Riders per hour: 5,507</title></path>
+<text x="412.3" y="1190.0">5,507</text>
+<path class="s1" d="M342.2,1194.0h100.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.2z"><title>M Delancey St-Essex St to Broadway-Lafayette St, Guideline capacity: 8,680</title></path>
+<text x="450.4" y="1204.0">8,680</text>
+<text x="29.2" y="1231.0" class="label" text-anchor="end">W</text>
+<text x="37.2" y="1231.0" class="label" text-anchor="start">Lexington Av/59 St to Queensboro Plaza</text>
+<path class="s0" d="M342.2,1214.0h61.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.6z"><title>W Lexington Av/59 St to Queensboro Plaza, Riders per hour: 5,469</title></path>
+<text x="411.8" y="1224.0">5,469</text>
+<path class="s1" d="M342.2,1228.0h92.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-92.0z"><title>W Lexington Av/59 St to Queensboro Plaza, Guideline capacity: 8,000</title></path>
+<text x="442.2" y="1238.0">8,000</text>
+<text x="29.2" y="1265.0" class="label" text-anchor="end">R</text>
+<text x="37.2" y="1265.0" class="label" text-anchor="start">Atlantic Av to Union St</text>
+<path class="s0" d="M342.2,1248.0h61.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.3z"><title>R Atlantic Av to Union St, Riders per hour: 5,440</title></path>
+<text x="411.5" y="1258.0">5,440</text>
+<path class="s1" d="M342.2,1262.0h146.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.0z"><title>R Atlantic Av to Union St, Guideline capacity: 12,500</title></path>
+<text x="496.2" y="1272.0">12,500</text>
+<text x="29.2" y="1299.0" class="label" text-anchor="end">M</text>
+<text x="37.2" y="1299.0" class="label" text-anchor="start">Roosevelt Island to Lexington Av/63 St</text>
+<path class="s0" d="M342.2,1282.0h58.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.1z"><title>M Roosevelt Island to Lexington Av/63 St, Riders per hour: 5,175</title></path>
+<text x="408.3" y="1292.0">5,175</text>
+<path class="s1" d="M342.2,1296.0h100.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.2z"><title>M Roosevelt Island to Lexington Av/63 St, Guideline capacity: 8,680</title></path>
+<text x="450.4" y="1306.0">8,680</text>
+<text x="29.2" y="1333.0" class="label" text-anchor="end">GS</text>
+<text x="37.2" y="1333.0" class="label" text-anchor="start">Grand Central-42 St to Times Sq-42 St</text>
+<path class="s0" d="M342.2,1316.0h52.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-52.7z"><title>GS Grand Central-42 St to Times Sq-42 St, Riders per hour: 4,723</title></path>
+<text x="402.9" y="1326.0">4,723</text>
+<path class="s1" d="M342.2,1330.0h146.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.5z"><title>GS Grand Central-42 St to Times Sq-42 St, Guideline capacity: 12,540</title></path>
+<text x="496.7" y="1340.0">12,540</text>
+<text x="29.2" y="1367.0" class="label" text-anchor="end">C</text>
+<text x="37.2" y="1367.0" class="label" text-anchor="start">Hoyt-Schermerhorn Sts to Jay St-MetroTech</text>
+<path class="s0" d="M342.2,1350.0h47.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.1z"><title>C Hoyt-Schermerhorn Sts to Jay St-MetroTech, Riders per hour: 4,258</title></path>
+<text x="397.3" y="1360.0">4,258</text>
+<path class="s1" d="M342.2,1364.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>C Hoyt-Schermerhorn Sts to Jay St-MetroTech, Guideline capacity: 3,485</title></path>
+<text x="388.0" y="1374.0">3,485</text>
+<text x="29.2" y="1401.0" class="label" text-anchor="end">G</text>
+<text x="37.2" y="1401.0" class="label" text-anchor="start">21 St to Greenpoint Av</text>
+<path class="s0" d="M342.2,1384.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>G 21 St to Greenpoint Av, Riders per hour: 4,204</title></path>
+<text x="396.6" y="1394.0">4,204</text>
+<path class="s1" d="M342.2,1398.0h51.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.2z"><title>G 21 St to Greenpoint Av, Guideline capacity: 4,600</title></path>
+<text x="401.4" y="1408.0">4,600</text>
+<text x="29.2" y="1435.0" class="label" text-anchor="end">C</text>
+<text x="37.2" y="1435.0" class="label" text-anchor="start">Jay St-MetroTech to Hoyt-Schermerhorn Sts</text>
+<path class="s0" d="M342.2,1418.0h46.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.2z"><title>C Jay St-MetroTech to Hoyt-Schermerhorn Sts, Riders per hour: 4,186</title></path>
+<text x="396.4" y="1428.0">4,186</text>
+<path class="s1" d="M342.2,1432.0h83.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.4z"><title>C Jay St-MetroTech to Hoyt-Schermerhorn Sts, Guideline capacity: 7,287</title></path>
+<text x="433.6" y="1442.0">7,287</text>
+<text x="29.2" y="1469.0" class="label" text-anchor="end">G</text>
+<text x="37.2" y="1469.0" class="label" text-anchor="start">Clinton-Washington Avs to Classon Av</text>
+<path class="s0" d="M342.2,1452.0h42.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-42.8z"><title>G Clinton-Washington Avs to Classon Av, Riders per hour: 3,901</title></path>
+<text x="393.0" y="1462.0">3,901</text>
+<path class="s1" d="M342.2,1466.0h51.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.2z"><title>G Clinton-Washington Avs to Classon Av, Guideline capacity: 4,600</title></path>
+<text x="401.4" y="1476.0">4,600</text>
+<text x="29.2" y="1503.0" class="label" text-anchor="end">J</text>
+<text x="37.2" y="1503.0" class="label" text-anchor="start">Myrtle Av to Marcy Av</text>
+<path class="s0" d="M342.2,1486.0h36.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.7z"><title>J Myrtle Av to Marcy Av, Riders per hour: 3,394</title></path>
+<text x="386.9" y="1496.0">3,394</text>
+<path class="s1" d="M342.2,1500.0h84.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.3z"><title>J Myrtle Av to Marcy Av, Guideline capacity: 7,360</title></path>
+<text x="434.5" y="1510.0">7,360</text>
+<text x="29.2" y="1537.0" class="label" text-anchor="end">J</text>
+<text x="37.2" y="1537.0" class="label" text-anchor="start">Delancey St-Essex St to Marcy Av</text>
+<path class="s0" d="M342.2,1520.0h36.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.6z"><title>J Delancey St-Essex St to Marcy Av, Riders per hour: 3,382</title></path>
+<text x="386.8" y="1530.0">3,382</text>
+<path class="s1" d="M342.2,1534.0h84.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.3z"><title>J Delancey St-Essex St to Marcy Av, Guideline capacity: 7,360</title></path>
+<text x="434.5" y="1544.0">7,360</text>
+<text x="29.2" y="1571.0" class="label" text-anchor="end">GS</text>
+<text x="37.2" y="1571.0" class="label" text-anchor="start">Times Sq-42 St to Grand Central-42 St</text>
+<path class="s0" d="M342.2,1554.0h32.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-32.8z"><title>GS Times Sq-42 St to Grand Central-42 St, Riders per hour: 3,067</title></path>
+<text x="383.0" y="1564.0">3,067</text>
+<path class="s1" d="M342.2,1568.0h146.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.5z"><title>GS Times Sq-42 St to Grand Central-42 St, Guideline capacity: 12,540</title></path>
+<text x="496.7" y="1578.0">12,540</text>
+<text x="29.2" y="1605.0" class="label" text-anchor="end">Z</text>
+<text x="37.2" y="1605.0" class="label" text-anchor="start">Marcy Av to Delancey St-Essex St</text>
+<path class="s0" d="M342.2,1588.0h26.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-26.2z"><title>Z Marcy Av to Delancey St-Essex St, Riders per hour: 2,513</title></path>
+<text x="376.4" y="1598.0">2,513</text>
+<path class="s1" d="M342.2,1602.0h62.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.2z"><title>Z Marcy Av to Delancey St-Essex St, Guideline capacity: 5,520</title></path>
+<text x="412.4" y="1612.0">5,520</text>
+<text x="29.2" y="1639.0" class="label" text-anchor="end">Z</text>
+<text x="37.2" y="1639.0" class="label" text-anchor="start">Broadway Junction to Alabama Av</text>
+<path class="s0" d="M342.2,1622.0h20.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-20.7z"><title>Z Broadway Junction to Alabama Av, Riders per hour: 2,062</title></path>
+<text x="370.9" y="1632.0">2,062</text>
+<path class="s1" d="M342.2,1636.0h62.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.2z"><title>Z Broadway Junction to Alabama Av, Guideline capacity: 5,520</title></path>
+<text x="412.4" y="1646.0">5,520</text>
+<text x="29.2" y="1673.0" class="label" text-anchor="end">FS</text>
+<text x="37.2" y="1673.0" class="label" text-anchor="start">Park Pl to Botanic Garden</text>
+<path class="s0" d="M342.2,1656.0h2.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-2.4z"><title>FS Park Pl to Botanic Garden, Riders per hour: 537</title></path>
+<text x="352.6" y="1666.0">537</text>
+<path class="s1" d="M342.2,1670.0h16.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.2z"><title>FS Park Pl to Botanic Garden, Guideline capacity: 1,680</title></path>
+<text x="366.4" y="1680.0">1,680</text>
+<text x="29.2" y="1707.0" class="label" text-anchor="end">FS</text>
+<text x="37.2" y="1707.0" class="label" text-anchor="start">Botanic Garden to Park Pl</text>
+<path class="s0" d="M342.2,1690.0h2.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-2.0z"><title>FS Botanic Garden to Park Pl, Riders per hour: 499</title></path>
+<text x="352.2" y="1700.0">499</text>
+<path class="s1" d="M342.2,1704.0h16.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.2z"><title>FS Botanic Garden to Park Pl, Guideline capacity: 1,680</title></path>
+<text x="366.4" y="1714.0">1,680</text>
+<text x="29.2" y="1741.0" class="label" text-anchor="end">H</text>
+<text x="37.2" y="1741.0" class="label" text-anchor="start">Broad Channel to Beach 90 St</text>
+<path class="s0" d="M342.2,1724.0h0.0a1.8480000000000003,1.8480000000000003 0 0 1 1.8480000000000003,1.8480000000000003v8.3a1.8480000000000003,1.8480000000000003 0 0 1 -1.8480000000000003,1.8480000000000003h-0.0z"><title>H Broad Channel to Beach 90 St, Riders per hour: 154</title></path>
+<text x="348.0" y="1734.0">154</text>
+<path class="s1" d="M342.2,1738.0h23.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-23.6z"><title>H Broad Channel to Beach 90 St, Guideline capacity: 2,300</title></path>
+<text x="373.8" y="1748.0">2,300</text>
+<text x="29.2" y="1775.0" class="label" text-anchor="end">H</text>
+<text x="37.2" y="1775.0" class="label" text-anchor="start">Beach 90 St to Broad Channel</text>
+<path class="s0" d="M342.2,1758.0h0.0a1.8000000000000003,1.8000000000000003 0 0 1 1.8000000000000003,1.8000000000000003v8.4a1.8000000000000003,1.8000000000000003 0 0 1 -1.8000000000000003,1.8000000000000003h-0.0z"><title>H Beach 90 St to Broad Channel, Riders per hour: 150</title></path>
+<text x="348.0" y="1768.0">150</text>
+<path class="s1" d="M342.2,1772.0h9.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.2z"><title>H Beach 90 St to Broad Channel, Guideline capacity: 1,100</title></path>
+<text x="359.4" y="1782.0">1,100</text>
+</svg>

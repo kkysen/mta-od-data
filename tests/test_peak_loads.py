@@ -1,3 +1,4 @@
+from datetime import date
 from itertools import pairwise
 
 import pytest
@@ -14,7 +15,7 @@ from mta_od_data.ridership.peak_loads_compute import (
 
 @pytest.fixture(scope="module")
 def config() -> Config:
-    return load_config()
+    return load_config(on=date(2025, 9, 30))
 
 
 @pytest.fixture(scope="module")
@@ -54,6 +55,20 @@ def test_routes_on_one_schedule_share_its_headway(config: Config) -> None:
     assert config.capacity({"7": 8, "7X": 8}, 8 * 4).guideline == 16 * 11 * 110
     # Noon is off-peak however often they come.
     assert config.capacity({"N": 16}, 12 * 4).guideline == 16 * 8 * 90
+
+
+def test_a_routes_trains_by_how_many_there_are(config: Config) -> None:
+    # The C's 9 trains of 8 R179s and 10 of 10 R211s.
+    c = config.capacity({"C": 19}, 8 * 4)
+    assert c.aw2 == pytest.approx((9 * 8 + 10 * 10) * 145)
+
+
+def test_trains_as_they_were_on_a_date(config: Config) -> None:
+    # The Rockaway Park shuttle's R211s, with fewer seats, came in June 2026.
+    before = config.capacity({"H": 1}, 8 * 4)
+    after = load_config(on=date(2026, 10, 1)).capacity({"H": 1}, 8 * 4)
+    assert before.aw2 == after.aw2
+    assert after.aw3 > before.aw3
 
 
 def test_express_and_local_trains_are_on_their_own_tracks(tracks: Tracks) -> None:

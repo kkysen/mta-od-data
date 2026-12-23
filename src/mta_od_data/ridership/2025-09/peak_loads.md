@@ -29,8 +29,8 @@ A track's trains are every route's that go over it.
   about 1.5 square feet a standing rider.
   Every car here is on the newer basis, so they compare,
   but by the R142's, the A Division's % of AW3 would be a fifth less.
-- Each route's trains are as in NYCT's November 2025 car assignments
-  (`peak_loads.json5`). A car holds:
+- Each route's trains are as in NYCT's November 2025 car assignments,
+  with what's changed by these dates (`peak_loads.json5`). A car holds:
 
 | Car | Seats | AW2 | AW3 |
 | --- | ---: | ---: | ---: |
@@ -83,8 +83,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | W | Lexington Av/59 St | Queensboro Plaza | 5:15 PM to 6:15 PM | W | 7.0 | 4,406 | 55% | 8,000 | 45% | 9,800 | 35% | 12,684 |
 | M | Court Sq-23 St | Lexington Av/53 St | 8:15 AM to 9:15 AM | M | 9.0 | 4,892 | 56% | 8,680 | 47% | 10,440 | 35% | 14,148 |
 | M | Delancey St-Essex St | Broadway-Lafayette St | 8:15 AM to 9:15 AM | M | 9.0 | 4,476 | 52% | 8,680 | 43% | 10,440 | 32% | 14,148 |
-| C | High St | Fulton St | 8:15 AM to 9:15 AM | C | 7.0 | 4,874 | 67% | 7,245 | 53% | 9,135 | 39% | 12,590 |
-| C | High St | Jay St-MetroTech | 4:45 PM to 5:45 PM | C | 7.0 | 3,757 | 52% | 7,245 | 41% | 9,135 | 30% | 12,590 |
+| C | High St | Fulton St | 8:15 AM to 9:15 AM | C | 7.0 | 4,874 | 67% | 7,287 | 53% | 9,188 | 38% | 12,673 |
+| C | High St | Jay St-MetroTech | 4:45 PM to 5:45 PM | C | 7.0 | 3,757 | 52% | 7,287 | 41% | 9,188 | 30% | 12,673 |
 | GS | Grand Central-42 St | Times Sq-42 St | 5:00 PM to 6:00 PM | GS | 18.0 | 4,186 | 35% | 11,880 | 35% | 11,880 | 27% | 15,660 |
 | GS | Times Sq-42 St | Grand Central-42 St | 8:45 AM to 9:45 AM | GS | 19.0 | 2,725 | 22% | 12,540 | 22% | 12,540 | 16% | 16,530 |
 | G | 21 St | Greenpoint Av | 5:30 PM to 6:30 PM | G | 8.0 | 3,769 | 82% | 4,600 | 65% | 5,800 | 47% | 8,100 |
@@ -114,10 +114,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Queens Blvd express | Jackson Hts-Roosevelt Av | Forest Hills-71 Av | 5:15 PM to 6:15 PM | E, F | 30.0 | 13,985 | 32% | 43,500 | 32% | 43,500 | 24% | 58,950 |
 | Flushing: 61 St-Woodside to 34 St-Hudson Yards | 46 St-Bliss St | 40 St-Lowery St | 7:30 AM to 8:30 AM | 7X, 7 | 29.0 | 15,510 | 44% | 35,090 | 44% | 35,090 | 34% | 46,255 |
 | Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | 5:15 PM to 6:15 PM | 7, 7X | 26.0 | 12,948 | 41% | 31,460 | 41% | 31,460 | 31% | 41,470 |
-| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Hoyt-Schermerhorn Sts | Jay St-MetroTech | 8:00 AM to 9:00 AM | A, C | 23.0 | 15,258 | 50% | 30,445 | 47% | 32,335 | 34% | 44,990 |
-| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Jay St-MetroTech | Hoyt-Schermerhorn Sts | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,546 | 47% | 28,995 | 44% | 30,885 | 32% | 42,964 |
-| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 28,995 | 49% | 30,885 | 35% | 42,964 |
-| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 28,995 | 43% | 30,885 | 31% | 42,964 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Hoyt-Schermerhorn Sts | Jay St-MetroTech | 8:00 AM to 9:00 AM | A, C | 23.0 | 15,258 | 50% | 30,487 | 47% | 32,388 | 34% | 45,073 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Jay St-MetroTech | Hoyt-Schermerhorn Sts | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,546 | 47% | 29,037 | 44% | 30,938 | 31% | 43,048 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 29,037 | 43% | 30,938 | 31% | 43,048 |
 | Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | 8:00 AM to 9:00 AM | N, Q | 20.0 | 14,786 | 60% | 24,800 | 53% | 28,000 | 41% | 36,240 |
 | Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | 5:15 PM to 6:15 PM | N, Q | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
 | Broadway-7 Av express | 72 St | Times Sq-42 St | 8:15 AM to 9:15 AM | 2, 3 | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
@@ -164,8 +164,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Eastern Pkwy express | Atlantic Av | Franklin Av-Medgar Evers College | 5:15 PM to 6:15 PM | 4, 5 | 23.0 | 6,991 | 29% | 23,900 | 28% | 25,300 | 21% | 33,350 |
 | 6 Av: Broadway-Lafayette St to Grand St | Grand St | Broadway-Lafayette St | 8:00 AM to 9:00 AM | B, D | 19.0 | 9,403 | 40% | 23,340 | 35% | 27,100 | 26% | 36,558 |
 | 6 Av: Broadway-Lafayette St to Grand St | Broadway-Lafayette St | Grand St | 5:00 PM to 6:00 PM | B, D | 18.0 | 9,387 | 43% | 21,690 | 37% | 25,650 | 27% | 34,533 |
-| 8 Av local | 42 St-PABT | 50 St | 5:00 PM to 6:00 PM | E, C | 21.0 | 9,265 | 33% | 27,960 | 31% | 29,580 | 23% | 40,266 |
-| 8 Av local | 50 St | 42 St-PABT | 5:15 PM to 6:15 PM | E, C | 17.0 | 8,164 | 38% | 21,375 | 34% | 23,925 | 25% | 32,572 |
+| 8 Av local | 42 St-PABT | 50 St | 5:00 PM to 6:00 PM | E, C | 21.0 | 9,265 | 33% | 27,996 | 31% | 29,626 | 23% | 40,338 |
+| 8 Av local | 50 St | 42 St-PABT | 5:15 PM to 6:15 PM | E, C | 17.0 | 8,164 | 38% | 21,405 | 34% | 23,963 | 25% | 32,632 |
 | 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 57 St | 47-50 Sts-Rockefeller Ctr | 8:30 AM to 9:30 AM | F | 13.0 | 9,204 | 51% | 18,050 | 49% | 18,850 | 36% | 25,545 |
 | 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 57 St | 5:00 PM to 6:00 PM | F | 15.0 | 9,119 | 42% | 21,750 | 42% | 21,750 | 31% | 29,475 |
 | Jamaica: Marcy Av to Delancey St-Essex St | Marcy Av | Delancey St-Essex St | 8:00 AM to 9:00 AM | M, J, Z | 20.0 | 9,095 | 45% | 20,160 | 39% | 23,200 | 29% | 31,440 |
@@ -250,8 +250,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | 42 St Shuttle | Times Sq-42 St | Grand Central-42 St | 8:45 AM to 9:45 AM | GS | 19.0 | 2,725 | 22% | 12,540 | 22% | 12,540 | 16% | 16,530 |
 | Jamaica: 121 St to Broadway Junction | Van Siclen Av | Alabama Av | 7:15 AM to 8:15 AM | J, Z | 10.0 | 4,151 | 42% | 10,000 | 36% | 11,600 | 26% | 15,720 |
 | Jamaica: 121 St to Broadway Junction | Broadway Junction | Alabama Av | 5:15 PM to 6:15 PM | J, Z | 12.0 | 3,711 | 29% | 12,960 | 27% | 13,920 | 20% | 18,864 |
-| Fulton St local | Lafayette Av | Hoyt-Schermerhorn Sts | 8:45 AM to 9:45 AM | C | 7.0 | 4,073 | 56% | 7,245 | 45% | 9,135 | 32% | 12,590 |
-| Fulton St local | Hoyt-Schermerhorn Sts | Lafayette Av | 5:00 PM to 6:00 PM | C | 7.0 | 2,972 | 41% | 7,245 | 33% | 9,135 | 24% | 12,590 |
+| Fulton St local | Lafayette Av | Hoyt-Schermerhorn Sts | 8:45 AM to 9:45 AM | C | 7.0 | 4,073 | 56% | 7,287 | 44% | 9,188 | 32% | 12,673 |
+| Fulton St local | Hoyt-Schermerhorn Sts | Lafayette Av | 5:00 PM to 6:00 PM | C | 7.0 | 2,972 | 41% | 7,287 | 32% | 9,188 | 23% | 12,673 |
 | Pelham local | Brook Av | 3 Av-138 St | 7:45 AM to 8:45 AM | 6 | 9.0 | 3,862 | 44% | 8,800 | 39% | 9,900 | 30% | 13,050 |
 | Pelham local | 3 Av-138 St | Brook Av | 4:15 PM to 5:15 PM | 6 | 8.0 | 3,013 | 40% | 7,600 | 34% | 8,800 | 26% | 11,600 |
 | 4 Av: 59 St to Bay Ridge-95 St | Bay Ridge Av | 59 St | 7:15 AM to 8:15 AM | R | 9.0 | 3,854 | 36% | 10,850 | 30% | 13,050 | 22% | 17,685 |
@@ -308,7 +308,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 53 St | Court Sq-23 St | Lexington Av/53 St | 8:00 AM to 9:00 AM | E, M | 23.0 | 19,217 | 67% | 28,580 | 63% | 30,740 | 46% | 41,658 |
 | Canarsie | Bedford Av | 1 Av | 8:00 AM to 9:00 AM | L | 20.0 | 17,276 | 74% | 23,200 | 74% | 23,200 | 55% | 31,440 |
-| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 28,995 | 49% | 30,885 | 35% | 42,964 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
 | Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | 8:00 AM to 9:00 AM | N, Q | 20.0 | 14,786 | 60% | 24,800 | 53% | 28,000 | 41% | 36,240 |
 | Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Grand Central-42 St | 8:15 AM to 9:15 AM | 7, 7X | 26.0 | 13,817 | 44% | 31,460 | 44% | 31,460 | 33% | 41,470 |
 | Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | 8:15 AM to 9:15 AM | R, W, N | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
@@ -325,7 +325,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | 8:15 AM to 9:15 AM | R | 10.0 | 3,675 | 29% | 12,500 | 25% | 14,500 | 19% | 19,650 |
 | Concourse local | 161 St-Yankee Stadium | 155 St | 7:15 AM to 8:15 AM | B | 6.0 | 3,426 | 50% | 6,900 | 39% | 8,700 | 28% | 12,150 |
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Marble Hill-225 St | 215 St | 7:15 AM to 8:15 AM | 1 | 16.0 | 3,076 | 17% | 17,600 | 17% | 17,600 | 13% | 23,200 |
-| **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 334.0 | 181,913 | 44% | 415,850 | 43% | 422,550 | 32% | 564,919 |
+| **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 334.0 | 181,913 | 44% | 415,886 | 43% | 422,596 | 32% | 564,991 |
 
 ## Out of Manhattan
 
@@ -334,7 +334,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | 53 St | Lexington Av/53 St | Court Sq-23 St | 5:15 PM to 6:15 PM | E, M | 22.0 | 17,248 | 61% | 28,190 | 58% | 29,870 | 43% | 40,479 |
 | Canarsie | 1 Av | Bedford Av | 5:15 PM to 6:15 PM | L | 17.0 | 15,462 | 78% | 19,720 | 78% | 19,720 | 58% | 26,724 |
 | Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | 5:15 PM to 6:15 PM | N, Q | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
-| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 28,995 | 43% | 30,885 | 31% | 42,964 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 29,037 | 43% | 30,938 | 31% | 43,048 |
 | 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | Roosevelt Island | 5:15 PM to 6:15 PM | F | 14.0 | 13,236 | 67% | 19,900 | 65% | 20,300 | 48% | 27,510 |
 | Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | 5:15 PM to 6:15 PM | 7, 7X | 26.0 | 12,948 | 41% | 31,460 | 41% | 31,460 | 31% | 41,470 |
 | Lexington Av: 138 St-Grand Concourse to 125 St | 125 St | 138 St-Grand Concourse | 4:45 PM to 5:45 PM | 5, 4 | 23.0 | 11,387 | 48% | 23,900 | 45% | 25,300 | 34% | 33,350 |
@@ -350,7 +350,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | 5:00 PM to 6:00 PM | R | 10.0 | 2,979 | 24% | 12,500 | 21% | 14,500 | 15% | 19,650 |
 | Concourse express | 145 St | 161 St-Yankee Stadium | 4:45 PM to 5:45 PM | D | 8.0 | 2,818 | 30% | 9,280 | 25% | 11,200 | 19% | 14,496 |
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | 5:15 PM to 6:15 PM | 1 | 14.0 | 2,497 | 16% | 15,200 | 16% | 15,400 | 12% | 20,300 |
-| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 314.0 | 164,115 | 42% | 389,680 | 41% | 396,860 | 31% | 530,146 |
+| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 314.0 | 164,115 | 42% | 389,716 | 41% | 396,906 | 31% | 530,218 |
 
 ## Into the core (Manhattan below 60 St)
 
@@ -358,7 +358,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 53 St | Court Sq-23 St | Lexington Av/53 St | 8:00 AM to 9:00 AM | E, M | 23.0 | 19,217 | 67% | 28,580 | 63% | 30,740 | 46% | 41,658 |
 | Canarsie | Bedford Av | 1 Av | 8:00 AM to 9:00 AM | L | 20.0 | 17,276 | 74% | 23,200 | 74% | 23,200 | 55% | 31,440 |
-| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 28,995 | 49% | 30,885 | 35% | 42,964 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | 8:15 AM to 9:15 AM | A, C | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
 | Lexington Av express | 86 St | 59 St | 7:30 AM to 8:30 AM | 4, 5 | 28.0 | 15,034 | 49% | 30,400 | 49% | 30,800 | 37% | 40,600 |
 | Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | 8:00 AM to 9:00 AM | N, Q | 20.0 | 14,786 | 60% | 24,800 | 53% | 28,000 | 41% | 36,240 |
 | Broadway-7 Av express | 72 St | Times Sq-42 St | 8:15 AM to 9:15 AM | 2, 3 | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
@@ -374,9 +374,9 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Eastern Pkwy: Wall St to Borough Hall | Clark St | Wall St | 8:15 AM to 9:15 AM | 2, 3 | 17.0 | 7,920 | 48% | 16,500 | 42% | 18,700 | 32% | 24,650 |
 | 6 Av: Broadway-Lafayette St to Jay St-MetroTech | York St | East Broadway | 8:00 AM to 9:00 AM | F, FX | 12.0 | 7,669 | 47% | 16,200 | 44% | 17,400 | 33% | 23,580 |
 | Broadway-7 Av local | 66 St-Lincoln Center | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | 1 | 17.0 | 6,904 | 37% | 18,700 | 37% | 18,700 | 28% | 24,650 |
-| 8 Av local | 72 St | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | B, C | 14.0 | 5,732 | 37% | 15,410 | 30% | 19,430 | 21% | 26,991 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | B, C | 14.0 | 5,732 | 37% | 15,446 | 29% | 19,476 | 21% | 27,063 |
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | 8:15 AM to 9:15 AM | R | 10.0 | 3,675 | 29% | 12,500 | 25% | 14,500 | 19% | 19,650 |
-| **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 376.0 | 215,750 | 46% | 473,320 | 45% | 476,080 | 34% | 636,552 |
+| **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 376.0 | 215,750 | 46% | 473,405 | 45% | 476,172 | 34% | 636,695 |
 
 ## Out of the core (Manhattan below 60 St)
 
@@ -386,7 +386,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Canarsie | 1 Av | Bedford Av | 5:15 PM to 6:15 PM | L | 17.0 | 15,462 | 78% | 19,720 | 78% | 19,720 | 58% | 26,724 |
 | Lexington Av express | 59 St | 86 St | 5:15 PM to 6:15 PM | 5, 4 | 26.0 | 15,023 | 54% | 27,800 | 53% | 28,600 | 40% | 37,700 |
 | Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | 5:15 PM to 6:15 PM | N, Q | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
-| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 28,995 | 43% | 30,885 | 31% | 42,964 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | 5:00 PM to 6:00 PM | A, C | 22.0 | 13,268 | 46% | 29,037 | 43% | 30,938 | 31% | 43,048 |
 | Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | 5:15 PM to 6:15 PM | 7, 7X | 26.0 | 12,948 | 41% | 31,460 | 41% | 31,460 | 31% | 41,470 |
 | Broadway-7 Av express | Times Sq-42 St | 72 St | 5:15 PM to 6:15 PM | 2, 3 | 20.0 | 11,711 | 58% | 20,100 | 53% | 22,000 | 40% | 29,000 |
 | Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | 5:00 PM to 6:00 PM | R, W, N | 22.0 | 10,736 | 38% | 28,410 | 34% | 31,250 | 26% | 41,241 |
@@ -400,9 +400,9 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | 5:30 PM to 6:30 PM | Q, N | 11.0 | 6,997 | 52% | 13,520 | 45% | 15,400 | 35% | 19,932 |
 | Eastern Pkwy: Wall St to Borough Hall | Wall St | Clark St | 5:15 PM to 6:15 PM | 2, 3 | 18.0 | 6,594 | 37% | 17,600 | 33% | 19,800 | 25% | 26,100 |
 | Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Bowling Green | Borough Hall | 5:30 PM to 6:30 PM | 4, 5 | 20.0 | 6,458 | 32% | 20,100 | 29% | 22,000 | 22% | 29,000 |
-| 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 6,129 | 43% | 14,260 | 34% | 17,980 | 25% | 24,966 |
+| 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 6,129 | 43% | 14,296 | 34% | 18,026 | 24% | 25,038 |
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | 5:00 PM to 6:00 PM | R | 10.0 | 2,979 | 24% | 12,500 | 21% | 14,500 | 15% | 19,650 |
-| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 354.0 | 196,442 | 44% | 446,260 | 44% | 448,940 | 33% | 600,122 |
+| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 354.0 | 196,442 | 44% | 446,345 | 44% | 449,032 | 33% | 600,265 |
 
 ## Into Midtown (34 St to 60 St)
 
@@ -421,15 +421,15 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Lexington Av local | 68 St-Hunter College | 59 St | 8:15 AM to 9:15 AM | 6, 6X | 19.0 | 10,303 | 49% | 20,900 | 49% | 20,900 | 37% | 27,550 |
 | 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | 57 St | 8:15 AM to 9:15 AM | F | 14.0 | 10,161 | 51% | 19,900 | 50% | 20,300 | 37% | 27,510 |
 | 6 Av local | 23 St | 34 St-Herald Sq | 8:30 AM to 9:30 AM | F, M | 20.0 | 8,451 | 37% | 23,030 | 32% | 26,390 | 24% | 35,763 |
-| 8 Av local | 23 St | 34 St-Penn Station | 5:30 PM to 6:30 PM | E, C | 20.0 | 8,243 | 33% | 25,295 | 29% | 27,985 | 22% | 38,134 |
+| 8 Av local | 23 St | 34 St-Penn Station | 5:30 PM to 6:30 PM | E, C | 20.0 | 8,243 | 33% | 25,337 | 29% | 28,038 | 22% | 38,218 |
 | 63 St: Lexington Av/63 St to 57 St-7 Av | Lexington Av/63 St | 57 St-7 Av | 8:15 AM to 9:15 AM | Q, N | 11.0 | 7,993 | 59% | 13,520 | 52% | 15,400 | 40% | 19,932 |
 | Broadway-7 Av local | 66 St-Lincoln Center | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | 1 | 17.0 | 6,904 | 37% | 18,700 | 37% | 18,700 | 28% | 24,650 |
 | Broadway-7 Av local | 28 St | 34 St-Penn Station | 5:15 PM to 6:15 PM | 1 | 15.0 | 6,488 | 39% | 16,500 | 39% | 16,500 | 30% | 21,750 |
 | Lexington Av local | 28 St | 33 St | 5:00 PM to 6:00 PM | 6X, 6 | 19.0 | 6,444 | 31% | 20,900 | 31% | 20,900 | 23% | 27,550 |
-| 8 Av local | 72 St | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | B, C | 14.0 | 5,732 | 37% | 15,410 | 30% | 19,430 | 21% | 26,991 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | 8:15 AM to 9:15 AM | B, C | 14.0 | 5,732 | 37% | 15,446 | 29% | 19,476 | 21% | 27,063 |
 | 8 Av express | 14 St | 34 St-Penn Station | 4:15 PM to 5:15 PM | A | 10.0 | 5,713 | 46% | 12,500 | 39% | 14,500 | 28% | 20,250 |
 | Broadway local | 28 St | 34 St-Herald Sq | 5:00 PM to 6:00 PM | R, W | 16.0 | 5,310 | 28% | 18,850 | 23% | 22,850 | 17% | 30,369 |
-| **All, in its busiest hour** | | | 8:15 AM to 9:15 AM | | 394.0 | 200,601 | 40% | 498,370 | 40% | 499,450 | 30% | 666,477 |
+| **All, in its busiest hour** | | | 8:15 AM to 9:15 AM | | 394.0 | 200,601 | 40% | 498,455 | 40% | 499,542 | 30% | 666,620 |
 
 ## Out of Midtown (34 St to 60 St)
 
@@ -452,8 +452,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Broadway-7 Av local | 59 St-Columbus Circle | 66 St-Lincoln Center | 5:15 PM to 6:15 PM | 1 | 15.0 | 7,972 | 48% | 16,500 | 48% | 16,500 | 37% | 21,750 |
 | Lexington Av local | 59 St | 68 St-Hunter College | 7:45 AM to 8:45 AM | 6 | 17.0 | 7,842 | 42% | 18,700 | 42% | 18,700 | 32% | 24,650 |
 | 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | 5:30 PM to 6:30 PM | Q, N | 11.0 | 6,997 | 52% | 13,520 | 45% | 15,400 | 35% | 19,932 |
-| 8 Av local | 34 St-Penn Station | 23 St | 8:00 AM to 9:00 AM | E, C | 21.0 | 6,684 | 25% | 27,145 | 23% | 29,435 | 17% | 40,100 |
+| 8 Av local | 34 St-Penn Station | 23 St | 8:00 AM to 9:00 AM | E, C | 21.0 | 6,684 | 25% | 27,187 | 23% | 29,488 | 17% | 40,183 |
 | Broadway-7 Av local | 34 St-Penn Station | 28 St | 8:15 AM to 9:15 AM | 1 | 18.0 | 6,475 | 33% | 19,800 | 33% | 19,800 | 25% | 26,100 |
-| 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 6,129 | 43% | 14,260 | 34% | 17,980 | 25% | 24,966 |
+| 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 6,129 | 43% | 14,296 | 34% | 18,026 | 24% | 25,038 |
 | Broadway local | 34 St-Herald Sq | 28 St | 8:15 AM to 9:15 AM | R, W | 17.0 | 4,981 | 24% | 20,500 | 20% | 24,300 | 15% | 32,334 |
-| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 369.0 | 201,140 | 43% | 466,845 | 43% | 468,605 | 32% | 625,220 |
+| **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 369.0 | 201,140 | 43% | 466,921 | 43% | 468,689 | 32% | 625,352 |

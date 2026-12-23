@@ -163,8 +163,8 @@ A track's trains are every route's that go over it.
   about 1.5 square feet a standing rider.
   Every car here is on the newer basis, so they compare,
   but by the R142's, the A Division's %% of AW3 would be a fifth less.
-- Each route's trains are as in NYCT's November 2025 car assignments
-  (`peak_loads.json5`). A car holds:
+- Each route's trains are as in NYCT's November 2025 car assignments,
+  with what's changed by these dates (`peak_loads.json5`). A car holds:
 
 %s
 """
@@ -199,7 +199,7 @@ def peak_loads(
         # Trains past midnight on the last date are on the next.
         evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
     days = load_trip_stops(manifest, evasion).days
-    config = load_config()
+    config = load_config(on=end)
     got = loads(train_rows(days), Tracks(lines, config), config, days)
     layout = Layout(load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES))
     sections = tables(got, layout)
