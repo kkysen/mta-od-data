@@ -20,105 +20,103 @@ text {
 <text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
 <line class="grid" x1="37.2" x2="37.2" y1="60" y2="684"/>
 <text x="37.2" y="700.0" text-anchor="middle">0</text>
-<line class="grid" x1="204.1" x2="204.1" y1="60" y2="684"/>
-<text x="204.1" y="700.0" text-anchor="middle">50</text>
-<line class="grid" x1="371.1" x2="371.1" y1="60" y2="684"/>
-<text x="371.1" y="700.0" text-anchor="middle">100</text>
-<line class="grid" x1="538.1" x2="538.1" y1="60" y2="684"/>
-<text x="538.1" y="700.0" text-anchor="middle">150</text>
+<line class="grid" x1="259.8" x2="259.8" y1="60" y2="684"/>
+<text x="259.8" y="700.0" text-anchor="middle">50</text>
+<line class="grid" x1="482.4" x2="482.4" y1="60" y2="684"/>
+<text x="482.4" y="700.0" text-anchor="middle">100</text>
 <line class="grid" x1="705.0" x2="705.0" y1="60" y2="684"/>
-<text x="705.0" y="700.0" text-anchor="middle">200</text>
+<text x="705.0" y="700.0" text-anchor="middle">150</text>
 <text x="29.2" y="78.0" class="label" text-anchor="end">GS</text>
-<path class="s0" d="M37.2,68.0h547.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-547.6z"><title>GS, Sep 2025: 165.2</title></path>
-<text x="592.8" y="78.0">165.2</text>
+<path class="s0" d="M37.2,68.0h631.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-631.3z"><title>GS, Sep 2025: 142.7</title></path>
+<text x="676.5" y="78.0">142.7</text>
 <text x="29.2" y="98.0" class="label" text-anchor="end">7X</text>
-<path class="s0" d="M37.2,88.0h201.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-201.0z"><title>7X, Sep 2025: 61.4</title></path>
-<text x="246.2" y="98.0">61.4</text>
+<path class="s0" d="M37.2,88.0h279.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-279.1z"><title>7X, Sep 2025: 63.6</title></path>
+<text x="324.3" y="98.0">63.6</text>
 <text x="29.2" y="118.0" class="label" text-anchor="end">6X</text>
-<path class="s0" d="M37.2,108.0h176.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-176.3z"><title>6X, Sep 2025: 54.0</title></path>
-<text x="221.5" y="118.0">54.0</text>
-<text x="29.2" y="138.0" class="label" text-anchor="end">W</text>
-<path class="s0" d="M37.2,128.0h168.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-168.3z"><title>W, Sep 2025: 51.6</title></path>
-<text x="213.5" y="138.0">51.6</text>
-<text x="29.2" y="158.0" class="label" text-anchor="end">7</text>
-<path class="s0" d="M37.2,148.0h167.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.3z"><title>7, Sep 2025: 51.3</title></path>
-<text x="212.5" y="158.0">51.3</text>
-<text x="29.2" y="178.0" class="label" text-anchor="end">7L</text>
-<path class="s0" d="M37.2,168.0h162.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-162.3z"><title>7L, Sep 2025: 49.8</title></path>
-<text x="207.5" y="178.0">49.8</text>
+<path class="s0" d="M37.2,108.0h236.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-236.9z"><title>6X, Sep 2025: 54.1</title></path>
+<text x="282.1" y="118.0">54.1</text>
+<text x="29.2" y="138.0" class="label" text-anchor="end">7</text>
+<path class="s0" d="M37.2,128.0h233.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-233.3z"><title>7, Sep 2025: 53.3</title></path>
+<text x="278.5" y="138.0">53.3</text>
+<text x="29.2" y="158.0" class="label" text-anchor="end">7L</text>
+<path class="s0" d="M37.2,148.0h226.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-226.6z"><title>7L, Sep 2025: 51.8</title></path>
+<text x="271.8" y="158.0">51.8</text>
+<text x="29.2" y="178.0" class="label" text-anchor="end">W</text>
+<path class="s0" d="M37.2,168.0h221.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.3z"><title>W, Sep 2025: 50.6</title></path>
+<text x="266.5" y="178.0">50.6</text>
 <text x="29.2" y="198.0" class="label" text-anchor="end">1</text>
-<path class="s0" d="M37.2,188.0h160.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-160.3z"><title>1, Sep 2025: 49.2</title></path>
-<text x="205.5" y="198.0">49.2</text>
+<path class="s0" d="M37.2,188.0h215.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.0z"><title>1, Sep 2025: 49.2</title></path>
+<text x="260.2" y="198.0">49.2</text>
 <text x="29.2" y="218.0" class="label" text-anchor="end">6</text>
-<path class="s0" d="M37.2,208.0h148.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-148.9z"><title>6, Sep 2025: 45.8</title></path>
-<text x="194.1" y="218.0">45.8</text>
+<path class="s0" d="M37.2,208.0h200.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-200.3z"><title>6, Sep 2025: 45.9</title></path>
+<text x="245.5" y="218.0">45.9</text>
 <text x="29.2" y="238.0" class="label" text-anchor="end">L</text>
-<path class="s0" d="M37.2,228.0h148.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-148.6z"><title>L, Sep 2025: 45.7</title></path>
-<text x="193.8" y="238.0">45.7</text>
+<path class="s0" d="M37.2,228.0h198.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-198.6z"><title>L, Sep 2025: 45.5</title></path>
+<text x="243.8" y="238.0">45.5</text>
 <text x="29.2" y="258.0" class="label" text-anchor="end">6L</text>
-<path class="s0" d="M37.2,248.0h143.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.6z"><title>6L, Sep 2025: 44.2</title></path>
-<text x="188.8" y="258.0">44.2</text>
+<path class="s0" d="M37.2,248.0h193.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-193.2z"><title>6L, Sep 2025: 44.3</title></path>
+<text x="238.4" y="258.0">44.3</text>
 <text x="29.2" y="278.0" class="label" text-anchor="end">Q</text>
-<path class="s0" d="M37.2,268.0h141.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-141.6z"><title>Q, Sep 2025: 43.6</title></path>
-<text x="186.8" y="278.0">43.6</text>
+<path class="s0" d="M37.2,268.0h189.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.2z"><title>Q, Sep 2025: 43.4</title></path>
+<text x="234.4" y="278.0">43.4</text>
 <text x="29.2" y="298.0" class="label" text-anchor="end">Z</text>
-<path class="s0" d="M37.2,288.0h140.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.6z"><title>Z, Sep 2025: 43.3</title></path>
-<text x="185.8" y="298.0">43.3</text>
+<path class="s0" d="M37.2,288.0h188.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.8z"><title>Z, Sep 2025: 43.3</title></path>
+<text x="234.0" y="298.0">43.3</text>
 <text x="29.2" y="318.0" class="label" text-anchor="end">FX</text>
-<path class="s0" d="M37.2,308.0h134.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-134.6z"><title>FX, Sep 2025: 41.5</title></path>
-<text x="179.8" y="318.0">41.5</text>
-<text x="29.2" y="338.0" class="label" text-anchor="end">E</text>
-<path class="s0" d="M37.2,328.0h134.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-134.2z"><title>E, Sep 2025: 41.4</title></path>
-<text x="179.4" y="338.0">41.4</text>
-<text x="29.2" y="358.0" class="label" text-anchor="end">R</text>
-<path class="s0" d="M37.2,348.0h133.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-133.2z"><title>R, Sep 2025: 41.1</title></path>
-<text x="178.4" y="358.0">41.1</text>
+<path class="s0" d="M37.2,308.0h180.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.3z"><title>FX, Sep 2025: 41.4</title></path>
+<text x="225.5" y="318.0">41.4</text>
+<text x="29.2" y="338.0" class="label" text-anchor="end">R</text>
+<path class="s0" d="M37.2,328.0h179.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-179.0z"><title>R, Sep 2025: 41.1</title></path>
+<text x="224.2" y="338.0">41.1</text>
+<text x="29.2" y="358.0" class="label" text-anchor="end">E</text>
+<path class="s0" d="M37.2,348.0h178.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-178.1z"><title>E, Sep 2025: 40.9</title></path>
+<text x="223.3" y="358.0">40.9</text>
 <text x="29.2" y="378.0" class="label" text-anchor="end">C</text>
-<path class="s0" d="M37.2,368.0h126.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.2z"><title>C, Sep 2025: 39.0</title></path>
-<text x="171.4" y="378.0">39.0</text>
+<path class="s0" d="M37.2,368.0h169.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-169.2z"><title>C, Sep 2025: 38.9</title></path>
+<text x="214.4" y="378.0">38.9</text>
 <text x="29.2" y="398.0" class="label" text-anchor="end">4</text>
-<path class="s0" d="M37.2,388.0h116.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.9z"><title>4, Sep 2025: 36.2</title></path>
-<text x="162.1" y="398.0">36.2</text>
-<text x="29.2" y="418.0" class="label" text-anchor="end">M</text>
-<path class="s0" d="M37.2,408.0h111.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.5z"><title>M, Sep 2025: 34.6</title></path>
-<text x="156.7" y="418.0">34.6</text>
-<text x="29.2" y="438.0" class="label" text-anchor="end">B</text>
-<path class="s0" d="M37.2,428.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>B, Sep 2025: 34.5</title></path>
-<text x="156.4" y="438.0">34.5</text>
+<path class="s0" d="M37.2,388.0h158.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-158.5z"><title>4, Sep 2025: 36.5</title></path>
+<text x="203.7" y="398.0">36.5</text>
+<text x="29.2" y="418.0" class="label" text-anchor="end">B</text>
+<path class="s0" d="M37.2,408.0h149.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-149.6z"><title>B, Sep 2025: 34.5</title></path>
+<text x="194.8" y="418.0">34.5</text>
+<text x="29.2" y="438.0" class="label" text-anchor="end">M</text>
+<path class="s0" d="M37.2,428.0h149.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-149.1z"><title>M, Sep 2025: 34.4</title></path>
+<text x="194.3" y="438.0">34.4</text>
 <text x="29.2" y="458.0" class="label" text-anchor="end">3</text>
-<path class="s0" d="M37.2,448.0h106.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.9z"><title>3, Sep 2025: 33.2</title></path>
-<text x="152.1" y="458.0">33.2</text>
+<path class="s0" d="M37.2,448.0h143.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.8z"><title>3, Sep 2025: 33.2</title></path>
+<text x="189.0" y="458.0">33.2</text>
 <text x="29.2" y="478.0" class="label" text-anchor="end">F</text>
-<path class="s0" d="M37.2,468.0h106.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.5z"><title>F, Sep 2025: 33.1</title></path>
-<text x="151.7" y="478.0">33.1</text>
+<path class="s0" d="M37.2,468.0h142.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-142.9z"><title>F, Sep 2025: 33.0</title></path>
+<text x="188.1" y="478.0">33.0</text>
 <text x="29.2" y="498.0" class="label" text-anchor="end">FL</text>
-<path class="s0" d="M37.2,488.0h106.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.5z"><title>FL, Sep 2025: 33.1</title></path>
-<text x="151.7" y="498.0">33.1</text>
+<path class="s0" d="M37.2,488.0h142.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-142.9z"><title>FL, Sep 2025: 33.0</title></path>
+<text x="188.1" y="498.0">33.0</text>
 <text x="29.2" y="518.0" class="label" text-anchor="end">N</text>
-<path class="s0" d="M37.2,508.0h105.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-105.2z"><title>N, Sep 2025: 32.7</title></path>
-<text x="150.4" y="518.0">32.7</text>
+<path class="s0" d="M37.2,508.0h138.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.9z"><title>N, Sep 2025: 32.1</title></path>
+<text x="184.1" y="518.0">32.1</text>
 <text x="29.2" y="538.0" class="label" text-anchor="end">G</text>
-<path class="s0" d="M37.2,528.0h101.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.8z"><title>G, Sep 2025: 31.7</title></path>
-<text x="147.0" y="538.0">31.7</text>
+<path class="s0" d="M37.2,528.0h137.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.1z"><title>G, Sep 2025: 31.7</title></path>
+<text x="182.3" y="538.0">31.7</text>
 <text x="29.2" y="558.0" class="label" text-anchor="end">5</text>
-<path class="s0" d="M37.2,548.0h96.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.5z"><title>5, Sep 2025: 30.1</title></path>
-<text x="141.7" y="558.0">30.1</text>
+<path class="s0" d="M37.2,548.0h131.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-131.3z"><title>5, Sep 2025: 30.4</title></path>
+<text x="176.5" y="558.0">30.4</text>
 <text x="29.2" y="578.0" class="label" text-anchor="end">A</text>
-<path class="s0" d="M37.2,568.0h91.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.5z"><title>A, Sep 2025: 28.6</title></path>
-<text x="136.7" y="578.0">28.6</text>
+<path class="s0" d="M37.2,568.0h123.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-123.3z"><title>A, Sep 2025: 28.6</title></path>
+<text x="168.5" y="578.0">28.6</text>
 <text x="29.2" y="598.0" class="label" text-anchor="end">2</text>
-<path class="s0" d="M37.2,588.0h90.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.2z"><title>2, Sep 2025: 28.2</title></path>
-<text x="135.4" y="598.0">28.2</text>
+<path class="s0" d="M37.2,588.0h121.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-121.1z"><title>2, Sep 2025: 28.1</title></path>
+<text x="166.3" y="598.0">28.1</text>
 <text x="29.2" y="618.0" class="label" text-anchor="end">FS</text>
-<path class="s0" d="M37.2,608.0h87.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.8z"><title>FS, Sep 2025: 27.5</title></path>
-<text x="133.0" y="618.0">27.5</text>
+<path class="s0" d="M37.2,608.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>FS, Sep 2025: 27.5</title></path>
+<text x="163.6" y="618.0">27.5</text>
 <text x="29.2" y="638.0" class="label" text-anchor="end">J</text>
-<path class="s0" d="M37.2,628.0h85.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-85.5z"><title>J, Sep 2025: 26.8</title></path>
-<text x="130.7" y="638.0">26.8</text>
+<path class="s0" d="M37.2,628.0h115.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-115.3z"><title>J, Sep 2025: 26.8</title></path>
+<text x="160.5" y="638.0">26.8</text>
 <text x="29.2" y="658.0" class="label" text-anchor="end">D</text>
-<path class="s0" d="M37.2,648.0h81.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-81.8z"><title>D, Sep 2025: 25.7</title></path>
-<text x="127.0" y="658.0">25.7</text>
+<path class="s0" d="M37.2,648.0h110.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-110.4z"><title>D, Sep 2025: 25.7</title></path>
+<text x="155.6" y="658.0">25.7</text>
 <text x="29.2" y="678.0" class="label" text-anchor="end">H</text>
-<path class="s0" d="M37.2,668.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>H, Sep 2025: 4.3</title></path>
-<text x="55.6" y="678.0">4.3</text>
+<path class="s0" d="M37.2,668.0h15.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.1z"><title>H, Sep 2025: 4.3</title></path>
+<text x="60.3" y="678.0">4.3</text>
 </svg>

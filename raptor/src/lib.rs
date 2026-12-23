@@ -234,6 +234,7 @@ pub fn assign_dates(
     let passages = passages::load(dir)?;
     let lidar_walks = lidar::load(dir)?;
     let osm_walks = lidar::load_osm(dir)?;
+    let drawn_walks = lidar::load_drawn(dir)?;
     let street_walks = streets.map(|s| s.walk(&config, dir)).transpose()?;
     let start = Instant::now();
     let timetables: Vec<(Timetable, Complexes)> = jobs
@@ -255,6 +256,8 @@ pub fn assign_dates(
             }
             // OSM's indoor ways' walks where it maps any, over OSM transfers' guesses.
             tt.use_walks(&osm_walks, &config.speeds, &config.cars);
+            // Walks read off station drawings over those.
+            tt.use_walks(&drawn_walks, &config.speeds, &config.cars);
             // Pathways, where a feed has them, over either.
             if !job.version.feed.pathways.is_empty() {
                 let gate_penalty = (config.fare_gate_penalty_min * 60.0).round() as Secs;

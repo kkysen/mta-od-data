@@ -256,11 +256,13 @@ Manhattan is the island, without Marble Hill or Roosevelt Island.
 Checked against NYMTC's counts in "Hub Bound Travel Data 2024",
 of one fall day's riders into the core:
 from 8 to 9 AM it has 254,745 on the subway,
-and the report for September 2025 215,597, 85% of them,
-and from 5 to 6 PM out of it, 225,363, and 196,360 from 5:15 PM, 87%.
-By track, each in its own busiest hour, it has 99% of the 4 and 5's from the Upper East Side in the morning,
-97% of the 2 and 3's from the Upper West Side, 93% of the 7's, 92% of the L's,
-86% of those by 53 St, and 80% of the A and C's from Brooklyn.
+and the report for September 2025 215,750, 85% of them,
+and from 5 to 6 PM out of it, 225,363, and 196,442 from 5:15 PM, 87%.
+By track, each in its own busiest hour, it has 100% of the 4 and 5's from the Upper East Side in the morning,
+99% of the 7's, 96% of the 2 and 3's from the Upper West Side, 92% of the L's,
+85% of those by 53 St, and 80% of the A and C's from Brooklyn.
+The farthest off are the 1's, with 72%, the 4 and 5's from Brooklyn, with 76%,
+and 63 St's, with 113%, the F and Q together.
 Some of the shortfall may be from riders entering evenly through their hour,
 which flattens the peak within it.
 

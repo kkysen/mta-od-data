@@ -1,0 +1,56 @@
+// 4 Av-9 St, read off Candy Chan's drawing of its complex (Project Subway NYC),
+// and as a regular rider describes it:
+// fare gates at street level, stairs from there up to a small mezzanine
+// and on up to the F and G, and down to the R by two flights with a small landing.
+// 4 Av has a hall on each side, the west one's stairs down to the R toward Bay Ridge,
+// the east one's to the R toward Manhattan, each with stairs up to both of the F and G's.
+//
+// The halls are where the MTA lists the station houses' entrances.
+// Where the drawing has the R's stairs is within 10 m of the MTA's entrances to it.
+// Heights are from the street, by OSM's levels at the 15.0 ft each the MTA's heights fit,
+// as in `data/station_access.csv`.
+{
+  station: "4 Av-9 St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    church_av: {
+      way: "w422879100",
+      start: "west",
+      ft: 29.9,
+      stairs: { church_av_1: 0.48, church_av_2: 0.58, church_av_3: 0.92 },
+    },
+    manhattan: {
+      way: "w422879097",
+      start: "west",
+      ft: 29.9,
+      stairs: { manhattan_1: 0.49, manhattan_2: 0.6, manhattan_3: 0.93 },
+    },
+    bay_ridge_r: {
+      way: "w513984249",
+      start: "south",
+      ft: -15.0,
+      stairs: { bay_ridge_r_stairs: 0.21 },
+    },
+    manhattan_r: {
+      way: "w513984248",
+      start: "south",
+      ft: -15.0,
+      stairs: { manhattan_r_stairs: 0.25 },
+    },
+  },
+  points: {
+    west_hall: { ft: 0, lat_lon: [40.669999, -73.989347] },
+    east_hall: { ft: 0, lat_lon: [40.6698741, -73.9888912] },
+  },
+  floors: {},
+  climbs: [
+    { between: ["west_hall", "church_av_1"], by: "stairs" },
+    { between: ["west_hall", "church_av_2"], by: "stairs" },
+    { between: ["west_hall", "manhattan_1"], by: "stairs" },
+    { between: ["west_hall", "manhattan_2"], by: "stairs" },
+    { between: ["west_hall", "bay_ridge_r_stairs"], by: "stairs" },
+    { between: ["east_hall", "church_av_3"], by: "stairs" },
+    { between: ["east_hall", "manhattan_3"], by: "stairs" },
+    { between: ["east_hall", "manhattan_r_stairs"], by: "stairs" },
+  ],
+}

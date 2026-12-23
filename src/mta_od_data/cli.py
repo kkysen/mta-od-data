@@ -3,6 +3,7 @@ from typer import Typer
 from mta_od_data import (
     access,
     analyze,
+    drawn_walks,
     gtfs,
     lidar,
     lidar_model,
@@ -35,6 +36,7 @@ app.add_typer(repin.app, name="repin")
 app.add_typer(lidar.app)
 app.add_typer(lidar_model.app)
 app.add_typer(osm_walks.app)
+app.add_typer(drawn_walks.app)
 app.add_typer(scale_od.app)
 app.add_typer(ridership.app)
 app.add_typer(peak_loads.app)

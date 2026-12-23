@@ -80,6 +80,13 @@ pub fn load_osm(dir: &std::path::Path) -> Result<LidarWalks> {
     parse(&read(dir, "osm_walks.csv")?, "osm_walks.csv")
 }
 
+/// `drawn_walks.csv`'s, in `dir` too, read by hand off Candy Chan's station drawings
+/// (`mta-od-data drawn-walks`), in the same form, over OSM's
+/// but under pathways' and LiDAR's, which are surveyed.
+pub fn load_drawn(dir: &std::path::Path) -> Result<LidarWalks> {
+    parse(&read(dir, "drawn_walks.csv")?, "drawn_walks.csv")
+}
+
 fn parse(text: &str, name: &str) -> Result<LidarWalks> {
     let mut walks = LidarWalks::new();
     let mut reader = csv::Reader::from_reader(text.as_bytes());
@@ -291,6 +298,16 @@ mod tests {
         let up_to_down = &walks[&("w513706097".to_owned(), "w513706098".to_owned())];
         assert!(up_to_down[0].metres > 0.0);
         assert!(walks.contains_key(&("w513706084".to_owned(), "w513706097".to_owned())));
+    }
+
+    #[test]
+    fn drawings_walk_from_the_4_5_6_down_to_the_7() {
+        let walks = load_drawn(std::path::Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let down = &walks[&("w907544336".to_owned(), "w903249947".to_owned())];
+        assert!(
+            down.iter()
+                .all(|w| w.stairs_down_m > 0.0 && w.along_m.is_some())
+        );
     }
 
     #[test]
