@@ -181,6 +181,11 @@ SNAPSHOTS = [
         ANALYZE_DIR / "junctions.md",
         month="2026-10",
     ),
+    *routed_snapshots(
+        "peak-loads",
+        ["mta-od-data", "peak-loads"],
+        RIDERSHIP_DIR / "peak_loads.md",
+    ),
     *(
         snapshot
         for by in [

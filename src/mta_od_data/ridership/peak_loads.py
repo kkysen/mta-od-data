@@ -1,0 +1,269 @@
+"""`mta-od-data peak-loads`: each route's and track's peak load point,
+and the loads into and out of Manhattan, its core, and Midtown,
+in riders an hour in one direction, against the trains' capacity
+(`peak_loads_compute.py`)."""
+
+from collections.abc import Callable, Sequence
+from dataclasses import replace
+from datetime import timedelta
+from pathlib import Path
+from typing import Annotated
+
+from typer import Context, Option, Typer
+
+from mta_od_data.analyze.common import Names, load_names
+from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.path_riders import filled, load_fare_evasion, read_manifest
+from mta_od_data.invocation import produced_by
+from mta_od_data.ridership import (
+    DEFAULT_COMPLEXES,
+    DEFAULT_LINES,
+    DEFAULT_STATIONS,
+    clock_time,
+    save_charts,
+    write,
+)
+from mta_od_data.ridership.charts import Chart
+from mta_od_data.ridership.peak_loads_compute import (
+    Load,
+    Peak,
+    PeakLoads,
+    Track,
+    Tracks,
+    load_config,
+    loads,
+    train_rows,
+)
+from mta_od_data.ridership.trips import load_trip_stops
+
+app = Typer()
+
+HEADS = [
+    "From",
+    "To",
+    "Peak Hour",
+    "Routes",
+    "Trains",
+    "Riders per Hour",
+    "% of Guideline",
+    "Guideline",
+    "% of AW2",
+    "AW2",
+    "% of AW3",
+    "AW3",
+]
+RULE = "llrl" + "r" * 8
+
+
+def cells(p: Peak) -> list[str]:
+    start = clock_time(p.quarter * 900)
+    end = clock_time((p.quarter + 4) * 900)
+    capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
+    return [
+        f"{start} to {end}",
+        ", ".join(p.routes),
+        f"{p.trains:.1f}",
+        f"{p.riders:,.0f}",
+        *(x for c in capacities for x in (f"{p.riders / c:.0%}", f"{c:,.0f}")),
+    ]
+
+
+def by_riders(load: Load) -> float:
+    return -load.peak.riders
+
+
+class Layout:
+    """Lays loads out as tables, naming their stops and tracks."""
+
+    def __init__(self, names: Names) -> None:
+        self.names = names
+
+    def stop(self, stops: Sequence[str]) -> str:
+        return " / ".join(dict.fromkeys(self.names.stop.get(s, s) for s in stops))
+
+    def of(self, x: str | Track) -> str:
+        if isinstance(x, str):
+            return x
+        if x.ends is None:
+            return x.line
+        a, b = x.ends
+        return f"{x.line}: {self.stop([a])} to {self.stop([b])}"
+
+    def table(self, head: str, rows: Sequence[Load]) -> list[str]:
+        return [
+            table_row(head, *HEADS),
+            table_rule("l" + RULE),
+            *(
+                table_row(self.of(r.of), self.stop(r.a), self.stop(r.b), *cells(r.peak))
+                for r in rows
+            ),
+        ]
+
+
+def pairs_by_riders(
+    rows: Sequence[Load], of: Callable[[str | Track], str]
+) -> list[Load]:
+    """Each route's or track's directions together, those with the most riders first."""
+    top: dict[str, float] = {}
+    for r in rows:
+        name = of(r.of)
+        top[name] = max(top.get(name, 0.0), r.peak.riders)
+    return sorted(rows, key=lambda r: (-top[of(r.of)], of(r.of), by_riders(r)))
+
+
+def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
+    """Each section's table."""
+    out = {
+        "By route": layout.table("Route", pairs_by_riders(got.routes, layout.of)),
+        "By track": layout.table("Track", pairs_by_riders(got.tracks, layout.of)),
+    }
+    for area in got.areas:
+        way = "Into" if area.entering else "Out of"
+        name = area.name[0].lower() + area.name[1:]
+        name = area.name if not area.name.startswith("The ") else name
+        out[f"{way} {name}"] = [
+            *layout.table("Track", sorted(area.tracks, key=by_riders)),
+            # Every route's, so not naming them.
+            table_row(
+                "**All, in its busiest hour**",
+                "",
+                "",
+                *cells(replace(area.total, routes=())),
+            ),
+        ]
+    return out
+
+
+INTRO = """\
+Riders per hour are in one direction, on every train leaving one stop for the next,
+over the 60 minutes with the most, starting on any quarter hour,
+and the capacities are what those trains hold.
+A route's or track's row in each direction is its peak load point:
+where it has the most riders in an hour.
+A track's trains are every route's that go over it.
+
+- **Guideline** is NYCT's loading guideline,
+  as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
+  and [July 2025's tables](https://www.mta.info/document/179601):
+  at the peak, as many riders as AW2 if a route's trains come every 4 minutes or less,
+  and fewer the less often they come;
+  otherwise about 125%% of the seats.
+  The peak is 7 to 9:30 AM and 4 to 6:30 PM,
+  so an hour mostly outside them, as from 3:15 PM, is against the off-peak guideline.
+- **AW2** is every seat taken and 3 square feet a standing rider,
+  and **AW3**, a crush load, 2 square feet,
+  as NYCT's newest cars' specifications have them, like the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%%20Tech%%20Spec.pdf).
+  AW2 is the most the guideline ever is, as that's its room for a standing rider too,
+  and what the fleet plan's own volume/capacity ratios are of.
+  AW3 is worked out from AW2 and the seats.
+  The older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%%20Contract%%20Specification.pdf)
+  and [R142A](https://web.archive.org/web/20200208062944/https://transitinnovation.org/wp-content/uploads/2019/12/R142A-Contract-Specifications.pdf)
+  specifications mean something else by both:
+  AW2 is as many standing as sitting, 68 or 80 riders a car, and AW3 is 182,
+  about 1.5 square feet a standing rider.
+  Every car here is on the newer basis, so they compare,
+  but by the R142's, the A Division's %% of AW3 would be a fifth less.
+- Each route's trains are as in NYCT's November 2025 car assignments
+  (`peak_loads.json5`). A car holds:
+
+%s
+"""
+
+
+@app.command()
+def peak_loads(
+    ctx: Context,
+    fare_evasion: Annotated[
+        bool,
+        Option(help="Count fare evaders too: riders over 1 less the evasion rate"),
+    ] = True,
+    lines: Annotated[Path, Option(help="The lines' tracks")] = DEFAULT_LINES,
+    month: Annotated[
+        str | None,
+        Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
+    ] = None,
+    markdown_out: Annotated[
+        Path | None, Option(help="Write the report here, not to stdout")
+    ] = None,
+) -> None:
+    """Each route's and track's peak load point, and loads into and out of
+    Manhattan, its core, and Midtown, against guideline, AW2, and AW3 capacity."""
+    # Here, not at the top: `builds` imports `platforms`,
+    # which imports this package.
+    from mta_od_data.builds import report_dates, routed
+
+    start, end = report_dates(month)
+    manifest = routed(start=start, end=end)
+    evasion = None
+    if fare_evasion:
+        # Trains past midnight on the last date are on the next.
+        evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
+    days = load_trip_stops(manifest, evasion).days
+    config = load_config()
+    got = loads(train_rows(days), Tracks(lines, config), config, days)
+    layout = Layout(load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES))
+    sections = tables(got, layout)
+
+    dates = sorted(row["date"] for row in read_manifest(manifest))
+    evaders = " with fare evaders" if fare_evasion else ""
+    subtitle = f"Average weekday{evaders}, {dates[0]} to {dates[-1]}"
+    charts: dict[str, list[tuple[str, str]]] = {}
+    for section, slug, title in [
+        ("By route", "routes", "Each route's peak load point, each way"),
+        ("By track", "tracks", "Each track's peak load point, each way"),
+    ]:
+        charts[section] = save_charts(
+            markdown_out,
+            sections[section],
+            1,
+            subtitle,
+            [
+                Chart(
+                    slug,
+                    title,
+                    ["Riders per Hour", "Guideline"],
+                    ["Riders per hour", "Guideline capacity"],
+                    label=lambda row: [
+                        row.get("Route") or row["Track"],
+                        f"{row['From']} to {row['To']}",
+                    ],
+                    align="rl",
+                )
+            ],
+        )
+    per_car = [
+        table_row("Car", "Seats", "AW2", "AW3"),
+        table_rule("lrrr"),
+    ]
+    for kind, car in config.cars.items():
+        c = car.capacity(None)
+        per_car.append(table_row(kind, f"{car.seats}", f"{c.aw2:.0f}", f"{c.aw3:.0f}"))
+    report = [
+        "# Peak loads",
+        "",
+        f"Average weekday riders{evaders}, over {days} weekdays "
+        f"from {dates[0]} to {dates[-1]} (as `raptor assign-range` routes them).",
+        *(INTRO % "\n".join(per_car)).splitlines(),
+        "",
+        f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
+        f"{got.trips:,.0f} runs between two stops a day are between ones "
+        "no line in `lines.json5` has, on a reroute, so on no track here.",
+        "",
+        f"Produced by `{produced_by(ctx)}`.",
+        *(
+            line
+            for title, table in sections.items()
+            for line in (
+                "",
+                f"## {title}",
+                "",
+                *table,
+                *(
+                    x
+                    for chart, file in charts.get(title, [])
+                    for x in ("", f"![{chart}]({file})")
+                ),
+            )
+        ),
+    ]
+    write("\n".join(report) + "\n", markdown_out)

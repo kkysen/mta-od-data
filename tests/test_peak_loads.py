@@ -1,0 +1,138 @@
+from itertools import pairwise
+
+import pytest
+
+from mta_od_data.ridership import DEFAULT_LINES
+from mta_od_data.ridership.peak_loads_compute import (
+    Config,
+    Tracks,
+    TrainRow,
+    load_config,
+    loads,
+)
+
+
+@pytest.fixture(scope="module")
+def config() -> Config:
+    return load_config()
+
+
+@pytest.fixture(scope="module")
+def tracks(config: Config) -> Tracks:
+    return Tracks(DEFAULT_LINES, config)
+
+
+def over(tracks: Tracks, route: str, a: str, b: str) -> list[tuple[str, str, str]]:
+    return [(s.track.line, s.a, s.b) for s in tracks.segments(route, (a, b))]
+
+
+def test_a_cars_loads(config: Config) -> None:
+    # The fleet plan's guideline loads, which are AW2's 3 square feet a standee,
+    # and AW3's 2.
+    a = config.cars["A Division"].capacity(4)
+    assert (a.guideline, a.aw2, a.aw3) == (110, 110, 40 + 70 * 1.5)
+    # Fewer seats leave more room to stand, but the same guideline.
+    assert config.cars["R211"].capacity(4).aw3 == 30 + 115 * 1.5
+
+
+def test_the_guideline_falls_with_trains_less_often(config: Config) -> None:
+    b = config.cars["R143, R160, or R179"]
+    assert [b.capacity(h).guideline for h in [2, 4, 5, 6, 7.5, 10, 20]] == [
+        *(145, 145, 135, 125, 115, 115, 115)
+    ]
+    assert b.capacity(4.5).guideline == pytest.approx(140)
+    assert b.capacity(None).guideline == 55
+
+
+def test_routes_on_one_schedule_share_its_headway(config: Config) -> None:
+    # 8 AM: 8 of each is a train every 3.75 minutes, not 7.5.
+    both = config.capacity({"N": 8, "W": 8}, 8 * 4)
+    assert both.guideline == both.aw2 == 16 * 8 * 175
+    alone = config.capacity({"N": 8}, 8 * 4)
+    assert alone.guideline == 8 * 8 * 145
+    # Express trains are their route's.
+    assert config.capacity({"7": 8, "7X": 8}, 8 * 4).guideline == 16 * 11 * 110
+    # Noon is off-peak however often they come.
+    assert config.capacity({"N": 16}, 12 * 4).guideline == 16 * 8 * 90
+
+
+def test_express_and_local_trains_are_on_their_own_tracks(tracks: Tracks) -> None:
+    assert over(tracks, "2", "127", "128") == [("Broadway-7 Av express", "127", "128")]
+    assert over(tracks, "1", "127", "128") == [("Broadway-7 Av local", "127", "128")]
+    assert over(tracks, "1", "128", "127") == [("Broadway-7 Av local", "128", "127")]
+
+
+def test_skipping_a_station_goes_over_both_sides_of_it(tracks: Tracks) -> None:
+    assert over(tracks, "J", "J27", "J29") == [
+        ("Jamaica local", "J27", "J28"),
+        ("Jamaica local", "J28", "J29"),
+    ]
+    # And where the station is another line's.
+    assert over(tracks, "4", "621", "415") == [
+        ("Lexington Av", "621", "416"),
+        ("Jerome Av local", "416", "415"),
+    ]
+
+
+def test_tunnels_and_bridges_shared_from_different_stops(tracks: Tracks) -> None:
+    assert tracks.segments("R", ("G21", "R11")) == tracks.segments("N", ("R09", "R11"))
+    assert tracks.segments("N", ("R31", "Q01")) == tracks.segments("Q", ("R30", "Q01"))
+    assert tracks.segments("Q", ("R30", "Q01")) != tracks.segments("B", ("R30", "D22"))
+
+
+def test_a_lines_stretch_is_not_a_track_of_its_own(tracks: Tracks) -> None:
+    (s,) = tracks.segments("F", ("F01", "F02"))
+    assert s.track.line == "Queens Blvd local"
+
+
+def test_stops_two_lines_share_the_ids_of_are_apart(tracks: Tracks) -> None:
+    (e,), (j,) = (tracks.segments(r, ("G05", "G06")) for r in "EJ")
+    assert (e.track.line, j.track.line) == ("Queens Blvd", "Jamaica")
+
+
+def test_every_hop_is_the_same_track_back(tracks: Tracks) -> None:
+    for (a, b), ways in tracks.ways.items():
+        for way, back in zip(ways, tracks.ways[b, a], strict=True):
+            assert [s.back() for s in reversed(way.segments)] == list(back.segments)
+            assert all(x.b == y.a for x, y in pairwise(way.segments))
+
+
+def test_areas_are_inside_each_other(config: Config) -> None:
+    manhattan, core, midtown = config.areas.values()
+    assert midtown < core < manhattan
+
+
+def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
+    tracks: Tracks, config: Config
+) -> None:
+    # The L into Manhattan, 7:30 to 9:15 AM, a train and a load each 15 minutes.
+    riders = [100.0, 900.0, 1000.0, 1000.0, 1100.0, 800.0, 100.0]
+    rows: list[TrainRow] = [
+        ("L", "N", "L08", "L06", 30 + i, r, 5.0) for i, r in enumerate(riders)
+    ]
+    # Fewer farther on, and the other way.
+    rows += [("L", "N", "L06", "L05", q, r / 2, n) for *_, q, r, n in rows]
+    rows += [("L", "S", "L06", "L08", 32, 50.0, 1.0)]
+    got = loads(rows, tracks, config, 1)
+
+    north = next(x for x in got.routes if x.a == ("L08",))
+    assert (north.b, north.peak.quarter) == (("L06",), 31)
+    assert (north.peak.riders, north.peak.trains) == (4000, 20)
+    assert north.peak.capacity.aw2 == 20 * 8 * 145
+    # The same trains' track, and into Manhattan, but not Midtown.
+    assert north.peak in [x.peak for x in got.tracks]
+    into = {x.name: x for x in got.areas if x.entering}
+    assert into["Manhattan"].total == north.peak
+    assert [x.a for x in into["Manhattan"].tracks] == [("L08",)]
+    assert "Midtown (34 St to 60 St)" not in into
+    assert got.off_lines == 0
+
+
+def test_a_hop_on_no_line_is_counted_as_off_them(
+    tracks: Tracks, config: Config
+) -> None:
+    got = loads([("7", "N", "726", "701", 32, 10.0, 2.0)], tracks, config, 1)
+    assert (got.off_lines, got.trips) == (2, 2)
+    # It still leaves Manhattan.
+    out = next(x for x in got.areas if x.name == "Manhattan" and not x.entering)
+    assert [x.peak.riders for x in out.tracks] == [10]

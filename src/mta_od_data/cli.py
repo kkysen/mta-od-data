@@ -16,6 +16,7 @@ from mta_od_data import (
     scale_od,
 )
 from mta_od_data.invocation import InvocationGroup
+from mta_od_data.ridership import peak_loads
 
 fetch_app = Typer(help="Download the data into `data/`.")
 fetch_app.add_typer(prepare.app)
@@ -36,5 +37,6 @@ app.add_typer(lidar_model.app)
 app.add_typer(osm_walks.app)
 app.add_typer(scale_od.app)
 app.add_typer(ridership.app)
+app.add_typer(peak_loads.app)
 app.add_typer(raptor.app, name="raptor")
 app.add_typer(analyze.app, name="analyze")
