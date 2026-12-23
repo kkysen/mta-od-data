@@ -241,14 +241,19 @@ def factors(day: date, c: Counting) -> Factors:
     return on(day, here), on(next_day, after)
 
 
-def load_path_riders(manifest: Path, ways: Sequence[Counting]) -> PathRiders:
+def load_path_riders(
+    manifest: Path,
+    ways: Sequence[Counting],
+    rows: Sequence[dict[str, str]] | None = None,
+) -> PathRiders:
     """Each path's average riders over `manifest`'s dates, each weighted by its `days`,
+    or over only those of `rows`, some of its rows,
     counted in each of `ways`, a column each.
 
     Every ridership measure is a sum of paths' riders,
     so one read of the dates' paths gives any number of measures."""
     dates: list[tuple[Path, Path, int, list[Factors]]] = []
-    for row in read_manifest(manifest):
+    for row in read_manifest(manifest) if rows is None else rows:
         d = date_paths(manifest, row)
         by_way = [factors(d.day, c) for c in ways]
         dates.append((d.paths, d.texts, int(row["days"]), by_way))
