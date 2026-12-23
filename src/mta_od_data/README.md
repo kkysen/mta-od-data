@@ -71,7 +71,7 @@ The Parquet comes out considerably smaller than the extract it's built from
 `data/mta_od_2025.parquet` is too big to commit (351MB for the 2025 extract),
 but small enough to download in seconds, so it lives as an asset on the `od-data` GitHub release.
 Any command reading it downloads it when it's missing,
-in CI too, where `pytest` runs every report, routing included, and skips none.
+in CI too, where the reports are run again, routing included, whenever anything they read changes.
 Anyone (including a fresh clone) can get it without rebuilding from the 27GB CSV:
 
 ```sh

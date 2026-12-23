@@ -272,7 +272,8 @@ The reports that route, `ridership`'s, `free-transfers`', and `wait-times`',
 are checked on each commit for September 2025 alone (`--month 2025-09`),
 from versions of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
-Their full reports are checked only in CI:
+Their full reports are checked only in CI,
+which skips them in a PR if they've passed on the same code and data before:
 after a change to what routes, `uv run pytest -m full` checks them locally, in about 4:00.
 What changes a month's report almost always changes its full one,
 so regenerate both, whichever failed:
