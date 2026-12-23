@@ -42,7 +42,15 @@ from typer import BadParameter
 from mta_od_data._raptor import Version
 from mta_od_data.access import EDGES, build_station_access
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
-from mta_od_data.artifacts import CACHE, cached, cached_value, key, locked, modules
+from mta_od_data.artifacts import (
+    CACHE,
+    cached,
+    cached_value,
+    key,
+    locked,
+    modules,
+    used,
+)
 from mta_od_data.downloads import (
     entrances_csv,
     gtfs_feeds,
@@ -229,7 +237,11 @@ def routed(
                 rmtree(together)
         join_runs(weighed, tmp, run)
 
-    return cached(run, build) / "manifest.csv"
+    manifest = cached(run, build) / "manifest.csv"
+    # Its dates' too, for as long as a run of other dates may want them.
+    for entry in entries:
+        used(entry)
+    return manifest
 
 
 def built_platforms() -> Path:

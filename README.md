@@ -94,6 +94,7 @@ is cached on disk outside the repo, in `~/.cache/mta-od-data/`,
 each keyed on everything it was built from,
 so it's built again only when one of those changes,
 and routing only the dates it changes.
+What goes unused for both a week and ten commits is deleted when something new is built.
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 
