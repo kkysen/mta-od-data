@@ -12,6 +12,7 @@ from mta_od_data.access import (
     Tracks,
     Walk,
     entrance_secs,
+    lift_depths,
     osm_lengths,
     platform_length,
     track_edges,
@@ -281,6 +282,22 @@ def test_osm_lengths_give_each_direction_its_islands_edge(tmp_path: Path):
     assert lengths.edges["BS", "w1"] == approx(150 * theta / 0.3048, rel=0.003)
     # For its stops whose platform isn't known, its longest.
     assert lengths.longest["B"] == (approx(158 * theta / 0.3048, rel=0.003), "w1")
+
+
+def test_lift_depths_adds_escalators_fixed_to_reach_the_street():
+    def escalator(code: str, rise: str) -> dict[str, str]:
+        return {
+            "equipment_code": code,
+            "elevator_or_escalator": "Escalator",
+            "station_mrn": "238",
+            "street_access": "NO",
+            "elevator_rise": "",
+            "escalator_rise": rise,
+        }
+
+    # `ES313` is from the street whatever's listed, and `ES315` goes on from it.
+    lifts = [escalator("ES313", "28' 6in"), escalator("ES315", "31' 6in")]
+    assert lift_depths(lifts)["238"].escalator_ft == 60
 
 
 def test_entrance_secs_stop_where_the_stairs_reach_the_platform():
