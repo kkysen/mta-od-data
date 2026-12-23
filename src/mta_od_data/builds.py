@@ -22,10 +22,11 @@ but their tests and docs, as git sees them, so not their builds,
 and the built extension itself,
 as a stale build, or one built differently, routes differently from the same sources
 (`extension.extensions`),
-the stations, the platform CSVs, the GTFS feed versions,
+the stations, the platform CSVs, the GTFS feed versions its dates are routed on,
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
-and its dates and flags.
+and its flags, and the dates picked to route, with the feed version and weight of each,
+so a new feed version routes again only the runs it changes the picks of.
 """
 
 from datetime import date
@@ -35,7 +36,7 @@ from typer import BadParameter
 
 from mta_od_data.access import EDGES, build_station_access
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
-from mta_od_data.artifacts import CACHE, cached, files, key, modules
+from mta_od_data.artifacts import CACHE, cached, key, modules
 from mta_od_data.downloads import (
     entrances_csv,
     gtfs_feeds,
@@ -55,7 +56,7 @@ from mta_od_data.platforms import (
 )
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
-from mta_od_data.routing import route_range
+from mta_od_data.routing import pick_dates, route_range
 from mta_od_data.scale_od import MAPPING, fetch_spreadsheet, fit_factors
 from mta_od_data.street_walks import filter_streets, station_bounds
 
@@ -122,7 +123,7 @@ def routed(
     """`raptor assign-range --from start --to end`'s manifest,
     with `--street-walks` if `street_walks`,
     routed first if it hasn't been on these inputs."""
-    gtfs_dir = gtfs_feeds().resolve()
+    picks = pick_dates(gtfs_feeds().resolve(), start, end)
     od = od_parquet().resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()
@@ -135,23 +136,20 @@ def routed(
         # And the platforms `raptor` reads beside it.
         *sorted(platforms.parent.glob("*.csv")),
         config,
-        *files(gtfs_dir),
+        *sorted({version.path for _, version, _ in picks}),
         *(walks or ()),
         # And the stops' platform edges `raptor` reads beside the entrances.
         *([access.with_name(EDGES.name)] if walks else []),
     ]
     level = ZSTD_LEVELS[zstd_level]
-    entry = key(
-        contents, [od], (start.isoformat(), end.isoformat(), street_walks, level)
-    )
+    dates = [(day.isoformat(), version.path.name, days) for day, version, days in picks]
+    entry = key(contents, [od], (dates, street_walks, level))
     run = CACHE / "routing" / entry
 
     def build(tmp: Path) -> None:
         print(f"routing {start} to {end} into {run}")
         route_range(
-            start,
-            end,
-            gtfs_dir,
+            picks,
             od,
             stations,
             platforms,

@@ -7,3 +7,7 @@ rustflags = ["-C", "target-cpu=native"]
 # `maturin` sets its own, which this doesn't override.
 [env]
 PYO3_PYTHON = { value = ".venv/bin/python", relative = true }
+# The time C code is told it's compiled at: `mimalloc` writes it into the extension,
+# whose bytes a cached routing run is keyed on (`builds.extension_file`),
+# so without this every fresh build of the same source would route again.
+SOURCE_DATE_EPOCH = "0"
