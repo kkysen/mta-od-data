@@ -307,7 +307,7 @@ def read_csv_rows(text: str) -> Iterator[dict[str, str]]:
 # is what makes that key affordable: 0.05ms of the 2.7ms a complex file
 # costs to load, against a `stat` that can't tell two writes of one
 # nanosecond apart. The extract is keyed the other way for want of the
-# same option, 358MB being no way to check.
+# same option, 351MB being no way to check.
 @cache
 def _complexes_by_id(path: Path, text: str) -> ComplexesById:
     """`Complex.load_all`'s parse. Takes the `path` as well as the text
