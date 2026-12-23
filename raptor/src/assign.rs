@@ -579,8 +579,8 @@ impl<'a> TripLoads<'a> {
     }
 
     /// Where `pattern`'s riders board at `pos`.
-    fn platform(&self, pattern: u32, pos: u16) -> usize {
-        self.board_slots[pattern as usize][usize::from(pos)] as usize
+    fn platform(&self, pattern: u16, pos: u16) -> usize {
+        self.board_slots[usize::from(pattern)][usize::from(pos)] as usize
     }
 
     /// Riders entering each hour, by how long they wait, of each `WaitKind`.
