@@ -111,22 +111,26 @@ jobs:
   # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
   # the GTFS feeds and OSM extract, and the routings.
   # The `full` reports, over all their dates, are checked only here, not by a git hook.
-  # Split by the routing they read, so that no two jobs route the same dates:
-  # `junctions` reads its own, of 2026, and the rest share 2025's.
-  # Between them, `-k` and its opposite leave no report out.
+  # Split by the routing they read: `junctions` reads its own, of 2026,
+  # and the rest share 2025's, which `free-transfers` compares with another, on the streets.
+  # So 2025's is routed twice, a fifth more work in all,
+  # but the longest job does a third less than with those two together.
+  # The last job is all that the others aren't, so no report is left out.
   # A PR skips them if they've passed on the same inputs; `main` never does.
   reports:
     needs: inputs
     if: github.event_name != 'pull_request' || needs.inputs.outputs.passed != 'true'
     strategy:
-      # One's failing says nothing of the other's.
+      # One's failing says nothing of the others'.
       fail-fast: false
       matrix:
         include:
           - name: junctions
             select: junctions
-          - name: all but junctions
-            select: not junctions
+          - name: free-transfers
+            select: free-transfers
+          - name: the rest
+            select: not junctions and not free-transfers
     name: reports (${{ matrix.name }})
     runs-on: ubuntu-latest
     steps:
@@ -141,8 +145,8 @@ jobs:
           shared-key: extension
 
       - uses: actions/cache@v6.1.0
-        # Which doesn't walk the streets.
-        if: matrix.name != 'junctions'
+        # The only one that walks the streets.
+        if: matrix.name == 'free-transfers'
         with:
           path: ~/.cache/mta-od-data/streets
           key: streets-${{ hashFiles('src/mta_od_data/platforms.py', 'src/mta_od_data/osm_cuts.py', 'data/stations.csv', 'uv.lock') }}
