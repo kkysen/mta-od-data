@@ -27,6 +27,23 @@ jobs:
         with:
           shared-key: extension
 
+      # What's cut from Geofabrik's pinned 500 MB street map, a few megabytes,
+      # so that it's downloaded, in minutes, and only if Geofabrik can be reached,
+      # only when what's cut changes: its pin, the code cutting it, or its versions.
+      # `check` reads the subway, and `reports` the streets.
+      # A cut no longer right is never read, as the program keys each itself,
+      # so a key here that misses a change only costs the download.
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/mta-od-data/subway-map
+          key: subway-map-${{ hashFiles('src/mta_od_data/platforms.py', 'src/mta_od_data/osm_cuts.py', 'data/stations.csv', 'uv.lock') }}
+
+      # Every GTFS feed version, each pinned too.
+      - uses: actions/cache@v6.1.0
+        with:
+          path: data/gtfs
+          key: gtfs-${{ hashFiles('src/mta_od_data/gtfs_versions.json5') }}
+
       # Apart from what first uses it, so that its time shows.
       - name: build
         run: uv sync
@@ -79,6 +96,18 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: extension
+
+      - uses: actions/cache@v6.1.0
+        # Which doesn't walk the streets.
+        if: matrix.name != 'junctions'
+        with:
+          path: ~/.cache/mta-od-data/streets
+          key: streets-${{ hashFiles('src/mta_od_data/platforms.py', 'src/mta_od_data/osm_cuts.py', 'data/stations.csv', 'uv.lock') }}
+
+      - uses: actions/cache@v6.1.0
+        with:
+          path: data/gtfs
+          key: gtfs-${{ hashFiles('src/mta_od_data/gtfs_versions.json5') }}
 
       # The runners' CPUs differ, and so do these times.
       - name: CPU
