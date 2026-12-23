@@ -19,7 +19,9 @@ since a checkout or a rebase rewrites the time of every file it touches.
 An entry is built under a temporary name beside it and renamed into place,
 so an interrupted build leaves no entry behind, only its partial build,
 which the next build of the same key replaces.
-Entries are never deleted: one whose inputs changed is just never read again.
+An entry whose inputs changed is never read again,
+so one is deleted once it's gone unused both for a week and for ten commits (`prune`):
+not for its age alone, so nothing goes while the repo is left alone for a month.
 """
 
 import ast
@@ -29,11 +31,14 @@ import sys
 import tomllib
 from collections.abc import Callable, Collection, Generator, Iterable, Mapping, Sequence
 from contextlib import contextmanager
+from datetime import datetime
 from fcntl import LOCK_EX, flock
 from functools import cache
 from hashlib import file_digest, sha256
 from pathlib import Path
 from shutil import rmtree
+from subprocess import run
+from time import time
 
 # The package's source, and the repository it's in.
 PACKAGE = Path(__file__).resolve().parent
@@ -67,6 +72,24 @@ def module_file(name: str) -> Path | None:
     return None
 
 
+@cache
+def imports(source: bytes, package: str) -> list[tuple[str, str | None]]:
+    """What Python `source` in `package` imports: each module,
+    and the name from it, if only that. Once a process for the same source,
+    as every key follows the same few modules."""
+    found: list[tuple[str, str | None]] = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            found += ((a.name, None) for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module or ""
+            if node.level:
+                up = package.rsplit(".", node.level - 1)[0]
+                base = f"{up}.{base}" if base else up
+            found += ((base, a.name) for a in node.names)
+    return found
+
+
 def modules(
     root: str, extensions: Mapping[str, Sequence[Path]] | None = None
 ) -> list[Path]:
@@ -92,19 +115,14 @@ def modules(
             raise ValueError(f"{name} has no source to key a cache on")
         found[name] = file
         package = name if file.name == "__init__.py" else name.rpartition(".")[0]
-        for node in ast.walk(ast.parse(file.read_text(), str(file))):
-            if isinstance(node, ast.Import):
-                todo += (a.name for a in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                base = node.module or ""
-                if node.level:
-                    up = package.rsplit(".", node.level - 1)[0]
-                    base = f"{up}.{base}" if base else up
-                for a in node.names:
-                    # `from package import module`, or just a name in it.
-                    module = f"{base}.{a.name}"
-                    is_module = module in extensions or module_file(module) is not None
-                    todo.append(module if is_module else base)
+        for base, imported in imports(file.read_bytes(), package):
+            if imported is None:
+                todo.append(base)
+                continue
+            # `from package import module`, or just a name in it.
+            module = f"{base}.{imported}"
+            is_module = module in extensions or module_file(module) is not None
+            todo.append(module if is_module else base)
     return sorted({*found.values(), *built})
 
 
@@ -132,9 +150,11 @@ def label(path: Path) -> str:
     return str(path)
 
 
+@cache
 def code(source: bytes) -> bytes:
-    """What Python `source` does: its syntax tree, which has no comments or layout,
-    less its docstrings, which nothing in the package reads."""
+    """What Python `source` does, hashed: its syntax tree,
+    which has no comments or layout, less its docstrings,
+    which nothing in the package reads. Once a process for the same source."""
     tree = ast.parse(source)
     for node in ast.walk(tree):
         match node:
@@ -147,13 +167,13 @@ def code(source: bytes) -> bytes:
                 node.body = rest
             case _:
                 pass
-    return ast.dump(tree).encode()
+    return sha256(ast.dump(tree).encode()).digest()
 
 
 def digest(path: Path) -> bytes:
     """`path`'s content, hashed, or for Python, what it does (`code`)."""
     if path.suffix == ".py":
-        return sha256(code(path.read_bytes())).digest()
+        return code(path.read_bytes())
     with path.open("rb") as f:
         return file_digest(f, "sha256").digest()
 
@@ -214,14 +234,77 @@ def locked(path: Path) -> Generator[None]:
         yield
 
 
+# How long an entry goes unused before it's deleted: both.
+UNUSED_DAYS = 7
+UNUSED_COMMITS = 10
+
+
+def lock_of(entry: Path) -> Path:
+    """The file locked to build `entry`, whose modification time is its last use:
+    not its own, as other keys have that (`stat`)."""
+    return entry.with_name(f"{entry.name}.lock")
+
+
+@cache
+def record_commit(commits: Path) -> None:
+    """Marks the checked out commit as having used the cache, when it first does,
+    as an empty file in `commits`, once a process."""
+    head = run(
+        ["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True
+    ).stdout.strip()
+    # None outside a repository, which then never counts towards deleting anything.
+    if head and not (commit := commits / head).exists():
+        commits.mkdir(parents=True, exist_ok=True)
+        commit.touch()
+
+
+def used(entry: Path) -> None:
+    """Records that `entry` was used now, if it's in `CACHE`."""
+    if entry.is_relative_to(CACHE):
+        lock_of(entry).touch()
+        record_commit(CACHE / "commits")
+
+
+def prune() -> None:
+    """Deletes `CACHE`'s entries last used over `UNUSED_DAYS` ago
+    and before the last `UNUSED_COMMITS` commits to use the cache first did."""
+    commits = CACHE / "commits"
+    if not commits.exists():
+        return
+    first_uses = sorted((c.stat().st_mtime for c in commits.iterdir()), reverse=True)
+    if len(first_uses) < UNUSED_COMMITS:
+        return
+    before = min(time() - UNUSED_DAYS * 24 * 60 * 60, first_uses[UNUSED_COMMITS - 1])
+    for kind in CACHE.iterdir():
+        if kind == commits or not kind.is_dir():
+            continue
+        for entry in list(kind.iterdir()):
+            # Lock files stay: they're empty, and another process may be waiting on one.
+            if entry.suffix == ".lock":
+                continue
+            lock = lock_of(entry)
+            # What an interrupted build left has none, but nothing else `cached` built.
+            if not lock.exists() and ".partial" not in entry.name:
+                continue
+            last_use = max(f.stat().st_mtime for f in (entry, lock) if f.exists())
+            if last_use >= before:
+                continue
+            print(f"deleting {entry}, unused since {datetime.fromtimestamp(last_use)}")
+            if entry.is_dir():
+                rmtree(entry)
+            else:
+                entry.unlink()
+
+
 def cached(entry: Path, build: Callable[[Path], None]) -> Path:
     """`entry`, a file or a directory, built first if it isn't there yet:
     `build` writes it to the path it's handed, `partial(entry)`,
     which is then renamed to `entry`.
     One process builds an entry at a time; another waits, then finds it built."""
     if entry.exists():
+        used(entry)
         return entry
-    with locked(entry.with_name(f"{entry.name}.lock")):
+    with locked(lock_of(entry)):
         if not entry.exists():
             tmp = partial(entry)
             # What an interrupted build left.
@@ -229,6 +312,10 @@ def cached(entry: Path, build: Callable[[Path], None]) -> Path:
                 rmtree(tmp)
             build(tmp)
             tmp.rename(entry)
+    used(entry)
+    # Only when there's a new entry to make room for.
+    if entry.is_relative_to(CACHE):
+        prune()
     return entry
 
 

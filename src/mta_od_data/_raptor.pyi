@@ -62,6 +62,7 @@ def assign_dates(
     config: StrPath,
     zstd_level: int,
     streets: tuple[StrPath, StrPath] | None = None,
+    hourly: bool = True,
 ) -> list[AssignSummary]: ...
 
 @final
@@ -73,7 +74,7 @@ class PathRiders:
     def load(
         dates: Sequence[tuple[StrPath, StrPath, int, Sequence[Factors]]],
     ) -> PathRiders:
-        """Each date's path Parquet, its texts', the days it stands for,
+        """Each date's path riders Parquet, its texts', the days it stands for,
         and what each column's riders are multiplied by."""
         ...
 

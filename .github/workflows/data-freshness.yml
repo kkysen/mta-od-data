@@ -214,7 +214,7 @@ jobs:
           # shellcheck disable=SC2016
           body="$(printf '%s\n\n%s\n\n%s\n\n```diff\n%s\n```\n\n```\n%s\n```\n' \
             "Geofabrik has a New York extract of the 1st of a month newer than the pinned one, so it's repinned (checked against Geofabrik's md5), and \`build platforms\` and \`build station-access\` have rebuilt their checked-in files from it. \`pytest -m \"not e2e\"\` against it: **$TESTS**." \
-            "Not rebuilt here, as they route or need more than CI has: the reports' snapshots (\`uv run pytest -m e2e\` names the command regenerating each one out of date, and \`pytest -m full\` the full ones), \`raptor/osm_walks.csv\` (\`mta-od-data osm-walks\`), and \`raptor/lidar_walks.csv\` and \`raptor/lidar_access.csv\` (\`mta-od-data lidar-walks\` and \`lidar-access\`). Rebuild them locally on a branch of your own from this one, since this one is force-pushed each week until the pin moves on \`main\`." \
+            "Not rebuilt here, as they route or need more than CI has: the reports' snapshots (\`uv run pytest tests/test_analyze_snapshots.py --regenerate\` writes each one out of date), \`raptor/osm_walks.csv\` (\`mta-od-data osm-walks\`), and \`raptor/lidar_walks.csv\` and \`raptor/lidar_access.csv\` (\`mta-od-data lidar-walks\` and \`lidar-access\`). Rebuild them locally on a branch of your own from this one, since this one is force-pushed each week until the pin moves on \`main\`." \
             "The extract is fetched from Geofabrik when missing, so no release upload is needed." \
             "$(git diff HEAD~1 -- src/mta_od_data/platforms.py)" \
             "$(git diff --stat HEAD~1)")"

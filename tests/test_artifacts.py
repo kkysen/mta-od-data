@@ -1,7 +1,9 @@
 """`artifacts`' keys change with what an entry is built from, and only with that,
 and an entry is there only once it's fully built."""
 
+from os import utime
 from pathlib import Path
+from time import time
 
 import pytest
 
@@ -217,3 +219,62 @@ def test_linked_data_is_named_as_in_its_own_checkout(
     )
     other = main / "elsewhere.zip"
     assert artifacts.label(other) == str(other)
+
+
+@pytest.fixture
+def cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A cache with an entry last used 30 days ago, and one 2 days ago."""
+    monkeypatch.setattr(artifacts, "CACHE", tmp_path)
+    for name, days in [("old", 30), ("new", 2)]:
+        entry = tmp_path / "kind" / name
+        entry.mkdir(parents=True)
+        (entry / "file").write_text(name)
+        artifacts.lock_of(entry).touch()
+        for path in [entry, artifacts.lock_of(entry)]:
+            age(path, days)
+    return tmp_path
+
+
+def age(path: Path, days: float) -> None:
+    then = time() - days * 24 * 60 * 60
+    utime(path, (then, then))
+
+
+def commits(cache: Path, n: int, days: float) -> None:
+    """`n` commits that first used `cache` `days` ago."""
+    (cache / "commits").mkdir(exist_ok=True)
+    for i in range(n):
+        commit = cache / "commits" / f"{days}-{i}"
+        commit.touch()
+        age(commit, days)
+
+
+def entries(cache: Path) -> set[str]:
+    return {e.name for e in (cache / "kind").iterdir() if e.suffix != ".lock"}
+
+
+def test_unused_for_a_week_and_ten_commits_is_deleted(cache: Path) -> None:
+    commits(cache, 10, 1)
+    artifacts.prune()
+    # The newer has as many commits after it, but not a week.
+    assert entries(cache) == {"new"}
+
+
+def test_kept_while_the_repo_is_left_alone(cache: Path) -> None:
+    # Many commits before its last use, and few after.
+    commits(cache, 20, 40)
+    commits(cache, 9, 1)
+    artifacts.prune()
+    assert entries(cache) == {"old", "new"}
+
+
+def test_used_entries_are_kept(cache: Path) -> None:
+    commits(cache, 10, 1)
+
+    def build(tmp: Path) -> None:
+        tmp.write_text("built")
+
+    cached(cache / "kind" / "old", build)
+    # A new entry is what deletes the old.
+    cached(cache / "kind" / "newest", build)
+    assert entries(cache) == {"old", "new", "newest"}

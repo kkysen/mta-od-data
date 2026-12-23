@@ -26,10 +26,11 @@ const NEVER: Secs = Secs::MAX;
 /// a date's profiles hold millions of these.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Ride {
-    pub pattern: u32,
-    pub trip: u32,
+    /// A timetable has well under 2^16 patterns, and a pattern trips and stops
+    /// (`Router::with_max_rides` checks).
+    pub pattern: u16,
+    pub trip: u16,
     /// Positions in the pattern's stops, for the stops passed between.
-    /// A pattern has well under 2^16 stops (`Router::new` checks).
     pub board_pos: u16,
     pub alight_pos: u16,
 }
@@ -124,19 +125,21 @@ struct Ready {
 }
 
 /// A train leaving a stop, among all the stop's, in order.
+/// In as few bytes as hold a feed's (`Router::with_max_rides` checks), like all the rest
+/// a query looks up: it waits on memory more than it computes.
 #[derive(Clone, Copy, Debug)]
 struct Departure {
     depart: Secs,
     /// Where in its pattern, by `Router::positions`.
-    position: u32,
-    trip: u32,
+    position: u16,
+    trip: u16,
 }
 
 /// A stop's appearance in a pattern.
 #[derive(Clone, Copy, Debug)]
 struct Position {
-    stop: StopIdx,
-    pattern: u32,
+    stop: u16,
+    pattern: u16,
 }
 
 /// Where a pattern's positions and times are in its `Router`'s flat arrays:
@@ -146,8 +149,10 @@ struct PatternTimes {
     /// Its first position's index in `Router::positions`, and its last's plus one.
     first: u32,
     end: u32,
-    /// Where its trips' arrivals start in `Router::arrives`.
+    /// Where its trips' arrivals start in `Router::arrives`,
+    /// and its trips in `Router::starts`.
     arrives: u32,
+    starts: u32,
 }
 
 /// Per-timetable indices, built once and shared by every query.
@@ -159,10 +164,12 @@ pub struct Router<'a> {
     /// Each stop's trains, by when they leave, from `first_departure[s]`.
     departures: Vec<Departure>,
     first_departure: Vec<u32>,
-    /// Each pattern's trips' arrivals at each of their stops in order, trip by trip.
-    arrives: Vec<Secs>,
+    /// Each pattern's trips' arrivals at each of their stops in order, trip by trip,
+    /// in seconds after the trip's in `starts`, its first.
+    arrives: Vec<u16>,
+    starts: Vec<Secs>,
     /// Each position's pattern's trip count: `Labels::ridden` with none ridden.
-    none_ridden: Vec<u32>,
+    none_ridden: Vec<u16>,
     /// Most rides in a journey: queries run this many rounds.
     max_rides: usize,
     /// How long before a train leaves a rider must be ready to board it,
@@ -208,7 +215,7 @@ pub struct Labels<'a> {
     caught: Rounds<u32>,
     /// The earliest trip of its pattern ridden on from each position,
     /// on at most the `k`th ride, or how many trips it has for none.
-    ridden: Rounds<u32>,
+    ridden: Rounds<u16>,
     /// Each round's stops the latest run lowered `reached` at, in order,
     /// where each round's end.
     lowered: Vec<StopIdx>,
@@ -218,7 +225,7 @@ pub struct Labels<'a> {
     /// and the stops rides lower.
     marked: Vec<StopIdx>,
     boarding: BitSet,
-    boarding_trip: Vec<u32>,
+    boarding_trip: Vec<u16>,
     improved: BitSet,
 }
 
@@ -393,35 +400,42 @@ impl<'a> Router<'a> {
         let index = |i: usize| u32::try_from(i).expect("under 2^32 stop times");
         let mut patterns = Vec::with_capacity(tt.patterns.len());
         let (mut positions, mut none_ridden) = (Vec::new(), Vec::new());
-        let mut arrives = Vec::new();
+        let (mut arrives, mut starts) = (Vec::new(), Vec::new());
+        // Fewer than the most a `u16` holds, for a count to fit too.
+        let small = |i: usize| -> u16 {
+            u16::try_from(i)
+                .ok()
+                .filter(|&i| i < u16::MAX)
+                .expect("under 2^16 - 1 stops, patterns, their stops in all, and trips in each")
+        };
         let mut leaving = vec![Vec::new(); tt.stops.len()];
         for (p, pattern) in tt.patterns.iter().enumerate() {
-            assert!(
-                u16::try_from(pattern.stops.len()).is_ok(),
-                "a pattern with {} stops: `Ride` positions are `u16`",
-                pattern.stops.len()
-            );
             let first = positions.len();
             patterns.push(PatternTimes {
                 first: index(first),
                 end: index(first + pattern.stops.len()),
                 arrives: index(arrives.len()),
+                starts: index(starts.len()),
             });
             for (pos, &stop) in pattern.stops.iter().enumerate() {
                 positions.push(Position {
-                    stop,
-                    pattern: index(p),
+                    stop: small(stop as usize),
+                    pattern: small(p),
                 });
-                none_ridden.push(index(pattern.trips.len()));
+                none_ridden.push(small(pattern.trips.len()));
                 let trips = pattern.trips.iter().enumerate();
                 leaving[stop as usize].extend(trips.map(|(trip, t)| Departure {
                     depart: t.times[pos].1,
-                    position: index(first + pos),
-                    trip: index(trip),
+                    position: small(first + pos),
+                    trip: small(trip),
                 }));
             }
             for trip in &pattern.trips {
-                arrives.extend(trip.times.iter().map(|&(arrive, _)| arrive));
+                let start = trip.times.first().map_or(0, |&(arrive, _)| arrive);
+                starts.push(start);
+                arrives.extend(trip.times.iter().map(|&(arrive, _)| {
+                    u16::try_from(arrive - start).expect("a trip of under 18 hours")
+                }));
             }
         }
         let mut departures = Vec::with_capacity(arrives.len());
@@ -439,6 +453,7 @@ impl<'a> Router<'a> {
             departures,
             first_departure,
             arrives,
+            starts,
             none_ridden,
             max_rides,
             board_slack: 0,
@@ -729,7 +744,7 @@ impl Labels<'_> {
             // Latest first, so a position is left with its pattern's earliest.
             for d in uncaught.iter().rev().take_while(|d| d.depart >= ready) {
                 caught += 1;
-                let position = d.position as usize;
+                let position = usize::from(d.position);
                 if d.trip < self.ridden[(k, position)] {
                     self.boarding.insert(position);
                     self.boarding_trip[position] = d.trip;
@@ -751,10 +766,12 @@ impl Labels<'_> {
         let mut word = 0;
         while let Some(first) = self.boarding.pop(&mut word) {
             let pattern = router.positions[first].pattern;
-            let times = router.patterns[pattern as usize];
+            let times = router.patterns[usize::from(pattern)];
             let (start, end) = (times.first as usize, times.end as usize);
             let arrives = &router.arrives[times.arrives as usize..];
+            let starts = &router.starts[times.starts as usize..];
             let (mut board, mut trip) = (first, self.boarding_trip[first]);
+            let mut trip_start = starts[usize::from(trip)];
             let mut at = first;
             loop {
                 // From here on, no train as late lowers anything it hasn't.
@@ -766,8 +783,9 @@ impl Labels<'_> {
                 if at == end {
                     break;
                 }
-                let arrive = arrives[trip as usize * (end - start) + at - start];
-                let s = router.positions[at].stop as usize;
+                let after = arrives[usize::from(trip) * (end - start) + at - start];
+                let arrive = trip_start + Secs::from(after);
+                let s = usize::from(router.positions[at].stop);
                 if arrive <= self.best_arrival[(k, s)] {
                     let ride = Ride {
                         pattern,
@@ -775,10 +793,12 @@ impl Labels<'_> {
                         board_pos: (board - start) as u16,
                         alight_pos: (at - start) as u16,
                     };
-                    self.lower_ride(k, s, arrive, ride, router.positions[board].stop);
+                    let board_stop = router.positions[board].stop.into();
+                    self.lower_ride(k, s, arrive, ride, board_stop);
                 }
                 if self.boarding.remove(at) && self.boarding_trip[at] < trip {
                     (board, trip) = (at, self.boarding_trip[at]);
+                    trip_start = starts[usize::from(trip)];
                 }
             }
         }

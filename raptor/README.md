@@ -67,6 +67,10 @@ August to December 2025 is 25 dates, Monday to Friday.
   - `rides`: how many trains the path takes.
   - `riders`: the average riders that hour on that path.
   - `wait_s`, `in_vehicle_s`, `walk_s`: mean seconds waiting, on trains, and walking.
+- **`path-riders-<date>.parquet`**: the same riders over the whole day,
+  by (`next_day`, `origin`, `destination`, `path_id`), for summing over paths:
+  a third of the rows and a sixth of the size.
+  - `next_day`: 1 for riders entering from midnight on, on the next date, or 0.
 - **`path-texts-<date>.parquet`**: each `path_id`'s path, of those any rider takes,
   shared by every date whose timetables route alike (25 dates, 6 files).
   A path is its legs separated by ` | `:

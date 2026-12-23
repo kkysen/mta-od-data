@@ -17,7 +17,10 @@ The reports that route are checked on every commit for one month, `MONTH`,
 from a copy of each report for it in a folder named for it beside the full one,
 as a fifth of the routing, so a commit still shows how it moves their numbers.
 Their full reports, over all of `builds.report_dates`, are marked `full`,
-and checked by the `pytest-full` hook before each push instead.
+and checked only in CI, or by hand with `pytest -m full`.
+What makes a month's out of date almost always does its full one too,
+so what a failure says to run, `--regenerate`,
+writes every report out of date, full or not.
 """
 
 import shlex
@@ -33,6 +36,14 @@ from mta_od_data.cli import app
 # minutes to hours, so commits on agent worktrees skip them (`SKIP=pytest-e2e`).
 pytestmark = pytest.mark.e2e
 
+# Every report, not the one that failed: a month's failing means its full one,
+# which no hook checks, is most likely out of date too.
+REGENERATE = (
+    "Regenerate every report out of date, the full-year ones too, with:\n"
+    "  uv run pytest tests/test_analyze_snapshots.py --regenerate\n"
+    "and commit the result."
+)
+
 # The one month the reports that route are checked for on each commit.
 MONTH = "2025-09"
 ANALYZE_DIR = ROOT / "src" / "mta_od_data" / "analyze"
@@ -46,7 +57,7 @@ class Snapshot:
     # Keep in sync with the snapshot file's own "Produced by" line.
     cmd: list[str]
     path: Path
-    # Checked before each push rather than on each commit (see the docstring).
+    # Checked in CI rather than on each commit (see the docstring).
     full: bool = False
 
 
@@ -197,7 +208,10 @@ SNAPSHOTS = [
     ids=lambda s: s.name,
 )
 def test_snapshot_matches_fresh_run(
-    snapshot: Snapshot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    snapshot: Snapshot,
+    regenerate: bool,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     tmp_out = tmp_path / snapshot.path.name
     prog, *args = snapshot.cmd
@@ -232,29 +246,41 @@ def test_snapshot_matches_fresh_run(
     fresh = tmp_out.read_text().replace(str(tmp_out), str(rel_path))
     if csv_dir is not None:
         fresh = fresh.replace(f"{tmp_path}/", f"{csv_dir}/")
-    # A missing snapshot is just the empty case of an out-of-date one:
-    # read it as such so it gets the same "regenerate it with" message
-    # instead of an opaque `FileNotFoundError`.
-    committed = snapshot.path.read_text() if snapshot.path.exists() else None
-    # `shlex.join`, so the line can be pasted into a shell as-is:
-    # a category like `F/M Swap` is one argument only once quoted,
-    # which is also how the report's own `Produced by` line writes it.
-    rerun = shlex.join(["uv", "run", *snapshot.cmd, "--markdown-out", str(rel_path)])
-    assert fresh == committed, (
-        f"{rel_path} is {'out of date' if committed is not None else 'missing'}. "
-        "Regenerate it with:\n"
-        f"  {rerun}\n"
-        "and commit the result."
-    )
-
-    # And its charts, `<its name>-<chart>.svg` beside it, the same way.
+    fresh_files = {snapshot.path.name: fresh}
+    # And its charts, `<its name>-<chart>.svg` beside it.
     charts = f"{snapshot.path.stem}-*.svg"
-    fresh_charts = {p.name: p.read_text() for p in tmp_path.glob(charts)}
-    committed_charts = {
-        p.name: p.read_text() for p in snapshot.path.parent.glob(charts)
+    fresh_files |= {p.name: p.read_text() for p in tmp_path.glob(charts)}
+    # A missing one is just out of date too, for the same message.
+    committed = {
+        p.name: p.read_text()
+        for p in [snapshot.path, *snapshot.path.parent.glob(charts)]
+        if p.exists()
     }
-    assert fresh_charts == committed_charts, (
-        f"{rel_path}'s charts are out of date. Regenerate them with:\n"
-        f"  {rerun}\n"
-        "and commit the result."
-    )
+    if regenerate:
+        write_changed(snapshot.path.parent, committed, fresh_files)
+        return
+    stale = f"{rel_path} is out of date, or its charts are. {REGENERATE}"
+    # The report first, as its diff says the most.
+    assert fresh == committed.get(snapshot.path.name), stale
+    assert fresh_files == committed, stale
+
+
+def write_changed(out: Path, old: dict[str, str], new: dict[str, str]) -> None:
+    """Makes `out`'s files `old` into `new`, touching none that are the same."""
+    for name in old.keys() - new.keys():
+        (out / name).unlink()
+    for name, text in new.items():
+        if old.get(name) != text:
+            out.mkdir(parents=True, exist_ok=True)
+            (out / name).write_text(text)
+
+
+def test_write_changed(tmp_path: Path) -> None:
+    old = {"same.md": "same", "stale.md": "old", "gone.svg": "gone"}
+    for name, text in old.items():
+        (tmp_path / name).write_text(text)
+    before = (tmp_path / "same.md").stat().st_mtime_ns
+    new = {"same.md": "same", "stale.md": "new", "added.svg": "added"}
+    write_changed(tmp_path, old, new)
+    assert {p.name: p.read_text() for p in tmp_path.iterdir()} == new
+    assert (tmp_path / "same.md").stat().st_mtime_ns == before

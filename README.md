@@ -94,6 +94,7 @@ is cached on disk outside the repo, in `~/.cache/mta-od-data/`,
 each keyed on everything it was built from,
 so it's built again only when one of those changes,
 and routing only the dates it changes.
+What goes unused for both a week and ten commits is deleted when something new is built.
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 
@@ -256,11 +257,11 @@ and `cargo fmt`, `cargo clippy`, and `cargo test` for the Rust crates
 [`tests/test_analyze_snapshots.py`](tests/test_analyze_snapshots.py)
 reruns every `analyze` and `ridership` report and diffs it against its committed `.md`,
 Check-only, like every other hook here:
-it fails with a diff and the regen command
+it fails with a diff and the command to regenerate the reports
 rather than rewriting the snapshot itself.
 Each report builds what it reads, as its command does,
 so a commit changing what routes reruns the routing in the hook,
-two runs of about 5:00 each, and one changing nothing it reads reruns nothing.
+for the dates it checks, and one changing nothing it reads reruns nothing.
 
 Those snapshot tests are marked `e2e` (see `pytest.ini_options` in [`pyproject.toml`](pyproject.toml)),
 because they can route, which takes very long.
@@ -271,8 +272,16 @@ The reports that route, `ridership`'s, `free-transfers`', and `wait-times`',
 are checked on each commit for September 2025 alone (`--month 2025-09`),
 from versions of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
-Their full reports are checked by `pytest-full` (`-m full`) before each push instead,
-which `pre-commit install` sets up beside the commit hooks.
+Their full reports are checked only in CI:
+after a change to what routes, `uv run pytest -m full` checks them locally, in about 4:00.
+What changes a month's report almost always changes its full one,
+so regenerate both, whichever failed:
+
+```sh
+uv run pytest tests/test_analyze_snapshots.py --regenerate
+```
+
+It writes every report that's out of date, in about 4:00 if it has to route again.
 
 ## Design docs
 

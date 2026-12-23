@@ -7,7 +7,7 @@ from pathlib import Path
 from mta_od_data.routing import MANIFEST_FIELDS, write_rows
 
 # What `raptor` writes for each date, but its paths' texts.
-KINDS = ["paths", "trips", "platform-waits", "wait-histogram"]
+KINDS = ["paths", "path-riders", "trips", "platform-waits", "wait-histogram"]
 
 
 def write_run(

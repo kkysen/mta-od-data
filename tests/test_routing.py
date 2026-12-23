@@ -12,7 +12,7 @@ from routed_run import KINDS, write_run
 
 from mta_od_data import routing
 from mta_od_data._raptor import Version
-from mta_od_data.routing import join_runs, read_rows, route_range, split_run
+from mta_od_data.routing import join_runs, read_rows, route_range, split_run, write_rows
 
 
 @dataclass(frozen=True, slots=True)
@@ -109,3 +109,18 @@ def test_runs_split_and_joined(tmp_path: Path) -> None:
     assert (final / texts[0].name).read_text() == "routed texts"
     assert (final / texts[2].name).read_text() == "again texts"
     assert (final / "paths-2025-09-18.parquet").read_text() == "again paths 2025-09-18"
+
+
+def test_run_without_hourly_paths_joined(tmp_path: Path) -> None:
+    day = date(2025, 9, 17)
+    run = tmp_path / "run"
+    run.mkdir()
+    write_run(run, [(day, 1)])
+    (run / f"paths-{day}.parquet").unlink()
+    write_rows(run, [row | {"paths": ""} for row in read_rows(run)])
+    split_run(run, day, tmp_path / "split")
+    join_runs([(tmp_path / "split", 4)], tmp_path / "final", tmp_path / "moved")
+    [row] = read_rows(tmp_path / "final")
+    assert row["paths"] == ""
+    assert not (tmp_path / "final" / f"paths-{day}.parquet").exists()
+    assert (tmp_path / "final" / f"path-riders-{day}.parquet").exists()

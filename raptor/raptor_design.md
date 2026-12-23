@@ -550,6 +550,12 @@ Complexity is added only once the simple version works end to end.
    are found from consecutive stops on it,
    whatever their origin and destination,
    not inferred from where they board or alight.
+   Every report but `free-transfers` only sums riders over paths, not by hour,
+   so `path-riders-<date>.parquet` has each path's over the day,
+   before and after midnight apart (fare evasion and OD factors go by date),
+   and they read that alone.
+   Dates `free-transfers` doesn't route (`junctions`' 2026) are routed without the hourly paths,
+   most of a date's size (`routed(hourly=False)`).
    Each date's `trips-<date>.parquet` has every train's riders at each of its stops:
    boarding, alighting, and on board as it leaves (its trip ID the date's own),
    from each ride's train.

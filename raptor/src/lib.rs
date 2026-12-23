@@ -30,7 +30,8 @@ use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 use crate::assign::{
     Config, DEFAULT_FARE_GATE_PENALTY_MIN, Transfers, TripLoads, Unassigned, assign_days,
-    write_path_texts, write_paths, write_platform_waits, write_trips, write_wait_histogram,
+    write_path_riders, write_path_texts, write_paths, write_platform_waits, write_trips,
+    write_wait_histogram,
 };
 use crate::batch::{Version, load_versions, pick_dates};
 use crate::gtfs::{Feed, Secs, parse_time};
@@ -156,7 +157,16 @@ pub fn assign_date(
         date,
         out: out.to_owned(),
     };
-    let mut summaries = assign_dates(&[job], od, stations, platforms, config, streets, zstd_level)?;
+    let mut summaries = assign_dates(
+        &[job],
+        od,
+        stations,
+        platforms,
+        config,
+        streets,
+        zstd_level,
+        true,
+    )?;
     Ok(summaries.pop().expect("one summary per job"))
 }
 
@@ -184,7 +194,10 @@ fn trip_ids(tt: &Timetable) -> Vec<Vec<String>> {
 /// out of the system and back in with no fare, walked with the config's speeds,
 /// and each date's transfers that adds are written beside its paths
 /// (`street_transfers_out`).
+/// Without `hourly`, the paths aren't written to `out`, only their riders over the day
+/// (`path_riders_out`), a sixth of the size, which is all most reports read.
 /// Summaries are in `jobs`' order.
+#[allow(clippy::too_many_arguments)]
 pub fn assign_dates(
     jobs: &[Job],
     od: &Path,
@@ -193,6 +206,7 @@ pub fn assign_dates(
     config: &Path,
     streets: Option<Streets>,
     zstd_level: i32,
+    hourly: bool,
 ) -> Result<Vec<AssignSummary>> {
     // Writes `dhat-heap.json` to the working directory when dropped.
     #[cfg(feature = "dhat-heap")]
@@ -368,15 +382,22 @@ pub fn assign_dates(
                 let ids = &job_trip_ids[i];
                 let trips = trips_out(&job.out, job.date);
                 let trips_metadata = metadata.clone();
+                let riders = path_riders_out(&job.out, job.date);
+                let riders_metadata = metadata.clone();
                 let waits = waits_out(&job.out, job.date);
                 let waits_metadata = metadata.clone();
                 let histogram = histogram_out(&job.out, job.date);
                 let histogram_metadata = metadata.clone();
                 writing.push_back(scope.spawn(move || -> Result<()> {
                     let start = Instant::now();
-                    write_paths(&job.out, &paths, job.date, metadata, zstd_level)?;
+                    if hourly {
+                        write_paths(&job.out, &paths, job.date, metadata, zstd_level)?;
+                        eprintln!("wrote {} in {:.1?}", job.out.display(), start.elapsed());
+                    }
+                    let start = Instant::now();
+                    write_path_riders(&riders, &paths, riders_metadata, zstd_level)?;
                     drop(paths);
-                    eprintln!("wrote {} in {:.1?}", job.out.display(), start.elapsed());
+                    eprintln!("wrote {} in {:.1?}", riders.display(), start.elapsed());
                     let start = Instant::now();
                     write_trips(&trips, tt, ids, &loads, trips_metadata, zstd_level)?;
                     eprintln!("wrote {} in {:.1?}", trips.display(), start.elapsed());
@@ -404,6 +425,11 @@ pub fn assign_dates(
 /// Where a date's trips go: beside its paths, `out`.
 pub fn trips_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("trips-{date}.parquet"))
+}
+
+/// Where a date's riders by path go: beside its paths, `out`.
+pub fn path_riders_out(out: &Path, date: Date) -> PathBuf {
+    out.with_file_name(format!("path-riders-{date}.parquet"))
 }
 
 /// Where a date's platform waits go: beside its paths, `out`.
@@ -547,7 +573,9 @@ fn py_assign_date(
 
 /// `assign_dates` on `(version, date, out)` jobs, without holding the GIL.
 #[pyfunction(name = "assign_dates")]
-#[pyo3(signature = (jobs, od, stations, platforms, config, zstd_level, streets = None))]
+#[pyo3(signature = (
+    jobs, od, stations, platforms, config, zstd_level, streets = None, hourly = true,
+))]
 #[allow(clippy::too_many_arguments)]
 fn py_assign_dates(
     py: Python<'_>,
@@ -558,6 +586,7 @@ fn py_assign_dates(
     config: PathBuf,
     zstd_level: i32,
     streets: Option<(PathBuf, PathBuf)>,
+    hourly: bool,
 ) -> Result<Vec<AssignSummary>> {
     let jobs: Vec<Job> = jobs
         .iter()
@@ -578,6 +607,7 @@ fn py_assign_dates(
                 .as_ref()
                 .map(|(osm, access)| Streets { osm, access }),
             zstd_level,
+            hourly,
         )
     })
 }

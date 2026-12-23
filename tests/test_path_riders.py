@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 from pytest import approx
-from routed_paths import write_paths, write_texts
+from routed_paths import write_riders, write_texts
 
 from mta_od_data._raptor import PathRiders
 from mta_od_data.analyze.common import connection
@@ -21,15 +21,22 @@ from mta_od_data.analyze.path_riders import (
 def riders_by_path(
     tmp_path: Path, day: date, paths: list[tuple[int, int, float]], c: Counting
 ) -> list[float]:
-    """Riders on each of `paths`, `(hour, origin, riders)`s to complex 9, by `c`."""
-    write_paths(
-        tmp_path / "paths.parquet",
-        [(h, o, 9, i, riders, 0) for i, (h, o, riders) in enumerate(paths)],
+    """Riders on each of `paths`, `(next_day, origin, riders)`s to complex 9, by `c`."""
+    write_riders(
+        tmp_path / "riders.parquet",
+        [(n, o, 9, i, riders) for i, (n, o, riders) in enumerate(paths)],
     )
     # Each with a leg of its own, so by leg is by path.
     write_texts(tmp_path / "texts.parquet", [f"{i} A>B" for i in range(len(paths))])
     loaded = PathRiders.load(
-        [(tmp_path / "paths.parquet", tmp_path / "texts.parquet", 1, [factors(day, c)])]
+        [
+            (
+                tmp_path / "riders.parquet",
+                tmp_path / "texts.parquet",
+                1,
+                [factors(day, c)],
+            )
+        ]
     )
     by_leg = dict(loaded.by_label([(i, i) for i in range(len(paths))]))
     return [round(riders, 9) for i in range(len(paths)) for riders in by_leg[i]]
@@ -68,7 +75,7 @@ def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
     assert riders_by_path(
         tmp_path,
         date(2025, 9, 30),
-        [(8, 1, 6.0), (8, 1, 4.0), (25, 1, 4.0), (8, 2, 4.0)],
+        [(0, 1, 6.0), (0, 1, 4.0), (1, 1, 4.0), (0, 2, 4.0)],
         Counting(scale=scale),
     ) == [18.0, 12.0, 2.0, 0.0]
     with pytest.raises(ValueError, match="no OD factors"):
@@ -80,7 +87,7 @@ def test_fare_evaders_by_each_hours_quarter(tmp_path: Path) -> None:
     rates = {(2025, 3): 0.1, (2025, 4): 0.2, (2019, 3): 0.25, (2019, 4): 0.5}
     for year, expected in [(None, [10.0, 10.0]), (2019, [12.0, 16.0])]:
         c = Counting(evasion=FareEvasion(rates=rates, year=year))
-        paths = [(8, 1, 9.0), (25, 1, 8.0)]
+        paths = [(0, 1, 9.0), (1, 1, 8.0)]
         assert riders_by_path(tmp_path, date(2025, 9, 30), paths, c) == expected
 
 
@@ -90,16 +97,16 @@ def test_dates_average_by_their_days(tmp_path: Path) -> None:
     write_texts(tmp_path / "a.parquet", ["1 A>B", "1 A>B>C"])
     write_texts(tmp_path / "b.parquet", ["2 A>B", "1 A>B"])
     by_date = [
-        ("a", 4, [(8, 1, 2, 0, 1.0, 0), (9, 1, 2, 0, 1.0, 0), (9, 1, 3, 1, 5.0, 0)]),
-        ("a", 5, [(8, 1, 2, 0, 4.0, 0)]),
-        ("b", 1, [(8, 1, 2, 0, 7.0, 0), (8, 1, 2, 1, 2.0, 0)]),
+        ("a", 4, [(0, 1, 2, 0, 1.0), (1, 1, 2, 0, 1.0), (0, 1, 3, 1, 5.0)]),
+        ("a", 5, [(0, 1, 2, 0, 4.0)]),
+        ("b", 1, [(0, 1, 2, 0, 7.0), (0, 1, 2, 1, 2.0)]),
     ]
     once = factors(date(2025, 9, 30), AS_ROUTED)
     dates = []
     for i, (texts, days, rows) in enumerate(by_date):
-        paths = tmp_path / f"paths-{i}.parquet"
-        write_paths(paths, rows)
-        dates.append((paths, tmp_path / f"{texts}.parquet", days, [once, once]))
+        riders = tmp_path / f"path-riders-{i}.parquet"
+        write_riders(riders, rows)
+        dates.append((riders, tmp_path / f"{texts}.parquet", days, [once, once]))
     loaded = PathRiders.load(dates)
     assert (loaded.days, loaded.columns) == (10, 2)
     # Legs as first seen: `1 A>B`, `1 A>B>C`, `2 A>B`.
