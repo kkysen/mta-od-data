@@ -12,6 +12,7 @@ use jiff::civil::Date;
 use crate::calendar::{active_services, span};
 use crate::gtfs::{DAY, Feed, Secs};
 use crate::pathways::Walk;
+use crate::platform_walks::PlatformWalks;
 use crate::platforms::Platforms;
 use crate::speeds::Speeds;
 
@@ -417,12 +418,14 @@ impl Timetable {
 
 /// Across between two stops, to another of a station's or a complex's platforms,
 /// up and down as many flights as it's `levels_up` above, or below if negative,
-/// or, on the same level or unknown, up a flight and back down.
+/// or, on the same level or unknown, up a flight and back down,
+/// after `along` seconds along the first platform to the stairs.
 fn up_and_over(
     speeds: &Speeds,
     a: Option<(f64, f64)>,
     b: Option<(f64, f64)>,
     levels_up: Option<i8>,
+    along: f64,
 ) -> Secs {
     let across = match (a, b) {
         (Some(a), Some(b)) => speeds.walk_secs(distance_m(a, b)),
@@ -432,7 +435,7 @@ fn up_and_over(
         Some(n) if n != 0 => speeds.flights_secs(n.max(0) as u8, (-n).max(0) as u8),
         _ => speeds.flights_secs(1, 1),
     };
-    (climb + across).round() as Secs
+    (along + climb + across).round() as Secs
 }
 
 impl Timetable {
@@ -519,10 +522,13 @@ impl Timetable {
     /// within a station or a complex.
     /// A stop's platform is from `split_platforms`;
     /// two stops whose platforms aren't both known are up and over.
+    /// As no walk says where the stairs are, each of these but on one platform
+    /// starts with the average walk along the platform to them (`along`).
     pub fn use_osm_transfers<'a>(
         &mut self,
         complexes: impl Iterator<Item = &'a [StopIdx]>,
         platforms: &Platforms,
+        along: &PlatformWalks,
         speeds: &Speeds,
     ) {
         self.min_change.fill(0);
@@ -540,7 +546,7 @@ impl Timetable {
                     *walk = if same_platform {
                         0
                     } else {
-                        up_and_over(speeds, a.coords, b.coords, levels_up)
+                        up_and_over(speeds, a.coords, b.coords, levels_up, along.secs(a))
                     };
                 }
             }
@@ -556,13 +562,20 @@ impl Timetable {
                     if from.coords.is_none() || to.coords.is_none() {
                         continue;
                     }
-                    let walk = up_and_over(speeds, from.coords, to.coords, levels_up(from, to));
+                    let walk = up_and_over(
+                        speeds,
+                        from.coords,
+                        to.coords,
+                        levels_up(from, to),
+                        along.secs(from),
+                    );
                     self.footpaths[a as usize].push((b, walk));
                 }
             }
         }
         for (a, paths) in self.footpaths.iter_mut().enumerate() {
-            let Some(a) = &self.stops[a].platform else {
+            let from = &self.stops[a];
+            let Some(a) = &from.platform else {
                 continue;
             };
             for (b, walk) in paths {
@@ -570,7 +583,8 @@ impl Timetable {
                     && let Some(levels) = platforms.stacked(a, b)
                 {
                     let (up, down) = (levels.max(0), (-levels).max(0));
-                    *walk = speeds.flights_secs(up as u8, down as u8).round() as Secs;
+                    let climb = speeds.flights_secs(up as u8, down as u8);
+                    *walk = (along.secs(from) + climb).round() as Secs;
                 }
             }
         }
@@ -753,6 +767,7 @@ mod tests {
         tt.use_osm_transfers(
             std::iter::empty(),
             &Platforms::default(),
+            &PlatformWalks::default(),
             &Speeds::default(),
         );
         // Up a flight and down another, 6.6 m each along the slope, at 1.1 and 1.6 mph.
@@ -810,7 +825,12 @@ mod tests {
             (180, 180, 180)
         );
 
-        tt.use_osm_transfers(std::iter::empty(), &platforms, &Speeds::default());
+        tt.use_osm_transfers(
+            std::iter::empty(),
+            &platforms,
+            &PlatformWalks::default(),
+            &Speeds::default(),
+        );
         // Across the island is free, whichever direction; up and over isn't.
         assert_eq!((walk(&tt, 5, 3), walk(&tt, 3, 5)), (0, 0));
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 2, 3)), (23, 23));
@@ -821,7 +841,12 @@ mod tests {
     fn pathways_over_osm_transfers_but_not_between_copies() {
         let platforms = beta_platforms();
         let mut tt = beta_split(&platforms);
-        tt.use_osm_transfers(std::iter::empty(), &platforms, &Speeds::default());
+        tt.use_osm_transfers(
+            std::iter::empty(),
+            &platforms,
+            &PlatformWalks::default(),
+            &Speeds::default(),
+        );
         // Pathways reach Beta's uptown and downtown stops, and the uptown 2s' copy,
         // but can't tell the copy from the uptown stop it was split from.
         let walk_of = |from, to, secs| Walk {
@@ -847,7 +872,12 @@ mod tests {
         // Beta's local platform two levels below its island, not right under it.
         let platforms = beta_platforms().with_levels(&[("island", -1.0), ("local", -3.0)]);
         let mut tt = beta_split(&platforms);
-        tt.use_osm_transfers(std::iter::empty(), &platforms, &Speeds::default());
+        tt.use_osm_transfers(
+            std::iter::empty(),
+            &platforms,
+            &PlatformWalks::default(),
+            &Speeds::default(),
+        );
         // Two flights up from the local platform, 27s, and down to it, 18s.
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (27, 18));
         assert_eq!((walk(&tt, 2, 3), walk(&tt, 3, 2)), (27, 18));
@@ -858,12 +888,36 @@ mod tests {
         // Beta's local platform right over its island, two levels up, as at W 4 St.
         let platforms = beta_platforms().with_stacked(&[("island", "local", 2)]);
         let mut tt = beta_split(&platforms);
-        tt.use_osm_transfers(std::iter::empty(), &platforms, &Speeds::default());
+        tt.use_osm_transfers(
+            std::iter::empty(),
+            &platforms,
+            &PlatformWalks::default(),
+            &Speeds::default(),
+        );
         // Two flights down from the local platform, 18s, and up to it, 27s.
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (18, 27));
         assert_eq!((walk(&tt, 2, 3), walk(&tt, 3, 2)), (18, 27));
         // Across the island is still free.
         assert_eq!((walk(&tt, 5, 3), walk(&tt, 3, 5)), (0, 0));
+    }
+
+    #[test]
+    fn unknown_stairs_are_a_walk_along_the_platform_first() {
+        // 22s along Beta's local platform to its stairs, and 30s along its island.
+        let along = PlatformWalks::of(&[("BN", "local", 22.0), ("BN", "island", 30.0)]);
+        let platforms = beta_platforms();
+        let mut tt = beta_split(&platforms);
+        tt.use_osm_transfers(std::iter::empty(), &platforms, &along, &Speeds::default());
+        // Along the platform riders leave, then up and over, 23s.
+        assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (45, 53));
+        // Across the island is still free.
+        assert_eq!((walk(&tt, 5, 3), walk(&tt, 3, 5)), (0, 0));
+
+        // The local platform right over the island: then two flights down, 18s, or up, 27s.
+        let platforms = beta_platforms().with_stacked(&[("island", "local", 2)]);
+        let mut tt = beta_split(&platforms);
+        tt.use_osm_transfers(std::iter::empty(), &platforms, &along, &Speeds::default());
+        assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (40, 57));
     }
 
     #[test]
@@ -998,6 +1052,7 @@ mod tests {
         tt.use_osm_transfers(
             std::iter::empty(),
             &Platforms::default(),
+            &PlatformWalks::default(),
             &Speeds::default(),
         );
         let walks = crate::lidar::LidarWalks::from([
@@ -1068,6 +1123,7 @@ mod tests {
         tt.use_osm_transfers(
             [[0, 1, 2].as_slice()].into_iter(),
             &Platforms::default(),
+            &PlatformWalks::default(),
             &Speeds::default(),
         );
 
@@ -1105,6 +1161,7 @@ mod tests {
         tt.use_osm_transfers(
             [[0, 1, 2].as_slice()].into_iter(),
             &platforms,
+            &PlatformWalks::default(),
             &Speeds::default(),
         );
 
@@ -1181,6 +1238,7 @@ mod tests {
         tt.use_osm_transfers(
             std::iter::empty(),
             &Platforms::default(),
+            &PlatformWalks::default(),
             &Speeds::default(),
         );
         assert_eq!(tt.min_change[0], 0);

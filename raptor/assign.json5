@@ -24,7 +24,7 @@
   // Elsewhere, "osm", by OSM's platforms: changing trains on one platform is free,
   // changing to another of a station's platforms is up a flight of stairs,
   // across between the stops at `speeds`' walk, and down a flight,
-  // (`platforms.csv`),
+  // (`platforms.csv`), after an average walk along the platform to the stairs by `cars`,
   // and a complex's stops without a `transfers.txt` footpath are the same,
   // up or down the levels between their platforms, or up a flight and down;
   // or "gtfs", `transfers.txt` at its word,

@@ -188,8 +188,10 @@ def routed(
         *sorted(
             {*config.parent.glob("*.csv"), *config.parent.glob("*.json5")} - {config}
         ),
+        # The stops' platform edges it reads beside the stations,
+        # and beside the entrances.
+        stations.with_name(EDGES.name),
         *(walks or ()),
-        # And the stops' platform edges `raptor` reads beside the entrances.
         *([access.with_name(EDGES.name)] if walks else []),
     ]
     level = ZSTD_LEVELS[zstd_level]

@@ -6,7 +6,9 @@
 //! A passage runs from one stop's platform to another's,
 //! timed as a complex's other walks between platforms are under OSM transfers:
 //! the straight-line distance between their stops at the walking speed (`Speeds`),
-//! plus a flight of stairs a level between them, which way unknown.
+//! plus a flight of stairs a level between them, which way unknown,
+//! after the average walk along the platform to the passage from a train at its end
+//! (`PlatformWalks`), as where along it the passage is isn't known.
 //! Every stop of either complex walks to every stop of the other through it,
 //! by its complex's own walks to and from the passage's ends,
 //! as RAPTOR takes one footpath a change.
@@ -22,6 +24,7 @@ use serde::Deserialize;
 
 use crate::gtfs::Secs;
 use crate::od::{ComplexId, Complexes};
+use crate::platform_walks::PlatformWalks;
 use crate::speeds::Speeds;
 use crate::timetable::{StopIdx, Timetable, distance_m};
 
@@ -62,7 +65,13 @@ impl Timetable {
     /// a flight of stairs a level (`Speeds::levels_secs`), while each is open.
     /// A passage whose route doesn't run at its far end on this date is closed all day,
     /// and one with an end the timetable doesn't serve is left out.
-    pub fn use_passages(&mut self, passages: &[Passage], complexes: &Complexes, speeds: &Speeds) {
+    pub fn use_passages(
+        &mut self,
+        passages: &[Passage],
+        complexes: &Complexes,
+        along: &PlatformWalks,
+        speeds: &Speeds,
+    ) {
         for p in passages {
             let (from, to) = (
                 self.stops_at(&p.from).to_vec(),
@@ -99,7 +108,12 @@ impl Timetable {
                         let there = self.walk(a, f).zip(self.walk(t, b));
                         let back = self.walk(b, t).zip(self.walk(f, a));
                         for (key, legs) in [((a, b), there), ((b, a), back)] {
-                            let Some((x, y)) = legs else { continue };
+                            let Some((mut x, y)) = legs else { continue };
+                            // Already on the passage's platform; a walk to it starts
+                            // with the walk along its own.
+                            if x == 0 {
+                                x = along.secs(&self.stops[key.0 as usize]).round() as Secs;
+                            }
                             let walk = walks.entry(key).or_insert(Secs::MAX);
                             *walk = (*walk).min(x + secs + y);
                         }
@@ -226,6 +240,7 @@ mod tests {
             tt.use_passages(
                 std::slice::from_ref(&passage),
                 &complexes,
+                &PlatformWalks::default(),
                 &Speeds::default(),
             );
             assert_eq!(tt.footpaths[0].len(), before + 2);

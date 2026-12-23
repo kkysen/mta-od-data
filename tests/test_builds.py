@@ -192,6 +192,9 @@ def test_entrances_only_with_street_walks(
     (tmp_path / "inputs" / "access.csv").write_text("other times")
     assert routed() == plain
     assert routed(street_walks=True) != walked
+    # Transfers walk along platforms by their edges' lengths either way.
+    (tmp_path / "inputs" / "platform_edges.csv").write_text("other lengths")
+    assert routed() != plain
 
 
 def test_routed_again_only_for_a_feed_version_it_routes_on(
