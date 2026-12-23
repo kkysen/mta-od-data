@@ -135,9 +135,17 @@ and selecting two categories runs every combination of them.
 uv run mta-od-data analyze deinterlining --category Nostrand
 ```
 
+`--year` picks which year's OD data to compare them on, 2025's by default.
+
+DeKalb's report also has the trips through the junction alone:
+those with one end at DeKalb Av or beyond it in Brooklyn, and the other not.
+It gives how many effective one-seat rides are kept, net,
+and the change with fare evaders counted too.
+
 Design: [`deinterlining_design.md`](deinterlining_design.md).
 Reports:
-[`dekalb_deinterlining.md`](dekalb_deinterlining.md),
+[`dekalb_deinterlining.md`](dekalb_deinterlining.md)
+([2026's](2026/dekalb_deinterlining.md)),
 [`nostrand_deinterlining.md`](nostrand_deinterlining.md),
 [`fm_swap_deinterlining.md`](fm_swap_deinterlining.md).
 

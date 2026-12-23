@@ -44,6 +44,7 @@ from mta_od_data.analyze.common import (
     complexes_of,
 )
 from mta_od_data.analyze.markdown import collapsed, table_row, table_rule
+from mta_od_data.analyze.path_riders import average_evasion, load_fare_evasion
 from mta_od_data.analyze.scenarios import (
     CURRENT,
     SCENARIOS_FILE,
@@ -55,8 +56,44 @@ from mta_od_data.analyze.scenarios import (
 )
 from mta_od_data.downloads import complexes_csv, od_parquet, stations_csv
 from mta_od_data.invocation import produced_by
+from mta_od_data.prepare import DEFAULT_YEAR, OD_DATASETS
+from mta_od_data.prepare import od_parquet as year_parquet
 
 app = Typer()
+
+
+@dataclass(slots=True, frozen=True)
+class Junction:
+    """Which trips on a category's routes go through its junction:
+    those with one end past it, and the other not."""
+
+    name: str
+    # The side with fewer exceptions: `borough`, but for the complexes
+    # in it that are on the junction's other side.
+    borough: str
+    past: str
+    excluding: frozenset[int]
+
+    def is_past(self, complex: Complex) -> bool:
+        return complex.borough == self.borough and (
+            complex.complex_id not in self.excluding
+        )
+
+    def crossed_by(self, origin: Complex, destination: Complex) -> bool:
+        return self.is_past(origin) != self.is_past(destination)
+
+
+# By the category whose trips it splits.
+JUNCTIONS = {
+    "DeKalb": Junction(
+        name="DeKalb Av",
+        borough="Bk",
+        past="at DeKalb Av or beyond it in Brooklyn",
+        # Borough Hall/Court St and Jay St-MetroTech, which the R reaches
+        # from Manhattan before DeKalb Av.
+        excluding=frozenset({620, 636}),
+    ),
+}
 
 
 def suffixed_path(path: Path, suffix: str) -> Path:
@@ -143,6 +180,8 @@ class ODPair:
     # (see `comparison_table_markdown`);
     # the CSV keeps every row, with this column to filter on.
     both_ends: bool
+    # Of those, through the comparison's junction, if it has one (see `JUNCTIONS`).
+    through: bool
     one_seat: bool
     # `NO_WALK` when `one_seat`, there being no walk to model then.
     walk: Walk
@@ -504,6 +543,7 @@ class ScenarioWalks:
         *,
         pairs: list[ODRow],
         scope: frozenset[Complex],
+        junction: Junction | None,
     ) -> ScenarioResult:
         rows: list[ODPair] = []
         routes_by_complex = self.routes_by_complex()
@@ -524,12 +564,16 @@ class ScenarioWalks:
                 )
             )
 
+            both_ends = origin in scope and dest in scope
             rows.append(
                 ODPair(
                     origin=ends_by_complex[origin],
                     destination=ends_by_complex[dest],
                     riders=riders,
-                    both_ends=origin in scope and dest in scope,
+                    both_ends=both_ends,
+                    through=both_ends
+                    and junction is not None
+                    and junction.crossed_by(origin, dest),
                     one_seat=one_seat,
                     walk=walk,
                 )
@@ -737,6 +781,8 @@ class ScenarioResult:
     # the trips the routes could plausibly carry end to end,
     # where a swap shows up undiluted by trips only half in scope.
     both_ends: RiderStats
+    # Those of `both_ends` through the comparison's junction, if it has one.
+    through: RiderStats
     rows: list[ODPair]
     origin_stats: dict[int, TripEndStats]
     destination_stats: dict[int, TripEndStats]
@@ -755,6 +801,7 @@ class ScenarioResult:
             scenario=scenario,
             overall=RiderStats.of(rows),
             both_ends=RiderStats.of(both_ends),
+            through=RiderStats.of([row for row in both_ends if row.through]),
             rows=rows,
             origin_stats=TripEndStats.by_station(both_ends, lambda row: row.origin),
             destination_stats=TripEndStats.by_station(
@@ -1224,6 +1271,14 @@ class ScenarioComparison:
     # to doesn't.
     categories: tuple[str, ...]
 
+    @property
+    def junction(self) -> Junction | None:
+        """The one junction every scenario here is about, if there is one:
+        with two categories, a trip through either isn't about both."""
+        if len(self.categories) != 1:
+            return None
+        return JUNCTIONS.get(self.categories[0])
+
     def classify(
         self,
         *,
@@ -1234,7 +1289,9 @@ class ScenarioComparison:
         return ScenarioComparisonResult(
             comparison=self,
             results=[
-                walks.for_scenario(scenario).classify(pairs=pairs, scope=scope)
+                walks.for_scenario(scenario).classify(
+                    pairs=pairs, scope=scope, junction=self.junction
+                )
                 for scenario in self.scenarios
             ],
         )
@@ -1323,7 +1380,9 @@ class ScenarioComparisonResult:
             assert path is not None
             result.write_csv(path)
 
-    def comparison_table_markdown(self, *, close_threshold_m: float) -> str:
+    def comparison_table_markdown(
+        self, *, close_threshold_m: float, evasion: float
+    ) -> str:
         routes = ",".join(sorted(self.comparison.routes))
         header = (
             "| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | "
@@ -1372,6 +1431,47 @@ class ScenarioComparisonResult:
                 )
             )
 
+        if (junction := self.comparison.junction) is not None:
+            lines += [
+                "",
+                f"### Through {junction.name}",
+                "",
+                f"The {self.baseline.through.total:,.0f} riders of those above "
+                f"with one end {junction.past} and the other not, "
+                f"whose trips go through the junction. "
+                f"`Kept` is each scenario's effective one-seat riders "
+                f"over {self.baseline.scenario.name}'s: net, "
+                f"so riders gaining a one-seat ride make up for ones losing it.",
+                "",
+                "| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | "
+                "Effective 1-Seat | Δ | Kept |",
+                table_rule("l" + "r" * 8),
+            ]
+            for r in self.results:
+                row = r.through.markdown_row(
+                    r.scenario.name,
+                    None if r is self.baseline else self.baseline.through,
+                )
+                kept = (
+                    ""
+                    if r is self.baseline
+                    else f"{r.through.effective / self.baseline.through.effective:.1%}"
+                )
+                lines.append(row + table_row(kept).removeprefix("|"))
+            net = "; ".join(
+                f"{r.scenario.name}, "
+                f"{(r.through.effective - base) / (1 - evasion):+,.0f}"
+                for base in [self.baseline.through.effective]
+                for r in self.results
+                if r is not self.baseline
+            )
+            lines += [
+                "",
+                "The OD data is of paid riders. Counting fare evaders too, "
+                f"at the {evasion:.1%} the MTA's rates average over these months, "
+                f"the effective one-seat changes are: {net}.",
+            ]
+
         lines += [
             "",
             "### Either End on the Comparison's Routes",
@@ -1400,13 +1500,18 @@ class ScenarioComparisonResult:
         *,
         preamble: str,
         close_threshold_m: float,
+        evasion: float,
         top_n: int,
         csv_out: Path | None,
     ) -> str:
         sections = [
             preamble,
             *(
-                [self.comparison_table_markdown(close_threshold_m=close_threshold_m)]
+                [
+                    self.comparison_table_markdown(
+                        close_threshold_m=close_threshold_m, evasion=evasion
+                    )
+                ]
                 if self.labelled
                 else []
             ),
@@ -1503,6 +1608,14 @@ def deinterlining(
         str | None,
         Option(help="Comma-separated exact 'Day of Week' values, overrides --day-type"),
     ] = None,
+    year: Annotated[
+        int,
+        Option(
+            min=min(OD_DATASETS),
+            max=max(OD_DATASETS),
+            help="Which year's OD data to compare the scenarios on",
+        ),
+    ] = DEFAULT_YEAR,
     close_threshold_m: Annotated[float, Option()] = 300.0,
     csv_out: Annotated[
         Path | None,
@@ -1609,7 +1722,7 @@ def deinterlining(
         f' OR "Destination Station Complex ID" IN ({scope_id_list}))'
     )
 
-    parquet = od_parquet()
+    parquet = od_parquet(year_parquet(year))
     try:
         coverage = DayCoverage.query(parquet, day_filter_sql, day_params)
     except DayFilterError as e:
@@ -1691,6 +1804,9 @@ def deinterlining(
             result.render_markdown(
                 preamble=preamble,
                 close_threshold_m=close_threshold_m,
+                evasion=average_evasion(
+                    load_fare_evasion(None), coverage.first_month, coverage.last_month
+                ),
                 top_n=top_n,
                 csv_out=csv_out,
             )

@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from pytest import approx
 from routed_paths import write_paths, write_texts
 
 from mta_od_data._raptor import PathRiders
@@ -10,7 +11,9 @@ from mta_od_data.analyze.path_riders import (
     AS_ROUTED,
     Counting,
     FareEvasion,
+    average_evasion,
     factors,
+    filled,
     load_factors,
 )
 
@@ -102,3 +105,16 @@ def test_dates_average_by_their_days(tmp_path: Path) -> None:
     # Legs as first seen: `1 A>B`, `1 A>B>C`, `2 A>B`.
     got = loaded.by_label([(0, 0), (1, 1), (2, 2)])
     assert got == [(0, [3.0, 3.0]), (1, [2.0, 2.0]), (2, [0.7, 0.7])]
+
+
+def test_a_quarter_with_no_rate_yet_takes_the_latest() -> None:
+    evasion = FareEvasion(rates={(2026, 2): 0.2, (2026, 3): 0.1}, year=None)
+    assert filled(evasion, date(2027, 2, 1)).rates == {
+        (2026, 2): 0.2,
+        (2026, 3): 0.1,
+        (2026, 4): 0.1,
+        (2027, 1): 0.1,
+    }
+    assert filled(evasion, date(2026, 9, 30)).rates == evasion.rates
+    # June, at Q2's, and July to October, at Q3's.
+    assert average_evasion(evasion, "2026-06", "2026-10") == approx(0.6 / 5)

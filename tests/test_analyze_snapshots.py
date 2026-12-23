@@ -130,6 +130,19 @@ SNAPSHOTS = [
         path=ANALYZE_DIR / "dekalb_deinterlining.md",
     ),
     Snapshot(
+        name="deinterlining-dekalb-2026",
+        cmd=[
+            "mta-od-data",
+            "analyze",
+            "deinterlining",
+            "--category",
+            "DeKalb",
+            "--year",
+            "2026",
+        ],
+        path=ANALYZE_DIR / "2026" / "dekalb_deinterlining.md",
+    ),
+    Snapshot(
         name="deinterlining-nostrand",
         cmd=["mta-od-data", "analyze", "deinterlining", "--category", "Nostrand"],
         path=ANALYZE_DIR / "nostrand_deinterlining.md",

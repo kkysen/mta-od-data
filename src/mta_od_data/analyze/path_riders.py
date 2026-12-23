@@ -16,6 +16,7 @@ from csv import DictReader
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import fmean
 from typing import Annotated
 
 from typer import Option
@@ -140,6 +141,27 @@ def load_fare_evasion(
             if row["fare_evasion"]:
                 rates[int(y), int(q)] = float(row["fare_evasion"])
     return FareEvasion(rates=rates, year=year)
+
+
+def filled(evasion: FareEvasion, through: date) -> FareEvasion:
+    """`evasion` with its latest rate in each quarter after it up to `through`'s,
+    as the rates come out after the OD data does."""
+    rates = dict(evasion.rates)
+    year, quarter = latest = max(rates)
+    end = (through.year, (through.month - 1) // 3 + 1)
+    while (year, quarter) < end:
+        year, quarter = (year, quarter + 1) if quarter < 4 else (year + 1, 1)
+        rates[year, quarter] = rates[latest]
+    return FareEvasion(rates=rates, year=evasion.year)
+
+
+def average_evasion(evasion: FareEvasion, first: str, last: str) -> float:
+    """The mean rate over the months from `first` to `last`, `YYYY-MM`,
+    each at its quarter's, or the latest published."""
+    start, end = (date.fromisoformat(f"{month}-01") for month in (first, last))
+    rates = filled(evasion, end)
+    months = range(start.year * 12 + start.month - 1, end.year * 12 + end.month)
+    return fmean(rates.rate(date(m // 12, m % 12 + 1, 1)) for m in months)
 
 
 @dataclass(frozen=True, slots=True)

@@ -43,7 +43,7 @@ The last two route, and have a version over September 2025 alone too.
 | --- | --- |
 | [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the B, D, N, and Q at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
 | [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the 2, 3, 4, and 5 at Nostrand/Rogers Junction |
-| [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) | One-seat rides and transfers under each DeKalb Av scenario |
+| [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) ([2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md)) | One-seat rides and transfers under each DeKalb Av scenario |
 | [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md) | One-seat rides and transfers under each Nostrand/Rogers Junction scenario |
 | [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an F/M swap |
 | [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md) | What share of riders enter, leave, or stay within the Congestion Relief Zone? |

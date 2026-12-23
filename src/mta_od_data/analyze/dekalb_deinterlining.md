@@ -20,6 +20,18 @@ The 837,408 riders whose origin *and* destination are served by B,D,N,Q,R: the t
 | B/D 4 Av Express | 837,408 | 590,180 (70.5%) | -22,615 (-2.7%) | 95,655 (11.4%) | +9,129 (+1.1%) | 685,835 (81.9%) | -13,486 (-1.6%) |
 | N/Q 4 Av Express | 837,408 | 579,146 (69.2%) | -33,649 (-4.0%) | 96,421 (11.5%) | +9,895 (+1.2%) | 675,567 (80.7%) | -23,754 (-2.8%) |
 
+### Through DeKalb Av
+
+The 203,925 riders of those above with one end at DeKalb Av or beyond it in Brooklyn and the other not, whose trips go through the junction. `Kept` is each scenario's effective one-seat riders over Current's: net, so riders gaining a one-seat ride make up for ones losing it.
+
+| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ | Kept |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current | 203,925 | 150,041 (73.6%) | | 9,073 (4.4%) | | 159,115 (78.0%) | | |
+| B/D 4 Av Express | 203,925 | 127,427 (62.5%) | -22,615 (-11.1%) | 18,202 (8.9%) | +9,129 (+4.5%) | 145,629 (71.4%) | -13,486 (-6.6%) | 91.5% |
+| N/Q 4 Av Express | 203,925 | 116,393 (57.1%) | -33,649 (-16.5%) | 18,968 (9.3%) | +9,895 (+4.9%) | 135,361 (66.4%) | -23,754 (-11.6%) | 85.1% |
+
+The OD data is of paid riders. Counting fare evaders too, at the 10.2% the MTA's rates average over these months, the effective one-seat changes are: B/D 4 Av Express, -15,018; N/Q 4 Av Express, -26,452.
+
 ### Either End on the Comparison's Routes
 
 The wider 2,332,194 riders with *either* end served by B,D,N,Q,R, the above among them. The difference is transfer trips with one end off these routes entirely, which no scenario here can change: they can only dilute the rate, which is why a junction's effect washes out against this total.
