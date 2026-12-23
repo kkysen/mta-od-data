@@ -35,6 +35,13 @@ def write_feed(gtfs: Path, name: str, start: date, end: date) -> None:
         )
 
 
+def write_platforms(inputs: Path, platform: str, trains: int) -> None:
+    (inputs / "platforms" / "platforms.csv").write_text(
+        "route,prev_stop,stop,next_stop,direction,platform,trains\n"
+        f"1,101,103,104,S,{platform},{trains}\n"
+    )
+
+
 @pytest.fixture
 def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
     """The dates of each routing, into a cache and from inputs of its own."""
@@ -46,7 +53,9 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
         (inputs / name).write_text(name)
     # Alone, as `raptor` reads the platform CSVs beside it.
     (inputs / "platforms").mkdir()
-    (inputs / "platforms" / "platforms.csv").write_text("platforms")
+    write_platforms(inputs, "w1", 10)
+    for name in ["stacked_platforms", "platform_levels"]:
+        (inputs / "platforms" / f"{name}.csv").write_text(name)
     monkeypatch.setattr(builds, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(builds, "gtfs_feeds", lambda: inputs / "gtfs")
     monkeypatch.setattr(builds, "od_parquet", lambda: inputs / "od.parquet")
@@ -110,6 +119,16 @@ def test_routed_again_when_inputs_change(
     (tmp_path / "inputs" / "stations.csv").write_text("stations.csv")
     assert routed() == first
     assert len(runs) == 2
+
+
+def test_platforms_trains_are_not_routed_on(
+    runs: list[list[date]], tmp_path: Path
+) -> None:
+    first = routed()
+    write_platforms(tmp_path / "inputs", "w1", 11)
+    assert routed() == first
+    write_platforms(tmp_path / "inputs", "w2", 11)
+    assert routed() != first
 
 
 def test_interrupted_routing_starts_over(

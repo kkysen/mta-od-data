@@ -21,7 +21,8 @@ and theirs after a month's routes only the other months.
 It's keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
 the built `raptor` extension (`extension.extensions`),
-the stations, the platform CSVs, the GTFS feed version it's routed on,
+the stations, the GTFS feed version it's routed on,
+what it reads of the platform CSVs (`platform_rows`),
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
 and its flags.
@@ -30,6 +31,7 @@ keyed on those entries and the days each date stands for,
 so a new feed version routes again only the dates it's picked for.
 """
 
+from csv import DictReader
 from datetime import date
 from functools import partial
 from pathlib import Path
@@ -114,6 +116,17 @@ def od_factors(
     )
 
 
+# The columns of `platforms.csv` that `raptor` reads (`platforms.rs`).
+PLATFORM_COLUMNS = ["route", "prev_stop", "stop", "next_stop", "platform"]
+
+
+def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
+    """What routing reads of `platforms.csv`: not how many trains stop at each,
+    which every new feed version changes."""
+    with platforms.open(newline="") as f:
+        return [tuple(row[c] for c in PLATFORM_COLUMNS) for row in DictReader(f)]
+
+
 def routed(
     street_walks: bool = False,
     start: date = REPORT_FROM,
@@ -133,8 +146,9 @@ def routed(
     contents = [
         *modules("mta_od_data.routing", extensions()),
         stations,
-        # And the platforms `raptor` reads beside it.
-        *sorted(platforms.parent.glob("*.csv")),
+        # The platforms `raptor` reads beside `platforms.csv`.
+        platforms.with_name(DEFAULT_STACKED_OUT.name),
+        platforms.with_name(DEFAULT_LEVELS_OUT.name),
         config,
         *(walks or ()),
         # And the stops' platform edges `raptor` reads beside the entrances.
@@ -143,7 +157,7 @@ def routed(
     level = ZSTD_LEVELS[zstd_level]
     dates = CACHE / "routed-dates"
     # Hashed once for all the dates, as the extension and the streets are big.
-    shared = key(contents, [od], (street_walks, level))
+    shared = key(contents, [od], (street_walks, level, platform_rows(platforms)))
     entries = [
         dates / key([version.path], [], (shared, day.isoformat()))
         for day, version, _ in picks
