@@ -81,8 +81,7 @@ jobs:
       # so that a new file counts until it's listed: missing one would pass a stale report.
       # This file counts, so that a change to these jobs runs them.
       # And the OD Parquets, by their hashes on the release.
-      # Not `rustc`, or the MTA's ridership spreadsheet, fetched unpinned (`scale_od.py`):
-      # only `main`, which always checks the reports, notices those change.
+      # Not `rustc`: only `main`, which always checks the reports, notices it change.
       - name: hash
         id: key
         shell: bash

@@ -18,6 +18,7 @@ the turnstile exit counts being incomplete (exits through emergency gates).
 import csv
 from collections import defaultdict
 from collections.abc import Iterable
+from hashlib import sha256
 from pathlib import Path
 from typing import Annotated
 
@@ -26,16 +27,22 @@ from typer import Option, Typer
 
 from mta_od_data import DATA
 from mta_od_data.analyze.common import connection
-from mta_od_data.downloads import od_parquet
-from mta_od_data.retry import retrieve
+from mta_od_data.downloads import od_parquet, release_asset
 
 app = Typer()
 
 # The 2025 subway ridership data, from
 # https://www.mta.info/agency/new-york-city-transit/ridership/2025:
-# average weekday, weekend, and annual entries per station complex, 2019 to 2025.
-SPREADSHEET_URL = "https://www.mta.info/document/213556"
-DEFAULT_SPREADSHEET = DATA / "mta_subway_ridership_2019_2025.xlsx"
+# average weekday, weekend, and annual entries per station complex, 2019 to 2025,
+# as https://www.mta.info/document/213556 had it on 2026-12-23.
+# Pinned, so that the MTA editing it doesn't change the reports.
+SPREADSHEET = "mta_subway_ridership_2019_2025"
+SPREADSHEET_SHA256 = "bd0afde852cf7f26337ba53af1e702be8c64ebe10df8e7f3e0491b9566b42fed"
+# The release holding every pinned version, each by its name
+# and the first 8 hex of its sha256, never overwritten.
+SPREADSHEET_RELEASE = "station-ridership"
+SPREADSHEET_ASSET = f"{SPREADSHEET}-{SPREADSHEET_SHA256[:8]}.xlsx"
+DEFAULT_SPREADSHEET = DATA / f"{SPREADSHEET}.xlsx"
 # The spreadsheet's station names, matched to complex IDs by hand.
 # The spreadsheet's Times Sq row also counts 42 St-Bryant Pk/5 Av,
 # a separate complex here, so that row maps to both, both growing as the row does.
@@ -147,13 +154,16 @@ def scale_od(
 
 
 def fetch_spreadsheet(spreadsheet: Path = DEFAULT_SPREADSHEET) -> Path:
-    """The station ridership spreadsheet, fetched if missing."""
+    """The pinned station ridership spreadsheet, downloaded from the release if missing,
+    and checked against its hash."""
     if not spreadsheet.exists():
-        print(f"fetching {SPREADSHEET_URL}")
         spreadsheet.parent.mkdir(parents=True, exist_ok=True)
-        part = spreadsheet.with_name(f"{spreadsheet.name}.part")
-        retrieve(SPREADSHEET_URL, part)
-        part.replace(spreadsheet)
+        release_asset(SPREADSHEET_RELEASE, SPREADSHEET_ASSET, spreadsheet)
+    digest = sha256(spreadsheet.read_bytes()).hexdigest()
+    if digest != SPREADSHEET_SHA256:
+        raise SystemExit(
+            f"{spreadsheet}: sha256 {digest}, not the pinned {SPREADSHEET_SHA256}"
+        )
     return spreadsheet
 
 
