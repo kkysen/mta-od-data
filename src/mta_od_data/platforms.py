@@ -297,17 +297,18 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
     return extract
 
 
-def subway_map(extract: Path = DEFAULT_EXTRACT) -> Path:
-    """The subway, cut from Geofabrik's extract (`cut_subway`), fetched if missing,
-    and kept in the cache, keyed on the extract by its size and time
+def subway_map() -> Path:
+    """The subway, cut from Geofabrik's extract (`cut_subway`),
+    and kept in the cache, keyed on the extract by its pinned hash
     and on the code that cuts it,
     so `build platforms` and `build station-access` read a few megabytes
-    instead of the extract's 500, in each of their passes over it.
+    instead of the extract's 500, in each of their passes over it,
+    which is fetched only to be cut.
     """
-    extract = fetch_extract(extract)
-    entry = artifact_key(modules("mta_od_data.osm_cuts"), [extract.resolve()], ())
+    entry = artifact_key(modules("mta_od_data.osm_cuts"), [], EXTRACT_SHA256)
     return cached(
-        CACHE / "subway-map" / f"{entry}.osm.pbf", lambda tmp: cut_subway(extract, tmp)
+        CACHE / "subway-map" / f"{entry}.osm.pbf",
+        lambda tmp: cut_subway(fetch_extract(), tmp),
     )
 
 

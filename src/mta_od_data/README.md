@@ -134,7 +134,7 @@ Each command fetches the inputs it reads when they're missing.
 [`tests/test_built_files.py`](../../tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
 It builds into the cache (`builds.built_platforms` and the rest),
 keyed on each command's code, the checked-in files and GTFS feeds it reads by content,
-and the OSM extract or the MBTA's feed by size and modification time,
+the OSM extract by its pinned hash, and the MBTA's feed by size and modification time,
 so a commit that changes none of them checks its files in no time.
 
 ### `build platforms`

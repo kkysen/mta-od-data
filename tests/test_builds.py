@@ -204,7 +204,6 @@ def built(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (inputs / "gtfs").mkdir(parents=True)
     (inputs / "gtfs" / "feed.zip").write_bytes(b"feed")
     for name in [
-        "extract.osm.pbf",
         "mbta.zip",
         "stations.csv",
         "entrances.csv",
@@ -213,7 +212,6 @@ def built(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     ]:
         (inputs / name).write_text(name)
     monkeypatch.setattr(builds, "CACHE", tmp_path / "cache")
-    monkeypatch.setattr(builds, "fetch_extract", lambda: inputs / "extract.osm.pbf")
     monkeypatch.setattr(builds, "gtfs_feeds", lambda: inputs / "gtfs")
     monkeypatch.setattr(builds, "fetch_feed", lambda: inputs / "mbta.zip")
     monkeypatch.setattr(builds, "stations_csv", lambda: inputs / "stations.csv")
@@ -239,7 +237,7 @@ def built(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 @pytest.mark.parametrize(
     ("build", "reads"),
     [
-        (built_platforms, ["gtfs/feed.zip", "extract.osm.pbf"]),
+        (built_platforms, ["gtfs/feed.zip"]),
         (
             built_station_access,
             [
@@ -247,7 +245,6 @@ def built(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
                 "entrances.csv",
                 "lifts.csv",
                 "platforms.csv",
-                "extract.osm.pbf",
             ],
         ),
         (built_mbta_fixture, ["mbta.zip"]),
@@ -265,3 +262,38 @@ def test_built_again_when_each_input_changes(
         entries.add(build())
     assert len(entries) == len(reads) + 1
     assert all(entry.is_dir() for entry in entries)
+
+
+@pytest.mark.parametrize("build", [built_platforms, built_station_access])
+def test_built_again_when_the_extract_is_repinned(
+    built: Path, build: Callable[[], Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    first = build()
+    monkeypatch.setattr(builds, "EXTRACT_SHA256", "0" * 64)
+    assert build() != first
+
+
+def test_streets_cut_need_no_extract(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stations = tmp_path / "stations.csv"
+    stations.write_text("gtfs_latitude,gtfs_longitude\n40.7,-74.0\n")
+    fetched: list[Path] = []
+
+    def fetch_extract() -> Path:
+        fetched.append(tmp_path / "extract.osm.pbf")
+        return fetched[-1]
+
+    def filter_streets(extract: Path, dest: Path, bounds: object) -> int:
+        dest.write_text("streets")
+        return 1
+
+    monkeypatch.setattr(builds, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(builds, "fetch_extract", fetch_extract)
+    monkeypatch.setattr(builds, "filter_streets", filter_streets)
+    first = builds.streets(stations)
+    assert builds.streets(stations) == first
+    assert len(fetched) == 1
+    monkeypatch.setattr(builds, "EXTRACT_SHA256", "0" * 64)
+    assert builds.streets(stations) != first
+    assert len(fetched) == 2
