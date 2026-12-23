@@ -1,10 +1,13 @@
 from datetime import date
 from pathlib import Path
 
+import pytest
 from pytest import approx
 from routed_paths import write_paths, write_texts
 
-from mta_od_data.analyze.junctions import count, total
+from mta_od_data.analyze import junctions_compute
+from mta_od_data.analyze.junctions import total
+from mta_od_data.analyze.junctions_compute import count
 from mta_od_data.analyze.path_riders import (
     filled,
     load_fare_evasion,
@@ -24,7 +27,10 @@ def write_date(tmp_path: Path, day: date, days: int, paths: dict[str, float]) ->
     return f"{day},{days},paths-{day}.parquet,texts-{day}.parquet"
 
 
-def test_riders_count_once_on_trains_over_the_tracks(tmp_path: Path) -> None:
+def test_riders_count_once_on_trains_over_the_tracks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(junctions_compute, "CACHE", tmp_path / "cache")
     january = write_date(
         tmp_path,
         date(2026, 1, 5),
@@ -60,3 +66,15 @@ def test_riders_count_once_on_trains_over_the_tracks(tmp_path: Path) -> None:
     assert every.average(DEKALB).all == approx(
         (3 * 11 / (1 - rates[2026, 1]) + 50 / (1 - rates[2026, 4])) / 4
     )
+
+    # Each month is cached by itself, wherever its files are.
+    def recount(*args: object) -> junctions_compute.Counted:
+        raise AssertionError("counted again")
+
+    monkeypatch.setattr(junctions_compute, "count_month", recount)
+    linked = tmp_path / "linked"
+    linked.mkdir()
+    for file in tmp_path.glob("*-2026-10-06.parquet"):
+        (linked / file.name).hardlink_to(file)
+    (linked / "manifest.csv").write_text(f"date,days,paths,path_texts\n{october}\n")
+    assert count(linked / "manifest.csv") == {"2026-10": by_month["2026-10"]}
