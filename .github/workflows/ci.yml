@@ -28,8 +28,8 @@ jobs:
           shared-key: extension
 
       # What's cut from Geofabrik's pinned 500 MB street map, a few megabytes,
-      # so that it's downloaded, in minutes, and only if Geofabrik can be reached,
-      # only when what's cut changes: its pin, the code cutting it, or its versions.
+      # so that it's downloaded and cut only when what's cut changes:
+      # its pin, the code cutting it, or its versions.
       # `check` reads the subway, and `reports` the streets.
       # A cut no longer right is never read, as the program keys each itself,
       # so a key here that misses a change only costs the download.

@@ -65,18 +65,21 @@ from typer import Option, Typer
 from mta_od_data import DATA
 from mta_od_data.artifacts import CACHE, cached, cached_value, modules
 from mta_od_data.artifacts import key as artifact_key
-from mta_od_data.downloads import gtfs_feeds
+from mta_od_data.downloads import gtfs_feeds, release_asset
 from mta_od_data.osm_cuts import cut_subway
-from mta_od_data.retry import retrieve
 from mta_od_data.ridership.service import stop_directions, trip_stops
 
 app = Typer()
 
-# Geofabrik's New York extract of the 1st of a month, which it keeps a few months,
+# Geofabrik's New York extract of the 1st of a month,
 # pinned so every checkout builds from the same map; a newer one moves both lines.
 EXTRACT = "new-york-261101.osm.pbf"
 EXTRACT_SHA256 = "08e1f52bbb7c2c349bbfc8c5afad0e45092139be71ba6103473ce30d7127582c"
+# Where it's from, which only `repin osm` reads: Geofabrik keeps each a few months,
+# and often can't be reached from GitHub's runners.
 EXTRACT_URL = f"https://download.geofabrik.de/north-america/us/new-york/{EXTRACT}"
+# The release holding every pinned extract, by its name, never overwritten.
+EXTRACT_RELEASE = "osm-extract"
 DEFAULT_EXTRACT = DATA / "osm" / EXTRACT
 DEFAULT_OUT = Path(__file__).parent / "ridership" / "platforms.csv"
 DEFAULT_AREAS_OUT = Path(__file__).parent / "ridership" / "platform_areas.csv"
@@ -277,14 +280,13 @@ def stop_coords(feed_zip: Path) -> dict[str, tuple[float, float]]:
 
 
 def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
-    """Geofabrik's pinned New York extract, fetched if missing."""
+    """Geofabrik's pinned New York extract, downloaded from the release if missing."""
     if not extract.exists():
         extract.parent.mkdir(parents=True, exist_ok=True)
-        print(f"fetching {EXTRACT_URL}")
         # Beside it and renamed into place, so an interrupted fetch leaves no extract,
         # and only once its checksum is the pinned one.
         part = extract.with_name(f"{extract.name}.part")
-        retrieve(EXTRACT_URL, part)
+        release_asset(EXTRACT_RELEASE, EXTRACT, part)
         digest = sha256()
         with part.open("rb") as f:
             while chunk := f.read(1 << 20):

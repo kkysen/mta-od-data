@@ -144,7 +144,7 @@ to the OpenStreetMap platforms its trains stop at
 (© OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright)),
 read from [Geofabrik's New York extract](https://download.geofabrik.de/north-america/us/new-york.html)
 of the 1st of a month, pinned by name and checksum in `platforms.py`
-(fetched to `data/osm/` if missing, ~500MB),
+(~500MB, downloaded from the `osm-extract` release to `data/osm/` when it has to be cut),
 through its subway, cut from it once and kept in the cache (`platforms.subway_map`),
 as are each feed's trips' stops (`platforms.feed_stops`),
 writing the checked-in [`platforms.csv`](ridership/platforms.csv)
@@ -220,10 +220,13 @@ uv run mta-od-data repin mbta
 Looks in [Geofabrik's listing](https://download.geofabrik.de/north-america/us/new-york/)
 for a New York extract of the 1st of a month newer than the one pinned in `platforms.py`.
 If there is one, it fetches it to `data/osm/` (~500MB, as Geofabrik publishes no sha256 to pin it by),
-checks it against Geofabrik's md5, and repins `platforms.py` to it by name and sha256.
+checks it against Geofabrik's md5, uploads it to the `osm-extract` release
+(which everything else downloads it from, as Geofabrik keeps it only a few months and can't always be reached),
+and repins `platforms.py` to it by name and sha256.
 `build platforms` and `build station-access` then rebuild their files from it;
 the reports that route, and the walks cut from OSM
 (`osm-walks`, `lidar-walks`, and `lidar-access`), are left for a local run.
+It needs `gh` signed in with permission to upload to the release.
 
 ```sh
 uv run mta-od-data repin osm

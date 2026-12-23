@@ -7,7 +7,6 @@ the fixture's day and stations are chosen for this one.
 """
 
 import re
-import subprocess
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,6 +16,7 @@ from typer import Typer
 
 from mta_od_data import ROOT
 from mta_od_data.mbta import DEFAULT_FEED, RELEASE, SHA256, URL, fetch_from_mbta
+from mta_od_data.repin.release import upload_new
 
 app = Typer()
 
@@ -46,18 +46,6 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def gh(args: list[str]) -> str:
-    """`gh` run with `args`, its output, failing on a nonzero exit."""
-    return subprocess.run(
-        ["gh", *args], check=True, capture_output=True, text=True
-    ).stdout
-
-
-def release_assets() -> set[str]:
-    out = gh(["release", "view", RELEASE, "--json", "assets", "--jq", ".assets[].name"])
-    return set(out.split())
-
-
 def repin(
     feed: Path = DEFAULT_FEED, pin_file: Path = PIN_FILE, pinned: str = SHA256
 ) -> bool:
@@ -74,13 +62,8 @@ def repin(
             return False
         print(f"{URL} has changed: sha256 {digest}, not the pinned {pinned}")
         # Uploaded first, so a pin is never moved to an asset that isn't there.
-        # Never overwritten: an earlier run may have uploaded this one already.
         asset = fresh.rename(Path(tmp) / asset_name(digest))
-        if asset.name in release_assets():
-            print(f"{asset.name} is already in the {RELEASE} release")
-        else:
-            print(f"uploading {asset.name} to the {RELEASE} release")
-            gh(["release", "upload", RELEASE, str(asset)])
+        upload_new(RELEASE, asset)
         asset.replace(feed)
     pin_file.write_text(repinned(pin_file.read_text(), digest))
     print(f"repinned {pin_file} to {digest}")
