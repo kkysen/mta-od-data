@@ -191,6 +191,28 @@ JOINED_COMPLEXES = {"609": "611"}
 # 86 St's (R) at 78 St, 870 m from its platforms and 80 m from 77 St's.
 WRONG_ENTRANCES = {("R44", 40.6302302, -74.0254577)}
 
+# Fields of the MTA's elevators and escalators that are wrong or mislead
+# about their station's depth, corrected, by the lift's code.
+LIFT_FIXES = {
+    # Smith-9 Sts' escalators between the street and the intermediate mezzanine,
+    # by their own notes, but listed as not reaching the street.
+    "ES313": {"street_access": "YES"},
+    "ES314": {"street_access": "YES"},
+    "ES348": {"street_access": "YES"},
+    # 14 St's (1,2,3), from the corner of 7 Av, by its own notes, listed the same way.
+    "EL615": {"street_access": "YES"},
+    # Beach 67 St's, listed as rising 100 ft between 2 landings
+    # to an elevated station OSM puts at level 2.
+    "EL480": {"elevator_rise": ""},
+    # Only from the mezzanine to the platform, at stations where
+    # no rise from the street to the mezzanine is given, so not the whole depth:
+    # Beach 67 St's other, 14 St's (F,M), and Court Sq's (G).
+    "EL481": {"elevator_rise": ""},
+    "EL613": {"elevator_rise": ""},
+    "EL614": {"elevator_rise": ""},
+    "EL469": {"elevator_rise": ""},
+}
+
 # Entrances reached by a long walk inside the station,
 # by the MTA's entrance coordinates.
 WALKS = {
@@ -267,7 +289,8 @@ def _chain(lifts: list[Lift]) -> float:
 def lift_depths(lifts: list[dict[str, str]]) -> dict[str, LiftDepths]:
     """Each station's `LiftDepths`, by MTA station ID."""
     by_station: dict[str, tuple[list[Lift], list[Lift]]] = {}
-    for row in lifts:
+    for listed in lifts:
+        row = listed | LIFT_FIXES.get(listed["equipment_code"], {})
         rise = row["elevator_rise"] or row["escalator_rise"]
         lift = Lift(feet(rise) if rise else nan, row["street_access"] == "YES")
         elevators, escalators = by_station.setdefault(

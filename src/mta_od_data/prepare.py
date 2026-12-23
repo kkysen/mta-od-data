@@ -42,7 +42,11 @@ STATIONS_URL = "https://data.ny.gov/resource/39hk-dx4f.csv?$limit=1000"
 DEFAULT_ENTRANCES_CSV = DATA / "entrances.csv"
 DEFAULT_LIFTS_CSV = DATA / "lifts.csv"
 ENTRANCES_URL = "https://data.ny.gov/resource/i9wp-a4ja.csv?$limit=10000"
-LIFTS_URL = "https://data.ny.gov/resource/94fv-bak7.csv?$limit=10000"
+# In order of their unique codes: unordered, each fetch shuffles the rows,
+# hiding the few edited ones in the diff.
+LIFTS_URL = (
+    "https://data.ny.gov/resource/94fv-bak7.csv?$limit=10000&$order=equipment_code"
+)
 
 # Every one of these is functionally determined by the complex ID next to it
 # (verified over all 121M rows: one distinct value per ID), so they're the
