@@ -19,7 +19,7 @@ Produced by `mta-od-data ridership --by line --month 2025-09 --markdown-out src/
 | Broadway | 794,120 | 1,036,511 | 5:00 PM | 82,597 |
 | 6 Av | 764,944 | 1,001,442 | 5:00 PM | 85,973 |
 | Queens Blvd | 527,034 | 671,264 | 5:00 PM | 56,377 |
-| Flushing | 516,094 | 591,697 | 5:00 PM | 57,235 |
+| Flushing | 525,364 | 602,892 | 5:00 PM | 51,204 |
 | Lexington Av express | 511,535 | 688,825 | 5:00 PM | 51,142 |
 | Lexington Av local | 507,090 | 662,710 | 8:00 AM | 48,768 |
 | 8 Av local | 459,946 | 595,868 | 5:00 PM | 43,351 |
@@ -39,15 +39,16 @@ Produced by `mta-od-data ridership --by line --month 2025-09 --markdown-out src/
 | Queens Blvd local | 292,226 | 389,972 | 7:00 AM | 24,642 |
 | Queens Blvd west express | 290,008 | 367,291 | 5:00 PM | 28,911 |
 | 4 Av | 289,409 | 352,331 | 8:00 AM | 30,757 |
+| Flushing local | 269,886 | 300,961 | 5:00 PM | 22,037 |
 | Fulton St | 266,016 | 363,777 | 5:00 PM | 25,315 |
 | 6 Av express | 260,792 | 350,182 | 5:00 PM | 28,117 |
 | Brighton | 240,317 | 320,557 | 8:00 AM | 24,118 |
-| Flushing local | 236,910 | 262,562 | 7:00 AM | 17,286 |
 | Queens Blvd west local | 199,401 | 264,672 | 8:00 AM | 16,373 |
 | Jamaica | 197,008 | 264,958 | 8:00 AM | 19,045 |
 | Queens Blvd east | 192,702 | 253,113 | 7:00 AM | 17,201 |
-| White Plains Rd | 172,612 | 257,573 | 7:00 AM | 19,724 |
-| Jerome Av | 168,465 | 238,843 | 7:00 AM | 13,842 |
+| White Plains Rd | 172,614 | 257,575 | 7:00 AM | 19,724 |
+| Jerome Av | 168,474 | 238,857 | 7:00 AM | 13,842 |
+| Jerome Av local | 168,465 | 238,843 | 7:00 AM | 13,842 |
 | Culver | 163,798 | 206,513 | 8:00 AM | 16,962 |
 | SAS Phase 1 | 155,806 | 202,185 | 8:00 AM | 16,612 |
 | Eastern Pkwy express | 154,633 | 207,253 | 8:00 AM | 15,700 |
@@ -61,11 +62,11 @@ Produced by `mta-od-data ridership --by line --month 2025-09 --markdown-out src/
 | 4 Av local | 137,443 | 168,581 | 8:00 AM | 11,727 |
 | Lenox Av | 132,396 | 194,628 | 8:00 AM | 11,961 |
 | Pelham | 132,255 | 192,126 | 7:00 AM | 14,531 |
+| White Plains Rd local | 127,321 | 191,398 | 7:00 AM | 11,825 |
 | Concourse | 120,009 | 188,691 | 7:00 AM | 10,656 |
 | Jamaica local | 118,868 | 159,458 | 8:00 AM | 11,742 |
 | Brighton local | 115,635 | 152,718 | 8:00 AM | 10,523 |
 | Concourse local | 113,470 | 177,543 | 7:00 AM | 9,029 |
-| White Plains Rd local | 113,116 | 167,866 | 3:00 PM | 10,231 |
 | Astoria | 104,899 | 122,659 | 8:00 AM | 10,818 |
 | Fulton St local | 98,479 | 130,630 | 5:00 PM | 7,579 |
 | Nostrand Av | 86,753 | 111,669 | 8:00 AM | 8,411 |
@@ -78,14 +79,14 @@ Produced by `mta-od-data ridership --by line --month 2025-09 --markdown-out src/
 | 42 St Shuttle | 58,583 | 78,683 | 5:00 PM | 6,823 |
 | Hillside Av local | 58,334 | 80,985 | 5:00 PM | 5,024 |
 | Myrtle Av | 50,117 | 63,010 | 8:00 AM | 4,526 |
+| Flushing express | 45,814 | 51,344 | 5:00 PM | 7,993 |
 | Lower Culver | 42,284 | 57,402 | 7:00 AM | 4,515 |
-| Flushing express | 39,525 | 44,947 | 5:00 PM | 6,721 |
 | Lower Culver local | 39,166 | 53,376 | 7:00 AM | 4,219 |
 | Pelham express | 36,922 | 55,552 | 7:00 AM | 5,532 |
 | Rockaway | 29,331 | 52,320 | 5:00 PM | 2,808 |
 | Jamaica express | 28,640 | 39,185 | 8:00 AM | 4,434 |
 | Dyre Av | 26,911 | 40,735 | 7:00 AM | 3,101 |
-| White Plains Rd express | 22,232 | 33,055 | 7:00 AM | 5,075 |
+| White Plains Rd express | 22,236 | 33,061 | 7:00 AM | 5,075 |
 | Far Rockaway branch | 17,237 | 35,445 | 7:00 AM | 1,689 |
 | Lefferts branch | 17,210 | 26,170 | 7:00 AM | 1,832 |
 | Concourse express | 15,423 | 25,897 | 8:00 AM | 3,307 |
@@ -94,6 +95,7 @@ Produced by `mta-od-data ridership --by line --month 2025-09 --markdown-out src/
 | Culver express | 2,654 | 3,558 | 7:00 AM | 1,559 |
 | Upper Culver express | 2,654 | 3,558 | 7:00 AM | 1,559 |
 | Hillside Av express | 2,322 | 3,344 | 7:00 AM | 982 |
+| Jerome Av express | 406 | 600 | 10:00 AM | 144 |
 
 </details>
 
