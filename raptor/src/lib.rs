@@ -10,6 +10,7 @@ pub mod lidar;
 pub mod od;
 pub mod passages;
 pub mod pathways;
+pub mod platform_walks;
 pub mod platforms;
 pub mod raptor;
 pub mod report;
@@ -36,12 +37,13 @@ use crate::assign::{
 use crate::batch::{Version, load_versions, pick_dates};
 use crate::gtfs::{Feed, Secs, parse_time};
 use crate::od::{Complexes, OdRow, load_service_day, load_service_days};
+use crate::platform_walks::PlatformWalks;
 use crate::platforms::Platforms;
 use crate::raptor::Router;
 use crate::report::Timings;
 use crate::sums::{DateCompared, PathRiders, py_compare_dates};
 use crate::timetable::{StopIdx, Timetable};
-use crate::walks::{StreetWalks, Walks};
+use crate::walks::{PLATFORM_EDGES, StreetWalks, Walks};
 
 /// Assigning a date allocates path text, journeys, and intervals on every core:
 /// glibc's `malloc` and `free` took ~26% of a date's samples.
@@ -196,6 +198,8 @@ fn trip_ids(tt: &Timetable) -> Vec<Vec<String>> {
 /// (`street_transfers_out`).
 /// Without `hourly`, the paths aren't written to `out`, only their riders over the day
 /// (`path_riders_out`), a sixth of the size, which is all most reports read.
+/// Beside `stations` is how long each stop's platform is (`PLATFORM_EDGES`),
+/// for transfers with no known stairs.
 /// Summaries are in `jobs`' order.
 #[allow(clippy::too_many_arguments)]
 pub fn assign_dates(
@@ -222,6 +226,11 @@ pub fn assign_dates(
         Transfers::Gtfs => None,
     };
 
+    let platform_walks = PlatformWalks::load(
+        &stations.with_file_name(PLATFORM_EDGES),
+        &config.speeds,
+        &config.cars,
+    )?;
     let passages = passages::load(dir)?;
     let lidar_walks = lidar::load(dir)?;
     let osm_walks = lidar::load_osm(dir)?;
@@ -240,6 +249,7 @@ pub fn assign_dates(
                 Transfers::Osm => tt.use_osm_transfers(
                     complexes.stops.values().map(Vec::as_slice),
                     platforms.as_ref().expect("loaded for osm"),
+                    &platform_walks,
                     &config.speeds,
                 ),
             }
@@ -255,7 +265,7 @@ pub fn assign_dates(
             // LiDAR maps' walks over any other inside the gates,
             // before passages, which are walked from them.
             tt.use_walks(&lidar_walks, &config.speeds, &config.cars);
-            tt.use_passages(&passages, &complexes, &config.speeds);
+            tt.use_passages(&passages, &complexes, &platform_walks, &config.speeds);
             // Last, so as not to replace any walk there is.
             if let Some(all) = &street_walks {
                 let walks = Walks::for_feed(all, &[&tt], &[]);

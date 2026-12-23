@@ -225,6 +225,15 @@ or up a flight and down where those are on one level or unknown,
 not Anita's flat 60s on top of the walk.
 Only South Ferry's 1 and Whitehall St's R and W have no `transfers.txt` row on any version so far,
 both on OSM's level -3, 127 m apart: 117s, not 154s.
+As these guesses don't know where the stairs meet the platform,
+each starts with an average walk along the platform riders leave (`platform_walks.rs`),
+by the length of the edge its trains stop at (`data/platform_edges.csv`):
+riders anywhere along the train walk 0.3 of it,
+as they do on average at the platforms measured off LiDAR maps and 3D models,
+0.31 by pair of platforms and 0.32 by station, or 0.29 and 0.28 by OSM's indoor ways;
+and those who plan their car walk their bell curve's average, about 14 m (`cars`).
+So a 600 ft platform's walk is 26s, 0.19 of it, as it is on average where the stairs are known.
+The Staten Island Railway's platforms, with no measured edges, get none.
 Cross-platform changes are free under both.
 
 Over these guesses, where OSM maps a station's insides well enough to join two platforms,
@@ -295,7 +304,8 @@ so far the 42 St Connection,
 from 42 St-Bryant Pk's B, D, F, and M platform up a level to Times Sq's shuttle platform.
 A passage is timed as a complex's other walks between platforms are under OSM's:
 its ends' straight-line distance at `speeds`' 3 mph walk, platform middle to platform middle,
-plus a flight of stairs a level, about 190s for the 42 St Connection.
+plus a flight of stairs a level, about 190s for the 42 St Connection,
+after the average walk along the platform to it from a train at its end.
 Every stop of either complex gets a footpath to every stop of the other through it,
 by its complex's own walks to and from the passage's ends,
 as RAPTOR takes one footpath a change.
@@ -386,18 +396,14 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Give transfers with no known stairs an average walk along the platform,
-   as from riders spread along the train:
-   a quarter of the platform,
-   or 0.3 of it, as the measured transfers average.
-2. Fix OSM's over-long stairs,
+1. Fix OSM's over-long stairs,
    checked against the measured stations and the depths measured by hand
    (Lenox Av about 14 ft, St Nicholas Av's southbound 46 steps, about 24.5 ft).
-3. Measure the passage between 42 St-Port Authority and Times Sq,
+2. Measure the passage between 42 St-Port Authority and Times Sq,
    and check it against a timed 164s, by a fast walker.
-4. Read Candy Chan's station drawings:
+3. Read Candy Chan's station drawings:
    Grand Central first, then 96 St's underpass and overpass, and 4 Av-9 St.
-5. Check how much riders crowd near the stairs (`cars`, now half within about a car)
+4. Check how much riders crowd near the stairs (`cars`, now half within about a car)
    against timed transfers.
 
 Settled, so not to be asked again:

@@ -235,10 +235,10 @@ struct EdgeRow {
     length_ft: f64,
 }
 
-/// The file beside `station_access.csv` with each stop's platform edge.
-const EDGES: &str = "platform_edges.csv";
+/// The file beside `station_access.csv` and `stations.csv` with each stop's platform edge.
+pub const PLATFORM_EDGES: &str = "platform_edges.csv";
 
-const METRES_PER_FOOT: f64 = 0.3048;
+pub const METRES_PER_FOOT: f64 = 0.3048;
 
 impl AccessRow {
     /// This estimate's times at `speeds`:
@@ -326,7 +326,7 @@ pub fn load_stations(
         .iter()
         .map(|m| (m.station.as_str(), m.platform.as_str()))
         .collect();
-    let edges = path.with_file_name(EDGES);
+    let edges = path.with_file_name(PLATFORM_EDGES);
     let mut reader =
         csv::Reader::from_path(&edges).with_context(|| format!("opening {}", edges.display()))?;
     for row in reader.deserialize() {
