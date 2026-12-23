@@ -25,7 +25,7 @@ from mta_od_data._raptor import (
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
 from mta_od_data.downloads import gtfs_feeds, od_parquet
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
-from mta_od_data.routing import route_range
+from mta_od_data.routing import pick_dates, route_range
 from mta_od_data.street_walks import cut
 
 app = Typer()
@@ -215,9 +215,7 @@ def assign_range(
         mta-od-data raptor assign-range --from 2025-08-11 --to 2025-12-31
     """
     route_range(
-        start,
-        end,
-        gtfs_feeds(),
+        pick_dates(gtfs_feeds(), start, end),
         od_parquet(),
         DEFAULT_STATIONS,
         DEFAULT_PLATFORMS,

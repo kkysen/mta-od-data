@@ -10,7 +10,15 @@ from csv import DictWriter
 from datetime import date
 from pathlib import Path
 
-from mta_od_data._raptor import assign_dates, load_versions, pick_weekdays
+from mta_od_data._raptor import (
+    Version,
+    assign_dates,
+    load_versions,
+    pick_weekdays,
+)
+
+# A date routed, the feed version it's routed on, and how many days it stands for.
+type Pick = tuple[date, Version, int]
 
 MANIFEST_FIELDS = [
     "date",
@@ -30,10 +38,14 @@ MANIFEST_FIELDS = [
 ]
 
 
+def pick_dates(gtfs_dir: Path, start: date, end: date) -> list[Pick]:
+    """A representative date per (month, weekday) from `start` to `end`,
+    with the latest feed version in `gtfs_dir` covering it."""
+    return pick_weekdays(load_versions(gtfs_dir), start, end)
+
+
 def route_range(
-    start: date,
-    end: date,
-    gtfs_dir: Path,
+    picks: list[Pick],
     od: Path,
     stations: Path,
     platforms: Path,
@@ -43,13 +55,11 @@ def route_range(
     out_dir: Path,
     named: Path | None = None,
 ) -> Path:
-    """Route a representative date per (month, weekday) from `start` to `end`
-    into `out_dir`, with the latest feed version covering it,
+    """Route each of `picks` (`pick_dates`) into `out_dir`,
     and write a manifest of the dates run and how many days each stands for,
     naming their files as in `named` if given, where `out_dir` will be moved to.
     Returns the manifest's path."""
     named = named or out_dir
-    picks = pick_weekdays(load_versions(gtfs_dir), start, end)
     out_dir.mkdir(parents=True, exist_ok=True)
     outs = [out_dir / f"paths-{day}.parquet" for day, _, _ in picks]
     summaries = assign_dates(

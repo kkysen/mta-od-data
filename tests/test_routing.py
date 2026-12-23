@@ -4,16 +4,13 @@ from csv import DictReader
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
 from mta_od_data import routing
+from mta_od_data._raptor import Version
 from mta_od_data.routing import route_range
-
-
-@dataclass(frozen=True, slots=True)
-class FakeVersion:
-    path: Path
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,34 +27,32 @@ class FakeSummary:
 def test_manifest_names_files_where_they_will_be(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    feed = FakeVersion(tmp_path / "gtfs" / "feed.zip")
+    with ZipFile(tmp_path / "feed.zip", "w") as zipped:
+        zipped.writestr("stops.txt", "stop_id\n")
+        zipped.writestr("trips.txt", "trip_id\n")
+        zipped.writestr("stop_times.txt", "trip_id\n")
+        zipped.writestr(
+            "calendar.txt",
+            "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,"
+            "start_date,end_date\n"
+            "daily,1,1,1,1,1,1,1,20250901,20250930\n",
+        )
+    feed = Version.open(tmp_path / "feed.zip")
     days = [(date(2025, 9, 17), feed, 4), (date(2025, 9, 18), feed, 5)]
 
-    def load_versions(gtfs_dir: Path) -> list[FakeVersion]:
-        return [feed]
-
-    def pick_weekdays(
-        versions: list[FakeVersion], start: date, end: date
-    ) -> list[tuple[date, FakeVersion, int]]:
-        return days
-
     def assign_dates(
-        jobs: list[tuple[FakeVersion, date, Path]], *_: object
+        jobs: list[tuple[Version, date, Path]], *_: object
     ) -> list[FakeSummary]:
         return [
             FakeSummary(out.with_name(f"path-texts-{day}.parquet"))
             for _, day, out in jobs
         ]
 
-    monkeypatch.setattr(routing, "load_versions", load_versions)
-    monkeypatch.setattr(routing, "pick_weekdays", pick_weekdays)
     monkeypatch.setattr(routing, "assign_dates", assign_dates)
     building = tmp_path / "abc.partial"
     final = tmp_path / "abc"
     manifest = route_range(
-        date(2025, 9, 1),
-        date(2025, 9, 30),
-        tmp_path / "gtfs",
+        days,
         tmp_path / "od.parquet",
         tmp_path / "stations.csv",
         tmp_path / "platforms.csv",

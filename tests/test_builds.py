@@ -4,6 +4,7 @@ and the same of what each `build` command writes, for the tests to check."""
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -14,6 +15,21 @@ from mta_od_data.builds import (
     built_station_access,
     routed,
 )
+from mta_od_data.routing import Pick
+
+
+def write_feed(gtfs: Path, name: str, start: date, end: date) -> None:
+    """A feed version of only a calendar, from `start` to `end`."""
+    days = "monday,tuesday,wednesday,thursday,friday,saturday,sunday"
+    with ZipFile(gtfs / f"{name}.zip", "w") as feed:
+        feed.writestr("stops.txt", "stop_id\n")
+        feed.writestr("trips.txt", "trip_id\n")
+        feed.writestr("stop_times.txt", "trip_id\n")
+        feed.writestr(
+            "calendar.txt",
+            f"service_id,{days},start_date,end_date\n"
+            f"daily,1,1,1,1,1,1,1,{start:%Y%m%d},{end:%Y%m%d}\n",
+        )
 
 
 @pytest.fixture
@@ -21,7 +37,7 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[Path]:
     """Each run routed, into a cache and from inputs of its own."""
     inputs = tmp_path / "inputs"
     (inputs / "gtfs").mkdir(parents=True)
-    (inputs / "gtfs" / "feed.zip").write_bytes(b"feed")
+    write_feed(inputs / "gtfs", "2025-08", date(2025, 8, 1), date(2026, 1, 31))
     (inputs / "od.parquet").write_bytes(b"od")
     for name in ["stations.csv", "access.csv", "platform_edges.csv", "streets.osm.pbf"]:
         (inputs / name).write_text(name)
@@ -43,12 +59,12 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[Path]:
     monkeypatch.setattr(builds, "DEFAULT_ACCESS", inputs / "access.csv")
     built: list[Path] = []
 
-    def route_range(start: date, *args: object) -> Path:
+    def route_range(picks: list[Pick], *args: object) -> Path:
         *_, out_dir, named = args
         assert isinstance(out_dir, Path) and isinstance(named, Path)
         built.append(named)
         out_dir.mkdir()
-        (out_dir / "manifest.csv").write_text(f"date\n{start}\n")
+        (out_dir / "manifest.csv").write_text(f"date\n{picks[0][0]}\n")
         return out_dir / "manifest.csv"
 
     monkeypatch.setattr(builds, "route_range", route_range)
@@ -60,7 +76,7 @@ def test_routed_once(runs: list[Path], tmp_path: Path) -> None:
     assert routed() == manifest
     assert runs == [manifest.parent]
     assert manifest.parent.parent == tmp_path / "cache" / "routing"
-    assert manifest.read_text() == "date\n2025-08-11\n"
+    assert manifest.read_text() == "date\n2025-08-18\n"
 
 
 def test_routed_again_when_inputs_change(runs: list[Path], tmp_path: Path) -> None:
@@ -89,6 +105,23 @@ def test_entrances_only_with_street_walks(runs: list[Path], tmp_path: Path) -> N
     (tmp_path / "inputs" / "access.csv").write_text("other times")
     assert routed() == plain
     assert routed(street_walks=True) != walked
+
+
+def test_routed_again_only_for_a_feed_version_it_routes_on(
+    runs: list[Path], tmp_path: Path
+) -> None:
+    gtfs = tmp_path / "inputs" / "gtfs"
+    first = routed()
+    write_feed(gtfs, "2026-02", date(2026, 2, 1), date(2026, 5, 31))
+    assert routed() == first
+    # Fetched later, and covering December, so December's dates are routed on it.
+    write_feed(gtfs, "2026-03", date(2025, 11, 30), date(2026, 1, 31))
+    second = routed()
+    assert second != first
+    # The same version, edited.
+    write_feed(gtfs, "2026-03", date(2025, 11, 30), date(2026, 2, 28))
+    assert routed() not in {first, second}
+    assert len(runs) == 3
 
 
 @pytest.fixture
