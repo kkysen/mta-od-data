@@ -15,7 +15,7 @@ and floors outside the fare gates are named `outside` or `street`.
 The extract keeps, in each object's place in the model (Blender's world space):
 - each curve's outlines, as Blender draws them, within a centimetre;
 - each mesh's bounds, and the middles of its lowest and highest points,
-  a stair's foot and top, with its Array modifiers applied;
+  a stair's bottom and top, with its Array modifiers applied;
 - each object's collections, and any modifiers it doesn't apply.
 
 The `.blend` files themselves aren't checked in,
@@ -46,7 +46,7 @@ ARRAY_CONSTANT = 1
 ARRAY_RELATIVE = 2
 ARRAY_OBJECT = 4
 ARRAY_FIXED_COUNT = 0
-# A mesh's foot and top: the middle of its points this near its lowest and highest.
+# A mesh's bottom and top: the middle of its points this near its lowest and highest.
 END_M = 0.25
 # Rounded to the centimetre, and outlines kept within a centimetre
 # of Blender's, with as few points as that needs.
@@ -221,7 +221,7 @@ def extract(path: Path) -> dict[str, Any]:
             | {
                 "min": rounded(pts.min(0)),
                 "max": rounded(pts.max(0)),
-                "foot": rounded(pts[pts[:, 2] < lo + END_M].mean(0)),
+                "bottom": rounded(pts[pts[:, 2] < lo + END_M].mean(0)),
                 "top": rounded(pts[pts[:, 2] > hi - END_M].mean(0)),
             }
         )
