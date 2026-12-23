@@ -2,4 +2,4 @@
 # Python and the Python tools are not: `uv` manages those through `uv.lock`.
 [tools]
 pre-commit = "4.7.0"
-uv = "0.13.3"
+uv = "0.14.0"
