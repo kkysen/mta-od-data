@@ -17,7 +17,7 @@ The reports that route are checked on every commit for one month, `MONTH`,
 from a copy of each report for it in a folder named for it beside the full one,
 as a fifth of the routing, so a commit still shows how it moves their numbers.
 Their full reports, over all of `builds.report_dates`, are marked `full`,
-and checked by the `pytest-full` hook before each push instead.
+and checked only in CI, or by hand with `pytest -m full`.
 """
 
 import shlex
@@ -46,7 +46,7 @@ class Snapshot:
     # Keep in sync with the snapshot file's own "Produced by" line.
     cmd: list[str]
     path: Path
-    # Checked before each push rather than on each commit (see the docstring).
+    # Checked in CI rather than on each commit (see the docstring).
     full: bool = False
 
 

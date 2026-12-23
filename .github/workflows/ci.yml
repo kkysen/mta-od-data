@@ -29,7 +29,8 @@ jobs:
 
       # Every report builds what it reads, as its command does:
       # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
-      # the GTFS feeds and OSM extract, and the two routings (about 5:00 each).
+      # the GTFS feeds and OSM extract, and the routings.
+      # The `full` reports, over all their dates, are checked only here, not by a git hook.
       # Nothing skips, so a missing input fails CI.
       - name: pytest
         env:

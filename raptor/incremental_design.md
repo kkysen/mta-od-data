@@ -191,8 +191,8 @@ which are instead cached by content.
 The incremental path is only an optimization,
 so every result must be byte-identical to a full run's.
 
-- `pytest-full`, before each push, reroutes and recounts in full and compares the reports,
-  so an incremental result that differs fails the push.
+- CI, on each PR, reroutes and recounts in full and compares the reports (`pytest -m full`),
+  so an incremental result that differs fails it.
 - A test running both paths on a small fixture (a few origins, one changed walk)
   and comparing the outputs exactly, for every kind of change above.
 - At first, a debug flag that runs both and diffs them on real data, per origin.

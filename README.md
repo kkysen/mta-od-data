@@ -261,7 +261,7 @@ it fails with a diff and the regen command
 rather than rewriting the snapshot itself.
 Each report builds what it reads, as its command does,
 so a commit changing what routes reruns the routing in the hook,
-two runs of about 5:00 each, and one changing nothing it reads reruns nothing.
+for the dates it checks, and one changing nothing it reads reruns nothing.
 
 Those snapshot tests are marked `e2e` (see `pytest.ini_options` in [`pyproject.toml`](pyproject.toml)),
 because they can route, which takes very long.
@@ -272,8 +272,9 @@ The reports that route, `ridership`'s, `free-transfers`', and `wait-times`',
 are checked on each commit for September 2025 alone (`--month 2025-09`),
 from versions of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
-Their full reports are checked by `pytest-full` (`-m full`) before each push instead,
-which `pre-commit install` sets up beside the commit hooks.
+Their full reports are checked only in CI:
+after a change to what routes, `uv run pytest -m full` checks them locally, in about 4:00.
+Regenerate them along with the month's, or CI fails.
 
 ## Design docs
 
