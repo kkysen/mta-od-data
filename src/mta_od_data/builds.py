@@ -39,9 +39,10 @@ from shutil import rmtree
 
 from typer import BadParameter
 
+from mta_od_data._raptor import Version
 from mta_od_data.access import EDGES, build_station_access
 from mta_od_data.access import TABLE as DEFAULT_ACCESS
-from mta_od_data.artifacts import CACHE, cached, key, locked, modules
+from mta_od_data.artifacts import CACHE, cached, cached_value, key, locked, modules
 from mta_od_data.downloads import (
     entrances_csv,
     gtfs_feeds,
@@ -128,6 +129,25 @@ def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
         return [tuple(row[c] for c in PLATFORM_COLUMNS) for row in DictReader(f)]
 
 
+def picked_dates(start: date, end: date) -> list[tuple[date, Path, int]]:
+    """`pick_dates`' dates from `start` to `end`, each with its feed version's zip
+    and the days it stands for: cached, as only reading every version tells,
+    in seconds, which routing needs only for the dates it routes."""
+    gtfs = gtfs_feeds().resolve()
+    zips = sorted(gtfs.glob("*.zip"))
+    entry = key(
+        [*modules("mta_od_data.routing", extensions()), *zips], [], (start, end)
+    )
+    picks = cached_value(
+        CACHE / "picked-dates" / f"{entry}.pickle",
+        lambda: [
+            (day, version.path.name, days)
+            for day, version, days in pick_dates(gtfs, start, end)
+        ],
+    )
+    return [(day, gtfs / name, days) for day, name, days in picks]
+
+
 def routed(
     street_walks: bool = False,
     start: date = REPORT_FROM,
@@ -137,7 +157,7 @@ def routed(
     """`raptor assign-range --from start --to end`'s manifest,
     with `--street-walks` if `street_walks`, on the OD data of `start`'s year,
     routed first if it hasn't been on these inputs."""
-    picks = pick_dates(gtfs_feeds().resolve(), start, end)
+    picks = picked_dates(start, end)
     od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()
@@ -160,8 +180,7 @@ def routed(
     # Hashed once for all the dates, as the extension and the streets are big.
     shared = key(contents, [od], (street_walks, level, platform_rows(platforms)))
     entries = [
-        dates / key([version.path], [], (shared, day.isoformat()))
-        for day, version, _ in picks
+        dates / key([feed], [], (shared, day.isoformat())) for day, feed, _ in picks
     ]
     weighed = [
         (entry, days) for entry, (_, _, days) in zip(entries, picks, strict=True)
@@ -185,8 +204,11 @@ def routed(
                 together = dates / f"{run.name}.partial"
                 if together.exists():
                     rmtree(together)
+                versions = {
+                    feed: Version.open(feed) for feed in {f for (_, f, _), _ in missing}
+                }
                 route_range(
-                    [pick for pick, _ in missing],
+                    [(day, versions[feed], days) for (day, feed, days), _ in missing],
                     od,
                     stations,
                     platforms,

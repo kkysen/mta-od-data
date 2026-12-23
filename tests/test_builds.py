@@ -100,6 +100,18 @@ def test_routed_once(runs: list[list[date]], tmp_path: Path) -> None:
     assert len(runs[0]) == 25
 
 
+def test_feed_versions_not_read_again(
+    runs: list[list[date]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = routed()
+
+    def pick_dates(*args: object) -> list[Pick]:
+        raise AssertionError("read every feed version again")
+
+    monkeypatch.setattr(builds, "pick_dates", pick_dates)
+    assert routed() == manifest
+
+
 def test_only_dates_not_yet_routed_are(runs: list[list[date]]) -> None:
     september = routed(start=date(2025, 9, 1), end=date(2025, 9, 30))
     every = routed()
