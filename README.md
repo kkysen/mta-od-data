@@ -91,8 +91,8 @@ rather than built from MTA's 27GB CSV
 What's derived from them, like the routing and the OD factors the reports read,
 is cached on disk outside the repo, in `~/.cache/mta-od-data/`,
 each keyed on everything it was built from,
-so it's built again only when one of those changes
-(about 5:00 for a routing run).
+so it's built again only when one of those changes,
+and routing only the dates it changes.
 `~/.cache/mta-od-data/` also holds `analyze`'s scans of the OD data and `ridership`'s computed rows,
 and `.scratch/duckdb/`, in the repo, is DuckDB's spill directory.
 

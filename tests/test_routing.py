@@ -1,4 +1,5 @@
-"""`route_range`'s manifest, with the routing itself faked."""
+"""`route_range`'s manifest, with the routing itself faked,
+and runs split into their dates, and joined from them."""
 
 from csv import DictReader
 from dataclasses import dataclass
@@ -7,10 +8,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
+from routed_run import KINDS, write_run
 
 from mta_od_data import routing
 from mta_od_data._raptor import Version
-from mta_od_data.routing import route_range
+from mta_od_data.routing import join_runs, read_rows, route_range, split_run
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,9 +26,7 @@ class FakeSummary:
     unassigned_no_departure: float = 0.0
 
 
-def test_manifest_names_files_where_they_will_be(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_manifest_of_each_date(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     with ZipFile(tmp_path / "feed.zip", "w") as zipped:
         zipped.writestr("stops.txt", "stop_id\n")
         zipped.writestr("trips.txt", "trip_id\n")
@@ -49,8 +49,7 @@ def test_manifest_names_files_where_they_will_be(
         ]
 
     monkeypatch.setattr(routing, "assign_dates", assign_dates)
-    building = tmp_path / "abc.partial"
-    final = tmp_path / "abc"
+    run = tmp_path / "abc"
     manifest = route_range(
         days,
         tmp_path / "od.parquet",
@@ -59,15 +58,54 @@ def test_manifest_names_files_where_they_will_be(
         tmp_path / "assign.json5",
         1,
         None,
-        building,
-        named=final,
+        run,
     )
-    assert manifest == building / "manifest.csv"
+    assert manifest == run / "manifest.csv"
     rows = list(DictReader(manifest.open()))
     assert [(r["date"], r["days"], r["day_of_week"]) for r in rows] == [
         ("2025-09-17", "4", "Wednesday"),
         ("2025-09-18", "5", "Thursday"),
     ]
-    assert rows[0]["paths"] == str(final / "paths-2025-09-17.parquet")
-    assert rows[0]["path_texts"] == str(final / "path-texts-2025-09-17.parquet")
-    assert rows[0]["trips"] == str(final / "trips-2025-09-17.parquet")
+    assert rows[0]["paths"] == str(run / "paths-2025-09-17.parquet")
+    assert rows[0]["path_texts"] == str(run / "path-texts-2025-09-17.parquet")
+    assert rows[0]["trips"] == str(run / "trips-2025-09-17.parquet")
+
+
+def test_runs_split_and_joined(tmp_path: Path) -> None:
+    days = [date(2025, 9, 16), date(2025, 9, 17), date(2025, 9, 18)]
+    # Two routed together, sharing texts, and one apart, whose texts have their name.
+    together = tmp_path / "together"
+    together.mkdir()
+    write_run(together, [(days[0], 1), (days[1], 1)])
+    apart = tmp_path / "apart"
+    apart.mkdir()
+    write_run(apart, [(days[0], 1), (days[2], 1)], "again")
+    for run, day in [(together, days[0]), (together, days[1]), (apart, days[2])]:
+        split_run(run, day, tmp_path / str(day))
+        assert len(read_rows(tmp_path / str(day))) == 1
+    assert {f.name for f in (tmp_path / str(days[1])).iterdir()} == {
+        "manifest.csv",
+        # The other date's, which it shares.
+        "path-texts-2025-09-16.parquet",
+        *(f"{kind}-2025-09-17.parquet" for kind in KINDS),
+    }
+
+    final = tmp_path / "final"
+    weighed = [(tmp_path / str(day), i) for i, day in enumerate(days, 3)]
+    join_runs(weighed, final, tmp_path / "moved")
+    rows = read_rows(final)
+    assert [(r["date"], r["days"]) for r in rows] == [
+        ("2025-09-16", "3"),
+        ("2025-09-17", "4"),
+        ("2025-09-18", "5"),
+    ]
+    texts = [Path(r["path_texts"]) for r in rows]
+    assert [t.name for t in texts] == [
+        "path-texts-2025-09-16.parquet",
+        "path-texts-2025-09-16.parquet",
+        "path-texts-2025-09-18.parquet",
+    ]
+    assert {t.parent for t in texts} == {tmp_path / "moved"}
+    assert (final / texts[0].name).read_text() == "routed texts"
+    assert (final / texts[2].name).read_text() == "again texts"
+    assert (final / "paths-2025-09-18.parquet").read_text() == "again paths 2025-09-18"

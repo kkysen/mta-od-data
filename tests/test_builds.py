@@ -2,11 +2,14 @@
 and the same of what each `build` command writes, for the tests to check."""
 
 from collections.abc import Callable
+from csv import DictReader
 from datetime import date
 from pathlib import Path
+from shutil import rmtree
 from zipfile import ZipFile
 
 import pytest
+from routed_run import write_run
 
 from mta_od_data import builds
 from mta_od_data.builds import (
@@ -33,8 +36,8 @@ def write_feed(gtfs: Path, name: str, start: date, end: date) -> None:
 
 
 @pytest.fixture
-def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[Path]:
-    """Each run routed, into a cache and from inputs of its own."""
+def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
+    """The dates of each routing, into a cache and from inputs of its own."""
     inputs = tmp_path / "inputs"
     (inputs / "gtfs").mkdir(parents=True)
     write_feed(inputs / "gtfs", "2025-08", date(2025, 8, 1), date(2026, 1, 31))
@@ -57,49 +60,80 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[Path]:
         builds, "DEFAULT_PLATFORMS", inputs / "platforms" / "platforms.csv"
     )
     monkeypatch.setattr(builds, "DEFAULT_ACCESS", inputs / "access.csv")
-    built: list[Path] = []
+    routings: list[list[date]] = []
 
-    def route_range(picks: list[Pick], *args: object) -> Path:
-        *_, out_dir, named = args
-        assert isinstance(out_dir, Path) and isinstance(named, Path)
-        built.append(named)
+    def route_range(picks: list[Pick], *args: object) -> None:
+        out_dir = args[-1]
+        assert isinstance(out_dir, Path)
+        routings.append([day for day, _, _ in picks])
         out_dir.mkdir()
-        (out_dir / "manifest.csv").write_text(f"date\n{picks[0][0]}\n")
-        return out_dir / "manifest.csv"
+        write_run(out_dir, [(day, days) for day, _, days in picks])
 
     monkeypatch.setattr(builds, "route_range", route_range)
-    return built
+    return routings
 
 
-def test_routed_once(runs: list[Path], tmp_path: Path) -> None:
+def picked(manifest: Path) -> list[date]:
+    with manifest.open(newline="") as f:
+        return [date.fromisoformat(row["date"]) for row in DictReader(f)]
+
+
+def test_routed_once(runs: list[list[date]], tmp_path: Path) -> None:
     manifest = routed()
     assert routed() == manifest
-    assert runs == [manifest.parent]
     assert manifest.parent.parent == tmp_path / "cache" / "routing"
-    assert manifest.read_text() == "date\n2025-08-18\n"
+    # Each weekday of August to December, together.
+    assert runs == [picked(manifest)]
+    assert len(runs[0]) == 25
 
 
-def test_routed_again_when_inputs_change(runs: list[Path], tmp_path: Path) -> None:
+def test_only_dates_not_yet_routed_are(runs: list[list[date]]) -> None:
+    september = routed(start=date(2025, 9, 1), end=date(2025, 9, 30))
+    every = routed()
+    assert runs[0] == picked(september)
+    assert len(runs[0]) == 5
+    assert runs[1] == [day for day in picked(every) if day.month != 9]
+    # Every date's been routed, but not in one run.
+    autumn = routed(start=date(2025, 9, 1), end=date(2025, 11, 30))
+    assert len(picked(autumn)) == 15
+    assert len(runs) == 2
+
+
+def test_routed_again_when_inputs_change(
+    runs: list[list[date]], tmp_path: Path
+) -> None:
     first = routed()
     (tmp_path / "inputs" / "stations.csv").write_text("other stations")
-    second = routed()
-    assert second != first
-    assert runs == [first.parent, second.parent]
+    assert routed() != first
+    assert runs[1] == runs[0]
     # The first is kept, and read again for its own inputs.
     (tmp_path / "inputs" / "stations.csv").write_text("stations.csv")
     assert routed() == first
     assert len(runs) == 2
 
 
-def test_flags_and_dates_are_their_own_runs(runs: list[Path]) -> None:
-    plain = routed()
-    walked = routed(street_walks=True)
-    shorter = routed(end=date(2025, 9, 30))
-    assert len({plain, walked, shorter}) == 3
-    assert len(runs) == 3
+def test_interrupted_routing_starts_over(
+    runs: list[list[date]], tmp_path: Path
+) -> None:
+    [run] = {routed().parent.name}
+    cache = tmp_path / "cache"
+    rmtree(cache)
+    half = cache / "routed-dates" / f"{run}.partial"
+    half.mkdir(parents=True)
+    (half / "paths-2025-08-18.parquet").write_text("half")
+    assert routed().exists()
+    assert not half.exists()
+    assert runs[1] == runs[0]
 
 
-def test_entrances_only_with_street_walks(runs: list[Path], tmp_path: Path) -> None:
+def test_flags_are_their_own_runs(runs: list[list[date]]) -> None:
+    assert routed() != routed(street_walks=True)
+    assert runs[1] == runs[0]
+
+
+def test_entrances_only_with_street_walks(
+    runs: list[list[date]], tmp_path: Path
+) -> None:
     plain = routed()
     walked = routed(street_walks=True)
     (tmp_path / "inputs" / "access.csv").write_text("other times")
@@ -108,20 +142,22 @@ def test_entrances_only_with_street_walks(runs: list[Path], tmp_path: Path) -> N
 
 
 def test_routed_again_only_for_a_feed_version_it_routes_on(
-    runs: list[Path], tmp_path: Path
+    runs: list[list[date]], tmp_path: Path
 ) -> None:
     gtfs = tmp_path / "inputs" / "gtfs"
     first = routed()
     write_feed(gtfs, "2026-02", date(2026, 2, 1), date(2026, 5, 31))
     assert routed() == first
-    # Fetched later, and covering December, so December's dates are routed on it.
+    # Fetched later, and covering December, so only its dates are routed, on it.
     write_feed(gtfs, "2026-03", date(2025, 11, 30), date(2026, 1, 31))
     second = routed()
     assert second != first
+    december = [day for day in picked(second) if day.month == 12]
+    assert runs[1:] == [december]
     # The same version, edited.
     write_feed(gtfs, "2026-03", date(2025, 11, 30), date(2026, 2, 28))
     assert routed() not in {first, second}
-    assert len(runs) == 3
+    assert runs[1:] == [december, december]
 
 
 @pytest.fixture
