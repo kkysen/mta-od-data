@@ -257,7 +257,7 @@ and `cargo fmt`, `cargo clippy`, and `cargo test` for the Rust crates
 [`tests/test_analyze_snapshots.py`](tests/test_analyze_snapshots.py)
 reruns every `analyze` and `ridership` report and diffs it against its committed `.md`,
 Check-only, like every other hook here:
-it fails with a diff and the regen command
+it fails with a diff and the command to regenerate the reports
 rather than rewriting the snapshot itself.
 Each report builds what it reads, as its command does,
 so a commit changing what routes reruns the routing in the hook,
@@ -274,7 +274,14 @@ from versions of them in a `2025-09/` folder beside each:
 a fifth of the routing, and still a record of how each commit moves their numbers.
 Their full reports are checked only in CI:
 after a change to what routes, `uv run pytest -m full` checks them locally, in about 4:00.
-Regenerate them along with the month's, or CI fails.
+What changes a month's report almost always changes its full one,
+so regenerate both, whichever failed:
+
+```sh
+uv run pytest tests/test_analyze_snapshots.py --regenerate
+```
+
+It writes every report that's out of date, in about 4:00 if it has to route again.
 
 ## Design docs
 
