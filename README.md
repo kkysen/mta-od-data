@@ -33,6 +33,7 @@ Each also has a version over September 2025 alone, which the commit hooks check 
 | [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |
 | [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
 | [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
+| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md) |
 
 ### Analyses
 
@@ -110,6 +111,14 @@ It routes the reports' dates first if they haven't been on what routing reads no
 
 ```sh
 uv run mta-od-data ridership --by line
+```
+
+`peak-loads` reports each route's and track's peak load point,
+and the loads into and out of Manhattan, its core, and Midtown,
+against the trains' guideline, AW2, and AW3 capacity.
+
+```sh
+uv run mta-od-data peak-loads
 ```
 
 Details: [the reports and how to read them](raptor/README.md#the-reports-in-srcmta_od_dataridership).

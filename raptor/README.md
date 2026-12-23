@@ -234,6 +234,36 @@ though an E to Jamaica-179 St fullest on Queens Blvd counts.
 - **Peak Between**, **Leaving At**: where and when it's that full.
 - **Weekdays Run**: how many of the range's weekdays it ran on.
 
+### Peak loads: [`peak_loads.md`](../src/mta_od_data/ridership/peak_loads.md)
+
+Where each route and each physical track has the most riders in an hour, each way,
+and how many ride into and out of Manhattan, its core below 60 St, and Midtown,
+against what the trains there hold,
+from [`mta-od-data peak-loads`](../src/mta_od_data/ridership/peak_loads.py).
+
+- **Peak Hour**: the 60 minutes with the most riders, starting on any quarter hour.
+- **Riders per Hour**: everyone on board leaving **From** for **To** in it, one way.
+- **Guideline**, **AW2**, **AW3**: those trains' capacity,
+  from NYCT's loading guidelines and car specifications
+  ([`peak_loads.json5`](../src/mta_od_data/ridership/peak_loads.json5)).
+  The guideline is less than AW2 where a route's trains come more than 4 minutes apart.
+
+A track's trains are every route's on it,
+with the express and local tracks apart, and a tunnel's or bridge's counted together,
+from [`lines.json5`](../src/mta_od_data/ridership/lines.json5).
+Manhattan is the island, without Marble Hill or Roosevelt Island.
+
+Checked against NYMTC's counts in "Hub Bound Travel Data 2024",
+of one fall day's riders into the core:
+from 8 to 9 AM it has 254,745 on the subway,
+and the report for September 2025 215,597, 85% of them,
+and from 5 to 6 PM out of it, 225,363, and 196,360 from 5:15 PM, 87%.
+By track, each in its own busiest hour, it has 99% of the 4 and 5's from the Upper East Side in the morning,
+97% of the 2 and 3's from the Upper West Side, 93% of the 7's, 92% of the L's,
+86% of those by 53 St, and 80% of the A and C's from Brooklyn.
+Some of the shortfall may be from riders entering evenly through their hour,
+which flattens the peak within it.
+
 ## Caveats
 
 - The routing is a model, not observed:
