@@ -17,6 +17,8 @@ use parquet::arrow::ProjectionMask;
 use parquet::arrow::arrow_reader::{
     ArrowReaderMetadata, ArrowReaderOptions, ParquetRecordBatchReaderBuilder,
 };
+use parquet::file::metadata::{ParquetMetaData, RowGroupMetaData};
+use parquet::file::statistics::Statistics;
 use rayon::iter::ParallelIterator;
 use rayon::slice::ParallelSlice;
 use serde::Deserialize;
@@ -89,6 +91,8 @@ pub fn load_service_day(path: &Path, date: Date) -> Result<Vec<OdRow>> {
 /// `load_service_day` for each of `dates`, in one read of the file,
 /// its row groups decoded in parallel: on one core,
 /// it took longer than routing, which it runs beside.
+/// Only the row groups that may have the dates' rows are read,
+/// few when the file is sorted by year, month, and day of week, as `fetch od` writes it.
 pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>> {
     let open = || File::open(path).with_context(|| format!("opening {}", path.display()));
     let metadata = ArrowReaderMetadata::load(&open()?, ArrowReaderOptions::default())?;
@@ -112,6 +116,7 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
                 .with_context(|| format!("{} has no column {name:?}", path.display()))
         })
         .collect::<Result<Vec<_>>>()?;
+    let day_columns = [indices[0], indices[1], indices[2]];
     let mask = ProjectionMask::leaves(schema, indices);
 
     let start = i64::from(SERVICE_DAY_START / (60 * 60));
@@ -120,8 +125,8 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
         slices.push(Slice::new(date, start..24, 0, k));
         slices.push(Slice::new(date.checked_add(1.day())?, 0..start, 24, k));
     }
+    let row_groups = row_groups_with(metadata.metadata(), day_columns, &slices);
     // A few chunks per thread, so threads that finish early take more.
-    let row_groups: Vec<usize> = (0..metadata.metadata().num_row_groups()).collect();
     let chunk = row_groups
         .len()
         .div_ceil(4 * rayon::current_num_threads())
@@ -151,6 +156,43 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
         }
     }
     Ok(rows)
+}
+
+/// The row groups that may have rows of `slices`, by their statistics
+/// of the year, month, and day of week columns, at `columns`.
+fn row_groups_with(
+    metadata: &ParquetMetaData,
+    [year, month, day]: [usize; 3],
+    slices: &[Slice],
+) -> Vec<usize> {
+    (0..metadata.num_row_groups())
+        .filter(|&i| {
+            let group = metadata.row_group(i);
+            slices.iter().any(|s| {
+                may_have_int(group, year, s.year)
+                    && may_have_int(group, month, s.month)
+                    && may_have_text(group, day, s.day)
+            })
+        })
+        .collect()
+}
+
+/// Whether `group`'s integer `column` may have `value`: true without statistics to tell.
+fn may_have_int(group: &RowGroupMetaData, column: usize, value: i64) -> bool {
+    let Some(Statistics::Int64(s)) = group.column(column).statistics() else {
+        return true;
+    };
+    s.min_opt().is_none_or(|&min| min <= value) && s.max_opt().is_none_or(|&max| value <= max)
+}
+
+/// `may_have_int` for a string column.
+fn may_have_text(group: &RowGroupMetaData, column: usize, value: &str) -> bool {
+    let Some(Statistics::ByteArray(s)) = group.column(column).statistics() else {
+        return true;
+    };
+    let value = value.as_bytes();
+    s.min_opt().is_none_or(|min| min.data() <= value)
+        && s.max_opt().is_none_or(|max| value <= max.data())
 }
 
 /// Some hours of one (year, month, day of week) of the OD data,
@@ -302,6 +344,7 @@ mod tests {
 
     use arrow_array::{Decimal128Array, Int64Array, StringArray};
     use parquet::arrow::ArrowWriter;
+    use parquet::file::properties::WriterProperties;
 
     #[test]
     fn service_day_of_parquet() {
@@ -336,13 +379,24 @@ mod tests {
         .unwrap();
         let path =
             std::env::temp_dir().join(format!("raptor-od-test-{}.parquet", std::process::id()));
-        let mut writer =
-            ArrowWriter::try_new(File::create(&path).unwrap(), batch.schema(), None).unwrap();
+        // A row group for each row, so that each is read or skipped by itself.
+        let properties = WriterProperties::builder()
+            .set_max_row_group_row_count(Some(1))
+            .build();
+        let file = File::create(&path).unwrap();
+        let mut writer = ArrowWriter::try_new(file, batch.schema(), Some(properties)).unwrap();
         writer.write(&batch).unwrap();
-        writer.close().unwrap();
+        let metadata = writer.close().unwrap();
 
-        let rows = load_service_day(&path, Date::new(2025, 9, 3).unwrap());
+        let date = Date::new(2025, 9, 3).unwrap();
+        let rows = load_service_day(&path, date);
         std::fs::remove_file(&path).unwrap();
+        let slices = [
+            Slice::new(date, 4..24, 0, 0),
+            Slice::new(date.tomorrow().unwrap(), 0..4, 24, 0),
+        ];
+        // September 2025's Wednesdays and Thursdays, at any hour.
+        assert_eq!(row_groups_with(&metadata, [0, 1, 2], &slices), [0, 4, 5, 6]);
         let row = |hour, riders| OdRow {
             hour,
             origin: 1,
