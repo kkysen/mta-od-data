@@ -12,6 +12,7 @@ env:
   RUSTFLAGS: -C target-cpu=x86-64-v3
 
 jobs:
+  # Everything but the reports, which `reports` checks.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -42,12 +43,52 @@ jobs:
       - name: pyrefly
         run: uv run pyrefly check
 
-      # Every report builds what it reads, as its command does:
-      # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
-      # the GTFS feeds and OSM extract, and the routings.
-      # The `full` reports, over all their dates, are checked only here, not by a git hook.
+      # Every test builds what it reads: the GTFS feeds, the OSM extract, and the rest.
       # Nothing skips, so a missing input fails CI.
       - name: pytest
         env:
           GH_TOKEN: ${{ github.token }}
-        run: uv run pytest
+        run: uv run pytest --ignore tests/test_analyze_snapshots.py --durations 10
+
+  # Every report builds what it reads, as its command does:
+  # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
+  # the GTFS feeds and OSM extract, and the routings.
+  # The `full` reports, over all their dates, are checked only here, not by a git hook.
+  # Split by the routing they read, so that no two jobs route the same dates:
+  # `junctions` reads its own, of 2026, and the rest share 2025's.
+  # Between them, `-k` and its opposite leave no report out.
+  reports:
+    strategy:
+      # One's failing says nothing of the other's.
+      fail-fast: false
+      matrix:
+        include:
+          - name: junctions
+            select: junctions
+          - name: all but junctions
+            select: not junctions
+    name: reports (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          shared-key: extension
+
+      # The runners' CPUs differ, and so do these times.
+      - name: CPU
+        run: lscpu
+
+      - name: build
+        run: uv sync
+
+      - name: pytest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECT: ${{ matrix.select }}
+        run: uv run pytest tests/test_analyze_snapshots.py -k "$SELECT" --durations 0
