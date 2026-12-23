@@ -76,13 +76,11 @@ from mta_od_data.downloads import entrances_csv as fetch_entrances
 from mta_od_data.downloads import lifts_csv as fetch_lifts
 from mta_od_data.downloads import stations_csv as fetch_stations
 from mta_od_data.osm_cuts import TRACKS, is_platform
+from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.platforms import (
-    DEFAULT_EXTRACT,
     Relations,
-    fetch_extract,
     subway_map,
 )
-from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.prepare import (
     DEFAULT_ENTRANCES_CSV,
     DEFAULT_LIFTS_CSV,
@@ -934,7 +932,6 @@ def build(
     stations_csv: Path = DEFAULT_STATIONS_CSV,
     entrances_csv: Path = DEFAULT_ENTRANCES_CSV,
     lifts_csv: Path = DEFAULT_LIFTS_CSV,
-    extract: Path = DEFAULT_EXTRACT,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     """Every entrance's time between the street and its station's platforms,
     without the walk along them,
@@ -942,7 +939,7 @@ def build(
     by direction."""
     entrances = _rows(entrances_csv)
     lifts = lift_depths(_rows(lifts_csv))
-    osm = subway_map(extract)
+    osm = subway_map()
     by_id = depths(_rows(stations_csv), lifts, platform_levels(osm))
     lengths = osm_lengths(osm, stations=stations_csv)
 
@@ -1068,9 +1065,7 @@ def build_station_access(
     from the MTA's data checked in to `data/` and OSM's pinned extract,
     to review and commit.
     """
-    rows, edges = build(
-        fetch_stations(), fetch_entrances(), fetch_lifts(), fetch_extract()
-    )
+    rows, edges = build(fetch_stations(), fetch_entrances(), fetch_lifts())
     for path, columns, table in [
         (out, COLUMNS, rows),
         (edges_out, EDGE_COLUMNS, edges),

@@ -11,7 +11,8 @@ so no command has to be run first, and none reads a stale earlier one's output.
 - What a `build` command writes, built again into the cache
   for the tests to check the checked-in files against (`built_platforms` and the rest),
   keyed on its code, checked-in inputs, and GTFS feeds by content,
-  and the OSM extract or the MBTA's feed by size and modification time,
+  the OSM extract by its pinned hash, so it's fetched only to be cut,
+  and the MBTA's feed by size and modification time,
   so a commit that changes none of them checks them in no time.
 
 Each date routed is an entry of its own (`routed-dates/`),
@@ -63,9 +64,9 @@ from mta_od_data.mbta import build_mbta_fixture, fetch_feed
 from mta_od_data.osm_cuts import filter_streets, station_bounds
 from mta_od_data.platforms import (
     DEFAULT_AREAS_OUT,
-    DEFAULT_EXTRACT,
     DEFAULT_LEVELS_OUT,
     DEFAULT_STACKED_OUT,
+    EXTRACT_SHA256,
     build_platforms,
     fetch_extract,
 )
@@ -95,14 +96,14 @@ def report_dates(month: str | None) -> tuple[date, date]:
     return first, date.fromordinal(after.toordinal() - 1)
 
 
-def streets(stations: Path = DEFAULT_STATIONS, extract: Path = DEFAULT_EXTRACT) -> Path:
-    """The streets near `stations`, cut from Geofabrik's extract."""
-    extract = fetch_extract(extract)
+def streets(stations: Path = DEFAULT_STATIONS) -> Path:
+    """The streets near `stations`, cut from Geofabrik's extract,
+    which is fetched only to be cut."""
     bounds = station_bounds(stations)
-    # The extract by its size and time, as it's 500 MB.
-    entry = key(modules("mta_od_data.osm_cuts"), [extract.resolve()], bounds)
+    entry = key(modules("mta_od_data.osm_cuts"), [], (EXTRACT_SHA256, bounds))
 
     def build(tmp: Path) -> None:
+        extract = fetch_extract()
         kept = filter_streets(extract, tmp, bounds)
         print(f"cut {kept} ways from {extract}")
 
@@ -247,10 +248,9 @@ def routed(
 def built_platforms() -> Path:
     """`build platforms`'s files, built into the cache rather than the package,
     for the tests to check the checked-in ones against."""
-    extract = fetch_extract().resolve()
     # Every feed version it reads, by content, as `routed` keys them.
     feeds = sorted(gtfs_feeds().resolve().glob("*.zip"))
-    entry = key([*modules("mta_od_data.platforms"), *feeds], [extract], ())
+    entry = key([*modules("mta_od_data.platforms"), *feeds], [], EXTRACT_SHA256)
 
     def build(tmp: Path) -> None:
         tmp.mkdir(exist_ok=True)
@@ -267,7 +267,6 @@ def built_platforms() -> Path:
 def built_station_access() -> Path:
     """`build station-access`'s files, built into the cache rather than `data/`,
     for the tests to check the checked-in ones against."""
-    extract = fetch_extract().resolve()
     contents = [
         *modules("mta_od_data.access"),
         stations_csv().resolve(),
@@ -276,7 +275,7 @@ def built_station_access() -> Path:
         # The checked-in platforms, which `osm_lengths` matches to stops.
         DEFAULT_PLATFORMS.resolve(),
     ]
-    entry = key(contents, [extract], ())
+    entry = key(contents, [], EXTRACT_SHA256)
 
     def build(tmp: Path) -> None:
         build_station_access(tmp / DEFAULT_ACCESS.name, tmp / EDGES.name)
