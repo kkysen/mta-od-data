@@ -56,7 +56,7 @@ def test_coverage_counts_month_and_day_groups(extract: Path) -> None:
 
 def test_the_same_extract_and_filter_is_queried_once(extract: Path) -> None:
     # Identity, not equality: two equal `DayCoverage`s would also be two
-    # scans of a 358MB file, which is the whole point of the cache.
+    # scans of a 351MB file, which is the whole point of the cache.
     assert DayCoverage.query(extract, WEEKDAY_FILTER, WEEKDAYS) is DayCoverage.query(
         extract, WEEKDAY_FILTER, WEEKDAYS
     )

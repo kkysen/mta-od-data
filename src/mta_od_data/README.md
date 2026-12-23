@@ -50,7 +50,7 @@ What it reads:
   which `build station-access` reads.
 
 The Parquet comes out considerably smaller than the extract it's built from
-(1.5GB to 358MB for 2025), losslessly:
+(1.5GB to 351MB for 2025), losslessly:
 
 - The origin/destination name, latitude, longitude, and point columns are dropped:
   each is functionally determined by the complex ID beside it,
@@ -62,12 +62,13 @@ The Parquet comes out considerably smaller than the extract it's built from
 - Ridership is stored as `DECIMAL(9, 4)`,
   exact for every value in the extract,
   and packed as an integer rather than as a `DOUBLE` that never compresses.
-- Rows are sorted by origin/destination pair,
+- Rows are sorted by year, month, and day of week, then by origin/destination pair,
   which runs the ID columns into long constant stretches: ~190MB by itself.
+  The days first, so that `raptor` reads only the parts of the file with the days it routes.
 
 #### The prepared Parquet, as a release asset
 
-`data/mta_od_2025.parquet` is too big to commit (358MB for the 2025 extract),
+`data/mta_od_2025.parquet` is too big to commit (351MB for the 2025 extract),
 but small enough to download in seconds, so it lives as an asset on the `od-data` GitHub release.
 Any command reading it downloads it when it's missing,
 in CI too, where `pytest` runs every report, routing included, and skips none.
@@ -88,7 +89,7 @@ gh release upload od-data data/mta_od_2025.parquet --clobber
 ```
 
 Other years' extracts are assets beside it, each built to its own Parquet,
-e.g. 2026's (January to November, 333MB):
+e.g. 2026's (January to November, 331MB):
 
 ```sh
 uv run mta-od-data fetch od --year 2026

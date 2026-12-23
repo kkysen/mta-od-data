@@ -129,18 +129,23 @@ def convert_od_to_parquet(
         COPY (
             SELECT {select}
             FROM read_csv($csv, union_by_name=true, thousands=',')
-            -- Sorted so `analyze`'s row-group statistics can skip data
-            -- rather than scan the whole file: every analysis so far
-            -- scopes to some set of origins, and filters by day of week.
-            -- Clustering the OD pair also runs the ID columns into long
+            -- Sorted by day first so that row-group statistics can skip
+            -- all but the days read, rather than scan the whole file:
+            -- `raptor` reads a few (month, day of week)s at a time,
+            -- and `analyze` filters by them.
+            -- Then by OD pair, which runs the ID columns into long
             -- constant stretches and puts similar ridership values next to
-            -- each other, which is worth ~190M on the 2025 extract.
-            ORDER BY "Origin Station Complex ID", "Destination Station Complex ID",
-                     "Day of Week", "Hour of Day"
+            -- each other, worth ~190M on the 2025 extract.
+            ORDER BY Year, Month, "Day of Week",
+                     "Origin Station Complex ID", "Destination Station Complex ID",
+                     "Hour of Day"
         -- v2 pages, for the delta encoding the ridership column packs into.
+        -- `zstd`'s highest level takes longer only to write, not to read.
+        -- No Bloom filters: 10M, mostly to look up exact ridership values,
+        -- which nothing does.
         ) TO $out (
-            FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 3,
-            PARQUET_VERSION v2
+            FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19,
+            PARQUET_VERSION v2, WRITE_BLOOM_FILTER false
         )
         """,
         {"csv": str(csv), "out": str(out)}
