@@ -10,7 +10,7 @@ Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/m
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All day | 4,181,287 | 4:07 | 3:25 | 5:37 | 8:12 | 10:09 |
+| All day | 4,181,287 | 4:07 | 3:24 | 5:37 | 8:12 | 10:09 |
 | AM peak (7 to 10 am) | 957,146 | 3:34 | 3:00 | 4:58 | 7:11 | 8:40 |
 | PM peak (4 to 7 pm) | 1,061,831 | 3:31 | 2:58 | 4:50 | 7:02 | 8:31 |
 | Overnight (midnight to 5 am) | 83,263 | 10:39 | 9:44 | 15:07 | 19:41 | 23:06 |
@@ -20,6 +20,6 @@ Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/m
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | All day | 4,181,287 | 3:12 | 2:35 | 4:27 | 6:41 | 8:09 |
-| AM peak (7 to 10 am) | 957,146 | 2:48 | 2:17 | 3:57 | 5:54 | 7:09 |
+| AM peak (7 to 10 am) | 957,146 | 2:48 | 2:17 | 3:58 | 5:54 | 7:09 |
 | PM peak (4 to 7 pm) | 1,061,831 | 2:45 | 2:15 | 3:50 | 5:47 | 7:03 |
 | Overnight (midnight to 5 am) | 83,263 | 8:16 | 7:30 | 12:16 | 16:31 | 18:21 |

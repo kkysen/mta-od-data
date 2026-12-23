@@ -13,223 +13,223 @@ Produced by `mta-od-data ridership --by line --by route --month 2025-09 --markdo
 
 | Line | Route | Sep 2025 | 2019 | Peak Hour | Riders in Peak Hour, Sep 2025 |
 | --- | --- | ---: | ---: | --- | ---: |
-| 4 Av | R | 149,082 | 184,468 | 8:00 AM | 15,624 |
-| 4 Av | N | 96,892 | 110,397 | 7:00 AM | 8,402 |
-| 4 Av | D | 78,776 | 101,640 | 8:00 AM | 6,905 |
-| 4 Av | W | 1,880 | 2,288 | 7:00 AM | 1,034 |
-| 4 Av express | N | 86,048 | 98,049 | 7:00 AM | 8,348 |
-| 4 Av express | D | 66,417 | 85,983 | 8:00 AM | 6,905 |
-| 4 Av local | R | 113,913 | 140,483 | 8:00 AM | 11,718 |
-| 4 Av local | N | 12,370 | 14,019 | 5:00 AM | 2,041 |
-| 4 Av local | D | 10,604 | 13,410 | 5:00 AM | 1,904 |
-| 4 Av local | W | 1,224 | 1,443 | 7:00 AM | 557 |
-| 42 St Shuttle | GS | 58,497 | 78,582 | 5:00 PM | 6,794 |
-| 53 St | E | 274,090 | 355,389 | 5:00 PM | 28,905 |
-| 53 St | M | 61,614 | 83,230 | 8:00 AM | 6,002 |
-| 6 Av | F | 355,732 | 450,704 | 5:00 PM | 36,835 |
-| 6 Av | FL | 350,734 | 444,269 | 5:00 PM | 34,187 |
-| 6 Av | D | 189,519 | 258,001 | 5:00 PM | 18,218 |
-| 6 Av | B | 159,073 | 207,954 | 5:00 PM | 18,559 |
-| 6 Av | M | 122,724 | 166,455 | 5:00 PM | 12,702 |
-| 6 Av | FX | 4,998 | 6,435 | 5:00 PM | 2,648 |
-| 6 Av express | D | 141,893 | 193,494 | 8:00 AM | 13,855 |
-| 6 Av express | B | 119,028 | 156,843 | 5:00 PM | 14,425 |
-| 6 Av local | F | 245,081 | 313,579 | 5:00 PM | 25,635 |
-| 6 Av local | FL | 241,850 | 309,371 | 5:00 PM | 23,588 |
-| 6 Av local | M | 95,967 | 131,003 | 5:00 PM | 10,546 |
-| 6 Av local | FX | 3,231 | 4,208 | 5:00 PM | 2,047 |
-| 63 St | F | 201,755 | 257,808 | 5:00 PM | 19,257 |
-| 63 St | FL | 200,511 | 256,200 | 5:00 PM | 18,772 |
-| 63 St | Q | 108,744 | 142,193 | 8:00 AM | 11,300 |
-| 63 St | N | 4,298 | 5,607 | 4:00 PM | 1,473 |
-| 63 St | FX | 1,270 | 1,646 | 5:00 PM | 486 |
-| 63 St | R | 485 | 631 | 7:00 AM | 485 |
-| 8 Av | A | 356,320 | 490,630 | 5:00 PM | 39,383 |
-| 8 Av | C | 205,443 | 265,552 | 6:00 PM | 17,423 |
-| 8 Av | E | 189,057 | 247,303 | 5:00 PM | 19,924 |
-| 8 Av | D | 89,952 | 133,877 | 8:00 AM | 7,444 |
-| 8 Av | B | 79,936 | 103,875 | 5:00 PM | 10,199 |
-| 8 Av express | A | 276,931 | 377,094 | 5:00 PM | 31,575 |
-| 8 Av express | D | 89,952 | 133,877 | 8:00 AM | 7,444 |
-| 8 Av local | E | 188,170 | 245,903 | 5:00 PM | 19,805 |
-| 8 Av local | C | 171,910 | 219,909 | 6:00 PM | 15,266 |
-| 8 Av local | B | 79,936 | 103,875 | 5:00 PM | 10,199 |
-| 8 Av local | A | 23,121 | 30,394 | 11:00 PM | 10,777 |
-| Astoria | N | 56,835 | 66,074 | 5:00 PM | 5,803 |
-| Astoria | W | 48,064 | 56,585 | 8:00 AM | 5,807 |
-| Brighton | Q | 162,874 | 213,966 | 8:00 AM | 14,377 |
-| Brighton | B | 90,925 | 123,899 | 8:00 AM | 9,695 |
-| Brighton express | B | 70,502 | 97,766 | 8:00 AM | 7,650 |
-| Brighton local | Q | 115,714 | 152,843 | 8:00 AM | 10,535 |
-| Broadway | R | 234,703 | 316,924 | 5:00 PM | 24,522 |
-| Broadway | Q | 233,879 | 308,250 | 5:00 PM | 23,545 |
-| Broadway | N | 208,672 | 258,738 | 5:00 PM | 20,116 |
-| Broadway | W | 141,686 | 185,160 | 5:00 PM | 14,532 |
-| Broadway express | Q | 228,100 | 300,688 | 5:00 PM | 23,545 |
-| Broadway express | N | 114,021 | 140,167 | 4:00 PM | 12,637 |
-| Broadway local | R | 151,785 | 207,261 | 5:00 PM | 15,864 |
-| Broadway local | N | 121,724 | 149,940 | 5:00 PM | 10,992 |
-| Broadway local | W | 115,943 | 153,759 | 5:00 PM | 11,720 |
-| Broadway local | Q | 11,565 | 14,909 | 12:00 AM | 4,052 |
-| Broadway-7 Av | 1 | 528,096 | 698,507 | 5:00 PM | 53,614 |
-| Broadway-7 Av | 2 | 245,063 | 338,230 | 5:00 PM | 23,997 |
-| Broadway-7 Av | 3 | 189,218 | 260,782 | 8:00 AM | 20,837 |
-| Broadway-7 Av express | 2 | 216,344 | 298,727 | 5:00 PM | 21,360 |
-| Broadway-7 Av express | 3 | 167,447 | 230,229 | 8:00 AM | 18,610 |
-| Broadway-7 Av local | 1 | 393,019 | 519,728 | 5:00 PM | 38,920 |
-| Broadway-7 Av local | 2 | 6,990 | 9,593 | 1:00 AM | 2,092 |
-| Canarsie | L | 400,272 | 452,471 | 5:00 PM | 37,955 |
-| Concourse | D | 83,361 | 132,949 | 3:00 PM | 6,735 |
-| Concourse | B | 37,808 | 57,644 | 7:00 AM | 5,748 |
-| Concourse express | D | 15,400 | 25,852 | 8:00 AM | 3,308 |
-| Concourse express | B | 31 | 57 | 9:00 AM | 31 |
-| Concourse local | D | 75,846 | 120,237 | 3:00 PM | 6,717 |
-| Concourse local | B | 37,807 | 57,641 | 7:00 AM | 5,748 |
-| Crosstown | G | 140,767 | 163,212 | 5:00 PM | 12,947 |
-| Culver | F | 120,679 | 155,567 | 8:00 AM | 12,745 |
-| Culver | FL | 118,042 | 152,035 | 8:00 AM | 12,745 |
-| Culver | G | 48,439 | 57,307 | 8:00 AM | 4,213 |
-| Culver | FX | 2,910 | 3,894 | 7:00 AM | 1,759 |
-| Culver express | F | 2,654 | 3,558 | 7:00 AM | 1,560 |
-| Culver express | FX | 2,654 | 3,558 | 7:00 AM | 1,560 |
-| Culver local | F | 116,647 | 150,346 | 8:00 AM | 12,478 |
-| Culver local | FL | 114,974 | 148,076 | 8:00 AM | 12,478 |
-| Culver local | G | 39,548 | 46,975 | 8:00 AM | 3,579 |
-| Culver local | FX | 1,688 | 2,291 | 7:00 AM | 1,056 |
+| 4 Av | R | 149,023 | 184,378 | 8:00 AM | 15,617 |
+| 4 Av | N | 96,644 | 110,100 | 7:00 AM | 8,382 |
+| 4 Av | D | 78,767 | 101,645 | 8:00 AM | 6,944 |
+| 4 Av | W | 1,883 | 2,292 | 7:00 AM | 1,045 |
+| 4 Av express | N | 85,865 | 97,828 | 7:00 AM | 8,328 |
+| 4 Av express | D | 66,445 | 86,028 | 8:00 AM | 6,944 |
+| 4 Av local | R | 114,005 | 140,587 | 8:00 AM | 11,727 |
+| 4 Av local | N | 12,312 | 13,952 | 5:00 AM | 2,025 |
+| 4 Av local | D | 10,580 | 13,388 | 5:00 AM | 1,905 |
+| 4 Av local | W | 1,226 | 1,447 | 7:00 AM | 565 |
+| 42 St Shuttle | GS | 58,583 | 78,683 | 5:00 PM | 6,823 |
+| 53 St | E | 273,961 | 355,220 | 5:00 PM | 28,886 |
+| 53 St | M | 61,400 | 82,953 | 8:00 AM | 6,005 |
+| 6 Av | F | 354,552 | 449,259 | 5:00 PM | 36,505 |
+| 6 Av | FL | 349,467 | 442,713 | 5:00 PM | 33,852 |
+| 6 Av | D | 188,637 | 256,849 | 5:00 PM | 18,213 |
+| 6 Av | B | 159,871 | 209,007 | 5:00 PM | 18,600 |
+| 6 Av | M | 122,110 | 165,625 | 5:00 PM | 12,655 |
+| 6 Av | FX | 5,085 | 6,546 | 5:00 PM | 2,653 |
+| 6 Av express | D | 141,051 | 192,386 | 8:00 AM | 13,913 |
+| 6 Av express | B | 119,741 | 157,796 | 5:00 PM | 14,445 |
+| 6 Av local | F | 243,853 | 312,069 | 5:00 PM | 25,300 |
+| 6 Av local | FL | 240,538 | 307,754 | 5:00 PM | 23,252 |
+| 6 Av local | M | 95,320 | 130,128 | 5:00 PM | 10,498 |
+| 6 Av local | FX | 3,315 | 4,315 | 5:00 PM | 2,048 |
+| 63 St | F | 201,713 | 257,772 | 5:00 PM | 19,315 |
+| 63 St | FL | 200,459 | 256,152 | 5:00 PM | 18,825 |
+| 63 St | Q | 109,373 | 142,968 | 8:00 AM | 11,343 |
+| 63 St | N | 4,449 | 5,787 | 4:00 PM | 1,608 |
+| 63 St | FX | 1,280 | 1,658 | 5:00 PM | 490 |
+| 63 St | R | 484 | 631 | 7:00 AM | 484 |
+| 8 Av | A | 356,491 | 490,837 | 5:00 PM | 39,419 |
+| 8 Av | C | 205,442 | 265,533 | 6:00 PM | 17,428 |
+| 8 Av | E | 189,081 | 247,318 | 5:00 PM | 19,920 |
+| 8 Av | D | 89,786 | 133,638 | 8:00 AM | 7,428 |
+| 8 Av | B | 79,938 | 103,892 | 5:00 PM | 10,195 |
+| 8 Av express | A | 277,112 | 377,315 | 5:00 PM | 31,609 |
+| 8 Av express | D | 89,786 | 133,638 | 8:00 AM | 7,428 |
+| 8 Av local | E | 188,191 | 245,915 | 5:00 PM | 19,801 |
+| 8 Av local | C | 171,903 | 219,885 | 6:00 PM | 15,271 |
+| 8 Av local | B | 79,938 | 103,892 | 5:00 PM | 10,195 |
+| 8 Av local | A | 23,162 | 30,444 | 11:00 PM | 10,821 |
+| Astoria | N | 56,830 | 66,068 | 5:00 PM | 5,802 |
+| Astoria | W | 48,069 | 56,591 | 8:00 AM | 5,811 |
+| Brighton | Q | 163,046 | 214,147 | 8:00 AM | 14,350 |
+| Brighton | B | 91,656 | 124,858 | 8:00 AM | 9,768 |
+| Brighton express | B | 70,681 | 98,018 | 8:00 AM | 7,681 |
+| Brighton local | Q | 115,635 | 152,718 | 8:00 AM | 10,523 |
+| Broadway | R | 234,436 | 316,539 | 5:00 PM | 24,532 |
+| Broadway | Q | 233,407 | 307,589 | 5:00 PM | 23,561 |
+| Broadway | N | 207,716 | 257,540 | 5:00 PM | 20,057 |
+| Broadway | W | 141,564 | 185,015 | 5:00 PM | 14,447 |
+| Broadway express | Q | 227,817 | 300,274 | 5:00 PM | 23,561 |
+| Broadway express | N | 112,967 | 138,848 | 4:00 PM | 12,579 |
+| Broadway local | R | 151,447 | 206,794 | 5:00 PM | 15,882 |
+| Broadway local | N | 121,975 | 150,237 | 5:00 PM | 11,002 |
+| Broadway local | W | 115,819 | 153,613 | 5:00 PM | 11,634 |
+| Broadway local | Q | 11,482 | 14,801 | 12:00 AM | 4,107 |
+| Broadway-7 Av | 1 | 528,425 | 698,958 | 5:00 PM | 53,647 |
+| Broadway-7 Av | 2 | 245,171 | 338,385 | 5:00 PM | 24,007 |
+| Broadway-7 Av | 3 | 189,283 | 260,880 | 8:00 AM | 20,824 |
+| Broadway-7 Av express | 2 | 216,485 | 298,931 | 5:00 PM | 21,377 |
+| Broadway-7 Av express | 3 | 167,534 | 230,360 | 8:00 AM | 18,597 |
+| Broadway-7 Av local | 1 | 393,256 | 520,048 | 5:00 PM | 38,942 |
+| Broadway-7 Av local | 2 | 6,989 | 9,591 | 1:00 AM | 2,092 |
+| Canarsie | L | 400,158 | 452,340 | 5:00 PM | 37,954 |
+| Concourse | D | 83,330 | 132,900 | 3:00 PM | 6,734 |
+| Concourse | B | 37,827 | 57,677 | 7:00 AM | 5,748 |
+| Concourse express | D | 15,392 | 25,839 | 8:00 AM | 3,307 |
+| Concourse express | B | 31 | 58 | 9:00 AM | 31 |
+| Concourse local | D | 75,819 | 120,196 | 3:00 PM | 6,716 |
+| Concourse local | B | 37,826 | 57,675 | 7:00 AM | 5,748 |
+| Crosstown | G | 140,786 | 163,233 | 5:00 PM | 12,947 |
+| Culver | F | 120,710 | 155,605 | 8:00 AM | 12,748 |
+| Culver | FL | 118,072 | 152,073 | 8:00 AM | 12,748 |
+| Culver | G | 48,417 | 57,283 | 8:00 AM | 4,214 |
+| Culver | FX | 2,911 | 3,895 | 7:00 AM | 1,759 |
+| Culver express | F | 2,654 | 3,558 | 7:00 AM | 1,559 |
+| Culver express | FX | 2,654 | 3,558 | 7:00 AM | 1,559 |
+| Culver local | F | 116,677 | 150,383 | 8:00 AM | 12,481 |
+| Culver local | FL | 115,005 | 148,112 | 8:00 AM | 12,481 |
+| Culver local | G | 39,524 | 46,949 | 8:00 AM | 3,580 |
+| Culver local | FX | 1,688 | 2,290 | 7:00 AM | 1,056 |
 | Dyre Av | 5 | 26,911 | 40,735 | 7:00 AM | 3,101 |
-| Eastern Pkwy | 3 | 99,918 | 137,257 | 8:00 AM | 10,305 |
-| Eastern Pkwy | 2 | 92,164 | 120,368 | 8:00 AM | 9,512 |
-| Eastern Pkwy | 4 | 83,688 | 113,706 | 7:00 AM | 7,596 |
-| Eastern Pkwy | 5 | 78,879 | 104,106 | 8:00 AM | 8,549 |
-| Eastern Pkwy express | 4 | 80,541 | 109,464 | 7:00 AM | 7,565 |
-| Eastern Pkwy express | 5 | 73,701 | 97,343 | 8:00 AM | 8,432 |
-| Eastern Pkwy local | 3 | 74,096 | 101,159 | 8:00 AM | 7,128 |
-| Eastern Pkwy local | 2 | 69,334 | 89,870 | 8:00 AM | 6,555 |
-| Eastern Pkwy local | 4 | 7,481 | 10,188 | 5:00 AM | 2,011 |
+| Eastern Pkwy | 3 | 99,696 | 136,988 | 8:00 AM | 10,310 |
+| Eastern Pkwy | 2 | 92,054 | 120,240 | 8:00 AM | 9,449 |
+| Eastern Pkwy | 4 | 83,861 | 113,914 | 7:00 AM | 7,624 |
+| Eastern Pkwy | 5 | 79,218 | 104,522 | 8:00 AM | 8,613 |
+| Eastern Pkwy express | 4 | 80,678 | 109,621 | 7:00 AM | 7,594 |
+| Eastern Pkwy express | 5 | 74,039 | 97,758 | 8:00 AM | 8,508 |
+| Eastern Pkwy local | 3 | 73,820 | 100,817 | 8:00 AM | 7,133 |
+| Eastern Pkwy local | 2 | 69,225 | 89,749 | 8:00 AM | 6,466 |
+| Eastern Pkwy local | 4 | 7,512 | 10,230 | 5:00 AM | 1,997 |
 | Eastern Pkwy local | 5 | 192 | 274 | 5:00 AM | 174 |
 | Far Rockaway branch | A | 17,237 | 35,445 | 7:00 AM | 1,689 |
-| Flushing | 7 | 515,971 | 591,518 | 5:00 PM | 57,225 |
-| Flushing | 7L | 420,140 | 481,726 | 5:00 PM | 37,610 |
-| Flushing | 7X | 99,155 | 113,677 | 5:00 PM | 19,615 |
-| Flushing express | 7 | 39,522 | 44,942 | 5:00 PM | 6,721 |
-| Flushing express | 7X | 39,522 | 44,942 | 5:00 PM | 6,721 |
-| Flushing local | 7 | 236,914 | 262,567 | 7:00 AM | 17,286 |
-| Flushing local | 7L | 236,914 | 262,567 | 7:00 AM | 17,286 |
-| Franklin Av Shuttle | FS | 14,357 | 19,122 | 8:00 AM | 1,249 |
-| Fulton St | A | 180,158 | 253,113 | 5:00 PM | 16,459 |
-| Fulton St | C | 96,909 | 126,530 | 5:00 PM | 8,851 |
-| Fulton St express | A | 142,477 | 202,609 | 5:00 PM | 14,325 |
-| Fulton St local | C | 83,430 | 109,862 | 5:00 PM | 7,575 |
-| Fulton St local | A | 15,023 | 20,733 | 11:00 PM | 3,880 |
-| Hillside Av | F | 58,163 | 80,746 | 5:00 PM | 5,027 |
-| Hillside Av | FL | 57,789 | 80,246 | 7:00 AM | 4,990 |
+| Flushing | 7 | 516,094 | 591,697 | 5:00 PM | 57,235 |
+| Flushing | 7L | 420,259 | 481,894 | 5:00 PM | 37,617 |
+| Flushing | 7X | 99,157 | 113,687 | 5:00 PM | 19,618 |
+| Flushing express | 7 | 39,525 | 44,947 | 5:00 PM | 6,721 |
+| Flushing express | 7X | 39,525 | 44,947 | 5:00 PM | 6,721 |
+| Flushing local | 7 | 236,910 | 262,562 | 7:00 AM | 17,286 |
+| Flushing local | 7L | 236,910 | 262,562 | 7:00 AM | 17,286 |
+| Franklin Av Shuttle | FS | 14,308 | 19,052 | 8:00 AM | 1,244 |
+| Fulton St | A | 180,202 | 253,173 | 5:00 PM | 16,462 |
+| Fulton St | C | 96,936 | 126,560 | 5:00 PM | 8,853 |
+| Fulton St express | A | 142,498 | 202,638 | 5:00 PM | 14,327 |
+| Fulton St local | C | 83,440 | 109,873 | 5:00 PM | 7,579 |
+| Fulton St local | A | 15,040 | 20,758 | 11:00 PM | 3,881 |
+| Hillside Av | F | 58,162 | 80,746 | 5:00 PM | 5,024 |
+| Hillside Av | FL | 57,789 | 80,245 | 7:00 AM | 4,991 |
 | Hillside Av | E | 2,493 | 3,584 | 7:00 AM | 982 |
-| Hillside Av | FX | 373 | 500 | 8:00 AM | 153 |
-| Hillside Av express | E | 2,322 | 3,345 | 7:00 AM | 982 |
-| Hillside Av local | F | 58,163 | 80,746 | 5:00 PM | 5,027 |
-| Hillside Av local | FL | 57,789 | 80,246 | 7:00 AM | 4,990 |
-| Hillside Av local | FX | 373 | 500 | 8:00 AM | 153 |
+| Hillside Av | FX | 373 | 501 | 8:00 AM | 153 |
+| Hillside Av express | E | 2,322 | 3,344 | 7:00 AM | 982 |
+| Hillside Av local | F | 58,162 | 80,746 | 5:00 PM | 5,024 |
+| Hillside Av local | FL | 57,789 | 80,245 | 7:00 AM | 4,991 |
+| Hillside Av local | FX | 373 | 501 | 8:00 AM | 153 |
 | Hillside Av local | E | 171 | 239 | 8:00 PM | 171 |
-| Jamaica | J | 136,373 | 184,207 | 4:00 PM | 10,720 |
-| Jamaica | M | 58,532 | 78,240 | 8:00 AM | 6,116 |
-| Jamaica | Z | 9,575 | 12,950 | 5:00 PM | 3,509 |
-| Jamaica express | J | 24,362 | 33,335 | 9:00 AM | 3,210 |
+| Jamaica | J | 136,389 | 184,227 | 4:00 PM | 10,723 |
+| Jamaica | M | 58,592 | 78,320 | 8:00 AM | 6,148 |
+| Jamaica | Z | 9,576 | 12,951 | 5:00 PM | 3,509 |
+| Jamaica express | J | 24,368 | 33,343 | 9:00 AM | 3,210 |
 | Jamaica express | Z | 4,271 | 5,842 | 8:00 AM | 1,981 |
-| Jamaica local | J | 69,670 | 94,331 | 4:00 PM | 5,343 |
-| Jamaica local | M | 51,301 | 68,062 | 8:00 AM | 5,326 |
-| Jamaica local | Z | 4,557 | 6,250 | 8:00 AM | 1,628 |
-| Jerome Av | 4 | 168,401 | 238,745 | 7:00 AM | 13,837 |
+| Jamaica local | J | 69,687 | 94,355 | 4:00 PM | 5,344 |
+| Jamaica local | M | 51,362 | 68,144 | 8:00 AM | 5,358 |
+| Jamaica local | Z | 4,557 | 6,251 | 8:00 AM | 1,628 |
+| Jerome Av | 4 | 168,465 | 238,843 | 7:00 AM | 13,842 |
 | Lefferts branch | A | 17,210 | 26,170 | 7:00 AM | 1,832 |
 | Lenox Av | 2 | 99,720 | 146,607 | 8:00 AM | 8,744 |
 | Lenox Av | 3 | 33,512 | 49,336 | 8:00 AM | 3,216 |
-| Lexington Av | 6 | 499,995 | 653,289 | 8:00 AM | 48,755 |
-| Lexington Av | 6L | 376,541 | 489,768 | 8:00 AM | 33,524 |
-| Lexington Av | 4 | 353,299 | 481,777 | 5:00 PM | 33,090 |
-| Lexington Av | 5 | 253,975 | 347,008 | 8:00 AM | 28,398 |
-| Lexington Av | 6X | 124,072 | 164,311 | 8:00 AM | 15,232 |
-| Lexington Av express | 4 | 293,268 | 394,448 | 5:00 PM | 27,308 |
-| Lexington Av express | 5 | 218,126 | 294,199 | 8:00 AM | 24,374 |
-| Lexington Av local | 6 | 499,995 | 653,289 | 8:00 AM | 48,755 |
-| Lexington Av local | 6L | 376,541 | 489,768 | 8:00 AM | 33,524 |
-| Lexington Av local | 6X | 124,072 | 164,311 | 8:00 AM | 15,232 |
-| Lexington Av local | 4 | 7,118 | 9,496 | 5:00 AM | 1,465 |
-| Lower Culver | F | 42,279 | 57,396 | 7:00 AM | 4,515 |
-| Lower Culver | FL | 40,540 | 55,040 | 8:00 AM | 4,193 |
+| Lexington Av | 6 | 500,239 | 653,613 | 8:00 AM | 48,768 |
+| Lexington Av | 6L | 376,712 | 489,996 | 8:00 AM | 33,536 |
+| Lexington Av | 4 | 353,472 | 482,004 | 5:00 PM | 33,072 |
+| Lexington Av | 5 | 253,997 | 347,032 | 8:00 AM | 28,390 |
+| Lexington Av | 6X | 124,145 | 164,407 | 8:00 AM | 15,231 |
+| Lexington Av express | 4 | 293,425 | 394,650 | 5:00 PM | 27,283 |
+| Lexington Av express | 5 | 218,142 | 294,214 | 8:00 AM | 24,366 |
+| Lexington Av local | 6 | 500,239 | 653,613 | 8:00 AM | 48,768 |
+| Lexington Av local | 6L | 376,712 | 489,996 | 8:00 AM | 33,536 |
+| Lexington Av local | 6X | 124,145 | 164,407 | 8:00 AM | 15,231 |
+| Lexington Av local | 4 | 7,120 | 9,499 | 5:00 AM | 1,465 |
+| Lower Culver | F | 42,284 | 57,402 | 7:00 AM | 4,515 |
+| Lower Culver | FL | 40,545 | 55,046 | 8:00 AM | 4,193 |
 | Lower Culver | FX | 1,739 | 2,356 | 7:00 AM | 1,091 |
-| Lower Culver local | F | 39,161 | 53,371 | 7:00 AM | 4,219 |
-| Lower Culver local | FL | 37,473 | 51,080 | 8:00 AM | 3,926 |
-| Lower Culver local | FX | 1,688 | 2,291 | 7:00 AM | 1,056 |
-| Manhattan Bridge | Q | 109,115 | 142,458 | 8:00 AM | 11,347 |
-| Manhattan Bridge | N | 72,611 | 85,733 | 5:00 PM | 7,445 |
-| Manhattan Bridge | D | 61,144 | 78,386 | 5:00 PM | 5,545 |
-| Manhattan Bridge | B | 58,259 | 77,253 | 5:00 PM | 6,399 |
-| Myrtle Av | M | 50,109 | 63,000 | 8:00 AM | 4,526 |
-| Nassau St | J | 61,706 | 85,686 | 4:00 PM | 4,605 |
-| Nassau St | Z | 4,822 | 6,806 | 8:00 AM | 2,582 |
-| Nostrand Av | 5 | 46,286 | 59,711 | 7:00 AM | 5,327 |
-| Nostrand Av | 2 | 42,061 | 54,110 | 8:00 AM | 3,654 |
+| Lower Culver local | F | 39,166 | 53,376 | 7:00 AM | 4,219 |
+| Lower Culver local | FL | 37,478 | 51,086 | 8:00 AM | 3,927 |
+| Lower Culver local | FX | 1,688 | 2,290 | 7:00 AM | 1,056 |
+| Manhattan Bridge | Q | 109,026 | 142,311 | 8:00 AM | 11,265 |
+| Manhattan Bridge | N | 71,927 | 84,872 | 5:00 PM | 7,394 |
+| Manhattan Bridge | D | 61,145 | 78,390 | 5:00 PM | 5,540 |
+| Manhattan Bridge | B | 58,978 | 78,190 | 5:00 PM | 6,490 |
+| Myrtle Av | M | 50,117 | 63,010 | 8:00 AM | 4,526 |
+| Nassau St | J | 61,708 | 85,689 | 4:00 PM | 4,607 |
+| Nassau St | Z | 4,822 | 6,806 | 8:00 AM | 2,583 |
+| Nostrand Av | 5 | 46,466 | 59,923 | 7:00 AM | 5,351 |
+| Nostrand Av | 2 | 41,911 | 53,936 | 8:00 AM | 3,626 |
 | Pelham | 6 | 132,255 | 192,126 | 7:00 AM | 14,531 |
-| Pelham | 6L | 94,308 | 134,866 | 7:00 AM | 8,246 |
-| Pelham | 6X | 42,000 | 63,048 | 7:00 AM | 6,286 |
+| Pelham | 6L | 94,308 | 134,865 | 7:00 AM | 8,246 |
+| Pelham | 6X | 42,001 | 63,048 | 7:00 AM | 6,286 |
 | Pelham express | 6 | 36,922 | 55,552 | 7:00 AM | 5,532 |
 | Pelham express | 6X | 36,922 | 55,552 | 7:00 AM | 5,532 |
 | Pelham local | 6 | 84,106 | 120,448 | 7:00 AM | 7,296 |
 | Pelham local | 6L | 84,106 | 120,448 | 7:00 AM | 7,296 |
-| Queens Blvd | E | 245,673 | 304,162 | 5:00 PM | 22,359 |
-| Queens Blvd | F | 196,687 | 253,123 | 5:00 PM | 18,294 |
-| Queens Blvd | FL | 195,631 | 251,769 | 5:00 PM | 18,011 |
-| Queens Blvd | R | 86,061 | 114,996 | 5:00 PM | 8,847 |
-| Queens Blvd | M | 83,175 | 111,723 | 8:00 AM | 8,230 |
-| Queens Blvd | FX | 1,056 | 1,354 | 8:00 AM | 460 |
-| Queens Blvd east | E | 110,715 | 140,068 | 7:00 AM | 9,870 |
-| Queens Blvd east | F | 85,651 | 118,043 | 8:00 AM | 8,034 |
-| Queens Blvd east | FL | 85,065 | 117,258 | 8:00 AM | 7,785 |
-| Queens Blvd east | FX | 586 | 785 | 8:00 AM | 249 |
-| Queens Blvd express | E | 218,437 | 269,919 | 5:00 PM | 21,677 |
-| Queens Blvd express | F | 83,699 | 113,409 | 5:00 PM | 8,286 |
-| Queens Blvd express | FL | 83,155 | 112,697 | 5:00 PM | 8,103 |
-| Queens Blvd express | FX | 544 | 712 | 8:00 AM | 248 |
-| Queens Blvd local | F | 98,563 | 134,473 | 8:00 AM | 8,261 |
-| Queens Blvd local | FL | 97,956 | 133,659 | 8:00 AM | 8,000 |
-| Queens Blvd local | R | 86,061 | 114,996 | 5:00 PM | 8,847 |
-| Queens Blvd local | M | 83,175 | 111,723 | 8:00 AM | 8,230 |
-| Queens Blvd local | E | 33,985 | 42,255 | 10:00 PM | 4,936 |
-| Queens Blvd local | FX | 607 | 814 | 8:00 AM | 262 |
-| Queens Blvd west | E | 224,024 | 276,022 | 5:00 PM | 20,641 |
-| Queens Blvd west | F | 98,812 | 132,810 | 5:00 PM | 8,286 |
-| Queens Blvd west | FL | 98,268 | 132,098 | 5:00 PM | 8,103 |
-| Queens Blvd west | R | 86,061 | 114,996 | 5:00 PM | 8,847 |
-| Queens Blvd west | M | 83,175 | 111,723 | 8:00 AM | 8,230 |
-| Queens Blvd west | FX | 544 | 712 | 8:00 AM | 248 |
-| Queens Blvd west express | E | 208,845 | 257,309 | 5:00 PM | 20,641 |
-| Queens Blvd west express | F | 83,699 | 113,409 | 5:00 PM | 8,286 |
-| Queens Blvd west express | FL | 83,155 | 112,697 | 5:00 PM | 8,103 |
-| Queens Blvd west express | FX | 544 | 712 | 8:00 AM | 248 |
-| Queens Blvd west local | R | 86,061 | 114,996 | 5:00 PM | 8,847 |
-| Queens Blvd west local | M | 83,175 | 111,723 | 8:00 AM | 8,230 |
-| Queens Blvd west local | E | 15,262 | 18,829 | 10:00 PM | 3,945 |
-| Queens Blvd west local | F | 15,136 | 19,433 | 10:00 PM | 4,658 |
-| Queens Blvd west local | FL | 15,136 | 19,433 | 10:00 PM | 4,658 |
+| Queens Blvd | E | 245,643 | 304,125 | 5:00 PM | 22,338 |
+| Queens Blvd | F | 196,651 | 253,103 | 5:00 PM | 18,272 |
+| Queens Blvd | FL | 195,591 | 251,744 | 5:00 PM | 17,989 |
+| Queens Blvd | R | 86,137 | 115,105 | 5:00 PM | 8,853 |
+| Queens Blvd | M | 83,105 | 111,620 | 8:00 AM | 8,232 |
+| Queens Blvd | FX | 1,060 | 1,358 | 8:00 AM | 464 |
+| Queens Blvd east | E | 110,708 | 140,059 | 7:00 AM | 9,872 |
+| Queens Blvd east | F | 85,652 | 118,047 | 8:00 AM | 8,036 |
+| Queens Blvd east | FL | 85,066 | 117,261 | 8:00 AM | 7,786 |
+| Queens Blvd east | FX | 586 | 786 | 8:00 AM | 250 |
+| Queens Blvd express | E | 218,376 | 269,840 | 5:00 PM | 21,655 |
+| Queens Blvd express | F | 83,711 | 113,428 | 5:00 PM | 8,292 |
+| Queens Blvd express | FL | 83,165 | 112,714 | 5:00 PM | 8,108 |
+| Queens Blvd express | FX | 546 | 714 | 8:00 AM | 249 |
+| Queens Blvd local | F | 98,531 | 134,431 | 8:00 AM | 8,263 |
+| Queens Blvd local | FL | 97,923 | 133,617 | 8:00 AM | 8,000 |
+| Queens Blvd local | R | 86,137 | 115,105 | 5:00 PM | 8,853 |
+| Queens Blvd local | M | 83,105 | 111,620 | 8:00 AM | 8,232 |
+| Queens Blvd local | E | 34,019 | 42,302 | 10:00 PM | 4,947 |
+| Queens Blvd local | FX | 608 | 815 | 8:00 AM | 262 |
+| Queens Blvd west | E | 223,991 | 275,981 | 5:00 PM | 20,619 |
+| Queens Blvd west | F | 98,789 | 132,782 | 5:00 PM | 8,292 |
+| Queens Blvd west | FL | 98,243 | 132,068 | 5:00 PM | 8,108 |
+| Queens Blvd west | R | 86,137 | 115,105 | 5:00 PM | 8,853 |
+| Queens Blvd west | M | 83,105 | 111,620 | 8:00 AM | 8,232 |
+| Queens Blvd west | FX | 546 | 714 | 8:00 AM | 249 |
+| Queens Blvd west express | E | 208,785 | 257,230 | 5:00 PM | 20,619 |
+| Queens Blvd west express | F | 83,711 | 113,428 | 5:00 PM | 8,292 |
+| Queens Blvd west express | FL | 83,165 | 112,714 | 5:00 PM | 8,108 |
+| Queens Blvd west express | FX | 546 | 714 | 8:00 AM | 249 |
+| Queens Blvd west local | R | 86,137 | 115,105 | 5:00 PM | 8,853 |
+| Queens Blvd west local | M | 83,105 | 111,620 | 8:00 AM | 8,232 |
+| Queens Blvd west local | E | 15,289 | 18,867 | 10:00 PM | 3,956 |
+| Queens Blvd west local | F | 15,101 | 19,386 | 10:00 PM | 4,620 |
+| Queens Blvd west local | FL | 15,101 | 19,386 | 10:00 PM | 4,620 |
 | Rockaway | A | 29,252 | 52,113 | 7:00 AM | 2,611 |
 | Rockaway | H | 3,264 | 6,450 | 4:00 PM | 285 |
 | Rockaway Park branch | H | 3,264 | 6,450 | 4:00 PM | 285 |
 | Rockaway Park branch | A | 448 | 885 | 7:00 AM | 154 |
-| SAS Phase 1 | Q | 148,370 | 192,613 | 8:00 AM | 15,606 |
-| SAS Phase 1 | N | 5,919 | 7,682 | 4:00 PM | 2,733 |
-| SAS Phase 1 | R | 823 | 1,055 | 7:00 AM | 823 |
-| Sea Beach | N | 81,970 | 89,933 | 7:00 AM | 7,588 |
-| Sea Beach | W | 530 | 571 | 7:00 AM | 291 |
-| Upper Culver | F | 109,474 | 140,420 | 8:00 AM | 11,790 |
-| Upper Culver | FL | 107,091 | 137,223 | 8:00 AM | 11,790 |
-| Upper Culver | G | 39,548 | 46,975 | 8:00 AM | 3,579 |
-| Upper Culver | FX | 2,654 | 3,558 | 7:00 AM | 1,560 |
-| Upper Culver express | F | 2,654 | 3,558 | 7:00 AM | 1,560 |
-| Upper Culver express | FX | 2,654 | 3,558 | 7:00 AM | 1,560 |
-| Upper Culver local | F | 107,091 | 137,223 | 8:00 AM | 11,790 |
-| Upper Culver local | FL | 107,091 | 137,223 | 8:00 AM | 11,790 |
-| Upper Culver local | G | 39,548 | 46,975 | 8:00 AM | 3,579 |
-| West End | D | 85,243 | 111,289 | 7:00 AM | 8,613 |
-| West End | W | 72 | 92 | 10:00 AM | 50 |
+| SAS Phase 1 | Q | 148,966 | 193,347 | 8:00 AM | 15,647 |
+| SAS Phase 1 | N | 6,069 | 7,860 | 4:00 PM | 2,868 |
+| SAS Phase 1 | R | 823 | 1,054 | 7:00 AM | 823 |
+| Sea Beach | N | 81,934 | 89,892 | 7:00 AM | 7,580 |
+| Sea Beach | W | 539 | 581 | 7:00 AM | 300 |
+| Upper Culver | F | 109,502 | 140,455 | 8:00 AM | 11,793 |
+| Upper Culver | FL | 107,120 | 137,258 | 8:00 AM | 11,793 |
+| Upper Culver | G | 39,524 | 46,949 | 8:00 AM | 3,580 |
+| Upper Culver | FX | 2,654 | 3,558 | 7:00 AM | 1,559 |
+| Upper Culver express | F | 2,654 | 3,558 | 7:00 AM | 1,559 |
+| Upper Culver express | FX | 2,654 | 3,558 | 7:00 AM | 1,559 |
+| Upper Culver local | F | 107,120 | 137,258 | 8:00 AM | 11,793 |
+| Upper Culver local | FL | 107,120 | 137,258 | 8:00 AM | 11,793 |
+| Upper Culver local | G | 39,524 | 46,949 | 8:00 AM | 3,580 |
+| West End | D | 85,251 | 111,299 | 7:00 AM | 8,613 |
+| West End | W | 72 | 92 | 10:00 AM | 49 |
 | West End | R | 37 | 46 | 9:00 AM | 37 |
 | White Plains Rd | 2 | 103,971 | 158,848 | 7:00 AM | 9,844 |
 | White Plains Rd | 5 | 82,182 | 119,451 | 7:00 AM | 9,880 |

@@ -10,9 +10,9 @@ Produced by `mta-od-data analyze junctions --month 2026-10 --markdown-out src/mt
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
-| 36 St, Queens (E,F,M,R) | 388,326 | 435,343 |
-| DeKalb Av (B,D,N,Q) | 294,400 | 330,045 |
-| Nostrand Av (2,3,4,5) | 158,528 | 177,722 |
+| 36 St, Queens (E,F,M,R) | 388,226 | 435,231 |
+| DeKalb Av (B,D,N,Q) | 294,314 | 329,948 |
+| Nostrand Av (2,3,4,5) | 158,509 | 177,700 |
 
 ## On the routes through DeKalb Av
 
@@ -20,8 +20,8 @@ Anywhere on them, not only through the junction. Riders on more than one of them
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |
-| B, D, N, or Q | 1,129,600 | 1,266,368 |
-| B | 250,022 | 280,293 |
-| D | 310,831 | 348,466 |
-| N | 287,580 | 322,400 |
-| Q | 354,946 | 397,922 |
+| B, D, N, or Q | 1,128,643 | 1,265,295 |
+| B | 250,106 | 280,388 |
+| D | 310,124 | 347,673 |
+| N | 286,152 | 320,798 |
+| Q | 355,165 | 398,167 |
