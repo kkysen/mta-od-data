@@ -54,9 +54,9 @@ from typing import Annotated
 from zipfile import ZipFile
 
 import osmium
-from osmium import BackReferenceWriter, FileProcessor
+from osmium import FileProcessor
 from osmium.filter import TagFilter
-from osmium.osm import NODE, RELATION, WAY, Node, Relation, TagList, Way
+from osmium.osm import NODE, WAY, Node, Relation, Way
 from shapely import STRtree, union_all
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
@@ -66,6 +66,7 @@ from mta_od_data import DATA
 from mta_od_data.artifacts import CACHE, cached, cached_value, modules
 from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.downloads import gtfs_feeds
+from mta_od_data.osm_cuts import cut_subway
 from mta_od_data.retry import retrieve
 from mta_od_data.ridership.service import stop_directions, trip_stops
 
@@ -82,8 +83,6 @@ DEFAULT_AREAS_OUT = Path(__file__).parent / "ridership" / "platform_areas.csv"
 # Beside `platforms.csv`, where RAPTOR looks for it.
 DEFAULT_STACKED_OUT = Path(__file__).parent / "ridership" / "stacked_platforms.csv"
 DEFAULT_LEVELS_OUT = Path(__file__).parent / "ridership" / "platform_levels.csv"
-# The ways OSM maps a platform's trains' tracks as.
-TRACKS = {"subway", "rail", "light_rail"}
 
 # Two platforms on different levels overlapping by at least this much of the smaller
 # are stacked: on OSM's, those a level apart overlap 68% or more, or 28% or less.
@@ -298,45 +297,18 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
     return extract
 
 
-def is_platform(tags: TagList) -> bool:
-    """Whether OSM tags an object a subway platform."""
-    return tags.get("railway") == "platform" or (
-        tags.get("public_transport") == "platform" and tags.get("subway") == "yes"
-    )
-
-
 def subway_map(extract: Path = DEFAULT_EXTRACT) -> Path:
-    """The subway, cut from Geofabrik's extract, fetched if missing,
+    """The subway, cut from Geofabrik's extract (`cut_subway`), fetched if missing,
     and kept in the cache, keyed on the extract by its size and time
-    and on this module, which picks what it keeps:
-    the platforms (`is_platform`), the tracks (`TRACKS`),
-    and the subway's route relations,
-    with the ways and nodes they're made of, with their tags,
+    and on the code that cuts it,
     so `build platforms` and `build station-access` read a few megabytes
     instead of the extract's 500, in each of their passes over it.
     """
     extract = fetch_extract(extract)
-    entry = artifact_key(modules("mta_od_data.platforms"), [extract.resolve()], ())
-
-    def build(tmp: Path) -> None:
-        tagged = TagFilter(
-            ("railway", "platform"),
-            ("public_transport", "platform"),
-            *(("railway", t) for t in TRACKS),
-            ("route", "subway"),
-        )
-        with BackReferenceWriter(
-            tmp, ref_src=extract, overwrite=True, remove_tags=False
-        ) as writer:
-            for o in FileProcessor(extract, NODE | WAY | RELATION).with_filter(tagged):
-                if (
-                    is_platform(o.tags)
-                    or (isinstance(o, Way) and o.tags.get("railway") in TRACKS)
-                    or (isinstance(o, Relation) and o.tags.get("route") == "subway")
-                ):
-                    writer.add(o)
-
-    return cached(CACHE / "subway-map" / f"{entry}.osm.pbf", build)
+    entry = artifact_key(modules("mta_od_data.osm_cuts"), [extract.resolve()], ())
+    return cached(
+        CACHE / "subway-map" / f"{entry}.osm.pbf", lambda tmp: cut_subway(extract, tmp)
+    )
 
 
 @app.command("platforms")

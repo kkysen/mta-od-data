@@ -16,12 +16,7 @@ so no command has to be run first, and none reads a stale earlier one's output.
 
 A routing run is keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
-all of the `raptor` crate and the crates it depends on by path
-but their tests and docs, as git sees them, so not their builds,
-`pyproject.toml`, for how `maturin` builds it,
-and the built extension itself,
-as a stale build, or one built differently, routes differently from the same sources
-(`extension.extensions`),
+the built `raptor` extension (`extension.extensions`),
 the stations, the platform CSVs, the GTFS feed versions its dates are routed on,
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
@@ -46,6 +41,7 @@ from mta_od_data.downloads import (
 )
 from mta_od_data.extension import extensions
 from mta_od_data.mbta import build_mbta_fixture, fetch_feed
+from mta_od_data.osm_cuts import filter_streets, station_bounds
 from mta_od_data.platforms import (
     DEFAULT_AREAS_OUT,
     DEFAULT_EXTRACT,
@@ -58,7 +54,6 @@ from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
 from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
 from mta_od_data.routing import pick_dates, route_range
 from mta_od_data.scale_od import MAPPING, fetch_spreadsheet, fit_factors
-from mta_od_data.street_walks import filter_streets, station_bounds
 
 # The dates the reports route, as `assign-range` picks a weekday of each month in them.
 REPORT_FROM = date(2025, 8, 11)
@@ -83,15 +78,12 @@ def report_dates(month: str | None) -> tuple[date, date]:
 def streets(stations: Path = DEFAULT_STATIONS, extract: Path = DEFAULT_EXTRACT) -> Path:
     """The streets near `stations`, cut from Geofabrik's extract."""
     extract = fetch_extract(extract)
+    bounds = station_bounds(stations)
     # The extract by its size and time, as it's 500 MB.
-    entry = key(
-        [*modules("mta_od_data.street_walks"), stations.resolve()],
-        [extract.resolve()],
-        (),
-    )
+    entry = key(modules("mta_od_data.osm_cuts"), [extract.resolve()], bounds)
 
     def build(tmp: Path) -> None:
-        kept = filter_streets(extract, tmp, station_bounds(stations))
+        kept = filter_streets(extract, tmp, bounds)
         print(f"cut {kept} ways from {extract}")
 
     return cached(CACHE / "streets" / f"{entry}.osm.pbf", build)

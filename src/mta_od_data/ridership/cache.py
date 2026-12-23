@@ -6,10 +6,10 @@ A cache is read back only if nothing its rows could depend on has changed:
 - the source of `compute.py` and every module of the package it imports,
   transitively (`modules`): not the rest of `analyze/`, say,
   nor `ridership/__init__.py`, which only names and lays out rows;
-  and all of `raptor`, which sums the paths, with its built extension;
+  and the built `raptor` extension, which sums the paths;
 - every data file in the package (like `platforms.csv`)
   but its `.md` reports, their `.svg` charts, and `RENDER_ONLY`'s;
-- `uv.lock`, for DuckDB's version and the rest, and Python's version;
+- the versions of DuckDB, the other packages it needs, and Python;
 - what it reads under `data/` (`DATA_INPUTS`), the argument paths,
   and every file beside the manifest (size and modification time);
 - `compute`'s arguments.
@@ -32,7 +32,7 @@ from mta_od_data.ridership.compute import By, Computed, compute
 ROWS = CACHE / "ridership"
 HERE = Path(__file__).resolve().parent
 # Read only to lay out rows, by `__init__.py`.
-RENDER_ONLY = frozenset({HERE / "__init__.py", HERE / "direction_labels.json5"})
+RENDER_ONLY = frozenset({HERE / "direction_labels.json5"})
 # What computes the rows, and what's imported from it is followed from.
 COMPUTE = "mta_od_data.ridership.compute"
 # What `compute` reads under `data/` besides its argument paths:
@@ -44,7 +44,6 @@ def key(args: tuple[object, ...], paths: list[Path]) -> str:
     """What `compute`'s rows for `args` could depend on, hashed."""
     # Fetched before it's keyed on: `compute` only fetches it after.
     fetch_fare_evasion()
-    code = [f for f in modules(COMPUTE, extensions()) if f not in RENDER_ONLY]
     data = [
         f
         for f in files(PACKAGE, skip=[ROWS])
@@ -52,7 +51,9 @@ def key(args: tuple[object, ...], paths: list[Path]) -> str:
         and f not in RENDER_ONLY
     ]
     inputs = [f for d in DATA_INPUTS for f in (files(d) if d.is_dir() else [d])]
-    return artifact_key([*code, *data], [*inputs, *paths], args)
+    return artifact_key(
+        [*modules(COMPUTE, extensions()), *data], [*inputs, *paths], args
+    )
 
 
 def cached_compute(
