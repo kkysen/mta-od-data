@@ -80,7 +80,7 @@ def fetch_od_csv(year: int) -> Path:
     if out.exists():
         return out
     dataset = OD_DATASETS[year]
-    url = f"https://data.ny.gov/api/views/{dataset}/rows.csv?accessType=DOWNLOAD"
+    url = f"https://data.ny.gov/api/v3/views/{dataset}/export.csv?accessType=DOWNLOAD"
     print(f"fetching {url} (large: up to ~16GB)")
     # Written beside `out` and renamed, so an interrupted download is never
     # mistaken for the finished file.

@@ -101,7 +101,7 @@ FareEvasionOption = Annotated[
 # "MTA NYCT Subway Fare Evasion: Beginning 2018": quarterly subway evasion rates,
 # estimated from traffic checkers' surveys, as on https://metrics.mta.info.
 FARE_EVASION_URL = (
-    "https://data.ny.gov/api/views/6kj3-ijvb/rows.csv?accessType=DOWNLOAD"
+    "https://data.ny.gov/resource/6kj3-ijvb.csv?$limit=1000&$order=time_period"
 )
 DEFAULT_FARE_EVASION = DATA / "fare_evasion.csv"
 
@@ -136,9 +136,9 @@ def load_fare_evasion(
     with path.open() as f:
         for row in DictReader(f):
             # "2025-Q3"; a quarter not surveyed (2020-Q2) has no rate.
-            y, q = row["Time Period"].split("-Q")
-            if row["Fare Evasion"]:
-                rates[int(y), int(q)] = float(row["Fare Evasion"])
+            y, q = row["time_period"].split("-Q")
+            if row["fare_evasion"]:
+                rates[int(y), int(q)] = float(row["fare_evasion"])
     return FareEvasion(rates=rates, year=year)
 
 
