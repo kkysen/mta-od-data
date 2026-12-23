@@ -50,14 +50,16 @@ class Snapshot:
     full: bool = False
 
 
-def routed_snapshots(name: str, cmd: list[str], path: Path) -> list[Snapshot]:
-    """A report that routes: in full, and for `MONTH` alone, in its own folder."""
+def routed_snapshots(
+    name: str, cmd: list[str], path: Path, month: str = MONTH
+) -> list[Snapshot]:
+    """A report that routes: in full, and for `month` alone, in its own folder."""
     return [
         Snapshot(name, cmd, path, full=True),
         Snapshot(
-            f"{name}-{MONTH}",
-            [*cmd, "--month", MONTH],
-            path.parent / MONTH / path.name,
+            f"{name}-{month}",
+            [*cmd, "--month", month],
+            path.parent / month / path.name,
         ),
     ]
 
@@ -130,6 +132,19 @@ SNAPSHOTS = [
         path=ANALYZE_DIR / "dekalb_deinterlining.md",
     ),
     Snapshot(
+        name="deinterlining-dekalb-2026",
+        cmd=[
+            "mta-od-data",
+            "analyze",
+            "deinterlining",
+            "--category",
+            "DeKalb",
+            "--year",
+            "2026",
+        ],
+        path=ANALYZE_DIR / "2026" / "dekalb_deinterlining.md",
+    ),
+    Snapshot(
         name="deinterlining-nostrand",
         cmd=["mta-od-data", "analyze", "deinterlining", "--category", "Nostrand"],
         path=ANALYZE_DIR / "nostrand_deinterlining.md",
@@ -148,6 +163,12 @@ SNAPSHOTS = [
         "wait-times",
         ["mta-od-data", "analyze", "wait-times"],
         ANALYZE_DIR / "wait_times.md",
+    ),
+    *routed_snapshots(
+        "junctions",
+        ["mta-od-data", "analyze", "junctions"],
+        ANALYZE_DIR / "junctions.md",
+        month="2026-10",
     ),
     *(
         snapshot

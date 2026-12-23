@@ -3,7 +3,7 @@
 These read the OD Parquet (`data/mta_od_2025.parquet`),
 built by `mta-od-data fetch od` or downloaded when it's missing.
 Most read only that, so they run without any routing;
-`free-transfers` and `wait-times` read the routed paths too,
+`free-transfers`, `wait-times`, and `junctions` read the routed paths too,
 and route first if they haven't been on what routing reads now.
 Each takes `--csv-out` for row-level detail and `--markdown-out` for a report,
 and every committed report here has its own `Produced by` line with its exact invocation.
@@ -135,9 +135,17 @@ and selecting two categories runs every combination of them.
 uv run mta-od-data analyze deinterlining --category Nostrand
 ```
 
+`--year` picks which year's OD data to compare them on, 2025's by default.
+
+DeKalb's report also has the trips through the junction alone:
+those with one end at DeKalb Av or beyond it in Brooklyn, and the other not.
+It gives how many effective one-seat rides are kept, net,
+and the change with fare evaders counted too.
+
 Design: [`deinterlining_design.md`](deinterlining_design.md).
 Reports:
-[`dekalb_deinterlining.md`](dekalb_deinterlining.md),
+[`dekalb_deinterlining.md`](dekalb_deinterlining.md)
+([2026's](2026/dekalb_deinterlining.md)),
 [`nostrand_deinterlining.md`](nostrand_deinterlining.md),
 [`fm_swap_deinterlining.md`](fm_swap_deinterlining.md).
 
@@ -187,3 +195,23 @@ That uniform arrival overstates waits where trains are infrequent,
 since riders there time their arrival to the schedule.
 
 Report: [`wait_times.md`](wait_times.md).
+
+## `junctions`
+
+How many riders are on trains through each junction deinterlining is about,
+36 St in Queens (the F/M swap's), DeKalb Av, and Nostrand Av,
+and on the routes through DeKalb Av, on an average weekday of 2026,
+with and without fare evaders.
+It's routed first if it hasn't been on what routing reads now.
+
+```sh
+uv run mta-od-data analyze junctions
+```
+
+A rider goes through a junction if a train they're on runs over one of its tracks,
+from the last stop before it to the first after it, whether or not it stops at either.
+Each counts once per junction, and once for all the routes together.
+Fare evaders are counted by the MTA's rate in each date's quarter,
+or the latest published in those after it.
+
+Report: [`junctions.md`](junctions.md).

@@ -16,6 +16,7 @@ from csv import DictReader
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import fmean
 from typing import Annotated
 
 from typer import Option
@@ -142,6 +143,27 @@ def load_fare_evasion(
     return FareEvasion(rates=rates, year=year)
 
 
+def filled(evasion: FareEvasion, through: date) -> FareEvasion:
+    """`evasion` with its latest rate in each quarter after it up to `through`'s,
+    as the rates come out after the OD data does."""
+    rates = dict(evasion.rates)
+    year, quarter = latest = max(rates)
+    end = (through.year, (through.month - 1) // 3 + 1)
+    while (year, quarter) < end:
+        year, quarter = (year, quarter + 1) if quarter < 4 else (year + 1, 1)
+        rates[year, quarter] = rates[latest]
+    return FareEvasion(rates=rates, year=evasion.year)
+
+
+def average_evasion(evasion: FareEvasion, first: str, last: str) -> float:
+    """The mean rate over the months from `first` to `last`, `YYYY-MM`,
+    each at its quarter's, or the latest published."""
+    start, end = (date.fromisoformat(f"{month}-01") for month in (first, last))
+    rates = filled(evasion, end)
+    months = range(start.year * 12 + start.month - 1, end.year * 12 + end.month)
+    return fmean(rates.rate(date(m // 12, m % 12 + 1, 1)) for m in months)
+
+
 @dataclass(frozen=True, slots=True)
 class Counting:
     """How paths' riders are counted: OD data scaled or not, evaders or not."""
@@ -219,14 +241,19 @@ def factors(day: date, c: Counting) -> Factors:
     return on(day, here), on(next_day, after)
 
 
-def load_path_riders(manifest: Path, ways: Sequence[Counting]) -> PathRiders:
+def load_path_riders(
+    manifest: Path,
+    ways: Sequence[Counting],
+    rows: Sequence[dict[str, str]] | None = None,
+) -> PathRiders:
     """Each path's average riders over `manifest`'s dates, each weighted by its `days`,
+    or over only those of `rows`, some of its rows,
     counted in each of `ways`, a column each.
 
     Every ridership measure is a sum of paths' riders,
     so one read of the dates' paths gives any number of measures."""
     dates: list[tuple[Path, Path, int, list[Factors]]] = []
-    for row in read_manifest(manifest):
+    for row in read_manifest(manifest) if rows is None else rows:
         d = date_paths(manifest, row)
         by_way = [factors(d.day, c) for c in ways]
         dates.append((d.paths, d.texts, int(row["days"]), by_way))

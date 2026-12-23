@@ -61,6 +61,7 @@ from mta_od_data.platforms import (
     fetch_extract,
 )
 from mta_od_data.platforms import DEFAULT_OUT as DEFAULT_PLATFORMS
+from mta_od_data.prepare import od_parquet as year_parquet
 from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
 from mta_od_data.routing import join_runs, pick_dates, route_range, split_run
 from mta_od_data.scale_od import MAPPING, fetch_spreadsheet, fit_factors
@@ -134,10 +135,10 @@ def routed(
     zstd_level: str = "fast",
 ) -> Path:
     """`raptor assign-range --from start --to end`'s manifest,
-    with `--street-walks` if `street_walks`,
+    with `--street-walks` if `street_walks`, on the OD data of `start`'s year,
     routed first if it hasn't been on these inputs."""
     picks = pick_dates(gtfs_feeds().resolve(), start, end)
-    od = od_parquet().resolve()
+    od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()
     config = DEFAULT_CONFIG.resolve()

@@ -58,7 +58,11 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
         (inputs / "platforms" / f"{name}.csv").write_text(name)
     monkeypatch.setattr(builds, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(builds, "gtfs_feeds", lambda: inputs / "gtfs")
-    monkeypatch.setattr(builds, "od_parquet", lambda: inputs / "od.parquet")
+
+    def od_parquet(path: Path) -> Path:
+        return inputs / "od.parquet"
+
+    monkeypatch.setattr(builds, "od_parquet", od_parquet)
 
     def streets(stations: Path) -> Path:
         return inputs / "streets.osm.pbf"

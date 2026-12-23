@@ -88,7 +88,7 @@ gh release upload od-data data/mta_od_2025.parquet --clobber
 ```
 
 Other years' extracts are assets beside it, each built to its own Parquet,
-e.g. 2026's (January to August, 242MB, from a 16GB CSV):
+e.g. 2026's (January to November, 333MB):
 
 ```sh
 uv run mta-od-data fetch od --year 2026
