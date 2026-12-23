@@ -60,9 +60,12 @@ def route_range(
     zstd_level: int,
     walks: tuple[Path, Path] | None,
     out_dir: Path,
+    hourly: bool = True,
 ) -> Path:
     """Route each of `picks` (`pick_dates`) into `out_dir`,
     and write a manifest of the dates run and how many days each stands for.
+    Without `hourly`, the paths by hour aren't written, only their riders over the day,
+    and the manifest names none.
     Returns the manifest's path."""
     out_dir.mkdir(parents=True, exist_ok=True)
     outs = [out_dir / f"paths-{day}.parquet" for day, _, _ in picks]
@@ -77,6 +80,7 @@ def route_range(
         config,
         zstd_level,
         walks,
+        hourly,
     )
     manifest_path = out_dir / "manifest.csv"
     with manifest_path.open("w", newline="") as f:
@@ -93,7 +97,7 @@ def route_range(
                     "day_of_week": f"{day:%A}",
                     "days": days,
                     "feed": version.path,
-                    "paths": out,
+                    "paths": out if hourly else "",
                     "path_texts": s.path_texts,
                     # Beside its paths, as `assign_dates` writes it (`trips_out`).
                     "trips": out.with_name(f"trips-{day}.parquet"),
@@ -158,7 +162,7 @@ def join_runs(runs: Sequence[tuple[Path, int]], out_dir: Path, named: Path) -> N
             row
             | {
                 "days": str(days),
-                "paths": str(named / Path(row["paths"]).name),
+                "paths": (str(named / Path(row["paths"]).name) if row["paths"] else ""),
                 "path_texts": str(named / texts[inode]),
                 "trips": str(named / Path(row["trips"]).name),
             }

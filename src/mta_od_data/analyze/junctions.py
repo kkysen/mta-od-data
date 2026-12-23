@@ -124,7 +124,7 @@ def junctions(
         _, end = report_dates(coverage.last_month)
     else:
         start, end = report_dates(month)
-    by_month = count(routed(start=start, end=end))
+    by_month = count(routed(start=start, end=end, hourly=False))
     report = render_markdown(by_month)
     print(report)
     if markdown_out:

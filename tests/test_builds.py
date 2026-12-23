@@ -76,7 +76,7 @@ def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
     routings: list[list[date]] = []
 
     def route_range(picks: list[Pick], *args: object) -> None:
-        out_dir = args[-1]
+        out_dir = args[-2]
         assert isinstance(out_dir, Path)
         routings.append([day for day, _, _ in picks])
         out_dir.mkdir()
@@ -163,6 +163,7 @@ def test_interrupted_routing_starts_over(
 
 def test_flags_are_their_own_runs(runs: list[list[date]]) -> None:
     assert routed() != routed(street_walks=True)
+    assert routed() != routed(hourly=False)
     assert runs[1] == runs[0]
 
 

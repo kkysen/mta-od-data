@@ -153,10 +153,14 @@ def routed(
     start: date = REPORT_FROM,
     end: date = REPORT_TO,
     zstd_level: str = "fast",
+    hourly: bool = True,
 ) -> Path:
     """`raptor assign-range --from start --to end`'s manifest,
     with `--street-walks` if `street_walks`, on the OD data of `start`'s year,
-    routed first if it hasn't been on these inputs."""
+    routed first if it hasn't been on these inputs.
+    Without `hourly`, it has no paths by hour, most of a run's size:
+    only for dates no report reads them of (`free_transfers`),
+    as dates are routed again for each."""
     picks = picked_dates(start, end)
     od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
@@ -178,7 +182,9 @@ def routed(
     level = ZSTD_LEVELS[zstd_level]
     dates = CACHE / "routed-dates"
     # Hashed once for all the dates, as the extension and the streets are big.
-    shared = key(contents, [od], (street_walks, level, platform_rows(platforms)))
+    shared = key(
+        contents, [od], (street_walks, level, hourly, platform_rows(platforms))
+    )
     entries = [
         dates / key([feed], [], (shared, day.isoformat())) for day, feed, _ in picks
     ]
@@ -216,6 +222,7 @@ def routed(
                     level,
                     walks,
                     together,
+                    hourly,
                 )
                 for (day, _, _), entry in missing:
                     cached(entry, partial(split_run, together, day))

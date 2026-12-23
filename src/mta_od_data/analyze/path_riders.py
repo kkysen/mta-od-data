@@ -32,7 +32,10 @@ class DatePaths:
     """One manifest row's date and the files of its paths."""
 
     day: date
+    # By hour, if routed with them (`routing.route_range`'s `hourly`).
     paths: Path
+    # Over the day, for sums of them.
+    riders: Path
     texts: Path
 
 
@@ -42,7 +45,8 @@ def date_paths(manifest: Path, row: dict[str, str]) -> DatePaths:
     (older manifests' paths are relative to `raptor/`)."""
     return DatePaths(
         day=date.fromisoformat(row["date"]),
-        paths=manifest.parent / Path(row["paths"]).name,
+        paths=manifest.parent / f"paths-{row['date']}.parquet",
+        riders=manifest.parent / f"path-riders-{row['date']}.parquet",
         texts=manifest.parent / Path(row["path_texts"]).name,
     )
 
@@ -256,5 +260,5 @@ def load_path_riders(
     for row in read_manifest(manifest) if rows is None else rows:
         d = date_paths(manifest, row)
         by_way = [factors(d.day, c) for c in ways]
-        dates.append((d.paths, d.texts, int(row["days"]), by_way))
+        dates.append((d.riders, d.texts, int(row["days"]), by_way))
     return PathRiders.load(dates)

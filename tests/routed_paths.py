@@ -22,6 +22,22 @@ def write_paths(path: Path, rows: list[tuple[int, int, int, int, float, int]]) -
     )
 
 
+def write_riders(path: Path, rows: list[tuple[int, int, int, int, float]]) -> None:
+    """A path riders Parquet of
+    `(next_day, origin, destination, path_id, riders)` rows."""
+    values = ", ".join(str(row) for row in rows)
+    connection().execute(
+        f"""
+        COPY (
+            SELECT n::UTINYINT AS next_day, o::UINTEGER AS origin,
+                d::UINTEGER AS destination, p::UINTEGER AS path_id,
+                r::DECIMAL(9, 4) AS riders
+            FROM (VALUES {values}) t(n, o, d, p, r)
+        ) TO '{path}' (FORMAT parquet, COMPRESSION zstd)
+        """
+    )
+
+
 def write_texts(path: Path, texts: list[str]) -> None:
     """A path texts Parquet, each path's `path_id` its index in `texts`."""
     values = ", ".join(str(row) for row in enumerate(texts))

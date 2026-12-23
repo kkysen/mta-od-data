@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from routed_paths import write_paths, write_texts
+from routed_paths import write_riders, write_texts
 
 from mta_od_data._raptor import PathRiders
 from mta_od_data.analyze.common import connection
@@ -50,11 +50,11 @@ def riders(tmp_path: Path) -> PathRiders:
         ("6X 621>631", 4.0),
         ("Q Q05>Q04>Q03>B08>R14>R16", 8.0),
     ]
-    paths, texts = tmp_path / "paths.parquet", tmp_path / "texts.parquet"
-    write_paths(paths, [(8, 1, 2, i, r, 0) for i, (_, r) in enumerate(rows)])
+    by_path, texts = tmp_path / "path-riders.parquet", tmp_path / "texts.parquet"
+    write_riders(by_path, [(0, 1, 2, i, r) for i, (_, r) in enumerate(rows)])
     write_texts(texts, [path for path, _ in rows])
     unscaled = factors(date(2025, 9, 16), AS_ROUTED)
-    riders = PathRiders.load([(paths, texts, 1, [unscaled])])
+    riders = PathRiders.load([(by_path, texts, 1, [unscaled])])
     built.clear()
     assert load_legs(riders) == NAMES
     connection().execute(

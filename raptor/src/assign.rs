@@ -1489,6 +1489,65 @@ pub fn write_paths(
     )
 }
 
+/// Writes each path's riders over the day as zstd Parquet, by whether they enter
+/// on its date (`next_day` 0) or the next (1), with fare evasion and an OD slice of its own:
+/// all that a sum over paths needs, in a third of the rows of `write_paths`
+/// and a sixth of the bytes.
+pub fn write_path_riders(
+    out: &Path,
+    paths: &DayPaths,
+    metadata: Vec<(String, String)>,
+    zstd_level: i32,
+) -> Result<()> {
+    use std::sync::Arc;
+
+    use arrow_array::{ArrayRef, Decimal128Array, RecordBatch, UInt8Array, UInt32Array};
+
+    let next_day = |p: &PathRow| p.hour >= 24;
+    let same = |a: &PathRow, b: &PathRow| {
+        (a.destination, a.path, next_day(a)) == (b.destination, b.path, next_day(b))
+    };
+    let batch = |origins: &[Vec<PathRow>]| -> Result<RecordBatch> {
+        // A path's rows are together, by hour (`Worker::assign`).
+        let sums: Vec<(&PathRow, u32)> = origins
+            .iter()
+            .flat_map(|rows| rows.chunk_by(same))
+            .map(|rows| (&rows[0], rows.iter().map(|p| p.riders.0).sum()))
+            .collect();
+        let u32s = |f: fn(&PathRow) -> u32| -> ArrayRef {
+            Arc::new(UInt32Array::from_iter_values(
+                sums.iter().map(|(p, _)| f(p)),
+            ))
+        };
+        let next_days = sums.iter().map(|(p, _)| u8::from(next_day(p)));
+        let riders = sums.iter().map(|&(_, riders)| i128::from(riders));
+        let riders = Decimal128Array::from_iter_values(riders)
+            .with_precision_and_scale(RIDERS_PRECISION, Riders::SCALE)?;
+        Ok(RecordBatch::try_from_iter([
+            (
+                "next_day",
+                Arc::new(UInt8Array::from_iter_values(next_days)) as ArrayRef,
+            ),
+            ("origin", u32s(|p| p.origin.into())),
+            ("destination", u32s(|p| p.destination.into())),
+            ("path_id", u32s(|p| p.path.0)),
+            ("riders", Arc::new(riders)),
+        ])?)
+    };
+    let mut props = properties(metadata, zstd_level)?;
+    for column in ["destination", "path_id", "riders"] {
+        props = props.set_column_encoding(column.into(), Encoding::DELTA_BINARY_PACKED);
+    }
+    let groups = row_groups(&paths.by_origin, Vec::len);
+    write_row_groups(
+        out,
+        batch(&[])?.schema(),
+        props.build(),
+        &groups,
+        |origins| batch(origins),
+    )
+}
+
 /// `items`, each `len` rows, in runs of at least `ROW_GROUP_SIZE` rows but the last.
 fn row_groups<T>(items: &[T], len: impl Fn(&T) -> usize) -> Vec<&[T]> {
     let (mut groups, mut first, mut rows) = (Vec::new(), 0, 0);

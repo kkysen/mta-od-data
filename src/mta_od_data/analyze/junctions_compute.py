@@ -158,7 +158,7 @@ def count(manifest: Path) -> dict[str, Counted]:
             (row["days"], *((st.st_size, st.st_mtime_ns) for st in stats))
             for row in rows
             for paths in [date_paths(manifest, row)]
-            for stats in [(paths.paths.stat(), paths.texts.stat())]
+            for stats in [(paths.riders.stat(), paths.texts.stat())]
         ]
         entry = key(code, [], (month, files, sorted(evasion.rates.items())))
         counted[month] = cached_value(

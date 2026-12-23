@@ -195,9 +195,10 @@ fn column<T: ArrowPrimitiveType>(batch: &RecordBatch, i: usize) -> Result<&Primi
     Ok(values)
 }
 
-/// One row of a path Parquet.
+/// One row of a path Parquet, or of a path riders one.
 struct Row {
-    hour: u8,
+    /// Its hour, or in path riders its `next_day`.
+    when: u8,
     origin: u32,
     destination: u32,
     path: usize,
@@ -207,30 +208,34 @@ struct Row {
     secs: u32,
 }
 
-/// `f` of each of the path Parquet `path`'s row groups, each on its own thread:
+/// `write_paths`' columns that `fold_rows` reads.
+const PATHS: &[&str] = &[
+    "hour",
+    "origin",
+    "destination",
+    "path_id",
+    "riders",
+    "wait_s",
+    "in_vehicle_s",
+    "walk_s",
+];
+
+/// `write_path_riders`' columns. A row's `secs` are 0, as it has none.
+const PATH_RIDERS: &[&str] = &["next_day", "origin", "destination", "path_id", "riders"];
+
+/// `f` of each of the Parquet `path`'s row groups, each on its own thread,
+/// with `columns`, `PATHS` or `PATH_RIDERS`:
 /// `f` is handed each row in turn, with the `T` it starts as `T::default()`.
-/// Rows' `secs` are only read if `secs`, and 0 otherwise.
 fn fold_rows<T: Default + Send>(
     path: &Path,
-    secs: bool,
+    columns: &[&str],
     f: impl Fn(&mut T, Row) -> Result<()> + Sync,
 ) -> Result<Vec<T>> {
-    let columns = [
-        "hour",
-        "origin",
-        "destination",
-        "path_id",
-        "riders",
-        "wait_s",
-        "in_vehicle_s",
-        "walk_s",
-    ];
-    let columns = if secs { &columns[..] } else { &columns[..5] };
     map_row_groups(path, columns, |batches| {
         let mut folded = T::default();
         for batch in batches {
             let batch = batch?;
-            let hours = column::<UInt8Type>(&batch, 0)?.values();
+            let when = column::<UInt8Type>(&batch, 0)?.values();
             let u32s = |i: usize| -> Result<_> { Ok(column::<UInt32Type>(&batch, i)?.values()) };
             let (origins, destinations, paths) = (u32s(1)?, u32s(2)?, u32s(3)?);
             let riders = column::<Decimal128Type>(&batch, 4)?;
@@ -239,7 +244,7 @@ fn fold_rows<T: Default + Send>(
             let secs: Vec<_> = (5..columns.len()).map(u32s).collect::<Result<_>>()?;
             for i in 0..batch.num_rows() {
                 let row = Row {
-                    hour: hours[i],
+                    when: when[i],
                     origin: origins[i],
                     destination: destinations[i],
                     path: paths[i] as usize,
@@ -335,7 +340,8 @@ impl Factor {
 /// Riders are summed in ten-billionths, far below any digit reported.
 const UNIT: f64 = 1e10;
 
-/// A path Parquet, its texts' file, the days it stands for, and each column's factors.
+/// A path riders Parquet, its texts' file, the days it stands for,
+/// and each column's factors.
 type DateColumns = (PathBuf, PathBuf, i64, Vec<Factors>);
 
 /// The average riders on each path of a routing run's dates, each date by its days,
@@ -360,7 +366,7 @@ impl PathRiders {
             days: dates.iter().map(|&(_, _, days, _)| days).sum(),
         };
         let mut index: HashMap<&Path, usize> = HashMap::new();
-        for (paths, texts, days, factors) in dates {
+        for (riders, texts, days, factors) in dates {
             ensure!(factors.len() == columns, "each date has the same columns");
             let i = match index.get(texts.as_path()) {
                 Some(&i) => i,
@@ -376,23 +382,23 @@ impl PathRiders {
                 .iter()
                 .map(|(today, tomorrow)| [Factor::new(today), Factor::new(tomorrow)])
                 .collect();
-            let sums = fold_rows(paths, false, |sums: &mut ByPath<i64>, row| {
-                let next_day = usize::from(row.hour >= 24);
+            let sums = fold_rows(riders, PATH_RIDERS, |sums: &mut ByPath<i64>, row| {
+                let next_day = usize::from(row.when);
                 for (sum, factors) in sums.at(row.path, columns).iter_mut().zip(&factors) {
                     *sum += factors[next_day].of(&row);
                 }
                 Ok(())
             })?;
-            let riders = &mut all.paths[i].1;
+            let of_paths = &mut all.paths[i].1;
             for of_group in sums {
                 let first = of_group.first * columns;
                 ensure!(
-                    first + of_group.sums.len() <= riders.len(),
+                    first + of_group.sums.len() <= of_paths.len(),
                     "{}: a path with no text in {}",
-                    paths.display(),
+                    riders.display(),
                     texts.display()
                 );
-                for (all, sum) in riders[first..].iter_mut().zip(of_group.sums) {
+                for (all, sum) in of_paths[first..].iter_mut().zip(of_group.sums) {
                     *all += sum * days;
                 }
             }
@@ -476,7 +482,7 @@ const CHUNK: usize = 1 << 14;
 
 #[pymethods]
 impl PathRiders {
-    /// `dates`' path Parquets', each with its texts' file, the days it stands for,
+    /// `dates`' path riders Parquets', each with its texts' file, the days it stands for,
     /// and each column's `Factors`.
     #[staticmethod]
     #[pyo3(name = "load")]
@@ -699,10 +705,10 @@ fn compare_date(
         rows: ByOrigin,
         riders: ByPath<i64>,
     }
-    let groups = fold_rows(today, true, |sums: &mut Today, row| {
+    let groups = fold_rows(today, PATHS, |sums: &mut Today, row| {
         if row.origin != row.destination {
             let rows = sums.rows.entry(row.origin).or_default();
-            let sum = rows.entry((row.destination, row.hour)).or_default();
+            let sum = rows.entry((row.destination, row.when)).or_default();
             sum.0 += row.riders;
             sum.1 += row.riders * i64::from(row.secs);
             sums.riders.at(row.path, 1)[0] += row.riders;
@@ -734,14 +740,14 @@ fn compare_date(
         /// Those with an OD row as today, and their seconds saved.
         saved: ByPath<(f64, f64)>,
     }
-    let groups = fold_rows(free, true, |sums: &mut Free, row| {
+    let groups = fold_rows(free, PATHS, |sums: &mut Free, row| {
         if row.origin == row.destination {
             return Ok(());
         }
         sums.riders.at(row.path, 1)[0] += row.riders;
         let today = rows
             .get(&row.origin)
-            .and_then(|r| r.get(&(row.destination, row.hour)));
+            .and_then(|r| r.get(&(row.destination, row.when)));
         if let Some(&(riders, secs)) = today {
             let sum = &mut sums.saved.at(row.path, 1)[0];
             let of_row = row.riders as f64 / scale;

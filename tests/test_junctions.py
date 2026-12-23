@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 from pytest import approx
-from routed_paths import write_paths, write_texts
+from routed_paths import write_riders, write_texts
 
 from mta_od_data.analyze import junctions_compute
 from mta_od_data.analyze.junctions import total
@@ -20,9 +20,9 @@ NOSTRAND = "Nostrand Av (2,3,4,5)"
 def write_date(tmp_path: Path, day: date, days: int, paths: dict[str, float]) -> str:
     """Write a date's paths and their riders, and return its manifest row."""
     write_texts(tmp_path / f"texts-{day}.parquet", list(paths))
-    write_paths(
-        tmp_path / f"paths-{day}.parquet",
-        [(8, 1, 2, i, riders, 0) for i, riders in enumerate(paths.values())],
+    write_riders(
+        tmp_path / f"path-riders-{day}.parquet",
+        [(0, 1, 2, i, riders) for i, riders in enumerate(paths.values())],
     )
     return f"{day},{days},paths-{day}.parquet,texts-{day}.parquet"
 
