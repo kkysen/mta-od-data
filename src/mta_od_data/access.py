@@ -173,6 +173,9 @@ DEPTHS = {
     "A05": (140.0, "about 140 ft: Wikipedia, Untapped Cities"),
     # 125 St's (A,B,C,D): the MTA's heights are only from the mezzanine down.
     "A15": (24.5, "46 steps down, counted"),
+    # 96 St's (1,2,3), from its headhouse, slightly above the street:
+    # OSM puts it 2 levels down, 30 ft.
+    "120": (18.0, "35 steps down, counted"),
 }
 
 # Stations whose elevators and escalators have heights for only one of the parts

@@ -417,6 +417,8 @@ and the cost model still charges a transfer penalty
 In order:
 
 1. Measure 96 St's underpass and overpass, which Candy Chan has no drawing of,
+   but whose stairs are counted: 35 steps, 18 ft, from the platforms up to the headhouse,
+   and 21, 11 ft, down to the underpass; what's left is where along the platforms they land,
    and more of the complexes she does, where OSM joins no platforms.
 2. Find how near the stairs riders who plan their car stand (`plan_sigma_m`, now about a car),
    by counting riders by car.
