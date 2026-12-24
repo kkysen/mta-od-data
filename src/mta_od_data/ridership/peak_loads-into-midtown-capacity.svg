@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1218" height="1136" viewBox="0 0 1218 1136" role="img" aria-label="Into Midtown (34 St to 60 St), by Track, by Capacity">
+<svg xmlns="http://www.w3.org/2000/svg" width="1365" height="1136" viewBox="0 0 1365 1136" role="img" aria-label="Into Midtown (34 St to 60 St), by Track, by Capacity">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -26,287 +26,308 @@ text {
 <text x="210.6" y="74.0">Guideline capacity (% full)</text>
 <rect class="s3" x="408.79999999999995" y="64" width="12" height="12" rx="2"/>
 <text x="426.8" y="74.0">AW3 capacity, a crush load (% full)</text>
-<line class="grid" x1="636.8" x2="636.8" y1="84" y2="1096"/>
-<text x="636.8" y="1112.0" text-anchor="middle">0</text>
-<line class="grid" x1="732.8" x2="732.8" y1="84" y2="1096"/>
-<text x="732.8" y="1112.0" text-anchor="middle">10,000</text>
-<line class="grid" x1="828.8" x2="828.8" y1="84" y2="1096"/>
-<text x="828.8" y="1112.0" text-anchor="middle">20,000</text>
-<line class="grid" x1="924.8" x2="924.8" y1="84" y2="1096"/>
-<text x="924.8" y="1112.0" text-anchor="middle">30,000</text>
-<line class="grid" x1="1020.8" x2="1020.8" y1="84" y2="1096"/>
-<text x="1020.8" y="1112.0" text-anchor="middle">40,000</text>
-<line class="grid" x1="1116.8" x2="1116.8" y1="84" y2="1096"/>
-<text x="1116.8" y="1112.0" text-anchor="middle">50,000</text>
-<text x="220.6" y="116.0" class="label" text-anchor="end">Court Sq-23 St</text>
-<circle cx="347.4" cy="112.0" r="7.5" fill="#eb6800"/><text x="347.4" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="336.1" y="116.0" class="label" text-anchor="end">3.3</text>
-<circle cx="295.6" cy="112.0" r="7.5" fill="#eb6800"/><text x="295.6" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="284.3" y="116.0" class="label" text-anchor="end">7</text>
-<circle cx="258.2" cy="112.0" r="7.5" fill="#0062cf"/><text x="258.2" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="246.9" y="116.0" class="label" text-anchor="end">14</text>
-<text x="363.4" y="116.0" class="label" text-anchor="start">Lexington Av/53 St</text>
-<text x="628.8" y="116.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
-<path class="s2" d="M636.8,92.0h315.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-315.4z"><title>Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, AW2 capacity (% full): 33,266 (58%)</title></path>
-<text x="960.2" y="102.0">33,266 (58%)</text>
-<path class="s1" d="M636.8,106.0h285.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.8z"><title>Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, Guideline capacity (% full): 30,183 (63%)</title></path>
-<text x="930.6" y="116.0">30,183 (63%)</text>
-<path class="s3" d="M636.8,120.0h428.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-428.8z"><title>Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 45,081 (43%)</title></path>
-<text x="1073.6" y="130.0">45,081 (43%)</text>
-<text x="220.6" y="164.0" class="label" text-anchor="end">Queensboro Plaza / Queens Plaza</text>
-<circle cx="336.6" cy="160.0" r="7.5" fill="#f6bc26"/><text x="336.6" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="325.3" y="164.0" class="label" text-anchor="end">7</text>
-<circle cx="299.2" cy="160.0" r="7.5" fill="#f6bc26"/><text x="299.2" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<text x="287.9" y="164.0" class="label" text-anchor="end">8</text>
-<circle cx="261.8" cy="160.0" r="7.5" fill="#f6bc26"/><text x="261.8" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="250.5" y="164.0" class="label" text-anchor="end">8</text>
-<text x="363.4" y="164.0" class="label" text-anchor="start">Lexington Av/59 St</text>
-<text x="628.8" y="164.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,140.0h309.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-309.0z"><title>Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 32,600 (39%)</title></path>
-<text x="953.8" y="150.0">32,600 (39%)</text>
-<path class="s1" d="M636.8,154.0h285.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.9z"><title>Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 30,200 (42%)</title></path>
-<text x="930.7" y="164.0">30,200 (42%)</text>
-<path class="s3" d="M636.8,168.0h407.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-407.8z"><title>Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 42,900 (30%)</title></path>
-<text x="1052.6" y="178.0">42,900 (30%)</text>
-<text x="220.6" y="212.0" class="label" text-anchor="end">Vernon Blvd-Jackson Av</text>
-<polygon points="325.1,200.5 332.6,208.0 325.1,215.5 317.6,208.0" fill="#9a38a1"/><text x="325.1" y="211.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<text x="313.8" y="212.0" class="label" text-anchor="end">13</text>
-<circle cx="280.5" cy="208.0" r="7.5" fill="#9a38a1"/><text x="280.5" y="211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<text x="269.2" y="212.0" class="label" text-anchor="end">13</text>
-<text x="363.4" y="212.0" class="label" text-anchor="start">Grand Central-42 St</text>
-<text x="628.8" y="212.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,188.0h298.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.0z"><title>Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 31,460 (40%)</title></path>
-<text x="942.8" y="198.0">31,460 (40%)</text>
-<path class="s1" d="M636.8,202.0h298.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.0z"><title>Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 31,460 (40%)</title></path>
-<text x="942.8" y="212.0">31,460 (40%)</text>
-<path class="s3" d="M636.8,216.0h394.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-394.1z"><title>Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 41,470 (30%)</title></path>
-<text x="1038.9" y="226.0">41,470 (30%)</text>
-<text x="220.6" y="260.0" class="label" text-anchor="end">86 St</text>
-<circle cx="325.1" cy="256.0" r="7.5" fill="#009952"/><text x="325.1" y="259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="313.8" y="260.0" class="label" text-anchor="end">14</text>
-<circle cx="280.5" cy="256.0" r="7.5" fill="#009952"/><text x="280.5" y="259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="269.2" y="260.0" class="label" text-anchor="end">14</text>
-<text x="363.4" y="260.0" class="label" text-anchor="start">59 St</text>
-<text x="628.8" y="260.0" class="label" text-anchor="end">7:30 AM to 8:30 AM</text>
-<path class="s2" d="M636.8,236.0h291.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-291.7z"><title>86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, AW2 capacity (% full): 30,800 (45%)</title></path>
-<text x="936.5" y="246.0">30,800 (45%)</text>
-<path class="s1" d="M636.8,250.0h287.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-287.8z"><title>86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, Guideline capacity (% full): 30,400 (46%)</title></path>
-<text x="932.6" y="260.0">30,400 (46%)</text>
-<path class="s3" d="M636.8,264.0h385.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-385.8z"><title>86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, AW3 capacity, a crush load (% full): 40,600 (34%)</title></path>
-<text x="1030.6" y="274.0">40,600 (34%)</text>
-<text x="220.6" y="308.0" class="label" text-anchor="end">14 St-Union Sq</text>
-<circle cx="325.1" cy="304.0" r="7.5" fill="#009952"/><text x="325.1" y="307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="313.8" y="308.0" class="label" text-anchor="end">13</text>
-<circle cx="280.5" cy="304.0" r="7.5" fill="#009952"/><text x="280.5" y="307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="269.2" y="308.0" class="label" text-anchor="end">13</text>
-<text x="363.4" y="308.0" class="label" text-anchor="start">Grand Central-42 St</text>
-<text x="628.8" y="308.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
-<path class="s2" d="M636.8,284.0h270.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-270.6z"><title>14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, AW2 capacity (% full): 28,600 (57%)</title></path>
-<text x="915.4" y="294.0">28,600 (57%)</text>
-<path class="s1" d="M636.8,298.0h262.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-262.9z"><title>14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, Guideline capacity (% full): 27,800 (58%)</title></path>
-<text x="907.7" y="308.0">27,800 (58%)</text>
-<path class="s3" d="M636.8,312.0h357.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-357.9z"><title>14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 37,700 (43%)</title></path>
-<text x="1002.7" y="322.0">37,700 (43%)</text>
-<text x="220.6" y="356.0" class="label" text-anchor="end">14 St-Union Sq</text>
-<circle cx="325.1" cy="352.0" r="7.5" fill="#f6bc26"/><text x="325.1" y="355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="313.8" y="356.0" class="label" text-anchor="end">10</text>
-<circle cx="280.5" cy="352.0" r="7.5" fill="#f6bc26"/><text x="280.5" y="355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="269.2" y="356.0" class="label" text-anchor="end">10</text>
-<text x="363.4" y="356.0" class="label" text-anchor="start">34 St-Herald Sq</text>
-<text x="628.8" y="356.0" class="label" text-anchor="end">7:45 AM to 8:45 AM</text>
-<path class="s2" d="M636.8,332.0h264.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.8z"><title>14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, AW2 capacity (% full): 28,000 (40%)</title></path>
-<text x="909.6" y="342.0">28,000 (40%)</text>
-<path class="s1" d="M636.8,346.0h234.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.1z"><title>14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, Guideline capacity (% full): 24,800 (45%)</title></path>
-<text x="878.9" y="356.0">24,800 (45%)</text>
-<path class="s3" d="M636.8,360.0h343.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-343.9z"><title>14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, AW3 capacity, a crush load (% full): 36,240 (31%)</title></path>
-<text x="988.7" y="370.0">36,240 (31%)</text>
-<text x="220.6" y="404.0" class="label" text-anchor="end">23 St</text>
-<circle cx="328.7" cy="400.0" r="7.5" fill="#0062cf"/><text x="328.7" y="403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="317.4" y="404.0" class="label" text-anchor="end">6.2</text>
-<circle cx="276.9" cy="400.0" r="7.5" fill="#0062cf"/><text x="276.9" y="403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="265.6" y="404.0" class="label" text-anchor="end">13</text>
-<text x="363.4" y="404.0" class="label" text-anchor="start">34 St-Penn Station</text>
-<text x="628.8" y="404.0" class="label" text-anchor="end">5:30 PM to 6:30 PM</text>
-<path class="s2" d="M636.8,380.0h254.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-254.6z"><title>23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, AW2 capacity (% full): 26,942 (27%)</title></path>
-<text x="899.4" y="390.0">26,942 (27%)</text>
-<path class="s1" d="M636.8,394.0h230.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.9z"><title>23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, Guideline capacity (% full): 24,468 (29%)</title></path>
-<text x="875.7" y="404.0">24,468 (29%)</text>
-<path class="s3" d="M636.8,408.0h348.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.4z"><title>23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, AW3 capacity, a crush load (% full): 36,706 (20%)</title></path>
-<text x="993.2" y="418.0">36,706 (20%)</text>
-<text x="220.6" y="452.0" class="label" text-anchor="end">23 St</text>
-<circle cx="328.7" cy="448.0" r="7.5" fill="#eb6800"/><text x="328.7" y="451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="317.4" y="452.0" class="label" text-anchor="end">9</text>
-<circle cx="291.3" cy="448.0" r="7.5" fill="#eb6800"/><text x="291.3" y="451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="280.0" y="452.0" class="label" text-anchor="end">11.2</text>
-<text x="363.4" y="452.0" class="label" text-anchor="start">34 St-Herald Sq</text>
-<text x="628.8" y="452.0" class="label" text-anchor="end">8:30 AM to 9:30 AM</text>
-<path class="s2" d="M636.8,428.0h252.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-252.5z"><title>23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, AW2 capacity (% full): 26,714 (30%)</title></path>
-<text x="897.3" y="438.0">26,714 (30%)</text>
-<path class="s1" d="M636.8,442.0h221.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.1z"><title>23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, Guideline capacity (% full): 23,443 (34%)</title></path>
-<text x="865.9" y="452.0">23,443 (34%)</text>
-<path class="s3" d="M636.8,456.0h343.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-343.5z"><title>23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, AW3 capacity, a crush load (% full): 36,202 (22%)</title></path>
-<text x="988.3" y="466.0">36,202 (22%)</text>
-<text x="220.6" y="500.0" class="label" text-anchor="end">W 4 St-Wash Sq</text>
-<circle cx="325.1" cy="496.0" r="7.5" fill="#eb6800"/><text x="325.1" y="499.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="313.8" y="500.0" class="label" text-anchor="end">9</text>
-<circle cx="287.7" cy="496.0" r="7.5" fill="#eb6800"/><text x="287.7" y="499.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="276.4" y="500.0" class="label" text-anchor="end">9.4</text>
-<text x="363.4" y="500.0" class="label" text-anchor="start">34 St-Herald Sq</text>
-<text x="628.8" y="500.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
-<path class="s2" d="M636.8,476.0h247.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-247.8z"><title>W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, AW2 capacity (% full): 26,234 (42%)</title></path>
-<text x="892.6" y="486.0">26,234 (42%)</text>
-<path class="s1" d="M636.8,490.0h210.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-210.5z"><title>W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, Guideline capacity (% full): 22,341 (49%)</title></path>
-<text x="855.3" y="500.0">22,341 (49%)</text>
-<path class="s3" d="M636.8,504.0h334.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-334.8z"><title>W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 35,289 (31%)</title></path>
-<text x="979.6" y="514.0">35,289 (31%)</text>
-<text x="220.6" y="548.0" class="label" text-anchor="end">125 St</text>
-<circle cx="321.5" cy="544.0" r="7.5" fill="#eb6800"/><text x="321.5" y="547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="310.2" y="548.0" class="label" text-anchor="end">8</text>
-<circle cx="284.1" cy="544.0" r="7.5" fill="#0062cf"/><text x="284.1" y="547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="272.8" y="548.0" class="label" text-anchor="end">10</text>
-<text x="363.4" y="548.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
-<text x="628.8" y="548.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
-<path class="s2" d="M636.8,524.0h242.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-242.7z"><title>125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, AW2 capacity (% full): 25,700 (46%)</title></path>
-<text x="887.5" y="534.0">25,700 (46%)</text>
-<path class="s1" d="M636.8,538.0h205.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.1z"><title>125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, Guideline capacity (% full): 21,780 (54%)</title></path>
-<text x="849.9" y="548.0">21,780 (54%)</text>
-<path class="s3" d="M636.8,552.0h329.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-329.6z"><title>125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 34,746 (34%)</title></path>
-<text x="974.4" y="562.0">34,746 (34%)</text>
-<text x="220.6" y="596.0" class="label" text-anchor="end">72 St</text>
-<circle cx="332.3" cy="592.0" r="7.5" fill="#d82233"/><text x="332.3" y="595.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="321.0" y="596.0" class="label" text-anchor="end">10.6</text>
-<circle cx="273.3" cy="592.0" r="7.5" fill="#d82233"/><text x="273.3" y="595.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="262.0" y="596.0" class="label" text-anchor="end">12</text>
-<text x="363.4" y="596.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="628.8" y="596.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,572.0h234.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.5z"><title>72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 24,841 (54%)</title></path>
-<text x="879.3" y="582.0">24,841 (54%)</text>
-<path class="s1" d="M636.8,586.0h220.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-220.2z"><title>72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 23,357 (57%)</title></path>
-<text x="865.0" y="596.0">23,357 (57%)</text>
-<path class="s3" d="M636.8,600.0h310.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-310.4z"><title>72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 32,745 (41%)</title></path>
-<text x="955.2" y="610.0">32,745 (41%)</text>
-<text x="220.6" y="644.0" class="label" text-anchor="end">28 St</text>
-<circle cx="317.9" cy="640.0" r="7.5" fill="#f6bc26"/><text x="317.9" y="643.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<text x="306.6" y="644.0" class="label" text-anchor="end">7</text>
-<circle cx="280.5" cy="640.0" r="7.5" fill="#f6bc26"/><text x="280.5" y="643.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="269.2" y="644.0" class="label" text-anchor="end">9</text>
-<text x="363.4" y="644.0" class="label" text-anchor="start">34 St-Herald Sq</text>
-<text x="628.8" y="644.0" class="label" text-anchor="end">4:45 PM to 5:45 PM</text>
-<path class="s2" d="M636.8,620.0h215.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.4z"><title>28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, AW2 capacity (% full): 22,850 (23%)</title></path>
-<text x="860.2" y="630.0">22,850 (23%)</text>
-<path class="s1" d="M636.8,634.0h177.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-177.0z"><title>28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, Guideline capacity (% full): 18,850 (28%)</title></path>
-<text x="821.8" y="644.0">18,850 (28%)</text>
-<path class="s3" d="M636.8,648.0h287.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-287.5z"><title>28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, AW3 capacity, a crush load (% full): 30,369 (18%)</title></path>
-<text x="932.3" y="658.0">30,369 (18%)</text>
-<text x="220.6" y="692.0" class="label" text-anchor="end">14 St</text>
-<circle cx="321.5" cy="688.0" r="7.5" fill="#d82233"/><text x="321.5" y="691.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="310.2" y="692.0" class="label" text-anchor="end">9</text>
-<circle cx="284.1" cy="688.0" r="7.5" fill="#d82233"/><text x="284.1" y="691.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="272.8" y="692.0" class="label" text-anchor="end">11</text>
-<text x="363.4" y="692.0" class="label" text-anchor="start">34 St-Penn Station</text>
-<text x="628.8" y="692.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
-<path class="s2" d="M636.8,668.0h207.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-207.2z"><title>14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, AW2 capacity (% full): 22,000 (58%)</title></path>
-<text x="852.0" y="678.0">22,000 (58%)</text>
-<path class="s1" d="M636.8,682.0h189.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.0z"><title>14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, Guideline capacity (% full): 20,100 (63%)</title></path>
-<text x="833.8" y="692.0">20,100 (63%)</text>
-<path class="s3" d="M636.8,696.0h274.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.4z"><title>14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, AW3 capacity, a crush load (% full): 29,000 (44%)</title></path>
-<text x="919.2" y="706.0">29,000 (44%)</text>
-<text x="220.6" y="740.0" class="label" text-anchor="end">72 St</text>
-<circle cx="325.1" cy="736.0" r="7.5" fill="#0062cf"/><text x="325.1" y="739.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="313.8" y="740.0" class="label" text-anchor="end">6.6</text>
-<circle cx="273.3" cy="736.0" r="7.5" fill="#eb6800"/><text x="273.3" y="739.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="262.0" y="740.0" class="label" text-anchor="end">9</text>
-<text x="363.4" y="740.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
-<text x="628.8" y="740.0" class="label" text-anchor="end">4:30 PM to 5:30 PM</text>
-<path class="s2" d="M636.8,716.0h204.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.2z"><title>72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, AW2 capacity (% full): 21,690 (25%)</title></path>
-<text x="849.0" y="726.0">21,690 (25%)</text>
-<path class="s1" d="M636.8,730.0h165.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-165.9z"><title>72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, Guideline capacity (% full): 17,703 (30%)</title></path>
-<text x="810.7" y="740.0">17,703 (30%)</text>
-<path class="s3" d="M636.8,744.0h285.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.4z"><title>72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, AW3 capacity, a crush load (% full): 30,142 (18%)</title></path>
-<text x="930.2" y="754.0">30,142 (18%)</text>
-<text x="220.6" y="788.0" class="label" text-anchor="end">68 St-Hunter College</text>
-<polygon points="321.5,776.5 329.0,784.0 321.5,791.5 314.0,784.0" fill="#009952"/><text x="321.5" y="787.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="310.2" y="788.0" class="label" text-anchor="end">9</text>
-<circle cx="284.1" cy="784.0" r="7.5" fill="#009952"/><text x="284.1" y="787.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="272.8" y="788.0" class="label" text-anchor="end">10</text>
-<text x="363.4" y="788.0" class="label" text-anchor="start">59 St</text>
-<text x="628.8" y="788.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,764.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 20,900 (45%)</title></path>
-<text x="841.4" y="774.0">20,900 (45%)</text>
-<path class="s1" d="M636.8,778.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 20,900 (45%)</title></path>
-<text x="841.4" y="788.0">20,900 (45%)</text>
-<path class="s3" d="M636.8,792.0h260.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.5z"><title>68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 27,550 (34%)</title></path>
-<text x="905.3" y="802.0">27,550 (34%)</text>
-<text x="220.6" y="836.0" class="label" text-anchor="end">28 St</text>
-<circle cx="321.5" cy="832.0" r="7.5" fill="#009952"/><text x="321.5" y="835.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="310.2" y="836.0" class="label" text-anchor="end">8</text>
-<polygon points="284.1,824.5 291.6,832.0 284.1,839.5 276.6,832.0" fill="#009952"/><text x="284.1" y="835.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="272.8" y="836.0" class="label" text-anchor="end">11</text>
-<text x="363.4" y="836.0" class="label" text-anchor="start">33 St</text>
-<text x="628.8" y="836.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
-<path class="s2" d="M636.8,812.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, AW2 capacity (% full): 20,900 (29%)</title></path>
-<text x="841.4" y="822.0">20,900 (29%)</text>
-<path class="s1" d="M636.8,826.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, Guideline capacity (% full): 20,900 (29%)</title></path>
-<text x="841.4" y="836.0">20,900 (29%)</text>
-<path class="s3" d="M636.8,840.0h260.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.5z"><title>28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, AW3 capacity, a crush load (% full): 27,550 (22%)</title></path>
-<text x="905.3" y="850.0">27,550 (22%)</text>
-<text x="220.6" y="884.0" class="label" text-anchor="end">Lexington Av/63 St</text>
-<circle cx="335.9" cy="880.0" r="7.5" fill="#eb6800"/><text x="335.9" y="883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="324.6" y="884.0" class="label" text-anchor="end">1.6</text>
-<circle cx="284.1" cy="880.0" r="7.5" fill="#eb6800"/><text x="284.1" y="883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="272.8" y="884.0" class="label" text-anchor="end">10.9</text>
-<text x="363.4" y="884.0" class="label" text-anchor="start">57 St</text>
-<text x="628.8" y="884.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,860.0h164.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.8z"><title>Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 17,580 (47%)</title></path>
-<text x="809.6" y="870.0">17,580 (47%)</text>
-<path class="s1" d="M636.8,874.0h145.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-145.3z"><title>Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 15,555 (53%)</title></path>
-<text x="790.1" y="884.0">15,555 (53%)</text>
-<path class="s3" d="M636.8,888.0h224.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-224.7z"><title>Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 23,824 (35%)</title></path>
-<text x="869.5" y="898.0">23,824 (35%)</text>
-<text x="220.6" y="932.0" class="label" text-anchor="end">66 St-Lincoln Center</text>
-<circle cx="302.8" cy="928.0" r="7.5" fill="#d82233"/><text x="302.8" y="931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<text x="291.5" y="932.0" class="label" text-anchor="end">15</text>
-<text x="363.4" y="932.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
-<text x="628.8" y="932.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
-<path class="s2" d="M636.8,908.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, AW2 capacity (% full): 16,500 (39%)</title></path>
-<text x="799.2" y="918.0">16,500 (39%)</text>
-<path class="s1" d="M636.8,922.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, Guideline capacity (% full): 16,500 (39%)</title></path>
-<text x="799.2" y="932.0">16,500 (39%)</text>
-<path class="s3" d="M636.8,936.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 21,750 (30%)</title></path>
-<text x="849.6" y="946.0">21,750 (30%)</text>
-<text x="220.6" y="980.0" class="label" text-anchor="end">28 St</text>
-<circle cx="302.8" cy="976.0" r="7.5" fill="#d82233"/><text x="302.8" y="979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<text x="291.5" y="980.0" class="label" text-anchor="end">15</text>
-<text x="363.4" y="980.0" class="label" text-anchor="start">34 St-Penn Station</text>
-<text x="628.8" y="980.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
-<path class="s2" d="M636.8,956.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, AW2 capacity (% full): 16,500 (37%)</title></path>
-<text x="799.2" y="966.0">16,500 (37%)</text>
-<path class="s1" d="M636.8,970.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, Guideline capacity (% full): 16,500 (37%)</title></path>
-<text x="799.2" y="980.0">16,500 (37%)</text>
-<path class="s3" d="M636.8,984.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 21,750 (28%)</title></path>
-<text x="849.6" y="994.0">21,750 (28%)</text>
-<text x="220.6" y="1028.0" class="label" text-anchor="end">Lexington Av/63 St</text>
-<circle cx="321.5" cy="1024.0" r="7.5" fill="#f6bc26"/><text x="321.5" y="1027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="310.2" y="1028.0" class="label" text-anchor="end">1</text>
-<circle cx="284.1" cy="1024.0" r="7.5" fill="#f6bc26"/><text x="284.1" y="1027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="272.8" y="1028.0" class="label" text-anchor="end">10</text>
-<text x="363.4" y="1028.0" class="label" text-anchor="start">57 St-7 Av</text>
-<text x="628.8" y="1028.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
-<path class="s2" d="M636.8,1004.0h143.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.8z"><title>Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, AW2 capacity (% full): 15,400 (47%)</title></path>
-<text x="788.6" y="1014.0">15,400 (47%)</text>
-<path class="s1" d="M636.8,1018.0h125.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.8z"><title>Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, Guideline capacity (% full): 13,520 (54%)</title></path>
-<text x="770.6" y="1028.0">13,520 (54%)</text>
-<path class="s3" d="M636.8,1032.0h187.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-187.3z"><title>Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 19,932 (36%)</title></path>
-<text x="832.1" y="1042.0">19,932 (36%)</text>
-<text x="220.6" y="1076.0" class="label" text-anchor="end">14 St</text>
-<circle cx="310.0" cy="1072.0" r="7.5" fill="#0062cf"/><text x="310.0" y="1075.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="298.7" y="1076.0" class="label" text-anchor="end">10.4</text>
-<text x="363.4" y="1076.0" class="label" text-anchor="start">34 St-Penn Station</text>
-<text x="628.8" y="1076.0" class="label" text-anchor="end">4:30 PM to 5:30 PM</text>
-<path class="s2" d="M636.8,1052.0h141.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-141.0z"><title>14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, AW2 capacity (% full): 15,105 (37%)</title></path>
-<text x="785.8" y="1062.0">15,105 (37%)</text>
-<path class="s1" d="M636.8,1066.0h123.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-123.4z"><title>14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, Guideline capacity (% full): 13,272 (42%)</title></path>
-<text x="768.2" y="1076.0">13,272 (42%)</text>
-<path class="s3" d="M636.8,1080.0h198.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-198.5z"><title>14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, AW3 capacity, a crush load (% full): 21,095 (26%)</title></path>
-<text x="843.3" y="1090.0">21,095 (26%)</text>
+<line class="grid" x1="783.4" x2="783.4" y1="84" y2="1096"/>
+<text x="783.4" y="1112.0" text-anchor="middle">0</text>
+<line class="grid" x1="879.4" x2="879.4" y1="84" y2="1096"/>
+<text x="879.4" y="1112.0" text-anchor="middle">10,000</text>
+<line class="grid" x1="975.4" x2="975.4" y1="84" y2="1096"/>
+<text x="975.4" y="1112.0" text-anchor="middle">20,000</text>
+<line class="grid" x1="1071.4" x2="1071.4" y1="84" y2="1096"/>
+<text x="1071.4" y="1112.0" text-anchor="middle">30,000</text>
+<line class="grid" x1="1167.4" x2="1167.4" y1="84" y2="1096"/>
+<text x="1167.4" y="1112.0" text-anchor="middle">40,000</text>
+<line class="grid" x1="1263.4" x2="1263.4" y1="84" y2="1096"/>
+<text x="1263.4" y="1112.0" text-anchor="middle">50,000</text>
+<text x="16.0" y="116.0" class="label" text-anchor="start">53 St</text>
+<text x="367.2" y="116.0" class="label" text-anchor="end">Court Sq-23 St</text>
+<circle cx="494.0" cy="112.0" r="7.5" fill="#eb6800"/><text x="494.0" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="482.7" y="116.0" class="label" text-anchor="end">3.3</text>
+<circle cx="442.2" cy="112.0" r="7.5" fill="#eb6800"/><text x="442.2" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="430.9" y="116.0" class="label" text-anchor="end">7</text>
+<circle cx="404.8" cy="112.0" r="7.5" fill="#0062cf"/><text x="404.8" y="115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="393.5" y="116.0" class="label" text-anchor="end">14</text>
+<text x="510.0" y="116.0" class="label" text-anchor="start">Lexington Av/53 St</text>
+<text x="775.4" y="116.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
+<path class="s2" d="M783.4,92.0h315.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-315.4z"><title>53 St Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, AW2 capacity (% full): 33,266 (58%)</title></path>
+<text x="1106.8" y="102.0">33,266 (58%)</text>
+<path class="s1" d="M783.4,106.0h285.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.8z"><title>53 St Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, Guideline capacity (% full): 30,183 (63%)</title></path>
+<text x="1077.2" y="116.0">30,183 (63%)</text>
+<path class="s3" d="M783.4,120.0h428.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-428.8z"><title>53 St Court Sq-23 St 14 [E] 7 [M] 3.3 [F] Lexington Av/53 St 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 45,081 (43%)</title></path>
+<text x="1220.2" y="130.0">45,081 (43%)</text>
+<text x="16.0" y="164.0" class="label" text-anchor="start">Broadway</text>
+<text x="367.2" y="164.0" class="label" text-anchor="end">Queensboro Plaza / Queens Plaza</text>
+<circle cx="483.2" cy="160.0" r="7.5" fill="#f6bc26"/><text x="483.2" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="471.9" y="164.0" class="label" text-anchor="end">7</text>
+<circle cx="445.8" cy="160.0" r="7.5" fill="#f6bc26"/><text x="445.8" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<text x="434.5" y="164.0" class="label" text-anchor="end">8</text>
+<circle cx="408.4" cy="160.0" r="7.5" fill="#f6bc26"/><text x="408.4" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="397.1" y="164.0" class="label" text-anchor="end">8</text>
+<text x="510.0" y="164.0" class="label" text-anchor="start">Lexington Av/59 St</text>
+<text x="775.4" y="164.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,140.0h309.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-309.0z"><title>Broadway Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 32,600 (39%)</title></path>
+<text x="1100.4" y="150.0">32,600 (39%)</text>
+<path class="s1" d="M783.4,154.0h285.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.9z"><title>Broadway Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 30,200 (42%)</title></path>
+<text x="1077.3" y="164.0">30,200 (42%)</text>
+<path class="s3" d="M783.4,168.0h407.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-407.8z"><title>Broadway Queensboro Plaza / Queens Plaza 8 [R] 8 [W] 7 [N] Lexington Av/59 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 42,900 (30%)</title></path>
+<text x="1199.2" y="178.0">42,900 (30%)</text>
+<text x="16.0" y="212.0" class="label" text-anchor="start">Flushing</text>
+<text x="367.2" y="212.0" class="label" text-anchor="end">Vernon Blvd-Jackson Av</text>
+<polygon points="471.7,200.5 479.2,208.0 471.7,215.5 464.2,208.0" fill="#9a38a1"/><text x="471.7" y="211.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="460.4" y="212.0" class="label" text-anchor="end">13</text>
+<circle cx="427.1" cy="208.0" r="7.5" fill="#9a38a1"/><text x="427.1" y="211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="415.8" y="212.0" class="label" text-anchor="end">13</text>
+<text x="510.0" y="212.0" class="label" text-anchor="start">Grand Central-42 St</text>
+<text x="775.4" y="212.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,188.0h298.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.0z"><title>Flushing Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 31,460 (40%)</title></path>
+<text x="1089.4" y="198.0">31,460 (40%)</text>
+<path class="s1" d="M783.4,202.0h298.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.0z"><title>Flushing Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 31,460 (40%)</title></path>
+<text x="1089.4" y="212.0">31,460 (40%)</text>
+<path class="s3" d="M783.4,216.0h394.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-394.1z"><title>Flushing Vernon Blvd-Jackson Av 13 [7] 13 [7X] Grand Central-42 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 41,470 (30%)</title></path>
+<text x="1185.5" y="226.0">41,470 (30%)</text>
+<text x="16.0" y="260.0" class="label" text-anchor="start">Lexington Av express</text>
+<text x="367.2" y="260.0" class="label" text-anchor="end">86 St</text>
+<circle cx="471.7" cy="256.0" r="7.5" fill="#009952"/><text x="471.7" y="259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="460.4" y="260.0" class="label" text-anchor="end">14</text>
+<circle cx="427.1" cy="256.0" r="7.5" fill="#009952"/><text x="427.1" y="259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="415.8" y="260.0" class="label" text-anchor="end">14</text>
+<text x="510.0" y="260.0" class="label" text-anchor="start">59 St</text>
+<text x="775.4" y="260.0" class="label" text-anchor="end">7:30 AM to 8:30 AM</text>
+<path class="s2" d="M783.4,236.0h291.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-291.7z"><title>Lexington Av express 86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, AW2 capacity (% full): 30,800 (45%)</title></path>
+<text x="1083.1" y="246.0">30,800 (45%)</text>
+<path class="s1" d="M783.4,250.0h287.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-287.8z"><title>Lexington Av express 86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, Guideline capacity (% full): 30,400 (46%)</title></path>
+<text x="1079.2" y="260.0">30,400 (46%)</text>
+<path class="s3" d="M783.4,264.0h385.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-385.8z"><title>Lexington Av express 86 St 14 [4] 14 [5] 59 St 7:30 AM to 8:30 AM, AW3 capacity, a crush load (% full): 40,600 (34%)</title></path>
+<text x="1177.2" y="274.0">40,600 (34%)</text>
+<text x="16.0" y="308.0" class="label" text-anchor="start">Lexington Av express</text>
+<text x="367.2" y="308.0" class="label" text-anchor="end">14 St-Union Sq</text>
+<circle cx="471.7" cy="304.0" r="7.5" fill="#009952"/><text x="471.7" y="307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="460.4" y="308.0" class="label" text-anchor="end">13</text>
+<circle cx="427.1" cy="304.0" r="7.5" fill="#009952"/><text x="427.1" y="307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="415.8" y="308.0" class="label" text-anchor="end">13</text>
+<text x="510.0" y="308.0" class="label" text-anchor="start">Grand Central-42 St</text>
+<text x="775.4" y="308.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s2" d="M783.4,284.0h270.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-270.6z"><title>Lexington Av express 14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, AW2 capacity (% full): 28,600 (57%)</title></path>
+<text x="1062.0" y="294.0">28,600 (57%)</text>
+<path class="s1" d="M783.4,298.0h262.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-262.9z"><title>Lexington Av express 14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, Guideline capacity (% full): 27,800 (58%)</title></path>
+<text x="1054.3" y="308.0">27,800 (58%)</text>
+<path class="s3" d="M783.4,312.0h357.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-357.9z"><title>Lexington Av express 14 St-Union Sq 13 [4] 13 [5] Grand Central-42 St 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 37,700 (43%)</title></path>
+<text x="1149.3" y="322.0">37,700 (43%)</text>
+<text x="16.0" y="356.0" class="label" text-anchor="start">Broadway express</text>
+<text x="367.2" y="356.0" class="label" text-anchor="end">14 St-Union Sq</text>
+<circle cx="471.7" cy="352.0" r="7.5" fill="#f6bc26"/><text x="471.7" y="355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="460.4" y="356.0" class="label" text-anchor="end">10</text>
+<circle cx="427.1" cy="352.0" r="7.5" fill="#f6bc26"/><text x="427.1" y="355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="415.8" y="356.0" class="label" text-anchor="end">10</text>
+<text x="510.0" y="356.0" class="label" text-anchor="start">34 St-Herald Sq</text>
+<text x="775.4" y="356.0" class="label" text-anchor="end">7:45 AM to 8:45 AM</text>
+<path class="s2" d="M783.4,332.0h264.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.8z"><title>Broadway express 14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, AW2 capacity (% full): 28,000 (40%)</title></path>
+<text x="1056.2" y="342.0">28,000 (40%)</text>
+<path class="s1" d="M783.4,346.0h234.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.1z"><title>Broadway express 14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, Guideline capacity (% full): 24,800 (45%)</title></path>
+<text x="1025.5" y="356.0">24,800 (45%)</text>
+<path class="s3" d="M783.4,360.0h343.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-343.9z"><title>Broadway express 14 St-Union Sq 10 [N] 10 [Q] 34 St-Herald Sq 7:45 AM to 8:45 AM, AW3 capacity, a crush load (% full): 36,240 (31%)</title></path>
+<text x="1135.3" y="370.0">36,240 (31%)</text>
+<text x="16.0" y="404.0" class="label" text-anchor="start">8 Av local</text>
+<text x="367.2" y="404.0" class="label" text-anchor="end">23 St</text>
+<circle cx="475.3" cy="400.0" r="7.5" fill="#0062cf"/><text x="475.3" y="403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="464.0" y="404.0" class="label" text-anchor="end">6.2</text>
+<circle cx="423.5" cy="400.0" r="7.5" fill="#0062cf"/><text x="423.5" y="403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="412.2" y="404.0" class="label" text-anchor="end">13</text>
+<text x="510.0" y="404.0" class="label" text-anchor="start">34 St-Penn Station</text>
+<text x="775.4" y="404.0" class="label" text-anchor="end">5:30 PM to 6:30 PM</text>
+<path class="s2" d="M783.4,380.0h254.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-254.6z"><title>8 Av local 23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, AW2 capacity (% full): 26,942 (27%)</title></path>
+<text x="1046.0" y="390.0">26,942 (27%)</text>
+<path class="s1" d="M783.4,394.0h230.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.9z"><title>8 Av local 23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, Guideline capacity (% full): 24,468 (29%)</title></path>
+<text x="1022.3" y="404.0">24,468 (29%)</text>
+<path class="s3" d="M783.4,408.0h348.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.4z"><title>8 Av local 23 St 13 [E] 6.2 [C] 34 St-Penn Station 5:30 PM to 6:30 PM, AW3 capacity, a crush load (% full): 36,706 (20%)</title></path>
+<text x="1139.8" y="418.0">36,706 (20%)</text>
+<text x="16.0" y="452.0" class="label" text-anchor="start">6 Av local</text>
+<text x="367.2" y="452.0" class="label" text-anchor="end">23 St</text>
+<circle cx="475.3" cy="448.0" r="7.5" fill="#eb6800"/><text x="475.3" y="451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="464.0" y="452.0" class="label" text-anchor="end">9</text>
+<circle cx="437.9" cy="448.0" r="7.5" fill="#eb6800"/><text x="437.9" y="451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="426.6" y="452.0" class="label" text-anchor="end">11.2</text>
+<text x="510.0" y="452.0" class="label" text-anchor="start">34 St-Herald Sq</text>
+<text x="775.4" y="452.0" class="label" text-anchor="end">8:30 AM to 9:30 AM</text>
+<path class="s2" d="M783.4,428.0h252.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-252.5z"><title>6 Av local 23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, AW2 capacity (% full): 26,714 (30%)</title></path>
+<text x="1043.9" y="438.0">26,714 (30%)</text>
+<path class="s1" d="M783.4,442.0h221.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.1z"><title>6 Av local 23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, Guideline capacity (% full): 23,443 (34%)</title></path>
+<text x="1012.5" y="452.0">23,443 (34%)</text>
+<path class="s3" d="M783.4,456.0h343.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-343.5z"><title>6 Av local 23 St 11.2 [F] 9 [M] 34 St-Herald Sq 8:30 AM to 9:30 AM, AW3 capacity, a crush load (% full): 36,202 (22%)</title></path>
+<text x="1134.9" y="466.0">36,202 (22%)</text>
+<text x="16.0" y="500.0" class="label" text-anchor="start">6 Av express</text>
+<text x="367.2" y="500.0" class="label" text-anchor="end">W 4 St-Wash Sq</text>
+<circle cx="471.7" cy="496.0" r="7.5" fill="#eb6800"/><text x="471.7" y="499.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<text x="460.4" y="500.0" class="label" text-anchor="end">9</text>
+<circle cx="434.3" cy="496.0" r="7.5" fill="#eb6800"/><text x="434.3" y="499.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="423.0" y="500.0" class="label" text-anchor="end">9.4</text>
+<text x="510.0" y="500.0" class="label" text-anchor="start">34 St-Herald Sq</text>
+<text x="775.4" y="500.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
+<path class="s2" d="M783.4,476.0h247.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-247.8z"><title>6 Av express W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, AW2 capacity (% full): 26,234 (42%)</title></path>
+<text x="1039.2" y="486.0">26,234 (42%)</text>
+<path class="s1" d="M783.4,490.0h210.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-210.5z"><title>6 Av express W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, Guideline capacity (% full): 22,341 (49%)</title></path>
+<text x="1001.9" y="500.0">22,341 (49%)</text>
+<path class="s3" d="M783.4,504.0h334.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-334.8z"><title>6 Av express W 4 St-Wash Sq 9.4 [D] 9 [B] 34 St-Herald Sq 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 35,289 (31%)</title></path>
+<text x="1126.2" y="514.0">35,289 (31%)</text>
+<text x="16.0" y="548.0" class="label" text-anchor="start">8 Av express</text>
+<text x="367.2" y="548.0" class="label" text-anchor="end">125 St</text>
+<circle cx="468.1" cy="544.0" r="7.5" fill="#eb6800"/><text x="468.1" y="547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="456.8" y="548.0" class="label" text-anchor="end">8</text>
+<circle cx="430.7" cy="544.0" r="7.5" fill="#0062cf"/><text x="430.7" y="547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="419.4" y="548.0" class="label" text-anchor="end">10</text>
+<text x="510.0" y="548.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
+<text x="775.4" y="548.0" class="label" text-anchor="end">8:00 AM to 9:00 AM</text>
+<path class="s2" d="M783.4,524.0h242.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-242.7z"><title>8 Av express 125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, AW2 capacity (% full): 25,700 (46%)</title></path>
+<text x="1034.1" y="534.0">25,700 (46%)</text>
+<path class="s1" d="M783.4,538.0h205.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.1z"><title>8 Av express 125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, Guideline capacity (% full): 21,780 (54%)</title></path>
+<text x="996.5" y="548.0">21,780 (54%)</text>
+<path class="s3" d="M783.4,552.0h329.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-329.6z"><title>8 Av express 125 St 10 [A] 8 [D] 59 St-Columbus Circle 8:00 AM to 9:00 AM, AW3 capacity, a crush load (% full): 34,746 (34%)</title></path>
+<text x="1121.0" y="562.0">34,746 (34%)</text>
+<text x="16.0" y="596.0" class="label" text-anchor="start">Broadway-7 Av express</text>
+<text x="367.2" y="596.0" class="label" text-anchor="end">72 St</text>
+<circle cx="478.9" cy="592.0" r="7.5" fill="#d82233"/><text x="478.9" y="595.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="467.6" y="596.0" class="label" text-anchor="end">10.6</text>
+<circle cx="419.9" cy="592.0" r="7.5" fill="#d82233"/><text x="419.9" y="595.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="408.6" y="596.0" class="label" text-anchor="end">12</text>
+<text x="510.0" y="596.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="775.4" y="596.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,572.0h234.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.5z"><title>Broadway-7 Av express 72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 24,841 (54%)</title></path>
+<text x="1025.9" y="582.0">24,841 (54%)</text>
+<path class="s1" d="M783.4,586.0h220.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-220.2z"><title>Broadway-7 Av express 72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 23,357 (57%)</title></path>
+<text x="1011.6" y="596.0">23,357 (57%)</text>
+<path class="s3" d="M783.4,600.0h310.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-310.4z"><title>Broadway-7 Av express 72 St 12 [2] 10.6 [3] Times Sq-42 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 32,745 (41%)</title></path>
+<text x="1101.8" y="610.0">32,745 (41%)</text>
+<text x="16.0" y="644.0" class="label" text-anchor="start">Broadway local</text>
+<text x="367.2" y="644.0" class="label" text-anchor="end">28 St</text>
+<circle cx="464.5" cy="640.0" r="7.5" fill="#f6bc26"/><text x="464.5" y="643.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<text x="453.2" y="644.0" class="label" text-anchor="end">7</text>
+<circle cx="427.1" cy="640.0" r="7.5" fill="#f6bc26"/><text x="427.1" y="643.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="415.8" y="644.0" class="label" text-anchor="end">9</text>
+<text x="510.0" y="644.0" class="label" text-anchor="start">34 St-Herald Sq</text>
+<text x="775.4" y="644.0" class="label" text-anchor="end">4:45 PM to 5:45 PM</text>
+<path class="s2" d="M783.4,620.0h215.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.4z"><title>Broadway local 28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, AW2 capacity (% full): 22,850 (23%)</title></path>
+<text x="1006.8" y="630.0">22,850 (23%)</text>
+<path class="s1" d="M783.4,634.0h177.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-177.0z"><title>Broadway local 28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, Guideline capacity (% full): 18,850 (28%)</title></path>
+<text x="968.4" y="644.0">18,850 (28%)</text>
+<path class="s3" d="M783.4,648.0h287.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-287.5z"><title>Broadway local 28 St 9 [R] 7 [W] 34 St-Herald Sq 4:45 PM to 5:45 PM, AW3 capacity, a crush load (% full): 30,369 (18%)</title></path>
+<text x="1078.9" y="658.0">30,369 (18%)</text>
+<text x="16.0" y="692.0" class="label" text-anchor="start">Broadway-7 Av express</text>
+<text x="367.2" y="692.0" class="label" text-anchor="end">14 St</text>
+<circle cx="468.1" cy="688.0" r="7.5" fill="#d82233"/><text x="468.1" y="691.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="456.8" y="692.0" class="label" text-anchor="end">9</text>
+<circle cx="430.7" cy="688.0" r="7.5" fill="#d82233"/><text x="430.7" y="691.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="419.4" y="692.0" class="label" text-anchor="end">11</text>
+<text x="510.0" y="692.0" class="label" text-anchor="start">34 St-Penn Station</text>
+<text x="775.4" y="692.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s2" d="M783.4,668.0h207.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-207.2z"><title>Broadway-7 Av express 14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, AW2 capacity (% full): 22,000 (58%)</title></path>
+<text x="998.6" y="678.0">22,000 (58%)</text>
+<path class="s1" d="M783.4,682.0h189.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.0z"><title>Broadway-7 Av express 14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, Guideline capacity (% full): 20,100 (63%)</title></path>
+<text x="980.4" y="692.0">20,100 (63%)</text>
+<path class="s3" d="M783.4,696.0h274.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.4z"><title>Broadway-7 Av express 14 St 11 [2] 9 [3] 34 St-Penn Station 5:00 PM to 6:00 PM, AW3 capacity, a crush load (% full): 29,000 (44%)</title></path>
+<text x="1065.8" y="706.0">29,000 (44%)</text>
+<text x="16.0" y="740.0" class="label" text-anchor="start">8 Av local</text>
+<text x="367.2" y="740.0" class="label" text-anchor="end">72 St</text>
+<circle cx="471.7" cy="736.0" r="7.5" fill="#0062cf"/><text x="471.7" y="739.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="460.4" y="740.0" class="label" text-anchor="end">6.6</text>
+<circle cx="419.9" cy="736.0" r="7.5" fill="#eb6800"/><text x="419.9" y="739.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<text x="408.6" y="740.0" class="label" text-anchor="end">9</text>
+<text x="510.0" y="740.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
+<text x="775.4" y="740.0" class="label" text-anchor="end">4:30 PM to 5:30 PM</text>
+<path class="s2" d="M783.4,716.0h204.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.2z"><title>8 Av local 72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, AW2 capacity (% full): 21,690 (25%)</title></path>
+<text x="995.6" y="726.0">21,690 (25%)</text>
+<path class="s1" d="M783.4,730.0h165.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-165.9z"><title>8 Av local 72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, Guideline capacity (% full): 17,703 (30%)</title></path>
+<text x="957.3" y="740.0">17,703 (30%)</text>
+<path class="s3" d="M783.4,744.0h285.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.4z"><title>8 Av local 72 St 9 [B] 6.6 [C] 59 St-Columbus Circle 4:30 PM to 5:30 PM, AW3 capacity, a crush load (% full): 30,142 (18%)</title></path>
+<text x="1076.8" y="754.0">30,142 (18%)</text>
+<text x="16.0" y="788.0" class="label" text-anchor="start">Lexington Av local</text>
+<text x="367.2" y="788.0" class="label" text-anchor="end">68 St-Hunter College</text>
+<polygon points="468.1,776.5 475.6,784.0 468.1,791.5 460.6,784.0" fill="#009952"/><text x="468.1" y="787.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="456.8" y="788.0" class="label" text-anchor="end">9</text>
+<circle cx="430.7" cy="784.0" r="7.5" fill="#009952"/><text x="430.7" y="787.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="419.4" y="788.0" class="label" text-anchor="end">10</text>
+<text x="510.0" y="788.0" class="label" text-anchor="start">59 St</text>
+<text x="775.4" y="788.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,764.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>Lexington Av local 68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 20,900 (45%)</title></path>
+<text x="988.0" y="774.0">20,900 (45%)</text>
+<path class="s1" d="M783.4,778.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>Lexington Av local 68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 20,900 (45%)</title></path>
+<text x="988.0" y="788.0">20,900 (45%)</text>
+<path class="s3" d="M783.4,792.0h260.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.5z"><title>Lexington Av local 68 St-Hunter College 10 [6] 9 [6X] 59 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 27,550 (34%)</title></path>
+<text x="1051.9" y="802.0">27,550 (34%)</text>
+<text x="16.0" y="836.0" class="label" text-anchor="start">Lexington Av local</text>
+<text x="367.2" y="836.0" class="label" text-anchor="end">28 St</text>
+<circle cx="468.1" cy="832.0" r="7.5" fill="#009952"/><text x="468.1" y="835.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="456.8" y="836.0" class="label" text-anchor="end">8</text>
+<polygon points="430.7,824.5 438.2,832.0 430.7,839.5 423.2,832.0" fill="#009952"/><text x="430.7" y="835.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="419.4" y="836.0" class="label" text-anchor="end">11</text>
+<text x="510.0" y="836.0" class="label" text-anchor="start">33 St</text>
+<text x="775.4" y="836.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s2" d="M783.4,812.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>Lexington Av local 28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, AW2 capacity (% full): 20,900 (29%)</title></path>
+<text x="988.0" y="822.0">20,900 (29%)</text>
+<path class="s1" d="M783.4,826.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>Lexington Av local 28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, Guideline capacity (% full): 20,900 (29%)</title></path>
+<text x="988.0" y="836.0">20,900 (29%)</text>
+<path class="s3" d="M783.4,840.0h260.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.5z"><title>Lexington Av local 28 St 11 [6X] 8 [6] 33 St 5:00 PM to 6:00 PM, AW3 capacity, a crush load (% full): 27,550 (22%)</title></path>
+<text x="1051.9" y="850.0">27,550 (22%)</text>
+<text x="16.0" y="884.0" class="label" text-anchor="start">63 St</text>
+<text x="367.2" y="884.0" class="label" text-anchor="end">Lexington Av/63 St</text>
+<circle cx="482.5" cy="880.0" r="7.5" fill="#eb6800"/><text x="482.5" y="883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="471.2" y="884.0" class="label" text-anchor="end">1.6</text>
+<circle cx="430.7" cy="880.0" r="7.5" fill="#eb6800"/><text x="430.7" y="883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="419.4" y="884.0" class="label" text-anchor="end">10.9</text>
+<text x="510.0" y="884.0" class="label" text-anchor="start">57 St</text>
+<text x="775.4" y="884.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,860.0h164.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.8z"><title>63 St Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, AW2 capacity (% full): 17,580 (47%)</title></path>
+<text x="956.2" y="870.0">17,580 (47%)</text>
+<path class="s1" d="M783.4,874.0h145.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-145.3z"><title>63 St Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, Guideline capacity (% full): 15,555 (53%)</title></path>
+<text x="936.7" y="884.0">15,555 (53%)</text>
+<path class="s3" d="M783.4,888.0h224.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-224.7z"><title>63 St Lexington Av/63 St 10.9 [F] 1.6 [M] 57 St 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 23,824 (35%)</title></path>
+<text x="1016.1" y="898.0">23,824 (35%)</text>
+<text x="16.0" y="932.0" class="label" text-anchor="start">Broadway-7 Av local</text>
+<text x="367.2" y="932.0" class="label" text-anchor="end">66 St-Lincoln Center</text>
+<circle cx="449.4" cy="928.0" r="7.5" fill="#d82233"/><text x="449.4" y="931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="438.1" y="932.0" class="label" text-anchor="end">15</text>
+<text x="510.0" y="932.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
+<text x="775.4" y="932.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s2" d="M783.4,908.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, AW2 capacity (% full): 16,500 (39%)</title></path>
+<text x="945.8" y="918.0">16,500 (39%)</text>
+<path class="s1" d="M783.4,922.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, Guideline capacity (% full): 16,500 (39%)</title></path>
+<text x="945.8" y="932.0">16,500 (39%)</text>
+<path class="s3" d="M783.4,936.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>Broadway-7 Av local 66 St-Lincoln Center 15 [1] 59 St-Columbus Circle 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 21,750 (30%)</title></path>
+<text x="996.2" y="946.0">21,750 (30%)</text>
+<text x="16.0" y="980.0" class="label" text-anchor="start">Broadway-7 Av local</text>
+<text x="367.2" y="980.0" class="label" text-anchor="end">28 St</text>
+<circle cx="449.4" cy="976.0" r="7.5" fill="#d82233"/><text x="449.4" y="979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="438.1" y="980.0" class="label" text-anchor="end">15</text>
+<text x="510.0" y="980.0" class="label" text-anchor="start">34 St-Penn Station</text>
+<text x="775.4" y="980.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s2" d="M783.4,956.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, AW2 capacity (% full): 16,500 (37%)</title></path>
+<text x="945.8" y="966.0">16,500 (37%)</text>
+<path class="s1" d="M783.4,970.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, Guideline capacity (% full): 16,500 (37%)</title></path>
+<text x="945.8" y="980.0">16,500 (37%)</text>
+<path class="s3" d="M783.4,984.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>Broadway-7 Av local 28 St 15 [1] 34 St-Penn Station 5:15 PM to 6:15 PM, AW3 capacity, a crush load (% full): 21,750 (28%)</title></path>
+<text x="996.2" y="994.0">21,750 (28%)</text>
+<text x="16.0" y="1028.0" class="label" text-anchor="start">63 St</text>
+<text x="367.2" y="1028.0" class="label" text-anchor="end">Lexington Av/63 St</text>
+<circle cx="468.1" cy="1024.0" r="7.5" fill="#f6bc26"/><text x="468.1" y="1027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="456.8" y="1028.0" class="label" text-anchor="end">1</text>
+<circle cx="430.7" cy="1024.0" r="7.5" fill="#f6bc26"/><text x="430.7" y="1027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="419.4" y="1028.0" class="label" text-anchor="end">10</text>
+<text x="510.0" y="1028.0" class="label" text-anchor="start">57 St-7 Av</text>
+<text x="775.4" y="1028.0" class="label" text-anchor="end">8:15 AM to 9:15 AM</text>
+<path class="s2" d="M783.4,1004.0h143.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.8z"><title>63 St Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, AW2 capacity (% full): 15,400 (47%)</title></path>
+<text x="935.2" y="1014.0">15,400 (47%)</text>
+<path class="s1" d="M783.4,1018.0h125.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.8z"><title>63 St Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, Guideline capacity (% full): 13,520 (54%)</title></path>
+<text x="917.2" y="1028.0">13,520 (54%)</text>
+<path class="s3" d="M783.4,1032.0h187.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-187.3z"><title>63 St Lexington Av/63 St 10 [Q] 1 [N] 57 St-7 Av 8:15 AM to 9:15 AM, AW3 capacity, a crush load (% full): 19,932 (36%)</title></path>
+<text x="978.7" y="1042.0">19,932 (36%)</text>
+<text x="16.0" y="1076.0" class="label" text-anchor="start">8 Av express</text>
+<text x="367.2" y="1076.0" class="label" text-anchor="end">14 St</text>
+<circle cx="456.6" cy="1072.0" r="7.5" fill="#0062cf"/><text x="456.6" y="1075.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="445.3" y="1076.0" class="label" text-anchor="end">10.4</text>
+<text x="510.0" y="1076.0" class="label" text-anchor="start">34 St-Penn Station</text>
+<text x="775.4" y="1076.0" class="label" text-anchor="end">4:30 PM to 5:30 PM</text>
+<path class="s2" d="M783.4,1052.0h141.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-141.0z"><title>8 Av express 14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, AW2 capacity (% full): 15,105 (37%)</title></path>
+<text x="932.4" y="1062.0">15,105 (37%)</text>
+<path class="s1" d="M783.4,1066.0h123.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-123.4z"><title>8 Av express 14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, Guideline capacity (% full): 13,272 (42%)</title></path>
+<text x="914.8" y="1076.0">13,272 (42%)</text>
+<path class="s3" d="M783.4,1080.0h198.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-198.5z"><title>8 Av express 14 St 10.4 [A] 34 St-Penn Station 4:30 PM to 5:30 PM, AW3 capacity, a crush load (% full): 21,095 (26%)</title></path>
+<text x="989.9" y="1090.0">21,095 (26%)</text>
 </svg>

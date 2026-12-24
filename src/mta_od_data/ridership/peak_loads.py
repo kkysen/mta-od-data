@@ -99,8 +99,11 @@ def cells(p: Peak) -> list[str]:
 def peak_label(row: Mapping[str, str]) -> list[str]:
     """Where and when a `Layout.table` row's load peaks, its routes
     and their trains an hour between the two stations,
-    as `by_trip.md`'s charts have each route's train."""
-    return [row["From"], row["Routes"], row["To"], row["Peak Hour"]]
+    as `by_trip.md`'s charts have each route's train,
+    after its line if it's a track's."""
+    # Without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`.
+    line = [row["Track"].partition(": ")[0]] if "Track" in row else []
+    return [*line, row["From"], row["Routes"], row["To"], row["Peak Hour"]]
 
 
 def by_riders(load: Load) -> float:
@@ -346,6 +349,7 @@ def section_charts(
             f"; all, {total['Peak Hour']}: {total['Riders per Hour']} "
             f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
         )
+    align = "rmlr" if section == "By Route" else "lrmlr"
     chart = Chart(
         slug,
         title,
@@ -353,7 +357,7 @@ def section_charts(
         ["Riders per hour", "AW2 capacity (% full)", "Guideline capacity (% full)"],
         note,
         label=peak_label,
-        align="rmlr",
+        align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline"},
         # Each capacity's is as in the other chart.
         colors=(0, 2, 1),
@@ -369,7 +373,7 @@ def section_charts(
         ],
         note,
         label=peak_label,
-        align="rmlr",
+        align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline", "AW3": "% of AW3"},
         colors=(2, 1, 3),
     )
@@ -380,7 +384,7 @@ def section_charts(
         ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
         note,
         label=peak_label,
-        align="rmlr",
+        align=align,
         colors=(2, 1, 3),
     )
     saved = save_charts(markdown_out, rows, 1, subtitle, [chart, capacity, full])
