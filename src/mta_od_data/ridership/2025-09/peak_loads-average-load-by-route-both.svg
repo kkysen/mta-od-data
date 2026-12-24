@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="978" viewBox="0 0 760 978" role="img" aria-label="Average Load by Route in Both Directions">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Average Load by Route in Both Directions</text>
+<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22; 7 to 9:30 AM and 4 to 6:30 PM; all, 35% and 23%</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Average rider&#x27;s train, % of AW2</text>
+<rect class="s1" x="258.6" y="64" width="12" height="12" rx="2"/>
+<text x="276.6" y="74.0">Average train, % of AW2</text>
+<line class="grid" x1="40.0" x2="40.0" y1="84" y2="938"/>
+<text x="40.0" y="954.0" text-anchor="middle">0%</text>
+<line class="grid" x1="175.6" x2="175.6" y1="84" y2="938"/>
+<text x="175.6" y="954.0" text-anchor="middle">10%</text>
+<line class="grid" x1="311.3" x2="311.3" y1="84" y2="938"/>
+<text x="311.3" y="954.0" text-anchor="middle">20%</text>
+<line class="grid" x1="446.9" x2="446.9" y1="84" y2="938"/>
+<text x="446.9" y="954.0" text-anchor="middle">30%</text>
+<line class="grid" x1="582.6" x2="582.6" y1="84" y2="938"/>
+<text x="582.6" y="954.0" text-anchor="middle">40%</text>
+<line class="grid" x1="718.2" x2="718.2" y1="84" y2="938"/>
+<text x="718.2" y="954.0" text-anchor="middle">50%</text>
+<circle cx="24.0" cy="105.0" r="7.5" fill="#7c858c"/><text x="24.0" y="108.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M40.0,92.0h606.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-606.4z"><title>L, Average rider&#x27;s train, % of AW2: 45%</title></path>
+<text x="654.4" y="102.0">45%</text>
+<path class="s1" d="M40.0,106.0h348.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.7z"><title>L, Average train, % of AW2: 26%</title></path>
+<text x="396.7" y="116.0">26%</text>
+<circle cx="24.0" cy="139.0" r="7.5" fill="#009952"/><text x="24.0" y="142.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<path class="s0" d="M40.0,126.0h579.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-579.3z"><title>4, Average rider&#x27;s train, % of AW2: 43%</title></path>
+<text x="627.3" y="136.0">43%</text>
+<path class="s1" d="M40.0,140.0h402.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-402.9z"><title>4, Average train, % of AW2: 30%</title></path>
+<text x="450.9" y="150.0">30%</text>
+<circle cx="24.0" cy="173.0" r="7.5" fill="#799534"/><text x="24.0" y="176.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<path class="s0" d="M40.0,160.0h579.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-579.3z"><title>G, Average rider&#x27;s train, % of AW2: 43%</title></path>
+<text x="627.3" y="170.0">43%</text>
+<path class="s1" d="M40.0,174.0h443.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-443.6z"><title>G, Average train, % of AW2: 33%</title></path>
+<text x="491.6" y="184.0">33%</text>
+<circle cx="24.0" cy="207.0" r="7.5" fill="#0062cf"/><text x="24.0" y="210.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<path class="s0" d="M40.0,194.0h552.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-552.1z"><title>E, Average rider&#x27;s train, % of AW2: 41%</title></path>
+<text x="600.1" y="204.0">41%</text>
+<path class="s1" d="M40.0,208.0h348.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.7z"><title>E, Average train, % of AW2: 26%</title></path>
+<text x="396.7" y="218.0">26%</text>
+<circle cx="24.0" cy="241.0" r="7.5" fill="#f6bc26"/><text x="24.0" y="244.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<path class="s0" d="M40.0,228.0h538.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-538.6z"><title>Q, Average rider&#x27;s train, % of AW2: 40%</title></path>
+<text x="586.6" y="238.0">40%</text>
+<path class="s1" d="M40.0,242.0h362.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-362.2z"><title>Q, Average train, % of AW2: 27%</title></path>
+<text x="410.2" y="252.0">27%</text>
+<circle cx="24.0" cy="275.0" r="7.5" fill="#009952"/><text x="24.0" y="278.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<path class="s0" d="M40.0,262.0h525.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-525.0z"><title>5, Average rider&#x27;s train, % of AW2: 39%</title></path>
+<text x="573.0" y="272.0">39%</text>
+<path class="s1" d="M40.0,276.0h362.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-362.2z"><title>5, Average train, % of AW2: 27%</title></path>
+<text x="410.2" y="286.0">27%</text>
+<circle cx="24.0" cy="309.0" r="7.5" fill="#9a38a1"/><text x="24.0" y="312.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<path class="s0" d="M40.0,296.0h484.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-484.3z"><title>7, Average rider&#x27;s train, % of AW2: 36%</title></path>
+<text x="532.3" y="306.0">36%</text>
+<path class="s1" d="M40.0,310.0h321.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-321.5z"><title>7, Average train, % of AW2: 24%</title></path>
+<text x="369.5" y="320.0">24%</text>
+<circle cx="24.0" cy="343.0" r="7.5" fill="#d82233"/><text x="24.0" y="346.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<path class="s0" d="M40.0,330.0h484.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-484.3z"><title>2, Average rider&#x27;s train, % of AW2: 36%</title></path>
+<text x="532.3" y="340.0">36%</text>
+<path class="s1" d="M40.0,344.0h308.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-308.0z"><title>2, Average train, % of AW2: 23%</title></path>
+<text x="356.0" y="354.0">23%</text>
+<circle cx="24.0" cy="377.0" r="7.5" fill="#eb6800"/><text x="24.0" y="380.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M40.0,364.0h470.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-470.7z"><title>F, Average rider&#x27;s train, % of AW2: 35%</title></path>
+<text x="518.7" y="374.0">35%</text>
+<path class="s1" d="M40.0,378.0h280.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.8z"><title>F, Average train, % of AW2: 21%</title></path>
+<text x="328.8" y="388.0">21%</text>
+<circle cx="24.0" cy="411.0" r="7.5" fill="#0062cf"/><text x="24.0" y="414.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<path class="s0" d="M40.0,398.0h470.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-470.7z"><title>A, Average rider&#x27;s train, % of AW2: 35%</title></path>
+<text x="518.7" y="408.0">35%</text>
+<path class="s1" d="M40.0,412.0h321.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-321.5z"><title>A, Average train, % of AW2: 24%</title></path>
+<text x="369.5" y="422.0">24%</text>
+<circle cx="24.0" cy="445.0" r="7.5" fill="#d82233"/><text x="24.0" y="448.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<path class="s0" d="M40.0,432.0h470.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-470.7z"><title>3, Average rider&#x27;s train, % of AW2: 35%</title></path>
+<text x="518.7" y="442.0">35%</text>
+<path class="s1" d="M40.0,446.0h280.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.8z"><title>3, Average train, % of AW2: 21%</title></path>
+<text x="328.8" y="456.0">21%</text>
+<circle cx="24.0" cy="479.0" r="7.5" fill="#f6bc26"/><text x="24.0" y="482.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<path class="s0" d="M40.0,466.0h457.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-457.2z"><title>N, Average rider&#x27;s train, % of AW2: 34%</title></path>
+<text x="505.2" y="476.0">34%</text>
+<path class="s1" d="M40.0,480.0h308.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-308.0z"><title>N, Average train, % of AW2: 23%</title></path>
+<text x="356.0" y="490.0">23%</text>
+<circle cx="24.0" cy="513.0" r="7.5" fill="#d82233"/><text x="24.0" y="516.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<path class="s0" d="M40.0,500.0h443.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-443.6z"><title>1, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="491.6" y="510.0">33%</text>
+<path class="s1" d="M40.0,514.0h321.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-321.5z"><title>1, Average train, % of AW2: 24%</title></path>
+<text x="369.5" y="524.0">24%</text>
+<circle cx="24.0" cy="547.0" r="7.5" fill="#eb6800"/><text x="24.0" y="550.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<path class="s0" d="M40.0,534.0h430.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-430.0z"><title>B, Average rider&#x27;s train, % of AW2: 32%</title></path>
+<text x="478.0" y="544.0">32%</text>
+<path class="s1" d="M40.0,548.0h267.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.3z"><title>B, Average train, % of AW2: 20%</title></path>
+<text x="315.3" y="558.0">20%</text>
+<circle cx="24.0" cy="581.0" r="7.5" fill="#009952"/><text x="24.0" y="584.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<path class="s0" d="M40.0,568.0h416.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-416.5z"><title>6, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="464.5" y="578.0">31%</text>
+<path class="s1" d="M40.0,582.0h294.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-294.4z"><title>6, Average train, % of AW2: 22%</title></path>
+<text x="342.4" y="592.0">22%</text>
+<circle cx="24.0" cy="615.0" r="7.5" fill="#eb6800"/><text x="24.0" y="618.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<path class="s0" d="M40.0,602.0h402.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-402.9z"><title>D, Average rider&#x27;s train, % of AW2: 30%</title></path>
+<text x="450.9" y="612.0">30%</text>
+<path class="s1" d="M40.0,616.0h267.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.3z"><title>D, Average train, % of AW2: 20%</title></path>
+<text x="315.3" y="626.0">20%</text>
+<circle cx="24.0" cy="649.0" r="7.5" fill="#eb6800"/><text x="24.0" y="652.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<path class="s0" d="M40.0,636.0h375.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-375.8z"><title>M, Average rider&#x27;s train, % of AW2: 28%</title></path>
+<text x="423.8" y="646.0">28%</text>
+<path class="s1" d="M40.0,650.0h240.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-240.2z"><title>M, Average train, % of AW2: 18%</title></path>
+<text x="288.2" y="660.0">18%</text>
+<circle cx="24.0" cy="683.0" r="7.5" fill="#8e5c33"/><text x="24.0" y="686.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<path class="s0" d="M40.0,670.0h375.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-375.8z"><title>Z, Average rider&#x27;s train, % of AW2: 28%</title></path>
+<text x="423.8" y="680.0">28%</text>
+<path class="s1" d="M40.0,684.0h321.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-321.5z"><title>Z, Average train, % of AW2: 24%</title></path>
+<text x="369.5" y="694.0">24%</text>
+<circle cx="24.0" cy="717.0" r="7.5" fill="#7c858c"/><text x="24.0" y="720.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<path class="s0" d="M40.0,704.0h362.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-362.2z"><title>GS, Average rider&#x27;s train, % of AW2: 27%</title></path>
+<text x="410.2" y="714.0">27%</text>
+<path class="s1" d="M40.0,718.0h267.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.3z"><title>GS, Average train, % of AW2: 20%</title></path>
+<text x="315.3" y="728.0">20%</text>
+<circle cx="24.0" cy="751.0" r="7.5" fill="#f6bc26"/><text x="24.0" y="754.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<path class="s0" d="M40.0,738.0h348.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.7z"><title>W, Average rider&#x27;s train, % of AW2: 26%</title></path>
+<text x="396.7" y="748.0">26%</text>
+<path class="s1" d="M40.0,752.0h213.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.0z"><title>W, Average train, % of AW2: 16%</title></path>
+<text x="261.0" y="762.0">16%</text>
+<circle cx="24.0" cy="785.0" r="7.5" fill="#0062cf"/><text x="24.0" y="788.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<path class="s0" d="M40.0,772.0h335.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-335.1z"><title>C, Average rider&#x27;s train, % of AW2: 25%</title></path>
+<text x="383.1" y="782.0">25%</text>
+<path class="s1" d="M40.0,786.0h226.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-226.6z"><title>C, Average train, % of AW2: 17%</title></path>
+<text x="274.6" y="796.0">17%</text>
+<circle cx="24.0" cy="819.0" r="7.5" fill="#8e5c33"/><text x="24.0" y="822.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<path class="s0" d="M40.0,806.0h321.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-321.5z"><title>J, Average rider&#x27;s train, % of AW2: 24%</title></path>
+<text x="369.5" y="816.0">24%</text>
+<path class="s1" d="M40.0,820.0h240.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-240.2z"><title>J, Average train, % of AW2: 18%</title></path>
+<text x="288.2" y="830.0">18%</text>
+<circle cx="24.0" cy="853.0" r="7.5" fill="#f6bc26"/><text x="24.0" y="856.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<path class="s0" d="M40.0,840.0h280.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.8z"><title>R, Average rider&#x27;s train, % of AW2: 21%</title></path>
+<text x="328.8" y="850.0">21%</text>
+<path class="s1" d="M40.0,854.0h185.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-185.9z"><title>R, Average train, % of AW2: 14%</title></path>
+<text x="233.9" y="864.0">14%</text>
+<circle cx="24.0" cy="887.0" r="7.5" fill="#7c858c"/><text x="22.2" y="890.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="27.6" y="887.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M40.0,874.0h267.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.3z"><title>FS, Average rider&#x27;s train, % of AW2: 20%</title></path>
+<text x="315.3" y="884.0">20%</text>
+<path class="s1" d="M40.0,888.0h226.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-226.6z"><title>FS, Average train, % of AW2: 17%</title></path>
+<text x="274.6" y="898.0">17%</text>
+<circle cx="24.0" cy="921.0" r="7.5" fill="#7c858c"/><text x="22.2" y="924.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="27.6" y="921.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<path class="s0" d="M40.0,908.0h50.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.3z"><title>H, Average rider&#x27;s train, % of AW2: 4%</title></path>
+<text x="98.3" y="918.0">4%</text>
+<path class="s1" d="M40.0,922.0h36.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.7z"><title>H, Average train, % of AW2: 3%</title></path>
+<text x="84.7" y="932.0">3%</text>
+</svg>

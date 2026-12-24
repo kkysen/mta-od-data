@@ -1,0 +1,62 @@
+"""How full the average train and the average rider's train are."""
+
+from datetime import date
+
+import pytest
+
+from mta_od_data.analyze.common import connection
+from mta_od_data.ridership import DEFAULT_LINES
+from mta_od_data.ridership.average_loads import averages, period_rows
+from mta_od_data.ridership.peak_loads_compute import Tracks, load_config
+
+# An L's capacity: 8 cars of 145.
+L = 8 * 145
+
+
+def test_riders_weigh_the_fullest_trains_more() -> None:
+    config = load_config(on=date(2025, 9, 30))
+    # From Bedford Av to 1 Av, 4 minutes: one train full, and one empty,
+    # then on to 3 Av, 1 minute, both half full.
+    rows = [
+        ("L", "N", "L08", "L06", 0, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
+        ("L", "N", "L06", "L05", 0, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
+        # Fewer riders the other way.
+        ("L", "S", "L06", "L08", 0, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
+    ]
+    [route], [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
+    assert (route.of, line.of) == ("L", "Canarsie")
+    for got in (route, line):
+        peak, both = got.peak_direction, got.both
+        assert peak.average_train(peak.aw2) == pytest.approx(5 / 10)
+        assert peak.average_rider(peak.aw2) == pytest.approx(4.5 / 5)
+        assert both.average_train(both.aw2) == pytest.approx(5.4 / 14)
+        assert both.average_rider(both.aw2) == pytest.approx(4.54 / 5.4)
+
+
+def test_only_trains_leaving_in_the_peak_periods_count() -> None:
+    config = load_config(on=date(2025, 9, 30))
+    seven = 7 * 3600
+    stops = ", ".join(
+        f"(0, 't{i}', 0, 'L', 'N', {n}, '{stop}', {after!r}, {start + at}, "
+        f"{start + at}, {load}, 2, 2.0)"
+        for i, start in enumerate([seven - 60, seven])
+        for n, (stop, after, at, load) in enumerate(
+            [("L08", "L06", 0, 100.0), ("L06", "L05", 240, 50.0), ("L05", "", 300, 0.0)]
+        )
+    )
+    connection().execute(
+        f"""
+        CREATE OR REPLACE TEMP TABLE trip_stops AS
+        SELECT * REPLACE (nullif(next_stop, '') AS next_stop)
+        FROM (VALUES {stops}) t(d, trip_id, day, route_id, dir, stop_sequence, stop_id,
+            next_stop, arrival, departure, load, days, w)
+        """
+    )
+    try:
+        # Over 2 days, a train a day from Bedford Av, and 2 from 1 Av.
+        assert period_rows(2, config) == [
+            ("L", "N", "L06", "L05", 0, 2.0, 2.0, 100.0, 5000.0),
+            ("L", "N", "L08", "L06", 0, 1.0, 4.0, 400.0, 40000.0),
+        ]
+    finally:
+        connection().execute("DROP TABLE trip_stops")

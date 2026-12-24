@@ -249,6 +249,10 @@ from [`mta-od-data peak-loads`](../src/mta_od_data/ridership/peak_loads.py).
   ([`peak_loads.json5`](../src/mta_od_data/ridership/peak_loads.json5)).
   The guideline is less than AW2 where a route's trains come more than 4 minutes apart.
 
+It also has how full trains are over the whole of each route and line at the peaks,
+for the average train and the average rider, by the minutes they ride
+([`average_loads.py`](../src/mta_od_data/ridership/average_loads.py)).
+
 A track's trains are every route's on it,
 with the express and local tracks apart, and a tunnel's or bridge's counted together,
 from [`lines.json5`](../src/mta_od_data/ridership/lines.json5).

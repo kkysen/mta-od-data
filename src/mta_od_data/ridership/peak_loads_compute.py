@@ -156,8 +156,15 @@ class Config:
         out = Capacity()
         for route, n in trains.items():
             headway = 60 / by_schedule[self.schedule(route)] if at_peak and n else None
-            for m in self.trains[route]:
-                out += m.car.capacity(headway) * (m.cars * n * m.share)
+            out += self.train(route, headway) * n
+        return out
+
+    def train(self, route: str, headway: float | None) -> Capacity:
+        """What one of `route`'s trains holds, on average,
+        with its schedule's `headway` minutes apart at the peak, or off-peak."""
+        out = Capacity()
+        for m in self.trains[route]:
+            out += m.car.capacity(headway) * (m.cars * m.share)
         return out
 
     def schedule(self, route: str) -> str:

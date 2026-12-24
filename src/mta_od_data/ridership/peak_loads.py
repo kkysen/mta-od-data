@@ -31,6 +31,12 @@ from mta_od_data.ridership import (
     save_charts,
     write,
 )
+from mta_od_data.ridership.average_loads import (
+    Average,
+    Sums,
+    averages,
+    period_rows,
+)
 from mta_od_data.ridership.charts import Chart
 from mta_od_data.ridership.charts import cells as chart_cells
 from mta_od_data.ridership.peak_loads_compute import (
@@ -63,6 +69,8 @@ HEADS = [
 ]
 # The row of an area's every track together.
 ALL = "**All, in its busiest hour**"
+# And of an average's every route or line together.
+ALL_AVERAGE = "**All**"
 RULE = "llrl" + "r" * 8
 
 
@@ -175,6 +183,22 @@ A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the weekdays, so not always whole.
 
+The average loads are over the whole of each route or line,
+of every train leaving a stop from 7 to 9:30 AM or 4 to 6:30 PM,
+by the minutes to its next:
+
+- The **average train**'s is how full trains are, each counted alike.
+- The **average rider**'s is how full riders' trains are, each rider counted alike,
+  so a packed train counts for more than an empty one.
+- They're in the **peak direction**, the one with more riders in each period,
+  and **both ways** together.
+- A line's express and local tracks are apart, with every route's trains on them,
+  and its **other tracks** are where it doesn't have both.
+- Riders here are an average weekday's of each month and day of the week,
+  so days busier than others, and trains late or bunched, aren't in either average.
+
+The capacities:
+
 - **Guideline** is NYCT's loading guideline,
   as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
   and [July 2025's tables](https://www.mta.info/document/179601):
@@ -203,6 +227,78 @@ an average over the weekdays, so not always whole.
 """
 
 
+# An average's share of each kind of capacity, in its table's order of columns.
+KINDS = ["% of AW2", "% of Guideline", "% of AW3"]
+AVERAGE_HEADS = [
+    *(f"Average {who}, {kind}" for kind in KINDS for who in ("Rider", "Train")),
+    *(f"Both Ways: Average {who}, {KINDS[0]}" for who in ("Rider", "Train")),
+]
+
+
+def shares(sums: Sums) -> list[tuple[float, float]]:
+    """The average rider's and train's of each of `KINDS`."""
+    return [
+        (sums.average_rider(kind), sums.average_train(kind))
+        for kind in (sums.aw2, sums.guideline, sums.aw3)
+    ]
+
+
+def average_table(head: str, rows: Sequence[Average]) -> list[str]:
+    """Those whose average rider's train is fullest first, then all together."""
+    peak, both = Sums(), Sums()
+    for r in rows:
+        peak.update(r.peak_direction)
+        both.update(r.both)
+    ranked = sorted(rows, key=lambda r: (-shares(r.peak_direction)[0][0], r.of))
+    return [
+        table_row(head, *AVERAGE_HEADS),
+        table_rule("l" + "r" * len(AVERAGE_HEADS)),
+        *(
+            table_row(
+                r.of,
+                *(
+                    f"{x:.0%}"
+                    for pair in [*shares(r.peak_direction), shares(r.both)[0]]
+                    for x in pair
+                ),
+            )
+            for r in [*ranked, Average(ALL_AVERAGE, peak, both)]
+        ),
+    ]
+
+
+def average_charts(
+    markdown_out: Path | None, section: str, table: list[str], subtitle: str
+) -> list[tuple[str, str, str]]:
+    """An average section's charts: in the peak direction, and both ways."""
+    rows = [row for row in table if not row.startswith(f"| {ALL_AVERAGE} |")]
+    total = dict(zip(chart_cells(table[0]), chart_cells(table[-1]), strict=True))
+    slug = slugged(section)
+    ways = [
+        ("Chart in the Peak Direction", "the Peak Direction", "", ""),
+        ("Chart in Both Directions", "Both Directions", "Both Ways: ", "-both"),
+    ]
+    charts = []
+    for _, which, prefix, suffix in ways:
+        columns = [f"{prefix}Average {who}, {KINDS[0]}" for who in ("Rider", "Train")]
+        rider, train = (total[c] for c in columns)
+        charts.append(
+            Chart(
+                f"{slug}{suffix}",
+                f"{section} in {which}",
+                columns,
+                ["Average rider's train, % of AW2", "Average train, % of AW2"],
+                f"7 to 9:30 AM and 4 to 6:30 PM; all, {rider} and {train}",
+            )
+        )
+    saved = save_charts(markdown_out, rows, 1, subtitle, charts)
+    # There are none if the report isn't to a file.
+    return [
+        (summary, title, file)
+        for (summary, *_), (title, file) in zip(ways, saved, strict=False)
+    ]
+
+
 # What each of `section_charts`' is under, to tell them apart when closed.
 CHART_SUMMARIES = (
     "Chart by Ridership",
@@ -213,8 +309,9 @@ CHART_SUMMARIES = (
 
 def section_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
-) -> list[tuple[str, str]]:
-    """A section's charts, saved beside the report, by `save_charts`:
+) -> list[tuple[str, str, str]]:
+    """A section's charts, each one's summary, title, and file,
+    saved beside the report by `save_charts`:
     by riders, by capacity, and by how full of its capacity each is."""
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
@@ -270,7 +367,12 @@ def section_charts(
         align="rmlr",
         colors=(2, 1, 3),
     )
-    return save_charts(markdown_out, rows, 1, subtitle, [chart, capacity, full])
+    saved = save_charts(markdown_out, rows, 1, subtitle, [chart, capacity, full])
+    # There are none if the report isn't to a file.
+    return [
+        (summary, title, file)
+        for summary, (title, file) in zip(CHART_SUMMARIES, saved, strict=False)
+    ]
 
 
 def slugged(section: str) -> str:
@@ -309,17 +411,27 @@ def peak_loads(
         evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
     days = load_trip_stops(manifest, evasion).days
     config = load_config(on=end)
-    got = loads(train_rows(days), Tracks(lines, config), config, days)
+    tracks = Tracks(lines, config)
+    got = loads(train_rows(days), tracks, config, days)
+    by_route, by_line = averages(period_rows(days, config), tracks, config)
     layout = Layout(load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES))
-    sections = tables(got, layout)
+    averaged = {
+        "Average Load by Route": average_table("Route", by_route),
+        "Average Load by Line": average_table("Line", by_line),
+    }
+    peaks = tables(got, layout)
 
     dates = sorted(row["date"] for row in read_manifest(manifest))
     evaders = " with fare evaders" if fare_evasion else ""
     subtitle = f"Average weekday{evaders}, {dates[0]} to {dates[-1]}"
     charts = {
+        section: average_charts(markdown_out, section, table, subtitle)
+        for section, table in averaged.items()
+    } | {
         section: section_charts(markdown_out, section, table, subtitle)
-        for section, table in sections.items()
+        for section, table in peaks.items()
     }
+    sections = averaged | peaks
     # Open, unlike the others, as it's short and has no chart.
     per_car = [
         details(opened=True),
@@ -354,10 +466,7 @@ def peak_loads(
                 *table,
                 *(
                     x
-                    # There are no charts if the report isn't to a file.
-                    for summary, (chart, file) in zip(
-                        CHART_SUMMARIES, charts.get(title, []), strict=False
-                    )
+                    for summary, chart, file in charts[title]
                     for x in ("", *collapsible_chart(chart, file, summary))
                 ),
             )

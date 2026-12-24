@@ -36,7 +36,7 @@ Each also has a version over September 2025 alone, which the commit hooks check 
 | [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |
 | [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
 | [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
-| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, between each two stations, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md) |
+| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, each route's and line's average at the peaks, between each two stations, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md) |
 
 </details>
 
@@ -123,7 +123,8 @@ It routes the reports' dates first if they haven't been on what routing reads no
 uv run mta-od-data ridership --by line
 ```
 
-`peak-loads` reports each route's and track's peak load point,
+`peak-loads` reports how full each route's and line's trains are on average at the peaks,
+each route's and track's peak load point,
 the peak load between each two stations next to each other on a track,
 and the loads into and out of Manhattan, its core, and Midtown,
 against the trains' guideline, AW2, and AW3 capacity.

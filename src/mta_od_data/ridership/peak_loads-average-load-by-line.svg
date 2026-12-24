@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="2406" viewBox="0 0 760 2406" role="img" aria-label="Average Load by Line in the Peak Direction">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Average Load by Line in the Peak Direction</text>
+<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-08-19 to 2025-12-22; 7 to 9:30 AM and 4 to 6:30 PM; all, 37% and 27%</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Average rider&#x27;s train, % of AW2</text>
+<rect class="s1" x="258.6" y="64" width="12" height="12" rx="2"/>
+<text x="276.6" y="74.0">Average train, % of AW2</text>
+<line class="grid" x1="215.4" x2="215.4" y1="84" y2="2366"/>
+<text x="215.4" y="2382.0" text-anchor="middle">0%</text>
+<line class="grid" x1="383.0" x2="383.0" y1="84" y2="2366"/>
+<text x="383.0" y="2382.0" text-anchor="middle">20%</text>
+<line class="grid" x1="550.6" x2="550.6" y1="84" y2="2366"/>
+<text x="550.6" y="2382.0" text-anchor="middle">40%</text>
+<line class="grid" x1="718.2" x2="718.2" y1="84" y2="2366"/>
+<text x="718.2" y="2382.0" text-anchor="middle">60%</text>
+<text x="207.4" y="109.0" class="label" text-anchor="end">53 St</text>
+<path class="s0" d="M215.4,92.0h440.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-440.1z"><title>53 St, Average rider&#x27;s train, % of AW2: 53%</title></path>
+<text x="663.5" y="102.0">53%</text>
+<path class="s1" d="M215.4,106.0h381.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.5z"><title>53 St, Average train, % of AW2: 46%</title></path>
+<text x="604.9" y="116.0">46%</text>
+<text x="207.4" y="143.0" class="label" text-anchor="end">63 St</text>
+<path class="s0" d="M215.4,126.0h440.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-440.1z"><title>63 St, Average rider&#x27;s train, % of AW2: 53%</title></path>
+<text x="663.5" y="136.0">53%</text>
+<path class="s1" d="M215.4,140.0h389.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-389.9z"><title>63 St, Average train, % of AW2: 47%</title></path>
+<text x="613.3" y="150.0">47%</text>
+<text x="207.4" y="177.0" class="label" text-anchor="end">Broadway-7 Av express</text>
+<path class="s0" d="M215.4,160.0h423.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-423.4z"><title>Broadway-7 Av express, Average rider&#x27;s train, % of AW2: 51%</title></path>
+<text x="646.8" y="170.0">51%</text>
+<path class="s1" d="M215.4,174.0h381.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.5z"><title>Broadway-7 Av express, Average train, % of AW2: 46%</title></path>
+<text x="604.9" y="184.0">46%</text>
+<text x="207.4" y="211.0" class="label" text-anchor="end">Lexington Av express</text>
+<path class="s0" d="M215.4,194.0h406.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-406.6z"><title>Lexington Av express, Average rider&#x27;s train, % of AW2: 49%</title></path>
+<text x="630.0" y="204.0">49%</text>
+<path class="s1" d="M215.4,208.0h373.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-373.1z"><title>Lexington Av express, Average train, % of AW2: 45%</title></path>
+<text x="596.5" y="218.0">45%</text>
+<text x="207.4" y="245.0" class="label" text-anchor="end">Flushing local</text>
+<path class="s0" d="M215.4,228.0h406.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-406.6z"><title>Flushing local, Average rider&#x27;s train, % of AW2: 49%</title></path>
+<text x="630.0" y="238.0">49%</text>
+<path class="s1" d="M215.4,242.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>Flushing local, Average train, % of AW2: 36%</title></path>
+<text x="521.1" y="252.0">36%</text>
+<text x="207.4" y="279.0" class="label" text-anchor="end">Canarsie</text>
+<path class="s0" d="M215.4,262.0h398.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-398.2z"><title>Canarsie, Average rider&#x27;s train, % of AW2: 48%</title></path>
+<text x="621.6" y="272.0">48%</text>
+<path class="s1" d="M215.4,276.0h280.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.9z"><title>Canarsie, Average train, % of AW2: 34%</title></path>
+<text x="504.3" y="286.0">34%</text>
+<text x="207.4" y="313.0" class="label" text-anchor="end">Queens Blvd, other tracks</text>
+<path class="s0" d="M215.4,296.0h389.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-389.9z"><title>Queens Blvd, other tracks, Average rider&#x27;s train, % of AW2: 47%</title></path>
+<text x="613.3" y="306.0">47%</text>
+<path class="s1" d="M215.4,310.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>Queens Blvd, other tracks, Average train, % of AW2: 36%</title></path>
+<text x="521.1" y="320.0">36%</text>
+<text x="207.4" y="347.0" class="label" text-anchor="end">Queens Blvd express</text>
+<path class="s0" d="M215.4,330.0h389.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-389.9z"><title>Queens Blvd express, Average rider&#x27;s train, % of AW2: 47%</title></path>
+<text x="613.3" y="340.0">47%</text>
+<path class="s1" d="M215.4,344.0h331.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-331.2z"><title>Queens Blvd express, Average train, % of AW2: 40%</title></path>
+<text x="554.6" y="354.0">40%</text>
+<text x="207.4" y="381.0" class="label" text-anchor="end">Broadway express</text>
+<path class="s0" d="M215.4,364.0h381.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.5z"><title>Broadway express, Average rider&#x27;s train, % of AW2: 46%</title></path>
+<text x="604.9" y="374.0">46%</text>
+<path class="s1" d="M215.4,378.0h348.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.0z"><title>Broadway express, Average train, % of AW2: 42%</title></path>
+<text x="571.4" y="388.0">42%</text>
+<text x="207.4" y="415.0" class="label" text-anchor="end">Crosstown</text>
+<path class="s0" d="M215.4,398.0h381.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.5z"><title>Crosstown, Average rider&#x27;s train, % of AW2: 46%</title></path>
+<text x="604.9" y="408.0">46%</text>
+<path class="s1" d="M215.4,412.0h364.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-364.7z"><title>Crosstown, Average train, % of AW2: 44%</title></path>
+<text x="588.1" y="422.0">44%</text>
+<text x="207.4" y="449.0" class="label" text-anchor="end">4 Av express</text>
+<path class="s0" d="M215.4,432.0h373.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-373.1z"><title>4 Av express, Average rider&#x27;s train, % of AW2: 45%</title></path>
+<text x="596.5" y="442.0">45%</text>
+<path class="s1" d="M215.4,446.0h348.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-348.0z"><title>4 Av express, Average train, % of AW2: 42%</title></path>
+<text x="571.4" y="456.0">42%</text>
+<text x="207.4" y="483.0" class="label" text-anchor="end">Manhattan Bridge</text>
+<path class="s0" d="M215.4,466.0h364.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-364.7z"><title>Manhattan Bridge, Average rider&#x27;s train, % of AW2: 44%</title></path>
+<text x="588.1" y="476.0">44%</text>
+<path class="s1" d="M215.4,480.0h322.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-322.8z"><title>Manhattan Bridge, Average train, % of AW2: 39%</title></path>
+<text x="546.2" y="490.0">39%</text>
+<text x="207.4" y="517.0" class="label" text-anchor="end">Fulton St express</text>
+<path class="s0" d="M215.4,500.0h356.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-356.3z"><title>Fulton St express, Average rider&#x27;s train, % of AW2: 43%</title></path>
+<text x="579.7" y="510.0">43%</text>
+<path class="s1" d="M215.4,514.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>Fulton St express, Average train, % of AW2: 38%</title></path>
+<text x="537.8" y="524.0">38%</text>
+<text x="207.4" y="551.0" class="label" text-anchor="end">8 Av express</text>
+<path class="s0" d="M215.4,534.0h339.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-339.6z"><title>8 Av express, Average rider&#x27;s train, % of AW2: 41%</title></path>
+<text x="563.0" y="544.0">41%</text>
+<path class="s1" d="M215.4,548.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>8 Av express, Average train, % of AW2: 38%</title></path>
+<text x="537.8" y="558.0">38%</text>
+<text x="207.4" y="585.0" class="label" text-anchor="end">Brighton, other tracks</text>
+<path class="s0" d="M215.4,568.0h339.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-339.6z"><title>Brighton, other tracks, Average rider&#x27;s train, % of AW2: 41%</title></path>
+<text x="563.0" y="578.0">41%</text>
+<path class="s1" d="M215.4,582.0h239.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.0z"><title>Brighton, other tracks, Average train, % of AW2: 29%</title></path>
+<text x="462.4" y="592.0">29%</text>
+<text x="207.4" y="619.0" class="label" text-anchor="end">6 Av express</text>
+<path class="s0" d="M215.4,602.0h331.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-331.2z"><title>6 Av express, Average rider&#x27;s train, % of AW2: 40%</title></path>
+<text x="554.6" y="612.0">40%</text>
+<path class="s1" d="M215.4,616.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>6 Av express, Average train, % of AW2: 36%</title></path>
+<text x="521.1" y="626.0">36%</text>
+<text x="207.4" y="653.0" class="label" text-anchor="end">Pelham express</text>
+<path class="s0" d="M215.4,636.0h331.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-331.2z"><title>Pelham express, Average rider&#x27;s train, % of AW2: 40%</title></path>
+<text x="554.6" y="646.0">40%</text>
+<path class="s1" d="M215.4,650.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>Pelham express, Average train, % of AW2: 36%</title></path>
+<text x="521.1" y="660.0">36%</text>
+<text x="207.4" y="687.0" class="label" text-anchor="end">8 Av, other tracks</text>
+<path class="s0" d="M215.4,670.0h322.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-322.8z"><title>8 Av, other tracks, Average rider&#x27;s train, % of AW2: 39%</title></path>
+<text x="546.2" y="680.0">39%</text>
+<path class="s1" d="M215.4,684.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>8 Av, other tracks, Average train, % of AW2: 22%</title></path>
+<text x="403.8" y="694.0">22%</text>
+<text x="207.4" y="721.0" class="label" text-anchor="end">Jerome Av local</text>
+<path class="s0" d="M215.4,704.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>Jerome Av local, Average rider&#x27;s train, % of AW2: 38%</title></path>
+<text x="537.8" y="714.0">38%</text>
+<path class="s1" d="M215.4,718.0h239.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.0z"><title>Jerome Av local, Average train, % of AW2: 29%</title></path>
+<text x="462.4" y="728.0">29%</text>
+<text x="207.4" y="755.0" class="label" text-anchor="end">Culver express</text>
+<path class="s0" d="M215.4,738.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>Culver express, Average rider&#x27;s train, % of AW2: 38%</title></path>
+<text x="537.8" y="748.0">38%</text>
+<path class="s1" d="M215.4,752.0h289.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.3z"><title>Culver express, Average train, % of AW2: 35%</title></path>
+<text x="512.7" y="762.0">35%</text>
+<text x="207.4" y="789.0" class="label" text-anchor="end">Flushing express</text>
+<path class="s0" d="M215.4,772.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>Flushing express, Average rider&#x27;s train, % of AW2: 38%</title></path>
+<text x="537.8" y="782.0">38%</text>
+<path class="s1" d="M215.4,786.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Flushing express, Average train, % of AW2: 32%</title></path>
+<text x="487.6" y="796.0">32%</text>
+<text x="207.4" y="823.0" class="label" text-anchor="end">Flushing, other tracks</text>
+<path class="s0" d="M215.4,806.0h314.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.4z"><title>Flushing, other tracks, Average rider&#x27;s train, % of AW2: 38%</title></path>
+<text x="537.8" y="816.0">38%</text>
+<path class="s1" d="M215.4,820.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Flushing, other tracks, Average train, % of AW2: 32%</title></path>
+<text x="487.6" y="830.0">32%</text>
+<text x="207.4" y="857.0" class="label" text-anchor="end">6 Av, other tracks</text>
+<path class="s0" d="M215.4,840.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>6 Av, other tracks, Average rider&#x27;s train, % of AW2: 36%</title></path>
+<text x="521.1" y="850.0">36%</text>
+<path class="s1" d="M215.4,854.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>6 Av, other tracks, Average train, % of AW2: 31%</title></path>
+<text x="479.2" y="864.0">31%</text>
+<text x="207.4" y="891.0" class="label" text-anchor="end">Broadway-7 Av local</text>
+<path class="s0" d="M215.4,874.0h297.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-297.7z"><title>Broadway-7 Av local, Average rider&#x27;s train, % of AW2: 36%</title></path>
+<text x="521.1" y="884.0">36%</text>
+<path class="s1" d="M215.4,888.0h247.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-247.4z"><title>Broadway-7 Av local, Average train, % of AW2: 30%</title></path>
+<text x="470.8" y="898.0">30%</text>
+<text x="207.4" y="925.0" class="label" text-anchor="end">SAS Phase 1</text>
+<path class="s0" d="M215.4,908.0h289.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.3z"><title>SAS Phase 1, Average rider&#x27;s train, % of AW2: 35%</title></path>
+<text x="512.7" y="918.0">35%</text>
+<path class="s1" d="M215.4,922.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>SAS Phase 1, Average train, % of AW2: 26%</title></path>
+<text x="437.3" y="932.0">26%</text>
+<text x="207.4" y="959.0" class="label" text-anchor="end">Lenox Av</text>
+<path class="s0" d="M215.4,942.0h280.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.9z"><title>Lenox Av, Average rider&#x27;s train, % of AW2: 34%</title></path>
+<text x="504.3" y="952.0">34%</text>
+<path class="s1" d="M215.4,956.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Lenox Av, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="966.0">24%</text>
+<text x="207.4" y="993.0" class="label" text-anchor="end">Lexington Av, other tracks</text>
+<path class="s0" d="M215.4,976.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>Lexington Av, other tracks, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="986.0">33%</text>
+<path class="s1" d="M215.4,990.0h222.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.3z"><title>Lexington Av, other tracks, Average train, % of AW2: 27%</title></path>
+<text x="445.7" y="1000.0">27%</text>
+<text x="207.4" y="1027.0" class="label" text-anchor="end">Broadway, other tracks</text>
+<path class="s0" d="M215.4,1010.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>Broadway, other tracks, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="1020.0">33%</text>
+<path class="s1" d="M215.4,1024.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>Broadway, other tracks, Average train, % of AW2: 22%</title></path>
+<text x="403.8" y="1034.0">22%</text>
+<text x="207.4" y="1061.0" class="label" text-anchor="end">Jamaica express</text>
+<path class="s0" d="M215.4,1044.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>Jamaica express, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="1054.0">33%</text>
+<path class="s1" d="M215.4,1058.0h247.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-247.4z"><title>Jamaica express, Average train, % of AW2: 30%</title></path>
+<text x="470.8" y="1068.0">30%</text>
+<text x="207.4" y="1095.0" class="label" text-anchor="end">Eastern Pkwy express</text>
+<path class="s0" d="M215.4,1078.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>Eastern Pkwy express, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="1088.0">33%</text>
+<path class="s1" d="M215.4,1092.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>Eastern Pkwy express, Average train, % of AW2: 26%</title></path>
+<text x="437.3" y="1102.0">26%</text>
+<text x="207.4" y="1129.0" class="label" text-anchor="end">6 Av local</text>
+<path class="s0" d="M215.4,1112.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>6 Av local, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="1122.0">33%</text>
+<path class="s1" d="M215.4,1126.0h230.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.6z"><title>6 Av local, Average train, % of AW2: 28%</title></path>
+<text x="454.0" y="1136.0">28%</text>
+<text x="207.4" y="1163.0" class="label" text-anchor="end">Fulton St, other tracks</text>
+<path class="s0" d="M215.4,1146.0h272.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-272.5z"><title>Fulton St, other tracks, Average rider&#x27;s train, % of AW2: 33%</title></path>
+<text x="495.9" y="1156.0">33%</text>
+<path class="s1" d="M215.4,1160.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Fulton St, other tracks, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="1170.0">24%</text>
+<text x="207.4" y="1197.0" class="label" text-anchor="end">Pelham, other tracks</text>
+<path class="s0" d="M215.4,1180.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Pelham, other tracks, Average rider&#x27;s train, % of AW2: 32%</title></path>
+<text x="487.6" y="1190.0">32%</text>
+<path class="s1" d="M215.4,1194.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>Pelham, other tracks, Average train, % of AW2: 22%</title></path>
+<text x="403.8" y="1204.0">22%</text>
+<text x="207.4" y="1231.0" class="label" text-anchor="end">Lexington Av local</text>
+<path class="s0" d="M215.4,1214.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Lexington Av local, Average rider&#x27;s train, % of AW2: 32%</title></path>
+<text x="487.6" y="1224.0">32%</text>
+<path class="s1" d="M215.4,1228.0h205.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.5z"><title>Lexington Av local, Average train, % of AW2: 25%</title></path>
+<text x="428.9" y="1238.0">25%</text>
+<text x="207.4" y="1265.0" class="label" text-anchor="end">Brighton express</text>
+<path class="s0" d="M215.4,1248.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Brighton express, Average rider&#x27;s train, % of AW2: 32%</title></path>
+<text x="487.6" y="1258.0">32%</text>
+<path class="s1" d="M215.4,1262.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>Brighton express, Average train, % of AW2: 26%</title></path>
+<text x="437.3" y="1272.0">26%</text>
+<text x="207.4" y="1299.0" class="label" text-anchor="end">Broadway-7 Av, other tracks</text>
+<path class="s0" d="M215.4,1282.0h264.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.2z"><title>Broadway-7 Av, other tracks, Average rider&#x27;s train, % of AW2: 32%</title></path>
+<text x="487.6" y="1292.0">32%</text>
+<path class="s1" d="M215.4,1296.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Broadway-7 Av, other tracks, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="1306.0">24%</text>
+<text x="207.4" y="1333.0" class="label" text-anchor="end">White Plains Rd, other tracks</text>
+<path class="s0" d="M215.4,1316.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>White Plains Rd, other tracks, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1326.0">31%</text>
+<path class="s1" d="M215.4,1330.0h163.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.6z"><title>White Plains Rd, other tracks, Average train, % of AW2: 20%</title></path>
+<text x="387.0" y="1340.0">20%</text>
+<text x="207.4" y="1367.0" class="label" text-anchor="end">West End</text>
+<path class="s0" d="M215.4,1350.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>West End, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1360.0">31%</text>
+<path class="s1" d="M215.4,1364.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>West End, Average train, % of AW2: 22%</title></path>
+<text x="403.8" y="1374.0">22%</text>
+<text x="207.4" y="1401.0" class="label" text-anchor="end">White Plains Rd express</text>
+<path class="s0" d="M215.4,1384.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>White Plains Rd express, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1394.0">31%</text>
+<path class="s1" d="M215.4,1398.0h230.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.6z"><title>White Plains Rd express, Average train, % of AW2: 28%</title></path>
+<text x="454.0" y="1408.0">28%</text>
+<text x="207.4" y="1435.0" class="label" text-anchor="end">4 Av local</text>
+<path class="s0" d="M215.4,1418.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>4 Av local, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1428.0">31%</text>
+<path class="s1" d="M215.4,1432.0h230.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.6z"><title>4 Av local, Average train, % of AW2: 28%</title></path>
+<text x="454.0" y="1442.0">28%</text>
+<text x="207.4" y="1469.0" class="label" text-anchor="end">42 St Shuttle</text>
+<path class="s0" d="M215.4,1452.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>42 St Shuttle, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1462.0">31%</text>
+<path class="s1" d="M215.4,1466.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>42 St Shuttle, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="1476.0">24%</text>
+<text x="207.4" y="1503.0" class="label" text-anchor="end">Eastern Pkwy, other tracks</text>
+<path class="s0" d="M215.4,1486.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>Eastern Pkwy, other tracks, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1496.0">31%</text>
+<path class="s1" d="M215.4,1500.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Eastern Pkwy, other tracks, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="1510.0">24%</text>
+<text x="207.4" y="1537.0" class="label" text-anchor="end">Astoria</text>
+<path class="s0" d="M215.4,1520.0h255.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.8z"><title>Astoria, Average rider&#x27;s train, % of AW2: 31%</title></path>
+<text x="479.2" y="1530.0">31%</text>
+<path class="s1" d="M215.4,1534.0h188.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.7z"><title>Astoria, Average train, % of AW2: 23%</title></path>
+<text x="412.1" y="1544.0">23%</text>
+<text x="207.4" y="1571.0" class="label" text-anchor="end">Jamaica local</text>
+<path class="s0" d="M215.4,1554.0h247.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-247.4z"><title>Jamaica local, Average rider&#x27;s train, % of AW2: 30%</title></path>
+<text x="470.8" y="1564.0">30%</text>
+<path class="s1" d="M215.4,1568.0h222.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.3z"><title>Jamaica local, Average train, % of AW2: 27%</title></path>
+<text x="445.7" y="1578.0">27%</text>
+<text x="207.4" y="1605.0" class="label" text-anchor="end">Jamaica, other tracks</text>
+<path class="s0" d="M215.4,1588.0h239.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.0z"><title>Jamaica, other tracks, Average rider&#x27;s train, % of AW2: 29%</title></path>
+<text x="462.4" y="1598.0">29%</text>
+<path class="s1" d="M215.4,1602.0h205.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.5z"><title>Jamaica, other tracks, Average train, % of AW2: 25%</title></path>
+<text x="428.9" y="1612.0">25%</text>
+<text x="207.4" y="1639.0" class="label" text-anchor="end">Eastern Pkwy local</text>
+<path class="s0" d="M215.4,1622.0h239.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.0z"><title>Eastern Pkwy local, Average rider&#x27;s train, % of AW2: 29%</title></path>
+<text x="462.4" y="1632.0">29%</text>
+<path class="s1" d="M215.4,1636.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Eastern Pkwy local, Average train, % of AW2: 24%</title></path>
+<text x="420.5" y="1646.0">24%</text>
+<text x="207.4" y="1673.0" class="label" text-anchor="end">4 Av, other tracks</text>
+<path class="s0" d="M215.4,1656.0h230.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.6z"><title>4 Av, other tracks, Average rider&#x27;s train, % of AW2: 28%</title></path>
+<text x="454.0" y="1666.0">28%</text>
+<path class="s1" d="M215.4,1670.0h163.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.6z"><title>4 Av, other tracks, Average train, % of AW2: 20%</title></path>
+<text x="387.0" y="1680.0">20%</text>
+<text x="207.4" y="1707.0" class="label" text-anchor="end">Concourse express</text>
+<path class="s0" d="M215.4,1690.0h222.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.3z"><title>Concourse express, Average rider&#x27;s train, % of AW2: 27%</title></path>
+<text x="445.7" y="1700.0">27%</text>
+<path class="s1" d="M215.4,1704.0h205.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.5z"><title>Concourse express, Average train, % of AW2: 25%</title></path>
+<text x="428.9" y="1714.0">25%</text>
+<text x="207.4" y="1741.0" class="label" text-anchor="end">Brighton local</text>
+<path class="s0" d="M215.4,1724.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>Brighton local, Average rider&#x27;s train, % of AW2: 26%</title></path>
+<text x="437.3" y="1734.0">26%</text>
+<path class="s1" d="M215.4,1738.0h172.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.0z"><title>Brighton local, Average train, % of AW2: 21%</title></path>
+<text x="395.4" y="1748.0">21%</text>
+<text x="207.4" y="1775.0" class="label" text-anchor="end">Sea Beach</text>
+<path class="s0" d="M215.4,1758.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>Sea Beach, Average rider&#x27;s train, % of AW2: 26%</title></path>
+<text x="437.3" y="1768.0">26%</text>
+<path class="s1" d="M215.4,1772.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>Sea Beach, Average train, % of AW2: 18%</title></path>
+<text x="370.2" y="1782.0">18%</text>
+<text x="207.4" y="1809.0" class="label" text-anchor="end">White Plains Rd local</text>
+<path class="s0" d="M215.4,1792.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>White Plains Rd local, Average rider&#x27;s train, % of AW2: 26%</title></path>
+<text x="437.3" y="1802.0">26%</text>
+<path class="s1" d="M215.4,1806.0h172.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.0z"><title>White Plains Rd local, Average train, % of AW2: 21%</title></path>
+<text x="395.4" y="1816.0">21%</text>
+<text x="207.4" y="1843.0" class="label" text-anchor="end">Culver local</text>
+<path class="s0" d="M215.4,1826.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Culver local, Average rider&#x27;s train, % of AW2: 24%</title></path>
+<text x="420.5" y="1836.0">24%</text>
+<path class="s1" d="M215.4,1840.0h138.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.5z"><title>Culver local, Average train, % of AW2: 17%</title></path>
+<text x="361.9" y="1850.0">17%</text>
+<text x="207.4" y="1877.0" class="label" text-anchor="end">Nassau St</text>
+<path class="s0" d="M215.4,1860.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Nassau St, Average rider&#x27;s train, % of AW2: 24%</title></path>
+<text x="420.5" y="1870.0">24%</text>
+<path class="s1" d="M215.4,1874.0h155.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-155.2z"><title>Nassau St, Average train, % of AW2: 19%</title></path>
+<text x="378.6" y="1884.0">19%</text>
+<text x="207.4" y="1911.0" class="label" text-anchor="end">Fulton St local</text>
+<path class="s0" d="M215.4,1894.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Fulton St local, Average rider&#x27;s train, % of AW2: 24%</title></path>
+<text x="420.5" y="1904.0">24%</text>
+<path class="s1" d="M215.4,1908.0h138.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.5z"><title>Fulton St local, Average train, % of AW2: 17%</title></path>
+<text x="361.9" y="1918.0">17%</text>
+<text x="207.4" y="1945.0" class="label" text-anchor="end">Nostrand Av</text>
+<path class="s0" d="M215.4,1928.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>Nostrand Av, Average rider&#x27;s train, % of AW2: 24%</title></path>
+<text x="420.5" y="1938.0">24%</text>
+<path class="s1" d="M215.4,1942.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>Nostrand Av, Average train, % of AW2: 18%</title></path>
+<text x="370.2" y="1952.0">18%</text>
+<text x="207.4" y="1979.0" class="label" text-anchor="end">Queens Blvd local</text>
+<path class="s0" d="M215.4,1962.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>Queens Blvd local, Average rider&#x27;s train, % of AW2: 22%</title></path>
+<text x="403.8" y="1972.0">22%</text>
+<path class="s1" d="M215.4,1976.0h138.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.5z"><title>Queens Blvd local, Average train, % of AW2: 17%</title></path>
+<text x="361.9" y="1986.0">17%</text>
+<text x="207.4" y="2013.0" class="label" text-anchor="end">8 Av local</text>
+<path class="s0" d="M215.4,1996.0h180.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-180.4z"><title>8 Av local, Average rider&#x27;s train, % of AW2: 22%</title></path>
+<text x="403.8" y="2006.0">22%</text>
+<path class="s1" d="M215.4,2010.0h138.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.5z"><title>8 Av local, Average train, % of AW2: 17%</title></path>
+<text x="361.9" y="2020.0">17%</text>
+<text x="207.4" y="2047.0" class="label" text-anchor="end">Franklin Av Shuttle</text>
+<path class="s0" d="M215.4,2030.0h163.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.6z"><title>Franklin Av Shuttle, Average rider&#x27;s train, % of AW2: 20%</title></path>
+<text x="387.0" y="2040.0">20%</text>
+<path class="s1" d="M215.4,2044.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>Franklin Av Shuttle, Average train, % of AW2: 18%</title></path>
+<text x="370.2" y="2054.0">18%</text>
+<text x="207.4" y="2081.0" class="label" text-anchor="end">Myrtle Av</text>
+<path class="s0" d="M215.4,2064.0h163.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.6z"><title>Myrtle Av, Average rider&#x27;s train, % of AW2: 20%</title></path>
+<text x="387.0" y="2074.0">20%</text>
+<path class="s1" d="M215.4,2078.0h130.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-130.1z"><title>Myrtle Av, Average train, % of AW2: 16%</title></path>
+<text x="353.5" y="2088.0">16%</text>
+<text x="207.4" y="2115.0" class="label" text-anchor="end">Concourse local</text>
+<path class="s0" d="M215.4,2098.0h155.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-155.2z"><title>Concourse local, Average rider&#x27;s train, % of AW2: 19%</title></path>
+<text x="378.6" y="2108.0">19%</text>
+<path class="s1" d="M215.4,2112.0h96.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.6z"><title>Concourse local, Average train, % of AW2: 12%</title></path>
+<text x="320.0" y="2122.0">12%</text>
+<text x="207.4" y="2149.0" class="label" text-anchor="end">Broadway local</text>
+<path class="s0" d="M215.4,2132.0h155.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-155.2z"><title>Broadway local, Average rider&#x27;s train, % of AW2: 19%</title></path>
+<text x="378.6" y="2142.0">19%</text>
+<path class="s1" d="M215.4,2146.0h113.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-113.3z"><title>Broadway local, Average train, % of AW2: 14%</title></path>
+<text x="336.7" y="2156.0">14%</text>
+<text x="207.4" y="2183.0" class="label" text-anchor="end">Dyre Av</text>
+<path class="s0" d="M215.4,2166.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>Dyre Av, Average rider&#x27;s train, % of AW2: 18%</title></path>
+<text x="370.2" y="2176.0">18%</text>
+<path class="s1" d="M215.4,2180.0h104.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.9z"><title>Dyre Av, Average train, % of AW2: 13%</title></path>
+<text x="328.3" y="2190.0">13%</text>
+<text x="207.4" y="2217.0" class="label" text-anchor="end">Pelham local</text>
+<path class="s0" d="M215.4,2200.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>Pelham local, Average rider&#x27;s train, % of AW2: 18%</title></path>
+<text x="370.2" y="2210.0">18%</text>
+<path class="s1" d="M215.4,2214.0h96.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.6z"><title>Pelham local, Average train, % of AW2: 12%</title></path>
+<text x="320.0" y="2224.0">12%</text>
+<text x="207.4" y="2251.0" class="label" text-anchor="end">Culver, other tracks</text>
+<path class="s0" d="M215.4,2234.0h130.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-130.1z"><title>Culver, other tracks, Average rider&#x27;s train, % of AW2: 16%</title></path>
+<text x="353.5" y="2244.0">16%</text>
+<path class="s1" d="M215.4,2248.0h71.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.4z"><title>Culver, other tracks, Average train, % of AW2: 9%</title></path>
+<text x="294.8" y="2258.0">9%</text>
+<text x="207.4" y="2285.0" class="label" text-anchor="end">Rockaway</text>
+<path class="s0" d="M215.4,2268.0h96.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.6z"><title>Rockaway, Average rider&#x27;s train, % of AW2: 12%</title></path>
+<text x="320.0" y="2278.0">12%</text>
+<path class="s1" d="M215.4,2282.0h63.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.0z"><title>Rockaway, Average train, % of AW2: 8%</title></path>
+<text x="286.4" y="2292.0">8%</text>
+<text x="207.4" y="2319.0" class="label" text-anchor="end">Concourse, other tracks</text>
+<path class="s0" d="M215.4,2302.0h46.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.3z"><title>Concourse, other tracks, Average rider&#x27;s train, % of AW2: 6%</title></path>
+<text x="269.7" y="2312.0">6%</text>
+<path class="s1" d="M215.4,2316.0h37.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.9z"><title>Concourse, other tracks, Average train, % of AW2: 5%</title></path>
+<text x="261.3" y="2326.0">5%</text>
+<text x="207.4" y="2353.0" class="label" text-anchor="end">Jerome Av express</text>
+<path class="s0" d="M215.4,2336.0h21.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.1z"><title>Jerome Av express, Average rider&#x27;s train, % of AW2: 3%</title></path>
+<text x="244.5" y="2346.0">3%</text>
+<path class="s1" d="M215.4,2350.0h12.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.8z"><title>Jerome Av express, Average train, % of AW2: 2%</title></path>
+<text x="236.2" y="2360.0">2%</text>
+</svg>
