@@ -9,7 +9,7 @@ Each takes `--csv-out` for row-level detail and `--markdown-out` for a report,
 and every committed report here has a `Produced by` line with the exact command that made it.
 Run any subcommand's `--help` for every option.
 
-Two of the analyses are about deinterlining, and compare plans for it with today:
+Two of the analyses are about deinterlining, and compare scenarios for it with today:
 [`deinterlining`](#deinterlining) and [`one-seat-rides`](#one-seat-rides).
 The rest are separate:
 [`regional-flow`](#regional-flow), [`free-transfers`](#free-transfers),
@@ -21,7 +21,7 @@ The MTA has floated deinterlining several subway junctions:
 no longer letting two pairs of routes cross between trunks there,
 in exchange for more reliable service.
 (A trunk is a line that several routes share.)
-Both analyses count one-seat rides (trips without a transfer) under each plan,
+Both analyses count one-seat rides (trips without a transfer) under each scenario,
 but over different trips, so their totals and percentages can't be compared:
 
 <details open>
@@ -29,22 +29,26 @@ but over different trips, so their totals and percentages can't be compared:
 
 | | `deinterlining` | `one-seat-rides` |
 | --- | --- | --- |
-| Trips | any with an end at a station on the plan's routes | from stations on those routes on one side of a junction, to anywhere on the other |
+| Trips | any with an end at a station on the scenario's routes | from stations on those routes on one side of a junction, to anywhere on the other |
 | Directions | both | one: out of Brooklyn |
 | Short walk instead of a transfer | at either end | at the destination |
 | A slower route, like the ![R](/src/mta_od_data/bullets/R.svg) | counts like any other | counts only if riders couldn't reach an express that serves the destination |
 | Shows | who gains and loses a one-seat ride, by station pair and by station | where riders go, and how far that is from a station on their own trains |
-| Plans | anything that changes which routes stop at a station | which pair of routes runs on each of two lines |
+| Scenarios | anything that changes which routes stop at a station | which pair of routes runs on each of two lines |
 | Defined in | [`scenarios.json5`](scenarios.json5) | command-line flags |
 
 </details>
 
-The plans in the reports:
+The scenarios in the reports, by their category in [`scenarios.json5`](scenarios.json5):
 
-- **DeKalb Av** (both): the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av express and the ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton, or the reverse.
-- **Nostrand/Rogers Junction** (both): the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Nostrand Av
-  and the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy, which the MTA plans, or the reverse.
-- **Queens Blvd** (`deinterlining` only): the ![F](/src/mta_od_data/bullets/F.svg) through 63 St and the ![M](/src/mta_od_data/bullets/M.svg) through 53 St.
+- **DeKalb** (both analyses):
+  - **![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express**, with the ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton.
+  - **![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express**, with the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on Brighton.
+- **Nostrand** (both analyses), at Nostrand/Rogers Junction:
+  - **![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand**, with the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy, which the MTA plans.
+  - **![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand**, with the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Eastern Pkwy.
+- **![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) Swap** (`deinterlining` only):
+  - **![F](/src/mta_od_data/bullets/F.svg) 63 St**, with the ![M](/src/mta_od_data/bullets/M.svg) through 53 St.
 
 ## `deinterlining`
 
