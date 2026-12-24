@@ -2,7 +2,7 @@
 each a measure's rows ranked, as horizontal bars, one series per riders column.
 
 Each chart is drawn from its report's own table,
-so every bar is labelled with exactly the number its row shows,
+so every bar is labelled with exactly the numbers its row shows,
 and is a standalone SVG with its own light and dark colors,
 so it reads the same embedded in a Markdown report on GitHub or opened alone.
 """
@@ -72,6 +72,8 @@ class Chart:
     # and each column's alignment: `l`eft, `m`iddle, or `r`ight.
     label: Callable[[Mapping[str, str]], Sequence[str]] | None = None
     align: str = "r"
+    # The column with the first series' share of something, shown after its value.
+    share: str | None = None
 
 
 def cells(row: str) -> list[str]:
@@ -97,13 +99,17 @@ def table_charts(
     out: dict[str, str] = {}
     for c in charts:
         idx = [head.index(col) for col in c.columns]
+        share = head.index(c.share) if c.share else None
         bars: list[Bar] = [
             Bar(
                 c.label(dict(zip(head, r, strict=True)))
                 if c.label
                 else [": ".join(r[:keys])],
                 [number(r[i]) for i in idx],
-                [r[i] for i in idx],
+                [
+                    f"{r[i]} ({r[share]})" if share is not None and n == 0 else r[i]
+                    for n, i in enumerate(idx)
+                ],
             )
             for r in rows
             if r[idx[0]]

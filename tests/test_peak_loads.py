@@ -4,6 +4,7 @@ from itertools import pairwise
 import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
+from mta_od_data.ridership.charts import Chart, table_charts
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
     Tracks,
@@ -151,3 +152,11 @@ def test_a_hop_on_no_line_is_counted_as_off_them(
     # It still leaves Manhattan.
     out = next(x for x in got.areas if x.name == "Manhattan" and not x.entering)
     assert [x.peak.riders for x in out.tracks] == [10]
+
+
+def test_a_charts_first_bar_has_its_share_beside_it() -> None:
+    table = ["| Route | Riders | % | Room |", "| --- | --- | --- | --- |"]
+    chart = Chart("x", "X", ["Riders", "Room"], ["Riders", "Room"], share="%")
+    svg = table_charts([*table, "| L | 1,500 | 75% | 2,000 |"], 1, "", [chart])["x"]
+    assert ">1,500 (75%)</text>" in svg
+    assert ">2,000</text>" in svg

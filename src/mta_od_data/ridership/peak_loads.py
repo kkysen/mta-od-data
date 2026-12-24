@@ -233,9 +233,10 @@ def peak_loads(
                     slug,
                     title,
                     ["Riders per Hour", "Guideline"],
-                    ["Riders per hour", "Guideline capacity"],
+                    ["Riders per hour (% of guideline)", "Guideline capacity"],
                     label=peak_label,
                     align="rmlr",
+                    share="% of Guideline",
                 )
             ],
         )
