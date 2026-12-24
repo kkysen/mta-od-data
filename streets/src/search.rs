@@ -1,4 +1,4 @@
-//! Shortest walks from a point or stop to every vertex within a distance.
+//! Finds the shortest walks from a point or stop to every vertex within a given distance.
 
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
@@ -8,16 +8,19 @@ use crate::{Graph, Mm, Split};
 const UNREACHED: Mm = Mm::MAX;
 const NO_EDGE: u32 = u32::MAX;
 
-/// A search's distances to vertices, kept between searches,
-/// so that one per thread does every search on it without reallocating.
+/// The working state of a search, including the distance to each vertex.
+/// It's kept between searches, so each thread can reuse one for all its searches
+/// without reallocating.
 pub struct Search<'a> {
     graph: &'a Graph,
     dist: Vec<Mm>,
-    /// The edge each reached vertex was last reached along, `NO_EDGE` for a start.
+    /// The edge along which each reached vertex was last reached,
+    /// or `NO_EDGE` for a starting vertex.
     via: Vec<u32>,
     reached: Vec<u32>,
     heap: BinaryHeap<Reverse<(Mm, u32)>>,
-    /// The latest search's start, if from a point, for reaching points on its own edge.
+    /// Where the latest search started, if it started from a point.
+    /// Used to reach other points on the same edge.
     from: Option<Split>,
 }
 
@@ -77,13 +80,14 @@ impl<'a> Search<'a> {
         self.heap.push(Reverse((d, v)));
     }
 
-    /// Every vertex the latest search reached, and how far.
+    /// Every vertex that the latest search reached, with its distance.
     pub fn reached(&self) -> impl Iterator<Item = (u32, Mm)> + '_ {
         self.reached.iter().map(|&v| (v, self.dist[v as usize]))
     }
 
-    /// How far the latest search reached `to`, by either end of its edge,
-    /// or along its edge if the search started on the same one.
+    /// The shortest distance at which the latest search reached `to`,
+    /// through either end of its edge,
+    /// or directly along the edge if the search started on the same one.
     pub fn to(&self, to: &Split) -> Option<Mm> {
         let by_ends = to
             .ends()
@@ -95,8 +99,9 @@ impl<'a> Search<'a> {
         by_ends.into_iter().chain(along).min()
     }
 
-    /// The edges of the latest search's shortest walk to `to`, from its start,
-    /// not counting `to`'s own edge; empty if along the edge the search started on.
+    /// The edges of the latest search's shortest walk from its start to `to`,
+    /// not counting `to`'s own edge.
+    /// Empty if the walk stays on the edge where the search started.
     pub fn path(&self, to: &Split) -> Option<Vec<u32>> {
         let best = self.to(to)?;
         if self.from.and_then(|from| from.along(to)) == Some(best) {

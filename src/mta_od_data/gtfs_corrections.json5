@@ -1,6 +1,7 @@
 // Mistakes in the MTA's timetables, corrected before routing on them (`gtfs_corrections.py`).
 {
-  // Stops that `route`'s trains going from `after` to `before` only pass.
+  // Stops that `route` trains only pass, without stopping,
+  // on their way from `after` to `before`.
   passed: [
     // Since May 2026, the 6:27 AM F from Jamaica-179 St on weekdays has a stop at 36 St,
     // between Jackson Hts-Roosevelt Av and Queens Plaza,

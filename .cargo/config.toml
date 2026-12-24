@@ -1,13 +1,13 @@
 # Here rather than in `raptor/`: `maturin` runs `cargo` from the repo root.
 [build]
-# Built only to run here, so tuned to this machine's CPU, not portable.
+# Builds only ever run on this machine, so they're tuned to its CPU and aren't portable.
 rustflags = ["-C", "target-cpu=native"]
 
 # Build against the project's `uv` Python, not whatever `python3` is first on `$PATH`.
 # `maturin` sets its own, which this doesn't override.
 [env]
 PYO3_PYTHON = { value = ".venv/bin/python", relative = true }
-# The time C code is told it's compiled at: `mimalloc` writes it into the extension,
-# whose bytes a cached routing run is keyed on (`builds.extension_file`),
-# so without this every fresh build of the same source would route again.
+# The compile time reported to C code. `mimalloc` writes it into the extension,
+# and cached routing runs are keyed on the extension's bytes (`builds.extension_file`).
+# Without a fixed value, every fresh build of the same source would route again.
 SOURCE_DATE_EPOCH = "0"

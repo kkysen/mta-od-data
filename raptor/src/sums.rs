@@ -1,11 +1,11 @@
-//! What the reports sum over a routing run's paths:
-//! `PathRiders`, for `mta-od-data ridership`,
-//! and `compare_dates`, for `mta-od-data analyze free-transfers`.
+//! Sums over a routing run's paths, for the reports:
+//! `PathRiders` for `mta-od-data ridership`,
+//! and `compare_dates` for `mta-od-data analyze free-transfers`.
 //!
-//! A date has ~7M path rows on ~2M paths, and a path's text lists every stop it passes,
-//! so in SQL most of the work was splitting, joining, and grouping by text.
-//! Here a path is its legs' numbers, each different leg's text kept once,
-//! and riders are summed as integers, so sums are exact, and the same in any order.
+//! A date has ~7M path rows over ~2M distinct paths, and a path's text lists every stop it passes,
+//! so when these sums were done in SQL, most of the work was splitting, joining, and grouping text.
+//! Here, a path is a list of leg numbers, with each distinct leg's text stored once.
+//! Riders are summed as integers, so the sums are exact, and the same in any order.
 
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
@@ -32,14 +32,14 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use crate::assign::write_table;
 use crate::od::Riders;
 
-/// A leg's number, in a `Legs`.
+/// The number of a leg within a `Legs`.
 type Leg = u32;
 
 /// No leg.
 const NONE: Leg = u32::MAX;
 
-/// Every different leg of some paths' texts, numbered:
-/// a ride, `<route> <stop>><stop>>...`, or a walk, `walk <from>><to>`.
+/// Every distinct leg in some paths' texts, each given a number.
+/// A leg is a ride, `<route> <stop>><stop>>...`, or a walk, `walk <from>><to>`.
 #[derive(Default)]
 struct Legs {
     numbers: FxHashMap<Arc<str>, Leg>,
@@ -58,7 +58,7 @@ impl Legs {
         leg
     }
 
-    /// Its route, or `walk`, and its stops.
+    /// A leg's route, or `walk`, and its stops.
     fn split(&self, leg: Leg) -> (&str, impl DoubleEndedIterator<Item = &str>) {
         let text = &self.texts[leg as usize];
         let (route, stops) = text.split_once(' ').expect("a route, then stops");
@@ -78,18 +78,18 @@ impl Legs {
     }
 }
 
-/// The paths of a path texts file, by their `path_id`s, as their legs.
+/// The paths of a path texts file as lists of legs, indexed by `path_id`.
 struct Paths {
-    /// Path `i`'s are `legs[first[i]..first[i + 1]]`.
+    /// Path `i`'s legs are `legs[first[i]..first[i + 1]]`.
     first: Vec<u32>,
     legs: Vec<Leg>,
 }
 
 impl Paths {
-    /// Reads `path`, numbering its legs in `legs`.
+    /// Reads the file at `path`, numbering its legs in `legs`.
     fn load(path: &Path, legs: &mut Legs) -> Result<Self> {
         let parts = map_row_groups(path, &["path_id", "path"], |batches| {
-            // Its own numbers, on its own thread, until the groups' are put together.
+            // Each thread numbers legs on its own at first, and the numberings are merged afterwards.
             let mut legs = Legs::default();
             let (mut ids, mut numbers, mut ends) = (Vec::new(), Vec::new(), Vec::new());
             for batch in batches {
@@ -137,8 +137,9 @@ impl Paths {
     }
 }
 
-/// `f` of each of the Parquet `path`'s row groups' batches, with only `columns`, in order,
-/// each on its own thread, and the results in the file's order.
+/// Applies `f` to the batches of each row group of the Parquet file at `path`,
+/// reading only `columns`, which must be in the file's order.
+/// Each row group is processed on its own thread, and the results are in the file's order.
 fn map_row_groups<T: Send>(
     path: &Path,
     columns: &[&str],
@@ -197,7 +198,7 @@ fn column<T: ArrowPrimitiveType>(batch: &RecordBatch, i: usize) -> Result<&Primi
 
 /// One row of a path Parquet, or of a path riders one.
 struct Row {
-    /// Its hour, or in path riders its `next_day`.
+    /// The row's hour, or, in a path riders file, its `next_day`.
     when: u8,
     origin: u32,
     destination: u32,
@@ -220,12 +221,12 @@ const PATHS: &[&str] = &[
     "walk_s",
 ];
 
-/// `write_path_riders`' columns. A row's `secs` are 0, as it has none.
+/// `write_path_riders`' columns. There are no time columns, so a row's `secs` are 0.
 const PATH_RIDERS: &[&str] = &["next_day", "origin", "destination", "path_id", "riders"];
 
-/// `f` of each of the Parquet `path`'s row groups, each on its own thread,
-/// with `columns`, `PATHS` or `PATH_RIDERS`:
-/// `f` is handed each row in turn, with the `T` it starts as `T::default()`.
+/// Folds the rows of each row group of the Parquet file at `path`, each group on its own thread,
+/// reading `columns`, which is `PATHS` or `PATH_RIDERS`.
+/// `f` is given each row in turn, with a `T` that starts as `T::default()`.
 fn fold_rows<T: Default + Send>(
     path: &Path,
     columns: &[&str],
@@ -258,8 +259,9 @@ fn fold_rows<T: Default + Send>(
     })
 }
 
-/// Each path's sums over some rows, from the first path with any to the last:
-/// a row group's origins' alone, which no other's share.
+/// Sums for each path over some rows, covering the range from the first path seen to the last.
+/// This is meant for one row group, which holds whole origins,
+/// and no two origins share a path.
 struct ByPath<T> {
     first: usize,
     sums: Vec<T>,
@@ -275,7 +277,7 @@ impl<T> Default for ByPath<T> {
 }
 
 impl<T: Copy + Default> ByPath<T> {
-    /// `path`'s `n` sums.
+    /// The `n` sums for `path`.
     fn at(&mut self, path: usize, n: usize) -> &mut [T] {
         if self.sums.is_empty() {
             self.first = path;
@@ -293,15 +295,16 @@ impl<T: Copy + Default> ByPath<T> {
     }
 }
 
-/// What a row's riders are multiplied by, on one day:
-/// fare evaders over paid riders, and `mta-od-data scale-od`'s factors by complex,
-/// none for a complex with no trips from or to it.
+/// What a row's riders are multiplied by on one day:
+/// the ratio of fare evaders to paid riders,
+/// and `mta-od-data scale-od`'s factors by origin and destination complex.
+/// A complex with no trips from or to it has no factor.
 type DayFactors = (f64, Option<(HashMap<u32, f64>, HashMap<u32, f64>)>);
 
-/// On a date, and on the next, for its service day's hours from 24.
+/// The factors for a date and for the next one, which the service day's hours from 24 use.
 type Factors = (DayFactors, DayFactors);
 
-/// `DayFactors` as arrays by complex.
+/// `DayFactors` with the factors in arrays indexed by complex.
 struct Factor {
     riders: f64,
     scale: Option<(Vec<f64>, Vec<f64>)>,
@@ -340,17 +343,18 @@ impl Factor {
 /// Riders are summed in ten-billionths, far below any digit reported.
 const UNIT: f64 = 1e10;
 
-/// A path riders Parquet, its texts' file, the days it stands for,
-/// and each column's factors.
+/// A path riders Parquet, its path texts file, the number of days it stands for,
+/// and the factors for each column.
 type DateColumns = (PathBuf, PathBuf, i64, Vec<Factors>);
 
-/// The average riders on each path of a routing run's dates, each date by its days,
-/// counted in one way or more: a column each.
+/// The average riders on each path over a routing run's dates, weighting each date by its days.
+/// Riders can be counted in more than one way, with one column for each.
 #[pyclass(frozen, module = "mta_od_data._raptor")]
 pub struct PathRiders {
     legs: Legs,
-    /// Each path texts file's, with every path's riders by column, times `days`, in `UNIT`s.
-    /// The same path in two files is there twice: every sum here is over paths.
+    /// For each path texts file, its paths, and each path's riders by column, times `days`, in `UNIT`s.
+    /// A path that appears in two files is listed twice, which is fine,
+    /// since every sum here is over all paths.
     paths: Vec<(Paths, Vec<i64>)>,
     columns: usize,
     days: i64,
@@ -406,8 +410,8 @@ impl PathRiders {
         Ok(all)
     }
 
-    /// Adds up `f`'s keys' riders by column, over every path, averaged, in `UNIT`s:
-    /// `f` is handed a path's legs, and what to call with each key.
+    /// Sums the riders on every path by key and column, and averages them, in `UNIT`s.
+    /// `f` is given a path's legs and a function to call with each key the path counts toward.
     fn sum_by<K: Copy + Eq + std::hash::Hash + Ord + Send>(
         &self,
         f: impl Fn(&[Leg], &mut dyn FnMut(K)) + Sync,
@@ -422,7 +426,7 @@ impl PathRiders {
             })
             .collect();
         let columns = self.columns;
-        // Each key's place in `sums`, `columns` for each.
+        // Each key's starting index in `sums`, which holds `columns` entries for each key.
         let merged = chunks
             .into_par_iter()
             .fold(
@@ -470,7 +474,8 @@ impl PathRiders {
         rows
     }
 
-    /// For each leg, the next ride's, or `NONE`, by `walks`, each leg's `is_walk`.
+    /// The next ride in `after`, the legs that follow, skipping walks, or `NONE`.
+    /// `walks` says whether each leg is a walk.
     fn next_ride(walks: &[bool], after: &[Leg]) -> Leg {
         let mut rides = after.iter().filter(|&&l| !walks[l as usize]);
         rides.next().copied().unwrap_or(NONE)
@@ -482,8 +487,8 @@ const CHUNK: usize = 1 << 14;
 
 #[pymethods]
 impl PathRiders {
-    /// `dates`' path riders Parquets', each with its texts' file, the days it stands for,
-    /// and each column's `Factors`.
+    /// For each of `dates`, its path riders Parquet, its path texts file, the number of days it stands for,
+    /// and the `Factors` for each column.
     #[staticmethod]
     #[pyo3(name = "load")]
     fn py_load(py: Python<'_>, dates: Vec<DateColumns>) -> Result<Self> {
@@ -506,12 +511,12 @@ impl PathRiders {
     /// each column's riders as `r0`, `r1`, and so on,
     /// exact decimals, so sums of them are the same in any order,
     /// and legs by number:
-    /// - `legs`: each different `leg`'s `route`, or `walk`,
-    ///   and its `stops`, with a `>` between each;
+    /// - `legs`: each distinct `leg`'s `route`, or `walk`,
+    ///   and its `stops`, separated by `>`;
     /// - `boards`: `leg`, the leg just `before` it, if any,
-    ///   and whether it's a `transfer`: not the path's first ride;
+    ///   and whether boarding it is a `transfer`, i.e. not the path's first ride;
     /// - `alights`: `leg`, the leg just `after` it, if any,
-    ///   and the path's `next_ride`, past any walk, if any.
+    ///   and the path's `next_ride`, skipping any walk, if any.
     fn write_rides(
         &self,
         py: Python<'_>,
@@ -594,9 +599,9 @@ impl PathRiders {
         })
     }
 
-    /// Riders by label, each path once for each label any of its legs has:
-    /// each label, with its riders by column.
-    /// `labels` is each leg's, by its number, as `(leg, label)`s.
+    /// The riders for each label, by column.
+    /// A path counts once toward each label that any of its legs has.
+    /// `labels` lists each leg's labels as `(leg, label)` pairs, with legs given by number.
     fn by_label(&self, py: Python<'_>, labels: Vec<(Leg, u32)>) -> Result<Vec<(u32, Vec<f64>)>> {
         let mut of_leg = vec![Vec::new(); self.legs.texts.len()];
         for (leg, label) in labels {
@@ -637,38 +642,38 @@ impl PathRiders {
     }
 }
 
-/// A date's paths and texts as today, the same with `--street-walks`,
-/// and the transfers it added, by the stations walked from and to.
+/// One date's paths and texts for the current network, the same with `--street-walks`,
+/// and the transfers that added, as the stations walked from and to.
 type DatePair = (
     (PathBuf, PathBuf),
     (PathBuf, PathBuf),
     HashSet<(String, String)>,
 );
 
-/// Riders changing from one ride to the next, by the stations they get off and on at.
+/// Riders changing from one ride to the next, by the station they get off at and the one they get on at.
 type Changes = Vec<(String, String, f64)>;
 
-/// A date routed as today and with `--street-walks`, compared.
+/// A comparison of one date routed as today and with `--street-walks`.
 #[pyclass(frozen, get_all, module = "mta_od_data._raptor")]
 pub struct DateCompared {
-    /// Riders on paths with street walks whose OD row is routed as today too.
+    /// The riders on paths with street walks whose OD row was also routed as today.
     riders: f64,
-    /// Their seconds saved: each OD row's mean journey as today, less each of its paths'.
+    /// The seconds those riders save: each OD row's mean journey as today, minus each of its new paths'.
     saved: f64,
-    /// Those of them on a path with a transfer added, and their seconds.
+    /// The riders on a path that uses an added transfer, and the seconds they save.
     riders_with: f64,
     saved_with: f64,
-    /// Each transfer added's riders, and their seconds saved,
-    /// split evenly between a path's transfers: `(from, to, riders, saved)`.
+    /// For each added transfer, its riders and the seconds they save,
+    /// split evenly between the added transfers on a path: `(from, to, riders, saved)`.
     transfers: Vec<(String, String, f64, f64)>,
     changes_today: Changes,
     changes_free: Changes,
 }
 
-/// An OD row's destination and hour, and its riders and their seconds, by origin.
+/// By origin, each OD row's riders and their total seconds, keyed by destination and hour.
 type ByOrigin = FxHashMap<u32, FxHashMap<(u32, u8), (i64, i64)>>;
 
-/// Each of `dates`, compared.
+/// Compares each of `dates`.
 pub fn compare_dates(dates: &[DatePair]) -> Result<Vec<DateCompared>> {
     let mut legs = Legs::default();
     let mut texts: HashMap<&Path, Paths> = HashMap::new();
@@ -735,9 +740,9 @@ fn compare_date(
 
     #[derive(Default)]
     struct Free {
-        /// Riders on each path, of every OD row but within a complex.
+        /// The riders on each path, from every OD row except those within one complex.
         riders: ByPath<i64>,
-        /// Those with an OD row as today, and their seconds saved.
+        /// The riders whose OD row also exists as today, and the seconds they save.
         saved: ByPath<(f64, f64)>,
     }
     let groups = fold_rows(free, PATHS, |sums: &mut Free, row| {
@@ -752,7 +757,7 @@ fn compare_date(
             let sum = &mut sums.saved.at(row.path, 1)[0];
             let of_row = row.riders as f64 / scale;
             sum.0 += of_row;
-            // None riding it, once rounded, as today: no journey to compare to.
+            // If the row's riders as today round to none, there's no journey to compare against.
             if riders > 0 {
                 sum.1 += of_row * (secs as f64 / riders as f64 - f64::from(row.secs));
             }
@@ -805,8 +810,8 @@ fn compare_date(
     Ok(date)
 }
 
-/// `riders` by path changing from each ride to the path's next, past any walk,
-/// by where they get off and on, in order.
+/// The riders, by path, who change from each ride to the path's next ride, skipping any walk,
+/// keyed and ordered by where they get off and where they get on.
 fn changes<'r>(
     paths: &Paths,
     riders: impl Iterator<Item = &'r ByPath<i64>>,

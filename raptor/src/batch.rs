@@ -1,5 +1,5 @@
-//! Assigning every (month, weekday) of a date range,
-//! each on one representative date and feed version.
+//! Assigns every (month, weekday) pair in a date range,
+//! each using one representative date and feed version.
 
 use std::path::{Path, PathBuf};
 
@@ -14,7 +14,7 @@ use crate::calendar::span;
 use crate::gtfs::Feed;
 use crate::timetable::SERVICE_DAY_START;
 
-/// A feed version on disk, with its `calendar.txt` span.
+/// A feed version on disk, with the date range its `calendar.txt` covers.
 #[pyclass(frozen, module = "mta_od_data._raptor")]
 pub struct Version {
     pub path: PathBuf,
@@ -23,8 +23,8 @@ pub struct Version {
     pub end: Date,
 }
 
-/// Every `*.zip` in `dir`, oldest first by name:
-/// Mobility Database dataset IDs end in their fetch time.
+/// Every `*.zip` in `dir`, oldest first when sorted by name,
+/// because Mobility Database dataset IDs end in their fetch time.
 pub fn load_versions(dir: &Path) -> Result<Vec<Version>> {
     let mut paths: Vec<PathBuf> = std::fs::read_dir(dir)
         .with_context(|| format!("reading {}", dir.display()))?
@@ -49,8 +49,8 @@ impl Version {
     }
 }
 
-/// The latest-fetched version covering `date` and both its neighbors,
-/// so its overnight trips from the previous date and early ones from the next are there.
+/// The latest-fetched version covering `date` and both neighboring dates,
+/// so that it has the previous date's overnight trips and the next date's early trips.
 pub fn version_for(versions: &[&Version], date: Date) -> Option<usize> {
     let (before, after) = (
         date.checked_sub(1.day()).ok()?,
@@ -61,9 +61,8 @@ pub fn version_for(versions: &[&Version], date: Date) -> Option<usize> {
         .rposition(|v| v.start <= before && after <= v.end)
 }
 
-/// Whether `date`'s service day (see `SERVICE_DAY_START`)
-/// has a daylight-saving change in New York,
-/// when GTFS times are an hour off wall-clock time.
+/// Whether New York switches daylight saving during `date`'s service day (see `SERVICE_DAY_START`).
+/// On such a day, GTFS times are an hour off from clock time.
 fn dst_change(date: Date) -> Result<bool> {
     let tz = TimeZone::get("America/New_York")?;
     let start_of = |date: Date| -> Result<_> {
@@ -73,22 +72,22 @@ fn dst_change(date: Date) -> Result<bool> {
     Ok(start_of(date)? != start_of(date.checked_add(1.day())?)?)
 }
 
-/// One (month, weekday)'s representative date.
+/// The representative date for one (month, weekday).
 pub struct Pick {
     pub date: Date,
-    /// Its feed version, as an index into the versions picked from.
+    /// The date's feed version, as an index into the versions it was picked from.
     pub version: usize,
-    /// How many of the month's dates in the range fall on this weekday:
-    /// its weight in an average over the range.
+    /// How many of the month's dates in the range fall on this weekday.
+    /// This is the date's weight in an average over the range.
     pub days: usize,
 }
 
 /// For each (month, weekday) in `[from, to]` with `weekdays`,
-/// the middle date usable for routing:
-/// covered with its neighbors by a feed version,
-/// no `calendar_dates.txt` exception in that version on it or the next date,
+/// picks the middle date of those that can be used for routing.
+/// A usable date is one that a feed version covers, along with its neighboring dates,
+/// with no `calendar_dates.txt` exception in that version on it or on the next date,
 /// and no daylight-saving change in its service day.
-/// Middle, to stay clear of a version's edges.
+/// The middle date is picked to stay clear of a version's edges.
 pub fn pick_dates(
     versions: &[&Version],
     from: Date,
@@ -109,7 +108,7 @@ pub fn pick_dates(
                 let Some(v) = version_for(versions, d) else {
                     continue;
                 };
-                // The service day runs into the next date, on its early trips.
+                // The service day runs into the next date, with that date's early trips.
                 let next = d.checked_add(1.day())?;
                 let exception = versions[v]
                     .feed
@@ -173,8 +172,8 @@ mod tests {
 
     #[test]
     fn picks_the_middle_usable_date() {
-        // Labor Day, Monday 2025-09-01, has an exception;
-        // `newer` covers through September 30, `older` all of it.
+        // Labor Day, Monday 2025-09-01, has an exception.
+        // `newer` only covers through September 30, but `older` covers the whole range.
         let header = "service_id,date,exception_type\n";
         let versions = [
             version("older", "20251231", &format!("{header}W,20250901,2\n")),
@@ -190,13 +189,13 @@ mod tests {
         assert_eq!(
             got,
             [
-                // 08-11 is the feed's first date, so lacks the day before:
-                // usable are 08-18 and 08-25, of the 3 Mondays in range.
+                // 08-11 is the feed's first date, so the feed lacks the day before it.
+                // That leaves 08-18 and 08-25 as usable, of the 3 Mondays in range.
                 (date(8, 25), "newer", 3),
-                // 09-01 is a holiday: 09-08, 09-15, 09-22, 09-29.
+                // 09-01 is a holiday, leaving 09-08, 09-15, 09-22, and 09-29.
                 (date(9, 22), "newer", 5),
-                // `newer` ends 09-30, so October is `older`'s:
-                // 10-06, 10-13, 10-20, 10-27.
+                // `newer` ends on 09-30, so October uses `older`:
+                // 10-06, 10-13, 10-20, and 10-27.
                 (date(10, 20), "older", 4),
             ]
         );
@@ -204,7 +203,7 @@ mod tests {
 
     #[test]
     fn dst_dates() {
-        // The changes are at 02:00 on Sundays, in Saturday's service day.
+        // The changes happen at 02:00 on Sundays, which is in Saturday's service day.
         assert!(dst_change(Date::new(2025, 11, 1).unwrap()).unwrap());
         assert!(dst_change(Date::new(2025, 3, 8).unwrap()).unwrap());
         assert!(!dst_change(Date::new(2025, 11, 2).unwrap()).unwrap());

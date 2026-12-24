@@ -1,7 +1,8 @@
 //! One service date's timetable: stops, FIFO trip patterns, and transfers.
 //!
-//! Stops are where trains stop, a station's directions (`127N`, `127S`), not stations,
-//! and `transfers.txt` is taken at its word.
+//! A stop is where trains stop: one direction of a station (`127N`, `127S`),
+//! not the whole station.
+//! `transfers.txt` is used as written.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -16,45 +17,47 @@ use crate::platform_walks::PlatformWalks;
 use crate::platforms::Platforms;
 use crate::speeds::Speeds;
 
-/// A date's service day runs from 04:00 to 04:00 the next morning,
-/// around when the subway is quietest, so a night counts with the evening before it.
-/// Its OD rows are the date's hours 4 to 23 and the next date's 0 to 3, as hours 24 to 27.
+/// A date's service day runs from 04:00 to 04:00 the next morning.
+/// That's around when the subway is quietest,
+/// so a night counts as part of the evening before it.
+/// The service day's OD rows are the date's hours 4 to 23,
+/// plus the next date's hours 0 to 3, numbered 24 to 27.
 pub const SERVICE_DAY_START: Secs = 4 * 60 * 60;
 pub const SERVICE_DAY_END: Secs = DAY + SERVICE_DAY_START;
-/// Trips starting before this are included and their departures routed,
-/// for riders entering just before the service day ends.
+/// Trips starting before this time are included and their departures are routed,
+/// to serve riders who enter just before the service day ends.
 pub const DEPARTURES_UNTIL: Secs = SERVICE_DAY_END + 3 * 60 * 60;
 
 pub type StopIdx = u32;
 
-/// Trips sharing one of these share a pattern, before FIFO splitting.
+/// Trips with the same key are in the same pattern, before FIFO splitting.
 type PatternKey<'a> = (&'a str, Option<u8>, Vec<StopIdx>);
 
 #[derive(Clone, Debug)]
 pub struct Stop {
     pub id: String,
-    /// Its parent station's ID, or its own if it has none:
-    /// what outputs name it by.
+    /// The parent station's ID, or the stop's own ID if it has no parent.
+    /// Outputs identify the stop by this.
     pub station: String,
     pub name: String,
     /// `(latitude, longitude)`, if `stops.txt` has them.
     pub coords: Option<(f64, f64)>,
-    /// Its physical platform, once `split_platforms` knows it.
+    /// The stop's physical platform, set by `split_platforms` if known.
     pub platform: Option<String>,
 }
 
 #[derive(Debug, PartialEq)]
 pub struct TripTimes {
     pub trip_id: String,
-    /// The service date the trip runs on, relative to the timetable's:
-    /// -1 or 1 for the previous or next date's, shifted by a day.
+    /// The trip's service date relative to the timetable's date:
+    /// -1 or 1 for a trip from the previous or next date, with its times shifted by a day.
     pub day: i8,
     /// `(arrival, departure)` at each of the pattern's stops.
     pub times: Vec<(Secs, Secs)>,
 }
 
-/// Trips of one route and direction over the same stops,
-/// none overtaking another, sorted by departure.
+/// Trips of one route and direction over the same stops, sorted by departure,
+/// in which no trip overtakes another.
 #[derive(Debug)]
 pub struct Pattern {
     pub route_id: String,
@@ -67,69 +70,76 @@ pub struct Pattern {
 pub struct Timetable {
     pub date: Date,
     pub stops: Vec<Stop>,
-    /// The stops at each station, and each stop on its own, by ID.
+    /// Looks up stops by ID. A station ID gives all its stops,
+    /// and a stop ID gives that stop alone.
     pub places: HashMap<String, Vec<StopIdx>>,
     pub patterns: Vec<Pattern>,
     /// Minimum time between alighting and boarding at the same stop.
     pub min_change: Vec<Secs>,
     /// `(to, walk time)` from each stop to other stops.
     pub footpaths: Vec<Vec<(StopIdx, Secs)>>,
-    /// Footpaths out of the paid area through the gates and back in,
-    /// and how many times (`use_pathways`).
+    /// Footpaths that leave the paid area through the gates and come back in,
+    /// with how many times each does so (`use_pathways`).
     pub exits: HashMap<(StopIdx, StopIdx), u8>,
-    /// Footpaths open only part of the day, `(open, close)`, by when the walk starts
-    /// (`use_passages`).
+    /// Footpaths open only part of the day, with their `(open, close)` times.
+    /// A walk must start between them (`use_passages`).
     pub footpath_hours: HashMap<(StopIdx, StopIdx), (Secs, Secs)>,
-    /// Whether each stop has a footpath of `footpath_hours`, to look it up only then;
-    /// stops past its end have none.
+    /// Whether each stop has a footpath in `footpath_hours`,
+    /// so the map is only consulted for those stops.
+    /// Stops past the end of this list have none.
     pub has_hours: Vec<bool>,
-    /// Footpaths only for changing trains, not walked from an origin before the first:
+    /// Footpaths used only to change trains, never walked from an origin
+    /// before the first train:
     /// a rider entering at one station doesn't walk out to another to start
     /// (`use_street_transfers`).
     pub changes_only: HashSet<(StopIdx, StopIdx)>,
     pub report: Report,
 }
 
-/// What building the timetable found, worth a look before trusting it.
+/// What was found while building the timetable.
+/// Check it before trusting the timetable.
 #[derive(Debug, Default)]
 pub struct Report {
     pub services: Vec<String>,
-    /// The date's trips running in its service day.
+    /// The date's own trips that run during its service day.
     pub trips: usize,
-    /// The previous date's trips still running at `SERVICE_DAY_START`.
+    /// Trips from the previous date still running at `SERVICE_DAY_START`.
     pub overnight_trips: usize,
-    /// The previous date is outside the feed, so its overnight trips are missing.
+    /// Set if the previous date is outside the feed, so its overnight trips are missing.
     pub previous_date_missing: bool,
-    /// The next date's trips starting before `DEPARTURES_UNTIL`.
+    /// Trips from the next date that start before `DEPARTURES_UNTIL`.
     pub next_date_trips: usize,
-    /// The next date is outside the feed, so its early trips are missing.
+    /// Set if the next date is outside the feed, so its early trips are missing.
     pub next_date_missing: bool,
-    /// Patterns split because a trip overtook another.
+    /// Number of extra patterns created because one trip overtook another.
     pub fifo_splits: usize,
-    /// Trips with exactly the same times as another on the same pattern.
+    /// Trips with exactly the same times as another trip on the same pattern.
     pub duplicate_trips: Vec<String>,
-    /// The most common same-stop `min_transfer_time`,
-    /// for same-stop changes `transfers.txt` gives no time for.
+    /// The most common same-stop `min_transfer_time`.
+    /// It's used for same-stop changes that `transfers.txt` gives no time for.
     pub default_change: Secs,
-    /// The most common `min_transfer_time` between different stops,
-    /// for footpaths `transfers.txt` gives no time for.
+    /// The most common `min_transfer_time` between different stops.
+    /// It's used for footpaths that `transfers.txt` gives no time for.
     pub default_footpath: Secs,
-    /// Served stops with no same-stop transfer row, so on `default_change`.
+    /// Served stops with no same-stop transfer row, which use `default_change`.
     pub default_change_stops: usize,
     pub transfer_types: BTreeMap<u8, usize>,
-    /// Transfer rows with no `min_transfer_time`, so on `default_change` or `default_footpath`.
+    /// Transfer rows with no `min_transfer_time`,
+    /// which use `default_change` or `default_footpath`.
     pub transfers_without_time: usize,
     /// Footpaths `a -> b` with no `b -> a`.
     pub asymmetric_footpaths: Vec<(String, String)>,
-    /// `a -> c` missing although `a -> b -> c` exists:
-    /// RAPTOR relaxes footpaths once a round, so assumes closure.
+    /// Cases where `a -> b -> c` exists but `a -> c` is missing.
+    /// RAPTOR relaxes footpaths only once per round,
+    /// so it assumes footpaths are transitively closed.
     pub unclosed_footpaths: Vec<(String, String, String)>,
 }
 
 impl Timetable {
-    /// Whether routing on `self` and `other` finds the same journeys:
-    /// the same stops, patterns, trip times, and transfers,
-    /// whatever their dates, trip IDs, or which date each trip is filed under.
+    /// Whether routing on `self` and on `other` would find the same journeys.
+    /// That requires the same stops, patterns, trip times, and transfers.
+    /// The timetables' dates, trip IDs, and which date each trip is filed under
+    /// don't matter.
     pub fn routes_like(&self, other: &Self) -> bool {
         let same_pattern = |a: &Pattern, b: &Pattern| {
             (&a.route_id, a.direction_id, &a.stops) == (&b.route_id, b.direction_id, &b.stops)
@@ -162,23 +172,23 @@ impl Timetable {
             .map(|i| i as StopIdx)
     }
 
-    /// The stops at the station `id`, or the stop `id` alone.
+    /// All the stops at station `id`, or just stop `id` if `id` is a stop.
     pub fn stops_at(&self, id: &str) -> &[StopIdx] {
         self.places.get(id).map_or(&[], Vec::as_slice)
     }
 
-    /// How long the footpath from `from` to `to` takes, if there is one.
+    /// The walking time of the footpath from `from` to `to`, if there is one.
     pub fn footpath(&self, from: StopIdx, to: StopIdx) -> Option<Secs> {
         let mut paths = self.footpaths[from as usize].iter();
         paths.find(|&&(s, _)| s == to).map(|&(_, walk)| walk)
     }
 
-    /// Whether `a` and `b` are at one station.
+    /// Whether `a` and `b` are at the same station.
     pub fn same_station(&self, a: StopIdx, b: StopIdx) -> bool {
         self.stops[a as usize].station == self.stops[b as usize].station
     }
 
-    /// Whether `a` and `b` are one GTFS stop, split by platform.
+    /// Whether `a` and `b` are the same GTFS stop, possibly split by platform.
     pub fn same_stop(&self, a: StopIdx, b: StopIdx) -> bool {
         self.stops[a as usize].id == self.stops[b as usize].id
     }
@@ -186,9 +196,9 @@ impl Timetable {
     pub fn build(feed: &Feed, date: Date) -> Result<Self> {
         let mut report = Report::default();
 
-        // Every stop, platform, or station no other stop is in,
-        // under its own ID and its station's;
-        // not entrances, pathway nodes, or boarding areas (2 to 4).
+        // Take every stop or platform, and every station that no other stop belongs to,
+        // and index each under its own ID and its station's.
+        // Skip entrances, pathway nodes, and boarding areas (`location_type` 2 to 4).
         let parents: HashSet<&str> = feed.stops.iter().filter_map(parent_of).collect();
         let mut stops = Vec::new();
         let mut places: HashMap<String, Vec<StopIdx>> = HashMap::new();
@@ -264,10 +274,12 @@ impl Timetable {
             check_times(&trip.trip_id, &times)?;
 
             let key = (trip.route_id.as_str(), trip.direction_id, pattern_stops);
-            // A trip filed under the previous date, the date, or the next,
-            // shifted onto the date's clock, if it runs in the service day:
-            // the MTA files a trip starting after midnight under the next date's service,
-            // and one running past midnight as `24:xx` under its own.
+            // Check the trip as one of the previous date's, this date's, and the next date's.
+            // Shift its times onto this date's clock,
+            // and keep it if it runs during the service day.
+            // The MTA files a trip that starts after midnight under the next date's service.
+            // A trip that runs past midnight stays under its own date,
+            // with times like `24:xx`.
             for (day, runs, count) in [
                 (-1, runs_yesterday, &mut report.overnight_trips),
                 (0, runs_today, &mut report.trips),
@@ -287,7 +299,7 @@ impl Timetable {
             }
         }
 
-        // Sorted by key so pattern indices don't depend on hash order.
+        // Sort by key so that pattern indices don't depend on hash order.
         let mut groups: Vec<_> = groups.into_iter().collect();
         groups.sort_by(|a, b| a.0.cmp(&b.0));
         let mut patterns = Vec::new();
@@ -305,8 +317,9 @@ impl Timetable {
             }
         }
 
-        // 3: transfers between these stops aren't possible.
-        // A row is between stations or stops, or within a station when from and to are one.
+        // `transfer_type` 3 means transfers between these stops aren't possible.
+        // A row's ends are stations or stops.
+        // If `from` and `to` are the same, it's a transfer within that station or stop.
         let place = |id: &str| {
             places
                 .get(id)
@@ -374,8 +387,8 @@ impl Timetable {
             .map(|c| c.unwrap_or(report.default_change))
             .collect();
 
-        // Changing to another of a station's stops takes as long as changing at one,
-        // as when the station was one stop.
+        // Changing to another stop in the same station takes as long as
+        // changing at a single stop, as if the station were one stop.
         for i in 0..stops.len() {
             for &b in &places[&stops[i].station] {
                 if b as usize != i {
@@ -416,10 +429,13 @@ impl Timetable {
     }
 }
 
-/// Across between two stops, to another of a station's or a complex's platforms,
-/// up and down as many flights as it's `levels_up` above, or below if negative,
-/// or, on the same level or unknown, up a flight and back down,
-/// after `along` seconds along the first platform to the stairs.
+/// The time to walk between two stops
+/// on different platforms of a station or complex.
+/// It includes `along` seconds along the first platform to the stairs,
+/// the walk across between the two stops, and the climb.
+/// The climb is `levels_up` flights up, or that many down if negative.
+/// If the platforms are on the same level or the levels are unknown,
+/// the climb is one flight up and one back down.
 fn up_and_over(
     speeds: &Speeds,
     a: Option<(f64, f64)>,
@@ -439,16 +455,18 @@ fn up_and_over(
 }
 
 impl Timetable {
-    /// Splits each stop whose trains stop at more than one of `platforms`
-    /// into a stop for each, as Penn's uptown 1 and 2 at night, and 2 and 3 by day,
-    /// and gives each stop its platform.
-    /// A copy has its stop's ID, station, footpaths, and same-stop time,
-    /// and walking between them takes that same-stop time, as within a station.
-    /// A train whose platform there is unknown stays at the stop.
+    /// Gives each stop its platform,
+    /// and splits any stop whose trains stop at more than one of `platforms`
+    /// into one stop per platform.
+    /// An example is Penn's uptown stop, used by the 1 and 2 at night,
+    /// and by the 2 and 3 during the day.
+    /// Each copy has the original stop's ID, station, footpaths, and same-stop time.
+    /// Walking between the copies takes that same-stop time, as within a station.
+    /// A train whose platform at a stop is unknown stays on the original stop.
     pub fn split_platforms(&mut self, platforms: &Platforms) {
         let station = |stops: &[Stop], s: StopIdx| stops[s as usize].station.clone();
         let mut copies: HashMap<(StopIdx, String), StopIdx> = HashMap::new();
-        // Each copy's original.
+        // Each copy paired with its original.
         let mut originals: Vec<(StopIdx, StopIdx)> = Vec::new();
         for p in &mut self.patterns {
             let n = p.stops.len();
@@ -499,7 +517,7 @@ impl Timetable {
                 }
             }
         }
-        // Between a stop and its copies, and its copies one another.
+        // Add footpaths between a stop and its copies, and between the copies.
         for &(c, s) in &originals {
             let change = self.min_change[s as usize];
             for &(d, _) in originals.iter().filter(|&&(d, t)| t == s && d != c) {
@@ -510,20 +528,24 @@ impl Timetable {
         }
     }
 
-    /// Transfers by OSM's platforms instead of `transfers.txt`'s at its word:
-    /// changing trains on one platform is free, at one stop or across an island,
-    /// changing to another of the station's platforms goes up a flight, across,
-    /// and down (`up_and_over`), or up or down the levels between them by OSM's `level`s,
-    /// and every pair of a complex's stops without a `transfers.txt` footpath gets one
-    /// the same way, across between them and up or down the levels between their platforms,
-    /// or up a flight and down where those are on one level or unknown.
-    /// Between `platforms` stacked one right over another,
-    /// any change is a flight of stairs a level instead, up or down,
-    /// within a station or a complex.
-    /// A stop's platform is from `split_platforms`;
-    /// two stops whose platforms aren't both known are up and over.
-    /// As no walk says where the stairs are, each of these but on one platform
-    /// starts with the average walk along the platform to them (`along`).
+    /// Sets transfer times from OSM's platforms instead of using `transfers.txt` as written.
+    /// Changing trains on one platform is free,
+    /// whether at one stop or across an island.
+    /// Changing to another of the station's platforms goes up a flight, across,
+    /// and down (`up_and_over`),
+    /// or up or down the levels between them according to OSM's `level`s.
+    /// Every pair of stops in a complex without a `transfers.txt` footpath
+    /// gets one computed the same way: across between the stops,
+    /// and up or down the levels between their platforms,
+    /// or up a flight and down if the levels are the same or unknown.
+    /// Where `platforms` are stacked directly over one another,
+    /// a change between them, within a station or a complex,
+    /// is instead one flight of stairs per level, up or down.
+    /// Each stop's platform comes from `split_platforms`.
+    /// If two stops' platforms aren't both known, the walk is up and over.
+    /// Nothing says where the stairs are,
+    /// so every one of these walks, except on a single platform,
+    /// starts with the average walk along the platform to the stairs (`along`).
     pub fn use_osm_transfers<'a>(
         &mut self,
         complexes: impl Iterator<Item = &'a [StopIdx]>,
@@ -592,12 +614,15 @@ impl Timetable {
 }
 
 impl Timetable {
-    /// `pathways.txt`'s walks instead of `transfers.txt`'s times between the stops they join,
-    /// and changing trains at a stop a pathway reaches is free, on one platform.
-    /// Two of a station's `covered` stops with no walk between them have no footpath,
-    /// not the station's same-stop time: pathways say there's no way, or none short enough.
-    /// Stops pathways don't reach keep their footpaths from before,
-    /// as do one GTFS stop's copies split by platform, which pathways can't tell apart.
+    /// Uses the walks from `pathways.txt` instead of `transfers.txt`'s times
+    /// between the stops they connect.
+    /// Changing trains at a stop that a pathway reaches is free, as on one platform.
+    /// Two `covered` stops in a station with no walk between them get no footpath,
+    /// not even the station's same-stop time,
+    /// because pathways say there's no way between them, or none short enough.
+    /// Stops that pathways don't reach keep their earlier footpaths.
+    /// So do the copies of one GTFS stop split by platform,
+    /// which pathways can't tell apart.
     pub fn use_pathways(&mut self, walks: &[Walk], covered: &[StopIdx]) {
         let is_covered = |s: StopIdx| covered.binary_search(&s).is_ok();
         for &a in covered {
@@ -622,7 +647,8 @@ impl Timetable {
     }
 }
 
-/// A footpath to `to` taking `time`, or the longer of it and the one there is.
+/// Adds a footpath to `to` taking `time`.
+/// If there already is one, it keeps the longer of the two times.
 fn add_footpath(paths: &mut Vec<(StopIdx, Secs)>, to: StopIdx, time: Secs) {
     match paths.iter_mut().find(|(s, _)| *s == to) {
         Some((_, t)) => *t = (*t).max(time),
@@ -630,7 +656,8 @@ fn add_footpath(paths: &mut Vec<(StopIdx, Secs)>, to: StopIdx, time: Secs) {
     }
 }
 
-/// The most common time, the shortest of any tied, or 0 if there are none.
+/// The most common time, taking the shortest if there's a tie,
+/// or 0 if there are no times.
 fn mode(times: impl Iterator<Item = Secs>) -> Secs {
     let mut counts: BTreeMap<Secs, usize> = BTreeMap::new();
     for time in times {
@@ -654,7 +681,8 @@ fn parent_of(stop: &crate::gtfs::Stop) -> Option<&str> {
     stop.parent_station.as_deref().filter(|p| !p.is_empty())
 }
 
-/// Arrival at or before departure at each stop, and no time running backwards.
+/// Checks that each stop's arrival is no later than its departure,
+/// and that time never runs backwards between stops.
 fn check_times(trip_id: &str, times: &[(Secs, Secs)]) -> Result<()> {
     for (i, &(arr, dep)) in times.iter().enumerate() {
         if arr > dep {
@@ -667,8 +695,8 @@ fn check_times(trip_id: &str, times: &[(Secs, Secs)]) -> Result<()> {
     Ok(())
 }
 
-/// Splits trips sorted by time into groups in which none overtakes another,
-/// on arrival or departure at any stop, as RAPTOR's trip scan needs.
+/// Splits trips, sorted by time, into groups in which no trip overtakes another,
+/// in either arrival or departure at any stop, as RAPTOR's trip scan requires.
 /// Each trip goes into the first group whose last trip it doesn't overtake.
 fn split_fifo(trips: Vec<TripTimes>, duplicates: &mut Vec<String>) -> Vec<Vec<TripTimes>> {
     let mut groups: Vec<Vec<TripTimes>> = Vec::new();
@@ -701,7 +729,7 @@ mod tests {
 
     use super::*;
 
-    /// Two parents `A` and `B` with N/S children, and `C` with none.
+    /// Two parent stations, `A` and `B`, with N/S child stops, and `C` with none.
     const STOPS: &str = "stop_id,stop_name,location_type,parent_station\n\
         A,Alpha,1,\nAN,Alpha,,A\nAS,Alpha,,A\n\
         B,Beta,1,\nBN,Beta,,B\nBS,Beta,,B\n\
@@ -756,26 +784,28 @@ mod tests {
         let transfers = "from_stop_id,to_stop_id,transfer_type,min_transfer_time\n\
             A,A,2,90\nA,B,2,120\nB,A,2,120\n";
         let mut tt = build(TRIPS, STOP_TIMES, transfers, wednesday());
-        // A station's same-stop time is each of its stops',
-        // and the walk between them, as when it was one stop.
+        // A station's same-stop time applies to each of its stops,
+        // and to the walk between them, as if the station were one stop.
         assert_eq!(tt.min_change[..2], [90, 90]);
         assert_eq!(tt.footpaths[0], [(2, 120), (3, 120), (1, 90)]);
         assert_eq!(tt.footpaths[2], [(0, 120), (1, 120), (3, 90)]);
         assert!(tt.report.unclosed_footpaths.is_empty());
-        // OSM transfers make changing at one stop free,
-        // and to the other direction's, on a platform not known to be the same, up and over.
+        // With OSM transfers, changing at one stop is free.
+        // Changing to the other direction's stop, on a platform not known to be the same,
+        // is up and over.
         tt.use_osm_transfers(
             std::iter::empty(),
             &Platforms::default(),
             &PlatformWalks::default(),
             &Speeds::default(),
         );
-        // Up a flight and down another, 6.6 m each along the slope, at 1.1 and 1.6 mph.
+        // Up a flight and down another, each 6.6 m along the slope, at 1.1 and 1.6 mph.
         assert_eq!(tt.footpaths[0], [(2, 120), (3, 120), (1, 23)]);
     }
 
-    /// Beta, where uptown 1s stop at the local platform, uptown 2s at the island,
-    /// and downtown 1s at the island's other side, split by platform.
+    /// A timetable split by platform, in which, at Beta,
+    /// uptown 1s stop at the local platform, uptown 2s at the island,
+    /// and downtown 1s at the island's other side.
     fn beta_split(platforms: &Platforms) -> Timetable {
         let trips = "route_id,trip_id,service_id,direction_id\n\
             1,up1,Weekday,0\n2,up2,Weekday,0\n1,down1,Weekday,1\n";
@@ -812,8 +842,8 @@ mod tests {
         let platforms = beta_platforms();
         let mut tt = beta_split(&platforms);
 
-        // The uptown 2s' stop is a copy of Beta's uptown stop,
-        // reached from it as from another of the station's stops.
+        // The uptown 2s' stop is a copy of Beta's uptown stop.
+        // Walking between the two is like walking between any two of the station's stops.
         assert_eq!(tt.stops.len(), 6);
         assert_eq!(tt.stops[5].id, "BN");
         assert_eq!(tt.stops_at("BN"), [2, 5]);
@@ -831,7 +861,7 @@ mod tests {
             &PlatformWalks::default(),
             &Speeds::default(),
         );
-        // Across the island is free, whichever direction; up and over isn't.
+        // Walking across the island is free in either direction. Up and over isn't.
         assert_eq!((walk(&tt, 5, 3), walk(&tt, 3, 5)), (0, 0));
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 2, 3)), (23, 23));
         assert_eq!(tt.min_change[2], 0);
@@ -848,7 +878,7 @@ mod tests {
             &Speeds::default(),
         );
         // Pathways reach Beta's uptown and downtown stops, and the uptown 2s' copy,
-        // but can't tell the copy from the uptown stop it was split from.
+        // but can't tell the copy apart from the uptown stop it was split from.
         let walk_of = |from, to, secs| Walk {
             from,
             to,
@@ -863,13 +893,13 @@ mod tests {
         );
         // From the island to the local platform, by OSM.
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (23, 23));
-        // No pathway from downtown to the copy: none at all.
+        // There's no pathway from downtown to the copy, so there's no footpath at all.
         assert!(!tt.footpaths[3].iter().any(|p| p.0 == 5));
     }
 
     #[test]
     fn platforms_levels_apart_climb_between() {
-        // Beta's local platform two levels below its island, not right under it.
+        // Beta's local platform is two levels below its island, but not directly under it.
         let platforms = beta_platforms().with_levels(&[("island", -1.0), ("local", -3.0)]);
         let mut tt = beta_split(&platforms);
         tt.use_osm_transfers(
@@ -885,7 +915,7 @@ mod tests {
 
     #[test]
     fn stacked_platforms_are_a_flight_a_level_apart() {
-        // Beta's local platform right over its island, two levels up, as at W 4 St.
+        // Beta's local platform is directly over its island, two levels up, as at W 4 St.
         let platforms = beta_platforms().with_stacked(&[("island", "local", 2)]);
         let mut tt = beta_split(&platforms);
         tt.use_osm_transfers(
@@ -908,12 +938,13 @@ mod tests {
         let platforms = beta_platforms();
         let mut tt = beta_split(&platforms);
         tt.use_osm_transfers(std::iter::empty(), &platforms, &along, &Speeds::default());
-        // Along the platform riders leave, then up and over, 23s.
+        // First along the platform that riders are leaving, then up and over, 23s.
         assert_eq!((walk(&tt, 2, 5), walk(&tt, 5, 2)), (45, 53));
         // Across the island is still free.
         assert_eq!((walk(&tt, 5, 3), walk(&tt, 3, 5)), (0, 0));
 
-        // The local platform right over the island: then two flights down, 18s, or up, 27s.
+        // With the local platform directly over the island,
+        // the climb is two flights down, 18s, or up, 27s.
         let platforms = beta_platforms().with_stacked(&[("island", "local", 2)]);
         let mut tt = beta_split(&platforms);
         tt.use_osm_transfers(std::iter::empty(), &platforms, &along, &Speeds::default());
@@ -951,8 +982,8 @@ mod tests {
             dawn,AN,27:50:00,27:50:00,1\ndawn,BN,28:10:00,28:10:00,2\n";
         let tt = build(trips, stop_times, TRANSFERS, wednesday());
         // Tuesday's `owl` ends before Wednesday's service day starts at 04:00,
-        // but its `dawn` runs into it, shifted back a day;
-        // Wednesday's own run past midnight.
+        // but Tuesday's `dawn` runs into it, shifted back a day.
+        // Wednesday's own trips run past midnight.
         let got: Vec<_> = tt.patterns[0]
             .trips
             .iter()
@@ -979,8 +1010,8 @@ mod tests {
             dawn,AN,00:10:00,00:10:00,1\ndawn,BN,00:20:00,00:20:00,2\n\
             early,AN,08:00:00,08:00:00,1\nearly,BN,08:10:00,08:10:00,2\n";
         let tt = build(trips, stop_times, TRANSFERS, wednesday());
-        // Wednesday's `dawn` is in Tuesday's service day;
-        // Thursday's runs late in Wednesday's, shifted forward a day,
+        // Wednesday's `dawn` is in Tuesday's service day.
+        // Thursday's `dawn` runs late in Wednesday's service day, shifted forward a day,
         // but Thursday's `early` starts after `DEPARTURES_UNTIL`.
         let got: Vec<_> = tt.patterns[0]
             .trips
@@ -1020,8 +1051,9 @@ mod tests {
 
     #[test]
     fn lidar_walks_over_osm_transfers() {
-        // A and B on mapped platforms, C on one the maps don't cover; one station.
-        // D, a station of its own, on a mapped platform.
+        // A and B are on mapped platforms, and C is on one the maps don't cover,
+        // all in one station.
+        // D is a separate station, on a mapped platform.
         let stops = "stop_id,stop_name,stop_lat,stop_lon,parent_station\n\
             P,P,40.0,-74.0,\nA,A,40.0,-74.0,P\nB,B,40.0,-73.99859,P\nC,C,40.002156,-74.0,P\n\
             D,D,40.0,-73.9986,\n";
@@ -1089,18 +1121,19 @@ mod tests {
                 .find(|p| p.0 as usize == y)
                 .map(|p| p.1)
         };
-        // The mapped direction is LiDAR's; the other, and the uncovered pair, stay up and over.
+        // The mapped direction uses the LiDAR walk.
+        // The other direction, and the uncovered pair, stay up and over.
         assert_eq!(walk(a, b), Some(20 + 10 + 10));
         // Up and down a flight, 23s, and across 120 m and 240 m at 3 mph, 89s and 179s.
         assert_eq!(walk(b, a), Some(112));
         assert_eq!(walk(a, c), Some(202));
-        // No walk is added where there was none: it may not be a free transfer.
+        // No walk is added where there wasn't one, since it may not be a free transfer.
         assert_eq!(walk(b, d), None);
     }
 
     #[test]
     fn osm_transfers() {
-        // A and B 120m apart, C 240m north of A; one complex of all three.
+        // A and B are 120m apart, and C is 240m north of A. All three are one complex.
         let stops = "stop_id,stop_name,stop_lat,stop_lon\n\
             A,A,40.0,-74.0\nB,B,40.0,-73.99859\nC,C,40.002156,-74.0\n";
         let files = HashMap::from([
@@ -1129,8 +1162,9 @@ mod tests {
 
         assert_eq!(tt.min_change, [0, 0, 0]);
         let walk = |a: usize, b: StopIdx| tt.footpaths[a].iter().find(|p| p.0 == b).unwrap().1;
-        // `transfers.txt`'s stays; the rest are the distance at 3 mph,
-        // up a flight and down, 23s, as their levels are unknown.
+        // The time from `transfers.txt` stays.
+        // The rest are the distance at 3 mph,
+        // plus 23s up a flight and down, since their levels are unknown.
         assert_eq!(walk(0, 1), 300);
         assert_eq!(walk(1, 0), 23 + 89);
         assert_eq!(walk(0, 2), 23 + 179);
@@ -1139,7 +1173,8 @@ mod tests {
 
     #[test]
     fn osm_transfers_between_stations_climb_levels() {
-        // A a level over B, 120m away, and C 240m away on a level unknown; one complex.
+        // A is one level above B and 120m away from it.
+        // C is 240m away, on an unknown level. All three are one complex.
         let stops = "stop_id,stop_name,stop_lat,stop_lon\n\
             A,A,40.0,-74.0\nB,B,40.0,-73.99859\nC,C,40.002156,-74.0\n";
         let files = HashMap::from([
@@ -1168,7 +1203,7 @@ mod tests {
         let walk = |a: usize, b: StopIdx| tt.footpaths[a].iter().find(|p| p.0 == b).unwrap().1;
         // Down a flight from A to B, 9s, and up one back, 13s, across 90s.
         assert_eq!((walk(0, 1), walk(1, 0)), (9 + 90, 13 + 90));
-        // C's level is unknown: up a flight and down.
+        // C's level is unknown, so it's up a flight and down.
         assert_eq!((walk(0, 2), walk(2, 0)), (23 + 179, 23 + 179));
     }
 
@@ -1212,7 +1247,7 @@ mod tests {
     #[test]
     fn transfers_at_their_word() {
         let tt = build(TRIPS, STOP_TIMES, TRANSFERS, wednesday());
-        // `B` and `C` have no same-stop row, so get `A`'s, the only one.
+        // `B` and `C` have no same-stop row, so they get the time from `A`'s, the only one.
         assert_eq!(tt.min_change, [0; 5]);
         // `BN` is served and has no same-stop row.
         assert_eq!(tt.report.default_change_stops, 1);

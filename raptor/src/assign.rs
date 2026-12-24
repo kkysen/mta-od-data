@@ -1,12 +1,13 @@
-//! Splits each OD row's riders across its Pareto-optimal journeys.
+//! Splits each OD row's riders across the Pareto-optimal journeys between its origin and destination.
 //!
 //! Phase 6 of `raptor_design.md`.
-//! Riders enter uniformly over their row's hour.
-//! A rider entering at `t` chooses among the Pareto set over (arrival, rides)
-//! of journeys departing at or after `t`, by logit over generalized cost.
-//! That set only changes at a departure,
-//! and every journey's cost depends on `t` the same way (waiting longer at the origin),
-//! so the shares are constant between consecutive departures.
+//! Riders enter at an even rate over their OD row's hour.
+//! A rider entering at `t` chooses among the journeys departing at or after `t`
+//! that are Pareto-optimal over (arrival, rides),
+//! using a logit model over each journey's generalized cost.
+//! That set of journeys only changes when a departure passes,
+//! and `t` affects every journey's cost in the same way (through the wait at the origin),
+//! so each journey's share is constant between consecutive departures.
 
 use std::ops::{Index, Range};
 use std::path::Path;
@@ -43,19 +44,20 @@ pub struct Config {
     pub logit_scale_per_min: f64,
     #[serde(default)]
     pub transfers: Transfers,
-    /// Most rides in a journey.
+    /// The most rides a journey may have.
     #[serde(default = "default_max_rides")]
     pub max_rides: usize,
-    /// Where pathways are, minutes added per walk out through the fare gates and back in,
-    /// on top of its walk: paying again, or the bother of it.
+    /// Minutes of penalty for each walk out through the fare gates and back in,
+    /// on top of the walking time, where `pathways.txt` shows such walks.
+    /// It stands for paying again, or for the bother of doing it.
     #[serde(default = "default_fare_gate_penalty_min")]
     pub fare_gate_penalty_min: f64,
-    /// Walking speeds inside stations,
-    /// which also time OSM transfers' and passages' flights of stairs.
+    /// Walking speeds inside stations.
+    /// They also set the time to climb the flights of stairs in OSM transfers and passages.
     #[serde(default)]
     pub speeds: Speeds,
-    /// Where on the train riders changing trains are,
-    /// so how far they walk along the platform.
+    /// Where on the train riders are when they change trains,
+    /// which determines how far they walk along the platform.
     #[serde(default)]
     pub cars: Cars,
 }
@@ -64,22 +66,22 @@ fn default_fare_gate_penalty_min() -> f64 {
     DEFAULT_FARE_GATE_PENALTY_MIN
 }
 
-/// A placeholder, as `logit_scale_per_min`: no source gives one.
+/// A placeholder, like `logit_scale_per_min`: no source gives a value.
 pub const DEFAULT_FARE_GATE_PENALTY_MIN: f64 = 10.0;
 
 fn default_max_rides() -> usize {
     DEFAULT_MAX_RIDES
 }
 
-/// Where transfer times come from, where `pathways.txt` doesn't have them
-/// (`Timetable::use_pathways`, whenever a feed has it).
+/// Where transfer times come from, for the transfers that `pathways.txt` doesn't cover
+/// (`Timetable::use_pathways` applies it whenever a feed has it).
 #[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum Transfers {
-    /// `transfers.txt` at its word (`Timetable::build`).
+    /// The times in `transfers.txt`, taken as given (`Timetable::build`).
     #[default]
     Gtfs,
-    /// OSM's platforms (`Timetable::use_osm_transfers`).
+    /// Times from OSM's platforms (`Timetable::use_osm_transfers`).
     Osm,
 }
 
@@ -93,46 +95,46 @@ impl Config {
     }
 }
 
-/// One path an OD row's riders take, over every departure in the hour.
+/// One path taken by an OD row's riders, combined over every departure in the hour.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PathRow {
     pub hour: u8,
     pub origin: ComplexId,
     pub destination: ComplexId,
-    /// Rides as `<route> <board stop>><each stop passed>><alight stop>`
-    /// and walks as `walk <from>><to>`,
+    /// The path's rides, written as `<route> <board stop>><each stop passed>><alight stop>`,
+    /// and its walks, written as `walk <from>><to>`,
     /// joined by ` | `, with GTFS stop IDs.
-    /// Every stop a ride passes is there,
-    /// so riders on a stretch of track can be found
+    /// Every stop a ride passes is listed,
+    /// so the riders on a stretch of track can be found,
     /// whatever their origin and destination.
-    /// Its text is in the routing's `PathTexts`,
-    /// shared by every date routed with it.
+    /// The text itself is in the routing's `PathTexts`,
+    /// which every date routed together shares.
     pub path: PathId,
     pub rides: u8,
-    /// Rounded as the path Parquet stores it.
+    /// Rounded the same way the path Parquet stores it.
     pub riders: Riders,
-    /// Averages over the row's riders on this path, in whole seconds,
-    /// as the path Parquet stores them.
+    /// The wait, time on trains, and walking time, each averaged over the row's riders on this path,
+    /// in whole seconds, as the path Parquet stores them.
     pub wait: u32,
     pub in_vehicle: u32,
     pub walk: u32,
 }
 
 impl PathRow {
-    /// Seconds from entering the origin to leaving the train at the destination.
+    /// Seconds from entering the origin station to leaving the train at the destination.
     pub fn total(&self) -> u32 {
         self.wait + self.in_vehicle + self.walk
     }
 }
 
-/// Riders not assigned, by why.
+/// Riders not assigned to any journey, by reason.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Unassigned {
-    /// The origin or destination complex has no served stop.
+    /// The origin or destination complex has no stop that trains serve.
     pub no_stops: f64,
-    /// No journey within `Config::max_rides` rides departs that day.
+    /// No journey of at most `Config::max_rides` rides departs that day.
     pub unreachable: f64,
-    /// Entering after the day's last journey departs.
+    /// The riders entered after the day's last journey had departed.
     pub no_departure: f64,
 }
 
@@ -148,10 +150,10 @@ impl Unassigned {
     }
 }
 
-/// Every origin's paths on one of its timetable's dates.
+/// The paths of every origin on one of the timetable's dates.
 #[derive(Debug, Default)]
 pub struct DayPaths {
-    /// Each origin's, in order, each by (destination, path, hour).
+    /// One list of rows per origin, in origin order, each sorted by (destination, path, hour).
     pub by_origin: Vec<Vec<PathRow>>,
     pub unassigned: Unassigned,
 }
@@ -170,7 +172,7 @@ impl DayPaths {
     }
 }
 
-/// `assign_days` for one date's `rows`, its loads dropped.
+/// `assign_days` for a single date's `rows`, discarding the train and platform loads.
 pub fn assign(
     tt: &Timetable,
     complexes: &Complexes,
@@ -183,15 +185,16 @@ pub fn assign(
     (day.by_origin.concat(), texts, day.unassigned)
 }
 
-/// Routes each OD pair of `days`' rows on `tt`, the timetable of all those dates,
-/// and splits each row's riders over their journeys by `config`'s weights.
-/// Each ride's riders are added to its train's boardings and alightings
-/// in their date's `loads`, and to those waiting for it.
+/// Routes each OD pair in `days`' rows on `tt`, the one timetable for all those dates,
+/// and splits each row's riders over their journeys using the weights in `config`.
+/// The riders on each ride are added to the boardings and alightings of its train,
+/// and to the riders waiting for it, in that date's `loads`.
 ///
-/// An origin is routed and its rows split at once, on one thread,
-/// so nothing it found outlives it but its rows and the texts of their paths:
-/// keeping every origin's journeys until all were routed took over 4 GB,
-/// most of it for hours or destinations no rider goes in or to.
+/// Each origin is routed and its rows are split in one go, on one thread.
+/// Nothing the routing found for an origin is kept afterwards,
+/// only its output rows and the texts of their paths.
+/// Keeping every origin's journeys until all origins were routed took over 4 GB,
+/// mostly for hours when no rider enters and destinations no rider goes to.
 pub fn assign_days(
     tt: &Timetable,
     complexes: &Complexes,
@@ -228,8 +231,8 @@ pub fn assign_days(
         config,
         loads,
     };
-    // Those not in use, so there are only as many as threads, not origins:
-    // its labels alone are most of a megabyte.
+    // Workers that aren't in use, so that there are only as many as there are threads,
+    // not one per origin: a worker's labels alone are most of a megabyte.
     let workers: Mutex<Vec<Worker>> = Mutex::default();
     let by_origin: Vec<OriginPaths> = origins
         .par_iter()
@@ -253,7 +256,7 @@ pub fn assign_days(
     let mut result: Vec<DayPaths> = days.iter().map(|_| DayPaths::default()).collect();
     let mut texts = PathTexts::default();
     for origin in by_origin {
-        // No two origins share a path: each starts at its own origin's stops.
+        // No two origins share a path, since each path starts at one of its own origin's stops.
         let offset = texts.push(origin.texts);
         for (day, (mut rows, unassigned)) in result.iter_mut().zip(origin.days) {
             for row in &mut rows {
@@ -266,42 +269,42 @@ pub fn assign_days(
     (result, texts)
 }
 
-/// `rows`' from `origin`, `rows` being sorted by it.
+/// The rows of `rows` from `origin`. `rows` must be sorted by origin.
 fn of_origin(rows: &[OdRow], origin: ComplexId) -> &[OdRow] {
     let first = rows.partition_point(|r| r.origin < origin);
     let end = rows.partition_point(|r| r.origin <= origin);
     &rows[first..end]
 }
 
-/// Riders boarding and alighting each train at each of its stops, over a date's rows,
-/// and waiting on each platform each minute, in billionths of a rider.
-/// Integers, added atomically from every origin's thread at once:
-/// integer sums are the same in any order, as floating-point ones aren't.
+/// The riders boarding and alighting each train at each of its stops, over a date's rows,
+/// and the riders waiting on each platform each minute, in billionths of a rider.
+/// The counts are integers, added atomically from every origin's thread at once,
+/// because integer sums come out the same in any order, and floating-point sums don't.
 pub struct TripLoads<'a> {
     tt: &'a Timetable,
-    /// Each pattern's first slot and stop count: a trip's stops are consecutive slots.
+    /// Each pattern's first slot and number of stops. A trip's stops are in consecutive slots.
     patterns: Vec<(usize, usize)>,
     on: Vec<AtomicU64>,
     off: Vec<AtomicU64>,
-    /// Each pattern's stops' boardings' slots in `waits`:
-    /// patterns boarding on the same route, way, and stop, to the same next stop, share one,
-    /// since a platform is told by a route's trains between two stops.
+    /// For each pattern, the slot in `waits` for boarding at each of its stops.
+    /// Patterns that board on the same route, direction, and stop, heading to the same next stop,
+    /// share one slot, since a platform is identified by a route's trains between two stops.
     board_slots: Vec<Vec<u32>>,
-    /// Each slot's first pattern and stop position boarding there.
+    /// The first pattern and stop position that board at each slot.
     boardings: Vec<(u32, u16)>,
     waits: Waits,
     histogram: Mutex<WaitHistogram>,
 }
 
-/// Riders waiting to board each slot's trains at the start of each minute,
-/// as differences, so a rider's whole wait is a few additions (`ramp`).
+/// The riders waiting to board each slot's trains at the start of each minute.
+/// They're stored as differences, so a rider's whole wait takes only a few additions (`ramp`).
 struct Waits {
     steps: Vec<AtomicI64>,
     slopes: Vec<AtomicI64>,
 }
 
-/// The minutes a platform's waits are counted over: the service day's clock,
-/// through the last departure a journey can take.
+/// The number of minutes a platform's waits are counted over,
+/// on the service day's clock, extending past the last departure a journey can take.
 pub const WAIT_MINUTES: usize = (DEPARTURES_UNTIL / 60) as usize + 4 * 60;
 
 fn minute(t: Secs) -> usize {
@@ -327,7 +330,7 @@ impl Waits {
         platform * WAIT_MINUTES + minute(t)
     }
 
-    /// `nano` riders on `platform` from `from` until `until`.
+    /// Adds `nano` riders waiting on `platform` from `from` until `until`.
     fn wait(&self, platform: usize, from: Secs, until: Secs, nano: i64) {
         if from >= until {
             return;
@@ -336,7 +339,7 @@ impl Waits {
         self.steps[Self::slot(platform, until)].fetch_sub(nano, Ordering::Relaxed);
     }
 
-    /// Adds each minute's `steps` and `slopes` to `platform`'s.
+    /// Adds one set of per-minute `steps` and `slopes` to those of `platform`.
     fn add(&self, platform: usize, steps: &[i64], slopes: &[i64]) {
         let first = platform * WAIT_MINUTES;
         for (all, counts) in [(&self.steps, steps), (&self.slopes, slopes)] {
@@ -348,7 +351,7 @@ impl Waits {
         }
     }
 
-    /// Each minute's riders waiting on `platform`, in billionths.
+    /// The riders waiting on `platform` at each minute, in billionths.
     fn at(&self, platform: usize) -> impl Iterator<Item = i64> + '_ {
         let first = platform * WAIT_MINUTES;
         let (mut count, mut rise, mut ramped) = (0i64, 0i64, 0i64);
@@ -361,13 +364,14 @@ impl Waits {
     }
 }
 
-/// Which of a rider's waits a wait histogram counts.
+/// Which part of a rider's waiting a wait histogram counts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WaitKind {
-    /// From entering until leaving the train at the destination, less riding and walking:
-    /// the path Parquet's `wait_s`, the first platform's and every transfer's.
+    /// All of the rider's waiting: the time from entering until leaving the train at the destination,
+    /// minus the riding and walking.
+    /// This is the path Parquet's `wait_s`, covering the first platform and every transfer.
     Total,
-    /// From entering, less the walks to it, until the first train leaves.
+    /// The time from entering until the first train leaves, minus the walks before that train.
     FirstPlatform,
 }
 
@@ -382,46 +386,47 @@ impl WaitKind {
     }
 }
 
-/// Seconds of waiting a wait histogram tells apart;
-/// riders waiting longer are one open-ended bin, with their exact mean.
-/// The subway runs all night, so few journeys' waits are anywhere near this.
+/// The number of seconds of waiting that a wait histogram distinguishes.
+/// Riders who wait longer share one open-ended bin, which records their exact mean wait.
+/// The subway runs all night, so few journeys involve waits anywhere near this long.
 pub const WAIT_SECS: usize = 3 * 60 * 60;
 
-/// Width of a wait histogram's bins, in seconds:
-/// fine enough that a percentile read within one is off by a few seconds at most,
-/// in a report of whole seconds,
-/// and coarse enough for a date's bins to be ~50k rows.
+/// The width of a wait histogram's bins, in seconds.
+/// It's narrow enough that a percentile read from within a bin is off by a few seconds at most,
+/// in a report that shows whole seconds,
+/// and wide enough that a date's bins come to only ~50k rows.
 pub const WAIT_BIN: usize = 10;
 
 const _: () = assert!(WAIT_SECS.is_multiple_of(WAIT_BIN));
 
-/// The service day's hours, 4 to 27, indexed as themselves.
+/// The service day's hours, 4 to 27. Each hour is used as its own index.
 const WAIT_HOURS: usize = (SERVICE_DAY_END / HOUR) as usize;
 
-/// Riders entering each hour, by how long they wait, of each `WaitKind`,
-/// in billionths of a rider.
-/// A choice's riders over an interval enter evenly, so wait evenly over a range of seconds,
-/// and each second's riders are kept as differences, as `Waits`' minutes are,
-/// so a range is a few additions however long it is.
-/// Each thread adds to its own, merged at the end.
+/// For each hour of entry and each `WaitKind`, how long riders wait, in billionths of a rider.
+/// The riders who take one journey during an interval enter at an even rate,
+/// so their waits are spread evenly over a range of seconds.
+/// The riders at each second are stored as differences, like the minutes in `Waits`,
+/// so adding a range takes only a few additions, however long it is.
+/// Each thread fills its own histogram, and they're merged at the end.
 struct WaitHistogram {
-    /// `WAIT_SECS` seconds for each (kind, hour).
+    /// `WAIT_SECS` seconds of differences for each (kind, hour).
     steps: Vec<i64>,
-    /// Each (kind, hour)'s riders waiting `WAIT_SECS` or longer,
-    /// and twice their rider-seconds, both in billionths: the seconds can pass 2^63.
+    /// For each (kind, hour), the riders waiting `WAIT_SECS` or longer,
+    /// and twice their total rider-seconds, both in billionths.
+    /// The rider-seconds can exceed 2^63.
     over: Vec<(i64, i128)>,
 }
 
-/// A wait histogram's bin: riders entering in `hour`
-/// who wait from `start` seconds for `WAIT_BIN`,
-/// or from `WAIT_SECS` for as long as the longest wait.
+/// One bin of a wait histogram: riders entering in `hour`
+/// who wait at least `start` seconds but less than `start + WAIT_BIN`.
+/// The bin with `start` = `WAIT_SECS` holds every longer wait.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WaitBin {
     pub kind: WaitKind,
     pub hour: u8,
     pub start: u32,
     pub riders: f64,
-    /// Their mean wait, in seconds.
+    /// The mean wait of these riders, in seconds.
     pub mean: f64,
 }
 
@@ -450,7 +455,7 @@ impl WaitHistogram {
         kind as usize * WAIT_HOURS + hour
     }
 
-    /// `nano` riders entering in `hour`, waiting evenly from `from` seconds to `until`.
+    /// Adds `nano` riders entering in `hour`, with waits spread evenly from `from` to `until` seconds.
     fn spread(&mut self, kind: WaitKind, hour: u8, from: Secs, until: Secs, nano: i64) {
         assert!(
             0 <= from && from < until,
@@ -459,13 +464,13 @@ impl WaitHistogram {
         let seconds = i64::from(until - from);
         let each = nano / seconds;
         self.add(kind, hour, from, until, each);
-        // What `each`'s rounding left, a billionth a second from the first:
-        // fewer than `seconds` of them.
+        // Spread the remainder from rounding `each` down, one billionth per second, starting at `from`.
+        // The remainder is less than `seconds` billionths.
         let left = Secs::try_from(nano - each * seconds).expect("under `seconds`");
         self.add(kind, hour, from, from + left, 1);
     }
 
-    /// `each` riders waiting each second from `from` to `until`.
+    /// Adds `each` riders at every second of waiting from `from` to `until`.
     fn add(&mut self, kind: WaitKind, hour: u8, from: Secs, until: Secs, each: i64) {
         if each == 0 || from >= until {
             return;
@@ -480,7 +485,7 @@ impl WaitHistogram {
             }
         }
         if until > WAIT_SECS {
-            // Second `s`'s riders wait `s + 0.5` on average, so `2s + 1` in halves.
+            // Riders in second `s` wait `s + 0.5` on average, which is `2s + 1` half-seconds.
             let from = from.max(WAIT_SECS);
             let seconds = (until - from) as i128;
             self.over[row].0 += each * seconds as i64;
@@ -488,7 +493,7 @@ impl WaitHistogram {
         }
     }
 
-    /// Every bin with riders, by kind, hour, and start.
+    /// Every bin that has riders, ordered by kind, hour, and start.
     fn bins(&self) -> Vec<WaitBin> {
         let mut bins = Vec::new();
         for kind in WaitKind::ALL {
@@ -530,13 +535,14 @@ impl WaitHistogram {
     }
 }
 
-/// A footpath's duration, from `tt`'s footpaths as the router took it.
+/// The duration of a footpath in `tt`, the same value the router used.
 fn footpath(tt: &Timetable, from: StopIdx, to: StopIdx) -> Secs {
     tt.footpath(from, to).expect("a walk has its footpath")
 }
 
-/// Billionths of a rider: an OD row's share on a choice is often well under 1e-4,
-/// the riders' precision elsewhere, and rounding each to that would lose them.
+/// The number of billionths in a rider.
+/// An OD row's share for one journey is often well under 1e-4,
+/// the precision used for riders elsewhere, and rounding each share to that would lose them.
 pub const NANO: f64 = 1e9;
 
 impl<'a> TripLoads<'a> {
@@ -578,19 +584,19 @@ impl<'a> TripLoads<'a> {
         }
     }
 
-    /// Where `pattern`'s riders board at `pos`.
+    /// The slot for the platform where `pattern`'s riders board at `pos`.
     fn platform(&self, pattern: u16, pos: u16) -> usize {
         self.board_slots[usize::from(pattern)][usize::from(pos)] as usize
     }
 
-    /// Riders entering each hour, by how long they wait, of each `WaitKind`.
+    /// For each hour of entry and each `WaitKind`, how long riders wait.
     pub fn wait_histogram(&self) -> Vec<WaitBin> {
         let histogram = self.histogram.lock().expect("no thread panicked");
         histogram.bins()
     }
 
-    /// Riders waiting to board each minute, by where they board:
-    /// `(pattern, its stop position, minute, billionths)`, only minutes with any.
+    /// The riders waiting to board at each platform each minute, as
+    /// `(pattern, stop position in the pattern, minute, billionths)`, only for minutes with riders.
     pub fn waits(&self) -> impl Iterator<Item = (&Pattern, usize, usize, i64)> + '_ {
         self.boardings
             .iter()
@@ -618,7 +624,7 @@ impl<'a> TripLoads<'a> {
         self.off[off].fetch_add(nano, Ordering::Relaxed);
     }
 
-    /// Riders boarding and alighting `pattern`'s `trip` at `pos`, in billionths.
+    /// The riders boarding and alighting `pattern`'s `trip` at stop position `pos`, in billionths.
     pub fn at(&self, pattern: usize, trip: usize, pos: usize) -> (u64, u64) {
         let slot = self.slot(pattern, trip, pos);
         (
@@ -628,12 +634,12 @@ impl<'a> TripLoads<'a> {
     }
 }
 
-/// A path's index in its routing's `PathTexts`:
-/// a date has ~1.5M distinct paths, so `u32`, not `u16`.
+/// A path's index in its routing's `PathTexts`.
+/// A date has ~1.5M distinct paths, so this needs a `u32`, not a `u16`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct PathId(u32);
 
-/// One text after another, and where each ends.
+/// Several texts stored end to end in one string, with the position where each one ends.
 #[derive(Debug, Default)]
 struct Texts {
     text: String,
@@ -641,7 +647,7 @@ struct Texts {
 }
 
 impl Texts {
-    /// Ends the text written to `text` since the last.
+    /// Marks the end of the text appended to `text` since the previous end.
     fn end(&mut self) {
         let end = u32::try_from(self.text.len()).expect("under 4 GB of texts");
         self.ends.push(end);
@@ -653,7 +659,8 @@ impl Texts {
     }
 }
 
-/// Each path's text, by `PathId`: each origin's, after those of the origins before it.
+/// The text of every path, indexed by `PathId`.
+/// Each origin's texts follow those of the origins before it.
 #[derive(Debug, Default)]
 pub struct PathTexts {
     origins: Vec<(PathId, Texts)>,
@@ -661,7 +668,7 @@ pub struct PathTexts {
 }
 
 impl PathTexts {
-    /// Adds an origin's, and returns the first's id.
+    /// Adds an origin's texts, and returns the id of the first one.
     fn push(&mut self, texts: Texts) -> u32 {
         let first = self.len;
         let len = u32::try_from(texts.ends.len()).expect("under 2^32 paths");
@@ -691,25 +698,27 @@ fn stops_of(complexes: &Complexes, c: ComplexId) -> &[u32] {
     complexes.stops.get(&c).map_or(&[], Vec::as_slice)
 }
 
-/// How a timetable's rides and walks read in a path's text, made once for every path:
-/// by station, so a change within one is no leg, as when it was one stop.
+/// How a timetable's rides and walks are written in a path's text, prepared once for all paths.
+/// It works by station, so a change between stops of one station adds no walk leg,
+/// just as if the station were a single stop.
 struct Names<'a> {
-    /// Each stop's station, as an index and its ID.
+    /// Each stop's station, as an index and an ID.
     stations: Vec<(u32, &'a str)>,
     /// Each pattern's index in `lines`.
     lines_of: Vec<u32>,
     lines: Vec<Line<'a>>,
 }
 
-/// A route's patterns over the same stations:
-/// one a direction at least, and one more for each that overtakes another.
+/// The patterns of one route that call at the same stations.
+/// A route has at least one per direction, plus one for each pattern that overtakes another.
 struct Line<'a> {
     route: &'a str,
-    /// Its stations' IDs, each followed by a `>`, and where each starts, and the last ends.
+    /// The station IDs, each followed by a `>`.
+    /// `starts` holds where each ID starts, and where the last one ends.
     stations: String,
     starts: Vec<u32>,
-    /// Each ride's number, by its board and alight position:
-    /// the same for any that read the same, on whatever line.
+    /// A number for each ride, looked up by its board and alight positions.
+    /// Rides that are written the same get the same number, even on different lines.
     rides: Vec<u32>,
 }
 
@@ -790,24 +799,24 @@ impl<'a> Names<'a> {
     }
 }
 
-/// What every origin is assigned with.
+/// Everything needed to assign any origin's riders.
 struct Assigning<'a> {
     tt: &'a Timetable,
     router: &'a Router<'a>,
     names: &'a Names<'a>,
     complexes: &'a Complexes,
     config: &'a Config,
-    /// Each date's.
+    /// One per date.
     loads: &'a [TripLoads<'a>],
 }
 
-/// An origin's paths on each date, by ids of its own, which index `texts`.
+/// An origin's paths on each date. Their path ids are local to this origin, and index `texts`.
 struct OriginPaths {
     days: Vec<(Vec<PathRow>, Unassigned)>,
     texts: Texts,
 }
 
-/// Riders entering in `(after, until]` choose among the same journeys,
+/// Riders entering after `after`, up to and including `until`, choose among the same journeys:
 /// `Worker::candidates[first..end]`.
 #[derive(Clone, Copy, Debug)]
 struct Interval {
@@ -820,42 +829,45 @@ struct Interval {
 /// A journey's index in `Worker::choices`.
 type ChoiceIdx = u32;
 
-/// A journey some riders may choose, or one of its first rides:
-/// what's summed over its rides so far, each found from the one before's.
-/// Journeys share their first rides, and each is looked at for every hour and date.
+/// A journey that some riders may choose, or the first few rides of such a journey.
+/// Its fields are totals over the rides so far, each computed from the previous ride's choice.
+/// Journeys share their first rides, and every journey is looked at for each hour and date,
+/// so these totals are stored.
 #[derive(Clone, Debug)]
 struct Choice {
-    /// The choice of all its rides but the last, or `NONE`.
+    /// The choice covering all rides but the last, or `NONE`.
     before: ChoiceIdx,
-    /// Its text's number: the same for any that read the same.
+    /// The path's number. Journeys that are written the same get the same number.
     path: u32,
     rides: u8,
-    /// Times out through the fare gates and back in.
+    /// The number of times the journey walks out through the fare gates and back in.
     exits: u8,
     arrive: Secs,
     /// Time on trains.
     in_vehicle: Secs,
-    /// Time walking: footpaths, plus each same-stop change's minimum change time.
+    /// Time spent walking: footpaths, plus the minimum change time for each change at the same stop.
     walk: Secs,
-    /// When its first train leaves, less every walk before it.
+    /// When the first train leaves, minus all the walking before it.
     first: Secs,
-    /// How long it walks to the first train's station, not within it,
-    /// and that train's platform, by `FirstWaits`, and when it leaves.
+    /// The walk to the first train's station (walking within a station doesn't count),
+    /// the first train's platform as an index into `FirstWaits`, and when that train leaves.
     walk_in: Secs,
     first_platform: u32,
     first_depart: Secs,
-    /// Its last ride, and the stations walked from and to to board it, if two.
+    /// The last ride, and, if boarding it needed a walk between two stations,
+    /// the stops walked from and to.
     ride: Ride,
     walked: Option<(StopIdx, StopIdx)>,
 }
 
-/// Riders waiting for each of an origin's first trains, by platform:
-/// `Waits` of only the few platforms its riders start at, not shared with other threads.
+/// The riders waiting for each of an origin's first trains, by platform.
+/// It's like `Waits`, but only for the few platforms where this origin's riders start,
+/// and not shared with other threads.
 #[derive(Default)]
 struct FirstWaits {
-    /// Which of `TripLoads`' platforms each is.
+    /// The `TripLoads` platform that each entry here stands for.
     platforms: Vec<usize>,
-    /// Each date's platforms' steps, then slopes, `WAIT_MINUTES` of each.
+    /// For each platform and date, `WAIT_MINUTES` of steps followed by `WAIT_MINUTES` of slopes.
     counts: Vec<i64>,
     days: usize,
 }
@@ -867,7 +879,7 @@ impl FirstWaits {
         self.days = days;
     }
 
-    /// `platform`'s index here.
+    /// The index of `platform` in this struct, adding it if it's new.
     fn index(&mut self, platform: usize) -> u32 {
         let known = self.platforms.iter().position(|&p| p == platform);
         let i = known.unwrap_or_else(|| {
@@ -884,7 +896,7 @@ impl FirstWaits {
         self.counts[first..first + 2 * WAIT_MINUTES].split_at_mut(WAIT_MINUTES)
     }
 
-    /// Adds them all to each date's.
+    /// Adds all the counts to each date's loads.
     fn flush(&mut self, loads: &[TripLoads]) {
         for (i, &platform) in self.platforms.clone().iter().enumerate() {
             for (day, loads) in loads.iter().enumerate() {
@@ -895,10 +907,10 @@ impl FirstWaits {
     }
 }
 
-/// One path of an hour, summed over the intervals its riders enter in.
+/// One path's totals for an hour, summed over the intervals in which its riders enter.
 struct Sum {
     path: u32,
-    /// A choice of it, for its text.
+    /// One choice that takes this path, used to write the path's text.
     choice: ChoiceIdx,
     rides: u8,
     share: f64,
@@ -907,8 +919,8 @@ struct Sum {
     walk: f64,
 }
 
-/// The share of an hour's riders who enter in `(lo, hi]` and take one choice,
-/// with what of the choice counting them takes.
+/// The share of an hour's riders who enter after `lo`, up to `hi`, and take one choice,
+/// along with what's needed from that choice to count them.
 #[derive(Clone, Copy)]
 struct Entering {
     choice: ChoiceIdx,
@@ -918,53 +930,57 @@ struct Entering {
     walk_in: Secs,
     first_platform: u32,
     first_depart: Secs,
-    /// Less when a rider enters, how long they wait in all, and on the first platform.
+    /// For a rider who enters at time `t`, `total_wait - t` is their total wait,
+    /// and `first_wait - t` is their wait on the first platform.
     total_wait: Secs,
     first_wait: Secs,
 }
 
-/// How an hour's riders to a destination split, the same on every date routed alike:
-/// each only has its own number of them.
-/// `Worker::entering` and `Worker::sums` up to its ends, from the hour before's.
+/// How an hour's riders to one destination split between paths.
+/// It's the same on every date routed together; only the number of riders differs.
+/// It owns the entries of `Worker::entering` and `Worker::sums`
+/// from where the previous hour's split ends up to the ends given here.
 #[derive(Clone, Copy)]
 struct HourSplit {
     hour: u8,
     entering_end: usize,
     sums_end: usize,
-    /// The share of its riders assigned:
-    /// short of 1 by those entering after the last departure.
+    /// The share of the hour's riders who are assigned.
+    /// The rest entered after the last departure.
     assigned: f64,
 }
 
-/// A thread's scratch, for one origin at a time.
+/// A thread's reusable working memory, used for one origin at a time.
 struct Worker<'a> {
     labels: Labels<'a>,
-    /// Each destination's journeys, latest first.
+    /// The journeys to each destination, latest departure first.
     found: Vec<Vec<Found>>,
     choices: Vec<Choice>,
-    /// Each `Reach`'s choice, if it has one yet.
+    /// The choice for each `Reach`, if one has been made.
     choice_of: Vec<ChoiceIdx>,
-    /// Each choice's riders on each date, in billionths, less those of longer choices.
+    /// The riders on each choice for each date, in billionths,
+    /// not yet including the riders of longer choices that start with it.
     riders: Vec<u64>,
-    /// Each path's number, by the path before its last ride, the walk to it, and the ride.
+    /// Each path's number, keyed by the path before its last ride, the walk to that ride, and the ride.
     paths: FxHashMap<(u32, u32, u32), u32>,
-    /// Each path number's id, once a row takes it.
+    /// The id for each path number, set once an output row uses that path.
     ids: Vec<u32>,
     texts: Texts,
-    /// The destination's intervals, latest first, and their journeys, fewest rides first.
+    /// The current destination's intervals, latest first,
+    /// and the journeys for each, fewest rides first.
     intervals: Vec<Interval>,
     candidates: Vec<ChoiceIdx>,
     shares: Vec<f64>,
-    /// The destination's hours with riders on any date, in order, and how each splits.
+    /// The hours in which the destination has riders on any date, in order, and how each one splits.
     splits: Vec<HourSplit>,
     entering: Vec<Entering>,
     sums: Vec<Sum>,
     first_waits: FirstWaits,
-    /// Each date's riders of every origin on this thread.
+    /// The wait histogram for each date, covering every origin this thread assigns.
     histograms: Vec<WaitHistogram>,
 }
 
-/// The hours of `[from, until)` as bits, all within the day's routed 0 to 31.
+/// The hours that overlap `[from, until)`, as a bit set. They must all be in hours 0 to 31.
 fn hours(from: Secs, until: Secs) -> u32 {
     if from >= until {
         return 0;
@@ -997,11 +1013,11 @@ impl<'a> Worker<'a> {
         }
     }
 
-    /// Assigns `origin`'s `rows` on each date, sorted by destination and hour.
+    /// Assigns `origin`'s `rows` on each date. Each date's rows are sorted by destination and hour.
     fn assign(&mut self, job: &Assigning<'a>, origin: ComplexId, rows: &[&[OdRow]]) -> OriginPaths {
         let mut days: Vec<(Vec<PathRow>, Unassigned)> =
             rows.iter().map(|_| Default::default()).collect();
-        // Each destination's hours with riders on any date.
+        // The hours in which each destination has riders on any date.
         let mut destinations: Vec<(ComplexId, u32)> = Vec::new();
         for rows in rows {
             for rows in rows.chunk_by(|a, b| a.destination == b.destination) {
@@ -1027,7 +1043,7 @@ impl<'a> Worker<'a> {
             .collect();
 
         self.labels.reset();
-        // Through the next date's early trips, for riders entering late.
+        // Route on into the next date's early trips, for riders who enter late.
         self.labels.range(
             origin_stops,
             SERVICE_DAY_START,
@@ -1060,8 +1076,8 @@ impl<'a> Worker<'a> {
                 } else {
                     let first = paths.len();
                     self.assign_rows(job, day, rows, paths, unassigned);
-                    // A path's hours together, not an hour's paths:
-                    // its rows then repeat its id, rides, and walk,
+                    // Sort by path and then hour, so each path's hours are together.
+                    // Neighboring rows then repeat the same path id, rides, and walk,
                     // which compress to almost nothing.
                     paths[first..].sort_unstable_by_key(|p| (p.path, p.hour));
                 }
@@ -1074,15 +1090,16 @@ impl<'a> Worker<'a> {
         }
     }
 
-    /// Sets `intervals` to destination `t`'s with any of `needed`, its hours with riders.
+    /// Sets `intervals` for destination `t`, keeping only those that overlap `needed`,
+    /// the hours that have riders.
     fn set_intervals(&mut self, job: &Assigning<'a>, t: usize, needed: u32) {
         self.intervals.clear();
         self.candidates.clear();
-        // Taken, not borrowed, as making choices borrows the rest.
+        // Move the list out instead of borrowing it, because making choices borrows the rest of `self`.
         let found = std::mem::take(&mut self.found[t]);
-        // The latest journey seen per ride count:
-        // the earliest arriving of those departing at or after the current departure,
-        // since the profile dropped any arriving no earlier than a later one.
+        // The latest journey seen for each number of rides.
+        // It's the earliest-arriving one that departs at or after the current departure,
+        // since the profile dropped any journey that arrives no earlier than a later-departing one.
         let mut latest = vec![NONE; job.router.max_rides() + 1];
         let mut departures = found.chunk_by(|a, b| a.depart == b.depart).peekable();
         while let Some(journeys) = departures.next() {
@@ -1094,7 +1111,8 @@ impl<'a> Worker<'a> {
             if hours(after, until) & needed == 0 {
                 continue;
             }
-            // Pareto over (arrival, rides): each arriving before every one with fewer rides.
+            // Keep the Pareto set over (arrival, rides):
+            // each journey kept must arrive before every kept journey with fewer rides.
             let first = self.candidates.len() as u32;
             let mut fewer = Secs::MAX;
             for &reach in latest.iter().filter(|&&reach| reach != NONE) {
@@ -1115,7 +1133,7 @@ impl<'a> Worker<'a> {
         self.found[t] = found;
     }
 
-    /// The choice of the journey that ends with `reach`.
+    /// The choice for the journey that ends with `reach`, creating it if needed.
     fn choice(&mut self, job: &Assigning<'a>, reach: u32) -> ChoiceIdx {
         let known = self.choice_of[reach as usize];
         if known != NONE {
@@ -1148,14 +1166,15 @@ impl<'a> Worker<'a> {
         } else if before != NONE {
             walk = tt.min_change[board_stop as usize];
         }
-        // Changing within a station isn't walking to its platform, as when it was one stop.
+        // A walk within a station doesn't count as walking to the platform,
+        // as if the station were a single stop.
         let walk_in = walked.map_or(0, |_| walk);
         let station = |s: StopIdx| job.names.stations[s as usize].0;
         let number = job
             .names
             .line(&ride)
             .number(ride.board_pos, ride.alight_pos);
-        // Under 2^16 stations: `Names` numbers them, and the MTA has ~500.
+        // Station indices must fit in 16 bits. `Names` numbers them, and the MTA has ~500.
         let walked_key = walked.map_or(NONE, |(a, b)| {
             assert!(station(a) < 1 << 16 && station(b) < (1 << 16) - 1);
             station(a) << 16 | station(b)
@@ -1202,8 +1221,8 @@ impl<'a> Worker<'a> {
         index
     }
 
-    /// The number of the path `before` (`NONE` for none),
-    /// then the walk `walked`, by stations, then the ride `number`.
+    /// The number for the path made of the path `before` (`NONE` for none),
+    /// then the walk `walked`, given by stations, then the ride `number`.
     fn path(&mut self, before: u32, walked: u32, number: u32) -> u32 {
         let next = self.ids.len() as u32;
         let path = *self.paths.entry((before, walked, number)).or_insert(next);
@@ -1213,9 +1232,10 @@ impl<'a> Worker<'a> {
         path
     }
 
-    /// `sum`'s path's id among this origin's, writing its text the first time:
-    /// different journeys can read the same, e.g. two patterns of a route over the same stops,
-    /// and only ones with riders are written.
+    /// The id of the path `path` among this origin's paths, writing its text the first time.
+    /// Different journeys can be written the same,
+    /// e.g. when two patterns of a route call at the same stops.
+    /// Only paths with riders get their text written.
     fn path_id(&mut self, names: &Names, path: u32, choice: ChoiceIdx) -> PathId {
         if self.ids[path as usize] == NONE {
             self.ids[path as usize] = self.texts.ends.len() as u32;
@@ -1245,12 +1265,12 @@ impl<'a> Worker<'a> {
         *text += line.ride(ride.board_pos.into(), ride.alight_pos.into());
     }
 
-    /// Sets `splits` to each of `hours`' over `intervals`.
+    /// Sets `splits` to the split of each hour in `hours`, using `intervals`.
     fn set_splits(&mut self, job: &Assigning<'a>, hours: u32) {
         self.splits.clear();
         self.entering.clear();
         self.sums.clear();
-        // `intervals[..left]` are those ending after the hour's start, the earliest last.
+        // `intervals[..left]` are the intervals that end after the hour starts. The earliest is last.
         let mut left = self.intervals.len();
         let mut rest = hours;
         while rest != 0 {
@@ -1270,7 +1290,7 @@ impl<'a> Worker<'a> {
         }
     }
 
-    /// Adds an hour's split to `entering` and `sums`, and returns the share assigned.
+    /// Appends one hour's split to `entering` and `sums`, and returns the share of riders assigned.
     fn split_hour(&mut self, job: &Assigning<'a>, left: usize, start: Secs, end: Secs) -> f64 {
         let first_sum = self.sums.len();
         let mut assigned = 0.0;
@@ -1283,8 +1303,8 @@ impl<'a> Worker<'a> {
             let mid = f64::from(lo + hi) / 2.0;
             assigned += weight;
             let candidates = &self.candidates[interval.first as usize..interval.end as usize];
-            // A rider entering in `(after, until]` chooses as one entering at `until`,
-            // the departure that ends the interval.
+            // Riders entering anywhere in `(after, until]` choose as a rider entering at `until` would,
+            // which is the departure that ends the interval.
             let choices = candidates.iter().map(|&c| &self.choices[c as usize]);
             shares_into(choices, interval.until, job.config, &mut self.shares);
             for (&choice, &s) in candidates.iter().zip(&self.shares) {
@@ -1326,8 +1346,8 @@ impl<'a> Worker<'a> {
         assigned
     }
 
-    /// Assigns one destination's `rows` on date `day`, by hour, as `splits` has each,
-    /// adding each's paths to `paths`.
+    /// Assigns one destination's `rows` on date `day`, hour by hour, using each hour's split in `splits`,
+    /// and appends the resulting paths to `paths`.
     fn assign_rows(
         &mut self,
         job: &Assigning<'a>,
@@ -1374,8 +1394,9 @@ impl<'a> Worker<'a> {
         debug_assert!(rows.next().is_none(), "a row in an hour with no split");
     }
 
-    /// Counts `riders` entering in `hour` on date `day`, of `days`,
-    /// on each choice of `self.entering[entering]`, and waiting for it.
+    /// Counts `riders` entering in `hour` on date `day`, one of `days` dates.
+    /// It splits them over the choices in `self.entering[entering]`,
+    /// and counts them as waiting for each choice's first train.
     fn count(&mut self, days: usize, day: usize, hour: u8, riders: f64, entering: Range<usize>) {
         let histogram = &mut self.histograms[day];
         for e in &self.entering[entering] {
@@ -1388,8 +1409,8 @@ impl<'a> Worker<'a> {
             let (steps, slopes) = self.first_waits.counts(e.first_platform, day);
             let (from, to) = (e.lo + e.walk_in, e.hi + e.walk_in);
             ramp(steps, slopes, from, to, e.first_depart, nano);
-            // A rider entering at `t` waits `w - t` for some `w` of the choice's,
-            // so evenly from `w - hi` to `w - lo`.
+            // Each rider entering at `t` waits `w - t`, where `w` is `total_wait` or `first_wait`,
+            // so their waits are spread evenly from `w - hi` to `w - lo`.
             for (kind, w) in [
                 (WaitKind::Total, e.total_wait),
                 (WaitKind::FirstPlatform, e.first_wait),
@@ -1399,9 +1420,9 @@ impl<'a> Worker<'a> {
         }
     }
 
-    /// Adds every choice's riders to its trains' loads and platforms' waits.
-    /// Each choice's to its last ride's alone, then on to the choice before's,
-    /// so a ride many journeys start with is added once.
+    /// Adds every choice's riders to its trains' loads and its platforms' waits.
+    /// Each choice adds its riders only to its last ride, then passes them on to the previous choice,
+    /// so a ride that many journeys start with is added just once.
     fn add_loads(&mut self, loads: &[TripLoads]) {
         let days = loads.len();
         for i in (0..self.choices.len()).rev() {
@@ -1416,7 +1437,7 @@ impl<'a> Worker<'a> {
                     continue;
                 }
                 self.riders[c.before as usize * days + day] += nano;
-                // A transfer's riders wait from reaching its platform.
+                // Transferring riders wait from the time they reach the next platform.
                 let walk = c.walked.map_or(0, |(a, b)| footpath(loads.tt, a, b));
                 let ready = self.choices[c.before as usize].arrive + walk;
                 let platform = loads.platform(c.ride.pattern, c.ride.board_pos);
@@ -1430,9 +1451,11 @@ impl<'a> Worker<'a> {
     }
 }
 
-/// `nano` riders reaching a platform evenly from `from` to `to`, and all waiting until `until`,
-/// as differences each minute: `steps` adds to the count from its minute on,
-/// and `slopes` to how much it rises each minute from its minute on.
+/// Adds `nano` riders who reach a platform at an even rate from `from` to `to`,
+/// and who all wait until `until`.
+/// The counts are stored as per-minute differences:
+/// `steps` changes the count from its minute on,
+/// and `slopes` changes how fast the count rises each minute from its minute on.
 fn ramp(steps: &mut [i64], slopes: &mut [i64], from: Secs, to: Secs, until: Secs, nano: i64) {
     let to = to.min(until);
     let (a, b) = (minute(from), minute(to));
@@ -1447,13 +1470,13 @@ fn ramp(steps: &mut [i64], slopes: &mut [i64], from: Secs, to: Secs, until: Secs
     let slope = nano / minutes;
     slopes[a] += slope;
     slopes[b] -= slope;
-    // What the slope's rounding left, so they're all there from `to`.
+    // Add the remainder from rounding the slope, so that all the riders are counted from `to` on.
     steps[b] += nano - slope * minutes;
     steps[minute(until)] -= nano;
 }
 
-/// Sets `shares` to each of `choices`' shares,
-/// by logit over generalized cost for a rider entering at `t`.
+/// Sets `shares` to the share of each of `choices`,
+/// using a logit model over generalized cost for a rider entering at `t`.
 fn shares_into<'c>(
     choices: impl ExactSizeIterator<Item = &'c Choice>,
     t: Secs,
@@ -1461,7 +1484,7 @@ fn shares_into<'c>(
     shares: &mut Vec<f64>,
 ) {
     shares.clear();
-    // Most often there's no choice.
+    // Usually there's only one choice.
     if choices.len() == 1 {
         shares.push(1.0);
         return;
@@ -1473,7 +1496,7 @@ fn shares_into<'c>(
             + config.transfer_penalty_min * f64::from(o.rides - 1)
             + config.fare_gate_penalty_min * f64::from(o.exits)
     };
-    // Each share holds its cost, then its weight, then its share.
+    // `shares` holds each choice's cost first, then its weight, and finally its share.
     shares.extend(choices.map(cost));
     let min = shares.iter().copied().fold(f64::INFINITY, f64::min);
     for s in shares.iter_mut() {
@@ -1485,21 +1508,22 @@ fn shares_into<'c>(
     }
 }
 
-/// Riders' precision in the path Parquet: the OD Parquet's `DECIMAL(9,4)`.
+/// The precision of riders in the path Parquet, matching the OD Parquet's `DECIMAL(9,4)`.
 const RIDERS_PRECISION: u8 = 9;
 
-/// Rows per row group of the path Parquets, but for the origin that reaches it:
-/// a few for each thread to encode, and for DuckDB to read, on its own.
+/// The rows per row group of the path Parquets. A group ends with the origin that reaches this count.
+/// This gives a few groups per thread, which can be encoded, and read by DuckDB, independently.
 const ROW_GROUP_SIZE: usize = 1 << 18;
 
 /// Writes path rows as zstd Parquet, with `metadata` as its key-value metadata.
 ///
-/// Riders as the OD Parquet's `DECIMAL(9,4)` and times as whole seconds:
-/// a split rider count or an averaged time uses every bit of an `f64`,
+/// Riders are stored like the OD Parquet's `DECIMAL(9,4)`, and times in whole seconds.
+/// As `f64`s, a split rider count or an averaged time would use every bit,
 /// which barely compresses.
-/// No share or total time: riders over the OD row's, and the times' sum.
-/// Paths as their `path_id`s, whose texts `write_path_texts` writes
-/// once for every date routed alike.
+/// There is no share or total time column:
+/// the share is the riders divided by the OD row's riders, and the total is the sum of the times.
+/// Paths are stored as their `path_id`s.
+/// `write_path_texts` writes their texts once for all the dates routed together.
 pub fn write_paths(
     out: &Path,
     paths: &DayPaths,
@@ -1548,10 +1572,11 @@ pub fn write_paths(
             ("walk_s", u32s(|p| p.walk)),
         ])?)
     };
-    // Delta where consecutive rows' values are close, as sorted by `Worker::assign`:
-    // in-vehicle times included, but not waits or walks, which delta made bigger.
-    // Riders too, ~7% smaller than plain
-    // (byte stream split was smaller still, but DuckDB reads it only for floats).
+    // Use delta encoding for columns where consecutive rows have close values,
+    // given how `Worker::assign` sorts them.
+    // That includes in-vehicle times, but not waits or walks, which delta encoding made bigger.
+    // It also includes riders, which comes out ~7% smaller than plain encoding
+    // (byte stream split was smaller still, but DuckDB only reads it for floats).
     let mut props = properties(metadata, zstd_level)?;
     for column in [
         "hour",
@@ -1573,10 +1598,11 @@ pub fn write_paths(
     )
 }
 
-/// Writes each path's riders over the day as zstd Parquet, by whether they enter
-/// on its date (`next_day` 0) or the next (1), with fare evasion and an OD slice of its own:
-/// all that a sum over paths needs, in a third of the rows of `write_paths`
-/// and a sixth of the bytes.
+/// Writes each path's riders over the whole day as zstd Parquet,
+/// split by whether they enter on the path's date (`next_day` 0) or the next day (1),
+/// since the two have their own fare evasion rates and OD slices.
+/// That's everything needed to sum over paths,
+/// in a third of the rows of `write_paths` and a sixth of the bytes.
 pub fn write_path_riders(
     out: &Path,
     paths: &DayPaths,
@@ -1592,7 +1618,7 @@ pub fn write_path_riders(
         (a.destination, a.path, next_day(a)) == (b.destination, b.path, next_day(b))
     };
     let batch = |origins: &[Vec<PathRow>]| -> Result<RecordBatch> {
-        // A path's rows are together, by hour (`Worker::assign`).
+        // `Worker::assign` leaves each path's rows together, ordered by hour.
         let sums: Vec<(&PathRow, u32)> = origins
             .iter()
             .flat_map(|rows| rows.chunk_by(same))
@@ -1632,7 +1658,8 @@ pub fn write_path_riders(
     )
 }
 
-/// `items`, each `len` rows, in runs of at least `ROW_GROUP_SIZE` rows but the last.
+/// Splits `items`, where `len` gives each one's rows, into runs.
+/// Every run but the last has at least `ROW_GROUP_SIZE` rows.
 fn row_groups<T>(items: &[T], len: impl Fn(&T) -> usize) -> Vec<&[T]> {
     let (mut groups, mut first, mut rows) = (Vec::new(), 0, 0);
     for (i, item) in items.iter().enumerate() {
@@ -1648,8 +1675,10 @@ fn row_groups<T>(items: &[T], len: impl Fn(&T) -> usize) -> Vec<&[T]> {
     groups
 }
 
-/// Writes `groups` as a Parquet's row groups, each made by `batch` and encoded on its own thread,
-/// no more at once than there are threads: on one, encoding took longer than routing.
+/// Writes `groups` as the row groups of a Parquet file.
+/// `batch` builds each group, and each is encoded on its own thread,
+/// with no more groups in progress at once than there are threads.
+/// On a single thread, encoding took longer than routing.
 fn write_row_groups<T: Sync>(
     out: &Path,
     schema: arrow_schema::SchemaRef,
@@ -1691,8 +1720,8 @@ fn write_row_groups<T: Sync>(
     Ok(())
 }
 
-/// Writes every path's text, as `path_id` and `path`,
-/// for the path Parquets of each date assigned with them.
+/// Writes the text of every path, with columns `path_id` and `path`,
+/// for the path Parquets of each date assigned with these paths.
 pub fn write_path_texts(
     out: &Path,
     texts: &PathTexts,
@@ -1710,14 +1739,14 @@ pub fn write_path_texts(
         Field::new("path", DataType::Utf8, false),
     ]));
     let props = properties(metadata, zstd_level)?
-        // Ids count up by 1, so their deltas pack to nothing.
+        // Ids count up by 1, so their deltas compress to almost nothing.
         .set_column_encoding("path_id".into(), Encoding::DELTA_BINARY_PACKED)
         .build();
     let groups = row_groups(&texts.origins, |(_, texts)| texts.ends.len());
     write_row_groups(out, Arc::clone(&schema), props, &groups, |origins| {
         let n = origins.iter().map(|(_, t)| t.ends.len()).sum();
         let bytes = origins.iter().map(|(_, t)| t.text.len()).sum();
-        // Sized up front, not grown (and copied) as it goes.
+        // Allocate the full size up front, so the builder doesn't grow (and copy) as it fills.
         let mut builder = StringBuilder::with_capacity(n, bytes);
         for (_, texts) in *origins {
             for i in 0..texts.ends.len() {
@@ -1735,14 +1764,15 @@ pub fn write_path_texts(
     })
 }
 
-/// Writes each train's riders at each of its stops as zstd Parquet:
-/// its trip (`trip_ids`, by pattern, the date's own),
-/// route, direction, the service date it runs on relative to the timetable's,
-/// each stop's position and GTFS parent stop ID (`127`: `direction_id` says which way),
-/// scheduled arrival and departure (seconds from the timetable's date's noon less 12h),
-/// riders boarding and alighting there, and riders on board as it leaves.
-/// Riders are in billionths summed exactly, so each trip's load ends at exactly 0,
-/// which this checks.
+/// Writes the riders on each train at each of its stops as zstd Parquet.
+/// The columns are the trip ID (from `trip_ids`, listed by pattern, for this date),
+/// the route, the direction, and the service date the trip runs on, relative to the timetable's.
+/// Then each stop's position and GTFS parent stop ID (e.g. `127`; `direction_id` gives the direction),
+/// its scheduled arrival and departure
+/// (in seconds from noon less 12h on the timetable's date),
+/// the riders boarding and alighting there, and the riders on board as the train leaves.
+/// Riders are summed exactly in billionths, so every trip's load ends at exactly 0,
+/// which this function checks.
 pub fn write_trips(
     out: &Path,
     tt: &Timetable,
@@ -1838,12 +1868,14 @@ pub fn write_trips(
     Ok(())
 }
 
-/// Writes riders waiting to board at the start of each minute to `out`,
-/// by where they board: the route, `direction_id`, GTFS parent stop ID,
-/// and next stop's, which tell the platform;
-/// the minute on the service day's clock (240 is 4 AM), and the riders waiting.
-/// Riders entering wait from when they enter, evenly over their hour,
-/// and transfers from when their last train reaches the stop, or they walk to it.
+/// Writes the riders waiting to board at the start of each minute to `out`, by where they board.
+/// Where they board is given by the route, `direction_id`, GTFS parent stop ID,
+/// and the next stop's ID, which together identify the platform.
+/// The other columns are the minute on the service day's clock (240 is 4 AM)
+/// and the number of riders waiting.
+/// Riders starting their trip wait from when they enter, spread evenly over their hour.
+/// Transferring riders wait from when their last train reaches the stop,
+/// or from when they finish walking to it.
 pub fn write_platform_waits(
     out: &Path,
     tt: &Timetable,
@@ -1900,10 +1932,11 @@ pub fn write_platform_waits(
     Ok(())
 }
 
-/// Writes `loads`' wait histogram as zstd Parquet, with `metadata` as its key-value metadata:
-/// riders entering each `hour` by how long they wait, of each `kind`,
-/// in bins of `WAIT_BIN` seconds from `bin_s`, with their mean wait, `mean_s`,
-/// so a mean over bins is exact, and riders waiting `WAIT_SECS` or longer in one bin from it.
+/// Writes the wait histogram of `loads` as zstd Parquet, with `metadata` as its key-value metadata.
+/// It shows how long the riders entering each `hour` wait, for each `kind`.
+/// Each bin is `WAIT_BIN` seconds wide, starts at `bin_s`, and has its riders' mean wait, `mean_s`,
+/// so a mean taken across bins is exact.
+/// Riders waiting `WAIT_SECS` or longer are all in the one bin starting there.
 pub fn write_wait_histogram(
     out: &Path,
     loads: &TripLoads,
@@ -1955,8 +1988,7 @@ pub fn write_wait_histogram(
     Ok(())
 }
 
-/// Creates `out` and its directory.
-/// Writes `columns` as a Parquet, zstd at its fastest.
+/// Writes `columns` as a Parquet, compressed with `zstd` at its fastest level.
 pub(crate) fn write_table(out: &Path, columns: Vec<(String, arrow_array::ArrayRef)>) -> Result<()> {
     let batch = arrow_array::RecordBatch::try_from_iter(columns)?;
     let props = properties(Vec::new(), 1)?.build();
@@ -1966,6 +1998,7 @@ pub(crate) fn write_table(out: &Path, columns: Vec<(String, arrow_array::ArrayRe
     Ok(())
 }
 
+/// Creates the file `out`, and its directory if it's missing.
 fn create(out: &Path) -> Result<std::fs::File> {
     if let Some(dir) = out.parent() {
         std::fs::create_dir_all(dir)?;
@@ -1973,13 +2006,13 @@ fn create(out: &Path) -> Result<std::fs::File> {
     std::fs::File::create(out).with_context(|| format!("creating {}", out.display()))
 }
 
-/// The path Parquets' writer properties, with `metadata` as key-value metadata.
+/// The writer properties for the path Parquets, with `metadata` as their key-value metadata.
 ///
-/// zstd at `zstd_level`: 1, the fastest, unless the files are to be kept.
-/// Level 1 was a third faster to write than 3, for ~1% more.
+/// Compresses with zstd at `zstd_level`: use 1, the fastest, unless the files are to be kept.
+/// Level 1 wrote a third faster than level 3, and the files were only ~1% bigger.
 /// The path texts barely shrink until level 5:
-/// September's are 21 MB at 1 to 4, 14.5 MB at 6 (5 times as long to write),
-/// and 13 MB at 9 (10 times as long).
+/// September's are 21 MB at levels 1 to 4, 14.5 MB at level 6 (5 times as long to write),
+/// and 13 MB at level 9 (10 times as long).
 fn properties(metadata: Vec<(String, String)>, zstd_level: i32) -> Result<WriterPropertiesBuilder> {
     use parquet::file::metadata::KeyValue;
     use parquet::file::properties::EnabledStatistics;
@@ -1987,9 +2020,9 @@ fn properties(metadata: Vec<(String, String)>, zstd_level: i32) -> Result<Writer
     Ok(WriterProperties::builder()
         .set_compression(Compression::ZSTD(ZstdLevel::try_new(zstd_level)?))
         // Dictionary encoding hashed every value of every column,
-        // ~40% of writing, for ~3% smaller files than zstd alone.
+        // which took ~40% of the writing time and made files only ~3% smaller than zstd alone.
         .set_dictionary_enabled(false)
-        // Min and max path text are of no use, and comparing every path's took time.
+        // Nothing uses the min and max of the path texts, and comparing every path's text took time.
         .set_column_statistics_enabled("path".into(), EnabledStatistics::None)
         .set_key_value_metadata(Some(
             metadata
@@ -2044,7 +2077,7 @@ mod tests {
         Timetable::build(&feed, Date::new(2025, 9, 3).unwrap()).unwrap()
     }
 
-    /// Complex `i` is stop `i` alone, and complex 9 has no stops.
+    /// Complex `i` contains just stop `i`, and complex 9 has no stops.
     fn complexes(tt: &Timetable) -> Complexes {
         Complexes {
             stops: (0..tt.stops.len() as u32)
@@ -2069,7 +2102,7 @@ mod tests {
 
     #[test]
     fn riders_spread_over_departures_in_the_hour() {
-        // A to C at 08:10 and 08:40; riders entering after 08:40 have no train.
+        // Trains from A to C at 08:10 and 08:40. Riders entering after 08:40 have no train.
         let trips = "route_id,trip_id,service_id\n1,t1,W\n1,t2,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             t1,A,08:10:00,08:10:00,1\nt1,C,08:30:00,08:30:00,2\n\
@@ -2082,17 +2115,17 @@ mod tests {
         assert_eq!((&texts[p.path], p.rides), ("1 A>C", 1));
         assert_eq!(p.riders, Riders::from_f64(40.0));
         assert!((unassigned.no_departure - 20.0).abs() < 1e-9);
-        // Waits average 5 min over the first 10 min, 15 over the next 30.
+        // The average wait is 5 min for riders in the first 10 min, and 15 min for those in the next 30.
         assert_eq!(p.wait, (10 * 5 + 30 * 15) * 60 / 40);
         assert_eq!((p.in_vehicle, p.walk), (20 * 60, 0));
     }
 
     #[test]
     fn every_origins_path_texts_are_distinct() {
-        // `write_path_texts` writes each text once, under one id, and readers rely on it:
-        // `average_path_riders` joins each file's ids to texts without deduplicating.
-        // Every origin rides the same 1 and 2, so their paths share stretches,
-        // and B to D takes either the 1 and a transfer or the 2 alone.
+        // `write_path_texts` writes each text once, under one id, and readers rely on this:
+        // `average_path_riders` joins each file's ids to the texts without removing duplicates.
+        // Every origin rides the same 1 and 2 trains, so the paths share stretches of track,
+        // and from B to D a rider takes either the 1 and then transfers, or just the 2.
         let trips = "route_id,trip_id,service_id\n1,a,W\n1,b,W\n2,c,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             a,A,08:00:00,08:00:00,1\na,B,08:05:00,08:05:00,2\na,C,08:10:00,08:10:00,3\n\
@@ -2113,7 +2146,7 @@ mod tests {
         );
     }
 
-    /// Riders waiting at `stop` each minute, by `TripLoads::waits`.
+    /// The riders waiting at `stop` at each minute, according to `TripLoads::waits`.
     fn waits_at(tt: &Timetable, rows: &[OdRow], stop: &str) -> BTreeMap<usize, f64> {
         let loads = [TripLoads::new(tt)];
         assign_days(tt, &complexes(tt), &[rows], &NEUTRAL, &loads);
@@ -2126,7 +2159,7 @@ mod tests {
 
     #[test]
     fn riders_wait_from_entering_until_their_train() {
-        // A to C at 08:10 and 08:40, a rider entering each minute from 08:00.
+        // Trains from A to C at 08:10 and 08:40, with a rider entering each minute from 08:00.
         let trips = "route_id,trip_id,service_id\n1,t1,W\n1,t2,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             t1,A,08:10:00,08:10:00,1\nt1,C,08:30:00,08:30:00,2\n\
@@ -2158,7 +2191,7 @@ mod tests {
         assert_eq!(waits.keys().copied().collect::<Vec<_>>(), [500, 501]);
     }
 
-    /// `rows`' paths, and their wait histogram's bins of `kind`, all in hour 8.
+    /// The paths for `rows`, and the wait histogram bins of `kind`, all of which must be in hour 8.
     fn wait_bins(tt: &Timetable, rows: &[OdRow], kind: WaitKind) -> (Vec<PathRow>, Vec<WaitBin>) {
         let loads = [TripLoads::new(tt)];
         let (days, _) = assign_days(tt, &complexes(tt), &[rows], &NEUTRAL, &loads);
@@ -2172,8 +2205,9 @@ mod tests {
         (paths, bins)
     }
 
-    /// `bins`' riders and their mean wait.
-    /// Means are within a millisecond: each spread's rounding is in its first seconds.
+    /// The total riders in `bins` and their mean wait.
+    /// The means are accurate to within a millisecond, since each spread puts its rounding remainder
+    /// in its first few seconds.
     fn riders_and_mean(bins: &[WaitBin]) -> (f64, f64) {
         let riders: f64 = bins.iter().map(|b| b.riders).sum();
         let mean = bins.iter().map(|b| b.riders * b.mean).sum::<f64>() / riders;
@@ -2182,8 +2216,9 @@ mod tests {
 
     #[test]
     fn wait_histogram_spreads_riders_evenly_over_their_waits() {
-        // A to C at 08:10 and 08:40, as `riders_spread_over_departures_in_the_hour`:
-        // the 10 entering by 08:10 wait 0 to 10 min, the 30 after 0 to 30.
+        // Same trains as in `riders_spread_over_departures_in_the_hour`:
+        // A to C at 08:10 and 08:40.
+        // The 10 riders entering by 08:10 wait 0 to 10 min, and the 30 entering after wait 0 to 30 min.
         let trips = "route_id,trip_id,service_id\n1,t1,W\n1,t2,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             t1,A,08:10:00,08:10:00,1\nt1,C,08:30:00,08:30:00,2\n\
@@ -2192,7 +2227,7 @@ mod tests {
         let (paths, total) = wait_bins(&tt, &[row(0, 2)], WaitKind::Total);
         assert_eq!(total.len(), 30 * 60 / WAIT_BIN);
         for b in &total {
-            // A sixth of a rider a second of each's range, so 1/60 a second each.
+            // There's 1/60 of a rider per second in each of the two ranges that cover a second of waiting.
             let each = if b.start < 600 { 2.0 } else { 1.0 } / 60.0;
             assert!((b.riders - each * WAIT_BIN as f64).abs() < 1e-6, "{b:?}");
             assert!((b.mean - (f64::from(b.start) + 5.0)).abs() < 1e-3, "{b:?}");
@@ -2200,7 +2235,7 @@ mod tests {
         let (riders, mean) = riders_and_mean(&total);
         assert!((riders - 40.0).abs() < 1e-6);
         assert!((mean - f64::from(paths[0].wait)).abs() < 1e-3, "{mean}");
-        // One ride: its only wait is the first platform's.
+        // With only one ride, the only wait is on the first platform.
         let (_, first) = wait_bins(&tt, &[row(0, 2)], WaitKind::FirstPlatform);
         assert_eq!(
             first,
@@ -2216,9 +2251,9 @@ mod tests {
 
     #[test]
     fn wait_histogram_tells_the_first_platform_from_transfers() {
-        // As `transfers_wait_from_their_last_train_until_their_next`:
-        // the 10 riders entering by 08:10 wait 0 to 10 min for the 2,
-        // then 2 min at B, less the 1 min change time, for the 5.
+        // Same setup as `transfers_wait_from_their_last_train_until_their_next`.
+        // The 10 riders entering by 08:10 wait 0 to 10 min for the 2,
+        // then wait for the 5 at B: 2 min between trains, less the 1 min change time.
         let trips = "route_id,trip_id,service_id\n2,feeder,W\n5,fast,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             feeder,A,08:10:00,08:10:00,1\nfeeder,B,08:20:00,08:20:00,2\n\
@@ -2272,13 +2307,13 @@ mod tests {
         let by_path: HashMap<_, _> = paths.iter().map(|p| (&texts[p.path], p)).collect();
         let (slow, fast) = (by_path["1 A>C"], by_path["2 A>B | 5 B>C"]);
         let (slow_riders, fast_riders) = (slow.riders.to_f64(), fast.riders.to_f64());
-        // Only riders entering by 08:10 have a train: 1/6 of the hour,
-        // each path's riders rounded to a ten-thousandth.
+        // Only riders entering by 08:10 have a train, which is 1/6 of the hour.
+        // Each path's riders are rounded to a ten-thousandth.
         assert!((slow_riders + fast_riders - 60.0 / 6.0).abs() <= 1e-4);
         assert!((unassigned.no_departure - 50.0).abs() < 1e-9);
-        // Neutral weights: costs differ by the 20 min arrival difference.
+        // With neutral weights, the costs differ only by the 20 min difference in arrival time.
         assert!((slow_riders / fast_riders - (-0.2f64 * 20.0).exp()).abs() < 1e-5);
-        // The same-stop change is walk, not wait.
+        // The change at the same stop counts as walking, not waiting.
         assert_eq!(fast.walk, 60);
         assert_eq!(fast.in_vehicle, 19 * 60);
         // Entering at 08:05 on average, arriving 08:30.
@@ -2303,7 +2338,7 @@ mod tests {
                 .unwrap()
                 .riders
         };
-        // 1 min faster with a transfer: favored when transfers are free.
+        // The path with a transfer is 1 min faster, so it gets more riders when transfers are free.
         assert!(riders(&NEUTRAL, "2 A>B | 5 B>C") > riders(&NEUTRAL, "1 A>C"));
         let penalized = Config {
             transfer_penalty_min: 5.0,
@@ -2314,7 +2349,7 @@ mod tests {
 
     #[test]
     fn going_out_and_back_in_costs_the_fare_gate_penalty() {
-        // Out of B's gates and in at D's, 3 minutes faster than staying on.
+        // Walking out of B's fare gates and in at D's gets there 3 minutes faster than staying on.
         let trips = "route_id,trip_id,service_id\n1,slow,W\n2,feeder,W\n5,fast,W\n";
         let stop_times = "trip_id,stop_id,arrival_time,departure_time,stop_sequence\n\
             slow,A,08:10:00,08:10:00,1\nslow,C,08:33:00,08:33:00,2\n\

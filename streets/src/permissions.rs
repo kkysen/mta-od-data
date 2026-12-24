@@ -1,11 +1,12 @@
-//! Which ways are streets, and which way along them one may walk,
-//! as R5 7.5.1 decides: `StreetLayer.isWayRoutable`, `StreetLayer.isImpassable`,
-//! `TypeOfEdgeLabeler`'s linkable edges, and
-//! `USTraversalPermissionLabeler`'s pedestrian permissions.
+//! Decides which ways are streets, and in which directions they can be walked,
+//! the way R5 7.5.1 does:
+//! `StreetLayer.isWayRoutable`, `StreetLayer.isImpassable`,
+//! the linkable edges in `TypeOfEdgeLabeler`,
+//! and the pedestrian permissions in `USTraversalPermissionLabeler`.
 
 use crate::osm::Tags;
 
-/// Whether R5 makes edges of a way: streets and paths, and platforms.
+/// Whether R5 makes edges from a way: true for streets, paths, and platforms.
 pub fn routable(tags: &Tags) -> bool {
     let highway = tags.get("highway");
     let street = highway.is_some_and(|h| !matches!(h, "services" | "rest_area" | "raceway"));
@@ -21,13 +22,13 @@ pub fn routable(tags: &Tags) -> bool {
     (street || platform) && exists(highway) && tags.get("cycleway").is_none_or(|c| exists(Some(c)))
 }
 
-/// Whether a point (a stop, an origin, or a destination) may be linked to a way:
-/// not a tunnel, covered, or a motorway.
+/// Whether a point (a stop, an origin, or a destination) may be linked to a way.
+/// Tunnels, covered ways, and motorways can't be linked.
 pub fn linkable(tags: &Tags) -> bool {
     !(tags.is("tunnel", "yes") || tags.is("covered", "yes") || tags.is("highway", "motorway"))
 }
 
-/// Whether a node splits a way into edges where it can't be passed.
+/// Whether a node can't be passed, so ways are split into edges there.
 pub fn impassable(tags: &Tags) -> bool {
     if tags.is_empty() {
         return false;
@@ -39,28 +40,29 @@ pub fn impassable(tags: &Tags) -> bool {
     tags.is("access", "no") && null_or_no("foot") && null_or_no("bicycle")
 }
 
-/// Whether one may walk a way from its first node to its last, and back.
+/// Whether a way may be walked from its first node to its last, and back.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Walk {
     pub forward: bool,
     pub backward: bool,
 }
 
-/// A permission, from a tag's value.
+/// A permission read from a tag's value.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Label {
     Yes,
     No,
-    /// `destination`, `private`, and the like: R5 doesn't route through these on foot.
+    /// `destination`, `private`, and similar values.
+    /// R5 doesn't route through these on foot.
     NoThruTraffic,
     Limited,
-    /// Unset, or a value R5 doesn't know: the parent's label applies.
+    /// Unset, or a value R5 doesn't recognize, so the parent's label applies.
     Unknown,
 }
 
 impl Label {
     fn from_tag(value: &str) -> Self {
-        // Some are like `designated;yes`.
+        // Some values look like `designated;yes`. Only the first part is used.
         let value = value
             .split(';')
             .next()
@@ -82,9 +84,12 @@ impl Label {
     }
 }
 
-/// `(access, foot)` before a way's own tags, by its `highway` (or platform) tag:
-/// R5's defaults, with the US's foot on cycleways and bridleways.
-/// Like R5, a major road's `_link` takes the road's: a motorway's ramps are no more walkable.
+/// The `(access, foot)` permissions for a way before its own tags are applied,
+/// based on its `highway` (or platform) tag.
+/// These are R5's defaults, including the US rule that allows walking
+/// on cycleways and bridleways.
+/// As in R5, a major road's `_link` gets the same defaults as the road,
+/// so motorway ramps are no more walkable than motorways.
 fn defaults(tags: &Tags) -> (Label, Label) {
     use Label::{No, Unknown, Yes};
     let key = match tags.get("highway") {
@@ -103,7 +108,7 @@ fn defaults(tags: &Tags) -> (Label, Label) {
     }
 }
 
-/// Which way along a way one may walk.
+/// The directions in which a way may be walked.
 pub fn walk(tags: &Tags) -> Walk {
     let (mut access, mut foot) = defaults(tags);
     let apply = |label: &mut Label, value: Label| {

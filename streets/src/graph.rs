@@ -1,5 +1,6 @@
-//! The walking network: vertices where ways meet or end, and edges along ways between them,
-//! made as R5 7.5.1's `StreetLayer.loadFromOsm` makes them.
+//! The walking network: vertices where ways meet or end,
+//! and edges that follow ways between those vertices.
+//! It's built the way R5 7.5.1's `StreetLayer.loadFromOsm` builds it.
 
 use std::ops::Range;
 
@@ -10,25 +11,26 @@ use crate::permissions::{self, Walk};
 use crate::snap::Index;
 use crate::{Mm, Split};
 
-/// The Earth's radius R5 measures with (`GeometryUtils.RADIUS_OF_EARTH_M`).
+/// The Earth radius that R5 uses (`GeometryUtils.RADIUS_OF_EARTH_M`).
 const EARTH_RADIUS_M: f64 = 6_367_450.0;
 
-/// Walking is taken from pieces of the network with fewer vertices than this,
-/// as R5 does (`StreetLayer.MIN_SUBGRAPH_SIZE`).
+/// Walking is disabled on pieces of the network with fewer vertices than this,
+/// as in R5 (`StreetLayer.MIN_SUBGRAPH_SIZE`).
 const MIN_PIECE: usize = 40;
 
-/// A street between two vertices, walkable one way, both, or neither.
+/// A street between two vertices, walkable in one direction, both, or neither.
 #[derive(Clone, Debug)]
 pub struct Edge {
     pub from: u32,
     pub to: u32,
     pub length: Mm,
     pub walk: Walk,
-    /// The OSM way it's along.
+    /// The OSM way the edge follows.
     pub way: i64,
-    /// Whether points may be linked to it (`permissions::linkable`).
+    /// Whether points may be linked to this edge (`permissions::linkable`).
     pub linkable: bool,
-    /// Its `(latitude, longitude)`s, from `from` to `to`, in `Graph::points`.
+    /// Where in `Graph::points` the edge's `(latitude, longitude)`s are,
+    /// in order from `from` to `to`.
     pub geometry: Range<u32>,
 }
 
@@ -37,15 +39,17 @@ pub struct Graph {
     /// Each vertex's `(latitude, longitude)`.
     pub vertices: Vec<(f64, f64)>,
     pub edges: Vec<Edge>,
-    /// Every edge's geometry, one after another.
+    /// All edges' geometry, stored one after another.
     pub points: Vec<(f64, f64)>,
-    /// `(to, length, edge)` of each walkable edge out of each vertex, from `out_start[v]`.
+    /// `(to, length, edge)` for each walkable edge out of each vertex.
+    /// Vertex `v`'s entries start at `out_start[v]`.
     pub(crate) out: Vec<(u32, Mm, u32)>,
     pub(crate) out_start: Vec<u32>,
     pub(crate) index: Index,
 }
 
-/// The great-circle distance between two `(latitude, longitude)`s, in meters, as R5 measures it.
+/// The great-circle distance in meters between two `(latitude, longitude)`s,
+/// computed as R5 computes it.
 pub fn distance_m((lat0, lon0): (f64, f64), (lat1, lon1): (f64, f64)) -> f64 {
     let (theta0, theta1) = (lat0.to_radians(), lat1.to_radians());
     let half_dlat = (theta1 - theta0) / 2.0;
@@ -55,8 +59,8 @@ pub fn distance_m((lat0, lon0): (f64, f64), (lat1, lon1): (f64, f64)) -> f64 {
 }
 
 impl Graph {
-    /// The network `osm`'s ways make,
-    /// split into edges at intersections, impassable nodes, and their ends.
+    /// Builds the network from `osm`'s ways,
+    /// splitting them into edges at intersections, impassable nodes, and way ends.
     pub fn build(osm: &Osm) -> Self {
         Self::build_pruning(osm, MIN_PIECE)
     }
@@ -73,7 +77,7 @@ impl Graph {
             let mut begin = 0;
             for n in 1..way.nodes.len() {
                 let node = way.nodes[n];
-                // Like R5, a way stops at a node the data lacks.
+                // As in R5, a way is cut off at a node that's missing from the data.
                 if !osm.nodes.contains_key(&node) {
                     break;
                 }
@@ -102,8 +106,9 @@ impl Graph {
         if nodes.iter().any(|id| !osm.nodes.contains_key(id)) {
             return;
         }
-        // An impassable node, like a locked gate, is a new vertex at each edge that reaches it,
-        // so no walk passes through it, as R5 does (`StreetLayer.getVertexIndexForOsmNode`).
+        // An impassable node, such as a locked gate, gets a new vertex
+        // for each edge that reaches it, so no walk can pass through it.
+        // R5 does the same (`StreetLayer.getVertexIndexForOsmNode`).
         let mut vertex = |id: i64, vertices: &mut Vec<(f64, f64)>| {
             let mut add = || {
                 vertices.push(osm.nodes[&id]);
@@ -124,7 +129,7 @@ impl Graph {
             .windows(2)
             .map(|p| distance_m(p[0], p[1]))
             .sum();
-        // Truncated to whole millimeters, as R5 does.
+        // Truncate to whole millimeters, as R5 does.
         let length = (length_m * 1000.0) as Mm;
         self.edges.push(Edge {
             from,
@@ -137,8 +142,8 @@ impl Graph {
         });
     }
 
-    /// Takes walking from strongly connected pieces with fewer than `min_piece` vertices,
-    /// along every edge touching them, as R5's `TarjanIslandPruner` does.
+    /// Disables walking on every edge that touches a strongly connected piece
+    /// with fewer than `min_piece` vertices, as R5's `TarjanIslandPruner` does.
     fn remove_islands(&mut self, min_piece: usize) {
         let n = self.vertices.len();
         let mut out = vec![Vec::new(); n];
@@ -166,7 +171,8 @@ impl Graph {
         }
     }
 
-    /// Builds the adjacency searches walk and the index snapping finds edges by.
+    /// Builds the adjacency lists that searches walk,
+    /// and the index that snapping uses to find edges.
     fn link(&mut self) {
         let n = self.vertices.len();
         let mut out = vec![Vec::new(); n];
@@ -199,8 +205,9 @@ impl Graph {
         &self.points[g.start as usize..g.end as usize]
     }
 
-    /// Where `(lat, lon)` links to the network, as R5 links points:
-    /// the nearest linkable edge walkable both ways, within 300 m, or failing that, 1600 m.
+    /// Where `(lat, lon)` links to the network, following R5's rule for linking points:
+    /// the nearest linkable edge that's walkable both ways, within 300 m,
+    /// or if there's none, within 1600 m.
     pub fn snap(&self, lat: f64, lon: f64) -> Option<Split> {
         self.index
             .nearest(self, lat, lon, 300.0)
@@ -219,7 +226,7 @@ fn strong_components(out: &[Vec<u32>]) -> Vec<u32> {
     let mut component = vec![UNSEEN; n];
     let mut components = 0;
     let mut next = 0;
-    // `(vertex, next of its edges to follow)`.
+    // `(vertex, index of its next edge to follow)`.
     let mut calls: Vec<(u32, usize)> = Vec::new();
     for root in 0..n as u32 {
         if index[root as usize] != UNSEEN {
@@ -284,9 +291,9 @@ mod tests {
         assert_ne!(c[4], c[2]);
     }
 
-    /// Way 1 west to east through nodes 1, 2, 3, 0.001 degrees of longitude apart,
-    /// and way 2 north from node 2 to 4, a tunnel, so not linkable.
-    /// Node 5 is a pond's: on no way.
+    /// Way 1 runs west to east through nodes 1, 2, and 3,
+    /// which are 0.001 degrees of longitude apart.
+    /// Way 2 runs north from node 2 to node 4 and is a tunnel, so it isn't linkable.
     fn osm() -> Osm {
         let tags = |pairs: &[(&str, &str)]| {
             pairs
@@ -322,7 +329,7 @@ mod tests {
         let g = Graph::build_pruning(&osm(), 0);
         assert_eq!(g.vertices.len(), 4);
         assert_eq!(g.edges.len(), 3);
-        // About 84 m a thousandth of a degree east at this latitude.
+        // At this latitude, a thousandth of a degree of longitude is about 84 m.
         let e = &g.edges[0];
         let expected = distance_m((40.7, -74.002), (40.7, -74.001));
         assert_eq!(e.length, (expected * 1000.0) as Mm);
@@ -334,7 +341,7 @@ mod tests {
         let mut osm = osm();
         osm.impassable.insert(2);
         let g = Graph::build_pruning(&osm, 0);
-        // Node 2 is a vertex for each of its three edges.
+        // Node 2 becomes a separate vertex for each of its three edges.
         assert_eq!(g.vertices.len(), 6);
         let (a, b) = (
             g.snap(40.7, -74.0015).unwrap(),
@@ -355,15 +362,15 @@ mod tests {
     #[test]
     fn snap_and_search() {
         let g = Graph::build_pruning(&osm(), 0);
-        // Just south of the middle of the first edge, not the tunnel's.
+        // Just south of the middle of the first edge, not the tunnel.
         let a = g.snap(40.6999, -74.0015).unwrap();
         assert_eq!(a.edge, 0);
-        // Halfway, measured flat as R5 measures along an edge,
-        // which is a few centimeters off its length measured round.
+        // Halfway along. R5 measures along an edge on a flat plane,
+        // which differs by a few centimeters from the great-circle length.
         assert_eq!(a.d0 + a.d1, g.edges[0].length);
         assert!(a.d0.abs_diff(a.d1) < 50, "{a:?}");
         assert!((11_000..11_200).contains(&a.to_edge), "{a:?}");
-        // Near the tunnel's top, it still links to the street.
+        // A point near the north end of the tunnel still links to the street.
         assert_ne!(g.snap(40.7009, -74.001).unwrap().edge, 2);
         // East of node 3, at the end of the second edge.
         let b = g.snap(40.7, -73.9995).unwrap();
@@ -374,18 +381,18 @@ mod tests {
         let to_b = search.to(&b).unwrap();
         let by_either_end = (g.edges[1].length + b.d1).min(b.d0);
         assert_eq!(to_b, a.to_edge + a.d1 + by_either_end + b.to_edge);
-        // Along its own edge, not around by its ends.
+        // A point on the same edge is reached along the edge, not around by its ends.
         let c = g.snap(40.7001, -74.0012).unwrap();
         assert_eq!(c.edge, 0);
         assert_eq!(search.to(&c), a.along(&c));
-        // Not within a limit shorter than the walk.
+        // A limit shorter than the walk doesn't reach it.
         search.run(&a, 50_000);
         assert_eq!(search.to(&b), None);
     }
 
     #[test]
     fn distances_as_r5_measures() {
-        // A degree of latitude on R5's sphere.
+        // One degree of latitude on R5's sphere.
         let m = distance_m((40.0, -74.0), (41.0, -74.0));
         assert!((m - EARTH_RADIUS_M.to_radians()).abs() < 1e-6, "{m}");
     }

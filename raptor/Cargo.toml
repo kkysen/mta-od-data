@@ -28,6 +28,6 @@ zip = { version = "9.1.1", default-features = false, features = ["deflate"] }
 pyo3-build-config = "0.30.1"
 
 [features]
-# Heap profiling: `dhat`'s allocator in place of `mimalloc`,
-# writing `dhat-heap.json` for each date assigned (see `scripts/profile-heap.sh`).
+# Heap profiling: uses `dhat`'s allocator instead of `mimalloc`,
+# and writes `dhat-heap.json` for each date assigned (see `scripts/profile-heap.sh`).
 dhat-heap = ["dep:dhat"]

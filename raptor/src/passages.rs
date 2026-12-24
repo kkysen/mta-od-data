@@ -1,20 +1,23 @@
-//! Passages inside the fare gates between complexes the MTA lists apart
-//! (`raptor/passages.json5`), like the 42 St Connection
-//! between 42 St-Bryant Pk/5 Av and Times Sq-42 St,
-//! which neither the station data nor `transfers.txt` joins.
+//! Passages inside the fare gates between complexes that the MTA lists separately
+//! (`raptor/passages.json5`).
+//! An example is the 42 St Connection
+//! between 42 St-Bryant Pk/5 Av and Times Sq-42 St.
+//! Neither the station data nor `transfers.txt` joins these complexes.
 //!
-//! A passage runs from one stop's platform to another's,
-//! timed as a complex's other walks between platforms are under OSM transfers:
-//! the straight-line distance between their stops at the walking speed (`Speeds`),
-//! plus a flight of stairs a level between them, which way unknown,
-//! after the average walk along the platform to the passage from a train at its end
-//! (`PlatformWalks`), as where along it the passage is isn't known.
-//! Every stop of either complex walks to every stop of the other through it,
-//! by its complex's own walks to and from the passage's ends,
-//! as RAPTOR takes one footpath a change.
-//! It's open while its route runs at its far end,
-//! from its first departure to its last arrival there on the date,
-//! and walked only when started then.
+//! A passage runs from one stop's platform to another's.
+//! It's timed like a complex's other walks between platforms under OSM transfers:
+//! the straight-line distance between the two stops at walking speed (`Speeds`),
+//! plus one flight of stairs for each level between them, in an unknown direction.
+//! A rider starting on the platform at one end of the passage
+//! first takes the average walk along that platform from the train to the passage
+//! (`PlatformWalks`), because it isn't known where along the platform the passage is.
+//! Every stop in either complex gets a walk through the passage
+//! to every stop in the other,
+//! using its complex's own walks to and from the passage's ends,
+//! because RAPTOR takes only one footpath per change.
+//! A passage is open while its route runs at its far end,
+//! from the route's first departure to its last arrival there on the date.
+//! The walk can be taken only if it starts while the passage is open.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -32,14 +35,14 @@ use crate::timetable::{StopIdx, Timetable, distance_m};
 #[serde(deny_unknown_fields)]
 pub struct Passage {
     pub name: String,
-    /// The two complexes it joins, in the order `ridership` names them together.
+    /// The two complexes it joins, in the order `ridership` uses to name them together.
     pub complexes: [ComplexId; 2],
     /// The stations at either end, by GTFS stop ID.
     pub from: String,
     pub to: String,
-    /// Levels of stairs between them.
+    /// Number of levels of stairs between the two ends.
     pub levels: u8,
-    /// The route whose trains at `to` it's open while they run.
+    /// The passage is open while this route's trains are running at `to`.
     pub open_with_route: String,
 }
 
@@ -49,8 +52,10 @@ struct File {
     passages: Vec<Passage>,
 }
 
-/// `passages.json5`'s passages, in `dir`, beside the config (`raptor/`):
-/// read each run rather than built in, so a stale build can't keep old ones.
+/// Loads the passages in `passages.json5` from `dir`,
+/// the directory that holds the config (`raptor/`).
+/// The file is read on each run instead of being compiled in,
+/// so a stale build can't keep old passages.
 pub fn load(dir: &Path) -> Result<Vec<Passage>> {
     let path = dir.join("passages.json5");
     let text =
@@ -61,10 +66,11 @@ pub fn load(dir: &Path) -> Result<Vec<Passage>> {
 }
 
 impl Timetable {
-    /// Walks between `complexes` through each of `passages`,
-    /// a flight of stairs a level (`Speeds::levels_secs`), while each is open.
-    /// A passage whose route doesn't run at its far end on this date is closed all day,
-    /// and one with an end the timetable doesn't serve is left out.
+    /// Adds walks between `complexes` through each of `passages`,
+    /// counting one flight of stairs per level (`Speeds::levels_secs`).
+    /// Each walk can be taken only while its passage is open.
+    /// A passage is left out if its route doesn't run at its far end on this date,
+    /// including when the timetable doesn't serve that end.
     pub fn use_passages(
         &mut self,
         passages: &[Passage],
@@ -81,7 +87,8 @@ impl Timetable {
                 continue;
             };
             let climb = speeds.levels_secs(p.levels);
-            // Through the passage between each end's stops, by their platforms' positions.
+            // The time through the passage between each pair of stops at its two ends,
+            // based on the stops' coordinates.
             let mut through: Vec<(StopIdx, StopIdx, Secs)> = Vec::new();
             for &f in &from {
                 for &t in &to {
@@ -94,13 +101,14 @@ impl Timetable {
                 }
             }
             let stops = |c: ComplexId| complexes.stops.get(&c).map_or(&[][..], Vec::as_slice);
-            // `from`'s complex first.
+            // Make `ours` the complex that `from` is in.
             let [mut ours, mut theirs] = p.complexes.map(stops);
             if from.iter().any(|f| theirs.contains(f)) {
                 (ours, theirs) = (theirs, ours);
             }
-            // In a set order, so dates whose timetables route alike have the same footpaths,
-            // and share one routing (`Timetable::routes_like`).
+            // A sorted map, so footpaths are added in a fixed order.
+            // Then dates with equivalent timetables get identical footpaths
+            // and can share one routing run (`Timetable::routes_like`).
             let mut walks: BTreeMap<(StopIdx, StopIdx), Secs> = BTreeMap::new();
             for &a in ours {
                 for &b in theirs {
@@ -109,8 +117,10 @@ impl Timetable {
                         let back = self.walk(b, t).zip(self.walk(f, a));
                         for (key, legs) in [((a, b), there), ((b, a), back)] {
                             let Some((mut x, y)) = legs else { continue };
-                            // Already on the passage's platform; a walk to it starts
-                            // with the walk along its own.
+                            // The rider is already on the passage's platform,
+                            // so add the walk along it.
+                            // A walk from another platform already includes
+                            // the walk along that platform.
                             if x == 0 {
                                 x = along.secs(&self.stops[key.0 as usize]).round() as Secs;
                             }
@@ -136,7 +146,8 @@ impl Timetable {
         }
     }
 
-    /// How long walking from `a` to `b` takes within a complex: 0 if they're one stop.
+    /// How long it takes to walk from `a` to `b` within a complex.
+    /// It's 0 if they're the same stop.
     fn walk(&self, a: StopIdx, b: StopIdx) -> Option<Secs> {
         if a == b {
             return Some(0);
@@ -147,7 +158,8 @@ impl Timetable {
             .map(|&(_, walk)| walk)
     }
 
-    /// From `route`'s first departure at any of `stops` to its last arrival there.
+    /// The times of `route`'s first departure from any of `stops`
+    /// and its last arrival at any of them.
     fn route_hours(&self, route: &str, stops: &[StopIdx]) -> Option<(Secs, Secs)> {
         let mut hours: Option<(Secs, Secs)> = None;
         for p in self.patterns.iter().filter(|p| p.route_id == route) {
@@ -155,7 +167,7 @@ impl Timetable {
                 if !stops.contains(s) {
                     continue;
                 }
-                // Not the previous or next date's, shifted into this one's.
+                // Skip the previous and next dates' trips, which are shifted into this date.
                 for t in p.trips.iter().filter(|t| t.day == 0) {
                     let (arrive, depart) = t.times[pos];
                     let (open, close) = hours.get_or_insert((depart, arrive));
@@ -167,7 +179,7 @@ impl Timetable {
         hours
     }
 
-    /// Whether the footpath from `from` to `to` is open to start walking at `t`.
+    /// Whether a walk on the footpath from `from` to `to` may start at time `t`.
     pub fn walk_open(&self, from: StopIdx, to: StopIdx, t: Secs) -> bool {
         if !self.has_hours.get(from as usize).copied().unwrap_or(false) {
             return true;
@@ -247,7 +259,7 @@ mod tests {
             tt
         };
         let first = build();
-        // Several, as an order that varies can come out the same.
+        // Build several times, because a random order can match by chance.
         assert!((0..20).all(|_| first.routes_like(&build())));
     }
 }
