@@ -1,22 +1,17 @@
 # Ridership by Station Direction
 
-This report counts the riders getting on and off trains at each station, separately for each direction.
-It also counts riders changing trains there, and riders staying on trains that stop there.
+Riders getting on and off trains at each station in each direction on an average weekday from 2025-08-19 to 2025-12-22, including fare evaders. [How to read this](#how-to-read-this).
 
-The figures are averages per weekday, including fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22.
-The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
-The Aug-Dec 2025 column shows the riders in the OD data for these dates, without scaling.
-The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+## Charts
 
-- On + Off: riders getting on or off trains. A rider changing trains counts both getting off and getting on.
-- Only On + Off is shown for every way of counting riders. The other columns use the Aug-Dec 2025 riders.
-- Transfers On + Off: the part of On + Off that is transfers, meaning every time getting on except the first of a rider's trip, and every time getting off except the last.
-- Riders Transferring: riders changing from one train to another. Each change counts once, though it is both an off and an on. If a rider gets off in one place and walks to get on in another, the change counts in both.
-- Staying On: riders who stay on a train that stops there.
-- Peak Hour: the hour with the most riders getting on or off, by the Aug-Dec 2025 figures. It is labeled with the time it starts.
-- On + Off in Peak Hour: the riders getting on or off in that hour.
+### Riders On and Off by Station Direction
 
-Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta_od_data/ridership/by_station_direction.md`.
+<details open>
+<summary>Chart</summary>
+
+![Riders On and Off by Station Direction](by_station_direction-riders.svg)
+
+</details>
 
 ## Table
 
@@ -975,13 +970,20 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 
 </details>
 
-## Charts
+## How to Read This
 
-### Riders On and Off by Station Direction
+- Aug-Dec 2025: riders as in the OD data for these dates, unscaled.
+- 2019: the OD data for these dates, scaled to the station entries counted in 2019.
+- On + Off: riders getting on or off. Changing trains counts as both.
+- Columns other than On + Off use only the Aug-Dec 2025 riders.
+- Transfers On + Off: the part of On + Off made to change trains.
+- Riders Transferring: each change of trains, counted once. If the rider walks between the two trains, it counts in both places.
+- Staying On: riders who stay on a train that stops there.
+- Peak Hour: the hour with the most On + Off in the Aug-Dec 2025 figures, named by when it starts.
 
-<details open>
-<summary>Chart</summary>
+Averages are over 103 weekdays.
 
-![Riders On and Off by Station Direction](by_station_direction-riders.svg)
+The MTA's origin-destination (OD) data estimates trips between stations, and `mta-od-data raptor assign-range` works out which trains they take.
+[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership).
 
-</details>
+Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta_od_data/ridership/by_station_direction.md`.

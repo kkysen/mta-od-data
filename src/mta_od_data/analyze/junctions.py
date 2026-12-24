@@ -42,7 +42,7 @@ from mta_od_data.prepare import od_parquet as year_parquet
 app = Typer()
 
 YEAR = 2026
-ROUTES_THROUGH = "DeKalb Av"
+ROUTES_THROUGH = "DeKalb Junction"
 
 
 def total(by_month: dict[str, Counted]) -> Counted:
@@ -113,7 +113,7 @@ def junctions(
     markdown_out: Annotated[Path | None, Option(help="The report")] = None,
 ) -> None:
     """Riders through the junctions involved in deinterlining,
-    and on the routes through DeKalb Av, on an average weekday."""
+    and on the routes through DeKalb Junction, on an average weekday."""
     # Imported here to avoid a cycle: `builds` imports `scale_od`,
     # which imports `analyze.common`, and so this package.
     from mta_od_data.builds import report_dates, routed
@@ -141,16 +141,21 @@ def junctions(
         preamble = [
             "# Riders Through Junctions",
             "",
-            "This report counts riders on trains through the junctions involved "
-            "in deinterlining, and on the routes through DeKalb Av, on an average "
-            f"weekday ({total(by_month).days} weekdays, {min(by_month)} to "
-            f"{max(by_month)}, routed by `assign-range`). Everyone on a train "
-            "that runs over a junction's tracks counts, once each, whether or "
-            "not they get on or off nearby.",
+            "Riders on trains through the deinterlining junctions, and on the "
+            "routes through DeKalb Junction, on an average weekday "
+            f"({min(by_month)} to {max(by_month)}). Everyone on a train counts, "
+            "wherever they get on or off. [How to read this](#how-to-read-this).",
             "",
-            "The OD data counts only paid riders. "
-            "`With evaders` divides them by 1 minus the MTA's fare evasion rate "
-            "for each date's quarter"
+        ]
+        how_to_read = [
+            "## How to Read This",
+            "",
+            "- **Through a junction**: on a train that runs over one of its "
+            "tracks. Each rider counts once per junction.",
+            "- **`Riders`**: paid riders only, as the OD (origin-destination) "
+            "data counts them.",
+            "- **`With evaders`**: `Riders` divided by 1 minus the MTA's fare "
+            "evasion rate for each date's quarter"
             + (
                 f". Dates after {latest_year} Q{latest_quarter}, the latest "
                 "quarter published, use its rate."
@@ -158,9 +163,11 @@ def junctions(
                 else "."
             ),
             "",
+            f"Routed by `assign-range` over {total(by_month).days} weekdays.",
+            "",
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        report = "\n".join([*preamble, ""]) + report
+        report = "\n".join([*preamble, report, *how_to_read])
         markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

@@ -13,8 +13,8 @@ from mta_od_data.analyze.path_riders import (
     load_fare_evasion,
 )
 
-DEKALB = "DeKalb Av (B,D,N,Q)"
-NOSTRAND = "Nostrand Av (2,3,4,5)"
+DEKALB = "DeKalb Junction (B,D,N,Q)"
+NOSTRAND = "Nostrand Junction (2,3,4,5)"
 
 
 def write_date(tmp_path: Path, day: date, days: int, paths: dict[str, float]) -> str:

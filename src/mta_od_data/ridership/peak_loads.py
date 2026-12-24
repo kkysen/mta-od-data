@@ -260,6 +260,38 @@ def pairs(
     return sorted(most_first, key=lambda r: place[of(r.of)])
 
 
+def highlights(found: Mapping[Measure, PeakLoads], layout: Layout) -> list[str]:
+    """A bullet each for the track with the most riders in an hour,
+    and the one with the fullest trains."""
+
+    def where(x: Load) -> str:
+        routes = " ".join(f"[{r}]" for r, _ in x.peak.routes)
+        line = x.of.line if isinstance(x.of, Track) else x.of
+        return f"{routes} from {layout.stop(x.a)} to {layout.stop(x.b)} ({line})"
+
+    def when(p: Peak) -> str:
+        hour = one_line(short_hour(hour_from(p.quarter)))
+        return f"{hour} on {p.day.several}" if p.day else hour
+
+    def first(measure: Measure) -> list[Load]:
+        return pairs(found[measure].tracks, layout.of, measure)[:1]
+
+    return [
+        *(
+            f"- **Most riders in an hour:** {where(x)}, "
+            f"with {x.peak.riders:,.0f} riders from {when(x.peak)}."
+            for x in first(Measure.RIDERS)
+        ),
+        # Not from the hours with fewer than 3 trains, which are a poor headline.
+        *(
+            f"- **Fullest trains:** {where(x)}, "
+            f"at {x.peak.share:.0%} of capacity from {when(x.peak)}, "
+            f"with {hourly(x.peak.trains)} trains."
+            for x in first(Measure.SHARE)
+        ),
+    ]
+
+
 # A section's tables, by the measure each one's rows are ranked on.
 type Tables = dict[Measure, list[str]]
 
@@ -314,7 +346,7 @@ TABLE_SUMMARIES = {
 
 @dataclass(frozen=True, slots=True)
 class Shown:
-    """A chart shown under its table."""
+    """A chart shown above its table."""
 
     summary: str
     title: str
@@ -324,9 +356,11 @@ class Shown:
 def section_body(
     tables: Tables, charts: Mapping[Measure, Sequence[Shown]], *, opened: bool
 ) -> str:
-    """Each table, with its charts below it."""
+    """Each table, with its charts above it."""
     lines: list[str] = []
     for measure, table in tables.items():
+        for c in charts[measure]:
+            lines += ["", *collapsible_chart(c.title, c.file, c.summary)]
         if len(tables) > 1:
             lines += [
                 *("", details(opened=opened)),
@@ -334,117 +368,57 @@ def section_body(
                 *(*table, "", "</details>"),
             ]
         else:
-            lines += table
-        for c in charts[measure]:
-            lines += ["", *collapsible_chart(c.title, c.file, c.summary)]
+            lines += ["", *table]
     return "\n".join(lines).lstrip("\n")
 
 
-INTRO = """\
-
-The main number here is a **load**:
-how many riders are on the trains leaving one stop for the next,
-in one direction, in one hour.
-The hour is the 60 minutes with the most riders,
-and it can start on any quarter hour.
-Each load is compared with **capacity**: how many riders those same trains hold.
-
-Each row of a load table is one place in one direction:
-
-- In the route and track tables, the place is the **peak load point**:
-  where that route or track has the most riders in an hour.
-- An **interstation** is the stretch between two neighboring stations on a track.
+HOW_TO_READ = """\
+- **Load**: how many riders are on the trains leaving one stop for the next,
+  in one direction, in the **peak hour**.
+  That's the 60 minutes with the most riders, starting on any quarter hour.
+- **Peak load point**: where a route or track has its highest load.
+- **Interstation**: the stretch between two neighboring stations on a track.
   On an express track, it passes the local stations in between.
-  Each interstation has a row for each direction, in its own busiest hour.
-- In the tables of loads into and out of Manhattan, its core, and Midtown,
-  each track crossing the edge of the area has a row,
-  and the last row is all of them together.
+- **Routes**: `15 [1]` is 15 trains of the 1.
+- **Table by % of Capacity**: where and when trains are fullest compared with AW2.
+  It uses hours with at least 3 trains, if there are any.
+  A fuller hour with fewer trains gets its own row,
+  unless it averages less than 1 train.
+- **Average Load**: how full a whole route or line is, not just its fullest point,
+  in the hour and direction in which riders spend the most time on its trains.
+  Each train counts for the minutes it takes to reach its next stop.
+  **Average Train** counts every train equally,
+  and **Average Rider** counts every rider equally.
+  **Both Ways** counts both directions in that same hour.
+- **Other tracks**: where a line doesn't have both express and local tracks.
+  A line's routes are those with at least 5% of its trains' minutes.
 
-In each row:
+The ridership data only gives an average day for each month and day of the week,
+so these numbers don't show busier days,
+or the crowding from trains that are late or bunched.
 
-- **From** and **To** are the stops the trains go between.
-- **Day**, where there is one, is which day's average the row comes from.
-- **Peak Hour** is the hour counted.
-- **Routes** shows how many of each route's trains run there in that hour:
-  `15 [1]` is 15 trains of the 1.
-  A track's trains include every route's trains that go over it.
-- **Trains** is the total number of trains.
-  Train counts are averages over many days, so they aren't always whole numbers.
-- **Riders per Hour** is the load.
-- **Guideline**, **AW2**, and **AW3** are how many riders those trains hold,
-  by three measures of capacity (explained below).
-  **%% of** each one is how full the trains are by that measure.
+Capacity:
 
-Some sections also have a **Table by %% of Capacity**.
-Its rows show where and when the trains are fullest compared with AW2,
-which can be another place, hour, or day, with fewer riders on fewer trains.
-It only considers hours with at least 3 trains, if there are any.
-Sometimes an hour with fewer than 3 trains is fuller,
-such as when the first express of the morning runs.
-That hour then gets its own row too,
-unless it averages less than 1 train, meaning the train only runs on some days.
-
-The **Average Load** tables show how full each whole route or line is,
-not just its fullest point.
-They count every train leaving a stop during that route's or line's **peak hour**,
-and each train counts for the minutes it takes to reach its next stop.
-The peak hour is the 60 minutes, starting on any quarter hour,
-in which riders spend the most time on its trains, in one direction.
-
-- **Average Train** is how full the trains are, with every train counted equally.
-- **Average Rider** is how full a rider's train is, with every rider counted equally,
-  so a packed train counts for more than an empty one.
-- Both are for the **peak direction**, the direction of the peak hour.
-  The **Both Ways** columns count both directions in that same hour.
-- A line's express and local tracks are listed separately,
-  each with every route's trains on them.
-  Its **other tracks** are where it doesn't have both express and local tracks.
-  The routes listed for a line are those
-  with at least 5%% of its trains' minutes in the hour, the most first.
-- The ridership data only gives an average day
-  for each month and day of the week.
-  So neither average shows days that are busier than others,
-  or the crowding from trains that are late or bunched.
-
-The three measures of capacity:
-
-- **Guideline** is NYCT's loading guideline,
-  as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
-  and [July 2025's tables](https://www.mta.info/document/179601).
-  At peak times, it's as many riders as AW2
-  if a route's trains come every 4 minutes or less,
+- **Guideline**: NYCT's loading guideline
+  ([fleet plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management),
+  [July 2025 tables](https://www.mta.info/document/179601)).
+  At peak (weekdays 7:00 to 9:30 AM and 4:00 to 6:30 PM),
+  it's as many riders as AW2 if a route's trains come every 4 minutes or less,
   and fewer the less often they come.
-  At other times, it's 50 riders in an A Division car, 55 in a 60-foot car,
-  and 90 in a 75-foot car.
-  That's about 125%% of the seats, except on the R211, which has fewer seats.
-  Peak times are 7:00 to 9:30 AM and 4:00 to 6:30 PM on weekdays.
-  An hour that is mostly outside them, such as one starting at 3:15 PM,
-  is compared with the off-peak guideline,
-  and so is every hour on a weekend.
-- **AW2** is every seat taken, plus standing riders with 3 square feet each.
-  **AW3**, a crush load, gives each standing rider 2 square feet.
-  The specifications of NYCT's newest cars define them this way,
-  such as the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%%20Tech%%20Spec.pdf).
-  The guideline is never more than AW2,
-  because at its highest, for frequent trains,
-  it also allows 3 square feet per standing rider.
-  The fleet plan's own volume/capacity ratios are also relative to AW2.
-  AW3 is calculated from AW2 and the number of seats.
-  The older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%%20Contract%%20Specification.pdf)
+  At other times, including hours that are mostly outside the peak,
+  it's 50 riders per A Division car, 55 per 60-foot car, and 90 per 75-foot car.
+- **AW2**: every seat taken, plus standing riders with 3 square feet each.
+  **AW3**, a crush load, gives them 2 square feet each,
+  and is calculated from AW2 and the number of seats.
+  Every car here uses the newest specifications' definitions, such as the
+  [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%20Tech%20Spec.pdf),
+  not those of the older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%20Contract%20Specification.pdf)
   and [R142A](https://web.archive.org/web/20200208062944/https://transitinnovation.org/wp-content/uploads/2019/12/R142A-Contract-Specifications.pdf)
-  specifications define both differently:
-  their AW2 has as many riders standing as sitting, 68 or 80 riders a car,
-  and their AW3 is 182, about 1.5 square feet per standing rider.
-  Every car here uses the newer definitions, so the cars can be compared.
-  With the R142's definition, the A Division's %% of AW3 would be a fifth lower.
-- Each route's trains are mostly from NYCT's November 2025 car assignments.
-  The A, B, and C are updated for the R211s they run,
-  and later changes are included
-  if they were made by the dates of this report (`peak_loads.json5`).
-  A car holds:
+  specifications, whose AW2 is lower and AW3 higher.
 
-%s
-"""
+Each route's cars are mostly from NYCT's November 2025 assignments,
+updated for the R211s on the A, B, and C
+and for later changes made by the dates of this report (`peak_loads.json5`)."""
 
 
 # The kinds of capacity in an average table, in column order.
@@ -745,6 +719,22 @@ def by_day_charts(
     }
 
 
+def section(
+    title: str,
+    tables: Tables,
+    charts: Mapping[Measure, Sequence[Shown]],
+    out: Path | None,
+) -> list[str]:
+    """A section of the report.
+    In a file, only `By Route` starts open, and every table starts closed.
+    Printed, everything is open, since there are no charts to show."""
+    body = section_body(tables, charts, opened=not out)
+    lines = collapsible_section(title, body, opened=not out)
+    if title == "By Route":
+        lines[0] = details(opened=True)
+    return lines
+
+
 @dataclass(frozen=True, slots=True)
 class Pages:
     """What the reports for every kind of day share."""
@@ -808,6 +798,13 @@ class Pages:
         sections |= peaks
         # These counts are the same for either measure.
         got = found.peaks[Measure.RIDERS]
+        which = (
+            f"Numbers are for an average {day.name}"
+            if day
+            else f"Each number is the highest of the {listed([d.name for d in of])} "
+            "averages"
+        )
+        counted = ", including fare evaders" if self.fare_evasion else ""
         report = [
             f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
             "",
@@ -816,8 +813,27 @@ class Pages:
                 if self.each_day and markdown_out
                 else []
             ),
+            "Riders per hour, in one direction, on the busiest stretch "
+            "of each route and track, compared with the trains' capacity. "
+            f"{which} for {span}{counted}. "
+            "[How to read this](#how-to-read-this).",
+            "",
+            "## Highlights",
+            "",
+            *highlights(found.peaks, layout),
+            *(
+                line
+                for title, tables in sections.items()
+                for line in ("", *section(title, tables, charts[title], out))
+            ),
+            "",
+            "## How to Read This",
+            "",
             riders,
-            *(INTRO % "\n".join(self.per_car())).splitlines(),
+            "",
+            *HOW_TO_READ.splitlines(),
+            "",
+            *self.per_car(),
             "",
             f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the "
             f"{got.trips:,.0f} daily train runs between two stops "
@@ -825,26 +841,12 @@ class Pages:
             "The track, interstation, and line numbers leave them out.",
             "",
             f"Produced by `{self.produced_by}`.",
-            *(
-                line
-                for title, tables in sections.items()
-                for line in (
-                    "",
-                    *collapsible_section(
-                        title,
-                        section_body(tables, charts[title], opened=not out),
-                        # Closed in a file: there are many, and headings help find one.
-                        opened=not out,
-                    ),
-                )
-            ),
         ]
         write("\n".join(report) + "\n", out)
 
     def per_car(self) -> list[str]:
-        # Open, unlike the other sections, since it's short and has no chart.
         lines = [
-            details(opened=True),
+            details(opened=False),
             "<summary>What Each Car Holds</summary>",
             "",
             table_row("Car", "Seats", "AW2", "AW3"),

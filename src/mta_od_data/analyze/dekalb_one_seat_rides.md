@@ -1,14 +1,12 @@
 # One-Seat Ride Analysis for Deinterlining 6 Av Express/Broadway Express at Atlantic Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg))
 
-Scenario: average weekday ridership (60 distinct days in the data, 2025-01 to 2025-12) on trains originating at stations served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg), south of Atlantic Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)), with destinations north of it (that is, trips that cross the junction). A one-seat ride is a trip without a transfer.
-
-Produced by `mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-routes B,D,N,Q --trunk-b N,Q,R --all-corridor-scenarios --csv-out data/dekalb_weekday_pairs.csv --markdown-out src/mta_od_data/analyze/dekalb_one_seat_rides.md`.
+Riders who board at ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) stations south of Atlantic Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)) and travel north of it, on an average weekday (2025-01 to 2025-12). A one-seat ride is a trip without a transfer. [How to read this](#how-to-read-this).
 
 ---
 
 ## Scenario Comparison
 
-Every scenario below has the same average weekday ridership, 163,203/weekday. Only the number of those riders who get a one-seat ride changes. A close one-seat ride needs no train change, only a short walk at the end. The "Close 1-Seat" percentage is of the riders without a direct one-seat ride. The other percentages are of all riders.
+"Close 1-Seat" percentages are of the riders without a direct one-seat ride. The other percentages are of all riders.
 
 <details open>
 <summary>Table</summary>
@@ -103,7 +101,7 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ## ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av Express, ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton
 
-Deinterlining scenario: 4 Av express served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg); Brighton served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg). To decide which trips are one-seat rides, each origin's current primary routes (the ones that cross the junction) are replaced by these assigned routes. Any non-primary routes it has, which never cross the junction, are unaffected, and a station on both corridors keeps access to both.
+Deinterlining scenario: 4 Av express served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg); Brighton served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg).
 
 ### Top 25 Origin/Destination Pairs
 
@@ -183,7 +181,7 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ## ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on 4 Av Express, ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on Brighton
 
-Deinterlining scenario: 4 Av express served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg); Brighton served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg). To decide which trips are one-seat rides, each origin's current primary routes (the ones that cross the junction) are replaced by these assigned routes. Any non-primary routes it has, which never cross the junction, are unaffected, and a station on both corridors keeps access to both.
+Deinterlining scenario: 4 Av express served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg); Brighton served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg).
 
 ### Top 25 Origin/Destination Pairs
 
@@ -261,8 +259,17 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ---
 
-## Notes on Reading These Tables
+## How to Read This
 
-- For `xfer` rows (riders without a direct one-seat ride), "Dist" is the distance from the destination to the nearest station on the origin's own effective corridor. The effective corridor uses the real routes in the baseline and the scenario's assigned routes otherwise. "Close?" says whether that distance is within 300m. A close `xfer` row is a *close one-seat ride*: no train change, only a short walk to the actual destination. `1-seat` rows are always `close` and `0m`. The source data records each destination as a station complex (a Complex ID), not a specific platform, so there's no way to tell which platform a rider used. The effective route already stops somewhere in that complex, which is where the rider really went.
-- In the per-pair table (and CSV), "1-Seat Destination" names the station that `dist_m` was measured to for an `xfer` row. This is the nearest station on the origin's own effective corridor, where the rider would have to be going for the trip to be a `1-seat` ride. It's empty for `1-seat` rows, since their actual destination already qualifies. The per-destination table leaves it out, because each of its rows averages many pairs.
-- In the per-destination table, "Close?" is the percentage of the destination's `xfer` riders who are close, and "Dist" is their average distance, weighted by ridership.
+- **One-seat ride** (`1-seat`): a trip without a transfer.
+- **Close one-seat ride** (`xfer` and `close`): the destination is within 300m of a station on the origin's corridor, so a short walk replaces the transfer.
+- **Effective one-seat ride**: either.
+- **"Dist"**: from the destination to that nearest station. `1-seat` rows are always `close` and `0m`.
+- **"1-Seat Destination"**: that nearest station.
+- **"Close?" and "Dist" by destination**: the percentage of its `xfer` riders who are close, and their average distance, weighted by ridership.
+
+Ridership is the average weekday over 60 days of OD (origin-destination) data. These trips all cross the junction.
+The data records destination complexes, not platforms, so a route that stops anywhere in the complex reaches it.
+In a scenario, each origin's routes through the junction are replaced by its corridor's assigned routes. Its other routes stay, and a station on both corridors keeps both.
+
+Produced by `mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-routes B,D,N,Q --trunk-b N,Q,R --all-corridor-scenarios --csv-out data/dekalb_weekday_pairs.csv --markdown-out src/mta_od_data/analyze/dekalb_one_seat_rides.md`.

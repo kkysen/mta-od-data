@@ -1,9 +1,25 @@
 # The `mta-od-data` Package
 
-The [top-level `README.md`](../../README.md) gives an overview of the CLI's subcommands.
-This file describes `fetch`, `build`, and `repin`, whose modules are in this folder.
-[`analyze/README.md`](analyze/README.md) describes the `analyze` subcommands,
-and [`raptor/README.md`](../../raptor/README.md) describes `raptor` and `ridership`.
+This covers `scale-od`, `fetch`, `build`, and `repin`,
+[how the pieces fit together](#how-the-pieces-fit-together), and the [tests](#tests).
+See also [`analyze`](analyze/README.md), and [`raptor`, `ridership`, and `peak-loads`](../../raptor/README.md).
+
+## `scale-od`
+
+Fits factors that scale the OD data's trips
+to another year's counted station entries,
+for each station complex and (month, weekday) slice.
+The entries come from the mta.info ridership spreadsheet,
+a pinned copy of which is on the `station-ridership` release.
+With `--to-counts`, it instead levels the data to its own year's counts.
+`ridership` fits the factors it needs to scale to 2019 itself, using the cache,
+so you don't need to run `scale-od` first.
+
+```sh
+uv run mta-od-data scale-od --year 2019 --out data/mta_od_scaled_to_2019.factors.parquet
+```
+
+See also [`scale_od.py`](scale_od.py) and `--help`.
 
 ## `fetch`
 
@@ -134,6 +150,10 @@ uv run mta-od-data fetch mbta
 
 Everything `build` writes is checked in so it can be reviewed and committed.
 A change from the MTA or OSM doesn't affect routing until the files are rebuilt and committed.
+Each command reads only pinned inputs:
+Geofabrik's extract from a particular date, the pinned GTFS versions,
+and the data.ny.gov CSVs checked in to `data/`.
+So every checkout builds the same files until those pins move.
 Each command downloads its inputs if they're missing.
 [`tests/test_built_files.py`](../../tests/test_built_files.py) fails when a checked-in file differs from what its command builds now.
 The test builds into the cache (`builds.built_platforms` and similar functions).
@@ -238,3 +258,72 @@ It needs `gh` signed in with permission to upload to the release.
 ```sh
 uv run mta-od-data repin osm
 ```
+
+## How the Pieces Fit Together
+
+This folder is a Python package with a `mta-od-data` command.
+It's built by `maturin`,
+which compiles the [`raptor`](../../raptor/) crate as the `mta_od_data._raptor` extension,
+so `uv sync` needs a Rust toolchain.
+
+```text
+OD CSV ──fetch od──> data/mta_od_2025.parquet ──analyze──> src/mta_od_data/analyze/*.md
+                              │
+GTFS (fetch gtfs) ──raptor assign-range──> routed paths
+                                                  │
+entry counts ──scale-od──> OD factors             │
+OSM (build platforms) ──> platforms.csv           │
+                         └──────────ridership──> src/mta_od_data/ridership/*.md
+```
+
+You don't have to run these steps in order.
+Each command builds its inputs when they're missing or out of date
+([`builds.py`](builds.py)).
+Downloads and the OD Parquet are kept in the gitignored `data/`.
+The OD Parquet is downloaded from a GitHub release,
+which avoids building it from MTA's 27GB CSV
+([details](#the-prepared-parquet-as-a-release-asset)).
+
+Results derived from these files, such as the routing and the OD factors that the reports read,
+are cached outside the repo, in `~/.cache/mta-od-data/`.
+Each cache entry is keyed on everything it was built from,
+so it's rebuilt only when one of those inputs changes,
+and only the dates affected by a change are routed again.
+When something new is built, entries unused for both a week and ten commits are deleted.
+`~/.cache/mta-od-data/` also holds the results of `analyze`'s queries on the OD data and `ridership`'s computed rows.
+DuckDB spills to `.scratch/duckdb/` in the repo.
+
+## Tests
+
+`pre-commit install` installs the git hooks in [`.pre-commit-config.yaml`](../../.pre-commit-config.yaml):
+`ruff`, `ty`, `pyrefly`, and `pytest` ([`tests/`](../../tests/)) for Python,
+and `cargo fmt`, `cargo clippy`, and `cargo test` for the Rust crates
+([`raptor`](../../raptor/), and [`streets`](../../streets/), for walking OpenStreetMap's streets).
+[`tests/test_analyze_snapshots.py`](../../tests/test_analyze_snapshots.py)
+reruns every `analyze` and `ridership` report and compares it with the committed `.md`.
+Like every other hook here, it only checks:
+if a report differs, it fails, shows the diff, and prints the command to regenerate the reports.
+Each report builds its inputs, just as its command does.
+So a commit that changes something routing reads reruns the routing in the hook,
+for the dates it checks, and a commit that changes nothing routing reads reruns no routing.
+
+These snapshot tests are marked `e2e` (see `pytest.ini_options` in [`pyproject.toml`](../../pyproject.toml)),
+because they can run routing, which takes a long time.
+They have their own hook, `pytest-e2e`, separate from `pytest`, which runs all the other tests (`-m "not e2e"`).
+So `SKIP=pytest-e2e git commit` runs only the quick tests.
+
+For the reports that need routing (the `ridership` reports, `free-transfers`, and `wait-times`),
+each commit checks only September 2025 (`--month 2025-09`),
+using the versions in the `2025-09/` folder beside each report.
+This takes a fifth of the routing and still records how each commit changes the numbers.
+The full reports are checked only in CI,
+which skips them in a PR if they've already passed on the same code and data.
+After a change to anything routing reads, `uv run pytest -m full` checks them locally, in about 4:00.
+A change to a month's report almost always changes the full report too,
+so whichever one failed, regenerate both:
+
+```sh
+uv run pytest tests/test_analyze_snapshots.py --regenerate
+```
+
+It rewrites every report that's out of date, which takes about 4:00 if it has to route again.

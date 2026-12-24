@@ -1,29 +1,53 @@
 # Ridership by Platform
 
-This report counts the riders getting on and off trains at each platform.
-It also counts riders changing trains there, and riders staying on trains that stop there.
+Riders getting on and off trains at each platform on an average weekday from 2025-09-16 to 2025-09-22, including fare evaders. [How to read this](#how-to-read-this).
 
-The figures are averages per weekday, including fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22.
-The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
-The Sep 2025 column shows the riders in the OD data for these dates, without scaling.
-The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+## Charts
 
-- On + Off: riders getting on or off trains. A rider changing trains counts both getting off and getting on.
-- Only On + Off is shown for every way of counting riders. The other columns use the Sep 2025 riders.
-- Transfers On + Off: the part of On + Off that is transfers, meaning every time getting on except the first of a rider's trip, and every time getting off except the last.
-- Riders Transferring: riders changing from one train to another. Each change counts once, though it is both an off and an on. If a rider gets off in one place and walks to get on in another, the change counts in both.
-- Staying On: riders who stay on a train that stops there.
-- Peak Hour: the hour with the most riders getting on or off, by the Sep 2025 figures. It is labeled with the time it starts.
-- On + Off in Peak Hour: the riders getting on or off in that hour.
-- Area (m²): the area of the platform's outline in OpenStreetMap.
-- On + Off per m² and On + Off in Peak Hour per m²: riders getting on or off over the day, or in the peak hour, divided by the area. They show how busy a platform is for its size, not how many people stand on it at once.
-- Most On Platform: the most riders on the platform at once on an average weekday. It counts those waiting to board, plus those who got off in the minute before.
-- Most On Platform At: the time when that happens.
-- Most On Platform per m²: Most On Platform divided by the area.
+### Riders On and Off by Platform
 
-Platforms are from OpenStreetMap's subway routes (© OpenStreetMap contributors, ODbL), by `mta-od-data build platforms`.
+<details open>
+<summary>Chart</summary>
 
-Produced by `mta-od-data ridership --by platform --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/by_platform.md`.
+![Riders On and Off by Platform](by_platform-riders.svg)
+
+</details>
+
+### Riders On and Off per m² of Platform
+
+<details open>
+<summary>Chart</summary>
+
+![Riders On and Off per m² of Platform](by_platform-per-m2.svg)
+
+</details>
+
+### Riders On and Off in the Peak Hour per m² of Platform
+
+<details open>
+<summary>Chart</summary>
+
+![Riders On and Off in the Peak Hour per m² of Platform](by_platform-peak-per-m2.svg)
+
+</details>
+
+### Most Riders on the Platform at Once
+
+<details open>
+<summary>Chart</summary>
+
+![Most Riders on the Platform at Once](by_platform-most-on-platform.svg)
+
+</details>
+
+### Most Riders on the Platform at Once per m²
+
+<details open>
+<summary>Chart</summary>
+
+![Most Riders on the Platform at Once per m²](by_platform-most-on-platform-per-m2.svg)
+
+</details>
 
 ## Table
 
@@ -925,49 +949,24 @@ Produced by `mta-od-data ridership --by platform --month 2025-09 --markdown-out 
 
 </details>
 
-## Charts
+## How to Read This
 
-### Riders On and Off by Platform
+- Sep 2025: riders as in the OD data for these dates, unscaled.
+- 2019: the OD data for these dates, scaled to the station entries counted in 2019.
+- On + Off: riders getting on or off. Changing trains counts as both.
+- Columns other than On + Off use only the Sep 2025 riders.
+- Transfers On + Off: the part of On + Off made to change trains.
+- Riders Transferring: each change of trains, counted once. If the rider walks between the two trains, it counts in both places.
+- Staying On: riders who stay on a train that stops there.
+- Peak Hour: the hour with the most On + Off in the Sep 2025 figures, named by when it starts.
+- On + Off per m² and in Peak Hour per m²: how busy a platform is for its size, not how many people stand on it at once.
+- Most On Platform: the most riders on it at once: those waiting to board, plus those who got off in the minute before.
 
-<details open>
-<summary>Chart</summary>
+Averages are over 22 weekdays.
 
-![Riders On and Off by Platform](by_platform-riders.svg)
+The MTA's origin-destination (OD) data estimates trips between stations, and `mta-od-data raptor assign-range` works out which trains they take.
+[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership).
 
-</details>
+Platforms are from OpenStreetMap's subway routes (© OpenStreetMap contributors, ODbL), by `mta-od-data build platforms`.
 
-### Riders On and Off per m² of Platform
-
-<details open>
-<summary>Chart</summary>
-
-![Riders On and Off per m² of Platform](by_platform-per-m2.svg)
-
-</details>
-
-### Riders On and Off in the Peak Hour per m² of Platform
-
-<details open>
-<summary>Chart</summary>
-
-![Riders On and Off in the Peak Hour per m² of Platform](by_platform-peak-per-m2.svg)
-
-</details>
-
-### Most Riders on the Platform at Once
-
-<details open>
-<summary>Chart</summary>
-
-![Most Riders on the Platform at Once](by_platform-most-on-platform.svg)
-
-</details>
-
-### Most Riders on the Platform at Once per m²
-
-<details open>
-<summary>Chart</summary>
-
-![Most Riders on the Platform at Once per m²](by_platform-most-on-platform-per-m2.svg)
-
-</details>
+Produced by `mta-od-data ridership --by platform --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/by_platform.md`.

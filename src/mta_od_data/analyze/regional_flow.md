@@ -1,16 +1,12 @@
 # Regional Flow: Lower Manhattan (Below 60th St / Congestion Relief Zone)
 
-Scenario: average weekday ridership (60 distinct days in the data, 2025-01 to 2025-12). Every origin-destination (OD) pair is classified by whether its origin and its destination are inside Lower Manhattan (below 60th St / Congestion Relief Zone).
-
-Produced by `mta-od-data analyze regional-flow --markdown-out src/mta_od_data/analyze/regional_flow.md`.
+Trips into, out of, within, and outside Lower Manhattan (below 60th St / Congestion Relief Zone), on an average weekday (2025-01 to 2025-12). [How to read this](#how-to-read-this).
 
 ---
 
 ## Headline Numbers
 
 Total: 3,962,101 riders/weekday
-
-Inter is trips that cross the region's boundary, in either direction. Intra is trips that start and end on the same side of it.
 
 <details open>
 <summary>Table</summary>
@@ -60,3 +56,15 @@ Inter is trips that cross the region's boundary, in either direction. Intra is t
 | 25 | 2,464 | 0.06% | in→in | Times Sq-42 St/PABT→Lexington Av/51-53 Sts |
 
 </details>
+
+---
+
+## How to Read This
+
+- **Inside**, **outside**: whether a trip's origin, then its destination, is in Lower Manhattan (below 60th St / Congestion Relief Zone).
+- **Inter**: trips that cross the region's boundary, in either direction.
+- **Intra**: trips that start and end on the same side of it.
+
+Ridership is the average weekday over 60 days of OD (origin-destination) data. Every OD pair is counted.
+
+Produced by `mta-od-data analyze regional-flow --markdown-out src/mta_od_data/analyze/regional_flow.md`.

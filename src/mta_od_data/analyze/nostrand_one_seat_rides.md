@@ -1,14 +1,12 @@
 # One-Seat Ride Analysis for Deinterlining 7 Av/West Side/Lexington Av/East Side at Franklin Av/Botanic Garden (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg))
 
-Scenario: average weekday ridership (60 distinct days in the data, 2025-01 to 2025-12) on trains originating at stations served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg), south of Franklin Av/Botanic Garden (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)), with destinations north of it (that is, trips that cross the junction). A one-seat ride is a trip without a transfer.
-
-Produced by `mta-od-data analyze one-seat-rides --boundary-complex-id 626 --origin-side south --dest-side north --routes 2,3,4,5 --primary-routes 2,3,4,5 --trunk-a 2,3 --trunk-a-label '7 Av/West Side' --trunk-b 4,5 --trunk-b-label 'Lexington Av/East Side' --origin-corridor-a-routes 2,5 --origin-corridor-a-label 'Nostrand Av Line' --origin-corridor-b-routes 3,4 --origin-corridor-b-label 'Eastern Pkwy/New Lots Line' --all-corridor-scenarios --csv-out data/nostrand_weekday_pairs.csv --markdown-out src/mta_od_data/analyze/nostrand_one_seat_rides.md`.
+Riders who board at ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) stations south of Franklin Av/Botanic Garden (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) and travel north of it, on an average weekday (2025-01 to 2025-12). A one-seat ride is a trip without a transfer. [How to read this](#how-to-read-this).
 
 ---
 
 ## Scenario Comparison
 
-Every scenario below has the same average weekday ridership, 66,992/weekday. Only the number of those riders who get a one-seat ride changes. A close one-seat ride needs no train change, only a short walk at the end. The "Close 1-Seat" percentage is of the riders without a direct one-seat ride. The other percentages are of all riders.
+"Close 1-Seat" percentages are of the riders without a direct one-seat ride. The other percentages are of all riders.
 
 <details open>
 <summary>Table</summary>
@@ -103,7 +101,7 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ## ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Nostrand Av Line, ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy/New Lots Line
 
-Deinterlining scenario: Nostrand Av Line served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg); Eastern Pkwy/New Lots Line served by ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg). To decide which trips are one-seat rides, each origin's current primary routes (the ones that cross the junction) are replaced by these assigned routes. Any non-primary routes it has, which never cross the junction, are unaffected, and a station on both corridors keeps access to both.
+Deinterlining scenario: Nostrand Av Line served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg); Eastern Pkwy/New Lots Line served by ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg).
 
 ### Top 25 Origin/Destination Pairs
 
@@ -183,7 +181,7 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ## ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Nostrand Av Line, ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Eastern Pkwy/New Lots Line
 
-Deinterlining scenario: Nostrand Av Line served by ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg); Eastern Pkwy/New Lots Line served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg). To decide which trips are one-seat rides, each origin's current primary routes (the ones that cross the junction) are replaced by these assigned routes. Any non-primary routes it has, which never cross the junction, are unaffected, and a station on both corridors keeps access to both.
+Deinterlining scenario: Nostrand Av Line served by ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg); Eastern Pkwy/New Lots Line served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg).
 
 ### Top 25 Origin/Destination Pairs
 
@@ -261,8 +259,17 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ---
 
-## Notes on Reading These Tables
+## How to Read This
 
-- For `xfer` rows (riders without a direct one-seat ride), "Dist" is the distance from the destination to the nearest station on the origin's own effective corridor. The effective corridor uses the real routes in the baseline and the scenario's assigned routes otherwise. "Close?" says whether that distance is within 300m. A close `xfer` row is a *close one-seat ride*: no train change, only a short walk to the actual destination. `1-seat` rows are always `close` and `0m`. The source data records each destination as a station complex (a Complex ID), not a specific platform, so there's no way to tell which platform a rider used. The effective route already stops somewhere in that complex, which is where the rider really went.
-- In the per-pair table (and CSV), "1-Seat Destination" names the station that `dist_m` was measured to for an `xfer` row. This is the nearest station on the origin's own effective corridor, where the rider would have to be going for the trip to be a `1-seat` ride. It's empty for `1-seat` rows, since their actual destination already qualifies. The per-destination table leaves it out, because each of its rows averages many pairs.
-- In the per-destination table, "Close?" is the percentage of the destination's `xfer` riders who are close, and "Dist" is their average distance, weighted by ridership.
+- **One-seat ride** (`1-seat`): a trip without a transfer.
+- **Close one-seat ride** (`xfer` and `close`): the destination is within 300m of a station on the origin's corridor, so a short walk replaces the transfer.
+- **Effective one-seat ride**: either.
+- **"Dist"**: from the destination to that nearest station. `1-seat` rows are always `close` and `0m`.
+- **"1-Seat Destination"**: that nearest station.
+- **"Close?" and "Dist" by destination**: the percentage of its `xfer` riders who are close, and their average distance, weighted by ridership.
+
+Ridership is the average weekday over 60 days of OD (origin-destination) data. These trips all cross the junction.
+The data records destination complexes, not platforms, so a route that stops anywhere in the complex reaches it.
+In a scenario, each origin's routes through the junction are replaced by its corridor's assigned routes. Its other routes stay, and a station on both corridors keeps both.
+
+Produced by `mta-od-data analyze one-seat-rides --boundary-complex-id 626 --origin-side south --dest-side north --routes 2,3,4,5 --primary-routes 2,3,4,5 --trunk-a 2,3 --trunk-a-label '7 Av/West Side' --trunk-b 4,5 --trunk-b-label 'Lexington Av/East Side' --origin-corridor-a-routes 2,5 --origin-corridor-a-label 'Nostrand Av Line' --origin-corridor-b-routes 3,4 --origin-corridor-b-label 'Eastern Pkwy/New Lots Line' --all-corridor-scenarios --csv-out data/nostrand_weekday_pairs.csv --markdown-out src/mta_od_data/analyze/nostrand_one_seat_rides.md`.

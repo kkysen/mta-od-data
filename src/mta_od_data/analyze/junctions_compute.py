@@ -35,17 +35,17 @@ class Junction:
 
 JUNCTIONS = [
     Junction(
-        "36 St, Queens (E,F,M,R)",
+        "36 St Junction, Queens (E,F,M,R)",
         # Queens Plaza and 21 St-Queensbridge, to 36 St and Roosevelt Av.
         (("G21", "G20"), ("G21", "G14"), ("B04", "G20"), ("B04", "G14")),
     ),
     Junction(
-        "DeKalb Av (B,D,N,Q)",
+        "DeKalb Junction (B,D,N,Q)",
         # Canal St and Grand St, over the bridge, to DeKalb Av and Atlantic Av.
         (("Q01", "R30"), ("Q01", "R31"), ("D22", "R30"), ("D22", "R31")),
     ),
     Junction(
-        "Nostrand Av (2,3,4,5)",
+        "Nostrand Junction (2,3,4,5)",
         # Franklin Av to President St, on the Nostrand Av Line, and to Nostrand Av
         # and, express, Crown Hts-Utica Av, on Eastern Pkwy.
         (("239", "241"), ("239", "248"), ("239", "250")),

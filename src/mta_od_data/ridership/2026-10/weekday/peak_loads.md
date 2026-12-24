@@ -2,127 +2,29 @@
 
 [Highest](../peak_loads.md) | **Weekday** | [Monday](../monday/peak_loads.md) | [Tuesday](../tuesday/peak_loads.md) | [Wednesday](../wednesday/peak_loads.md) | [Thursday](../thursday/peak_loads.md) | [Friday](../friday/peak_loads.md) | [Weekend](../weekend/peak_loads.md) | [Saturday](../saturday/peak_loads.md) | [Sunday](../sunday/peak_loads.md)
 
-Riders, including fare evaders, are for an average weekday, based on 22 weekdays from 2026-10-15 to 2026-10-21, as `raptor assign-range` routes them.
+Riders per hour, in one direction, on the busiest stretch of each route and track, compared with the trains' capacity. Numbers are for an average weekday for 2026-10-15 to 2026-10-21, including fare evaders. [How to read this](#how-to-read-this).
 
-The main number here is a **load**:
-how many riders are on the trains leaving one stop for the next,
-in one direction, in one hour.
-The hour is the 60 minutes with the most riders,
-and it can start on any quarter hour.
-Each load is compared with **capacity**: how many riders those same trains hold.
+## Highlights
 
-Each row of a load table is one place in one direction:
-
-- In the route and track tables, the place is the **peak load point**:
-  where that route or track has the most riders in an hour.
-- An **interstation** is the stretch between two neighboring stations on a track.
-  On an express track, it passes the local stations in between.
-  Each interstation has a row for each direction, in its own busiest hour.
-- In the tables of loads into and out of Manhattan, its core, and Midtown,
-  each track crossing the edge of the area has a row,
-  and the last row is all of them together.
-
-In each row:
-
-- **From** and **To** are the stops the trains go between.
-- **Day**, where there is one, is which day's average the row comes from.
-- **Peak Hour** is the hour counted.
-- **Routes** shows how many of each route's trains run there in that hour:
-  `15 [1]` is 15 trains of the 1.
-  A track's trains include every route's trains that go over it.
-- **Trains** is the total number of trains.
-  Train counts are averages over many days, so they aren't always whole numbers.
-- **Riders per Hour** is the load.
-- **Guideline**, **AW2**, and **AW3** are how many riders those trains hold,
-  by three measures of capacity (explained below).
-  **% of** each one is how full the trains are by that measure.
-
-Some sections also have a **Table by % of Capacity**.
-Its rows show where and when the trains are fullest compared with AW2,
-which can be another place, hour, or day, with fewer riders on fewer trains.
-It only considers hours with at least 3 trains, if there are any.
-Sometimes an hour with fewer than 3 trains is fuller,
-such as when the first express of the morning runs.
-That hour then gets its own row too,
-unless it averages less than 1 train, meaning the train only runs on some days.
-
-The **Average Load** tables show how full each whole route or line is,
-not just its fullest point.
-They count every train leaving a stop during that route's or line's **peak hour**,
-and each train counts for the minutes it takes to reach its next stop.
-The peak hour is the 60 minutes, starting on any quarter hour,
-in which riders spend the most time on its trains, in one direction.
-
-- **Average Train** is how full the trains are, with every train counted equally.
-- **Average Rider** is how full a rider's train is, with every rider counted equally,
-  so a packed train counts for more than an empty one.
-- Both are for the **peak direction**, the direction of the peak hour.
-  The **Both Ways** columns count both directions in that same hour.
-- A line's express and local tracks are listed separately,
-  each with every route's trains on them.
-  Its **other tracks** are where it doesn't have both express and local tracks.
-  The routes listed for a line are those
-  with at least 5% of its trains' minutes in the hour, the most first.
-- The ridership data only gives an average day
-  for each month and day of the week.
-  So neither average shows days that are busier than others,
-  or the crowding from trains that are late or bunched.
-
-The three measures of capacity:
-
-- **Guideline** is NYCT's loading guideline,
-  as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
-  and [July 2025's tables](https://www.mta.info/document/179601).
-  At peak times, it's as many riders as AW2
-  if a route's trains come every 4 minutes or less,
-  and fewer the less often they come.
-  At other times, it's 50 riders in an A Division car, 55 in a 60-foot car,
-  and 90 in a 75-foot car.
-  That's about 125% of the seats, except on the R211, which has fewer seats.
-  Peak times are 7:00 to 9:30 AM and 4:00 to 6:30 PM on weekdays.
-  An hour that is mostly outside them, such as one starting at 3:15 PM,
-  is compared with the off-peak guideline,
-  and so is every hour on a weekend.
-- **AW2** is every seat taken, plus standing riders with 3 square feet each.
-  **AW3**, a crush load, gives each standing rider 2 square feet.
-  The specifications of NYCT's newest cars define them this way,
-  such as the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%20Tech%20Spec.pdf).
-  The guideline is never more than AW2,
-  because at its highest, for frequent trains,
-  it also allows 3 square feet per standing rider.
-  The fleet plan's own volume/capacity ratios are also relative to AW2.
-  AW3 is calculated from AW2 and the number of seats.
-  The older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%20Contract%20Specification.pdf)
-  and [R142A](https://web.archive.org/web/20200208062944/https://transitinnovation.org/wp-content/uploads/2019/12/R142A-Contract-Specifications.pdf)
-  specifications define both differently:
-  their AW2 has as many riders standing as sitting, 68 or 80 riders a car,
-  and their AW3 is 182, about 1.5 square feet per standing rider.
-  Every car here uses the newer definitions, so the cars can be compared.
-  With the R142's definition, the A Division's % of AW3 would be a fifth lower.
-- Each route's trains are mostly from NYCT's November 2025 car assignments.
-  The ![A](/src/mta_od_data/bullets/A.svg) ![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg) are updated for the R211s they run,
-  and later changes are included
-  if they were made by the dates of this report (`peak_loads.json5`).
-  A car holds:
+- **Most riders in an hour:** ![F](/src/mta_od_data/bullets/F.svg) ![E](/src/mta_od_data/bullets/E.svg) from Court Sq-23 St to Lexington Av/53 St (53 St), with 31,558 riders from 8:00 to 9:00 AM.
+- **Fullest trains:** ![L](/src/mta_od_data/bullets/L.svg) from 14 St-Union Sq to 3 Av (Canarsie), at 87% of capacity from 5:15 to 6:15 PM, with 17 trains.
 
 <details open>
-<summary>What Each Car Holds</summary>
+<summary><h2>By Route</h2></summary>
 
-| Car | Seats | AW2 | AW3 |
-| --- | ---: | ---: | ---: |
-| A Division | 40 | 110 | 145 |
-| R143, R160, or R179 | 42 | 145 | 196 |
-| R211 | 30 | 145 | 202 |
-| R46, R68, or R68A | 72 | 175 | 226 |
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Each Route's Peak Load Point, Each Way](peak_loads-routes.svg)
 
 </details>
 
-(0.0%) 0 of the 227,707 daily train runs between two stops are on no track in `lines.json5`, for example because of reroutes. The track, interstation, and line numbers leave them out.
+<details open>
+<summary>Chart by Capacity</summary>
 
-Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out src/mta_od_data/ridership/2026-10/peak_loads.md`.
+![Each Route's Peak Load Point, Each Way, by Capacity](peak_loads-routes-capacity.svg)
 
-<details>
-<summary><h2>By Route</h2></summary>
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -183,16 +85,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each Route's Peak Load Point, Each Way](peak_loads-routes.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Each Route's Peak Load Point, Each Way, by Capacity](peak_loads-routes-capacity.svg)
+![Each Route's Peak Load Point, Each Way, by % of Capacity](peak_loads-routes-full.svg)
 
 </details>
 
@@ -258,17 +153,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Each Route's Peak Load Point, Each Way, by % of Capacity](peak_loads-routes-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>By Track</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Each Track's Peak Load Point, Each Way](peak_loads-tracks.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Each Track's Peak Load Point, Each Way, by Capacity](peak_loads-tracks-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -473,16 +375,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each Track's Peak Load Point, Each Way](peak_loads-tracks.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Each Track's Peak Load Point, Each Way, by Capacity](peak_loads-tracks-capacity.svg)
+![Each Track's Peak Load Point, Each Way, by % of Capacity](peak_loads-tracks-full.svg)
 
 </details>
 
@@ -694,17 +589,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Each Track's Peak Load Point, Each Way, by % of Capacity](peak_loads-tracks-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>By Interstation</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Each Interstation's Peak Load, Each Way](peak_loads-interstations.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Each Interstation's Peak Load, Each Way, by Capacity](peak_loads-interstations-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -1798,16 +1700,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each Interstation's Peak Load, Each Way](peak_loads-interstations.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by Capacity](peak_loads-interstations-capacity.svg)
+![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
 
 </details>
 
@@ -2914,17 +2809,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Average Load by Route</h2></summary>
+
+<details open>
+<summary>Chart in the Peak Direction</summary>
+
+![Average Load by Route in Its Peak Hour, Peak Direction](peak_loads-average-load-by-route.svg)
+
+</details>
+
+<details open>
+<summary>Chart in Both Directions</summary>
+
+![Average Load by Route in Its Peak Hour, Both Directions](peak_loads-average-load-by-route-both.svg)
+
+</details>
 
 <details>
 <summary>Table</summary>
@@ -2960,24 +2862,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
+</details>
+
+<details>
+<summary><h2>Average Load by Line</h2></summary>
+
 <details open>
 <summary>Chart in the Peak Direction</summary>
 
-![Average Load by Route in Its Peak Hour, Peak Direction](peak_loads-average-load-by-route.svg)
+![Average Load by Line in Its Peak Hour, Peak Direction](peak_loads-average-load-by-line.svg)
 
 </details>
 
 <details open>
 <summary>Chart in Both Directions</summary>
 
-![Average Load by Route in Its Peak Hour, Both Directions](peak_loads-average-load-by-route-both.svg)
+![Average Load by Line in Its Peak Hour, Both Directions](peak_loads-average-load-by-line-both.svg)
 
 </details>
-
-</details>
-
-<details>
-<summary><h2>Average Load by Line</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -3054,24 +2956,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart in the Peak Direction</summary>
-
-![Average Load by Line in Its Peak Hour, Peak Direction](peak_loads-average-load-by-line.svg)
-
-</details>
-
-<details open>
-<summary>Chart in Both Directions</summary>
-
-![Average Load by Line in Its Peak Hour, Both Directions](peak_loads-average-load-by-line-both.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Into Manhattan</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Into Manhattan, by Track](peak_loads-into-manhattan.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Into Manhattan, by Track, by Capacity](peak_loads-into-manhattan-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3102,16 +3004,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into Manhattan, by Track](peak_loads-into-manhattan.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Into Manhattan, by Track, by Capacity](peak_loads-into-manhattan-capacity.svg)
+![Into Manhattan, by Track, by % of Capacity](peak_loads-into-manhattan-full.svg)
 
 </details>
 
@@ -3143,17 +3038,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Into Manhattan, by Track, by % of Capacity](peak_loads-into-manhattan-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Out of Manhattan</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Out of Manhattan, by Track](peak_loads-out-of-manhattan.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Out of Manhattan, by Track, by Capacity](peak_loads-out-of-manhattan-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3184,16 +3086,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of Manhattan, by Track](peak_loads-out-of-manhattan.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Out of Manhattan, by Track, by Capacity](peak_loads-out-of-manhattan-capacity.svg)
+![Out of Manhattan, by Track, by % of Capacity](peak_loads-out-of-manhattan-full.svg)
 
 </details>
 
@@ -3225,17 +3120,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Out of Manhattan, by Track, by % of Capacity](peak_loads-out-of-manhattan-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Into the Core (Manhattan Below 60 St)</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Into the Core (Manhattan Below 60 St), by Track](peak_loads-into-the-core.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Into the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-into-the-core-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3267,16 +3169,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into the Core (Manhattan Below 60 St), by Track](peak_loads-into-the-core.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Into the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-into-the-core-capacity.svg)
+![Into the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-into-the-core-full.svg)
 
 </details>
 
@@ -3309,17 +3204,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Into the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-into-the-core-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Out of the Core (Manhattan Below 60 St)</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Out of the Core (Manhattan Below 60 St), by Track](peak_loads-out-of-the-core.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Out of the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-out-of-the-core-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3351,16 +3253,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of the Core (Manhattan Below 60 St), by Track](peak_loads-out-of-the-core.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Out of the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-out-of-the-core-capacity.svg)
+![Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-out-of-the-core-full.svg)
 
 </details>
 
@@ -3393,17 +3288,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-out-of-the-core-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Into Midtown (34 St to 60 St)</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Into Midtown (34 St to 60 St), by Track](peak_loads-into-midtown.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Into Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-into-midtown-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3436,16 +3338,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into Midtown (34 St to 60 St), by Track](peak_loads-into-midtown.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Into Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-into-midtown-capacity.svg)
+![Into Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-into-midtown-full.svg)
 
 </details>
 
@@ -3479,17 +3374,24 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Into Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-into-midtown-full.svg)
-
-</details>
-
 </details>
 
 <details>
 <summary><h2>Out of Midtown (34 St to 60 St)</h2></summary>
+
+<details open>
+<summary>Chart by Ridership</summary>
+
+![Out of Midtown (34 St to 60 St), by Track](peak_loads-out-of-midtown.svg)
+
+</details>
+
+<details open>
+<summary>Chart by Capacity</summary>
+
+![Out of Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-out-of-midtown-capacity.svg)
+
+</details>
 
 <details>
 <summary>Table by Ridership</summary>
@@ -3522,16 +3424,9 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 </details>
 
 <details open>
-<summary>Chart by Ridership</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of Midtown (34 St to 60 St), by Track](peak_loads-out-of-midtown.svg)
-
-</details>
-
-<details open>
-<summary>Chart by Capacity</summary>
-
-![Out of Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-out-of-midtown-capacity.svg)
+![Out of Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-out-of-midtown-full.svg)
 
 </details>
 
@@ -3565,11 +3460,71 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 
 </details>
 
-<details open>
-<summary>Chart by % of Capacity</summary>
+</details>
 
-![Out of Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-out-of-midtown-full.svg)
+## How to Read This
+
+Riders, including fare evaders, are for an average weekday, based on 22 weekdays from 2026-10-15 to 2026-10-21, as `raptor assign-range` routes them.
+
+- **Load**: how many riders are on the trains leaving one stop for the next,
+  in one direction, in the **peak hour**.
+  That's the 60 minutes with the most riders, starting on any quarter hour.
+- **Peak load point**: where a route or track has its highest load.
+- **Interstation**: the stretch between two neighboring stations on a track.
+  On an express track, it passes the local stations in between.
+- **Routes**: `15 [1]` is 15 trains of the 1.
+- **Table by % of Capacity**: where and when trains are fullest compared with AW2.
+  It uses hours with at least 3 trains, if there are any.
+  A fuller hour with fewer trains gets its own row,
+  unless it averages less than 1 train.
+- **Average Load**: how full a whole route or line is, not just its fullest point,
+  in the hour and direction in which riders spend the most time on its trains.
+  Each train counts for the minutes it takes to reach its next stop.
+  **Average Train** counts every train equally,
+  and **Average Rider** counts every rider equally.
+  **Both Ways** counts both directions in that same hour.
+- **Other tracks**: where a line doesn't have both express and local tracks.
+  A line's routes are those with at least 5% of its trains' minutes.
+
+The ridership data only gives an average day for each month and day of the week,
+so these numbers don't show busier days,
+or the crowding from trains that are late or bunched.
+
+Capacity:
+
+- **Guideline**: NYCT's loading guideline
+  ([fleet plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management),
+  [July 2025 tables](https://www.mta.info/document/179601)).
+  At peak (weekdays 7:00 to 9:30 AM and 4:00 to 6:30 PM),
+  it's as many riders as AW2 if a route's trains come every 4 minutes or less,
+  and fewer the less often they come.
+  At other times, including hours that are mostly outside the peak,
+  it's 50 riders per A Division car, 55 per 60-foot car, and 90 per 75-foot car.
+- **AW2**: every seat taken, plus standing riders with 3 square feet each.
+  **AW3**, a crush load, gives them 2 square feet each,
+  and is calculated from AW2 and the number of seats.
+  Every car here uses the newest specifications' definitions, such as the
+  [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%20Tech%20Spec.pdf),
+  not those of the older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%20Contract%20Specification.pdf)
+  and [R142A](https://web.archive.org/web/20200208062944/https://transitinnovation.org/wp-content/uploads/2019/12/R142A-Contract-Specifications.pdf)
+  specifications, whose AW2 is lower and AW3 higher.
+
+Each route's cars are mostly from NYCT's November 2025 assignments,
+updated for the R211s on the ![A](/src/mta_od_data/bullets/A.svg) ![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)
+and for later changes made by the dates of this report (`peak_loads.json5`).
+
+<details>
+<summary>What Each Car Holds</summary>
+
+| Car | Seats | AW2 | AW3 |
+| --- | ---: | ---: | ---: |
+| A Division | 40 | 110 | 145 |
+| R143, R160, or R179 | 42 | 145 | 196 |
+| R211 | 30 | 145 | 202 |
+| R46, R68, or R68A | 72 | 175 | 226 |
 
 </details>
 
-</details>
+(0.0%) 0 of the 227,707 daily train runs between two stops are on no track in `lines.json5`, for example because of reroutes. The track, interstation, and line numbers leave them out.
+
+Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out src/mta_od_data/ridership/2026-10/peak_loads.md`.

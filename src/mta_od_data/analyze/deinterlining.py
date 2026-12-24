@@ -93,7 +93,7 @@ class Junction:
 # Keyed by the scenario category the junction belongs to.
 JUNCTIONS = {
     "DeKalb": Junction(
-        name="DeKalb Av",
+        name="DeKalb Junction",
         borough="Bk",
         past="at DeKalb Av or beyond it in Brooklyn",
         # Borough Hall/Court St and Jay St-MetroTech, which the R reaches
@@ -861,24 +861,13 @@ class ScenarioResult:
             ]
 
         if transitions is not None:
-            lines.append(
-                transitions.markdown(
-                    h2=h2, top_n=top_n, close_threshold_m=close_threshold_m
-                )
-            )
+            lines.append(transitions.markdown(h2=h2, top_n=top_n))
 
         lines += [f"{h2} Top {top_n} Origin/Destination Pairs", ""]
         pairs: list[str] = [
-            "These pairs have both ends on the comparison's routes. Each row "
-            "adds up the riders in both directions between two stations, and "
-            "is written in the busier direction. The other columns are the "
-            "same in both directions. `% Total` is the pair's share of all "
-            "riders with both ends on these routes. `Type` is `1-seat` for a "
-            "one-seat ride and `xfer` for a trip that needs a transfer. For a "
-            "transfer, `Close?` says whether it is a close one-seat ride "
-            "(`close`) or not (`far`), `Dist` is the length of the shorter "
-            "walk, and `Walk` says whether that walk is at the origin or the "
-            "destination and names the station at the other end of the walk.",
+            f"The {top_n} pairs with the most riders among those with both ends "
+            "on the comparison's routes. Each adds up both directions and is "
+            "written in the busier one.",
             "",
             "| # | Riders | % Total | Type | Close? | Dist | Walk | "
             "Origin ↔ Destination |",
@@ -922,10 +911,6 @@ class ScenarioResult:
                 "",
             ]
             section = [
-                "These are riders with both ends on the comparison's routes. "
-                "`1-Seat %` is the share of them with a one-seat ride, and "
-                "`Effective %` the share with an effective one-seat ride.",
-                "",
                 f"| Riders | 1-Seat % | Effective % | {label.capitalize()} |",
                 table_rule("rrrl"),
             ]
@@ -1152,22 +1137,15 @@ class Transitions:
     def net(self) -> float:
         return self.gained - self.lost
 
-    def markdown(self, *, h2: str, top_n: int, close_threshold_m: float) -> str:
+    def markdown(self, *, h2: str, top_n: int) -> str:
         order = list(Outcome)
         lines = [
             f"{h2} What Changed, against {self.baseline_name}",
             "",
-            f"This table covers all {self.total:,.0f} riders with both ends "
-            f"on the comparison's routes. Rows (**was**) are what "
-            f"{self.baseline_name} gives them, and columns (**now**) what "
-            f"{self.scenario_name} would. Each cell is a number of riders and "
-            f"its share of that total. Riders on the diagonal keep the same "
-            f"outcome, and the other cells are the whole effect of the swap. "
-            f"`direct` is a one-seat ride, `close` is a close one-seat ride "
-            f"(a walk of {close_threshold_m:.0f}m or less), and `far` is "
-            f"neither. Below the table, `Gained` counts riders who go from "
-            f"`far` to `direct` or `close`, `Lost` counts those who go the "
-            f"other way, and `Net` is the difference.",
+            f"These are the {self.total:,.0f} riders with both ends on the "
+            f"comparison's routes. Rows (**was**) are their outcomes under "
+            f"{self.baseline_name}, and columns (**now**) under "
+            f"{self.scenario_name}.",
             "",
             # Each label says `was` or `now`, so no corner cell
             # has to name the two axes.
@@ -1187,7 +1165,7 @@ class Transitions:
                 )
             )
         # Gains and losses of an effective one-seat ride,
-        # as the paragraph above the matrix explains.
+        # as `How to Read This` explains.
         lines += [
             "",
             f"- Gained: {self.gained:,.0f} ({self.pct(self.gained)})",
@@ -1200,14 +1178,8 @@ class Transitions:
             lines += [
                 f"{h2} Biggest Changes, against {self.baseline_name}",
                 "",
-                f"These are the {top_n} station pairs with the most riders "
-                f"among those whose outcome changes, with both directions "
-                f"added together. Where a station's routes change, it shows "
-                f"the routes it loses (or all its routes, if it loses none), "
-                f"an arrow, and its routes under {self.scenario_name}. "
-                f"Otherwise it shows its routes today. `Dist` and `Walk` "
-                f"describe the walk under {self.scenario_name}, as in the "
-                f"pairs table below.",
+                f"The {top_n} station pairs with the most riders among those "
+                f"whose outcome changes, with both directions added together.",
                 "",
                 "| # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |",
                 table_rule("rrllrll"),
@@ -1231,15 +1203,8 @@ class Transitions:
             lines += [
                 f"{h2} Biggest Changes by Station, against {self.baseline_name}",
                 "",
-                f"This table adds up all the changed pairs by station. A "
-                f"pair counts at both of its ends, so across all stations "
-                f"`Riders` comes to twice the riders who change outcome in the "
-                f"matrix. `Net` is the riders here who gain an effective "
-                f"one-seat ride minus those who lose one, counting both "
-                f"directions. The top {top_n} stations are ranked by the size "
-                f"of `Net`, whether it is a gain or a loss. Riders who only "
-                f"move between `direct` and `close` still have an effective "
-                f"one-seat ride, so they don't count toward `Net`.",
+                f"The changed pairs added up by station. The top {top_n} are "
+                f"ranked by the size of `Net`, whether a gain or a loss.",
                 "",
                 "| # | Riders | Net | "
                 + " | ".join(f"{before}→{after}" for before, after in TRANSITIONS)
@@ -1395,70 +1360,34 @@ class ScenarioComparisonResult:
             assert path is not None
             result.write_csv(path)
 
-    def comparison_table_markdown(
-        self, *, close_threshold_m: float, evasion: float
-    ) -> str:
+    def comparison_table_markdown(self, *, evasion: float) -> str:
         routes = ",".join(sorted(self.comparison.routes))
         header = (
             "| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | "
             "Effective 1-Seat | Δ |\n" + table_rule("l" + "r" * 7)
         )
 
-        # The both-ends table comes first,
-        # and the detailed tables below cover the same riders.
+        # `Through` comes first if there is a junction,
+        # since it shows the junction's effect best.
+        # Then the both-ends table,
+        # whose riders the detailed tables below cover.
         # These are the trips the routes could carry from start to finish.
         # A trip with only one end on them can never be a one-seat ride,
         # since that needs a shared route, which puts both ends in scope,
         # so such trips only lower the percentages.
         #
-        # The two are sibling `###` tables,
+        # These are sibling `###` tables,
         # since they answer different questions
-        # and neither is a part of the other's answer.
-        lines = [
-            "## Scenario Comparison",
-            "",
-            f"`Both Ends on the Comparison's Routes` shows what each "
-            f"scenario does for the riders it could give a one-seat ride. "
-            f"`Either End on the Comparison's Routes` adds riders with only "
-            f"one end on those routes, to show the effect against every trip "
-            f"that uses them at either end. In each table, the total number "
-            f"of riders is the same under every scenario. `Direct 1-Seat` "
-            f"counts one-seat rides, `Close 1-Seat` counts close one-seat "
-            f"rides (a walk of {close_threshold_m:.0f}m or less), and "
-            f"`Effective 1-Seat` counts both. Each `Δ` is the change from "
-            f"{self.baseline.scenario.name}.",
-            "",
-            "### Both Ends on the Comparison's Routes",
-            "",
-            f"This table covers the {self.results[0].both_ends.total:,.0f} "
-            f"riders whose origin *and* destination are served by {routes}. "
-            f"These are the trips these routes could carry from start to "
-            f"finish, including the many that keep a one-seat ride under every "
-            f"scenario. Apart from the `Either End` table, every table in this "
-            f"report covers only these riders, or some of them.",
-            "",
-            header,
-        ]
-        for r in self.results:
-            lines.append(
-                r.both_ends.markdown_row(
-                    r.scenario.name,
-                    None if r is self.baseline else self.baseline.both_ends,
-                )
-            )
+        # and none is a part of another's answer.
+        lines = ["## Scenario Comparison", ""]
 
         if (junction := self.comparison.junction) is not None:
             lines += [
-                "",
                 f"### Through {junction.name}",
                 "",
-                f"This table covers the {self.baseline.through.total:,.0f} of "
-                f"those riders with one end {junction.past} and the other not, "
-                f"so their trips go through the junction. `Kept` is a "
-                f"scenario's effective one-seat riders as a percentage of "
-                f"{self.baseline.scenario.name}'s. It is a net figure: riders "
-                f"who gain an effective one-seat ride offset riders who lose "
-                f"one.",
+                f"These {self.baseline.through.total:,.0f} riders have both "
+                f"ends on {routes} and go through the junction: one end is "
+                f"{junction.past}, and the other isn't.",
                 "",
                 "| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | "
                 "Effective 1-Seat | Δ | Kept |",
@@ -1488,19 +1417,33 @@ class ScenarioComparisonResult:
                 f"evaders, at {evasion:.1%} (the average of the MTA's fare "
                 f"evasion rates over these months), the changes in effective "
                 f"one-seat riders through {junction.name} are: {net}.",
+                "",
             ]
+
+        lines += [
+            "### Both Ends on the Comparison's Routes",
+            "",
+            f"These {self.results[0].both_ends.total:,.0f} riders start *and* "
+            f"end at stations on {routes}. Apart from the `Either End` table, "
+            f"every table here covers only them, or some of them.",
+            "",
+            header,
+        ]
+        for r in self.results:
+            lines.append(
+                r.both_ends.markdown_row(
+                    r.scenario.name,
+                    None if r is self.baseline else self.baseline.both_ends,
+                )
+            )
 
         lines += [
             "",
             "### Either End on the Comparison's Routes",
             "",
-            f"This table covers the {self.results[0].overall.total:,.0f} "
-            f"riders with *either* end served by {routes}, including everyone "
-            f"in the `Both Ends` table. The added riders need a transfer under "
-            f"every scenario, because one end of their trip has none of these "
-            f"routes. Some of them have a close one-seat ride, and that can "
-            f"differ between scenarios. These riders lower every percentage, "
-            f"so a junction's effect looks much smaller against this total.",
+            f"These {self.results[0].overall.total:,.0f} riders have at least "
+            f"one end on {routes}. Those added here need a transfer in every "
+            f"scenario, so the percentages are much lower.",
             "",
             header,
         ]
@@ -1514,10 +1457,67 @@ class ScenarioComparisonResult:
         lines.append("")
         return "\n".join(lines)
 
+    def how_to_read_markdown(
+        self, *, close_threshold_m: float, data: str, invocation: str
+    ) -> str:
+        """The last section: definitions, then method, for the whole report.
+        `data` says which days of ridership the numbers average."""
+        routes = ",".join(sorted(self.comparison.routes))
+        baseline = self.baseline.scenario.name
+        lines = [
+            "## How to Read This",
+            "",
+            f"- **One-seat ride** (`1-seat`, `direct`): no transfer, because one "
+            f"of {routes} serves both stations.",
+            f"- **Close one-seat ride** (`close`): needs a transfer, but not with "
+            f"a straight-line walk of {close_threshold_m:.0f}m or less at one end: "
+            f"to a station with a train to the destination, or from a station "
+            f"that a train from the origin reaches.",
+            "- **`xfer`**: needs a transfer. **`far`**: `xfer`, but not close.",
+            "- **`Dist`**, **`Walk`**: the shorter walk's length, then whether it "
+            "is at the origin or destination, and the station it links to.",
+            "- **`% Total`**: share of all riders with both ends on these routes.",
+            "- **`1-Seat %`**, **`Effective %`**: share of a station's riders "
+            "with that kind of ride.",
+        ]
+        if self.labelled:
+            lines += [
+                f"- **`Δ`**: change from {baseline}.",
+                "- **Gained**, **Lost**: riders going from `far` to `direct` or "
+                "`close`, or the reverse. **Net** is gained minus lost. Moves "
+                "between `direct` and `close` don't count.",
+                "- **`8 Av (N->B)`**: a changed station's lost routes (all its "
+                "routes if it loses none), then its new ones. `Dist` and `Walk` "
+                "are under the new scenario.",
+            ]
+            if self.comparison.junction is not None:
+                lines.append(
+                    f"- **`Kept`**: effective one-seat riders as a percentage of "
+                    f"{baseline}'s, with gains offsetting losses."
+                )
+        lines += [
+            "",
+            f"{data} Pairs count if any compared scenario puts their ends on "
+            f"these routes.",
+        ]
+        if not self.labelled:
+            lines.append("Station tables use riders with both ends on them.")
+        else:
+            lines.append(
+                "Totals don't change between scenarios. `Either End`'s "
+                "added riders can have close one-seat rides, which vary by "
+                "scenario. By station, a changed pair counts at "
+                "both ends, so `Riders` adds up to twice those who change."
+            )
+        lines += ["", f"Produced by `{invocation}`.", ""]
+        return "\n".join(lines)
+
     def render_markdown(
         self,
         *,
         preamble: str,
+        data: str,
+        invocation: str,
         close_threshold_m: float,
         evasion: float,
         top_n: int,
@@ -1526,11 +1526,7 @@ class ScenarioComparisonResult:
         sections = [
             preamble,
             *(
-                [
-                    self.comparison_table_markdown(
-                        close_threshold_m=close_threshold_m, evasion=evasion
-                    )
-                ]
+                [self.comparison_table_markdown(evasion=evasion)]
                 if self.labelled
                 else []
             ),
@@ -1545,6 +1541,11 @@ class ScenarioComparisonResult:
                 for result, path in zip(
                     self.results, self.csv_paths(csv_out), strict=True
                 )
+            ),
+            self.how_to_read_markdown(
+                close_threshold_m=close_threshold_m,
+                data=data,
+                invocation=invocation,
             ),
         ]
         return "\n---\n\n".join(sections)
@@ -1800,35 +1801,26 @@ def deinterlining(
         result.write_csvs(csv_out)
 
     if markdown_out:
-        invocation = produced_by(ctx)
         preamble = "\n".join(
             [
                 "# Deinterlining Scenario Comparison: "
                 f"{' + '.join(comparison.categories)}",
                 "",
-                f"Average {day_type_label} ridership ({n_distinct_days} distinct "
-                f"days in the data, {coverage.first_month} to "
-                f"{coverage.last_month}), for every origin/destination pair "
-                f"with both ends served by {','.join(sorted(routes_set))} "
-                f"under any scenario compared here. The comparison also gives "
-                f"totals that include pairs with only one end on those routes.",
-                "",
-                f"A one-seat ride is a trip without a transfer: here, at least "
-                f"one of {','.join(sorted(routes_set))} serves both the origin "
-                f"and the destination station. A close one-seat ride is a trip "
-                f"that needs a transfer, but would not with a walk of "
-                f"{close_threshold_m:.0f}m or less (in a straight line) at one "
-                f"end. The walk can be at the origin, to a station with a train "
-                f"to the destination, or at the destination, from a station "
-                f"that a train from the origin reaches. An effective one-seat "
-                f"ride is either a one-seat ride or a close one.",
-                "",
-                f"Produced by `{invocation}`.",
+                f"One-seat rides for riders on {','.join(sorted(routes_set))} "
+                f"under each scenario, on an average {day_type_label} "
+                f"({coverage.first_month} to {coverage.last_month}). An effective "
+                f"one-seat ride needs no transfer, or none if you walk up to "
+                f"{close_threshold_m:.0f}m. [How to read this](#how-to-read-this).",
                 "",
             ]
         )
         report = result.render_markdown(
             preamble=preamble,
+            data=(
+                f"Ridership is the average {day_type_label} over {n_distinct_days} "
+                f"days of OD (origin-destination) data."
+            ),
+            invocation=str(produced_by(ctx)),
             close_threshold_m=close_threshold_m,
             evasion=average_evasion(
                 load_fare_evasion(None), coverage.first_month, coverage.last_month

@@ -1,19 +1,17 @@
 # Ridership by Line
 
-This report counts the ridership of each line, a stretch of track.
-Line ridership is everyone on a train over any part of the line's track, including riders just passing through.
-A rider's trip counts once for each line, even if it rides it twice.
-A line with express tracks also has separate rows for its `local` and `express` tracks.
+Riders on each line, a stretch of track, on an average weekday from 2025-08-19 to 2025-12-22, including fare evaders. A line's riders include those just passing through. [How to read this](#how-to-read-this).
 
-The figures are averages per weekday, including fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22.
-The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
-The Aug-Dec 2025 column shows the riders in the OD data for these dates, without scaling.
-The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+## Charts
 
-- Peak Hour: the hour with the most riders joining the line, by the Aug-Dec 2025 figures. It is labeled with the time it starts. Riders join a line by getting on a train there, or by already being on board when the train enters the line's track.
-- Riders in Peak Hour: the riders who join in that hour.
+### Riders by Line
 
-Produced by `mta-od-data ridership --by line --markdown-out src/mta_od_data/ridership/by_line.md`.
+<details open>
+<summary>Chart</summary>
+
+![Riders by Line](by_line-riders.svg)
+
+</details>
 
 ## Table
 
@@ -108,13 +106,18 @@ Produced by `mta-od-data ridership --by line --markdown-out src/mta_od_data/ride
 
 </details>
 
-## Charts
+## How to Read This
 
-### Riders by Line
+- Aug-Dec 2025: riders as in the OD data for these dates, unscaled.
+- 2019: the OD data for these dates, scaled to the station entries counted in 2019.
+- Peak Hour: the hour when the most riders join the line, in the Aug-Dec 2025 figures, named by when it starts.
+- Riders in Peak Hour: the riders who join then, by getting on or by riding onto the line's track.
 
-<details open>
-<summary>Chart</summary>
+A rider's trip counts once for each line, even if it rides it twice.
+A line with express tracks also has separate rows for its `local` and `express` tracks.
+Averages are over 103 weekdays.
 
-![Riders by Line](by_line-riders.svg)
+The MTA's origin-destination (OD) data estimates trips between stations, and `mta-od-data raptor assign-range` works out which trains they take.
+[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership).
 
-</details>
+Produced by `mta-od-data ridership --by line --markdown-out src/mta_od_data/ridership/by_line.md`.
