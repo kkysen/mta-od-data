@@ -66,11 +66,12 @@ def collapsible_tables(report: str, *, opened: bool) -> str:
     return "\n".join(out)
 
 
-def collapsible_chart(title: str, file: str) -> list[str]:
-    """A chart, open to begin with."""
+def collapsible_chart(title: str, file: str, summary: str = "The chart") -> list[str]:
+    """A chart, open to begin with, under its `summary`:
+    one of its own if another chart is under the same heading."""
     return [
         details(opened=True),
-        "<summary>The chart</summary>",
+        f"<summary>{summary}</summary>",
         "",
         f"![{title}]({file})",
         "",

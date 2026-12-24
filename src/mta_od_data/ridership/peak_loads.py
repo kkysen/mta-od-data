@@ -194,6 +194,10 @@ an average over the weekdays, so not always whole.
 """
 
 
+# What each of `section_charts`' is under, to tell them apart when closed.
+CHART_SUMMARIES = ("The chart by riders", "The chart by % of capacity")
+
+
 def section_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
 ) -> list[tuple[str, str]]:
@@ -312,8 +316,11 @@ def peak_loads(
                 *table,
                 *(
                     x
-                    for chart, file in charts.get(title, [])
-                    for x in ("", *collapsible_chart(chart, file))
+                    # There are no charts if the report isn't to a file.
+                    for summary, (chart, file) in zip(
+                        CHART_SUMMARIES, charts.get(title, []), strict=False
+                    )
+                    for x in ("", *collapsible_chart(chart, file, summary))
                 ),
             )
         ),

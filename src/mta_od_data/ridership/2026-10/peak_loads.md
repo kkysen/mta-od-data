@@ -111,14 +111,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Each route's peak load point, each way](peak_loads-routes.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Each route's peak load point, each way, by % of capacity](peak_loads-routes-full.svg)
 
@@ -329,14 +329,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Each track's peak load point, each way](peak_loads-tracks.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Each track's peak load point, each way, by % of capacity](peak_loads-tracks-full.svg)
 
@@ -373,14 +373,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Into Manhattan, by track](peak_loads-into-manhattan.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Into Manhattan, by track, by % of capacity](peak_loads-into-manhattan-full.svg)
 
@@ -417,14 +417,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Out of Manhattan, by track](peak_loads-out-of-manhattan.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Out of Manhattan, by track, by % of capacity](peak_loads-out-of-manhattan-full.svg)
 
@@ -462,14 +462,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Into the core (Manhattan below 60 St), by track](peak_loads-into-the-core.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Into the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-into-the-core-full.svg)
 
@@ -507,14 +507,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Out of the core (Manhattan below 60 St), by track](peak_loads-out-of-the-core.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Out of the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-out-of-the-core-full.svg)
 
@@ -553,14 +553,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Into Midtown (34 St to 60 St), by track](peak_loads-into-midtown.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Into Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-into-midtown-full.svg)
 
@@ -599,14 +599,14 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by riders</summary>
 
 ![Out of Midtown (34 St to 60 St), by track](peak_loads-out-of-midtown.svg)
 
 </details>
 
 <details open>
-<summary>The chart</summary>
+<summary>The chart by % of capacity</summary>
 
 ![Out of Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-out-of-midtown-full.svg)
 
