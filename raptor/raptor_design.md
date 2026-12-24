@@ -251,7 +251,6 @@ Riders who plan their car walk their bell curve's average, about 14 m (`cars`).
 So a 600 ft platform's walk is 26s, 0.19 of its length,
 which is the average where the stairs are known.
 The Staten Island Railway's platforms have no measured edges, so they get no walk.
-Cross-platform changes are free under both `transfers` settings.
 
 Where OSM maps a station's insides well enough to join two platforms,
 the walk along OSM's indoor ways between them (`raptor/osm_walks.csv`, `mta-od-data osm-walks`)
