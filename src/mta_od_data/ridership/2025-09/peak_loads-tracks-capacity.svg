@@ -645,14 +645,13 @@ text {
 <text x="422.1" y="2207.0" class="label" text-anchor="end">10</text>
 <circle cx="388.8" cy="2203.0" r="7.5" fill="#009952"/><text x="388.8" y="2206.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
 <text x="377.5" y="2207.0" class="label" text-anchor="end">13</text>
-<text x="479.6" y="2200.0" class="label" text-anchor="start">Franklin Av-</text>
-<text x="479.6" y="2214.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="2207.0" class="label" text-anchor="start">Franklin Av</text>
 <text x="764.8" y="2207.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M786.8,2183.0h147.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.8z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av-Medgar Evers College 5:15 to 6:15 PM, AW2 capacity (% full): 25,300 (28%)</title></path>
+<path class="s2" d="M786.8,2183.0h147.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.8z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av 5:15 to 6:15 PM, AW2 capacity (% full): 25,300 (28%)</title></path>
 <text x="942.6" y="2193.0">25,300 (28%)</text>
-<path class="s1" d="M786.8,2197.0h139.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.4z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av-Medgar Evers College 5:15 to 6:15 PM, Guideline capacity (% full): 23,900 (29%)</title></path>
+<path class="s1" d="M786.8,2197.0h139.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.4z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av 5:15 to 6:15 PM, Guideline capacity (% full): 23,900 (29%)</title></path>
 <text x="934.2" y="2207.0">23,900 (29%)</text>
-<path class="s3" d="M786.8,2211.0h196.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.1z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av-Medgar Evers College 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 33,350 (21%)</title></path>
+<path class="s3" d="M786.8,2211.0h196.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.1z"><title>Eastern Pkwy express Atlantic Av 13 [4] 10 [5] Franklin Av 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 33,350 (21%)</title></path>
 <text x="990.9" y="2221.0">33,350 (21%)</text>
 <text x="16.0" y="2257.0" class="label" text-anchor="start">Broadway-7 Av</text>
 <text x="321.0" y="2257.0" class="label" text-anchor="end">Chambers St</text>
@@ -669,18 +668,18 @@ text {
 <path class="s3" d="M786.8,2261.0h196.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.1z"><title>Broadway-7 Av Chambers St 12 [3] 11 [2] Park Pl 8:15 to 9:15 AM, AW3 capacity, a crush load (% full): 33,350 (25%)</title></path>
 <text x="990.9" y="2271.0">33,350 (25%)</text>
 <text x="16.0" y="2307.0" class="label" text-anchor="start">Lenox Av</text>
-<text x="321.0" y="2307.0" class="label" text-anchor="end">110 St-Malcolm X Plaza</text>
+<text x="321.0" y="2307.0" class="label" text-anchor="end">110 St</text>
 <circle cx="433.4" cy="2303.0" r="7.5" fill="#d82233"/><text x="433.4" y="2306.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
 <text x="422.1" y="2307.0" class="label" text-anchor="end">11</text>
 <circle cx="388.8" cy="2303.0" r="7.5" fill="#d82233"/><text x="388.8" y="2306.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="377.5" y="2307.0" class="label" text-anchor="end">12</text>
 <text x="479.6" y="2307.0" class="label" text-anchor="start">96 St</text>
 <text x="764.8" y="2307.0" class="label" text-anchor="end">7:45 to 8:45 AM</text>
-<path class="s2" d="M786.8,2283.0h147.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.8z"><title>Lenox Av 110 St-Malcolm X Plaza 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, AW2 capacity (% full): 25,300 (30%)</title></path>
+<path class="s2" d="M786.8,2283.0h147.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.8z"><title>Lenox Av 110 St 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, AW2 capacity (% full): 25,300 (30%)</title></path>
 <text x="942.6" y="2293.0">25,300 (30%)</text>
-<path class="s1" d="M786.8,2297.0h139.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.4z"><title>Lenox Av 110 St-Malcolm X Plaza 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, Guideline capacity (% full): 23,900 (32%)</title></path>
+<path class="s1" d="M786.8,2297.0h139.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.4z"><title>Lenox Av 110 St 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, Guideline capacity (% full): 23,900 (32%)</title></path>
 <text x="934.2" y="2307.0">23,900 (32%)</text>
-<path class="s3" d="M786.8,2311.0h196.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.1z"><title>Lenox Av 110 St-Malcolm X Plaza 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, AW3 capacity, a crush load (% full): 33,350 (23%)</title></path>
+<path class="s3" d="M786.8,2311.0h196.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.1z"><title>Lenox Av 110 St 12 [2] 11 [3] 96 St 7:45 to 8:45 AM, AW3 capacity, a crush load (% full): 33,350 (23%)</title></path>
 <text x="990.9" y="2321.0">33,350 (23%)</text>
 <text x="16.0" y="2357.0" class="label" text-anchor="start">Manhattan Bridge</text>
 <text x="321.0" y="2357.0" class="label" text-anchor="end">Canal St</text>
@@ -1268,13 +1267,13 @@ text {
 <text x="414.9" y="4507.0" class="label" text-anchor="end">8</text>
 <circle cx="388.8" cy="4503.0" r="7.5" fill="#d82233"/><text x="388.8" y="4506.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="377.5" y="4507.0" class="label" text-anchor="end">9</text>
-<text x="479.6" y="4507.0" class="label" text-anchor="start">110 St-Malcolm X Plaza</text>
+<text x="479.6" y="4507.0" class="label" text-anchor="start">110 St</text>
 <text x="764.8" y="4507.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
-<path class="s2" d="M786.8,4483.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St-Malcolm X Plaza 4:30 to 5:30 PM, AW2 capacity (% full): 18,700 (32%)</title></path>
+<path class="s2" d="M786.8,4483.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St 4:30 to 5:30 PM, AW2 capacity (% full): 18,700 (32%)</title></path>
 <text x="903.0" y="4493.0">18,700 (32%)</text>
-<path class="s1" d="M786.8,4497.0h94.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.4z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St-Malcolm X Plaza 4:30 to 5:30 PM, Guideline capacity (% full): 16,400 (36%)</title></path>
+<path class="s1" d="M786.8,4497.0h94.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.4z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St 4:30 to 5:30 PM, Guideline capacity (% full): 16,400 (36%)</title></path>
 <text x="889.2" y="4507.0">16,400 (36%)</text>
-<path class="s3" d="M786.8,4511.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St-Malcolm X Plaza 4:30 to 5:30 PM, AW3 capacity, a crush load (% full): 24,650 (24%)</title></path>
+<path class="s3" d="M786.8,4511.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Lenox Av 96 St 9 [2] 8 [3] 110 St 4:30 to 5:30 PM, AW3 capacity, a crush load (% full): 24,650 (24%)</title></path>
 <text x="938.7" y="4521.0">24,650 (24%)</text>
 <text x="16.0" y="4557.0" class="label" text-anchor="start">Eastern Pkwy local</text>
 <text x="321.0" y="4557.0" class="label" text-anchor="end">Nevins St</text>
@@ -1291,35 +1290,32 @@ text {
 <path class="s3" d="M786.8,4561.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Eastern Pkwy local Nevins St 10 [2] 7 [3] Hoyt St 8:00 to 9:00 AM, AW3 capacity, a crush load (% full): 24,650 (30%)</title></path>
 <text x="938.7" y="4571.0">24,650 (30%)</text>
 <text x="16.0" y="4607.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="321.0" y="4600.0" class="label" text-anchor="end">Franklin Av-</text>
-<text x="321.0" y="4614.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="4607.0" class="label" text-anchor="end">Franklin Av</text>
 <circle cx="429.8" cy="4603.0" r="7.5" fill="#009952"/><text x="429.8" y="4606.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="418.5" y="4607.0" class="label" text-anchor="end">7</text>
 <circle cx="392.4" cy="4603.0" r="7.5" fill="#d82233"/><text x="392.4" y="4606.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="381.1" y="4607.0" class="label" text-anchor="end">10</text>
-<text x="479.6" y="4600.0" class="label" text-anchor="start">President St-</text>
-<text x="479.6" y="4614.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="4607.0" class="label" text-anchor="start">President St</text>
 <text x="764.8" y="4607.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M786.8,4583.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 7 [5] President St-Medgar Evers College 5:15 to 6:15 PM, AW2 capacity (% full): 18,700 (30%)</title></path>
+<path class="s2" d="M786.8,4583.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Eastern Pkwy Franklin Av 10 [2] 7 [5] President St 5:15 to 6:15 PM, AW2 capacity (% full): 18,700 (30%)</title></path>
 <text x="903.0" y="4593.0">18,700 (30%)</text>
-<path class="s1" d="M786.8,4597.0h95.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.0z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 7 [5] President St-Medgar Evers College 5:15 to 6:15 PM, Guideline capacity (% full): 16,500 (34%)</title></path>
+<path class="s1" d="M786.8,4597.0h95.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.0z"><title>Eastern Pkwy Franklin Av 10 [2] 7 [5] President St 5:15 to 6:15 PM, Guideline capacity (% full): 16,500 (34%)</title></path>
 <text x="889.8" y="4607.0">16,500 (34%)</text>
-<path class="s3" d="M786.8,4611.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 7 [5] President St-Medgar Evers College 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 24,650 (23%)</title></path>
+<path class="s3" d="M786.8,4611.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Eastern Pkwy Franklin Av 10 [2] 7 [5] President St 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 24,650 (23%)</title></path>
 <text x="938.7" y="4621.0">24,650 (23%)</text>
 <text x="16.0" y="4657.0" class="label" text-anchor="start">Nostrand Av</text>
-<text x="321.0" y="4650.0" class="label" text-anchor="end">President St-</text>
-<text x="321.0" y="4664.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="4657.0" class="label" text-anchor="end">President St</text>
 <circle cx="429.8" cy="4653.0" r="7.5" fill="#009952"/><text x="429.8" y="4656.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="418.5" y="4657.0" class="label" text-anchor="end">7</text>
 <circle cx="392.4" cy="4653.0" r="7.5" fill="#d82233"/><text x="392.4" y="4656.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="381.1" y="4657.0" class="label" text-anchor="end">10</text>
 <text x="479.6" y="4657.0" class="label" text-anchor="start">Sterling St</text>
 <text x="764.8" y="4657.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s2" d="M786.8,4633.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Nostrand Av President St-Medgar Evers College 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, AW2 capacity (% full): 18,700 (27%)</title></path>
+<path class="s2" d="M786.8,4633.0h108.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.2z"><title>Nostrand Av President St 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, AW2 capacity (% full): 18,700 (27%)</title></path>
 <text x="903.0" y="4643.0">18,700 (27%)</text>
-<path class="s1" d="M786.8,4647.0h95.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.0z"><title>Nostrand Av President St-Medgar Evers College 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, Guideline capacity (% full): 16,500 (31%)</title></path>
+<path class="s1" d="M786.8,4647.0h95.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.0z"><title>Nostrand Av President St 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, Guideline capacity (% full): 16,500 (31%)</title></path>
 <text x="889.8" y="4657.0">16,500 (31%)</text>
-<path class="s3" d="M786.8,4661.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Nostrand Av President St-Medgar Evers College 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, AW3 capacity, a crush load (% full): 24,650 (20%)</title></path>
+<path class="s3" d="M786.8,4661.0h143.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.9z"><title>Nostrand Av President St 10 [2] 7 [5] Sterling St 5:30 to 6:30 PM, AW3 capacity, a crush load (% full): 24,650 (20%)</title></path>
 <text x="938.7" y="4671.0">24,650 (20%)</text>
 <text x="16.0" y="4707.0" class="label" text-anchor="start">White Plains Rd</text>
 <text x="321.0" y="4707.0" class="label" text-anchor="end">219 St</text>
@@ -1362,20 +1358,18 @@ text {
 <path class="s3" d="M786.8,4811.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Pelham 125 St 8 [6] 8 [6X] 3 Av-138 St 4:15 to 5:15 PM, AW3 capacity, a crush load (% full): 23,200 (30%)</title></path>
 <text x="930.0" y="4821.0">23,200 (30%)</text>
 <text x="16.0" y="4857.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="321.0" y="4850.0" class="label" text-anchor="end">President St-</text>
-<text x="321.0" y="4864.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="4857.0" class="label" text-anchor="end">President St</text>
 <circle cx="426.2" cy="4853.0" r="7.5" fill="#d82233"/><text x="426.2" y="4856.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="414.9" y="4857.0" class="label" text-anchor="end">7</text>
 <circle cx="388.8" cy="4853.0" r="7.5" fill="#009952"/><text x="388.8" y="4856.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="377.5" y="4857.0" class="label" text-anchor="end">9</text>
-<text x="479.6" y="4850.0" class="label" text-anchor="start">Franklin Av-</text>
-<text x="479.6" y="4864.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="4857.0" class="label" text-anchor="start">Franklin Av</text>
 <text x="764.8" y="4857.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s2" d="M786.8,4833.0h101.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.6z"><title>Eastern Pkwy President St-Medgar Evers College 9 [5] 7 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, AW2 capacity (% full): 17,600 (37%)</title></path>
+<path class="s2" d="M786.8,4833.0h101.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.6z"><title>Eastern Pkwy President St 9 [5] 7 [2] Franklin Av 7:15 to 8:15 AM, AW2 capacity (% full): 17,600 (37%)</title></path>
 <text x="896.4" y="4843.0">17,600 (37%)</text>
-<path class="s1" d="M786.8,4847.0h87.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.8z"><title>Eastern Pkwy President St-Medgar Evers College 9 [5] 7 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, Guideline capacity (% full): 15,300 (43%)</title></path>
+<path class="s1" d="M786.8,4847.0h87.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.8z"><title>Eastern Pkwy President St 9 [5] 7 [2] Franklin Av 7:15 to 8:15 AM, Guideline capacity (% full): 15,300 (43%)</title></path>
 <text x="882.6" y="4857.0">15,300 (43%)</text>
-<path class="s3" d="M786.8,4861.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Eastern Pkwy President St-Medgar Evers College 9 [5] 7 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 23,200 (28%)</title></path>
+<path class="s3" d="M786.8,4861.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Eastern Pkwy President St 9 [5] 7 [2] Franklin Av 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 23,200 (28%)</title></path>
 <text x="930.0" y="4871.0">23,200 (28%)</text>
 <text x="16.0" y="4907.0" class="label" text-anchor="start">Nostrand Av</text>
 <text x="321.0" y="4907.0" class="label" text-anchor="end">Sterling St</text>
@@ -1383,14 +1377,13 @@ text {
 <text x="414.9" y="4907.0" class="label" text-anchor="end">7</text>
 <circle cx="388.8" cy="4903.0" r="7.5" fill="#009952"/><text x="388.8" y="4906.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="377.5" y="4907.0" class="label" text-anchor="end">9</text>
-<text x="479.6" y="4900.0" class="label" text-anchor="start">President St-</text>
-<text x="479.6" y="4914.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="4907.0" class="label" text-anchor="start">President St</text>
 <text x="764.8" y="4907.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s2" d="M786.8,4883.0h101.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.6z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St-Medgar Evers College 7:15 to 8:15 AM, AW2 capacity (% full): 17,600 (36%)</title></path>
+<path class="s2" d="M786.8,4883.0h101.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.6z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St 7:15 to 8:15 AM, AW2 capacity (% full): 17,600 (36%)</title></path>
 <text x="896.4" y="4893.0">17,600 (36%)</text>
-<path class="s1" d="M786.8,4897.0h87.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.8z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St-Medgar Evers College 7:15 to 8:15 AM, Guideline capacity (% full): 15,300 (41%)</title></path>
+<path class="s1" d="M786.8,4897.0h87.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.8z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St 7:15 to 8:15 AM, Guideline capacity (% full): 15,300 (41%)</title></path>
 <text x="882.6" y="4907.0">15,300 (41%)</text>
-<path class="s3" d="M786.8,4911.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St-Medgar Evers College 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 23,200 (27%)</title></path>
+<path class="s3" d="M786.8,4911.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Nostrand Av Sterling St 9 [5] 7 [2] President St 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 23,200 (27%)</title></path>
 <text x="930.0" y="4921.0">23,200 (27%)</text>
 <text x="16.0" y="4957.0" class="label" text-anchor="start">6 Av</text>
 <text x="321.0" y="4957.0" class="label" text-anchor="end">Broadway-Lafayette St</text>
@@ -1432,29 +1425,29 @@ text {
 <text x="932.3" y="5071.0">23,580 (24%)</text>
 <text x="16.0" y="5107.0" class="label" text-anchor="start">Queens Blvd</text>
 <text x="321.0" y="5100.0" class="label" text-anchor="end">Sutphin Blvd-</text>
-<text x="321.0" y="5114.0" class="label" text-anchor="end">Archer Av-JFK Airport</text>
+<text x="321.0" y="5114.0" class="label" text-anchor="end">Archer Av-JFK</text>
 <circle cx="411.1" cy="5103.0" r="7.5" fill="#0062cf"/><text x="411.1" y="5106.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
 <text x="399.8" y="5107.0" class="label" text-anchor="end">12</text>
 <text x="479.6" y="5107.0" class="label" text-anchor="start">Jamaica-Van Wyck</text>
 <text x="764.8" y="5107.0" class="label" text-anchor="end">7:00 to 8:00 AM</text>
-<path class="s2" d="M786.8,5083.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, AW2 capacity (% full): 17,400 (30%)</title></path>
+<path class="s2" d="M786.8,5083.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, AW2 capacity (% full): 17,400 (30%)</title></path>
 <text x="895.2" y="5093.0">17,400 (30%)</text>
-<path class="s1" d="M786.8,5097.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, Guideline capacity (% full): 16,200 (33%)</title></path>
+<path class="s1" d="M786.8,5097.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, Guideline capacity (% full): 16,200 (33%)</title></path>
 <text x="888.0" y="5107.0">16,200 (33%)</text>
-<path class="s3" d="M786.8,5111.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, AW3 capacity, a crush load (% full): 23,580 (22%)</title></path>
+<path class="s3" d="M786.8,5111.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, AW3 capacity, a crush load (% full): 23,580 (22%)</title></path>
 <text x="932.3" y="5121.0">23,580 (22%)</text>
 <text x="16.0" y="5157.0" class="label" text-anchor="start">Queens Blvd</text>
 <text x="321.0" y="5157.0" class="label" text-anchor="end">Jamaica-Van Wyck</text>
 <circle cx="411.1" cy="5153.0" r="7.5" fill="#0062cf"/><text x="411.1" y="5156.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
 <text x="399.8" y="5157.0" class="label" text-anchor="end">12</text>
 <text x="479.6" y="5150.0" class="label" text-anchor="start">Sutphin Blvd-</text>
-<text x="479.6" y="5164.0" class="label" text-anchor="start">Archer Av-JFK Airport</text>
+<text x="479.6" y="5164.0" class="label" text-anchor="start">Archer Av-JFK</text>
 <text x="764.8" y="5157.0" class="label" text-anchor="end">4:00 to 5:00 PM</text>
-<path class="s2" d="M786.8,5133.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK Airport 4:00 to 5:00 PM, AW2 capacity (% full): 17,400 (27%)</title></path>
+<path class="s2" d="M786.8,5133.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK 4:00 to 5:00 PM, AW2 capacity (% full): 17,400 (27%)</title></path>
 <text x="895.2" y="5143.0">17,400 (27%)</text>
-<path class="s1" d="M786.8,5147.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK Airport 4:00 to 5:00 PM, Guideline capacity (% full): 16,200 (29%)</title></path>
+<path class="s1" d="M786.8,5147.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK 4:00 to 5:00 PM, Guideline capacity (% full): 16,200 (29%)</title></path>
 <text x="888.0" y="5157.0">16,200 (29%)</text>
-<path class="s3" d="M786.8,5161.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK Airport 4:00 to 5:00 PM, AW3 capacity, a crush load (% full): 23,580 (20%)</title></path>
+<path class="s3" d="M786.8,5161.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>Queens Blvd Jamaica-Van Wyck 12 [E] Sutphin Blvd-Archer Av-JFK 4:00 to 5:00 PM, AW3 capacity, a crush load (% full): 23,580 (20%)</title></path>
 <text x="932.3" y="5171.0">23,580 (20%)</text>
 <text x="16.0" y="5207.0" class="label" text-anchor="start">Culver</text>
 <text x="321.0" y="5207.0" class="label" text-anchor="end">Avenue U</text>
@@ -1873,13 +1866,13 @@ text {
 <circle cx="388.8" cy="6803.0" r="7.5" fill="#8e5c33"/><text x="388.8" y="6806.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="377.5" y="6807.0" class="label" text-anchor="end">8</text>
 <text x="479.6" y="6800.0" class="label" text-anchor="start">Sutphin Blvd-</text>
-<text x="479.6" y="6814.0" class="label" text-anchor="start">Archer Av-JFK Airport</text>
+<text x="479.6" y="6814.0" class="label" text-anchor="start">Archer Av-JFK</text>
 <text x="764.8" y="6807.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M786.8,6783.0h79.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.5z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK Airport 5:15 to 6:15 PM, AW2 capacity (% full): 13,920 (15%)</title></path>
+<path class="s2" d="M786.8,6783.0h79.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.5z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, AW2 capacity (% full): 13,920 (15%)</title></path>
 <text x="874.3" y="6793.0">13,920 (15%)</text>
-<path class="s1" d="M786.8,6797.0h73.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-73.8z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK Airport 5:15 to 6:15 PM, Guideline capacity (% full): 12,960 (16%)</title></path>
+<path class="s1" d="M786.8,6797.0h73.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-73.8z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, Guideline capacity (% full): 12,960 (16%)</title></path>
 <text x="868.6" y="6807.0">12,960 (16%)</text>
-<path class="s3" d="M786.8,6811.0h109.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.2z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK Airport 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 18,864 (11%)</title></path>
+<path class="s3" d="M786.8,6811.0h109.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.2z"><title>Jamaica 121 St 8 [J] 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 18,864 (11%)</title></path>
 <text x="904.0" y="6821.0">18,864 (11%)</text>
 <text x="16.0" y="6857.0" class="label" text-anchor="start">Jerome Av local</text>
 <text x="321.0" y="6857.0" class="label" text-anchor="end">149 St-Hostos</text>
@@ -2288,16 +2281,16 @@ text {
 <text x="875.7" y="8421.0">14,148 (19%)</text>
 <text x="16.0" y="8457.0" class="label" text-anchor="start">Jamaica</text>
 <text x="321.0" y="8450.0" class="label" text-anchor="end">Sutphin Blvd-</text>
-<text x="321.0" y="8464.0" class="label" text-anchor="end">Archer Av-JFK Airport</text>
+<text x="321.0" y="8464.0" class="label" text-anchor="end">Archer Av-JFK</text>
 <circle cx="407.5" cy="8453.0" r="7.5" fill="#8e5c33"/><text x="407.5" y="8456.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="396.2" y="8457.0" class="label" text-anchor="end">9</text>
 <text x="479.6" y="8457.0" class="label" text-anchor="start">121 St</text>
 <text x="764.8" y="8457.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
-<path class="s2" d="M786.8,8433.0h58.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:15 to 5:15 PM, AW2 capacity (% full): 10,440 (20%)</title></path>
+<path class="s2" d="M786.8,8433.0h58.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:15 to 5:15 PM, AW2 capacity (% full): 10,440 (20%)</title></path>
 <text x="853.4" y="8443.0">10,440 (20%)</text>
-<path class="s1" d="M786.8,8447.0h48.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.1z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:15 to 5:15 PM, Guideline capacity (% full): 8,680 (24%)</title></path>
+<path class="s1" d="M786.8,8447.0h48.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.1z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:15 to 5:15 PM, Guideline capacity (% full): 8,680 (24%)</title></path>
 <text x="842.9" y="8457.0">8,680 (24%)</text>
-<path class="s3" d="M786.8,8461.0h80.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.9z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:15 to 5:15 PM, AW3 capacity, a crush load (% full): 14,148 (15%)</title></path>
+<path class="s3" d="M786.8,8461.0h80.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.9z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:15 to 5:15 PM, AW3 capacity, a crush load (% full): 14,148 (15%)</title></path>
 <text x="875.7" y="8471.0">14,148 (15%)</text>
 <text x="16.0" y="8507.0" class="label" text-anchor="start">Concourse local</text>
 <text x="321.0" y="8507.0" class="label" text-anchor="end">155 St</text>

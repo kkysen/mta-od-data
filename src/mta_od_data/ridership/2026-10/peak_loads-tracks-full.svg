@@ -1550,20 +1550,18 @@ text {
 <path class="s3" d="M786.8,5711.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Culver local Bergen St 10 [F] 8 [G] Carroll St 5:30 to 6:30 PM, % of AW3 (crush load): 26%</title></path>
 <text x="884.4" y="5721.0">26%</text>
 <text x="16.0" y="5757.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="321.0" y="5750.0" class="label" text-anchor="end">President St-</text>
-<text x="321.0" y="5764.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="5757.0" class="label" text-anchor="end">President St</text>
 <circle cx="429.8" cy="5753.0" r="7.5" fill="#d82233"/><text x="429.8" y="5756.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="418.5" y="5757.0" class="label" text-anchor="end">8</text>
 <circle cx="392.4" cy="5753.0" r="7.5" fill="#009952"/><text x="392.4" y="5756.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="381.1" y="5757.0" class="label" text-anchor="end">10</text>
-<text x="479.6" y="5750.0" class="label" text-anchor="start">Franklin Av-</text>
-<text x="479.6" y="5764.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="5757.0" class="label" text-anchor="start">Franklin Av</text>
 <text x="764.8" y="5757.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s2" d="M786.8,5733.0h122.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.0z"><title>Eastern Pkwy President St-Medgar Evers College 10 [5] 8 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, % of AW2: 35%</title></path>
+<path class="s2" d="M786.8,5733.0h122.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.0z"><title>Eastern Pkwy President St 10 [5] 8 [2] Franklin Av 7:15 to 8:15 AM, % of AW2: 35%</title></path>
 <text x="916.8" y="5743.0">35%</text>
-<path class="s1" d="M786.8,5747.0h140.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.0z"><title>Eastern Pkwy President St-Medgar Evers College 10 [5] 8 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, % of guideline: 40%</title></path>
+<path class="s1" d="M786.8,5747.0h140.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.0z"><title>Eastern Pkwy President St 10 [5] 8 [2] Franklin Av 7:15 to 8:15 AM, % of guideline: 40%</title></path>
 <text x="934.8" y="5757.0">40%</text>
-<path class="s3" d="M786.8,5761.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Eastern Pkwy President St-Medgar Evers College 10 [5] 8 [2] Franklin Av-Medgar Evers College 7:15 to 8:15 AM, % of AW3 (crush load): 27%</title></path>
+<path class="s3" d="M786.8,5761.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Eastern Pkwy President St 10 [5] 8 [2] Franklin Av 7:15 to 8:15 AM, % of AW3 (crush load): 27%</title></path>
 <text x="888.0" y="5771.0">27%</text>
 <text x="16.0" y="5807.0" class="label" text-anchor="start">Eastern Pkwy local</text>
 <text x="321.0" y="5807.0" class="label" text-anchor="end">Hoyt St</text>
@@ -1651,14 +1649,13 @@ text {
 <text x="422.1" y="6107.0" class="label" text-anchor="end">12</text>
 <circle cx="388.8" cy="6103.0" r="7.5" fill="#009952"/><text x="388.8" y="6106.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
 <text x="377.5" y="6107.0" class="label" text-anchor="end">12</text>
-<text x="479.6" y="6100.0" class="label" text-anchor="start">Franklin Av-</text>
-<text x="479.6" y="6114.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="6107.0" class="label" text-anchor="start">Franklin Av</text>
 <text x="764.8" y="6107.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s2" d="M786.8,6083.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av-Medgar Evers College 5:30 to 6:30 PM, % of AW2: 34%</title></path>
+<path class="s2" d="M786.8,6083.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av 5:30 to 6:30 PM, % of AW2: 34%</title></path>
 <text x="913.2" y="6093.0">34%</text>
-<path class="s1" d="M786.8,6097.0h125.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.6z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av-Medgar Evers College 5:30 to 6:30 PM, % of guideline: 36%</title></path>
+<path class="s1" d="M786.8,6097.0h125.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.6z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av 5:30 to 6:30 PM, % of guideline: 36%</title></path>
 <text x="920.4" y="6107.0">36%</text>
-<path class="s3" d="M786.8,6111.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av-Medgar Evers College 5:30 to 6:30 PM, % of AW3 (crush load): 26%</title></path>
+<path class="s3" d="M786.8,6111.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Eastern Pkwy express Atlantic Av 12 [4] 12 [5] Franklin Av 5:30 to 6:30 PM, % of AW3 (crush load): 26%</title></path>
 <text x="884.4" y="6121.0">26%</text>
 <text x="16.0" y="6157.0" class="label" text-anchor="start">Queens Blvd local</text>
 <text x="321.0" y="6150.0" class="label" text-anchor="end">Jackson Hts-</text>
@@ -1676,18 +1673,18 @@ text {
 <path class="s3" d="M786.8,6161.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Queens Blvd local Jackson Hts-Roosevelt Av 8 [M] 8 [R] Elmhurst Av 5:00 to 6:00 PM, % of AW3 (crush load): 25%</title></path>
 <text x="880.8" y="6171.0">25%</text>
 <text x="16.0" y="6207.0" class="label" text-anchor="start">Lenox Av</text>
-<text x="321.0" y="6207.0" class="label" text-anchor="end">110 St-Malcolm X Plaza</text>
+<text x="321.0" y="6207.0" class="label" text-anchor="end">110 St</text>
 <circle cx="433.4" cy="6203.0" r="7.5" fill="#d82233"/><text x="433.4" y="6206.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
 <text x="422.1" y="6207.0" class="label" text-anchor="end">10</text>
 <circle cx="388.8" cy="6203.0" r="7.5" fill="#d82233"/><text x="388.8" y="6206.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="377.5" y="6207.0" class="label" text-anchor="end">11</text>
 <text x="479.6" y="6207.0" class="label" text-anchor="start">96 St</text>
 <text x="764.8" y="6207.0" class="label" text-anchor="end">8:00 to 9:00 AM</text>
-<path class="s2" d="M786.8,6183.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Lenox Av 110 St-Malcolm X Plaza 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of AW2: 34%</title></path>
+<path class="s2" d="M786.8,6183.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Lenox Av 110 St 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of AW2: 34%</title></path>
 <text x="913.2" y="6193.0">34%</text>
-<path class="s1" d="M786.8,6197.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Lenox Av 110 St-Malcolm X Plaza 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of guideline: 37%</title></path>
+<path class="s1" d="M786.8,6197.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Lenox Av 110 St 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of guideline: 37%</title></path>
 <text x="924.0" y="6207.0">37%</text>
-<path class="s3" d="M786.8,6211.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Lenox Av 110 St-Malcolm X Plaza 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of AW3 (crush load): 26%</title></path>
+<path class="s3" d="M786.8,6211.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Lenox Av 110 St 11 [2] 10 [3] 96 St 8:00 to 9:00 AM, % of AW3 (crush load): 26%</title></path>
 <text x="884.4" y="6221.0">26%</text>
 <text x="16.0" y="6257.0" class="label" text-anchor="start">Eastern Pkwy</text>
 <text x="321.0" y="6257.0" class="label" text-anchor="end">Wall St</text>
@@ -1771,14 +1768,13 @@ text {
 <text x="418.5" y="6557.0" class="label" text-anchor="end">9</text>
 <circle cx="392.4" cy="6553.0" r="7.5" fill="#009952"/><text x="392.4" y="6556.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="381.1" y="6557.0" class="label" text-anchor="end">10</text>
-<text x="479.6" y="6550.0" class="label" text-anchor="start">President St-</text>
-<text x="479.6" y="6564.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="6557.0" class="label" text-anchor="start">President St</text>
 <text x="764.8" y="6557.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s2" d="M786.8,6533.0h114.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-114.8z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St-Medgar Evers College 7:30 to 8:30 AM, % of AW2: 33%</title></path>
+<path class="s2" d="M786.8,6533.0h114.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-114.8z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St 7:30 to 8:30 AM, % of AW2: 33%</title></path>
 <text x="909.6" y="6543.0">33%</text>
-<path class="s1" d="M786.8,6547.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St-Medgar Evers College 7:30 to 8:30 AM, % of guideline: 37%</title></path>
+<path class="s1" d="M786.8,6547.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St 7:30 to 8:30 AM, % of guideline: 37%</title></path>
 <text x="924.0" y="6557.0">37%</text>
-<path class="s3" d="M786.8,6561.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St-Medgar Evers College 7:30 to 8:30 AM, % of AW3 (crush load): 25%</title></path>
+<path class="s3" d="M786.8,6561.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Nostrand Av Sterling St 10 [5] 9 [2] President St 7:30 to 8:30 AM, % of AW3 (crush load): 25%</title></path>
 <text x="880.8" y="6571.0">25%</text>
 <text x="16.0" y="6607.0" class="label" text-anchor="start">8 Av</text>
 <text x="321.0" y="6607.0" class="label" text-anchor="end">168 St</text>
@@ -1806,16 +1802,16 @@ text {
 <text x="880.8" y="6671.0">25%</text>
 <text x="16.0" y="6707.0" class="label" text-anchor="start">Queens Blvd</text>
 <text x="321.0" y="6700.0" class="label" text-anchor="end">Sutphin Blvd-</text>
-<text x="321.0" y="6714.0" class="label" text-anchor="end">Archer Av-JFK Airport</text>
+<text x="321.0" y="6714.0" class="label" text-anchor="end">Archer Av-JFK</text>
 <circle cx="411.1" cy="6703.0" r="7.5" fill="#0062cf"/><text x="411.1" y="6706.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
 <text x="399.8" y="6707.0" class="label" text-anchor="end">12</text>
 <text x="479.6" y="6707.0" class="label" text-anchor="start">Jamaica-Van Wyck</text>
 <text x="764.8" y="6707.0" class="label" text-anchor="end">7:00 to 8:00 AM</text>
-<path class="s2" d="M786.8,6683.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of AW2: 32%</title></path>
+<path class="s2" d="M786.8,6683.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of AW2: 32%</title></path>
 <text x="906.0" y="6693.0">32%</text>
-<path class="s1" d="M786.8,6697.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of guideline: 34%</title></path>
+<path class="s1" d="M786.8,6697.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of guideline: 34%</title></path>
 <text x="913.2" y="6707.0">34%</text>
-<path class="s3" d="M786.8,6711.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK Airport 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of AW3 (crush load): 23%</title></path>
+<path class="s3" d="M786.8,6711.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Queens Blvd Sutphin Blvd-Archer Av-JFK 12 [E] Jamaica-Van Wyck 7:00 to 8:00 AM, % of AW3 (crush load): 23%</title></path>
 <text x="873.6" y="6721.0">23%</text>
 <text x="16.0" y="6757.0" class="label" text-anchor="start">White Plains Rd express</text>
 <text x="321.0" y="6757.0" class="label" text-anchor="end">3 Av-149 St</text>
@@ -1990,13 +1986,13 @@ text {
 <text x="422.1" y="7357.0" class="label" text-anchor="end">10</text>
 <circle cx="388.8" cy="7353.0" r="7.5" fill="#d82233"/><text x="388.8" y="7356.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="377.5" y="7357.0" class="label" text-anchor="end">10</text>
-<text x="479.6" y="7357.0" class="label" text-anchor="start">110 St-Malcolm X Plaza</text>
+<text x="479.6" y="7357.0" class="label" text-anchor="start">110 St</text>
 <text x="764.8" y="7357.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M786.8,7333.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St-Malcolm X Plaza 5:15 to 6:15 PM, % of AW2: 29%</title></path>
+<path class="s2" d="M786.8,7333.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St 5:15 to 6:15 PM, % of AW2: 29%</title></path>
 <text x="895.2" y="7343.0">29%</text>
-<path class="s1" d="M786.8,7347.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St-Malcolm X Plaza 5:15 to 6:15 PM, % of guideline: 32%</title></path>
+<path class="s1" d="M786.8,7347.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St 5:15 to 6:15 PM, % of guideline: 32%</title></path>
 <text x="906.0" y="7357.0">32%</text>
-<path class="s3" d="M786.8,7361.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St-Malcolm X Plaza 5:15 to 6:15 PM, % of AW3 (crush load): 22%</title></path>
+<path class="s3" d="M786.8,7361.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Lenox Av 96 St 10 [2] 10 [3] 110 St 5:15 to 6:15 PM, % of AW3 (crush load): 22%</title></path>
 <text x="870.0" y="7371.0">22%</text>
 <text x="16.0" y="7407.0" class="label" text-anchor="start">4 Av</text>
 <text x="321.0" y="7407.0" class="label" text-anchor="end">Bay Ridge Av</text>
@@ -2127,35 +2123,32 @@ text {
 <path class="s3" d="M786.8,7861.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>Pelham local 3 Av-138 St 8 [6] Brook Av 3:45 to 4:45 PM, % of AW3 (crush load): 21%</title></path>
 <text x="866.4" y="7871.0">21%</text>
 <text x="16.0" y="7907.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="321.0" y="7900.0" class="label" text-anchor="end">Franklin Av-</text>
-<text x="321.0" y="7914.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="7907.0" class="label" text-anchor="end">Franklin Av</text>
 <circle cx="433.4" cy="7903.0" r="7.5" fill="#009952"/><text x="433.4" y="7906.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="422.1" y="7907.0" class="label" text-anchor="end">10</text>
 <circle cx="388.8" cy="7903.0" r="7.5" fill="#d82233"/><text x="388.8" y="7906.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="377.5" y="7907.0" class="label" text-anchor="end">10</text>
-<text x="479.6" y="7900.0" class="label" text-anchor="start">President St-</text>
-<text x="479.6" y="7914.0" class="label" text-anchor="start">Medgar Evers College</text>
+<text x="479.6" y="7907.0" class="label" text-anchor="start">President St</text>
 <text x="764.8" y="7907.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s2" d="M786.8,7883.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 10 [5] President St-Medgar Evers College 5:30 to 6:30 PM, % of AW2: 26%</title></path>
+<path class="s2" d="M786.8,7883.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Eastern Pkwy Franklin Av 10 [2] 10 [5] President St 5:30 to 6:30 PM, % of AW2: 26%</title></path>
 <text x="884.4" y="7893.0">26%</text>
-<path class="s1" d="M786.8,7897.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 10 [5] President St-Medgar Evers College 5:30 to 6:30 PM, % of guideline: 28%</title></path>
+<path class="s1" d="M786.8,7897.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Eastern Pkwy Franklin Av 10 [2] 10 [5] President St 5:30 to 6:30 PM, % of guideline: 28%</title></path>
 <text x="891.6" y="7907.0">28%</text>
-<path class="s3" d="M786.8,7911.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Eastern Pkwy Franklin Av-Medgar Evers College 10 [2] 10 [5] President St-Medgar Evers College 5:30 to 6:30 PM, % of AW3 (crush load): 20%</title></path>
+<path class="s3" d="M786.8,7911.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Eastern Pkwy Franklin Av 10 [2] 10 [5] President St 5:30 to 6:30 PM, % of AW3 (crush load): 20%</title></path>
 <text x="862.8" y="7921.0">20%</text>
 <text x="16.0" y="7957.0" class="label" text-anchor="start">Nostrand Av</text>
-<text x="321.0" y="7950.0" class="label" text-anchor="end">President St-</text>
-<text x="321.0" y="7964.0" class="label" text-anchor="end">Medgar Evers College</text>
+<text x="321.0" y="7957.0" class="label" text-anchor="end">President St</text>
 <circle cx="433.4" cy="7953.0" r="7.5" fill="#d82233"/><text x="433.4" y="7956.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
 <text x="422.1" y="7957.0" class="label" text-anchor="end">10</text>
 <circle cx="388.8" cy="7953.0" r="7.5" fill="#009952"/><text x="388.8" y="7956.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
 <text x="377.5" y="7957.0" class="label" text-anchor="end">11</text>
 <text x="479.6" y="7957.0" class="label" text-anchor="start">Sterling St</text>
 <text x="764.8" y="7957.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s2" d="M786.8,7933.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Nostrand Av President St-Medgar Evers College 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of AW2: 26%</title></path>
+<path class="s2" d="M786.8,7933.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Nostrand Av President St 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of AW2: 26%</title></path>
 <text x="884.4" y="7943.0">26%</text>
-<path class="s1" d="M786.8,7947.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Nostrand Av President St-Medgar Evers College 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of guideline: 28%</title></path>
+<path class="s1" d="M786.8,7947.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Nostrand Av President St 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of guideline: 28%</title></path>
 <text x="891.6" y="7957.0">28%</text>
-<path class="s3" d="M786.8,7961.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Nostrand Av President St-Medgar Evers College 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of AW3 (crush load): 20%</title></path>
+<path class="s3" d="M786.8,7961.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Nostrand Av President St 11 [5] 10 [2] Sterling St 5:30 to 6:30 PM, % of AW3 (crush load): 20%</title></path>
 <text x="862.8" y="7971.0">20%</text>
 <text x="16.0" y="8007.0" class="label" text-anchor="start">Flushing</text>
 <text x="321.0" y="8007.0" class="label" text-anchor="end">Flushing-Main St</text>
@@ -2214,13 +2207,13 @@ text {
 <circle cx="411.1" cy="8203.0" r="7.5" fill="#0062cf"/><text x="411.1" y="8206.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
 <text x="399.8" y="8207.0" class="label" text-anchor="end">13</text>
 <text x="479.6" y="8200.0" class="label" text-anchor="start">Sutphin Blvd-</text>
-<text x="479.6" y="8214.0" class="label" text-anchor="start">Archer Av-JFK Airport</text>
+<text x="479.6" y="8214.0" class="label" text-anchor="start">Archer Av-JFK</text>
 <text x="764.8" y="8207.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
-<path class="s2" d="M786.8,8183.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK Airport 4:45 to 5:45 PM, % of AW2: 25%</title></path>
+<path class="s2" d="M786.8,8183.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK 4:45 to 5:45 PM, % of AW2: 25%</title></path>
 <text x="880.8" y="8193.0">25%</text>
-<path class="s1" d="M786.8,8197.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK Airport 4:45 to 5:45 PM, % of guideline: 26%</title></path>
+<path class="s1" d="M786.8,8197.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK 4:45 to 5:45 PM, % of guideline: 26%</title></path>
 <text x="884.4" y="8207.0">26%</text>
-<path class="s3" d="M786.8,8211.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK Airport 4:45 to 5:45 PM, % of AW3 (crush load): 18%</title></path>
+<path class="s3" d="M786.8,8211.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>Queens Blvd Jamaica-Van Wyck 13 [E] Sutphin Blvd-Archer Av-JFK 4:45 to 5:45 PM, % of AW3 (crush load): 18%</title></path>
 <text x="855.6" y="8221.0">18%</text>
 <text x="16.0" y="8257.0" class="label" text-anchor="start">Jamaica local</text>
 <text x="321.0" y="8257.0" class="label" text-anchor="end">Myrtle Av</text>
@@ -2327,13 +2320,13 @@ text {
 <circle cx="407.5" cy="8653.0" r="7.5" fill="#8e5c33"/><text x="407.5" y="8656.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="396.2" y="8657.0" class="label" text-anchor="end">8</text>
 <text x="479.6" y="8650.0" class="label" text-anchor="start">Sutphin Blvd-</text>
-<text x="479.6" y="8664.0" class="label" text-anchor="start">Archer Av-JFK Airport</text>
+<text x="479.6" y="8664.0" class="label" text-anchor="start">Archer Av-JFK</text>
 <text x="764.8" y="8657.0" class="label" text-anchor="end">6:45 to 7:45 AM</text>
-<path class="s2" d="M786.8,8633.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK Airport 6:45 to 7:45 AM, % of AW2: 23%</title></path>
+<path class="s2" d="M786.8,8633.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK 6:45 to 7:45 AM, % of AW2: 23%</title></path>
 <text x="873.6" y="8643.0">23%</text>
-<path class="s1" d="M786.8,8647.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK Airport 6:45 to 7:45 AM, % of guideline: 29%</title></path>
+<path class="s1" d="M786.8,8647.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK 6:45 to 7:45 AM, % of guideline: 29%</title></path>
 <text x="895.2" y="8657.0">29%</text>
-<path class="s3" d="M786.8,8661.0h57.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.2z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK Airport 6:45 to 7:45 AM, % of AW3 (crush load): 17%</title></path>
+<path class="s3" d="M786.8,8661.0h57.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.2z"><title>Jamaica 121 St 8 [J] Sutphin Blvd-Archer Av-JFK 6:45 to 7:45 AM, % of AW3 (crush load): 17%</title></path>
 <text x="852.0" y="8671.0">17%</text>
 <text x="16.0" y="8707.0" class="label" text-anchor="start">Broadway-7 Av</text>
 <text x="321.0" y="8707.0" class="label" text-anchor="end">Chambers St</text>
@@ -2361,16 +2354,16 @@ text {
 <text x="852.0" y="8771.0">17%</text>
 <text x="16.0" y="8807.0" class="label" text-anchor="start">Jamaica</text>
 <text x="321.0" y="8800.0" class="label" text-anchor="end">Sutphin Blvd-</text>
-<text x="321.0" y="8814.0" class="label" text-anchor="end">Archer Av-JFK Airport</text>
+<text x="321.0" y="8814.0" class="label" text-anchor="end">Archer Av-JFK</text>
 <circle cx="407.5" cy="8803.0" r="7.5" fill="#8e5c33"/><text x="407.5" y="8806.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="396.2" y="8807.0" class="label" text-anchor="end">9</text>
 <text x="479.6" y="8807.0" class="label" text-anchor="start">121 St</text>
 <text x="764.8" y="8807.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
-<path class="s2" d="M786.8,8783.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:30 to 5:30 PM, % of AW2: 21%</title></path>
+<path class="s2" d="M786.8,8783.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:30 to 5:30 PM, % of AW2: 21%</title></path>
 <text x="866.4" y="8793.0">21%</text>
-<path class="s1" d="M786.8,8797.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:30 to 5:30 PM, % of guideline: 25%</title></path>
+<path class="s1" d="M786.8,8797.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:30 to 5:30 PM, % of guideline: 25%</title></path>
 <text x="880.8" y="8807.0">25%</text>
-<path class="s3" d="M786.8,8811.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>Jamaica Sutphin Blvd-Archer Av-JFK Airport 9 [J] 121 St 4:30 to 5:30 PM, % of AW3 (crush load): 15%</title></path>
+<path class="s3" d="M786.8,8811.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 9 [J] 121 St 4:30 to 5:30 PM, % of AW3 (crush load): 15%</title></path>
 <text x="844.8" y="8821.0">15%</text>
 <text x="16.0" y="8857.0" class="label" text-anchor="start">Dyre Av</text>
 <text x="321.0" y="8857.0" class="label" text-anchor="end">E 180 St</text>

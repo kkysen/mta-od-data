@@ -108,11 +108,11 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,867 | 84.9% | 85.5% | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,824 | 90.0% | 90.1% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,468 | 88.4% | 88.7% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 8,127 | 92.5% | 92.9% | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 8,127 | 92.5% | 92.9% | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 7,880 | 93.0% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 7,324 | 69.5% | 69.9% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 6,720 | 85.6% | 86.2% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,420 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,420 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,290 | 88.2% | 88.4% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 6,155 | 87.6% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 
@@ -146,10 +146,10 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,617 | 88.0% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 8,578 | 88.6% | 88.6% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,098 | 84.4% | 84.7% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 7,786 | 92.2% | 92.4% | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 7,786 | 92.2% | 92.4% | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 7,634 | 73.3% | 73.4% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 7,274 | 85.1% | 85.3% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,807 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,807 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,404 | 80.6% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,281 | 86.4% | 86.5% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
@@ -187,29 +187,29 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
-| 1 | 864 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 1 | 864 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 2 | 809 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 3 | 628 | direct | far | 1207m | origin: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 4 | 574 | direct | far | 932m | dest: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 5 | 520 | direct | far | 474m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Bowling Green (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 4 | 574 | direct | far | 932m | dest: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 5 | 520 | direct | far | 474m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Bowling Green (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6 | 415 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Church Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 7 | 406 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8 | 389 | direct | far | 932m | dest: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Church Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 9 | 357 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Winthrop St (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 10 | 349 | direct | far | 394m | dest: Park Pl (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 10 | 349 | direct | far | 394m | dest: Park Pl (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 11 | 345 | direct | far | 1158m | dest: Atlantic Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Grand Army Plaza (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 12 | 340 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Newkirk Av-Little Haiti (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 13 | 307 | direct | far | 932m | origin: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Winthrop St (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 14 | 291 | direct | far | 1831m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 59 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 14 | 291 | direct | far | 1831m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 59 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 15 | 260 | direct | far | 791m | origin: Nostrand Av (![5](/src/mta_od_data/bullets/5.svg)) | Sterling St (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 16 | 256 | direct | far | 932m | dest: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Newkirk Av-Little Haiti (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 17 | 253 | direct | far | 738m | origin: President St-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Kingston Av (![3](/src/mta_od_data/bullets/3.svg)→![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 17 | 253 | direct | far | 738m | origin: President St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Kingston Av (![3](/src/mta_od_data/bullets/3.svg)→![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 18 | 250 | direct | far | 791m | origin: Nostrand Av (![5](/src/mta_od_data/bullets/5.svg)) | Sterling St (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 19 | 249 | direct | far | 1501m | origin: President St-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 72 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 19 | 249 | direct | far | 1501m | origin: President St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 72 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 20 | 247 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Sutter Av-Rutland Rd (![3](/src/mta_od_data/bullets/3.svg)→![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 21 | 231 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Sutter Av-Rutland Rd (![3](/src/mta_od_data/bullets/3.svg)→![5](/src/mta_od_data/bullets/5.svg)) |
-| 22 | 229 | direct | far | 2135m | dest: 96 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 86 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 23 | 229 | direct | close | 247m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 22 | 229 | direct | far | 2135m | dest: 96 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 86 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 23 | 229 | direct | close | 247m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 24 | 228 | direct | far | 474m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Church Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Bowling Green (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 25 | 219 | direct | far | 932m | dest: 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
@@ -225,7 +225,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 1 | 4,449 | -3,496 | 108 | 3,918 | | | 422 | | Crown Hts-Utica Av (![3](/src/mta_od_data/bullets/3.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 2 | 3,427 | -3,148 | 229 | 3,173 | | | 25 | | Flatbush Av-Brooklyn College (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 2 | 3,427 | -3,148 | 229 | 3,173 | | | 25 | | Flatbush Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 3 | 2,271 | -2,124 | 147 | 2,124 | | | | | Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 4 | 1,807 | -1,671 | 136 | 1,671 | | | | | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 5 | 1,700 | -1,581 | 91 | 1,595 | | | 14 | | Church Av (![5](/src/mta_od_data/bullets/5.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
@@ -248,7 +248,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 22 | 455 | -432 | 23 | 432 | | | | | 96 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 23 | 2,368 | -427 | 44 | 1,354 | 43 | | 927 | | Sutter Av-Rutland Rd (![3](/src/mta_od_data/bullets/3.svg)→![5](/src/mta_od_data/bullets/5.svg)) |
 | 24 | 468 | -419 | 48 | 419 | | | | | Bergen St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 25 | 441 | -413 | 28 | 413 | | | | | Eastern Pkwy-Brooklyn Museum (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 25 | 441 | -413 | 28 | 413 | | | | | Eastern Pkwy (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
 </details>
 
@@ -316,11 +316,11 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,867 | 82.5% | 83.3% | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,824 | 91.2% | 91.2% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,468 | 87.3% | 87.7% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 8,127 | 71.0% | 72.8% | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 8,127 | 71.0% | 72.8% | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 7,880 | 90.2% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 7,324 | 69.5% | 69.9% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 6,720 | 82.2% | 83.0% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,420 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,420 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,290 | 85.8% | 86.1% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 6,155 | 84.3% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 
@@ -354,10 +354,10 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,617 | 85.1% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 8,578 | 90.0% | 90.0% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,098 | 83.3% | 83.6% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 7,786 | 71.4% | 72.9% | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 7,786 | 71.4% | 72.9% | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 7,634 | 73.3% | 73.4% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 7,274 | 81.4% | 81.8% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,807 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,807 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,404 | 76.9% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,281 | 83.7% | 84.0% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
@@ -397,15 +397,15 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | ---: | ---: | --- | --- | ---: | --- | --- |
 | 1 | 1,273 | direct | far | 978m | dest: Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 2 | 1,131 | direct | far | 932m | dest: 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 3 | 855 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 3 | 855 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 4 | 732 | direct | far | 474m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Bowling Green (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 5 | 726 | direct | far | 1207m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6 | 527 | direct | far | 1501m | origin: President St-Medgar Evers College (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 59 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 7 | 501 | direct | far | 1501m | origin: President St-Medgar Evers College (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 86 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 5 | 726 | direct | far | 1207m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 6 | 527 | direct | far | 1501m | origin: President St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 59 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 7 | 501 | direct | far | 1501m | origin: President St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ 86 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8 | 461 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Church Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 9 | 434 | direct | far | 1207m | origin: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Church Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 10 | 423 | direct | far | 394m | dest: Park Pl (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 11 | 418 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 11 | 418 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 12 | 381 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Newkirk Av-Little Haiti (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 13 | 372 | direct | far | 978m | origin: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Winthrop St (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 14 | 326 | direct | far | 1207m | origin: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Winthrop St (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
@@ -413,12 +413,12 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 16 | 306 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Church Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 17 | 293 | direct | far | 777m | origin: 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 18 | 288 | direct | close | 247m | dest: Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 19 | 269 | direct | far | 304m | dest: Fulton St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Park Pl (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 19 | 269 | direct | far | 304m | dest: Fulton St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Park Pl (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 20 | 264 | direct | far | 791m | origin: Nostrand Av (![3](/src/mta_od_data/bullets/3.svg)) | Sterling St (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 21 | 259 | direct | far | 791m | dest: Nostrand Av (![3](/src/mta_od_data/bullets/3.svg)) | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Sterling St (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 22 | 255 | direct | far | 932m | dest: 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 22 | 255 | direct | far | 932m | dest: 14 St-Union Sq (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ 14 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 23 | 254 | direct | far | 463m | origin: Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) ↔ Winthrop St (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 24 | 244 | direct | far | 509m | dest: Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 24 | 244 | direct | far | 509m | dest: Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 25 | 244 | direct | far | 978m | dest: Grand Central-42 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Beverly Rd (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) ↔ Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
 </details>
@@ -433,7 +433,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 1 | 6,359 | -5,320 | 288 | 5,696 | | | 376 | | Crown Hts-Utica Av (![4](/src/mta_od_data/bullets/4.svg)→![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 2 | 4,791 | -4,016 | 217 | 4,295 | | | 279 | | Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 2 | 4,791 | -4,016 | 217 | 4,295 | | | 279 | | Flatbush Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 3 | 2,721 | -2,576 | 146 | 2,576 | | | | | Times Sq-42 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 4 | 2,400 | -2,268 | 132 | 2,268 | | | | | 34 St-Penn Station (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 5 | 2,590 | -2,241 | 98 | 2,367 | | | 125 | | Church Av (![2](/src/mta_od_data/bullets/2.svg)→![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
@@ -456,7 +456,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 22 | 493 | -469 | 24 | 469 | | | | | 96 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 23 | 423 | -423 | | 423 | | | | | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 24 | 428 | -403 | 25 | 403 | | | | | Clark St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 25 | 387 | -365 | 22 | 365 | | | | | Eastern Pkwy-Brooklyn Museum (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
+| 25 | 387 | -365 | 22 | 365 | | | | | Eastern Pkwy (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 
 </details>
 
@@ -524,11 +524,11 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,867 | 82.7% | 83.4% | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,824 | 90.5% | 90.5% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,468 | 86.6% | 87.0% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 8,127 | 65.9% | 67.7% | Flatbush Av-Brooklyn College (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 8,127 | 65.9% | 67.7% | Flatbush Av (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 7,880 | 89.2% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 7,324 | 69.6% | 70.1% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 6,720 | 80.8% | 81.7% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,420 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,420 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,290 | 85.8% | 86.1% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 6,155 | 85.5% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 
@@ -562,10 +562,10 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 8,617 | 84.0% | 100.0% | Wall St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 | 8,578 | 89.1% | 89.2% | 3 Av-149 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 8,098 | 82.6% | 82.9% | 125 St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
-| 7,786 | 65.7% | 67.2% | Flatbush Av-Brooklyn College (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 7,786 | 65.7% | 67.2% | Flatbush Av (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 7,634 | 73.4% | 73.6% | 161 St-Yankee Stadium (![4](/src/mta_od_data/bullets/4.svg)) |
 | 7,274 | 80.0% | 80.5% | Chambers St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
-| 6,807 | 100.0% | 100.0% | Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| 6,807 | 100.0% | 100.0% | Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,404 | 78.2% | 100.0% | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | 6,281 | 83.9% | 84.2% | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) |
 

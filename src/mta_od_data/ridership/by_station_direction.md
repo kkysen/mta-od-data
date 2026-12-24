@@ -105,20 +105,20 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | 36 St (![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![R](/src/mta_od_data/bullets/R.svg)) | Manhattan | 39,407 | 46,200 | 23,351 | 16,057 | 25,794 | 13,845 | 86,260 | 8:00 AM | 4,682 |
 | Forest Hills-71 Av (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | Manhattan | 39,164 | 51,406 | 29,024 | 10,140 | 15,968 | 9,574 | 84,966 | 8:00 AM | 4,912 |
 | 125 St (![A](/src/mta_od_data/bullets/A.svg) ![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg) ![D](/src/mta_od_data/bullets/D.svg)) | Uptown | 39,031 | 54,659 | 14,864 | 24,167 | 17,536 | 9,787 | 82,811 | 5:00 PM | 4,451 |
-| Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 38,756 | 52,106 | 20,419 | 18,337 | 26,832 | 16,697 | 65,695 | 8:00 AM | 6,275 |
+| Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 38,756 | 52,106 | 20,419 | 18,337 | 26,832 | 16,697 | 65,695 | 8:00 AM | 6,275 |
 | Queens Plaza (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![R](/src/mta_od_data/bullets/R.svg)) | Manhattan | 38,308 | 45,903 | 22,006 | 16,302 | 23,127 | 11,849 | 128,828 | 8:00 AM | 6,265 |
 | Forest Hills-71 Av (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | Outbound | 36,534 | 47,950 | 8,906 | 27,628 | 13,750 | 8,465 | 76,281 | 5:00 PM | 4,210 |
 | 6 Av (![L](/src/mta_od_data/bullets/L.svg)) | West Side | 36,477 | 43,379 | 4,926 | 31,551 | 26,181 | 26,181 | 30,192 | 8:00 AM | 3,750 |
 | 8 Av (![L](/src/mta_od_data/bullets/L.svg)) | Last Stop | 35,118 | 40,559 | 0 | 35,118 | 19,734 | 19,734 | 0 | 8:00 AM | 3,445 |
 | 6 Av (![L](/src/mta_od_data/bullets/L.svg)) | Brooklyn | 34,916 | 41,138 | 30,560 | 4,355 | 24,518 | 24,518 | 29,228 | 5:00 PM | 4,263 |
-| Sutphin Blvd-Archer Av-JFK Airport (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Manhattan | 34,289 | 37,035 | 34,206 | 83 | 7,962 | 7,962 | 29,772 | 7:00 AM | 3,101 |
-| Sutphin Blvd-Archer Av-JFK Airport (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Jamaica | 33,690 | 38,719 | 2,780 | 30,910 | 13,342 | 10,652 | 24,836 | 5:00 PM | 4,119 |
+| Sutphin Blvd-Archer Av-JFK (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Manhattan | 34,289 | 37,035 | 34,206 | 83 | 7,962 | 7,962 | 29,772 | 7:00 AM | 3,101 |
+| Sutphin Blvd-Archer Av-JFK (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Jamaica | 33,690 | 38,719 | 2,780 | 30,910 | 13,342 | 10,652 | 24,836 | 5:00 PM | 4,119 |
 | 8 Av (![L](/src/mta_od_data/bullets/L.svg)) | Brooklyn | 33,583 | 38,752 | 33,583 | 0 | 18,798 | 18,798 | 0 | 5:00 PM | 4,086 |
 | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) ![6](/src/mta_od_data/bullets/6.svg)) | Uptown | 33,131 | 46,846 | 24,934 | 8,196 | 12,351 | 8,180 | 104,277 | 5:00 PM | 3,535 |
 | Queensboro Plaza (![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Manhattan | 33,107 | 39,313 | 21,387 | 11,721 | 28,160 | 28,160 | 37,244 | 8:00 AM | 4,594 |
 | Atlantic Av (![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Manhattan | 32,513 | 42,814 | 13,486 | 19,026 | 24,967 | 24,967 | 60,116 | 8:00 AM | 3,938 |
 | Bleecker St (![6](/src/mta_od_data/bullets/6.svg)) | Uptown | 31,729 | 39,665 | 26,575 | 5,154 | 19,016 | 19,016 | 23,681 | 5:00 PM | 2,793 |
-| Franklin Av-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Outbound | 31,659 | 42,731 | 14,543 | 17,115 | 19,861 | 13,087 | 63,294 | 6:00 PM | 3,756 |
+| Franklin Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Outbound | 31,659 | 42,731 | 14,543 | 17,115 | 19,861 | 13,087 | 63,294 | 6:00 PM | 3,756 |
 | Grand Central-42 St (![S](/src/mta_od_data/bullets/S.svg)) | Times Square | 31,587 | 42,366 | 31,587 | 0 | 9,988 | 9,988 | 0 | 5:00 PM | 4,142 |
 | Times Sq-42 St (![S](/src/mta_od_data/bullets/S.svg)) | Last Stop | 31,587 | 42,366 | 0 | 31,587 | 22,163 | 22,163 | 0 | 5:00 PM | 4,367 |
 | Queensboro Plaza (![7](/src/mta_od_data/bullets/7.svg)) | Outbound | 31,498 | 37,363 | 20,435 | 11,063 | 23,668 | 23,668 | 75,477 | 5:00 PM | 4,328 |
@@ -134,7 +134,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Broadway Junction (![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Manhattan | 30,198 | 41,625 | 20,605 | 9,593 | 26,545 | 24,931 | 37,427 | 7:00 AM | 4,185 |
 | Canal St (![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Downtown | 30,023 | 39,022 | 11,074 | 18,949 | 7,855 | 7,855 | 79,989 | 5:00 PM | 3,330 |
 | Atlantic Av (![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Southbound | 29,943 | 39,102 | 14,086 | 15,857 | 19,556 | 19,556 | 61,812 | 5:00 PM | 3,821 |
-| Jamaica Center-Parsons/Archer (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Manhattan | 29,855 | 42,503 | 29,855 | 0 | 4,985 | 4,985 | 0 | 7:00 AM | 3,664 |
+| Jamaica Center (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Manhattan | 29,855 | 42,503 | 29,855 | 0 | 4,985 | 4,985 | 0 | 7:00 AM | 3,664 |
 | Queensboro Plaza (![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Astoria | 29,545 | 34,943 | 11,244 | 18,301 | 24,786 | 24,621 | 36,896 | 5:00 PM | 3,934 |
 | 50 St (![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg)) | Downtown | 29,435 | 35,428 | 13,128 | 16,307 | 9,328 | 7,484 | 66,802 | 8:00 AM | 2,261 |
 | Court Sq (![G](/src/mta_od_data/bullets/G.svg)) | Brooklyn | 29,394 | 33,988 | 29,394 | 0 | 26,206 | 26,206 | 0 | 6:00 PM | 2,886 |
@@ -148,7 +148,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Brooklyn Bridge-City Hall (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) ![6](/src/mta_od_data/bullets/6.svg)) | Downtown | 28,058 | 39,904 | 6,425 | 21,632 | 8,308 | 5,732 | 98,901 | 8:00 AM | 2,896 |
 | Lorimer St (![L](/src/mta_od_data/bullets/L.svg)) | Manhattan | 27,807 | 30,385 | 17,911 | 9,896 | 17,575 | 17,575 | 70,731 | 8:00 AM | 3,517 |
 | Jay St-MetroTech (![R](/src/mta_od_data/bullets/R.svg)) | Manhattan | 27,783 | 36,266 | 7,092 | 20,691 | 20,678 | 20,678 | 13,913 | 8:00 AM | 3,425 |
-| Jamaica Center-Parsons/Archer (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Last Stop | 27,616 | 39,280 | 0 | 27,616 | 4,985 | 4,985 | 0 | 6:00 PM | 2,763 |
+| Jamaica Center (![E](/src/mta_od_data/bullets/E.svg) ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Last Stop | 27,616 | 39,280 | 0 | 27,616 | 4,985 | 4,985 | 0 | 6:00 PM | 2,763 |
 | Lorimer St (![L](/src/mta_od_data/bullets/L.svg)) | Outbound | 27,577 | 30,159 | 10,288 | 17,289 | 16,819 | 16,819 | 67,792 | 5:00 PM | 3,430 |
 | 72 St (![Q](/src/mta_od_data/bullets/Q.svg)) | Downtown | 27,344 | 34,048 | 26,475 | 869 | 498 | 498 | 36,145 | 5:00 PM | 3,346 |
 | 72 St (![Q](/src/mta_od_data/bullets/Q.svg)) | Uptown | 27,318 | 34,025 | 753 | 26,565 | 498 | 498 | 35,287 | 8:00 AM | 3,091 |
@@ -273,7 +273,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | 90 St-Elmhurst Av (![7](/src/mta_od_data/bullets/7.svg)) | Outbound | 15,319 | 16,516 | 2,502 | 12,817 | 5 | 5 | 64,532 | 5:00 PM | 1,758 |
 | Vernon Blvd-Jackson Av (![7](/src/mta_od_data/bullets/7.svg)) | Outbound | 15,229 | 16,409 | 3,464 | 11,766 | 7 | 7 | 79,319 | 5:00 PM | 2,199 |
 | 2 Av (![F](/src/mta_od_data/bullets/F.svg)) | Uptown | 15,153 | 19,278 | 10,852 | 4,301 | 0 | 0 | 60,758 | 8:00 AM | 1,379 |
-| Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 15,125 | 20,950 | 15,125 | 0 | 0 | 0 | 0 | 8:00 AM | 2,115 |
+| Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 15,125 | 20,950 | 15,125 | 0 | 0 | 0 | 0 | 8:00 AM | 2,115 |
 | 86 St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 15,046 | 19,743 | 10,775 | 4,271 | 17 | 17 | 51,838 | 8:00 AM | 1,866 |
 | Utica Av (![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Outbound | 15,013 | 21,018 | 3,539 | 11,474 | 3,149 | 1,941 | 57,022 | 5:00 PM | 1,906 |
 | 96 St (![6](/src/mta_od_data/bullets/6.svg)) | Downtown | 15,002 | 18,672 | 11,605 | 3,397 | 27 | 27 | 42,830 | 8:00 AM | 1,682 |
@@ -289,7 +289,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Bergen St (![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg)) | Southbound | 14,588 | 17,392 | 3,161 | 11,426 | 4,200 | 3,128 | 49,509 | 5:00 PM | 1,528 |
 | 5 Av/59 St (![N](/src/mta_od_data/bullets/N.svg) ![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Downtown | 14,500 | 19,107 | 7,373 | 7,127 | 280 | 280 | 59,079 | 5:00 PM | 1,501 |
 | Wall St (![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Uptown | 14,348 | 21,733 | 12,300 | 2,049 | 0 | 0 | 67,053 | 5:00 PM | 1,951 |
-| Flatbush Av-Brooklyn College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Last Stop | 14,342 | 19,876 | 0 | 14,342 | 0 | 0 | 0 | 6:00 PM | 1,627 |
+| Flatbush Av (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Last Stop | 14,342 | 19,876 | 0 | 14,342 | 0 | 0 | 0 | 6:00 PM | 1,627 |
 | 145 St (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg)) | Uptown | 14,333 | 20,210 | 7,142 | 7,191 | 5,419 | 4,890 | 37,137 | 4:00 PM | 1,777 |
 | Prospect Park (![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![S](/src/mta_od_data/bullets/S.svg)) | Northbound | 14,306 | 19,069 | 10,653 | 3,653 | 6,120 | 3,473 | 67,253 | 8:00 AM | 1,807 |
 | Spring St (![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg)) | Uptown | 14,233 | 16,883 | 9,932 | 4,302 | 0 | 0 | 35,846 | 5:00 PM | 1,764 |
@@ -307,13 +307,13 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | York St (![F](/src/mta_od_data/bullets/F.svg)) | Manhattan | 13,469 | 14,905 | 9,241 | 4,228 | 0 | 0 | 47,892 | 5:00 PM | 1,462 |
 | Astor Pl (![6](/src/mta_od_data/bullets/6.svg)) | Downtown | 13,423 | 18,184 | 2,850 | 10,573 | 0 | 0 | 42,059 | 5:00 PM | 1,301 |
 | 46 St-Bliss St (![7](/src/mta_od_data/bullets/7.svg)) | Manhattan | 13,421 | 15,368 | 9,074 | 4,348 | 668 | 668 | 79,531 | 8:00 AM | 1,740 |
-| 116 St-Columbia University (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 13,346 | 17,036 | 11,041 | 2,305 | 0 | 0 | 51,747 | 5:00 PM | 1,679 |
+| 116 St-Columbia (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 13,346 | 17,036 | 11,041 | 2,305 | 0 | 0 | 51,747 | 5:00 PM | 1,679 |
 | 82 St-Jackson Hts (![7](/src/mta_od_data/bullets/7.svg)) | Outbound | 13,332 | 17,113 | 3,466 | 9,865 | 18 | 18 | 73,883 | 4:00 PM | 1,410 |
 | 46 St-Bliss St (![7](/src/mta_od_data/bullets/7.svg)) | Outbound | 13,327 | 15,256 | 4,269 | 9,058 | 668 | 668 | 83,795 | 5:00 PM | 1,549 |
 | Houston St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 13,308 | 17,299 | 2,477 | 10,831 | 12 | 12 | 27,155 | 8:00 AM | 1,897 |
 | Nevins St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 13,141 | 17,884 | 7,273 | 5,869 | 4,982 | 2,629 | 92,586 | 8:00 AM | 2,273 |
 | East Broadway (![F](/src/mta_od_data/bullets/F.svg)) | Brooklyn | 13,087 | 15,569 | 4,096 | 8,990 | 0 | 0 | 50,486 | 5:00 PM | 1,300 |
-| 116 St-Columbia University (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 13,070 | 16,679 | 2,113 | 10,957 | 0 | 0 | 53,163 | 9:00 AM | 1,291 |
+| 116 St-Columbia (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 13,070 | 16,679 | 2,113 | 10,957 | 0 | 0 | 53,163 | 9:00 AM | 1,291 |
 | 111 St (![7](/src/mta_od_data/bullets/7.svg)) | Manhattan | 13,016 | 13,403 | 10,504 | 2,512 | 0 | 0 | 44,628 | 7:00 AM | 1,845 |
 | Houston St (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 12,925 | 16,667 | 10,265 | 2,660 | 12 | 12 | 25,961 | 5:00 PM | 1,881 |
 | 79 St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 12,859 | 16,288 | 9,687 | 3,172 | 19 | 19 | 59,441 | 8:00 AM | 1,289 |
@@ -345,10 +345,10 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | 30 Av (![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Manhattan | 11,652 | 18,943 | 11,249 | 404 | 0 | 0 | 20,853 | 8:00 AM | 1,945 |
 | 125 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Downtown | 11,618 | 16,081 | 7,778 | 3,840 | 143 | 143 | 40,368 | 8:00 AM | 1,132 |
 | Fulton St (![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Downtown | 11,603 | 16,214 | 1,269 | 10,334 | 6,321 | 6,321 | 4,253 | 8:00 AM | 1,344 |
-| 81 St-Museum of Natural History (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Uptown | 11,572 | 14,476 | 1,657 | 9,915 | 0 | 0 | 35,639 | 11:00 AM | 927 |
+| 81 St (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Uptown | 11,572 | 14,476 | 1,657 | 9,915 | 0 | 0 | 35,639 | 11:00 AM | 927 |
 | Prince St (![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Downtown | 11,547 | 14,922 | 3,170 | 8,377 | 3 | 3 | 24,003 | 5:00 PM | 1,057 |
 | Marcy Av (![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Outbound | 11,512 | 16,476 | 6,089 | 5,422 | 622 | 572 | 44,566 | 5:00 PM | 1,151 |
-| 81 St-Museum of Natural History (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Downtown | 11,503 | 14,416 | 9,820 | 1,684 | 0 | 0 | 35,435 | 5:00 PM | 1,798 |
+| 81 St (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Downtown | 11,503 | 14,416 | 9,820 | 1,684 | 0 | 0 | 35,435 | 5:00 PM | 1,798 |
 | 28 St (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 11,455 | 16,319 | 8,218 | 3,237 | 0 | 0 | 45,704 | 5:00 PM | 1,327 |
 | Myrtle-Wyckoff Avs (![M](/src/mta_od_data/bullets/M.svg)) | Inbound | 11,425 | 13,632 | 5,248 | 6,177 | 9,121 | 9,121 | 7,881 | 8:00 AM | 1,304 |
 | 30 Av (![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Astoria | 11,391 | 18,525 | 437 | 10,954 | 0 | 0 | 20,346 | 5:00 PM | 1,456 |
@@ -384,9 +384,9 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Broadway (![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg)) | Astoria | 10,338 | 10,896 | 515 | 9,822 | 0 | 0 | 30,784 | 5:00 PM | 1,347 |
 | Sheepshead Bay (![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Manhattan | 10,337 | 14,587 | 8,906 | 1,430 | 44 | 41 | 16,940 | 8:00 AM | 1,555 |
 | 21 St-Queensbridge (![M](/src/mta_od_data/bullets/M.svg)) | Manhattan | 10,322 | 12,691 | 7,073 | 3,249 | 21 | 20 | 60,670 | 8:00 AM | 1,248 |
-| Cathedral Pkwy (110 St) (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 10,314 | 12,548 | 8,536 | 1,778 | 0 | 0 | 61,010 | 8:00 AM | 997 |
+| 110 St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 10,314 | 12,548 | 8,536 | 1,778 | 0 | 0 | 61,010 | 8:00 AM | 997 |
 | World Trade Center (![E](/src/mta_od_data/bullets/E.svg)) | Uptown | 10,306 | 15,060 | 10,306 | 0 | 3,026 | 3,026 | 0 | 5:00 PM | 1,571 |
-| Cathedral Pkwy (110 St) (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 10,284 | 12,514 | 1,821 | 8,463 | 0 | 0 | 62,299 | 5:00 PM | 950 |
+| 110 St (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 10,284 | 12,514 | 1,821 | 8,463 | 0 | 0 | 62,299 | 5:00 PM | 950 |
 | 103 St (![6](/src/mta_od_data/bullets/6.svg)) | The Bronx | 10,226 | 13,651 | 3,368 | 6,858 | 52 | 52 | 42,989 | 4:00 PM | 952 |
 | Hunts Point Av (![6](/src/mta_od_data/bullets/6.svg)) | Manhattan | 10,153 | 14,212 | 7,343 | 2,810 | 2,410 | 1,322 | 36,141 | 7:00 AM | 1,766 |
 | 86 St (![R](/src/mta_od_data/bullets/R.svg)) | Manhattan | 10,151 | 12,356 | 10,146 | 4 | 0 | 0 | 4,541 | 8:00 AM | 1,249 |
@@ -501,7 +501,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Rector St (![1](/src/mta_od_data/bullets/1.svg)) | Uptown | 6,605 | 9,605 | 6,046 | 560 | 0 | 0 | 13,425 | 5:00 PM | 761 |
 | 18 St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 6,576 | 9,810 | 2,120 | 4,456 | 0 | 0 | 42,570 | 8:00 AM | 741 |
 | Inwood-207 St (![A](/src/mta_od_data/bullets/A.svg)) | Last Stop | 6,574 | 9,699 | 0 | 6,574 | 0 | 0 | 0 | 5:00 PM | 736 |
-| Cathedral Pkwy (110 St) (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Downtown | 6,563 | 8,062 | 4,939 | 1,624 | 0 | 0 | 20,299 | 8:00 AM | 785 |
+| 110 St (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Downtown | 6,563 | 8,062 | 4,939 | 1,624 | 0 | 0 | 20,299 | 8:00 AM | 785 |
 | Court St (![R](/src/mta_od_data/bullets/R.svg)) | Southbound | 6,532 | 9,621 | 3,871 | 2,662 | 2,435 | 2,435 | 15,695 | 5:00 PM | 806 |
 | Winthrop St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 6,526 | 6,947 | 6,220 | 306 | 0 | 0 | 30,678 | 8:00 AM | 794 |
 | Kingsbridge Rd (![4](/src/mta_od_data/bullets/4.svg)) | Northbound | 6,502 | 9,064 | 425 | 6,078 | 0 | 0 | 13,943 | 5:00 PM | 648 |
@@ -517,12 +517,12 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Rockaway Blvd (![A](/src/mta_od_data/bullets/A.svg)) | Manhattan | 6,274 | 8,701 | 5,329 | 945 | 644 | 372 | 21,060 | 7:00 AM | 841 |
 | Junius St (![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 6,264 | 8,148 | 4,628 | 1,636 | 4,161 | 4,161 | 7,658 | 7:00 AM | 622 |
 | Junius St (![3](/src/mta_od_data/bullets/3.svg)) | New Lots | 6,183 | 8,150 | 1,802 | 4,381 | 4,525 | 4,525 | 6,954 | 4:00 PM | 593 |
-| Cathedral Pkwy (110 St) (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Uptown | 6,168 | 7,573 | 1,495 | 4,673 | 0 | 0 | 20,743 | 5:00 PM | 643 |
+| 110 St (![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg)) | Uptown | 6,168 | 7,573 | 1,495 | 4,673 | 0 | 0 | 20,743 | 5:00 PM | 643 |
 | 167 St (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg)) | Manhattan | 6,134 | 9,384 | 5,481 | 653 | 0 | 0 | 26,151 | 7:00 AM | 697 |
 | Grand Army Plaza (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Outbound | 6,088 | 7,983 | 1,368 | 4,720 | 66 | 66 | 35,338 | 6:00 PM | 832 |
 | Rector St (![1](/src/mta_od_data/bullets/1.svg)) | Downtown | 6,067 | 8,851 | 310 | 5,758 | 0 | 0 | 12,484 | 8:00 AM | 620 |
 | Bay Pkwy (![D](/src/mta_od_data/bullets/D.svg)) | Manhattan | 6,029 | 8,290 | 5,351 | 678 | 6 | 6 | 6,712 | 7:00 AM | 831 |
-| 110 St-Malcolm X Plaza (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Downtown | 6,020 | 9,260 | 4,563 | 1,457 | 20 | 20 | 50,401 | 8:00 AM | 778 |
+| 110 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Downtown | 6,020 | 9,260 | 4,563 | 1,457 | 20 | 20 | 50,401 | 8:00 AM | 778 |
 | 169 St (![F](/src/mta_od_data/bullets/F.svg)) | Jamaica | 5,995 | 7,998 | 95 | 5,900 | 0 | 0 | 13,321 | 5:00 PM | 712 |
 | 167 St (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg)) | Northbound | 5,987 | 9,165 | 629 | 5,358 | 0 | 0 | 26,509 | 6:00 PM | 594 |
 | Kingston-Throop Avs (![C](/src/mta_od_data/bullets/C.svg)) | Manhattan | 5,967 | 7,568 | 4,691 | 1,276 | 0 | 0 | 17,749 | 8:00 AM | 782 |
@@ -532,7 +532,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Grand Army Plaza (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 5,941 | 7,807 | 4,578 | 1,363 | 66 | 66 | 32,679 | 8:00 AM | 1,004 |
 | Parsons Blvd (![F](/src/mta_od_data/bullets/F.svg)) | Manhattan | 5,932 | 7,320 | 5,552 | 380 | 246 | 124 | 20,553 | 7:00 AM | 939 |
 | Chambers St (![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Brooklyn | 5,893 | 8,321 | 3,798 | 2,095 | 2,794 | 2,794 | 11,827 | 5:00 PM | 663 |
-| 110 St-Malcolm X Plaza (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Uptown | 5,878 | 9,038 | 1,315 | 4,562 | 20 | 20 | 48,445 | 5:00 PM | 593 |
+| 110 St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Uptown | 5,878 | 9,038 | 1,315 | 4,562 | 20 | 20 | 48,445 | 5:00 PM | 593 |
 | Bay Pkwy (![D](/src/mta_od_data/bullets/D.svg)) | Southbound | 5,877 | 8,082 | 654 | 5,223 | 13 | 9 | 6,538 | 6:00 PM | 693 |
 | Hoyt St (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 5,877 | 7,629 | 2,578 | 3,299 | 0 | 0 | 38,210 | 8:00 AM | 629 |
 | Newkirk Av-Little Haiti (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 5,875 | 7,698 | 5,685 | 190 | 0 | 0 | 14,934 | 7:00 AM | 884 |
@@ -675,7 +675,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | 18 Av (![N](/src/mta_od_data/bullets/N.svg)) | Coney Island | 4,221 | 3,891 | 618 | 3,603 | 0 | 0 | 18,755 | 5:00 PM | 543 |
 | Jamaica-Van Wyck (![E](/src/mta_od_data/bullets/E.svg)) | Manhattan | 4,220 | 5,048 | 3,452 | 768 | 20 | 20 | 43,858 | 7:00 AM | 551 |
 | Myrtle-Willoughby Avs (![G](/src/mta_od_data/bullets/G.svg)) | Queens | 4,202 | 5,973 | 2,511 | 1,691 | 0 | 0 | 26,800 | 8:00 AM | 464 |
-| Bedford Park Blvd-Lehman College (![4](/src/mta_od_data/bullets/4.svg)) | Manhattan | 4,194 | 5,551 | 4,100 | 94 | 0 | 0 | 10,574 | 3:00 PM | 514 |
+| Bedford Park Blvd (![4](/src/mta_od_data/bullets/4.svg)) | Manhattan | 4,194 | 5,551 | 4,100 | 94 | 0 | 0 | 10,574 | 3:00 PM | 514 |
 | Jackson Av (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 4,184 | 5,583 | 3,487 | 697 | 0 | 0 | 46,289 | 8:00 AM | 541 |
 | 183 St (![4](/src/mta_od_data/bullets/4.svg)) | Manhattan | 4,168 | 6,071 | 3,812 | 357 | 0 | 0 | 26,827 | 7:00 AM | 555 |
 | Gun Hill Rd (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Northbound | 4,167 | 6,853 | 507 | 3,660 | 46 | 25 | 10,415 | 4:00 PM | 452 |
@@ -689,7 +689,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Franklin Av (![S](/src/mta_od_data/bullets/S.svg)) | Last Stop | 4,090 | 5,471 | 0 | 4,090 | 3,229 | 3,229 | 0 | 8:00 AM | 345 |
 | Saratoga Av (![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 4,089 | 5,666 | 3,466 | 623 | 100 | 100 | 13,679 | 7:00 AM | 613 |
 | Hunters Point Av (![7](/src/mta_od_data/bullets/7.svg)) | Manhattan | 4,080 | 7,227 | 3,017 | 1,063 | 0 | 0 | 71,338 | 4:00 PM | 537 |
-| Bedford Park Blvd-Lehman College (![4](/src/mta_od_data/bullets/4.svg)) | Northbound | 4,073 | 5,395 | 92 | 3,982 | 0 | 0 | 10,386 | 4:00 PM | 414 |
+| Bedford Park Blvd (![4](/src/mta_od_data/bullets/4.svg)) | Northbound | 4,073 | 5,395 | 92 | 3,982 | 0 | 0 | 10,386 | 4:00 PM | 414 |
 | 170 St (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg)) | Northbound | 4,063 | 7,013 | 524 | 3,539 | 0 | 0 | 23,600 | 5:00 PM | 400 |
 | 71 St (![D](/src/mta_od_data/bullets/D.svg)) | Manhattan | 4,063 | 5,929 | 3,460 | 603 | 0 | 0 | 22,715 | 7:00 AM | 643 |
 | Rockaway Av (![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 4,051 | 5,565 | 3,033 | 1,018 | 351 | 351 | 11,269 | 7:00 AM | 586 |
@@ -700,14 +700,14 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Wilson Av (![L](/src/mta_od_data/bullets/L.svg)) | Manhattan | 3,990 | 4,723 | 2,912 | 1,078 | 0 | 0 | 28,557 | 8:00 AM | 452 |
 | 20 Av (![D](/src/mta_od_data/bullets/D.svg)) | Southbound | 3,983 | 5,172 | 378 | 3,604 | 0 | 0 | 11,338 | 5:00 PM | 571 |
 | Woodhaven Blvd (![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)) | Jamaica | 3,975 | 4,767 | 1,814 | 2,161 | 48 | 45 | 16,990 | 5:00 PM | 390 |
-| Howard Beach-JFK Airport (![A](/src/mta_od_data/bullets/A.svg)) | Manhattan | 3,958 | 3,728 | 3,643 | 315 | 362 | 362 | 9,480 | 4:00 PM | 291 |
-| Eastern Pkwy-Brooklyn Museum (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 3,945 | 4,496 | 3,144 | 801 | 174 | 174 | 30,898 | 8:00 AM | 537 |
+| Howard Beach-JFK (![A](/src/mta_od_data/bullets/A.svg)) | Manhattan | 3,958 | 3,728 | 3,643 | 315 | 362 | 362 | 9,480 | 4:00 PM | 291 |
+| Eastern Pkwy (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 3,945 | 4,496 | 3,144 | 801 | 174 | 174 | 30,898 | 8:00 AM | 537 |
 | 183 St (![4](/src/mta_od_data/bullets/4.svg)) | Northbound | 3,942 | 5,747 | 351 | 3,591 | 0 | 0 | 25,678 | 4:00 PM | 451 |
 | Smith-9 Sts (![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg)) | Northbound | 3,941 | 5,139 | 3,067 | 874 | 49 | 49 | 44,358 | 4:00 PM | 380 |
 | Smith-9 Sts (![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg)) | Southbound | 3,937 | 5,141 | 870 | 3,067 | 49 | 49 | 41,859 | 5:00 PM | 335 |
 | Forest Av (![M](/src/mta_od_data/bullets/M.svg)) | Inbound | 3,911 | 4,611 | 3,802 | 109 | 0 | 0 | 7,961 | 7:00 AM | 566 |
 | Lorimer St (![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg)) | Outbound | 3,904 | 5,994 | 2,202 | 1,703 | 77 | 39 | 31,476 | 8:00 AM | 627 |
-| Eastern Pkwy-Brooklyn Museum (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Outbound | 3,889 | 4,432 | 714 | 3,175 | 183 | 179 | 33,531 | 6:00 PM | 479 |
+| Eastern Pkwy (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)) | Outbound | 3,889 | 4,432 | 714 | 3,175 | 183 | 179 | 33,531 | 6:00 PM | 479 |
 | New Lots Av (![3](/src/mta_od_data/bullets/3.svg)) | Last Stop | 3,888 | 5,323 | 0 | 3,888 | 88 | 88 | 0 | 5:00 PM | 429 |
 | 62 St (![D](/src/mta_od_data/bullets/D.svg)) | Southbound | 3,886 | 4,657 | 2,252 | 1,634 | 2,311 | 2,311 | 23,260 | 5:00 PM | 412 |
 | Jamaica-Van Wyck (![E](/src/mta_od_data/bullets/E.svg)) | Jamaica | 3,877 | 4,652 | 637 | 3,241 | 20 | 20 | 36,059 | 4:00 PM | 448 |
@@ -799,10 +799,10 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Central Av (![M](/src/mta_od_data/bullets/M.svg)) | Middle Village | 2,991 | 4,272 | 732 | 2,258 | 0 | 0 | 12,912 | 6:00 PM | 362 |
 | Beverley Rd (![Q](/src/mta_od_data/bullets/Q.svg)) | Southbound | 2,974 | 3,167 | 438 | 2,536 | 0 | 0 | 29,240 | 6:00 PM | 372 |
 | St Lawrence Av (![6](/src/mta_od_data/bullets/6.svg)) | Northbound | 2,963 | 3,925 | 363 | 2,600 | 0 | 0 | 10,538 | 5:00 PM | 312 |
-| President St-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 2,955 | 3,859 | 2,521 | 433 | 0 | 0 | 40,361 | 8:00 AM | 435 |
+| President St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Manhattan | 2,955 | 3,859 | 2,521 | 433 | 0 | 0 | 40,361 | 8:00 AM | 435 |
 | 65 St (![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | Outbound | 2,954 | 3,678 | 1,215 | 1,738 | 7 | 7 | 37,574 | 4:00 PM | 279 |
 | Ditmas Av (![F](/src/mta_od_data/bullets/F.svg)) | Southbound | 2,933 | 3,917 | 602 | 2,331 | 0 | 0 | 12,626 | 5:00 PM | 302 |
-| President St-Medgar Evers College (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush | 2,923 | 3,816 | 450 | 2,473 | 2 | 1 | 38,103 | 6:00 PM | 345 |
+| President St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Flatbush | 2,923 | 3,816 | 450 | 2,473 | 2 | 1 | 38,103 | 6:00 PM | 345 |
 | New Lots Av (![L](/src/mta_od_data/bullets/L.svg)) | Canarsie | 2,901 | 4,497 | 187 | 2,714 | 268 | 268 | 12,368 | 5:00 PM | 332 |
 | 85 St-Forest Pkwy (![J](/src/mta_od_data/bullets/J.svg)) | Manhattan | 2,893 | 5,344 | 1,653 | 1,239 | 17 | 17 | 17,132 | 7:00 AM | 340 |
 | Buhre Av (![6](/src/mta_od_data/bullets/6.svg)) | Manhattan | 2,883 | 4,101 | 2,807 | 76 | 0 | 0 | 4,580 | 7:00 AM | 569 |
@@ -823,7 +823,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 | Avenue H (![Q](/src/mta_od_data/bullets/Q.svg)) | Manhattan | 2,720 | 3,549 | 2,035 | 685 | 0 | 0 | 19,039 | 8:00 AM | 392 |
 | Nostrand Av (![3](/src/mta_od_data/bullets/3.svg)) | Outbound | 2,720 | 4,331 | 749 | 1,970 | 0 | 0 | 21,379 | 5:00 PM | 343 |
 | Buhre Av (![6](/src/mta_od_data/bullets/6.svg)) | Pelham Bay | 2,710 | 3,851 | 60 | 2,650 | 0 | 0 | 4,190 | 5:00 PM | 373 |
-| Howard Beach-JFK Airport (![A](/src/mta_od_data/bullets/A.svg)) | Rockaways | 2,696 | 2,853 | 327 | 2,368 | 362 | 362 | 8,500 | 5:00 PM | 249 |
+| Howard Beach-JFK (![A](/src/mta_od_data/bullets/A.svg)) | Rockaways | 2,696 | 2,853 | 327 | 2,368 | 362 | 362 | 8,500 | 5:00 PM | 249 |
 | Avenue H (![Q](/src/mta_od_data/bullets/Q.svg)) | Southbound | 2,680 | 3,500 | 695 | 1,985 | 0 | 0 | 24,093 | 5:00 PM | 267 |
 | 233 St (![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg)) | Northbound | 2,645 | 4,728 | 47 | 2,598 | 0 | 0 | 4,758 | 4:00 PM | 288 |
 | Nostrand Av (![3](/src/mta_od_data/bullets/3.svg)) | Manhattan | 2,637 | 4,180 | 1,994 | 643 | 0 | 0 | 18,974 | 8:00 AM | 354 |

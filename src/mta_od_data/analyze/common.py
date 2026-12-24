@@ -60,6 +60,16 @@ def abbreviate_name(name: str) -> str:
         ("Atlantic Av-Barclays Ctr", "Atlantic Av"),
         ("Port Authority Bus Terminal", "PABT"),
         ("Park Place", "Park Pl"),
+        ("-Medgar Evers College", ""),
+        ("JFK Airport", "JFK"),
+        ("-Lehman College", ""),
+        ("-Museum of Natural History", ""),
+        ("-Brooklyn Museum", ""),
+        ("-Brooklyn College", ""),
+        ("-Columbia University", "-Columbia"),
+        ("Jamaica Center-Parsons/Archer", "Jamaica Center"),
+        ("Cathedral Pkwy (110 St)", "110 St"),
+        ("-Malcolm X Plaza", ""),
     )
     for long, short in abbreviations:
         name = name.replace(long, short)

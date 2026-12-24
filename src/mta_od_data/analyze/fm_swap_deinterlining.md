@@ -107,10 +107,10 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 12,363 | 63.8% | 75.3% | 14 St (![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)) |
 | 12,223 | 69.2% | 78.3% | Atlantic Av (![R](/src/mta_od_data/bullets/R.svg)) |
 | 12,014 | 71.0% | 77.8% | Delancey St-Essex St (![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)) |
-| 11,931 | 54.5% | 55.5% | Sutphin Blvd-Archer Av-JFK Airport (![E](/src/mta_od_data/bullets/E.svg)) |
+| 11,931 | 54.5% | 55.5% | Sutphin Blvd-Archer Av-JFK (![E](/src/mta_od_data/bullets/E.svg)) |
 | 11,925 | 68.7% | 83.4% | Lexington Av/59 St (![R](/src/mta_od_data/bullets/R.svg)) |
 | 11,214 | 72.0% | 72.7% | Kew Gardens-Union Tpke (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg)) |
-| 11,029 | 56.2% | 56.6% | Jamaica Center-Parsons/Archer (![E](/src/mta_od_data/bullets/E.svg)) |
+| 11,029 | 56.2% | 56.6% | Jamaica Center (![E](/src/mta_od_data/bullets/E.svg)) |
 | 10,826 | 79.1% | 95.3% | 49 St (![R](/src/mta_od_data/bullets/R.svg)) |
 | 10,714 | 70.4% | 76.8% | Whitehall St-South Ferry (![R](/src/mta_od_data/bullets/R.svg)) |
 
@@ -315,10 +315,10 @@ Both ends on the comparison's routes, per that section of the comparison above.
 | 12,363 | 63.8% | 75.3% | 14 St (![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)) |
 | 12,223 | 69.2% | 78.3% | Atlantic Av (![R](/src/mta_od_data/bullets/R.svg)) |
 | 12,014 | 71.0% | 77.8% | Delancey St-Essex St (![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)) |
-| 11,931 | 54.5% | 55.5% | Sutphin Blvd-Archer Av-JFK Airport (![E](/src/mta_od_data/bullets/E.svg)) |
+| 11,931 | 54.5% | 55.5% | Sutphin Blvd-Archer Av-JFK (![E](/src/mta_od_data/bullets/E.svg)) |
 | 11,925 | 68.7% | 86.1% | Lexington Av/59 St (![R](/src/mta_od_data/bullets/R.svg)) |
 | 11,214 | 79.8% | 82.2% | Kew Gardens-Union Tpke (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg)) |
-| 11,029 | 56.2% | 56.6% | Jamaica Center-Parsons/Archer (![E](/src/mta_od_data/bullets/E.svg)) |
+| 11,029 | 56.2% | 56.6% | Jamaica Center (![E](/src/mta_od_data/bullets/E.svg)) |
 | 10,826 | 79.1% | 95.3% | 49 St (![R](/src/mta_od_data/bullets/R.svg)) |
 | 10,714 | 70.4% | 76.8% | Whitehall St-South Ferry (![R](/src/mta_od_data/bullets/R.svg)) |
 
