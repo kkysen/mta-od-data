@@ -16,8 +16,9 @@ pub fn span(feed: &Feed) -> Option<(Date, Date)> {
 
 /// The services running on `date`.
 ///
-/// An error, never an empty set, for a date outside the feed's span
-/// or one nothing runs on: either means the wrong feed was picked.
+/// Returns an error instead of an empty set
+/// for a date outside the feed's span or a date on which nothing runs.
+/// Either one means the wrong feed was picked.
 pub fn active_services(feed: &Feed, date: Date) -> Result<BTreeSet<&str>> {
     match span(feed) {
         Some((start, end)) if (start..=end).contains(&date) => {}

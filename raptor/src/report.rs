@@ -1,4 +1,4 @@
-//! Human-readable reports of what a step found, for checking it by hand.
+//! Human-readable reports of what each step found, for checking the results by hand.
 
 use std::collections::{BTreeSet, HashSet};
 use std::fmt::Write;
@@ -11,7 +11,7 @@ use crate::pathways;
 use crate::raptor::{Journey, Leg, Legs};
 use crate::timetable::{DEPARTURES_UNTIL, SERVICE_DAY_START, Timetable};
 
-/// At most this many examples of each problem.
+/// The maximum number of examples shown for each problem.
 const EXAMPLES: usize = 5;
 
 // Writing to a `String` can't fail.
@@ -40,7 +40,7 @@ pub fn feed(feed: &Feed) -> String {
     out
 }
 
-/// What reading `pathways.txt` found, for a timetable.
+/// A report of what was found in `pathways.txt`, for a timetable.
 pub fn pathways(r: &pathways::Report) -> String {
     let mut out = String::new();
     line!(
@@ -244,12 +244,12 @@ pub fn od(complexes: &Complexes, rows: &[OdRow]) -> String {
     out
 }
 
-/// Not `Sum`, which gives -0.0 for nothing.
+/// Doesn't use `Iterator::sum`, which gives -0.0 for an empty list.
 pub fn riders<'a>(rows: impl Iterator<Item = &'a OdRow>) -> f64 {
     rows.fold(0.0, |sum, r| sum + r.riders.to_f64())
 }
 
-/// Riders on every path, summed exactly.
+/// The riders on all paths, summed exactly.
 pub fn assigned(paths: &DayPaths) -> f64 {
     ten_thousandths(paths.iter().map(|p| u64::from(p.riders.0)).sum())
 }
@@ -258,8 +258,8 @@ fn ten_thousandths(n: u64) -> f64 {
     n as f64 / 10f64.powi(Riders::SCALE.into())
 }
 
-/// How long each stage took,
-/// which may be shared with other dates on a timetable routing alike.
+/// How long each stage took.
+/// The routing may have been shared with other dates whose timetables route alike.
 pub struct Timings {
     pub loaded: Duration,
     pub assigned: Duration,
@@ -293,9 +293,9 @@ pub fn assignment(rows: &[OdRow], paths: &DayPaths, max_rides: usize, timings: &
         max_rides,
         unassigned.no_departure
     );
-    // Not exactly 0: each path's riders are rounded to a ten-thousandth, as written,
-    // and the many paths with only a sliver of a row's riders round down,
-    // ~2 riders a date.
+    // The error isn't exactly 0. Each path's riders are rounded to a ten-thousandth when written,
+    // and the many paths with only a tiny fraction of an OD row's riders round down,
+    // which adds up to ~2 riders per date.
     line!(
         out,
         "  conservation error: {:.6} (paths' riders rounded to 0.0001)",

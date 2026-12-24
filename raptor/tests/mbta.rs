@@ -1,6 +1,7 @@
-//! Pathways transfers on the MBTA's GTFS, which has `pathways.txt`:
-//! `tests/data/mbta-downtown`, cut by `mta-od-data build mbta-fixture`,
-//! and the whole pinned version, if fetched, by `cargo test -- --ignored`.
+//! Tests pathway transfers on the MBTA's GTFS, which has `pathways.txt`.
+//! They use `tests/data/mbta-downtown`, a subset cut by `mta-od-data build mbta-fixture`.
+//! `cargo test -- --ignored` also tests the whole pinned feed version,
+//! if it has been fetched.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -59,22 +60,25 @@ fn downtown_walks() {
     let (walks, report) = walks(&feed, &tt, PENALTY, MAX_WALK);
     assert_eq!(report.boarding_areas, 0);
 
-    // Park St's Red Line island, either side, and its westbound Green Line berths.
+    // Both sides of Park St's Red Line island, and its westbound Green Line berths.
     assert_eq!(walk(&tt, &walks, "70075", "70076"), Some((0, 0)));
     assert_eq!(walk(&tt, &walks, "70076", "70075"), Some((0, 0)));
     assert_eq!(walk(&tt, &walks, "70196", "70197"), Some((0, 0)));
-    // Red Line to Green, up the stairs.
+    // Red Line to Green Line, up the stairs.
     let (red_to_green, out) = walk(&tt, &walks, "70076", "70196").unwrap();
     assert!(
         (30..=120).contains(&red_to_green) && out == 0,
         "{red_to_green}"
     );
-    // To Downtown Crossing's Red Line through the Winter St concourse, staying in.
+    // To Downtown Crossing's Red Line through the Winter St concourse,
+    // without leaving the paid area.
     let (concourse, out) = walk(&tt, &walks, "70196", "70077").unwrap();
     assert!((180..=420).contains(&concourse) && out == 0, "{concourse}");
-    // North Station's Orange and Green Lines share the paid area,
-    // as every subway platform here shares one with the others it reaches
-    // (its commuter rail, behind gates of its own, has no trips in the fixture).
+    // North Station's Orange and Green Lines share a paid area.
+    // In this fixture, every subway platform shares its paid area
+    // with all the other platforms it can reach.
+    // (North Station's commuter rail, which has its own gates,
+    // has no trips in the fixture.)
     assert_eq!(walk(&tt, &walks, "70026", "70205").map(|w| w.1), Some(0));
     assert!(walks.iter().all(|w| w.exits == 0));
 }
@@ -90,7 +94,7 @@ fn government_center_to_downtown_crossing() {
     let to: Vec<_> = tt.stops_at("place-dwnxg").to_vec();
     let eight = 8 * 3600;
     let (_, journeys) = router.query(&from, eight).journeys(&to);
-    // A Green Line train to Park St, and the Red Line or the concourse on.
+    // Take a Green Line train to Park St, then the Red Line or the concourse.
     let first = journeys.iter().map(|j| j.arrive).min().unwrap();
     assert!(first - eight <= 20 * 60, "{}", first - eight);
 }
@@ -111,7 +115,8 @@ fn whole_feed() {
         ),
         (9309, 321, 1344, 518, 18)
     );
-    // Shortest walks are closed: none beats going by way of a third stop.
+    // Shortest walks should be transitively closed:
+    // no walk is longer than going through a third stop.
     let at: HashMap<(u32, u32), &Walk> = walks.iter().map(|w| ((w.from, w.to), w)).collect();
     for a in &walks {
         for b in walks.iter().filter(|b| b.from == a.to && b.to != a.from) {
@@ -127,7 +132,8 @@ fn whole_feed() {
             }
         }
     }
-    // Between two of a station's stops with pathways, every footpath is a walk.
+    // Every footpath between two stops in a station that have pathways
+    // should be one of these walks.
     tt.use_pathways(&walks, &report.covered);
     for &a in &report.covered {
         for &(b, secs) in &tt.footpaths[a as usize] {

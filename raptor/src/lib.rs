@@ -1,5 +1,5 @@
-//! RAPTOR journey assignment for the MTA OD data; see `raptor_design.md`.
-//! Python drives it through the `mta_od_data._raptor` module.
+//! Assigns journeys to the MTA OD data's riders using RAPTOR; see `raptor_design.md`.
+//! Python calls it through the `mta_od_data._raptor` module.
 
 pub mod assign;
 pub mod batch;
@@ -45,8 +45,8 @@ use crate::sums::{DateCompared, PathRiders, py_compare_dates};
 use crate::timetable::{StopIdx, Timetable};
 use crate::walks::{PLATFORM_EDGES, StreetWalks, Walks};
 
-/// Assigning a date allocates path text, journeys, and intervals on every core:
-/// glibc's `malloc` and `free` took ~26% of a date's samples.
+/// Use mimalloc, since assigning a date allocates path texts, journeys, and intervals on every core,
+/// and glibc's `malloc` and `free` took ~26% of a date's profiling samples.
 #[cfg(not(feature = "dhat-heap"))]
 #[global_allocator]
 static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
@@ -65,15 +65,15 @@ pub struct AssignSummary {
     pub unassigned_no_departure: f64,
     /// How many path rows were written.
     pub paths: usize,
-    /// The Parquet of the paths' texts, by `path_id`,
-    /// shared with the other dates routed alike.
+    /// The Parquet file of the paths' texts, by `path_id`,
+    /// which is shared with the other dates routed together with this one.
     pub path_texts: PathBuf,
-    /// `report::assignment`'s summary, for printing.
+    /// The summary from `report::assignment`, for printing.
     pub report: String,
 }
 
-/// What to change trains between complexes on the streets by:
-/// the streets, an `.osm.pbf`, and each station entrance's time to the platforms
+/// The inputs for transfers between complexes on the streets:
+/// the street map, an `.osm.pbf`, and the time from each station entrance to its platforms
 /// (`walks::load_stations`).
 #[derive(Clone, Copy)]
 pub struct Streets<'a> {
@@ -82,10 +82,10 @@ pub struct Streets<'a> {
 }
 
 impl Streets<'_> {
-    /// Walks the streets between the stations' entrances,
-    /// timing walks measured inside stations by `config`'s speeds and cars,
-    /// so they're always the ones routing uses,
-    /// with the modeled stations' in `dir`, beside the config.
+    /// Computes walks on the streets between station entrances.
+    /// The walks measured inside stations are timed with `config`'s speeds and cars,
+    /// so they're always the same ones routing uses.
+    /// The modeled stations' files are read from `dir`, the config's directory.
     fn walk(&self, config: &Config, dir: &Path) -> Result<StreetWalks> {
         let stations = walks::load_stations(self.access, dir, &config.speeds, &config.cars)?;
         let osm = streets::osm::Osm::read(self.osm)?;
@@ -101,13 +101,13 @@ impl Streets<'_> {
     }
 }
 
-/// Where a date's transfers on the streets go: beside its paths, `out`.
+/// The path of a date's street transfers file, in the same directory as its paths file, `out`.
 pub fn street_transfers_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("street-transfers-{date}.csv"))
 }
 
-/// Writes `transfers`, `(from, to, walk)`, to `path` as CSV, once each,
-/// by station, as path texts name walks' ends.
+/// Writes `transfers`, `(from, to, walk)`, to the CSV at `path`, listing each pair once.
+/// Stops are written as station IDs, which is how path texts name the ends of walks.
 fn write_street_transfers(
     path: &Path,
     tt: &Timetable,
@@ -119,7 +119,8 @@ fn write_street_transfers(
         .map(|&(a, b, walk)| (id(a), id(b), walk))
         .collect();
     rows.sort_unstable();
-    // A station's stops walk as one: each direction's, and those split by platform.
+    // All of a station's stops count as one for walking, including each direction's
+    // and those split by platform.
     rows.dedup_by_key(|&mut (a, b, _)| (a, b));
     let mut out =
         csv::Writer::from_path(path).with_context(|| format!("writing {}", path.display()))?;
@@ -132,7 +133,7 @@ fn write_street_transfers(
 }
 
 /// One date to assign, on its feed version, writing its paths to `out`.
-/// Their texts go beside the first `out` of the dates routed alike.
+/// Its path texts go beside the first `out` of the dates routed together.
 pub struct Job<'a> {
     pub version: &'a Version,
     pub date: Date,
@@ -172,7 +173,7 @@ pub fn assign_date(
     Ok(summaries.pop().expect("one summary per job"))
 }
 
-/// Dates whose timetables route alike, sharing one routing.
+/// Dates whose timetables route the same, which share one routing.
 struct Group {
     tt: Timetable,
     complexes: Complexes,
@@ -180,8 +181,9 @@ struct Group {
     jobs: Vec<usize>,
 }
 
-/// Each pattern's trips' IDs: a date's own, which a group's timetable,
-/// its first date's, doesn't have for the rest (`routes_like` ignores them).
+/// The IDs of each pattern's trips. These are specific to a date:
+/// a group uses its first date's timetable, which doesn't have the other dates' trip IDs
+/// (`routes_like` ignores them).
 fn trip_ids(tt: &Timetable) -> Vec<Vec<String>> {
     tt.patterns
         .iter()
@@ -189,18 +191,18 @@ fn trip_ids(tt: &Timetable) -> Vec<Vec<String>> {
         .collect()
 }
 
-/// Assigns each job's date as `assign_date` does,
-/// but routes each distinct timetable once, for every date with it:
-/// a feed version's Mondays to Thursdays mostly share one.
-/// With `streets`, trains change between complexes on the streets too,
-/// out of the system and back in with no fare, walked with the config's speeds,
-/// and each date's transfers that adds are written beside its paths
+/// Assigns each job's date like `assign_date` does,
+/// but routes each distinct timetable only once, for all the dates that have it.
+/// For example, a feed version's Mondays through Thursdays mostly share one timetable.
+/// With `streets`, riders can also change trains between complexes by walking on the streets,
+/// leaving the system and re-entering without paying again, at the config's walking speeds.
+/// The transfers this adds for each date are written beside its paths
 /// (`street_transfers_out`).
-/// Without `hourly`, the paths aren't written to `out`, only their riders over the day
-/// (`path_riders_out`), a sixth of the size, which is all most reports read.
-/// Beside `stations` is how long each stop's platform is (`PLATFORM_EDGES`),
-/// for transfers with no known stairs.
-/// Summaries are in `jobs`' order.
+/// Without `hourly`, the paths aren't written to `out`, only each path's riders over the whole day
+/// (`path_riders_out`), which is a sixth of the size and all that most reports read.
+/// The length of each stop's platform (`PLATFORM_EDGES`) is read from the file next to `stations`,
+/// and used for transfers whose stairs' location isn't known.
+/// The summaries are in the same order as `jobs`.
 #[allow(clippy::too_many_arguments)]
 pub fn assign_dates(
     jobs: &[Job],
@@ -212,10 +214,10 @@ pub fn assign_dates(
     zstd_level: i32,
     hourly: bool,
 ) -> Result<Vec<AssignSummary>> {
-    // Writes `dhat-heap.json` to the working directory when dropped.
+    // The profiler writes `dhat-heap.json` to the working directory when dropped.
     #[cfg(feature = "dhat-heap")]
     let _profiler = dhat::Profiler::new_heap();
-    // The walks and passages measured for `raptor` are read from beside its config.
+    // The walks and passages measured for `raptor` are read from the config's directory.
     let dir = config
         .parent()
         .with_context(|| format!("{} is in no directory", config.display()))?;
@@ -254,22 +256,22 @@ pub fn assign_dates(
                     &config.speeds,
                 ),
             }
-            // OSM's indoor ways' walks where it maps any, over OSM transfers' guesses.
+            // Walks along OSM's indoor ways, where OSM has any, override the estimates for OSM transfers.
             tt.use_walks(&osm_walks, &config.speeds, &config.cars);
-            // Walks read off station drawings over those.
+            // Walks read off station drawings override those.
             tt.use_walks(&drawn_walks, &config.speeds, &config.cars);
-            // Pathways, where a feed has them, over either.
+            // Pathways, where a feed has them, override both.
             if !job.version.feed.pathways.is_empty() {
                 let gate_penalty = (config.fare_gate_penalty_min * 60.0).round() as Secs;
                 let (walks, report) =
                     pathways::walks(&job.version.feed, &tt, gate_penalty, pathways::MAX_WALK);
                 tt.use_pathways(&walks, &report.covered);
             }
-            // LiDAR maps' walks over any other inside the gates,
-            // before passages, which are walked from them.
+            // Walks from LiDAR maps override any other walk inside the fare gates.
+            // They're applied before passages, whose walks are computed from them.
             tt.use_walks(&lidar_walks, &config.speeds, &config.cars);
             tt.use_passages(&passages, &complexes, &platform_walks, &config.speeds);
-            // Last, so as not to replace any walk there is.
+            // Street transfers go last, so that they don't replace any existing walk.
             if let Some(all) = &street_walks {
                 let walks = Walks::for_feed(all, &[&tt], &[]);
                 let added = tt.use_street_transfers(&walks.all_transfers);
@@ -300,8 +302,8 @@ pub fn assign_dates(
 
     let mut summaries: Vec<Option<AssignSummary>> = jobs.iter().map(|_| None).collect();
     let dates = |group: &Group| -> Vec<Date> { group.jobs.iter().map(|&i| jobs[i].date).collect() };
-    // A timetable's dates load while the one before's are assigned,
-    // and up to `WRITERS` dates write while the next are.
+    // One timetable's dates are loaded while the previous one's are assigned,
+    // and up to `WRITERS` threads writing output files run while later ones are assigned.
     std::thread::scope(|scope| -> Result<()> {
         let load = |group: &Group| {
             let dates = dates(group);
@@ -435,27 +437,27 @@ pub fn assign_dates(
         .collect())
 }
 
-/// Where a date's trips go: beside its paths, `out`.
+/// The path of a date's trips file, in the same directory as its paths file, `out`.
 pub fn trips_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("trips-{date}.parquet"))
 }
 
-/// Where a date's riders by path go: beside its paths, `out`.
+/// The path of a date's path riders file, in the same directory as its paths file, `out`.
 pub fn path_riders_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("path-riders-{date}.parquet"))
 }
 
-/// Where a date's platform waits go: beside its paths, `out`.
+/// The path of a date's platform waits file, in the same directory as its paths file, `out`.
 pub fn waits_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("platform-waits-{date}.parquet"))
 }
 
-/// Where a date's wait histogram goes: beside its paths, `out`.
+/// The path of a date's wait histogram file, in the same directory as its paths file, `out`.
 pub fn histogram_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("wait-histogram-{date}.parquet"))
 }
 
-/// Where a group's path texts go: beside its first date's paths, `out`.
+/// The path of a group's path texts file, in the same directory as its first date's paths file, `out`.
 fn path_texts_out(out: &Path, date: Date) -> PathBuf {
     out.with_file_name(format!("path-texts-{date}.parquet"))
 }
@@ -465,8 +467,9 @@ fn file_name(path: &Path) -> String {
         .map_or_else(String::new, |n| n.to_string_lossy().into_owned())
 }
 
-/// Files written at once: each date holds its paths, ~150 MB, until written,
-/// and each group's texts its routes.
+/// The number of files written at once.
+/// Each date's paths, ~150 MB, stay in memory until written,
+/// as do each group's path texts.
 const WRITERS: usize = 4;
 
 /// Joins a thread, passing on its panic.
@@ -476,7 +479,7 @@ fn join<T>(handle: std::thread::ScopedJoinHandle<'_, T>) -> T {
         .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
 }
 
-/// The stops at each station or stop of `ids`.
+/// The stops at each station or stop in `ids`.
 fn stops(tt: &Timetable, ids: &[String]) -> Result<Vec<u32>> {
     let mut stops = Vec::new();
     for id in ids {
@@ -518,16 +521,16 @@ impl Version {
     }
 }
 
-/// Every feed version zip in `dir`, oldest first.
+/// Every feed version zip file in `dir`, oldest first.
 #[pyfunction(name = "load_versions")]
 fn py_load_versions(py: Python<'_>, dir: PathBuf) -> Result<Vec<Version>> {
     py.detach(|| load_versions(&dir))
 }
 
 /// For each (month, weekday) in `[start, end]`, Monday to Friday,
-/// or to Sunday with `weekends`,
-/// its representative date, the version to route it on,
-/// and how many of the month's dates in the range fall on that weekday.
+/// or Monday to Sunday with `weekends`,
+/// picks its representative date and the feed version to route it on,
+/// and counts how many of the month's dates in the range fall on that weekday.
 #[pyfunction(name = "pick_weekdays")]
 #[pyo3(signature = (versions, start, end, weekends = false))]
 fn py_pick_weekdays<'py>(
@@ -554,7 +557,7 @@ fn py_pick_weekdays<'py>(
         .collect())
 }
 
-/// `assign_date`, without holding the GIL.
+/// `assign_date`, releasing the GIL while it runs.
 #[pyfunction(name = "assign_date")]
 #[pyo3(signature = (
     version, date, od, stations, platforms, config, out, zstd_level, streets = None,
@@ -590,7 +593,7 @@ fn py_assign_date(
     })
 }
 
-/// `assign_dates` on `(version, date, out)` jobs, without holding the GIL.
+/// `assign_dates` on `(version, date, out)` jobs, releasing the GIL while it runs.
 #[pyfunction(name = "assign_dates")]
 #[pyo3(signature = (
     jobs, od, stations, platforms, config, zstd_level, streets = None, hourly = true,
@@ -637,7 +640,7 @@ fn feed_report(py: Python<'_>, feed: PathBuf) -> Result<String> {
     py.detach(|| Ok(report::feed(&Feed::open(&feed)?)))
 }
 
-/// What building `date`'s timetable from `feed` found.
+/// A report of what was found while building `date`'s timetable from `feed`.
 #[pyfunction]
 fn timetable_report(py: Python<'_>, feed: PathBuf, date: Date) -> Result<String> {
     py.detach(|| {
@@ -653,7 +656,7 @@ fn timetable_report(py: Python<'_>, feed: PathBuf, date: Date) -> Result<String>
     })
 }
 
-/// Earliest-arrival journeys between two sets of stops, one per number of rides.
+/// The earliest-arrival journeys between two sets of stops, at most one for each number of rides.
 #[pyfunction]
 #[pyo3(signature = (feed, date, origins, destinations, depart, max_rides = raptor::DEFAULT_MAX_RIDES))]
 fn route_report(
@@ -701,7 +704,7 @@ fn profile_report(
 }
 
 /// The OD rows for `date`'s (year, month, day of week),
-/// and how their station complexes map to `date`'s timetable.
+/// and how their station complexes map to stops in `date`'s timetable.
 #[pyfunction]
 fn od_report(
     py: Python<'_>,

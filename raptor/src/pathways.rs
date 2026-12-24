@@ -1,7 +1,7 @@
-//! Walks between a feed's platforms through its `pathways.txt`:
-//! the quickest from each served stop to every other it reaches,
-//! by Dijkstra over every station's pathways at once,
-//! so a walk can run from one station to another, as through a shared concourse.
+//! Walks between a feed's platforms through its `pathways.txt`.
+//! This finds the quickest walk from each served stop to every other stop it can reach,
+//! by running Dijkstra's algorithm over all stations' pathways at once.
+//! So a walk can go from one station to another, such as through a shared concourse.
 
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap, HashMap};
@@ -9,61 +9,64 @@ use std::collections::{BTreeMap, BinaryHeap, HashMap};
 use crate::gtfs::{Feed, Pathway, Secs};
 use crate::timetable::{StopIdx, Timetable};
 
-/// Walking on the level, in meters a second: 3 mph.
+/// Walking speed on level ground, in meters a second: 3 mph.
 pub const LEVEL_WALK_SPEED: f64 = 1.34112;
-/// Over stairs by their length alone, in meters a second:
-/// Anita's model's in-station walk, which allows for stairs on the way.
+/// Walking speed, in meters a second, on stairs for which only the length is known.
+/// It's the in-station walking speed in Anita's model, which allows for stairs on the way.
 pub const STAIRS_LENGTH_SPEED: f64 = 1.2;
-/// Seconds a step, up or down: a guess, as no source gives one.
+/// Seconds per step, up or down. This is a guess, since no source gives a value.
 pub const STEP_SECS: f64 = 0.6;
-/// An elevator without a `traversal_time`: waiting for it, and riding.
+/// Time for an elevator without a `traversal_time`, including the wait and the ride.
 pub const ELEVATOR_SECS: Secs = 60;
-/// A fare or exit gate without one: a tap and a push through.
+/// Time for a fare or exit gate without a `traversal_time`: a tap and a push through.
 pub const GATE_SECS: Secs = 3;
-/// A pathway with neither a time nor anything to estimate one from.
+/// Time for a pathway that has no time and nothing to estimate one from.
 pub const UNKNOWN_SECS: Secs = 30;
-/// No walk is longer than this on foot, fare gate penalty aside:
-/// a transfer that long is no transfer.
+/// The longest walk on foot that's kept, not counting the fare gate penalty.
+/// Anything longer isn't really a transfer.
 pub const MAX_WALK: Secs = 20 * 60;
 
-/// The quickest walk from one served stop to another,
-/// counting a fare gate's penalty in choosing it, not in `secs`.
+/// The quickest walk from one served stop to another.
+/// The fare gate penalty counts when choosing the walk, but isn't included in `secs`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Walk {
     pub from: StopIdx,
     pub to: StopIdx,
-    /// Its time on foot: 0 for a walk over walkways alone within a station,
-    /// across one platform, as an island's two sides.
+    /// Time on foot.
+    /// It's 0 for a walk within a station that uses only walkways,
+    /// which is a walk across one platform, such as between the two sides of an island.
     pub secs: Secs,
-    /// Times out of the paid area through the gates and back in.
+    /// Number of times the walk leaves the paid area through the gates and comes back in.
     pub exits: u8,
 }
 
-/// What reading `pathways.txt` found.
+/// What was found when reading `pathways.txt`.
 #[derive(Debug, Default)]
 pub struct Report {
     pub pathways: usize,
-    /// Boarding areas (`location_type` 4), each taken as its platform.
+    /// Boarding areas (`location_type` 4). Each is treated as its platform.
     pub boarding_areas: usize,
-    /// Pathways with no `traversal_time`, so estimated, by mode.
+    /// Pathways with no `traversal_time`, whose times were estimated, counted by mode.
     pub estimated: BTreeMap<u8, usize>,
-    /// Of those, ones with nothing to estimate from, so `UNKNOWN_SECS`.
+    /// How many of those had nothing to estimate from and got `UNKNOWN_SECS`.
     pub unknown: usize,
     /// Served stops a pathway starts or ends at.
     pub stops: usize,
-    /// Those stops, which `Timetable::use_pathways` takes pathways' word on.
+    /// Those same stops.
+    /// `Timetable::use_pathways` trusts pathways for the walks between them.
     pub covered: Vec<StopIdx>,
-    /// Pairs of one station's covered stops with no walk between them
-    /// within `max_walk`, so no footpath.
+    /// Pairs of covered stops in the same station with no walk between them
+    /// within `max_walk`, so they get no footpath.
     pub unreached: usize,
     pub walks: usize,
-    /// Walks over walkways alone within a station, so free.
+    /// Free walks: those within a station that use only walkways.
     pub level_walks: usize,
-    /// Walks out through the fare gates and back in.
+    /// Walks that go out through the fare gates and back in.
     pub exit_walks: usize,
 }
 
-/// A pathway's time, and whether it's estimated, and whether from nothing.
+/// A pathway's time, whether that time is estimated,
+/// and whether there was nothing to estimate it from.
 fn traversal(p: &Pathway) -> (Secs, bool, bool) {
     if let Some(t) = p.traversal_time {
         return (t, false, false);
@@ -71,7 +74,8 @@ fn traversal(p: &Pathway) -> (Secs, bool, bool) {
     let at = |speed: f64| p.length.map(|m| (m / speed).round() as Secs);
     let by_length = at(LEVEL_WALK_SPEED);
     let estimate = match p.pathway_mode {
-        // Stairs with no count, by their length at the pace allowing for stairs.
+        // Stairs are timed by their step count, or, without one,
+        // by their length at the speed that allows for stairs.
         2 => p
             .stair_count
             .map(|n| (f64::from(n.unsigned_abs()) * STEP_SECS).round() as Secs)
@@ -86,22 +90,24 @@ fn traversal(p: &Pathway) -> (Secs, bool, bool) {
     }
 }
 
-/// Walkways and moving walkways: on one level.
-/// Two of a station's platforms on one level are one platform,
-/// since getting from one to another not of it means crossing tracks.
+/// Whether a mode is a walkway or moving walkway, which stays on one level.
+/// If two of a station's platforms are connected on one level, they're one platform,
+/// because getting between two separate platforms means crossing tracks.
 fn is_level(mode: u8) -> bool {
     matches!(mode, 1 | 3)
 }
 
-/// A fare gate into the paid area, and an exit gate out of it.
+/// Pathway modes for a fare gate into the paid area and an exit gate out of it.
 const FARE_GATE: u8 = 6;
 const EXIT_GATE: u8 = 7;
 
-/// The quickest walks between `tt`'s served stops through `feed`'s pathways,
-/// each chosen by its time plus `gate_penalty` for going out and back in,
-/// none over `max_walk` on foot (`MAX_WALK`).
-/// The cheapest way to a node over `max_walk` hides a dearer one under it,
-/// which only matters for walks near it.
+/// The quickest walks between `tt`'s served stops through `feed`'s pathways.
+/// Each is chosen by its time plus `gate_penalty` for each time it goes out and back in.
+/// None takes more than `max_walk` on foot (`MAX_WALK`).
+/// The search keeps only the cheapest way to each node.
+/// If that way is close to `max_walk` on foot,
+/// it can hide a costlier way that takes less time on foot and could have gone farther.
+/// This only matters for walks close to `max_walk`.
 pub fn walks(
     feed: &Feed,
     tt: &Timetable,
@@ -139,7 +145,7 @@ pub fn walks(
         report.unknown += usize::from(unknown);
         edges[from].push((to, secs, p.pathway_mode));
         if p.is_bidirectional == 1 {
-            // Back through a fare gate is out through it, no penalty.
+            // Going backward through a fare gate is an exit, with no penalty.
             let mode = if p.pathway_mode == FARE_GATE {
                 EXIT_GATE
             } else {
@@ -154,7 +160,7 @@ pub fn walks(
         .iter()
         .flat_map(|p| p.stops.iter().copied())
         .collect();
-    // Each node's served stops: one, unless a stop was split by platform.
+    // Each node's served stops. There's only one, unless a stop was split by platform.
     let mut stops_of: Vec<Vec<StopIdx>> = vec![Vec::new(); edges.len()];
     for (i, stop) in tt.stops.iter().enumerate() {
         let i = i as StopIdx;
@@ -168,11 +174,13 @@ pub fn walks(
     report.covered.sort_unstable();
     report.stops = report.covered.len();
 
-    // Each state's `(cost, secs, exits, level)`, for the current source only,
-    // a state being a node, and whether the walk is out of the paid area there,
-    // through an exit gate, so a fare gate after is back in (`node * 2 + out`):
-    // walking in from a bus stop outside it is no going out and back in.
-    // `seen` lists the states set, to reset.
+    // Each state's `(cost, secs, exits, level)`, for the current source only.
+    // A state is a node plus whether the walk has left the paid area
+    // through an exit gate (`node * 2 + out`).
+    // If it has, a later fare gate counts as going back in.
+    // Walking in from a bus stop outside the paid area
+    // doesn't count as going out and back in.
+    // `seen` lists the states that have been set, so they can be reset.
     let mut best: Vec<Option<(Secs, Secs, u8, bool)>> = vec![None; edges.len() * 2];
     let mut seen = Vec::new();
     let mut reached = Vec::new();
@@ -218,7 +226,7 @@ pub fn walks(
                 heap.push(Reverse((next_cost, next)));
             }
         }
-        // Each node once, its cheapest state.
+        // Visit each node once, using its cheapest state.
         reached.clear();
         reached.extend(seen.iter().map(|state| state / 2));
         reached.sort_unstable();
@@ -230,8 +238,8 @@ pub fn walks(
                 .min_by_key(|&(cost, ..)| cost)
                 .expect("seen");
             for &from in &stops_of[source] {
-                // Not between one GTFS stop's copies split by platform:
-                // pathways can't tell them apart.
+                // Skip walks between the copies of one GTFS stop split by platform,
+                // because pathways can't tell them apart.
                 for &to in stops_of[n].iter().filter(|&&to| !tt.same_stop(from, to)) {
                     let across = level && tt.same_station(from, to);
                     walks.push(Walk {
@@ -268,8 +276,8 @@ mod tests {
 
     use super::*;
 
-    // Alpha: an island, North and South, up the stairs from Upper;
-    // Beta, a block away: the street from Alpha's exit, or a long passage.
+    // Alpha has an island platform (North and South), with stairs up to Upper.
+    // Beta is a block away, reached by the street from Alpha's exit or by a long passage.
     const STOPS: &str = "stop_id,stop_name,location_type,parent_station\n\
         A,Alpha,1,\nAN,Alpha North,0,A\nAS,Alpha South,0,A\nAU,Alpha Upper,0,A\n\
         landing,Alpha landing,3,A\nstair,Alpha stair top,3,A\n\
@@ -324,7 +332,7 @@ mod tests {
     fn across_an_island_is_free_and_stairs_are_estimated() {
         let (tt, walks, report) = walks_of(ALPHA, 600);
         assert_eq!(walk(&tt, &walks, "AN", "AS"), Some((0, 0)));
-        // 12 m and 24 m at 3 mph, and 20 steps at 0.6s.
+        // 12 m and 24 m at 3 mph, plus 20 steps at 0.6s each.
         assert_eq!(walk(&tt, &walks, "AN", "AU"), Some((9 + 12 + 18, 0)));
         assert_eq!(walk(&tt, &walks, "AU", "AS"), Some((18 + 12 + 9, 0)));
         assert_eq!(report.estimated, BTreeMap::from([(1, 3), (2, 1)]));
@@ -338,8 +346,8 @@ mod tests {
         assert_eq!(walk(&tt, &walks, "AS", "AN"), None);
     }
 
-    // Out of Alpha's gates, along the street, and in at Beta's: 4 minutes,
-    // or along the passage, 6 minutes.
+    // Going out of Alpha's gates, along the street, and in through Beta's takes 4 minutes.
+    // Going along the passage takes 6 minutes.
     const TO_BETA: &str = "\
         paid,AU,paid,1,1,,0,\nexit,paid,street,7,0,,5,\n\
         road,street,bstreet,1,1,,215,\nenter,bstreet,bpaid,6,0,,5,\n\
@@ -349,15 +357,15 @@ mod tests {
     #[test]
     fn out_and_back_in_only_when_worth_the_penalty() {
         let (tt, walks, report) = walks_of(&format!("{ALPHA}{TO_BETA}"), 600);
-        // The only way: out and back in, its time on foot alone.
+        // The only way is out and back in. `secs` counts only the time on foot.
         assert_eq!(walk(&tt, &walks, "AU", "BP"), Some((240, 1)));
         assert_eq!(report.exit_walks, 3);
-        // Beta's way back is in: its fare gate only goes in.
+        // There's no way back from Beta, because its fare gate only goes in.
         assert_eq!(walk(&tt, &walks, "BP", "AU"), None);
 
         let (tt, walks, _) = walks_of(&format!("{ALPHA}{TO_BETA}{PASSAGE}"), 600);
         assert_eq!(walk(&tt, &walks, "AU", "BP"), Some((360, 0)));
-        // Unless the penalty is under the 2 minutes it saves.
+        // But if the penalty is less than the 2 minutes saved, going outside wins.
         let (tt, walks, _) = walks_of(&format!("{ALPHA}{TO_BETA}{PASSAGE}"), 60);
         assert_eq!(walk(&tt, &walks, "AU", "BP"), Some((240, 1)));
     }
@@ -367,9 +375,9 @@ mod tests {
         let bus = "busway,AB,street,1,1,,30,\nfare,street,paid,6,0,,5,\n";
         let (tt, walks, report) = walks_of(&format!("{ALPHA}{TO_BETA}{bus}"), 600);
         assert_eq!(walk(&tt, &walks, "AB", "AU"), Some((35, 0)));
-        // Out to the busway is no going back in either.
+        // Going out to the busway doesn't count as going back in either.
         assert_eq!(walk(&tt, &walks, "AU", "AB"), Some((35, 0)));
-        // But out of Alpha and in at Beta is, from either.
+        // But going out of Alpha and in at Beta does count, from either stop.
         assert_eq!(walk(&tt, &walks, "AU", "BP"), Some((240, 1)));
         assert_eq!(walk(&tt, &walks, "AB", "BP"), Some((265, 0)));
         assert_eq!(report.exit_walks, 3);
@@ -377,7 +385,8 @@ mod tests {
 
     #[test]
     fn a_penalty_over_the_longest_walk_still_finds_the_way_out_and_in() {
-        // Alpha's Upper and its island, both on pathways: walked, no fallback.
+        // Alpha's Upper platform and its island are both on pathways,
+        // so they get pathway walks and no fallback.
         let (mut tt, walks, report) = walks_of(&format!("{ALPHA}{TO_BETA}"), 1200);
         tt.use_pathways(&walks, &report.covered);
         let (au, bp) = (tt.stop("AU").unwrap(), tt.stop("BP").unwrap());
@@ -394,7 +403,8 @@ mod tests {
 
     #[test]
     fn one_station_without_a_way_between_has_no_footpath() {
-        // North and South, with no pathway from South: not the station's same-stop time.
+        // There's no pathway from South to North,
+        // so that footpath is removed instead of keeping the station's same-stop time.
         let (mut tt, walks, report) =
             walks_of("n,AN,landing,1,0,12,,\ns,landing,AS,1,0,12,,\n", 600);
         let (an, as_) = (tt.stop("AN").unwrap(), tt.stop("AS").unwrap());
@@ -428,8 +438,9 @@ mod tests {
         assert!(!tt.exits.contains_key(&(au, an)));
     }
 
-    /// Floyd–Warshall over every `(node, out)` state:
-    /// each pair of served stops' cheapest cost, fare gate penalty included.
+    /// Runs Floyd–Warshall over every `(node, out)` state to find
+    /// the cheapest cost between each pair of served stops,
+    /// including the fare gate penalty.
     fn reference(feed: &Feed, tt: &Timetable, penalty: Secs) -> HashMap<(StopIdx, StopIdx), Secs> {
         let mut ids: Vec<&str> = feed
             .pathways
@@ -499,8 +510,8 @@ mod tests {
 
     #[test]
     fn quickest_walks_match_floyd_warshall() {
-        // Random pathways between Alpha's and Beta's platforms and some nodes,
-        // from a fixed seed, so a failure reproduces.
+        // Random pathways between Alpha's and Beta's platforms and some other nodes.
+        // The seed is fixed, so a failure can be reproduced.
         let mut seed: u64 = 0x5eed;
         let mut next = |n: u64| {
             seed = seed
@@ -534,7 +545,7 @@ mod tests {
                 "{pathways}"
             );
             for (pair, w) in got {
-                // A walk across one platform is free, whatever its cost.
+                // A walk across one platform is free, whatever its cost, so skip it.
                 if w.secs != 0 {
                     let cost = w.secs + penalty * Secs::from(w.exits);
                     assert_eq!(cost, want[&pair], "{pair:?} {pathways}");

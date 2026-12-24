@@ -1,15 +1,20 @@
-//! Walks between stations, and from origins to them, in seconds,
-//! on OpenStreetMap's streets (the `streets` crate),
-//! through stations' entrances, each with its own time between the street and the platforms
-//! (`mta-od-data build station-access`'s `data/station_access.csv`),
-//! timed for the edge of the platform each stop's trains stop at (`platform_edges.csv`),
-//! or, where a 3D model measures them, each platform's own, in and out (`lidar::access`).
+//! Walking times between stations, and from origins to stations, in seconds,
+//! on OpenStreetMap's streets (the `streets` crate).
+//! Walks go through station entrances,
+//! each with its own time between the street and the platforms
+//! (from `data/station_access.csv`, written by `mta-od-data build station-access`).
+//! That time is adjusted for the platform edge where each stop's trains stop
+//! (`platform_edges.csv`).
+//! Where a 3D model measures a platform,
+//! it instead gets its own times in and out (`lidar::access`).
 //!
-//! The streets are walked once, for every feed's stations (`StreetWalks`),
-//! and each feed takes its own stops' walks from them (`Walks`).
-//! Changing trains within a station or complex is left to the timetable;
-//! only changes between them walk the streets, out through one entrance and in through another.
-//! Moved from `subway-sheds`, which walks from origins too, and draws the walks.
+//! The streets are searched once, for every feed's stations (`StreetWalks`),
+//! and each feed then takes the walks for its own stops (`Walks`).
+//! Changing trains within a station or complex is left to the timetable.
+//! Only changes between stations or complexes use the streets,
+//! going out through one entrance and in through another.
+//! This code was moved from `subway-sheds`,
+//! which also walks from origins and draws the walks.
 
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
@@ -21,14 +26,15 @@ use crate::lidar;
 use crate::speeds::Speeds;
 use crate::timetable::{StopIdx, Timetable};
 
-/// Walking on the streets at 3 mph, as R5 does, in millimeters a second.
+/// Walking speed on the streets, in millimeters a second: 3 mph, the same as R5.
 pub const WALKING_SPEED_MM_PER_S: Mm = 1341;
 
-/// How far apart stations may be to change between them on the streets:
-/// about the 1000 m R5 walked between stops, as a time, entrances included.
+/// The longest street walk for changing between stations, as a time.
+/// It includes the time through the entrances,
+/// and is about the 1000 m that R5 walked between stops.
 const TRANSFER_LIMIT: Secs = 15 * 60;
 
-/// A station's entrance, and its time from the street to the platforms and back out.
+/// A station entrance, with its times from the street to the platforms and back out.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Entrance {
     pub lat: f64,
@@ -37,10 +43,11 @@ pub struct Entrance {
     pub out_secs: Secs,
 }
 
-/// A station's entrances, or with `platform`, its OSM way's,
-/// for the station's stops on that platform alone,
-/// or with `stop` too, for that GTFS stop's alone,
-/// timed for the edge of the platform its trains stop at.
+/// A station's entrances.
+/// If `platform` (an OSM way) is set,
+/// they apply only to the station's stops on that platform.
+/// If `stop` is also set, they apply only to that GTFS stop,
+/// and are timed for the platform edge where its trains stop.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Station {
     pub id: String,
@@ -50,50 +57,57 @@ pub struct Station {
     pub entrances: Vec<Entrance>,
 }
 
-/// Every walk, from origins and stations by their IDs, whatever feed has them.
+/// Every walk from origins and stations, identified by their IDs,
+/// regardless of which feed has them.
 pub struct StreetWalks {
-    /// Each station's ID, by its index here.
+    /// Each station's ID, indexed by its index in this struct.
     stations: Vec<String>,
-    /// Each one's GTFS stop, if it's one stop's at one platform.
+    /// Each entry's GTFS stop, if it applies to only one stop at one platform.
     stops: Vec<Option<String>>,
-    /// Each one's platform, if it's one platform's.
+    /// Each entry's platform, if it applies to only one platform.
     platforms: Vec<Option<String>>,
-    /// Each station's complex, by its index.
+    /// Each station's complex, by the station's index.
     complexes: Vec<String>,
-    /// From each origin to the stations' platforms it walks to, by index.
+    /// For each origin, the station platforms it can walk to, by station index.
     access: HashMap<String, Vec<(u32, Secs)>>,
-    /// From each station's platforms to other stations' within `TRANSFER_LIMIT`.
+    /// For each station's platforms,
+    /// the other stations' platforms within `TRANSFER_LIMIT`.
     near: Vec<Vec<(u32, Secs)>>,
 }
 
-/// One feed's walks, by its stops' indices.
+/// One feed's walks, keyed by its stops' indices.
 #[derive(Debug, Default)]
 pub struct Walks {
-    /// From each origin to the stops it walks to.
+    /// For each origin, the stops it can walk to.
     pub access: HashMap<String, Vec<(StopIdx, Secs)>>,
-    /// `(from, to, walk)` between stops of stations in different complexes.
+    /// `(from, to, walk)` between stops in different complexes,
+    /// only to the closest stop on each pattern.
     pub transfers: Vec<(StopIdx, StopIdx, Secs)>,
-    /// Every `(from, to, walk)` between them, to every stop, not just the closest on each pattern,
-    /// for telling which station riders walk to apart from which is quickest to board at.
+    /// Every `(from, to, walk)` between them, to every stop,
+    /// not just the closest on each pattern.
+    /// It's used to tell which station riders walk to,
+    /// separately from which stop is quickest to board at.
     pub all_transfers: Vec<(StopIdx, StopIdx, Secs)>,
-    /// Those of them between complexes changed between free though out of the system,
-    /// to every stop, not just the closest on each pattern, which may not be free.
+    /// The walks between complexes that have a free out-of-system transfer.
+    /// These go to every stop,
+    /// because the closest stop on a pattern may not be one with a free transfer.
     pub free_transfers: Vec<(StopIdx, StopIdx, Secs)>,
-    /// Each stop's complex, to tell which of `transfers.txt`'s footpaths to keep.
+    /// Each stop's complex, used to decide which `transfers.txt` footpaths to keep.
     pub complexes: Vec<Option<String>>,
-    /// Each stop's station, by its index in `StreetWalks`' stations.
+    /// Each stop's station, as an index into `StreetWalks`' stations.
     pub stations: Vec<Option<u32>>,
 }
 
-/// A station's entrances on the streets,
-/// each with its times in to the platforms and out from them, as distances.
+/// A station's entrances snapped to the streets.
+/// Each has its times in to and out from the platforms, converted to distances.
 struct Snapped {
     entrances: Vec<(Split, Mm, Mm)>,
 }
 
 impl Snapped {
-    /// The vertices to search from, starting on the platforms, going out,
-    /// or, with `inside` false, the street.
+    /// The vertices to start a search from.
+    /// With `inside` true, the walk starts on the platforms and goes out.
+    /// With `inside` false, it starts on the street.
     fn sources(&self, inside: bool) -> Vec<(u32, Mm)> {
         self.entrances
             .iter()
@@ -104,7 +118,8 @@ impl Snapped {
             .collect()
     }
 
-    /// How far the latest search reached this station's platforms, in through its entrances.
+    /// The distance at which the latest search reached this station's platforms,
+    /// coming in through its entrances.
     fn reached(&self, search: &Search) -> Option<Mm> {
         self.entrances
             .iter()
@@ -114,10 +129,12 @@ impl Snapped {
 }
 
 impl StreetWalks {
-    /// The walks from `origins`, by station ID, starting on the street at their entrances,
-    /// and between `stations`' platforms,
-    /// at `speed` millimeters a second, rounded down to whole seconds,
-    /// walking from origins for at most `max_secs`.
+    /// Computes the walks from `origins`,
+    /// which are station IDs, starting on the street at their entrances,
+    /// and the walks between `stations`' platforms.
+    /// Walking is at `speed` millimeters a second,
+    /// and times are rounded down to whole seconds.
+    /// Walks from origins are at most `max_secs` long.
     pub fn compute(
         graph: &Graph,
         stations: &[Station],
@@ -163,7 +180,7 @@ impl StreetWalks {
             )
             .collect();
 
-        // An origin starts at its station's own entrances, not one platform's.
+        // An origin starts at its whole station's entrances, not one platform's.
         let index: HashMap<&str, usize> = stations
             .iter()
             .enumerate()
@@ -201,7 +218,7 @@ impl StreetWalks {
         &self.stations
     }
 
-    /// The complex of the station `id`, if it's one of these.
+    /// The complex of station `id`, if it's one of these stations.
     pub fn complex(&self, id: &str) -> Option<&str> {
         let i = self.stations.iter().position(|s| s == id)?;
         Some(&self.complexes[i])
@@ -214,20 +231,21 @@ struct AccessRow {
     complex: String,
     lat: f64,
     lon: f64,
-    /// From the street to where the stairs reach the platform, or for a long walk
-    /// inside the station, to its middle.
+    /// Time from the street to where the stairs reach the platform,
+    /// or, for a long walk inside the station, to the platform's middle.
     secs: Secs,
-    /// How far from the platform's middle the stairs reach it, in feet,
-    /// past its end if more than half its length, by a corridor.
+    /// How far from the platform's middle the stairs reach it, in feet.
+    /// If this is more than half the platform's length,
+    /// they're past its end and connect to it by a corridor.
     platform_ft: f64,
-    /// The platform's length in feet, the station's longest edge,
-    /// or blank for a long walk inside the station, all in `secs`.
+    /// The platform's length in feet: the station's longest edge.
+    /// It's blank for a long walk inside the station, which is entirely in `secs`.
     length_ft: Option<f64>,
 }
 
-/// A row of `platform_edges.csv`, beside `station_access.csv`:
-/// the length of the edge of `platform`, an OSM way,
-/// that the GTFS stop `stop`, as `127N`, has its trains stop at.
+/// A row of `platform_edges.csv`, which is beside `station_access.csv`.
+/// It gives the length of the edge of `platform` (an OSM way)
+/// where the trains of the GTFS stop `stop` (such as `127N`) stop.
 #[derive(serde::Deserialize)]
 struct EdgeRow {
     stop: String,
@@ -235,16 +253,18 @@ struct EdgeRow {
     length_ft: f64,
 }
 
-/// The file beside `station_access.csv` and `stations.csv` with each stop's platform edge.
+/// The file with each stop's platform edge,
+/// beside `station_access.csv` and `stations.csv`.
 pub const PLATFORM_EDGES: &str = "platform_edges.csv";
 
 pub const METRES_PER_FOOT: f64 = 0.3048;
 
 impl AccessRow {
-    /// This estimate's times at `speeds`:
-    /// in, boarding where the stairs reach the platform;
-    /// out, on average from riders' spots along the train (`cars`) to there;
-    /// both by any corridor past the platform's end.
+    /// This estimate's times at `speeds`.
+    /// Going in, the rider boards where the stairs reach the platform.
+    /// Going out, the time is the average from riders' positions along the train (`cars`)
+    /// to that point.
+    /// Both include any corridor past the platform's end.
     fn entrance(&self, speeds: &Speeds, cars: &Cars) -> Entrance {
         let (in_secs, out_secs) = match self.length_ft {
             None => (self.secs, self.secs),
@@ -270,14 +290,19 @@ impl AccessRow {
     }
 }
 
-/// Each station's entrances in `mta-od-data build station-access`'s `station_access.csv`,
-/// in the order it first lists them, timed by `AccessRow::entrance`;
-/// then again, as its own, for each stop `platform_edges.csv` beside it lists
-/// at an edge of its platform other than as long as the station's,
-/// timed for that edge;
-/// then each modeled platform's, its own station's complex's (`lidar::access`, in `dir`),
-/// instead of its stops' there,
-/// timed at `speeds` with riders spread along the train by `cars`.
+/// Loads station entrances from `station_access.csv`
+/// (written by `mta-od-data build station-access`),
+/// timed at `speeds` with riders spread along the train as `cars` describes.
+/// The result has, in order:
+///
+/// 1. Each station's entrances, in the order the file first lists the stations,
+///    timed by `AccessRow::entrance`.
+/// 2. A separate entry for each stop that `platform_edges.csv`, beside that file,
+///    lists at a platform edge whose length differs from the station's,
+///    timed for that edge.
+/// 3. An entry for each modeled platform (`lidar::access`, in `dir`),
+///    in its station's complex.
+///    It's used instead of the entries for the stops on that platform.
 pub fn load_stations(
     path: &std::path::Path,
     dir: &std::path::Path,
@@ -331,12 +356,13 @@ pub fn load_stations(
         csv::Reader::from_path(&edges).with_context(|| format!("opening {}", edges.display()))?;
     for row in reader.deserialize() {
         let row: EdgeRow = row?;
-        // A GTFS stop's station is its ID but its direction.
+        // A GTFS stop's station ID is its stop ID without the direction letter.
         let id = row.stop[..row.stop.len() - 1].to_owned();
         let id = id.as_str();
         let Some(&i) = index.get(id) else { continue };
         let longest = rows[i].1.iter().find_map(|r| r.length_ft);
-        // A modeled platform's stops take its model's, not their edge's estimate.
+        // Stops on a modeled platform use the model's times,
+        // not an estimate for their edge.
         if longest.is_none_or(|ft| ft == row.length_ft)
             || is_modeled.contains(&(id, row.platform.as_str()))
         {
@@ -365,9 +391,10 @@ pub fn load_stations(
     Ok(stations)
 }
 
-/// Of `reached` stops, only the closest on each of `tts`' patterns, as R5 keeps
-/// (`TransferFinder.retainClosestStopsOnPatterns`), the first stop of any tie:
-/// walking on to another of a pattern's stops is never quicker than riding to it.
+/// Keeps only the closest of the `reached` stops on each pattern in `tts`,
+/// as R5 does (`TransferFinder.retainClosestStopsOnPatterns`),
+/// taking the first stop in a tie.
+/// Walking on to another stop of a pattern is never quicker than riding to it.
 fn closest_on_patterns(tts: &[&Timetable], reached: &[(StopIdx, Secs)]) -> Vec<(StopIdx, Secs)> {
     let at: HashMap<StopIdx, Secs> = reached.iter().copied().collect();
     let mut kept: Vec<(StopIdx, Secs)> = tts
@@ -387,11 +414,14 @@ fn closest_on_patterns(tts: &[&Timetable], reached: &[(StopIdx, Secs)]) -> Vec<(
 }
 
 impl Walks {
-    /// `all`'s walks for `tts`' stops, timetables of one feed on different dates,
-    /// which number their stops alike, each stop walking as its station does,
-    /// and changing between stations of different complexes
-    /// only to the closest stop on each pattern,
-    /// or free between `free`'s complexes, by a pair of their stations' IDs, to every stop.
+    /// Takes the walks in `all` for the stops in `tts`,
+    /// which are timetables of one feed on different dates
+    /// and number their stops the same way.
+    /// Each stop walks as its station does.
+    /// Changes between stations in different complexes
+    /// go only to the closest stop on each pattern,
+    /// except that `free_transfers` goes to every stop.
+    /// `free` lists the complexes with free transfers, each as a pair of station IDs.
     pub fn for_feed(all: &StreetWalks, tts: &[&Timetable], free: &[(String, String)]) -> Self {
         let free: HashSet<(&str, &str)> = free
             .iter()
@@ -407,10 +437,10 @@ impl Walks {
             .enumerate()
             .map(|(i, ((s, stop), p))| ((s.as_str(), stop.as_deref(), p.as_deref()), i as u32))
             .collect();
-        // Each stop's station in `all`, if it has it:
-        // its platform's own entrances if measured,
-        // or else its own, timed for the edge of its platform it's at,
-        // or else its station's, never more than one.
+        // Each stop's entry in `all`, if there is one. Only one is chosen, in this order:
+        // its platform's own measured entrances,
+        // or else the stop's own, timed for its platform edge,
+        // or else its station's.
         let station: Vec<Option<u32>> = tt
             .stops
             .iter()
@@ -427,7 +457,7 @@ impl Walks {
                     .copied()
             })
             .collect();
-        // Each of `all`'s stations' stops.
+        // The stops of each station in `all`.
         let mut stops: Vec<Vec<StopIdx>> = vec![Vec::new(); all.stations.len()];
         for (i, s) in station.iter().enumerate() {
             if let Some(s) = s {
@@ -476,11 +506,12 @@ impl Walks {
 }
 
 impl Timetable {
-    /// `transfers`, `(from, to, walk)`, as footpaths,
-    /// but those between stops it has a footpath between already,
-    /// like `transfers.txt`'s free ones out of the system, or a passage inside it,
-    /// each only for changing trains (`changes_only`).
-    /// Those it adds.
+    /// Adds each of `transfers`, `(from, to, walk)`, as a footpath
+    /// used only for changing trains (`changes_only`).
+    /// Stops that already have a footpath between them are skipped,
+    /// such as for the free out-of-system transfers in `transfers.txt`,
+    /// or a passage inside the system.
+    /// Returns the footpaths it added.
     pub fn use_street_transfers(
         &mut self,
         transfers: &[(StopIdx, StopIdx, Secs)],
@@ -523,21 +554,21 @@ mod tests {
             let e = r.entrance(&speeds, &cars);
             (e.in_secs, e.out_secs)
         };
-        // At the middle of a 100 m platform: in, right there;
-        // out, 25 m on average from along the train, 19s at 3 mph.
+        // Stairs at the middle of a 100 m platform. In: the rider boards right there.
+        // Out: 25 m on average from along the train, which is 19s at 3 mph.
         let length = Some(100.0 / METRES_PER_FOOT);
         assert_eq!(times(row(0.0, length)), (40, 59));
-        // At its end: 50 m on average, 37s.
+        // Stairs at its end: 50 m on average, 37s.
         assert_eq!(times(row(50.0 / METRES_PER_FOOT, length)), (40, 77));
-        // 20 m past its end, 15s by a corridor, both ways.
+        // Stairs 20 m past its end: a 15s corridor, in both directions.
         assert_eq!(times(row(70.0 / METRES_PER_FOOT, length)), (55, 92));
-        // A long walk inside the station, all in its time.
+        // A long walk inside the station, entirely included in `secs`.
         assert_eq!(times(row(0.0, None)), (40, 40));
     }
 
     #[test]
     fn stops_walk_as_their_platform_model_their_edge_or_their_station() {
-        // A's two directions at an island, `wI`, B's at a modeled platform, `wM`.
+        // A's two directions are at an island, `wI`, and B's stop is at a modeled platform, `wM`.
         let stops = "stop_id,stop_name,location_type,parent_station\n\
             A,Alpha,1,\nAN,Alpha,,A\nAS,Alpha,,A\nB,Beta,1,\nBN,Beta,,B\nBS,Beta,,B\n";
         let files = std::collections::HashMap::from([
@@ -565,7 +596,8 @@ mod tests {
         let some = |s: &str| Some(s.to_owned());
         let all = StreetWalks {
             stations: ["A", "A", "B", "B"].map(str::to_owned).to_vec(),
-            // AS at the island's shorter edge; AN at its longer, the station's.
+            // AS is at the island's shorter edge.
+            // AN is at its longer edge, which the station's entry uses.
             stops: vec![None, some("AS"), None, None],
             platforms: vec![None, some("wI"), None, some("wM")],
             complexes: ["1", "1", "2", "2"].map(str::to_owned).to_vec(),
@@ -576,7 +608,7 @@ mod tests {
         assert_eq!(walks.stations[an], Some(0));
         assert_eq!(walks.stations[a_s], Some(1));
         assert_eq!(walks.stations[bn], Some(3));
-        // Its platform unknown: its station's.
+        // Its platform is unknown, so it uses its station's entry.
         assert_eq!(walks.stations[bs], Some(2));
     }
 }

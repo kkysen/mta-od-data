@@ -1,11 +1,11 @@
-//! The walk along a platform to its stairs or escalator where nothing says where they are,
-//! by the length of the edge of the platform a stop's trains stop at
-//! (`data/platform_edges.csv`, `mta-od-data build station-access`'s).
+//! The walk along a platform to its stairs or escalator, when nothing says where they are.
+//! It depends on the length of the platform edge where a stop's trains stop
+//! (from `data/platform_edges.csv`, written by `mta-od-data build station-access`).
 //!
-//! Transfers measured off LiDAR maps, 3D models, or OSM's indoor ways
-//! know where along the platform their stairs are, and average over riders' spots
-//! along the train themselves (`lidar.rs`).
-//! The rest take the average here (`Cars::unknown_stairs_secs`).
+//! Transfers measured from LiDAR maps, 3D models, or OSM's indoor ways
+//! know where the stairs are along the platform,
+//! and they average over riders' positions along the train themselves (`lidar.rs`).
+//! All other transfers use the average computed here (`Cars::unknown_stairs_secs`).
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -25,18 +25,21 @@ struct Row {
     length_ft: f64,
 }
 
-/// Each stop's walk along its platform, in seconds: none by default.
+/// Each stop's walk along its platform, in seconds. Empty by default.
 #[derive(Debug, Default)]
 pub struct PlatformWalks {
     /// By GTFS stop and OSM platform.
     by_platform: HashMap<(String, String), f64>,
-    /// The longest of a stop's platforms', by GTFS stop, for one whose platform isn't known,
-    /// and of its station's, by GTFS station, for a stop with none.
+    /// The longest walk on any of a stop's platforms, keyed by GTFS stop,
+    /// used when the stop's platform isn't known.
+    /// Also the longest walk anywhere in a station, keyed by GTFS station,
+    /// used when a stop has no platform length at all.
     longest: HashMap<String, f64>,
 }
 
 impl PlatformWalks {
-    /// `platform_edges.csv`'s platforms, walked at `speeds` by riders spread by `cars`.
+    /// Loads the platforms in `platform_edges.csv`,
+    /// walked at `speeds` by riders spread along the train as `cars` describes.
     pub fn load(path: &Path, speeds: &Speeds, cars: &Cars) -> Result<Self> {
         let mut reader =
             csv::Reader::from_path(path).with_context(|| format!("opening {}", path.display()))?;
@@ -53,7 +56,7 @@ impl PlatformWalks {
     }
 
     fn add(&mut self, stop: String, platform: String, secs: f64) {
-        // A GTFS stop's station is its ID but its direction.
+        // A GTFS stop's station ID is its stop ID without the direction letter.
         let station = stop[..stop.len() - 1].to_owned();
         for id in [stop.clone(), station] {
             let longest = self.longest.entry(id).or_insert(0.0);
@@ -62,8 +65,8 @@ impl PlatformWalks {
         self.by_platform.insert((stop, platform), secs);
     }
 
-    /// Seconds along `from`'s platform to stairs whose place isn't known,
-    /// or 0 where no platform of its station has a length,
+    /// Seconds to walk along `from`'s platform to stairs whose location isn't known.
+    /// It's 0 if no platform in the station has a length,
     /// as on the Staten Island Railway.
     pub fn secs(&self, from: &Stop) -> f64 {
         from.platform
@@ -78,7 +81,7 @@ impl PlatformWalks {
 
 #[cfg(test)]
 impl PlatformWalks {
-    /// These walks, `(stop, platform, seconds)`.
+    /// Builds walks from `(stop, platform, seconds)` entries.
     pub fn of(walks: &[(&str, &str, f64)]) -> Self {
         let mut out = Self::default();
         for &(stop, platform, secs) in walks {

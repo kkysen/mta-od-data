@@ -1,4 +1,5 @@
-//! The OpenStreetMap data streets are made from: nodes' locations and ways' nodes and tags.
+//! The OpenStreetMap data that streets are built from:
+//! node locations, and each way's nodes and tags.
 
 use std::path::Path;
 
@@ -46,7 +47,7 @@ pub struct Way {
     pub tags: Tags,
 }
 
-/// The ways streets may be made of, and their nodes.
+/// The ways that can become streets, and their nodes.
 #[derive(Debug, Default)]
 pub struct Osm {
     /// `(latitude, longitude)` by node ID.
@@ -55,8 +56,9 @@ pub struct Osm {
     pub impassable: HashSet<i64>,
     /// Only the routable ones (`permissions::routable`).
     pub ways: Vec<Way>,
-    /// Nodes on more than one way, or twice on one, of every way read, routable or not,
-    /// where R5 splits ways into edges.
+    /// Nodes that appear on more than one way, or twice on the same way.
+    /// Every way read counts, routable or not.
+    /// R5 splits ways into edges at these nodes.
     pub intersections: HashSet<i64>,
 }
 

@@ -1,5 +1,5 @@
-//! The OD data's rows for one (year, month, day of week),
-//! and each station complex's stops in a timetable.
+//! Loads the OD data's rows for one (year, month, day of week),
+//! and finds each station complex's stops in a timetable.
 
 use std::collections::{BTreeMap, HashSet};
 use std::fs::File;
@@ -25,16 +25,17 @@ use serde::Deserialize;
 
 use crate::timetable::{SERVICE_DAY_START, StopIdx, Timetable};
 
-/// Station complex IDs run to ~640.
+/// Station complex IDs go up to ~640.
 pub type ComplexId = u16;
 
-/// Riders in ten-thousandths: the OD Parquet's `DECIMAL(9,4)`, exactly,
-/// in half an `f64`'s space (an `f32` can't hold 4 decimal places past 1,024).
+/// A rider count in ten-thousandths, exactly matching the OD Parquet's `DECIMAL(9,4)`
+/// in half the space of an `f64`
+/// (an `f32` can't hold 4 decimal places above 1,024).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Riders(pub u32);
 
 impl Riders {
-    /// Decimal places.
+    /// The number of decimal places.
     pub const SCALE: i8 = 4;
     const UNIT: f64 = 1e4;
 
@@ -48,8 +49,8 @@ impl Riders {
     }
 }
 
-/// One OD row: average riders on a (month, day of week) from one complex to another,
-/// entering in one hour.
+/// One OD row: the average riders, for a (month, day of week),
+/// going from one complex to another and entering in one hour.
 #[derive(Clone, Debug, PartialEq)]
 pub struct OdRow {
     pub hour: u8,
@@ -66,7 +67,7 @@ const ORIGIN: &str = "Origin Station Complex ID";
 const DESTINATION: &str = "Destination Station Complex ID";
 const RIDERSHIP: &str = "Estimated Average Ridership";
 
-/// The OD data's name for `date`'s day of week.
+/// The name the OD data uses for `date`'s day of week.
 pub fn day_of_week(date: Date) -> &'static str {
     match date.weekday() {
         Weekday::Monday => "Monday",
@@ -79,20 +80,21 @@ pub fn day_of_week(date: Date) -> &'static str {
     }
 }
 
-/// Rows of the OD Parquet (`mta-od-data fetch od`'s output)
-/// for `date`'s service day (see `SERVICE_DAY_START`):
-/// its (year, month, day of week)'s hours from the start,
-/// and the next date's before it, as hours from 24.
+/// The rows of the OD Parquet (the output of `mta-od-data fetch od`)
+/// for `date`'s service day (see `SERVICE_DAY_START`).
+/// These are the hours from the service day's start for `date`'s (year, month, day of week),
+/// and the next date's hours before the start, numbered from 24.
 pub fn load_service_day(path: &Path, date: Date) -> Result<Vec<OdRow>> {
     let mut days = load_service_days(path, &[date])?;
     Ok(days.pop().unwrap_or_default())
 }
 
-/// `load_service_day` for each of `dates`, in one read of the file,
-/// its row groups decoded in parallel: on one core,
-/// it took longer than routing, which it runs beside.
-/// Only the row groups that may have the dates' rows are read,
-/// few when the file is sorted by year, month, and day of week, as `fetch od` writes it.
+/// `load_service_day` for each of `dates`, reading the file once.
+/// Row groups are decoded in parallel,
+/// since on one core, loading took longer than the routing it runs alongside.
+/// Only the row groups that may contain the dates' rows are read.
+/// There are few of them when the file is sorted by year, month, and day of week,
+/// as `fetch od` writes it.
 pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>> {
     let open = || File::open(path).with_context(|| format!("opening {}", path.display()));
     let metadata = ArrowReaderMetadata::load(&open()?, ArrowReaderOptions::default())?;
@@ -126,7 +128,7 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
         slices.push(Slice::new(date.checked_add(1.day())?, 0..start, 24, k));
     }
     let row_groups = row_groups_with(metadata.metadata(), day_columns, &slices);
-    // A few chunks per thread, so threads that finish early take more.
+    // Use a few chunks per thread, so that threads that finish early can take more.
     let chunk = row_groups
         .len()
         .div_ceil(4 * rayon::current_num_threads())
@@ -146,7 +148,7 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
             Ok(rows)
         })
         .collect::<Result<_>>()?;
-    // In the file's order, as one reader would have read them.
+    // Concatenate in the file's order, as if a single reader had read it.
     let mut rows: Vec<Vec<OdRow>> = (0..dates.len())
         .map(|k| Vec::with_capacity(chunks.iter().map(|c| c[k].len()).sum()))
         .collect();
@@ -158,8 +160,8 @@ pub fn load_service_days(path: &Path, dates: &[Date]) -> Result<Vec<Vec<OdRow>>>
     Ok(rows)
 }
 
-/// The row groups that may have rows of `slices`, by their statistics
-/// of the year, month, and day of week columns, at `columns`.
+/// The row groups that may contain rows of `slices`,
+/// judging by their statistics for the year, month, and day of week columns, at `columns`.
 fn row_groups_with(
     metadata: &ParquetMetaData,
     [year, month, day]: [usize; 3],
@@ -177,7 +179,7 @@ fn row_groups_with(
         .collect()
 }
 
-/// Whether `group`'s integer `column` may have `value`: true without statistics to tell.
+/// Whether `group`'s integer `column` may contain `value`. Without statistics, assumes it may.
 fn may_have_int(group: &RowGroupMetaData, column: usize, value: i64) -> bool {
     let Some(Statistics::Int64(s)) = group.column(column).statistics() else {
         return true;
@@ -185,7 +187,7 @@ fn may_have_int(group: &RowGroupMetaData, column: usize, value: i64) -> bool {
     s.min_opt().is_none_or(|&min| min <= value) && s.max_opt().is_none_or(|&max| value <= max)
 }
 
-/// `may_have_int` for a string column.
+/// Like `may_have_int`, but for a string column.
 fn may_have_text(group: &RowGroupMetaData, column: usize, value: &str) -> bool {
     let Some(Statistics::ByteArray(s)) = group.column(column).statistics() else {
         return true;
@@ -196,15 +198,15 @@ fn may_have_text(group: &RowGroupMetaData, column: usize, value: &str) -> bool {
 }
 
 /// Some hours of one (year, month, day of week) of the OD data,
-/// and the service day they go to.
+/// and the service day those hours belong to.
 struct Slice {
     year: i64,
     month: i64,
     day: &'static str,
     hours: Range<i64>,
-    /// Added to their hours, onto the service day's clock.
+    /// Added to the hours to put them on the service day's clock.
     shift: u8,
-    /// Which service day.
+    /// The index of the service day.
     to: usize,
 }
 
@@ -221,7 +223,7 @@ impl Slice {
     }
 }
 
-/// Appends `batch`'s rows in each of `slices` to its service day's `rows`.
+/// Appends each of `batch`'s rows that's in any of `slices` to that slice's service day in `rows`.
 fn read_batch(batch: &RecordBatch, slices: &[Slice], rows: &mut [Vec<OdRow>]) -> Result<()> {
     let column = |name: &str| {
         batch
@@ -250,7 +252,7 @@ fn read_batch(batch: &RecordBatch, slices: &[Slice], rows: &mut [Vec<OdRow>]) ->
 
     for i in 0..batch.num_rows() {
         let (year, month, hour) = (years.value(i), months.value(i), hours.value(i));
-        // Two service days may share a (year, month, day of week): both get its rows.
+        // Two service days may share a (year, month, day of week), in which case both get the row.
         let mut matching = slices
             .iter()
             .filter(|s| {
@@ -296,13 +298,13 @@ struct StationRow {
     complex_id: ComplexId,
 }
 
-/// Each complex's served stops in a timetable,
-/// from the station reference CSV (`data/stations.csv`).
+/// The stops in a timetable that trains serve, for each complex,
+/// read from the station reference CSV (`data/stations.csv`).
 pub struct Complexes {
     pub stops: BTreeMap<ComplexId, Vec<StopIdx>>,
-    /// `gtfs_stop_id`s the timetable doesn't have.
+    /// `gtfs_stop_id`s that aren't in the timetable.
     pub unknown_stops: Vec<String>,
-    /// Stops the timetable has but no trip serves on its date.
+    /// Stops that are in the timetable, but that no trip serves on its date.
     pub unserved_stops: Vec<String>,
 }
 
@@ -379,7 +381,7 @@ mod tests {
         .unwrap();
         let path =
             std::env::temp_dir().join(format!("raptor-od-test-{}.parquet", std::process::id()));
-        // A row group for each row, so that each is read or skipped by itself.
+        // One row group per row, so that each row is read or skipped on its own.
         let properties = WriterProperties::builder()
             .set_max_row_group_row_count(Some(1))
             .build();
@@ -395,7 +397,7 @@ mod tests {
             Slice::new(date, 4..24, 0, 0),
             Slice::new(date.tomorrow().unwrap(), 0..4, 24, 0),
         ];
-        // September 2025's Wednesdays and Thursdays, at any hour.
+        // The row groups for September 2025's Wednesdays and Thursdays, at any hour.
         assert_eq!(row_groups_with(&metadata, [0, 1, 2], &slices), [0, 4, 5, 6]);
         let row = |hour, riders| OdRow {
             hour,
@@ -403,7 +405,7 @@ mod tests {
             destination: 2,
             riders: Riders(riders),
         };
-        // Wednesday's 02:00 is Tuesday's service day's, and Thursday's 03:00 Wednesday's.
+        // Wednesday's 02:00 belongs to Tuesday's service day, and Thursday's 03:00 to Wednesday's.
         assert_eq!(rows.unwrap(), [row(8, 12_345), row(27, 7)]);
     }
 

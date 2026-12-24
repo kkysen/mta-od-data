@@ -1,6 +1,7 @@
-//! Each route's stops' physical platforms, from OpenStreetMap
-//! (`platforms.csv`, `mta-od-data build platforms`'s),
-//! and which are stacked one right over another (`stacked_platforms.csv`, beside it).
+//! The physical platform where each route stops at each station, from OpenStreetMap
+//! (`platforms.csv`, written by `mta-od-data build platforms`),
+//! and which platforms are stacked directly over one another
+//! (`stacked_platforms.csv`, in the same directory).
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -8,17 +9,18 @@ use std::path::Path;
 use anyhow::{Context, Result};
 use serde::Deserialize;
 
-/// `(route, previous stop, stop, next stop)`, by station ID,
-/// "" for no previous or next stop.
+/// `(route, previous stop, stop, next stop)`, as station IDs,
+/// with "" when there is no previous or next stop.
 type Key = (String, String, String, String);
 
 #[derive(Debug, Default)]
 pub struct Platforms {
     platforms: HashMap<Key, String>,
-    /// Pairs of platforms one right over the other, each way round,
-    /// and how many levels the second is above the first.
+    /// Pairs of platforms where one is directly over the other,
+    /// stored in both orders,
+    /// with the number of levels the second is above the first.
     stacked: HashMap<(String, String), i8>,
-    /// Each platform's OSM `level`, where it has one.
+    /// The OSM `level` of each platform that has one.
     levels: HashMap<String, f64>,
 }
 
@@ -35,7 +37,7 @@ struct Row {
 struct StackedRow {
     platform: String,
     other: String,
-    /// How many levels `other` is above `platform`, below if negative.
+    /// How many levels `other` is above `platform`. Negative means below.
     levels_up: i8,
 }
 
@@ -85,22 +87,23 @@ impl Platforms {
         })
     }
 
-    /// The platform `route`'s trains from `prev` to `next` stop at at `stop`, if known.
+    /// The platform where `route`'s trains going from `prev` to `next` stop at `stop`,
+    /// if known.
     pub fn get(&self, route: &str, prev: &str, stop: &str, next: &str) -> Option<&str> {
         let key = (route.into(), prev.into(), stop.into(), next.into());
         self.platforms.get(&key).map(String::as_str)
     }
 
-    /// How many levels `b` is above `a`, below if negative,
-    /// if they're stacked one over the other.
+    /// How many levels `b` is above `a` (negative means below),
+    /// if one is stacked over the other.
     pub fn stacked(&self, a: &str, b: &str) -> Option<i8> {
         self.stacked.get(&(a.into(), b.into())).copied()
     }
 }
 
 impl Platforms {
-    /// How many levels `b` is above `a` by OSM's `level`s, below if negative,
-    /// if both have one.
+    /// How many levels `b` is above `a` according to their OSM `level`s
+    /// (negative means below), if both have one.
     pub fn levels_up(&self, a: &str, b: &str) -> Option<i8> {
         Some((self.levels.get(b)? - self.levels.get(a)?).round() as i8)
     }
@@ -108,7 +111,7 @@ impl Platforms {
 
 #[cfg(test)]
 impl Platforms {
-    /// These platforms, on these levels.
+    /// Adds these levels to these platforms.
     pub fn with_levels(mut self, levels: &[(&str, f64)]) -> Self {
         for &(p, level) in levels {
             self.levels.insert(p.into(), level);
@@ -116,7 +119,7 @@ impl Platforms {
         self
     }
 
-    /// These platforms, with these pairs stacked, so many levels apart.
+    /// Adds these stacked pairs, each with how many levels apart they are.
     pub fn with_stacked(mut self, pairs: &[(&str, &str, i8)]) -> Self {
         for &(a, b, levels) in pairs {
             self.stacked.insert((a.into(), b.into()), levels);

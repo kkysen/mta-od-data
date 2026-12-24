@@ -1,26 +1,33 @@
-//! Walks between platforms measured off LiDAR station maps (`raptor/lidar_walks.csv`),
-//! made by `mta-od-data lidar-walks` from Sabrina Mielke's maps,
-//! and from the 3D models she drew some from, as 14 St-Union Sq's.
-//! They take precedence over every other walk inside the fare gates,
-//! from OSM, `transfers.txt`, or pathways, and passages are walked from them,
-//! as the maps are drawn from 3D scans of the stations themselves.
-//! A pair of platforms the maps don't cover keeps the walk it had.
-//! OSM's indoor ways give walks in the same form (`raptor/osm_walks.csv`),
-//! over OSM transfers' but under pathways' and the maps'.
+//! Walks between platforms measured from LiDAR station maps (`raptor/lidar_walks.csv`).
+//! `mta-od-data lidar-walks` makes the file from Sabrina Mielke's maps,
+//! and from the 3D models that some of the maps were drawn from,
+//! such as the one of 14 St-Union Sq.
+//! These walks take precedence over every other walk inside the fare gates,
+//! whether from OSM, `transfers.txt`, or pathways,
+//! because the maps are drawn from 3D scans of the stations themselves.
+//! Passage walks are also built from them.
+//! A pair of platforms that the maps don't cover keeps the walk it already had.
+//! OSM's indoor ways give walks in the same form (`raptor/osm_walks.csv`).
+//! Those take precedence over OSM transfers,
+//! but pathways and the LiDAR maps take precedence over them.
 //!
-//! The file holds geometry only, in metres:
-//! the straight line on the level between the connectors used,
-//! or the walk along the floors, where corridors are bent or measured off a model,
-//! and how far up and down stairs and escalators, along their slopes,
-//! each flight measured off the map where its drawing shows it whole, or the model.
-//! It's timed here by `Speeds`.
-//! A pair of platforms may have several rows, one for each way off the first,
-//! each with where along the platform it leaves, `along_m`, of `platform_m`:
-//! a transfer takes the average over riders' spots along the train (`Cars`).
+//! The file holds only geometry, in metres:
+//! the horizontal straight-line distance between the connectors used
+//! (or the walking distance along the floors, where corridors bend
+//! or were measured from a model),
+//! and the distance up and down stairs and escalators, along their slopes.
+//! Each flight is measured from the model,
+//! or from the map where its drawing shows the whole flight.
+//! The walks are timed here using `Speeds`.
+//! A pair of platforms may have several rows, one for each way off the first platform.
+//! Each row says where along the platform that way leaves:
+//! `along_m` metres along a platform `platform_m` metres long.
+//! A transfer's time is the average over riders' positions along the train (`Cars`).
 //!
-//! The models give walks between stations' street entrances and their platforms too
-//! (`raptor/lidar_access.csv`, `mta-od-data lidar-access`), in the same form,
-//! for walks on the streets between stations (`walks.rs`), over the entrances' estimates.
+//! The models also give walks between stations' street entrances and their platforms
+//! (`raptor/lidar_access.csv`, written by `mta-od-data lidar-access`), in the same form.
+//! They're used for walks on the streets between stations (`walks.rs`),
+//! in place of the estimated times for those entrances.
 
 use std::collections::HashMap;
 
@@ -36,16 +43,16 @@ use crate::walks::Entrance;
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
 pub struct LidarWalk {
-    /// The straight line on the level between the two connectors used.
+    /// The horizontal straight-line distance between the two connectors used.
     pub metres: f64,
     pub stairs_up_m: f64,
     pub stairs_down_m: f64,
     pub escalator_up_m: f64,
     pub escalator_down_m: f64,
-    /// Where along the first platform it leaves, from one end, if known,
+    /// Where the walk leaves the first platform, measured from one end, if known,
     #[serde(default)]
     pub along_m: Option<f64>,
-    /// of the first platform's length.
+    /// and the first platform's length.
     #[serde(default)]
     pub platform_m: Option<f64>,
 }
@@ -58,12 +65,14 @@ struct Row {
     walk: LidarWalk,
 }
 
-/// Walks from one OSM platform to another, by their way IDs,
-/// each way off the first.
+/// Walks from one OSM platform to another, keyed by their way IDs,
+/// with one walk for each way off the first platform.
 pub type LidarWalks = HashMap<(String, String), Vec<LidarWalk>>;
 
-/// `lidar_walks.csv`'s walks, in `dir`, beside the config (`raptor/`):
-/// read each run rather than built in, so a stale build can't keep old ones.
+/// Loads the walks in `lidar_walks.csv` from `dir`,
+/// the directory that holds the config (`raptor/`).
+/// The file is read on each run instead of being compiled in,
+/// so a stale build can't keep old walks.
 pub fn load(dir: &std::path::Path) -> Result<LidarWalks> {
     parse(&read(dir, "lidar_walks.csv")?, "lidar_walks.csv")
 }
@@ -73,16 +82,18 @@ fn read(dir: &std::path::Path, name: &str) -> Result<String> {
     std::fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))
 }
 
-/// `osm_walks.csv`'s, in `dir` too, along OSM's indoor ways (`mta-od-data osm-walks`),
-/// in the same form, where OSM joins two platforms;
-/// OSM is taken as right where it maps a walk at all.
+/// Loads the walks in `osm_walks.csv`, also in `dir`, in the same form.
+/// `mta-od-data osm-walks` makes them along OSM's indoor ways,
+/// wherever OSM connects two platforms.
+/// Wherever OSM maps a walk at all, it's assumed to be right.
 pub fn load_osm(dir: &std::path::Path) -> Result<LidarWalks> {
     parse(&read(dir, "osm_walks.csv")?, "osm_walks.csv")
 }
 
-/// `drawn_walks.csv`'s, in `dir` too, read by hand off Candy Chan's station drawings
-/// (`mta-od-data drawn-walks`), in the same form, over OSM's
-/// but under pathways' and LiDAR's, which are surveyed.
+/// Loads the walks in `drawn_walks.csv`, also in `dir`, in the same form.
+/// They were read by hand from Candy Chan's station drawings (`mta-od-data drawn-walks`).
+/// They take precedence over OSM's walks,
+/// but pathways and LiDAR walks, which are surveyed, take precedence over them.
 pub fn load_drawn(dir: &std::path::Path) -> Result<LidarWalks> {
     parse(&read(dir, "drawn_walks.csv")?, "drawn_walks.csv")
 }
@@ -101,7 +112,7 @@ fn parse(text: &str, name: &str) -> Result<LidarWalks> {
 }
 
 impl LidarWalk {
-    /// Its time from where it leaves the platform, at `speeds`.
+    /// The walk's time from where it leaves the platform, at `speeds`.
     pub fn secs(&self, speeds: &Speeds) -> f64 {
         let at = |metres: f64, mph: f64| metres / m_per_s(mph);
         at(self.metres, speeds.walk_mph)
@@ -112,15 +123,16 @@ impl LidarWalk {
     }
 }
 
-/// The time to change trains by any of `paths` off one platform:
-/// on average from riders' spots along the train if where each path leaves it is known,
-/// or else the quickest, from where it leaves.
+/// The time to change trains using any of `paths` off one platform.
+/// If it's known where each path leaves the platform,
+/// this is the average over riders' positions along the train.
+/// Otherwise it's the time of the quickest path, from where it leaves the platform.
 pub fn transfer_secs(paths: &[LidarWalk], speeds: &Speeds, cars: &Cars) -> Secs {
     let timed: Vec<(&LidarWalk, f64)> = paths.iter().map(|w| (w, w.secs(speeds))).collect();
     expected_secs(&timed, speeds, cars).round() as Secs
 }
 
-/// `transfer_secs`, but of `paths` each already timed.
+/// Like `transfer_secs`, but each of `paths` has already been timed.
 fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f64 {
     let placed: Option<Vec<Path>> = paths
         .iter()
@@ -140,7 +152,7 @@ fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f
     }
 }
 
-/// Which way an entrance's walk goes: into the station from the street, or out.
+/// Which way an entrance's walk goes: in from the street to the station, or out.
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum Way {
@@ -161,7 +173,7 @@ struct AccessRow {
     escalator_up_m: f64,
     escalator_down_m: f64,
     gates: Secs,
-    // Not `LidarWalk` flattened, which reads an empty `along_m` as a string.
+    // Don't flatten a `LidarWalk` here: that would read an empty `along_m` as a string.
     along_m: Option<f64>,
     platform_m: Option<f64>,
 }
@@ -180,10 +192,10 @@ impl AccessRow {
     }
 }
 
-/// A platform's street entrances, as walked off a 3D model.
+/// A platform's street entrances, with walks measured from a 3D model.
 #[derive(Debug, PartialEq)]
 pub struct PlatformAccess {
-    /// Its GTFS station,
+    /// The platform's GTFS station,
     pub station: String,
     /// its OSM way,
     pub platform: String,
@@ -191,12 +203,15 @@ pub struct PlatformAccess {
     pub entrances: Vec<Entrance>,
 }
 
-/// `lidar_access.csv`'s walks, in `dir` (`raptor/`), between modeled stations' street entrances
-/// and their platforms (`mta-od-data lidar-access`), timed at `speeds`,
-/// through each fare gate in `GATE_SECS`, by platform:
-/// in, the quickest to anywhere on the platform, where riders board;
-/// out, on average from riders' spots along the train (`cars`),
-/// as a transfer off a platform is.
+/// Loads the walks in `lidar_access.csv` from `dir` (`raptor/`),
+/// grouped by platform.
+/// They run between modeled stations' street entrances and their platforms
+/// (`mta-od-data lidar-access`).
+/// They're timed at `speeds`, plus `GATE_SECS` for each fare gate passed.
+/// The time in is the quickest walk to anywhere on the platform,
+/// since riders can board where they arrive.
+/// The time out is the average over riders' positions along the train (`cars`),
+/// as for a transfer off a platform.
 pub fn access(dir: &std::path::Path, speeds: &Speeds, cars: &Cars) -> Result<Vec<PlatformAccess>> {
     parse_access(&read(dir, "lidar_access.csv")?, speeds, cars)
 }
@@ -207,7 +222,7 @@ fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<Platform
         .deserialize()
         .collect::<Result<_, _>>()
         .context("parsing lidar_access.csv")?;
-    // In the order the file lists them, platform by platform, then entrance by entrance.
+    // Keep the file's order: platform by platform, then entrance by entrance.
     let mut out: Vec<PlatformAccess> = Vec::new();
     for (i, row) in rows.iter().enumerate() {
         let same = |r: &AccessRow| {
@@ -256,9 +271,10 @@ fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<Platform
 }
 
 impl Timetable {
-    /// `walks` between every two stops on platforms they join,
-    /// replacing the footpath there was; none is added where there was none.
-    /// Stops need their platforms from `split_platforms`.
+    /// Applies `walks` between every two stops whose platforms they connect.
+    /// Each replaces the existing footpath.
+    /// No footpath is added where there wasn't one.
+    /// The stops must already have their platforms from `split_platforms`.
     pub fn use_walks(&mut self, walks: &LidarWalks, speeds: &Speeds, cars: &Cars) {
         let on_mapped: Vec<(StopIdx, &str)> = self
             .stops
@@ -277,9 +293,9 @@ impl Timetable {
                 let Some(walk) = walks.get(&(pa.to_owned(), pb.to_owned())) else {
                     continue;
                 };
-                // Only a walk there already is, between a complex's stops:
+                // Only replace an existing footpath, which joins stops within a complex.
                 // OSM doesn't map fare gates, so a walk it finds between complexes
-                // may cross an unpaid mezzanine, not a free transfer.
+                // may cross an unpaid mezzanine and not be a free transfer.
                 if let Some((_, t)) = self.footpaths[a as usize].iter_mut().find(|(s, _)| *s == b) {
                     *t = transfer_secs(walk, speeds, cars);
                 }
@@ -321,8 +337,9 @@ mod tests {
             plan_sigma_m: 18.0,
         };
         let access = parse_access(text, &Speeds::default(), &cars).unwrap();
-        // In: 10s at 3 mph, then the gate's 3s, boarding right there.
-        // Out: 50 m on average from along the train to the stairs at its end, 37s, and the gate.
+        // In: 10s at 3 mph, then 3s for the gate, and the rider boards right there.
+        // Out: riders walk 50 m on average from along the train to the stairs at its end,
+        // which is 37s, plus the gate.
         assert_eq!(
             access,
             [PlatformAccess {
@@ -358,7 +375,7 @@ mod tests {
             along_m: None,
             platform_m: None,
         };
-        // 20s at 3 mph, then 10s each up and down stairs, and on an escalator.
+        // 20s at 3 mph, then 10s each up stairs, down stairs, and up an escalator.
         assert_eq!(walk.secs(&Speeds::default()).round(), 50.0);
     }
 }

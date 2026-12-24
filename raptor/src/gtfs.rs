@@ -1,4 +1,4 @@
-//! Raw static GTFS records, read by header name from a feed zip.
+//! Raw static GTFS records from a feed zip, with columns matched by header name.
 
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
@@ -12,7 +12,7 @@ use serde::de::DeserializeOwned;
 use zip::ZipArchive;
 
 /// Seconds since the service day's "noon minus 12h".
-/// Signed, since a previous day's trips are shifted back a day.
+/// It's signed because the previous day's trips are shifted back by a day.
 pub type Secs = i32;
 
 pub const DAY: Secs = 24 * 60 * 60;
@@ -34,8 +34,8 @@ impl ZipSource {
 
 impl Source for ZipSource {
     fn read(&mut self, name: &str) -> Result<Option<String>> {
-        // By exact name, never by iterating entries:
-        // some versions also hold `__MACOSX/._<name>` AppleDouble junk.
+        // Look up the exact name instead of iterating over entries,
+        // because some feed versions also contain `__MACOSX/._<name>` AppleDouble junk.
         let mut entry = match self.0.by_name(name) {
             Ok(entry) => entry,
             Err(zip::result::ZipError::FileNotFound) => return Ok(None),
@@ -77,7 +77,7 @@ pub struct Trip {
     pub service_id: String,
     #[serde(default)]
     pub direction_id: Option<u8>,
-    /// The shape it runs along, if `shapes.txt` has one.
+    /// The shape the trip follows, if `shapes.txt` has one.
     #[serde(default)]
     pub shape_id: Option<String>,
 }
@@ -126,7 +126,7 @@ pub struct Transfer {
     pub min_transfer_time: Option<Secs>,
 }
 
-/// A step of walking within a station, between two of its locations.
+/// One segment of a walk within a station, between two of its locations.
 #[derive(Debug, Deserialize)]
 pub struct Pathway {
     pub from_stop_id: String,
@@ -134,20 +134,20 @@ pub struct Pathway {
     /// 1 walkway, 2 stairs, 3 moving walkway, 4 escalator, 5 elevator,
     /// 6 fare gate into the paid area, 7 exit gate out of it.
     pub pathway_mode: u8,
-    /// 1 if it goes from `to_stop_id` to `from_stop_id` too.
+    /// 1 if it can also be walked from `to_stop_id` to `from_stop_id`.
     pub is_bidirectional: u8,
     /// Meters.
     #[serde(default)]
     pub length: Option<f64>,
     #[serde(default)]
     pub traversal_time: Option<Secs>,
-    /// Steps up from `from_stop_id` to `to_stop_id`, negative for down.
+    /// Number of steps up from `from_stop_id` to `to_stop_id`. Negative means down.
     #[serde(default)]
     pub stair_count: Option<i32>,
 }
 
-/// A trip running every `headway_secs` from `start_time` until before `end_time`,
-/// its `stop_times.txt` times giving only the times between stops.
+/// A trip that runs every `headway_secs` from `start_time` until before `end_time`.
+/// Its times in `stop_times.txt` give only the time between stops.
 #[derive(Debug, Deserialize)]
 pub struct Frequency {
     pub trip_id: String,
@@ -156,15 +156,16 @@ pub struct Frequency {
     #[serde(deserialize_with = "de_time")]
     pub end_time: Secs,
     pub headway_secs: Secs,
-    /// 1 for trips leaving exactly on the headway; 0 or missing for headways only,
-    /// which are taken as exact from `start_time` too.
+    /// 1 if trips leave exactly on the headway.
+    /// 0 or missing means only the headway is promised,
+    /// but these are also treated as leaving exactly on it, starting at `start_time`.
     #[serde(default)]
     pub exact_times: Option<u8>,
 }
 
-/// `trips` and `stop_times` have each frequency-based trip expanded
-/// into one trip per departure, as if the feed had listed them,
-/// with IDs `<trip_id>@<HH:MM:SS>` of their first departure.
+/// In `trips` and `stop_times`, each frequency-based trip is expanded
+/// into one trip per departure, as if the feed had listed them all.
+/// Each has the ID `<trip_id>@<HH:MM:SS>`, where the time is its first departure.
 pub struct Feed {
     pub stops: Vec<Stop>,
     pub trips: Vec<Trip>,
@@ -268,7 +269,7 @@ impl Feed {
 }
 
 fn parse<T: DeserializeOwned>(name: &str, text: &str) -> Result<Vec<T>> {
-    // `csv` strips a leading UTF-8 BOM, so headers match either way.
+    // `csv` strips a leading UTF-8 BOM, so headers match with or without one.
     csv::Reader::from_reader(text.as_bytes())
         .deserialize()
         .enumerate()
@@ -346,7 +347,7 @@ mod tests {
 
     #[test]
     fn header_bom_and_column_order() {
-        // A BOM on the first header, columns in a nonstandard order, an extra column.
+        // A BOM on the first header, columns in a nonstandard order, and an extra column.
         let text =
             "\u{feff}to_stop_id,extra,from_stop_id,min_transfer_time,transfer_type\nB,x,A,,2\n";
         let rows: Vec<Transfer> = parse("transfers.txt", text).unwrap();
@@ -377,7 +378,8 @@ mod tests {
         ]);
         let feed = Feed::load(&mut { files }).unwrap();
         let ids: Vec<_> = feed.trips.iter().map(|t| t.trip_id.as_str()).collect();
-        // Up to but not including `end_time`; `t` isn't on frequencies so stays as it was.
+        // Departures run up to but not including `end_time`.
+        // `t` isn't in `frequencies.txt`, so it stays as it was.
         assert_eq!(ids, ["t", "f@08:00:00", "f@08:10:00", "f@17:00:00"]);
         let times: Vec<_> = feed
             .stop_times
@@ -385,7 +387,8 @@ mod tests {
             .filter(|st| st.trip_id == "f@08:10:00")
             .map(|st| (st.stop_id.as_str(), st.arrival_time, st.departure_time))
             .collect();
-        // The first departure lands on the start; the rest keep their gaps.
+        // The first stop's departure is moved to the start time,
+        // and the other times keep their gaps from it.
         let t = |h: Secs, m: Secs| h * 3600 + m * 60;
         assert_eq!(times, [("B", t(8, 19), t(8, 19)), ("A", t(8, 9), t(8, 10))]);
     }

@@ -1,50 +1,59 @@
 // Generalized cost weights for splitting each OD row's riders
-// across its Pareto-optimal journeys (`mta-od-data raptor assign`; see `raptor_design.md`).
-// Neutral to start: every second of a journey costs the same,
-// so riders split by travel time alone, until there's a basis for anything else.
+// across its Pareto-optimal journeys
+// (`mta-od-data raptor assign`; see `raptor_design.md`).
+// They start out neutral: every second of a journey costs the same,
+// so riders are split by travel time alone,
+// until there's a basis for anything else.
 {
-  // Minutes of perceived cost per minute waiting on a platform,
+  // Minutes of perceived cost per minute of waiting on a platform,
   // at the origin or between trains.
   wait_weight: 1.0,
-  // Per minute walking between platforms,
-  // or changing trains at one stop (its `transfers.txt` minimum change time).
+  // The same, per minute of walking between platforms,
+  // or of changing trains at one stop (its minimum change time in `transfers.txt`).
   walk_weight: 1.0,
   // Minutes added per transfer, on top of its walk and wait.
-  // 0 to start: a cross-platform transfer costs nothing,
-  // and one to an express can even be preferred,
+  // It starts at 0. A cross-platform transfer costs nothing,
+  // and riders may even prefer one to an express,
   // so a flat penalty is the wrong shape anyway (see `raptor_design.md`).
   transfer_penalty_min: 0.0,
   // Logit scale per minute of cost:
-  // a journey costing 1/scale more minutes gets 1/e of the riders.
-  // A placeholder: no neutral value exists, and this one has no source.
+  // a journey costing 1/scale more minutes gets 1/e as many riders.
+  // This is a placeholder: no neutral value exists, and this one has no source.
   logit_scale_per_min: 0.2,
-  // Where transfer times come from, where `pathways.txt` doesn't have them:
-  // a feed's pathways always come first, their quickest walks between the stops they reach,
-  // free across one platform.
-  // Elsewhere, "osm", by OSM's platforms: changing trains on one platform is free,
-  // changing to another of a station's platforms is up a flight of stairs,
-  // across between the stops at `speeds`' walk, and down a flight,
-  // (`platforms.csv`), after an average walk along the platform to the stairs by `cars`,
-  // and a complex's stops without a `transfers.txt` footpath are the same,
-  // up or down the levels between their platforms, or up a flight and down;
-  // or "gtfs", `transfers.txt` at its word,
-  // whose flat 180s to change trains even across a platform is the less real.
+  // Where transfer times come from, when `pathways.txt` doesn't have them.
+  // A feed's pathways always come first:
+  // the quickest walks through them between the stops they reach,
+  // with walks across one platform free.
+  // Elsewhere, the choice is "osm" or "gtfs".
+  // "osm" uses OSM's platforms (`platforms.csv`).
+  // Changing trains on one platform is free.
+  // Changing to another of a station's platforms means going up a flight of stairs,
+  // across between the stops at the walking speed in `speeds`, and down a flight,
+  // after an average walk along the platform to the stairs, based on `cars`.
+  // Stops in a complex without a `transfers.txt` footpath are treated the same way,
+  // going up or down the levels between their platforms,
+  // or up a flight and down.
+  // "gtfs" uses `transfers.txt` as written.
+  // It's less realistic, with a flat 180s to change trains, even across a platform.
   transfers: "osm",
-  // Where pathways are, minutes added per walk out through the fare gates and back in,
-  // on top of its walk.
-  // A placeholder, like `logit_scale_per_min`: no source gives one.
+  // Where there are pathways,
+  // minutes added for each time a walk goes out through the fare gates and back in,
+  // on top of the walk itself.
+  // A placeholder, like `logit_scale_per_min`: no source gives a value.
   fare_gate_penalty_min: 10.0,
   // Walking speeds inside stations, in miles an hour:
-  // on the level, and up and down stairs and escalators along their slopes.
-  // Guesses: 3 mph on the level, as on the street
-  // (Anita's model's 1.2 m/s, 2.7 mph, allowed for stairs on the way);
-  // an escalator moves at 1.1 mph, and some riders walk on it.
-  // Crowding would slow them, but isn't modeled yet.
-  // Where nothing measures it, a flight of stairs is a level, 3.3 m, at 30 degrees,
-  // the median LiDAR maps measure:
-  // OSM transfers' up and over, and between platforms stacked one right over another
-  // (`stacked_platforms.csv`), a flight a level, up or down by OSM's levels,
-  // and passages' levels, which way unknown.
+  // on level ground, and up and down stairs and escalators, measured along the slope.
+  // These are guesses.
+  // Level walking is 3 mph, the same as on the street
+  // (the 1.2 m/s, 2.7 mph, in Anita's model allowed for stairs on the way).
+  // An escalator moves at 1.1 mph, and some riders walk on it.
+  // Crowding would slow riders down, but isn't modeled yet.
+  // Where nothing measures it, a flight of stairs climbs one level of 3.3 m,
+  // the median measured on the LiDAR maps, at 30 degrees.
+  // This applies to the flights in OSM transfers' up-and-over walks,
+  // to the flight per level, up or down by OSM's levels,
+  // between platforms stacked directly over one another (`stacked_platforms.csv`),
+  // and to passages' levels, where the direction is unknown.
   speeds: {
     walk_mph: 3.0,
     stairs_up_mph: 1.1,
@@ -52,22 +61,25 @@
     escalator_up_mph: 1.3,
     escalator_down_mph: 1.6,
   },
-  // Where on the train riders changing trains are, so how far along the platform
-  // they walk to the stairs or escalator (`raptor/src/cars.rs`):
-  // a share plan their car, in a bell curve around the quickest way off,
-  // so many metres either side, and the rest anywhere along the train.
+  // Where on the train riders who are changing trains sit or stand,
+  // which sets how far they walk along the platform to the stairs or escalator
+  // (`raptor/src/cars.rs`).
+  // A share of riders, `plan_share`, choose their car in advance.
+  // They're spread in a bell curve around the quickest way off,
+  // `plan_sigma_m` metres either side.
+  // The rest are anywhere along the train.
   // On Seoul's Line 7 in the morning peak, 53.4% of riders asked said
   // they picked their car to walk least where they get off,
   // and 12.7% to walk least where they got on:
   // Kim, Kwon, Wu, and Sohn (2014), https://doi.org/10.1016/j.tra.2014.02.015,
   // as https://discovery.ucl.ac.uk/id/eprint/10075998/ cites it.
-  // Off-peak riders, less often on a trip they know, may plan less.
-  // How far they spread is a placeholder: no source gives it.
+  // Off-peak riders, who are less often on a familiar trip, may plan less.
+  // The spread, `plan_sigma_m`, is a placeholder: no source gives it.
   cars: {
     plan_share: 0.5,
     plan_sigma_m: 18.0,
   },
-  // Most rides in a journey: riders take up to 4-ride trips,
-  // and one more allows the rare fastest trip that takes 5.
+  // The most rides in a journey. Riders take trips of up to 4 rides,
+  // and allowing one more covers the rare case where the fastest trip takes 5.
   max_rides: 5,
 }

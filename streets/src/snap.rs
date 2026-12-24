@@ -1,11 +1,12 @@
-//! Linking a point to the nearest edge, as R5 7.5.1's `Split.find` does:
-//! measured flat, with longitude scaled by the cosine of the point's latitude.
+//! Links a point to the nearest edge, as R5 7.5.1's `Split.find` does.
+//! Distances are measured on a flat plane,
+//! with longitude scaled by the cosine of the point's latitude.
 
 use rustc_hash::FxHashMap as HashMap;
 
 use crate::{Graph, Mm};
 
-/// Meters in a degree of latitude, as R5 links with.
+/// Meters in a degree of latitude, as R5 uses when linking.
 const M_PER_DEGREE: f64 = 111_111.111;
 
 /// The size of the index's cells, in degrees.
@@ -18,10 +19,10 @@ pub struct Split {
     /// The edge's ends.
     pub v0: u32,
     pub v1: u32,
-    /// Along the edge, from `v0` and from `v1`.
+    /// Distances along the edge from `v0` and from `v1`.
     pub d0: Mm,
     pub d1: Mm,
-    /// From the point to the edge.
+    /// Distance from the point to the edge.
     pub to_edge: Mm,
 }
 
@@ -34,13 +35,14 @@ impl Split {
         ]
     }
 
-    /// Straight along the edge from this point to `other`'s, if they're on the same one.
+    /// The distance from this point to `other`'s point directly along the edge,
+    /// if both are on the same edge.
     pub fn along(&self, other: &Split) -> Option<Mm> {
         (self.edge == other.edge).then(|| self.to_edge + self.d0.abs_diff(other.d0) + other.to_edge)
     }
 }
 
-/// The edges points may link to, by the cells of a grid they pass through.
+/// The edges that points may link to, indexed by the grid cells they pass through.
 #[derive(Debug, Default)]
 pub(crate) struct Index {
     cells: HashMap<(i32, i32), Vec<u32>>,
@@ -51,7 +53,8 @@ fn cell(lat: f64, lon: f64) -> (i32, i32) {
 }
 
 impl Index {
-    /// Indexes the edges points may link to: linkable, and walkable both ways.
+    /// Indexes the edges that points may link to:
+    /// those that are linkable and walkable both ways.
     pub(crate) fn build(graph: &Graph) -> Self {
         let mut cells: HashMap<(i32, i32), Vec<u32>> = HashMap::default();
         for (e, edge) in graph.edges.iter().enumerate() {
@@ -75,7 +78,8 @@ impl Index {
         Self { cells }
     }
 
-    /// The nearest indexed edge to `(lat, lon)` within `radius_m`, on the lowest-numbered edge of any tie.
+    /// The nearest indexed edge to `(lat, lon)` within `radius_m`.
+    /// A tie goes to the lowest-numbered edge.
     pub(crate) fn nearest(
         &self,
         graph: &Graph,
@@ -96,7 +100,7 @@ impl Index {
             .collect();
         candidates.sort_unstable();
         candidates.dedup();
-        // Flat, in degrees of latitude.
+        // Project onto a flat plane, in units of degrees of latitude.
         let flat = |(la, lo): (f64, f64)| ((lo - lon) * cos_lat, la - lat);
         // `(squared distance, edge, segment, fraction along it)`.
         let mut best: Option<(f64, u32, usize, f64)> = None;
