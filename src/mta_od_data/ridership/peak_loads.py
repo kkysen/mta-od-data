@@ -204,14 +204,18 @@ an average over the weekdays, so not always whole.
 
 
 # What each of `section_charts`' is under, to tell them apart when closed.
-CHART_SUMMARIES = ("Chart by Ridership", "Chart by % of Capacity")
+CHART_SUMMARIES = (
+    "Chart by Ridership",
+    "Chart by Capacity",
+    "Chart by % of Capacity",
+)
 
 
 def section_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
 ) -> list[tuple[str, str]]:
     """A section's charts, saved beside the report, by `save_charts`:
-    by riders, and by how full of its capacity each is."""
+    by riders, by capacity, and by how full of its capacity each is."""
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
         "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
@@ -241,6 +245,21 @@ def section_charts(
         # Each capacity's is as in the other chart.
         colors=(0, 2, 1),
     )
+    capacity = Chart(
+        f"{slug}-capacity",
+        f"{title}, by Capacity",
+        ["AW2", "Guideline", "AW3"],
+        [
+            "AW2 capacity (% full)",
+            "Guideline capacity (% full)",
+            "AW3 capacity, a crush load (% full)",
+        ],
+        note,
+        label=peak_label,
+        align="rmlr",
+        shares={"AW2": "% of AW2", "Guideline": "% of Guideline", "AW3": "% of AW3"},
+        colors=(2, 1, 3),
+    )
     full = Chart(
         f"{slug}-full",
         f"{title}, by % of Capacity",
@@ -251,7 +270,7 @@ def section_charts(
         align="rmlr",
         colors=(2, 1, 3),
     )
-    return save_charts(markdown_out, rows, 1, subtitle, [chart, full])
+    return save_charts(markdown_out, rows, 1, subtitle, [chart, capacity, full])
 
 
 def slugged(section: str) -> str:
