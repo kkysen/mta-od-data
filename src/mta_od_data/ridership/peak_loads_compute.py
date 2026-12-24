@@ -428,6 +428,8 @@ class PeakLoads:
     days: int
     routes: list[Load]
     tracks: list[Load]
+    # Between each two stations next to each other on a track, each way.
+    interstations: list[Load]
     areas: list[AreaLoads]
     # Train trips between stops no line has, a day.
     off_lines: float
@@ -554,6 +556,7 @@ def loads(
         days,
         route_loads,
         [load(*highest(peaks)) for peaks in by_track.values()],
+        [load(*x) for peaks in by_track.values() for x in peaks],
         areas,
         off,
         trips,

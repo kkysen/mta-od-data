@@ -1,4 +1,5 @@
 """`mta-od-data peak-loads`: each route's and track's peak load point,
+each interstation's peak load,
 and the loads into and out of Manhattan, its core, and Midtown,
 in riders an hour in one direction, against the trains' capacity
 (`peak_loads_compute.py`)."""
@@ -138,6 +139,9 @@ def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
     out = {
         "By route": layout.table("Route", pairs_by_riders(got.routes, layout.of)),
         "By track": layout.table("Track", pairs_by_riders(got.tracks, layout.of)),
+        "By interstation": layout.table(
+            "Track", sorted(got.interstations, key=by_riders)
+        ),
     }
     for area in got.areas:
         way = "Into" if area.entering else "Out of"
@@ -162,6 +166,9 @@ over the 60 minutes with the most, starting on any quarter hour,
 and the capacities are what those trains hold.
 A route's or track's row in each direction is its peak load point:
 where it has the most riders in an hour.
+An interstation is between two stations next to each other on a track,
+so an express one passes the local stations between them,
+and each has a row in each direction, in its own busiest hour.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the weekdays, so not always whole.
@@ -206,6 +213,10 @@ def section_charts(
     slug, title = {
         "By route": ("routes", "Each route's peak load point, each way"),
         "By track": ("tracks", "Each track's peak load point, each way"),
+        "By interstation": (
+            "interstations",
+            "Each interstation's peak load, each way",
+        ),
     }.get(section, (slugged(section), f"{section}, by track"))
     # An area's total is many times any of its tracks, so it's not a bar with them.
     rows = [row for row in table if not row.startswith(f"| {ALL} |")]
@@ -262,8 +273,9 @@ def peak_loads(
         Path | None, Option(help="Write the report here, not to stdout")
     ] = None,
 ) -> None:
-    """Each route's and track's peak load point, and loads into and out of
-    Manhattan, its core, and Midtown, against guideline, AW2, and AW3 capacity."""
+    """Each route's and track's peak load point, each interstation's peak load,
+    and loads into and out of Manhattan, its core, and Midtown,
+    against guideline, AW2, and AW3 capacity."""
     # Here, not at the top: `builds` imports `platforms`,
     # which imports this package.
     from mta_od_data.builds import report_dates, routed

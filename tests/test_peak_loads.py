@@ -141,6 +141,12 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     assert north.peak.capacity.aw2 == 20 * 8 * 145
     # The same trains' track, and into Manhattan, but not Midtown.
     assert north.peak in [x.peak for x in got.tracks]
+    # Every interstation has a load, not only each track's highest.
+    assert {(x.a, x.b): x.peak.riders for x in got.interstations} == {
+        (("L08",), ("L06",)): 4000,
+        (("L06",), ("L05",)): 2000,
+        (("L06",), ("L08",)): 50,
+    }
     into = {x.name: x for x in got.areas if x.entering}
     assert into["Manhattan"].total == north.peak
     assert [x.a for x in into["Manhattan"].tracks] == [("L08",)]
