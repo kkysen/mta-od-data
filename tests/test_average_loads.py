@@ -91,7 +91,7 @@ def test_trains_count_in_the_quarter_hour_they_leave() -> None:
         connection().execute("DROP TABLE trip_stops")
 
 
-def test_the_highest_average_is_the_day_with_the_most_riders_time() -> None:
+def test_the_highest_average_is_on_the_day_its_fullest() -> None:
     config = load_config(on=date(2025, 9, 30))
     tracks = Tracks(DEFAULT_LINES, config)
 

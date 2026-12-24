@@ -203,14 +203,14 @@ def averages(
 
 def highest_averages(by_day: Mapping[DayType, Sequence[Average]]) -> list[Average]:
     """Each route's or line's of `by_day`'s on the kind of day
-    that its riders spend the most time on its trains on in its peak hour."""
+    that its average rider's train is fullest on, of AW2, in its peak hour."""
+
+    def full(x: Average) -> float:
+        return x.peak_direction.average_rider(x.peak_direction.aw2)
+
     most: dict[str, Average] = {}
     for day, found in by_day.items():
         for x in found:
-            old = most.get(x.of)
-            if (
-                old is None
-                or x.peak_direction.rider_minutes > old.peak_direction.rider_minutes
-            ):
+            if x.of not in most or full(x) > full(most[x.of]):
                 most[x.of] = replace(x, day=day)
     return list(most.values())

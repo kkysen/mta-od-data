@@ -32,6 +32,7 @@ from mta_od_data.ridership.peak_loads import (
 )
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
+    Measure,
     PeakLoads,
     Track,
     Tracks,
@@ -159,7 +160,7 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     # Fewer farther on, and the other way.
     rows += [("L", "N", "L06", "L05", q, r / 2, n) for *_, q, r, n in rows]
     rows += [("L", "S", "L06", "L08", 32, 50.0, 1.0)]
-    got = loads(rows, tracks, config, 1)
+    got = loads(rows, tracks, config, 1)[Measure.RIDERS]
 
     north = next(x for x in got.routes if x.a == ("L08",))
     assert (north.b, north.peak.quarter) == (("L06",), 31)
@@ -189,7 +190,7 @@ def test_a_hop_on_no_line_is_counted_as_off_them(
         # The next morning's, counted on its own date.
         ("7", "N", "726", "701", 32 + 96, 0.0, 2.0),
     ]
-    got = loads(rows, tracks, config, 1)
+    got = loads(rows, tracks, config, 1)[Measure.RIDERS]
     assert (got.off_lines, got.trips) == (2, 2)
     # It still leaves Manhattan.
     out = next(x for x in got.areas if x.name == "Manhattan" and not x.entering)
@@ -288,7 +289,7 @@ def test_a_tracks_routes_have_the_stations_they_stop_at(
         ("N", "S", "Q01", "R31", 32, 100.0, 5.0),
         ("Q", "S", "Q01", "R30", 32, 50.0, 4.0),
     ]
-    got = loads(rows, tracks, config, 1)
+    got = loads(rows, tracks, config, 1)[Measure.RIDERS]
     [bridge] = [
         x for x in got.tracks if isinstance(x.of, Track) and "Bridge" in x.of.line
     ]
@@ -321,9 +322,9 @@ def test_the_highest_load_is_on_its_own_day(tracks: Tracks, config: Config) -> N
             ("L", "N", "L06", "L05", 32, second, 2.0),
             ("L", "N", "L08", "L06", 32, first, 2.0),
         ]
-        return loads(rows, tracks, config, 1)
+        return loads(rows, tracks, config, 1)[Measure.RIDERS]
 
-    got = highest_loads({WEEKDAY: on(300, 100), SATURDAY: on(50, 200)})
+    got = highest_loads({WEEKDAY: on(300, 100), SATURDAY: on(50, 200)}, Measure.RIDERS)
     assert {(x.a, x.b): (x.peak.day, x.peak.riders) for x in got.interstations} == {
         (("L08",), ("L06",)): (WEEKDAY, 300),
         (("L06",), ("L05",)): (SATURDAY, 200),
@@ -371,3 +372,26 @@ def test_a_report_says_which_days_its_of() -> None:
     highest = "the highest of an average weekday's and Saturday's"
     assert subtitle == f"T{highest[1:]}, 2026-10-16 to 2026-10-17"
     assert riders.startswith(f"Riders, each load {highest}, over 5 weekdays and 4 ")
+
+
+def test_the_fullest_hour_can_be_one_with_fewer_riders(
+    tracks: Tracks, config: Config
+) -> None:
+    l_train = 8 * 145
+    rows: list[TrainRow] = [
+        # 8 AM has the most riders, noon fuller trains,
+        ("L", "N", "L08", "L06", 32, 9 * l_train, 18.0),
+        ("L", "N", "L08", "L06", 48, 4 * l_train, 5.0),
+        # and midnight one still fuller, but with only one, it doesn't count.
+        ("L", "N", "L08", "L06", 96, 1.0 * l_train, 1.0),
+        # Not unless there's nothing else.
+        ("H", "S", "H04", "H12", 40, 100.0, 1.0),
+    ]
+    got = loads(rows, tracks, config, 1)
+    quarters = {
+        measure: {x.of: x.peak.quarter for x in found.routes}
+        for measure, found in got.items()
+    }
+    assert quarters[Measure.RIDERS]["L"] <= 32 < quarters[Measure.RIDERS]["L"] + 4
+    assert quarters[Measure.SHARE]["L"] <= 48 < quarters[Measure.SHARE]["L"] + 4
+    assert quarters[Measure.SHARE]["H"] <= 40 < quarters[Measure.SHARE]["H"] + 4

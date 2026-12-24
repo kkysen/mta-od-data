@@ -18,6 +18,7 @@ from collections import defaultdict
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import date
+from enum import Enum, auto
 from itertools import groupby, pairwise
 from pathlib import Path
 from typing import Any, TypedDict
@@ -37,6 +38,9 @@ CONFIG = HERE / "peak_loads.json5"
 SERVICE_DAY = range(4 * 4, 28 * 4)
 # The quarter hours in the hour loads are counted over.
 QUARTERS = 4
+# The fewest trains in an hour for it to be a place's fullest, a train every 20 minutes,
+# as all night: with fewer, it's the first or last few of the day, or a reroute's.
+ENOUGH = 3
 
 # Standing room a rider, in square feet: as the guideline for frequent trains has,
 # "roughly the same" as a seated rider takes, and in NYCT's cars' specifications,
@@ -146,6 +150,8 @@ class Config:
     passes: list[tuple[str, ...]]
     same: list[list[Hop]]
     areas: dict[str, frozenset[str]]
+    # What one of each route's trains holds.
+    aw2: dict[str, float]
 
     def capacity(self, trains: Mapping[str, float], quarter: int) -> Capacity:
         """What `trains`, each route's in the hour from `quarter`, hold together."""
@@ -205,14 +211,19 @@ def load_config(on: date, path: Path = CONFIG) -> Config:
     for since, changed in sorted(raw["trains_since"].items()):
         if date.fromisoformat(since) <= on:
             trains |= changed
+    made_up = {route: makeups(t, cars) for route, t in trains.items()}
     return Config(
         cars=cars,
-        trains={route: makeups(t, cars) for route, t in trains.items()},
+        trains=made_up,
         peak_periods=[(start, end) for start, end in raw["peak_periods"]],
         schedules={r: routes[0] for routes in raw["one_schedule"] for r in routes},
         passes=[tuple(p) for p in raw["passes"]],
         same=[[(a, b) for a, b in hops] for hops in raw["same"]],
         areas={name: frozenset(stops) for name, stops in raw["areas"].items()},
+        aw2={
+            route: sum(m.car.capacity(None).aw2 * m.cars * m.share for m in ms)
+            for route, ms in made_up.items()
+        },
     )
 
 
@@ -382,7 +393,8 @@ class Flow:
 
 @dataclass(frozen=True, slots=True)
 class Peak:
-    """The hour with the most riders past one place in one direction."""
+    """The hour with the most riders past one place in one direction,
+    or with the fullest trains (`Measure`)."""
 
     # The quarter hour it starts, from midnight.
     quarter: int
@@ -394,30 +406,65 @@ class Peak:
     # The kind of day it's on, if it's the highest of several's.
     day: DayType | None = None
 
+    @property
+    def share(self) -> float:
+        """How full of AW2 it is."""
+        return self.riders / self.capacity.aw2
 
-def peak(flow: Flow, config: Config) -> Peak:
+
+class Measure(Enum):
+    """What a peak is the most of."""
+
+    RIDERS = auto()
+    # How full trains are of AW2.
+    SHARE = auto()
+
+    def of(self, riders: float, trains: float, aw2: float) -> tuple[bool, float]:
+        """An hour's, to compare with another's."""
+        if self is Measure.RIDERS:
+            return True, riders
+        # One with few trains is only the fullest if none have more.
+        return round(trains, 1) >= ENOUGH, riders / aw2 if aw2 else 0.0
+
+    def __call__(self, p: Peak) -> tuple[bool, float]:
+        return self.of(p.riders, p.trains, p.capacity.aw2)
+
+
+def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
     first, last = min(flow.riders) - QUARTERS + 1, max(flow.riders)
-    by_quarter = [flow.riders.get(q, 0.0) for q in range(first, last + QUARTERS)]
+    quarters = range(first, last + QUARTERS)
+
+    def by_hour(by_quarter: Sequence[float]) -> list[float]:
+        return [
+            sum(by_quarter[i : i + QUARTERS])
+            for i in range(len(by_quarter) - QUARTERS + 1)
+        ]
+
+    riders = by_hour([flow.riders.get(q, 0.0) for q in quarters])
+    trains = aw2 = riders
+    # Only what it's measured by, as there are thousands of places.
+    if measure is Measure.SHARE:
+        by_route: list[Mapping[str, float]]
+        by_route = [flow.trains.get(q, {}) for q in quarters]
+        trains = by_hour([sum(x.values()) for x in by_route])
+        aw2 = by_hour([sum(n * config.aw2[r] for r, n in x.items()) for x in by_route])
     start = first + max(
-        range(last - first + 1),
-        key=lambda i: sum(by_quarter[i : i + QUARTERS]),
+        range(len(riders)), key=lambda i: measure.of(riders[i], trains[i], aw2[i])
     )
     hour = range(start, start + QUARTERS)
-    trains: defaultdict[str, float] = defaultdict(float)
+    on: defaultdict[str, float] = defaultdict(float)
     for q in hour:
         if q not in flow.trains:
             continue
         for route, n in flow.trains[q].items():
-            trains[route] += n
+            on[route] += n
     return Peak(
         start,
         sum(flow.riders.get(q, 0.0) for q in hour),
-        sum(trains.values()),
-        config.capacity(trains, start),
+        sum(on.values()),
+        config.capacity(on, start),
         tuple(
-            (r, n)
-            for r, n in sorted(trains.items(), key=lambda x: (-x[1], x[0]))
-            if n > 0
+            (r, n) for r, n in sorted(on.items(), key=lambda x: (-x[1], x[0])) if n > 0
         ),
     )
 
@@ -542,7 +589,8 @@ def crossing(
 
 def loads(
     rows: Sequence[TrainRow], tracks: Tracks, config: Config, days: int
-) -> PeakLoads:
+) -> dict[Measure, PeakLoads]:
+    """The peaks by each measure."""
     routes: defaultdict[tuple[str, str], defaultdict[Hop, Flow]] = defaultdict(
         lambda: defaultdict(Flow)
     )
@@ -601,53 +649,58 @@ def loads(
             s,
         )
 
-    def highest[K: (Hop, Segment)](peaks: Iterable[tuple[K, Peak]]) -> tuple[K, Peak]:
-        return max(peaks, key=lambda x: x[1].riders)
+    def by(measure: Measure) -> PeakLoads:
+        def highest[K: (Hop, Segment)](
+            peaks: Iterable[tuple[K, Peak]],
+        ) -> tuple[K, Peak]:
+            return max(peaks, key=lambda x: measure(x[1]))
 
-    route_loads = []
-    for (route, direction), flows in routes.items():
-        (a, b), p = highest((h, peak(f, config)) for h, f in flows.items())
-        route_loads.append(
-            Load(route, (a,), (b,), p, ((a, b),) * len(p.routes), direction)
+        route_loads = []
+        for (route, direction), flows in routes.items():
+            (a, b), p = highest((h, peak(f, config, measure)) for h, f in flows.items())
+            route_loads.append(
+                Load(route, (a,), (b,), p, ((a, b),) * len(p.routes), direction)
+            )
+
+        by_track: defaultdict[tuple[Track, bool], list[tuple[Segment, Peak]]]
+        by_track = defaultdict(list)
+        for s, flow in segments.items():
+            by_track[s.track, s.forward].append((s, peak(flow, config, measure)))
+
+        areas = []
+        for name in config.areas:
+            for entering in (True, False):
+                if (name, entering) not in across:
+                    continue
+                total = Flow()
+                for flow in across[name, entering].values():
+                    total.update(flow)
+                areas.append(
+                    AreaLoads(
+                        name,
+                        entering,
+                        [
+                            load(s, peak(f, config, measure))
+                            for s, f in across[name, entering].items()
+                        ],
+                        peak(total, config, measure),
+                    )
+                )
+        return PeakLoads(
+            days,
+            route_loads,
+            [load(*highest(peaks)) for peaks in by_track.values()],
+            [load(*x) for peaks in by_track.values() for x in peaks],
+            areas,
+            off,
+            trips,
         )
 
-    by_track: defaultdict[tuple[Track, bool], list[tuple[Segment, Peak]]]
-    by_track = defaultdict(list)
-    for s, flow in segments.items():
-        by_track[s.track, s.forward].append((s, peak(flow, config)))
-
-    areas = []
-    for name in config.areas:
-        for entering in (True, False):
-            if (name, entering) not in across:
-                continue
-            total = Flow()
-            for flow in across[name, entering].values():
-                total.update(flow)
-            areas.append(
-                AreaLoads(
-                    name,
-                    entering,
-                    [
-                        load(s, peak(f, config))
-                        for s, f in across[name, entering].items()
-                    ],
-                    peak(total, config),
-                )
-            )
-    return PeakLoads(
-        days,
-        route_loads,
-        [load(*highest(peaks)) for peaks in by_track.values()],
-        [load(*x) for peaks in by_track.values() for x in peaks],
-        areas,
-        off,
-        trips,
-    )
+    return {measure: by(measure) for measure in Measure}
 
 
-def highest_loads(by_day: Mapping[DayType, PeakLoads]) -> PeakLoads:
-    """Each load of `by_day`'s on the kind of day it's the highest on."""
+def highest_loads(by_day: Mapping[DayType, PeakLoads], measure: Measure) -> PeakLoads:
+    """Each load of `by_day`'s on the kind of day it's the highest on by `measure`."""
 
     def on(p: Peak, day: DayType) -> Peak:
         return replace(p, day=day)
@@ -659,7 +712,7 @@ def highest_loads(by_day: Mapping[DayType, PeakLoads]) -> PeakLoads:
         for day, found in of.items():
             for x in found:
                 k = key(x)
-                if k not in most or x.peak.riders > most[k].peak.riders:
+                if k not in most or measure(x.peak) > measure(most[k].peak):
                     most[k] = replace(x, peak=on(x.peak, day))
         return list(most.values())
 
@@ -684,7 +737,7 @@ def highest_loads(by_day: Mapping[DayType, PeakLoads]) -> PeakLoads:
                 name,
                 entering,
                 highest({d: x.tracks for d, x in found.items()}, place),
-                max((on(x.total, d) for d, x in found.items()), key=lambda p: p.riders),
+                max((on(x.total, d) for d, x in found.items()), key=measure),
             )
             for (name, entering), found in areas.items()
         ],

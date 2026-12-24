@@ -55,6 +55,7 @@ from mta_od_data.ridership.day_types import (
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
     Load,
+    Measure,
     Peak,
     PeakLoads,
     Track,
@@ -179,10 +180,6 @@ def matched(trains: Sequence[tuple[str, str, str]]) -> tuple[str, str, str]:
     return station(0), column(list(groups.values())), station(1)
 
 
-def by_riders(load: Load) -> float:
-    return -load.peak.riders
-
-
 class Layout:
     """Lays loads out as tables, naming their stops and tracks."""
 
@@ -242,32 +239,51 @@ class Layout:
         }
 
 
-def pairs_by_riders(
-    rows: Sequence[Load], of: Callable[[str | Track], str]
+def pairs(
+    rows: Sequence[Load], of: Callable[[str | Track], str], measure: Measure
 ) -> list[Load]:
-    """Each route's or track's directions together, those with the most riders first."""
-    top: dict[str, float] = {}
+    """Each route's or track's directions together, those with the most first."""
+    top: dict[str, tuple[bool, float]] = {}
     for r in rows:
         name = of(r.of)
-        top[name] = max(top.get(name, 0.0), r.peak.riders)
-    return sorted(rows, key=lambda r: (-top[of(r.of)], of(r.of), by_riders(r)))
+        top[name] = max(top.get(name, (False, 0.0)), measure(r.peak))
+    names = sorted(top)
+    names.sort(key=top.__getitem__, reverse=True)
+    place = {name: i for i, name in enumerate(names)}
+    most_first = sorted(rows, key=lambda r: measure(r.peak), reverse=True)
+    return sorted(most_first, key=lambda r: place[of(r.of)])
 
 
-def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
-    """Each section's table."""
+# A section's tables, by what its rows are the most of.
+type Tables = dict[Measure, list[str]]
+
+
+def section_tables(
+    found: Mapping[Measure, PeakLoads], layout: Layout
+) -> dict[str, Tables]:
+    """Each section's."""
+    out: dict[str, Tables] = {}
+    for measure, got in found.items():
+        for section, table in tables_by(measure, got, layout).items():
+            out.setdefault(section, {})[measure] = table
+    return out
+
+
+def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
+    def ranked(rows: Sequence[Load]) -> list[Load]:
+        return sorted(rows, key=lambda r: measure(r.peak), reverse=True)
+
     out = {
-        "By Route": layout.table("Route", pairs_by_riders(got.routes, layout.of)),
-        "By Track": layout.table("Track", pairs_by_riders(got.tracks, layout.of)),
-        "By Interstation": layout.table(
-            "Track", sorted(got.interstations, key=by_riders)
-        ),
+        "By Route": layout.table("Route", pairs(got.routes, layout.of, measure)),
+        "By Track": layout.table("Track", pairs(got.tracks, layout.of, measure)),
+        "By Interstation": layout.table("Track", ranked(got.interstations)),
     }
     for area in got.areas:
         way = "Into" if area.entering else "Out of"
         name = area.name[0].lower() + area.name[1:]
         name = area.name if not area.name.startswith("The ") else name
         out[title_case(f"{way} {name}")] = [
-            *layout.table("Track", sorted(area.tracks, key=by_riders)),
+            *layout.table("Track", ranked(area.tracks)),
             # Every route's, so not naming them.
             table_row(
                 ALL,
@@ -279,6 +295,41 @@ def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
     return out
 
 
+# What each table of a section with one by each measure is under.
+TABLE_SUMMARIES = {
+    Measure.RIDERS: "Table by Ridership",
+    Measure.SHARE: "Table by % of Capacity",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class Shown:
+    """A chart, as it's shown under its table."""
+
+    summary: str
+    title: str
+    file: str
+
+
+def section_body(
+    tables: Tables, charts: Mapping[Measure, Sequence[Shown]], *, opened: bool
+) -> str:
+    """Each table, and its charts below it."""
+    lines: list[str] = []
+    for measure, table in tables.items():
+        if len(tables) > 1:
+            lines += [
+                *("", details(opened=opened)),
+                *(f"<summary>{TABLE_SUMMARIES[measure]}</summary>", ""),
+                *(*table, "", "</details>"),
+            ]
+        else:
+            lines += table
+        for c in charts[measure]:
+            lines += ["", *collapsible_chart(c.title, c.file, c.summary)]
+    return "\n".join(lines).lstrip("\n")
+
+
 INTRO = """\
 Riders per hour are in one direction, on every train leaving one stop for the next,
 over the 60 minutes with the most, starting on any quarter hour,
@@ -288,6 +339,10 @@ where it has the most riders in an hour.
 An interstation is between two stations next to each other on a track,
 so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
+By %% of capacity, each is instead where and when its trains are the fullest of AW2,
+which can be another hour, or day, with fewer riders on fewer trains.
+That's of the hours with at least 3 trains, if it has any,
+so not one of the first or last few trains of the day.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the days, so not always whole.
@@ -394,7 +449,7 @@ def average_label(row: Mapping[str, str]) -> dict[str, str]:
 
 def average_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
-) -> list[tuple[str, str, str]]:
+) -> list[Shown]:
     """An average section's charts: in the peak direction, and both ways."""
     rows = [row for row in table if not row.startswith(f"| {ALL_AVERAGE} |")]
     total = dict(zip(chart_cells(table[0]), chart_cells(table[-1]), strict=True))
@@ -422,29 +477,22 @@ def average_charts(
     saved = save_charts(markdown_out, rows, 1, subtitle, charts)
     # There are none if the report isn't to a file.
     return [
-        (summary, title, file)
+        Shown(summary, title, file)
         for (summary, *_), (title, file) in zip(ways, saved, strict=False)
     ]
-
-
-# What each of `section_charts`' is under, to tell them apart when closed.
-CHART_SUMMARIES = (
-    "Chart by Ridership",
-    "Chart by Capacity",
-    "Chart by % of Capacity",
-)
 
 
 def section_charts(
     markdown_out: Path | None,
     section: str,
-    table: list[str],
+    tables: Tables,
     subtitle: str,
     label: Callable[[Mapping[str, str]], Mapping[str, str]],
-) -> list[tuple[str, str, str]]:
+) -> dict[Measure, list[Shown]]:
     """A section's charts, each one's summary, title, and file,
     saved beside the report by `save_charts`:
-    by riders, by capacity, and by how full of its capacity each is."""
+    by riders and by capacity, in each's busiest hour,
+    and by how full of its capacity each is, in its fullest."""
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
         "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
@@ -454,14 +502,17 @@ def section_charts(
         ),
     }.get(section, (slugged(section), f"{section}, by Track"))
     # An area's total is many times any of its tracks, so it's not a bar with them.
-    rows = [row for row in table if not row.startswith(f"| {ALL} |")]
-    note = ""
-    for row in table[len(rows) :]:
-        total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
-        note += (
-            f"all, {one_line(day_hour(total))}: {total['Riders per Hour']} "
-            f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
-        )
+    rows: Tables = {}
+    notes: dict[Measure, str] = {}
+    for measure, table in tables.items():
+        rows[measure] = [row for row in table if not row.startswith(f"| {ALL} |")]
+        notes[measure] = ""
+        for row in table[len(rows[measure]) :]:
+            total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
+            notes[measure] += (
+                f"all, {one_line(day_hour(total))}: {total['Riders per Hour']} "
+                f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
+            )
     align = "rrlr" if section == "By Route" else "lrrlr"
     chart = Chart(
         slug,
@@ -469,7 +520,7 @@ def section_charts(
         ["Riders per Hour", "AW2", "Guideline"],
         ["Riders per hour", "AW2 capacity (% full)", "Guideline capacity (% full)"],
         "Riders per Hour",
-        note,
+        notes[Measure.RIDERS],
         label=label,
         align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline"},
@@ -486,7 +537,7 @@ def section_charts(
             "AW3 capacity, a crush load (% full)",
         ],
         "Riders per Hour",
-        note,
+        notes[Measure.RIDERS],
         label=label,
         align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline", "AW3": "% of AW3"},
@@ -498,16 +549,33 @@ def section_charts(
         ["% of AW2", "% of Guideline", "% of AW3"],
         ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
         "% of Capacity",
-        note,
+        notes[Measure.SHARE],
         label=label,
         align=align,
         colors=(2, 1, 3),
     )
-    saved = save_charts(markdown_out, rows, 1, subtitle, [chart, capacity, full])
+    charts = {
+        Measure.RIDERS: {"Chart by Ridership": chart, "Chart by Capacity": capacity},
+        Measure.SHARE: {"Chart by % of Capacity": full},
+    }
+    return {
+        measure: shown(markdown_out, rows[measure], subtitle, of)
+        for measure, of in charts.items()
+    }
+
+
+def shown(
+    markdown_out: Path | None,
+    table: list[str],
+    subtitle: str,
+    charts: Mapping[str, Chart],
+) -> list[Shown]:
+    """`charts` of `table`, by their summaries, saved beside the report."""
+    saved = save_charts(markdown_out, table, 1, subtitle, list(charts.values()))
     # There are none if the report isn't to a file.
     return [
-        (summary, title, file)
-        for summary, (title, file) in zip(CHART_SUMMARIES, saved, strict=False)
+        Shown(summary, title, file)
+        for summary, (title, file) in zip(charts, saved, strict=False)
     ]
 
 
@@ -520,7 +588,7 @@ def slugged(section: str) -> str:
 class Found:
     """What a page is of: one kind of day's, or the highest of several's."""
 
-    peaks: PeakLoads
+    peaks: Mapping[Measure, PeakLoads]
     routes: list[Average]
     lines: list[Average]
 
@@ -536,7 +604,12 @@ def found_on(day: DayType, over: Dates, tracks: Tracks, config: Config) -> Found
 
 def highest(by_day: Mapping[DayType, Found]) -> Found:
     return Found(
-        highest_loads({day: found.peaks for day, found in by_day.items()}),
+        {
+            measure: highest_loads(
+                {day: found.peaks[measure] for day, found in by_day.items()}, measure
+            )
+            for measure in Measure
+        },
         highest_averages({day: found.routes for day, found in by_day.items()}),
         highest_averages({day: found.lines for day, found in by_day.items()}),
     )
@@ -547,14 +620,14 @@ BY_DAY = "By Day"
 BY_DAY_HEADS = ["Peak Hour", "Riders per Hour", "% of AW2"]
 
 
-def by_day_table(by_day: Mapping[DayType, Found]) -> list[str]:
-    """Each route's peak load on each kind of day, the most riders first."""
+def by_day_table(by_day: Mapping[DayType, Found], measure: Measure) -> list[str]:
+    """Each route's peak load on each kind of day, those with the most first."""
     peaks: dict[str, dict[DayType, Peak]] = {}
     for day, found in by_day.items():
-        for x in found.peaks.routes:
+        for x in found.peaks[measure].routes:
             assert isinstance(x.of, str)
             days = peaks.setdefault(x.of, {})
-            if day not in days or x.peak.riders > days[day].riders:
+            if day not in days or measure(x.peak) > measure(days[day]):
                 days[day] = x.peak
 
     def on(p: Peak | None) -> list[str]:
@@ -563,12 +636,14 @@ def by_day_table(by_day: Mapping[DayType, Found]) -> list[str]:
         return [
             hour_from(p.quarter),
             f"{p.riders:,.0f}",
-            f"{p.riders / p.capacity.aw2:.0%}",
+            f"{p.share:.0%}",
         ]
 
     heads = ["Route", *(f"{day.title}: {h}" for day in by_day for h in BY_DAY_HEADS)]
     ranked = sorted(
-        peaks.items(), key=lambda x: (-max(p.riders for p in x[1].values()), x[0])
+        sorted(peaks.items()),
+        key=lambda x: max(map(measure, x[1].values())),
+        reverse=True,
     )
     return [
         table_row(*heads),
@@ -581,30 +656,36 @@ def by_day_table(by_day: Mapping[DayType, Found]) -> list[str]:
 
 
 def by_day_charts(
-    markdown_out: Path | None, table: list[str], subtitle: str, days: Sequence[DayType]
-) -> list[tuple[str, str, str]]:
+    markdown_out: Path | None, tables: Tables, subtitle: str, days: Sequence[DayType]
+) -> dict[Measure, list[Shown]]:
     names = [day.title for day in days]
-    kinds = [
-        ("Chart by Ridership", "by-day", "", "Riders per Hour"),
-        ("Chart by % of Capacity", "by-day-full", ", by % of Capacity", "% of AW2"),
-    ]
-    charts = [
-        Chart(
-            slug,
-            f"Each Route's Peak Load by Day{of}",
-            [f"{name}: {column}" for name in names],
-            names,
-            column,
-            colors=(0, 1, 2),
+    kinds = {
+        Measure.RIDERS: ("Chart by Ridership", "by-day", "", "Riders per Hour"),
+        Measure.SHARE: (
+            "Chart by % of Capacity",
+            "by-day-full",
+            ", by % of Capacity",
+            "% of AW2",
+        ),
+    }
+    return {
+        measure: shown(
+            markdown_out,
+            tables[measure],
+            subtitle,
+            {
+                summary: Chart(
+                    slug,
+                    f"Each Route's Peak Load by Day{of}",
+                    [f"{name}: {column}" for name in names],
+                    names,
+                    column,
+                    colors=(0, 1, 2),
+                )
+            },
         )
-        for _, slug, of, column in kinds
-    ]
-    saved = save_charts(markdown_out, table, 1, subtitle, charts)
-    # There are none if the report isn't to a file.
-    return [
-        (summary, title, file)
-        for (summary, *_), (title, file) in zip(kinds, saved, strict=False)
-    ]
+        for measure, (summary, slug, of, column) in kinds.items()
+    }
 
 
 @dataclass(frozen=True, slots=True)
@@ -639,13 +720,18 @@ class Pages:
 
         layout = Layout(self.names, day_column=day is None)
         averaged = {
-            "Average Load by Route": average_table("Route", found.routes),
-            "Average Load by Line": average_table("Line", found.lines),
+            "Average Load by Route": {
+                Measure.SHARE: average_table("Route", found.routes)
+            },
+            "Average Load by Line": {Measure.SHARE: average_table("Line", found.lines)},
         }
-        peaks = tables(found.peaks, layout)
+        peaks = section_tables(found.peaks, layout)
         charts = {
-            section: average_charts(out, section, table, subtitle)
-            for section, table in averaged.items()
+            section: {
+                measure: average_charts(out, section, table, subtitle)
+                for measure, table in tables.items()
+            }
+            for section, tables in averaged.items()
         } | {
             section: section_charts(out, section, table, subtitle, layout.peak_label)
             for section, table in peaks.items()
@@ -654,7 +740,7 @@ class Pages:
         system = ("By Route", "By Track", "By Interstation")
         sections = {s: peaks[s] for s in system} | averaged
         if day is None:
-            sections[BY_DAY] = by_day_table(by_day)
+            sections[BY_DAY] = {m: by_day_table(by_day, m) for m in Measure}
             charts[BY_DAY] = by_day_charts(
                 out,
                 sections[BY_DAY],
@@ -662,7 +748,8 @@ class Pages:
                 of,
             )
         sections |= peaks
-        got = found.peaks
+        # The same by either.
+        got = found.peaks[Measure.RIDERS]
         report = [
             f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
             "",
@@ -681,24 +768,12 @@ class Pages:
             f"Produced by `{self.produced_by}`.",
             *(
                 line
-                for title, table in sections.items()
+                for title, tables in sections.items()
                 for line in (
                     "",
                     *collapsible_section(
                         title,
-                        "\n".join(
-                            [
-                                *table,
-                                *(
-                                    x
-                                    for summary, chart, file in charts[title]
-                                    for x in (
-                                        "",
-                                        *collapsible_chart(chart, file, summary),
-                                    )
-                                ),
-                            ]
-                        ),
+                        section_body(tables, charts[title], opened=not out),
                         # Closed, as there are many, to find one by its heading.
                         opened=not out,
                     ),

@@ -9,6 +9,10 @@ where it has the most riders in an hour.
 An interstation is between two stations next to each other on a track,
 so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
+By % of capacity, each is instead where and when its trains are the fullest of AW2,
+which can be another hour, or day, with fewer riders on fewer trains.
+That's of the hours with at least 3 trains, if it has any,
+so not one of the first or last few trains of the day.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the days, so not always whole.
@@ -77,7 +81,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>By Route</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Route | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -148,6 +152,64 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Route | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ![7](/src/mta_od_data/bullets/7.svg) | 74 St-Broadway | 82 St-Jackson Hts | Weekday | 3:30 PM to 4:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 8,270 | 116% | 7,150 | 98% | 8,470 | 74% | 11,165 |
+| ![7](/src/mta_od_data/bullets/7.svg) | 82 St-Jackson Hts | 74 St-Broadway | Weekday | 6:45 AM to 7:45 AM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 11,629 | 76% | 15,290 | 74% | 15,730 | 56% | 20,735 |
+| ![L](/src/mta_od_data/bullets/L.svg) | 3 Av | 1 Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 16,871 | 86% | 19,720 | 86% | 19,720 | 63% | 26,724 |
+| ![L](/src/mta_od_data/bullets/L.svg) | 1 Av | 3 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 17,758 | 81% | 22,040 | 81% | 22,040 | 59% | 29,868 |
+| ![4](/src/mta_od_data/bullets/4.svg) | Grand Central-42 St | 14 St-Union Sq | Weekday | 5:30 PM to 6:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) | 9.0 | 8,021 | 91% | 8,800 | 81% | 9,900 | 61% | 13,050 |
+| ![4](/src/mta_od_data/bullets/4.svg) | 14 St-Union Sq | Grand Central-42 St | Weekday | 4:15 PM to 5:15 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 8,389 | 84% | 10,000 | 76% | 11,000 | 58% | 14,500 |
+| ![F](/src/mta_od_data/bullets/F.svg) | 2 Av | Broadway-Lafayette St | Saturday | 2:15 PM to 3:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,616 | 204% | 2,750 | 77% | 7,250 | 57% | 9,825 |
+| ![F](/src/mta_od_data/bullets/F.svg) | Broadway-Lafayette St | 2 Av | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,423 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| ![5](/src/mta_od_data/bullets/5.svg) | Grand Central-42 St | 14 St-Union Sq | Weekday | 5:45 PM to 6:45 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 5,902 | 91% | 6,500 | 77% | 7,700 | 58% | 10,150 |
+| ![5](/src/mta_od_data/bullets/5.svg) | 14 St-Union Sq | Grand Central-42 St | Weekday | 7:45 AM to 8:45 AM | 9 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 7,554 | 86% | 8,800 | 76% | 9,900 | 58% | 13,050 |
+| ![E](/src/mta_od_data/bullets/E.svg) | Jackson Hts-Roosevelt Av | Queens Plaza | Weekday | 8:15 AM to 9:15 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 13,072 | 81% | 16,200 | 75% | 17,400 | 55% | 23,580 |
+| ![E](/src/mta_od_data/bullets/E.svg) | Lexington Av/53 St | Court Sq-23 St | Weekday | 5:45 PM to 6:45 PM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 12,054 | 74% | 16,200 | 69% | 17,400 | 51% | 23,580 |
+| ![C](/src/mta_od_data/bullets/C.svg) | 50 St | 42 St-PABT | Saturday | 5:15 PM to 6:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,687 | 188% | 2,489 | 71% | 6,563 | 52% | 9,052 |
+| ![C](/src/mta_od_data/bullets/C.svg) | 50 St | 59 St-Columbus Circle | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,731 | 150% | 2,489 | 57% | 6,563 | 41% | 9,052 |
+| ![G](/src/mta_od_data/bullets/G.svg) | 21 St | Greenpoint Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,427 | 85% | 4,025 | 68% | 5,075 | 48% | 7,088 |
+| ![G](/src/mta_od_data/bullets/G.svg) | Hoyt-Schermerhorn Sts | Fulton St | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,281 | 82% | 4,025 | 65% | 5,075 | 46% | 7,088 |
+| ![2](/src/mta_od_data/bullets/2.svg) | 34 St-Penn Station | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) | 10.0 | 7,302 | 73% | 10,000 | 66% | 11,000 | 50% | 14,500 |
+| ![2](/src/mta_od_data/bullets/2.svg) | 72 St | Times Sq-42 St | Weekday | 8:30 AM to 9:30 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 7,754 | 69% | 11,300 | 64% | 12,100 | 49% | 15,950 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | DeKalb Av | Canal St | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 7,289 | 79% | 9,280 | 65% | 11,200 | 50% | 14,496 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 14 St-Union Sq | Canal St | Weekday | 5:15 PM to 6:15 PM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 7,256 | 67% | 10,840 | 58% | 12,600 | 44% | 16,308 |
+| ![1](/src/mta_od_data/bullets/1.svg) | Times Sq-42 St | 50 St | Weekday | 7:15 AM to 8:15 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 6,221 | 71% | 8,800 | 63% | 9,900 | 48% | 13,050 |
+| ![1](/src/mta_od_data/bullets/1.svg) | 50 St | Times Sq-42 St | Weekday | 3:30 PM to 4:30 PM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 7,256 | 52% | 13,900 | 51% | 14,300 | 38% | 18,850 |
+| ![3](/src/mta_od_data/bullets/3.svg) | 34 St-Penn Station | 14 St | Weekday | 8:00 AM to 9:00 AM | 11 ![3](/src/mta_od_data/bullets/3.svg) | 11.0 | 7,589 | 67% | 11,300 | 63% | 12,100 | 48% | 15,950 |
+| ![3](/src/mta_od_data/bullets/3.svg) | 14 St | 34 St-Penn Station | Weekday | 4:15 PM to 5:15 PM | 9 ![3](/src/mta_od_data/bullets/3.svg) | 9.0 | 6,011 | 68% | 8,800 | 61% | 9,900 | 46% | 13,050 |
+| ![A](/src/mta_od_data/bullets/A.svg) | 125 St | 59 St-Columbus Circle | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 6,854 | 74% | 9,200 | 59% | 11,600 | 42% | 16,200 |
+| ![A](/src/mta_od_data/bullets/A.svg) | Nostrand Av | Hoyt-Schermerhorn Sts | Weekday | 7:00 AM to 8:00 AM | 12 ![A](/src/mta_od_data/bullets/A.svg) | 12.0 | 9,517 | 59% | 16,200 | 55% | 17,400 | 39% | 24,300 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 42 St-Bryant Pk | 34 St-Herald Sq | Saturday | 3:30 PM to 4:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 4,033 | 112% | 3,600 | 58% | 7,000 | 45% | 9,060 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 36 St | Atlantic Av | Weekday | 7:15 AM to 8:15 AM | 10 ![D](/src/mta_od_data/bullets/D.svg) | 10.0 | 6,620 | 53% | 12,400 | 47% | 14,000 | 37% | 18,120 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 36 St | Atlantic Av | Weekday | 8:30 AM to 9:30 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 5,526 | 69% | 8,000 | 56% | 9,800 | 44% | 12,684 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 34 St-Herald Sq | 28 St | Saturday | 4:00 PM to 5:00 PM | 4 ![N](/src/mta_od_data/bullets/N.svg) | 4.0 | 3,050 | 106% | 2,880 | 54% | 5,600 | 42% | 7,248 |
+| ![W](/src/mta_od_data/bullets/W.svg) | Queensboro Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![W](/src/mta_od_data/bullets/W.svg) | 8.0 | 6,271 | 68% | 9,280 | 56% | 11,200 | 43% | 14,496 |
+| ![W](/src/mta_od_data/bullets/W.svg) | Lexington Av/59 St | Queensboro Plaza | Weekday | 5:15 PM to 6:15 PM | 7 ![W](/src/mta_od_data/bullets/W.svg) | 7.0 | 4,406 | 55% | 8,000 | 45% | 9,800 | 35% | 12,684 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 7 Av | Atlantic Av | Weekday | 8:15 AM to 9:15 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) | 8.0 | 6,240 | 68% | 9,200 | 54% | 11,600 | 39% | 16,200 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 34 St-Herald Sq | W 4 St-Wash Sq | Weekday | 5:15 PM to 6:15 PM | 9 ![B](/src/mta_od_data/bullets/B.svg) | 9.0 | 6,637 | 61% | 10,850 | 51% | 13,050 | 36% | 18,225 |
+| ![6](/src/mta_od_data/bullets/6.svg) | 59 St | 68 St-Hunter College | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 5,234 | 59% | 8,800 | 53% | 9,900 | 40% | 13,050 |
+| ![6](/src/mta_od_data/bullets/6.svg) | 51 St | Grand Central-42 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 10,676 | 51% | 20,900 | 51% | 20,900 | 39% | 27,550 |
+| ![R](/src/mta_od_data/bullets/R.svg) | 34 St-Herald Sq | Times Sq-42 St | Saturday | 6:45 PM to 7:45 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 3,573 | 130% | 2,750 | 49% | 7,250 | 36% | 9,825 |
+| ![R](/src/mta_od_data/bullets/R.svg) | Elmhurst Av | Jackson Hts-Roosevelt Av | Saturday | 8:15 AM to 9:15 AM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,717 | 99% | 2,750 | 37% | 7,250 | 28% | 9,825 |
+| ![M](/src/mta_od_data/bullets/M.svg) | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 9 ![M](/src/mta_od_data/bullets/M.svg) | 9.0 | 4,892 | 56% | 8,680 | 47% | 10,440 | 35% | 14,148 |
+| ![M](/src/mta_od_data/bullets/M.svg) | Marcy Av | Delancey St-Essex St | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 4,131 | 56% | 7,360 | 45% | 9,280 | 33% | 12,576 |
+| ![J](/src/mta_od_data/bullets/J.svg) | Marcy Av | Delancey St-Essex St | Weekday | 8:45 AM to 9:45 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 3,505 | 54% | 6,440 | 43% | 8,120 | 32% | 11,004 |
+| ![J](/src/mta_od_data/bullets/J.svg) | Delancey St-Essex St | Marcy Av | Saturday | 11:15 PM to 12:15 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,845 | 105% | 1,760 | 40% | 4,640 | 29% | 6,288 |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | Marcy Av | Delancey St-Essex St | Weekday | 7:30 AM to 8:30 AM | 4 ![Z](/src/mta_od_data/bullets/Z.svg) | 4.0 | 1,859 | 51% | 3,680 | 40% | 4,640 | 30% | 6,288 |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | Delancey St-Essex St | Marcy Av | Weekday | 5:30 PM to 6:30 PM | 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 3.0 | 1,185 | 43% | 2,760 | 34% | 3,480 | 25% | 4,716 |
+| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | Grand Central-42 St | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 4,186 | 35% | 11,880 | 35% | 11,880 | 27% | 15,660 |
+| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | Times Sq-42 St | Grand Central-42 St | Weekday | 9:00 AM to 10:00 AM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 2,668 | 22% | 11,880 | 22% | 11,880 | 17% | 15,660 |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | Park Pl | Botanic Garden | Weekday | 3:30 PM to 4:30 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 543 | 32% | 1,680 | 26% | 2,100 | 20% | 2,718 |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | Botanic Garden | Park Pl | Weekday | 5:15 PM to 6:15 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 448 | 27% | 1,680 | 21% | 2,100 | 16% | 2,718 |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | Beach 90 St | Broad Channel | Sunday | 5:15 PM to 6:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 199 | 24% | 825 | 9% | 2,175 | 7% | 2,948 |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | Broad Channel | Beach 90 St | Sunday | 12:15 PM to 1:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 158 | 19% | 825 | 7% | 2,175 | 5% | 2,948 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -161,7 +223,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>By Track</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -377,6 +439,209 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Flushing local | 74 St-Broadway | 82 St-Jackson Hts | Weekday | 3:30 PM to 4:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 8,270 | 116% | 7,150 | 98% | 8,470 | 74% | 11,165 |
+| Flushing local | 82 St-Jackson Hts | 74 St-Broadway | Weekday | 6:45 AM to 7:45 AM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 11,629 | 76% | 15,290 | 74% | 15,730 | 56% | 20,735 |
+| Canarsie | 3 Av | 1 Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 16,871 | 86% | 19,720 | 86% | 19,720 | 63% | 26,724 |
+| Canarsie | 1 Av | 3 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 17,758 | 81% | 22,040 | 81% | 22,040 | 59% | 29,868 |
+| Lexington Av express | Grand Central-42 St | 14 St-Union Sq | Weekday | 5:30 PM to 6:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 13,748 | 90% | 15,300 | 78% | 17,600 | 59% | 23,200 |
+| Lexington Av express | 14 St-Union Sq | Grand Central-42 St | Weekday | 7:45 AM to 8:45 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 16,116 | 75% | 21,400 | 70% | 23,100 | 53% | 30,450 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | 2 Av | Broadway-Lafayette St | Saturday | 2:15 PM to 3:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,616 | 204% | 2,750 | 77% | 7,250 | 57% | 9,825 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | Broadway-Lafayette St | 2 Av | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,423 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| Queens Blvd express | Jackson Hts-Roosevelt Av | Queens Plaza | Weekday | 8:15 AM to 9:15 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 13,072 | 81% | 16,200 | 75% | 17,400 | 55% | 23,580 |
+| Queens Blvd express | Queens Plaza | Jackson Hts-Roosevelt Av | Weekday | 4:30 PM to 5:30 PM | 14 ![E](/src/mta_od_data/bullets/E.svg) | 14.0 | 12,816 | 64% | 19,900 | 63% | 20,300 | 47% | 27,510 |
+| 6 Av local | Broadway-Lafayette St | W 4 St-Wash Sq | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,413 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 6 Av local | W 4 St-Wash Sq | Broadway-Lafayette St | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,391 | 196% | 2,750 | 74% | 7,250 | 55% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Roosevelt Island | Lexington Av/63 St | Saturday | 10:00 AM to 11:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,407 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | Roosevelt Island | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,306 | 193% | 2,750 | 73% | 7,250 | 54% | 9,825 |
+| Crosstown | 21 St | Greenpoint Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,427 | 85% | 4,025 | 68% | 5,075 | 48% | 7,088 |
+| Crosstown | Hoyt-Schermerhorn Sts | Fulton St | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,281 | 82% | 4,025 | 65% | 5,075 | 46% | 7,088 |
+| Queens Blvd: Jackson Hts-Roosevelt Av to 21 St-Queensbridge | Jackson Hts-Roosevelt Av / 36 St | 21 St-Queensbridge | Saturday | 9:00 AM to 10:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,808 | 175% | 2,750 | 66% | 7,250 | 49% | 9,825 |
+| Queens Blvd: Jackson Hts-Roosevelt Av to 21 St-Queensbridge | 21 St-Queensbridge | Jackson Hts-Roosevelt Av / 36 St | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,743 | 172% | 2,750 | 65% | 7,250 | 48% | 9,825 |
+| 53 St | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 9 ![M](/src/mta_od_data/bullets/M.svg) | 22.0 | 18,977 | 71% | 26,730 | 65% | 29,290 | 48% | 39,693 |
+| 53 St | Lexington Av/53 St | Court Sq-23 St | Sunday | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,233 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Jerome Av local | 149 St-Hostos | 161 St-Yankee Stadium | Weekday | 5:00 PM to 6:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 7,065 | 71% | 10,000 | 64% | 11,000 | 49% | 14,500 |
+| Jerome Av local | 161 St-Yankee Stadium | 149 St-Hostos | Saturday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 4,920 | 123% | 4,000 | 56% | 8,800 | 42% | 11,600 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,164 | 167% | 2,489 | 63% | 6,563 | 46% | 9,052 |
+| 8 Av local | 50 St | 59 St-Columbus Circle | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,731 | 150% | 2,489 | 57% | 6,563 | 41% | 9,052 |
+| Broadway-7 Av local | Times Sq-42 St | 50 St | Weekday | 7:15 AM to 8:15 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 6,221 | 71% | 8,800 | 63% | 9,900 | 48% | 13,050 |
+| Broadway-7 Av local | 50 St | Times Sq-42 St | Weekday | 3:30 PM to 4:30 PM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 7,256 | 52% | 13,900 | 51% | 14,300 | 38% | 18,850 |
+| Broadway-7 Av express | 14 St | 34 St-Penn Station | Weekday | 4:15 PM to 5:15 PM | 9 ![3](/src/mta_od_data/bullets/3.svg) 8 ![2](/src/mta_od_data/bullets/2.svg) | 17.0 | 11,575 | 71% | 16,400 | 62% | 18,700 | 47% | 24,650 |
+| Broadway-7 Av express | 72 St | Times Sq-42 St | Weekday | 8:15 AM to 9:15 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
+| 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 57 St | Saturday | 5:00 PM to 6:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,249 | 155% | 2,750 | 59% | 7,250 | 43% | 9,825 |
+| 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 57 St | 47-50 Sts-Rockefeller Ctr | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,239 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Flushing express | 74 St-Broadway | Junction Blvd | Weekday | 4:45 PM to 5:45 PM | 11 ![7X](/src/mta_od_data/bullets/7X.svg) | 11.0 | 7,751 | 62% | 12,430 | 58% | 13,310 | 44% | 17,545 |
+| Flushing express | Junction Blvd | 61 St-Woodside | Weekday | 7:45 AM to 8:45 AM | 14 ![7X](/src/mta_od_data/bullets/7X.svg) | 14.0 | 5,545 | 33% | 16,720 | 33% | 16,940 | 25% | 22,330 |
+| 6 Av express | 42 St-Bryant Pk | 34 St-Herald Sq | Saturday | 3:30 PM to 4:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 4,033 | 112% | 3,600 | 58% | 7,000 | 45% | 9,060 |
+| 6 Av express | W 4 St-Wash Sq | 34 St-Herald Sq | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 18.0 | 11,971 | 55% | 21,690 | 47% | 25,650 | 35% | 34,533 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Queensboro Plaza | 33 St-Rawson St | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,852 | 126% | 3,850 | 57% | 8,470 | 43% | 11,165 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 40 St-Lowery St | 33 St-Rawson St | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,587 | 119% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| 8 Av express | 59 St-Columbus Circle | 42 St-PABT | Weekday | 7:30 AM to 8:30 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 6,539 | 71% | 9,200 | 56% | 11,600 | 40% | 16,200 |
+| 8 Av express | Canal St | W 4 St-Wash Sq | Weekday | 5:15 PM to 6:15 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,387 | 59% | 9,200 | 46% | 11,600 | 33% | 16,200 |
+| SAS Phase 1 | 72 St | Lexington Av/63 St | Weekday | 7:45 AM to 8:45 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 7,094 | 65% | 10,840 | 56% | 12,600 | 44% | 16,308 |
+| SAS Phase 1 | Lexington Av/63 St | 72 St | Weekday | 6:45 AM to 7:45 AM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 4,993 | 62% | 8,000 | 51% | 9,800 | 39% | 12,684 |
+| Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | Weekday | 8:30 AM to 9:30 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 8 ![N](/src/mta_od_data/bullets/N.svg) | 17.0 | 13,296 | 66% | 20,120 | 56% | 23,800 | 43% | 30,804 |
+| Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 7 Av | 47-50 Sts-Rockefeller Ctr | Saturday | 3:15 PM to 4:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,908 | 109% | 3,600 | 56% | 7,000 | 43% | 9,060 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 7 Av | Saturday | 4:15 PM to 5:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,124 | 87% | 3,600 | 45% | 7,000 | 34% | 9,060 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Brooklyn Bridge-City Hall | Fulton St | Weekday | 5:45 PM to 6:45 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 8 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 11,027 | 63% | 17,600 | 56% | 19,800 | 42% | 26,100 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Fulton St | Brooklyn Bridge-City Hall | Weekday | 6:45 AM to 7:45 AM | 9 ![4](/src/mta_od_data/bullets/4.svg) 5 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 8,151 | 61% | 13,300 | 53% | 15,400 | 40% | 20,300 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 96 St | 103 St | Weekday | 3:15 PM to 4:15 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 6,652 | 121% | 5,500 | 55% | 12,100 | 42% | 15,950 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 103 St | 96 St | Weekday | 7:15 AM to 8:15 AM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 8,277 | 50% | 16,500 | 50% | 16,500 | 38% | 21,750 |
+| Brighton: DeKalb Av to Prospect Park | 7 Av | Atlantic Av | Weekday | 8:15 AM to 9:15 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 16.0 | 12,532 | 68% | 18,480 | 55% | 22,800 | 41% | 30,696 |
+| Brighton: DeKalb Av to Prospect Park | DeKalb Av | Atlantic Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 7 ![B](/src/mta_od_data/bullets/B.svg) | 15.0 | 9,963 | 57% | 17,330 | 47% | 21,350 | 35% | 28,671 |
+| Fulton St express | Hoyt-Schermerhorn Sts | Nostrand Av | Weekday | 4:00 PM to 5:00 PM | 10 ![A](/src/mta_od_data/bullets/A.svg) | 10.0 | 7,959 | 64% | 12,500 | 55% | 14,500 | 39% | 20,250 |
+| Fulton St express | Nostrand Av | Hoyt-Schermerhorn Sts | Weekday | 7:00 AM to 8:00 AM | 12 ![A](/src/mta_od_data/bullets/A.svg) | 12.0 | 9,517 | 59% | 16,200 | 55% | 17,400 | 39% | 24,300 |
+| Broadway express | 34 St-Herald Sq | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 6,034 | 65% | 9,280 | 54% | 11,200 | 42% | 14,496 |
+| Broadway express | 34 St-Herald Sq | 14 St-Union Sq | Weekday | 5:00 PM to 6:00 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,226 | 61% | 21,680 | 52% | 25,200 | 41% | 32,616 |
+| 4 Av express | 59 St | 36 St | Weekday | 8:15 AM to 9:15 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 5,234 | 65% | 8,000 | 53% | 9,800 | 41% | 12,684 |
+| 4 Av express | Atlantic Av | 36 St | Weekday | 5:30 PM to 6:30 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 10,713 | 53% | 20,120 | 45% | 23,800 | 35% | 30,804 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | Lexington Av/63 St | 57 St-7 Av | Weekday | 7:30 AM to 8:30 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 5,944 | 64% | 9,280 | 53% | 11,200 | 41% | 14,496 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 6,318 | 61% | 10,400 | 50% | 12,600 | 39% | 16,308 |
+| Lexington Av local | 59 St | 68 St-Hunter College | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 5,234 | 59% | 8,800 | 53% | 9,900 | 40% | 13,050 |
+| Lexington Av local | 51 St | Grand Central-42 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 10,676 | 51% | 20,900 | 51% | 20,900 | 39% | 27,550 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Hoyt-Schermerhorn Sts | Jay St-MetroTech | Weekday | 8:45 AM to 9:45 AM | 10 ![A](/src/mta_od_data/bullets/A.svg) 6 ![C](/src/mta_od_data/bullets/C.svg) | 16.0 | 11,493 | 61% | 18,746 | 51% | 22,376 | 37% | 31,113 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Jay St-MetroTech | Hoyt-Schermerhorn Sts | Weekday | 4:00 PM to 5:00 PM | 10 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 15.0 | 10,126 | 57% | 17,705 | 48% | 21,063 | 35% | 29,302 |
+| Concourse local | 155 St | 145 St | Saturday | 3:00 PM to 4:00 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,541 | 98% | 3,600 | 51% | 7,000 | 39% | 9,060 |
+| Concourse local | 145 St | 155 St | Weekday | 5:30 PM to 6:30 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 3,069 | 44% | 6,900 | 35% | 8,700 | 25% | 12,150 |
+| Culver local | Bergen St | Jay St-MetroTech | Weekday | 8:15 AM to 9:15 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 7,804 | 54% | 14,350 | 49% | 15,950 | 36% | 21,615 |
+| Culver local | Jay St-MetroTech | Bergen St | Weekday | 5:30 PM to 6:30 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 6,203 | 43% | 14,350 | 39% | 15,950 | 29% | 21,615 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 125 St | 138 St-Grand Concourse | Weekday | 4:15 PM to 5:15 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 10,710 | 54% | 20,000 | 49% | 22,000 | 37% | 29,000 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 138 St-Grand Concourse | 125 St | Weekday | 6:30 AM to 7:30 AM | 11 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 22.0 | 10,605 | 47% | 22,600 | 44% | 24,200 | 33% | 31,900 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 15 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | Weekday | 5:30 PM to 6:30 PM | 13 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 18.0 | 11,898 | 51% | 23,255 | 47% | 25,413 | 34% | 35,377 |
+| Brighton express | Church Av | Prospect Park | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) | 9.0 | 6,251 | 58% | 10,850 | 48% | 13,050 | 34% | 18,225 |
+| Brighton express | Prospect Park | Church Av | Weekday | 4:45 PM to 5:45 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 3,872 | 56% | 6,900 | 45% | 8,700 | 32% | 12,150 |
+| Broadway local | 28 St | 34 St-Herald Sq | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,739 | 106% | 6,350 | 47% | 14,250 | 36% | 18,885 |
+| Broadway local | 34 St-Herald Sq | 28 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,921 | 93% | 6,350 | 42% | 14,250 | 31% | 18,885 |
+| Pelham express | Hunts Point Av | 3 Av-138 St | Weekday | 8:30 AM to 9:30 AM | 7 ![6X](/src/mta_od_data/bullets/6X.svg) | 7.0 | 3,623 | 56% | 6,500 | 47% | 7,700 | 36% | 10,150 |
+| Pelham express | 3 Av-138 St | Hunts Point Av | Weekday | 4:30 PM to 5:30 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 3,648 | 48% | 7,600 | 41% | 8,800 | 31% | 11,600 |
+| 4 Av: DeKalb Av to Atlantic Av | Atlantic Av | DeKalb Av | Weekday | 8:15 AM to 9:15 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,819 | 55% | 12,500 | 47% | 14,500 | 35% | 19,650 |
+| 4 Av: DeKalb Av to Atlantic Av | DeKalb Av | Atlantic Av | Weekday | 4:15 PM to 5:15 PM | 8 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 3,761 | 41% | 9,200 | 32% | 11,600 | 24% | 15,720 |
+| Pelham: 3 Av-138 St to 125 St | 3 Av-138 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 9,696 | 46% | 20,900 | 46% | 20,900 | 35% | 27,550 |
+| Pelham: 3 Av-138 St to 125 St | 125 St | 3 Av-138 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 16.0 | 7,032 | 40% | 17,600 | 40% | 17,600 | 30% | 23,200 |
+| West End: 36 St to Coney Island-Stillwell Av | 9 Av | 36 St | Weekday | 8:30 AM to 9:30 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 4,394 | 55% | 8,000 | 45% | 9,800 | 35% | 12,684 |
+| West End: 36 St to Coney Island-Stillwell Av | 36 St | 9 Av | Weekday | 5:30 PM to 6:30 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 4,164 | 45% | 9,280 | 37% | 11,200 | 29% | 14,496 |
+| Brighton local | Parkside Av | Prospect Park | Weekday | 8:15 AM to 9:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 5,643 | 52% | 10,840 | 45% | 12,600 | 35% | 16,308 |
+| Brighton local | Prospect Park | Parkside Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 4,854 | 52% | 9,280 | 43% | 11,200 | 33% | 14,496 |
+| Fulton St local | Lafayette Av | Hoyt-Schermerhorn Sts | Weekday | 8:45 AM to 9:45 AM | 7 ![C](/src/mta_od_data/bullets/C.svg) | 7.0 | 4,073 | 56% | 7,287 | 44% | 9,188 | 32% | 12,673 |
+| Fulton St local | Hoyt-Schermerhorn Sts | Lafayette Av | Saturday | 11:00 PM to 12:00 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 3,008 | 109% | 2,750 | 41% | 7,250 | 30% | 10,125 |
+| 4 Av local | Union St | Atlantic Av | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,780 | 53% | 10,850 | 44% | 13,050 | 33% | 17,685 |
+| 4 Av local | Atlantic Av | Union St | Weekday | 4:30 PM to 5:30 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,470 | 41% | 10,850 | 34% | 13,050 | 25% | 17,685 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 138 St-Grand Concourse | 149 St-Hostos | Weekday | 3:15 PM to 4:15 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 3,383 | 97% | 3,500 | 44% | 7,700 | 33% | 10,150 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 149 St-Hostos | 138 St-Grand Concourse | Weekday | 6:45 AM to 7:45 AM | 12 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 5,694 | 45% | 12,600 | 43% | 13,200 | 33% | 17,400 |
+| Pelham local | Brook Av | 3 Av-138 St | Weekday | 7:00 AM to 8:00 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,804 | 50% | 7,600 | 43% | 8,800 | 33% | 11,600 |
+| Pelham local | 3 Av-138 St | Brook Av | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,013 | 40% | 7,600 | 34% | 8,800 | 26% | 11,600 |
+| Lenox Av: 149 St-Hostos to 135 St | 135 St | 149 St-Hostos | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 3,800 | 50% | 7,600 | 43% | 8,800 | 33% | 11,600 |
+| Lenox Av: 149 St-Hostos to 135 St | 149 St-Hostos | 135 St | Weekday | 7:30 AM to 8:30 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) | 12.0 | 5,489 | 44% | 12,600 | 42% | 13,200 | 32% | 17,400 |
+| 6 Av: Broadway-Lafayette St to Delancey St-Essex St | Broadway-Lafayette St | Delancey St-Essex St | Weekday | 5:15 PM to 6:15 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 3,497 | 54% | 6,440 | 43% | 8,120 | 32% | 11,004 |
+| 6 Av: Broadway-Lafayette St to Delancey St-Essex St | Delancey St-Essex St | Broadway-Lafayette St | Weekday | 8:15 AM to 9:15 AM | 9 ![M](/src/mta_od_data/bullets/M.svg) | 9.0 | 4,476 | 52% | 8,680 | 43% | 10,440 | 32% | 14,148 |
+| Broadway-7 Av: Chambers St to Wall St | Wall St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 8,021 | 49% | 16,500 | 43% | 18,700 | 33% | 24,650 |
+| Broadway-7 Av: Chambers St to Wall St | Chambers St | Park Pl | Weekday | 5:30 PM to 6:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 6,469 | 42% | 15,300 | 37% | 17,600 | 28% | 23,200 |
+| Astoria | 39 Av-Dutch Kills | Queensboro Plaza | Weekday | 8:00 AM to 9:00 AM | 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 15.0 | 8,993 | 43% | 21,000 | 43% | 21,000 | 33% | 27,180 |
+| Astoria | Queensboro Plaza | 39 Av-Dutch Kills | Weekday | 5:15 PM to 6:15 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 14.0 | 7,393 | 38% | 19,280 | 38% | 19,600 | 29% | 25,368 |
+| Eastern Pkwy: Wall St to Borough Hall | Clark St | Wall St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,920 | 48% | 16,500 | 42% | 18,700 | 32% | 24,650 |
+| Eastern Pkwy: Wall St to Borough Hall | Wall St | Clark St | Weekday | 5:15 PM to 6:15 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 6,594 | 37% | 17,600 | 33% | 19,800 | 25% | 26,100 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | DeKalb Av | Jay St-MetroTech | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,446 | 50% | 10,850 | 42% | 13,050 | 31% | 17,685 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Jay St-MetroTech | DeKalb Av | Weekday | 5:15 PM to 6:15 PM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,768 | 38% | 12,500 | 33% | 14,500 | 24% | 19,650 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Marcy Av | Delancey St-Essex St | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 18.0 | 8,630 | 50% | 17,360 | 41% | 20,880 | 30% | 28,296 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Delancey St-Essex St | Marcy Av | Saturday | 11:30 PM to 12:30 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,826 | 104% | 1,760 | 39% | 4,640 | 29% | 6,288 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![R](/src/mta_od_data/bullets/R.svg) 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,087 | 80% | 6,350 | 36% | 14,250 | 27% | 18,885 |
+| Jamaica local | Hewes St | Marcy Av | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 3,813 | 52% | 7,360 | 41% | 9,280 | 30% | 12,576 |
+| Jamaica local | Marcy Av | Hewes St | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 3,190 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Eastern Pkwy: Franklin Av to President St | President St | Franklin Av | Weekday | 7:00 AM to 8:00 AM | 7 ![5](/src/mta_od_data/bullets/5.svg) 6 ![2](/src/mta_od_data/bullets/2.svg) | 13.0 | 5,862 | 49% | 11,900 | 41% | 14,300 | 31% | 18,850 |
+| Eastern Pkwy: Franklin Av to President St | Franklin Av | President St | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,876 | 75% | 2,500 | 34% | 5,500 | 26% | 7,250 |
+| Eastern Pkwy express | Franklin Av | Atlantic Av | Weekday | 7:15 AM to 8:15 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 9,252 | 43% | 21,400 | 40% | 23,100 | 30% | 30,450 |
+| Eastern Pkwy express | Atlantic Av | Franklin Av | Weekday | 6:30 PM to 7:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 6,036 | 75% | 8,000 | 34% | 17,600 | 26% | 23,200 |
+| White Plains Rd local | 3 Av-149 St | Jackson Av | Weekday | 4:15 PM to 5:15 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 3,963 | 47% | 8,500 | 40% | 9,900 | 30% | 13,050 |
+| White Plains Rd local | Jackson Av | 3 Av-149 St | Weekday | 7:15 AM to 8:15 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 4,340 | 38% | 11,300 | 36% | 12,100 | 27% | 15,950 |
+| Jamaica express | Myrtle Av | Marcy Av | Weekday | 8:45 AM to 9:45 AM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 3,677 | 50% | 7,360 | 40% | 9,280 | 29% | 12,576 |
+| Jamaica express | Marcy Av | Myrtle Av | Weekday | 6:15 PM to 7:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,757 | 90% | 3,080 | 34% | 8,120 | 25% | 11,004 |
+| Jamaica: 121 St to Broadway Junction | Alabama Av | Broadway Junction | Weekday | 6:45 AM to 7:45 AM | 6 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 7.0 | 3,203 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Jamaica: 121 St to Broadway Junction | Alabama Av | Van Siclen Av | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 3,095 | 42% | 7,360 | 33% | 9,280 | 25% | 12,576 |
+| Nassau St | Delancey St-Essex St | Bowery | Weekday | 9:00 AM to 10:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 3,198 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Nassau St | Canal St | Bowery | Saturday | 6:30 PM to 7:30 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 2,097 | 79% | 2,640 | 30% | 6,960 | 22% | 9,432 |
+| Sea Beach | 8 Av | 59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 4,397 | 47% | 9,280 | 39% | 11,200 | 30% | 14,496 |
+| Sea Beach | 59 St | 8 Av | Weekday | 5:30 PM to 6:30 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 3,923 | 42% | 9,280 | 35% | 11,200 | 27% | 14,496 |
+| Manhattan Bridge: Grand St to DeKalb Av | DeKalb Av / Atlantic Av | Grand St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,455 | 47% | 20,130 | 39% | 24,250 | 29% | 32,721 |
+| Manhattan Bridge: Grand St to DeKalb Av | Grand St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![D](/src/mta_od_data/bullets/D.svg) 8 ![B](/src/mta_od_data/bullets/B.svg) | 17.0 | 8,772 | 44% | 20,040 | 36% | 24,200 | 27% | 32,508 |
+| Eastern Pkwy local | Nevins St | Hoyt St | Weekday | 8:00 AM to 9:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,291 | 44% | 16,500 | 39% | 18,700 | 30% | 24,650 |
+| Eastern Pkwy local | Hoyt St | Nevins St | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,966 | 36% | 16,500 | 32% | 18,700 | 24% | 24,650 |
+| 6 Av: Broadway-Lafayette St to Grand St | Broadway-Lafayette St | Grand St | Weekday | 5:15 PM to 6:15 PM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,294 | 46% | 20,130 | 38% | 24,250 | 28% | 32,721 |
+| 6 Av: Broadway-Lafayette St to Grand St | Grand St | Broadway-Lafayette St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 18.0 | 9,296 | 43% | 21,690 | 36% | 25,650 | 27% | 34,533 |
+| Concourse express | Tremont Av | 145 St | Weekday | 7:15 AM to 8:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,718 | 46% | 8,000 | 38% | 9,800 | 29% | 12,684 |
+| Concourse express | 145 St | Tremont Av | Weekday | 4:15 PM to 5:15 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,721 | 34% | 8,000 | 28% | 9,800 | 21% | 12,684 |
+| Nostrand Av | Sterling St | President St | Weekday | 7:00 AM to 8:00 AM | 7 ![2](/src/mta_od_data/bullets/2.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 5,804 | 45% | 13,000 | 38% | 15,400 | 29% | 20,300 |
+| Nostrand Av | President St | Sterling St | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,712 | 68% | 2,500 | 31% | 5,500 | 24% | 7,250 |
+| Queens Blvd local | Elmhurst Av | Jackson Hts-Roosevelt Av | Saturday | 8:15 AM to 9:15 AM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,717 | 99% | 2,750 | 37% | 7,250 | 28% | 9,825 |
+| Queens Blvd local | 36 St | Steinway St | Saturday | 10:45 PM to 11:45 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 4 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 4,868 | 98% | 4,950 | 37% | 13,050 | 28% | 17,685 |
+| Culver: Hoyt-Schermerhorn Sts to Bergen St | Bergen St | Hoyt-Schermerhorn Sts | Weekday | 5:30 PM to 6:30 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 1,877 | 47% | 4,025 | 37% | 5,075 | 26% | 7,088 |
+| Culver: Hoyt-Schermerhorn Sts to Bergen St | Hoyt-Schermerhorn Sts | Bergen St | Weekday | 7:30 AM to 8:30 AM | 9 ![G](/src/mta_od_data/bullets/G.svg) | 9.0 | 2,179 | 40% | 5,425 | 33% | 6,525 | 24% | 9,112 |
+| 8 Av: Inwood-207 St to 168 St | 175 St | 168 St | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 4,273 | 46% | 9,200 | 37% | 11,600 | 26% | 16,200 |
+| 8 Av: Inwood-207 St to 168 St | 168 St | 175 St | Weekday | 5:45 PM to 6:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,642 | 40% | 9,200 | 31% | 11,600 | 22% | 16,200 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Sutter Av-Rutland Rd | Crown Hts-Utica Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,814 | 43% | 6,500 | 37% | 7,700 | 28% | 10,150 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Crown Hts-Utica Av | Sutter Av-Rutland Rd | Weekday | 4:30 PM to 5:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 2,067 | 38% | 5,400 | 31% | 6,600 | 24% | 8,700 |
+| 6 Av: 5 Av/53 St to 47-50 Sts-Rockefeller Ctr | 5 Av/53 St | 47-50 Sts-Rockefeller Ctr | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 3,322 | 45% | 7,360 | 36% | 9,280 | 26% | 12,576 |
+| 6 Av: 5 Av/53 St to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 5 Av/53 St | Weekday | 6:00 PM to 7:00 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,617 | 41% | 6,440 | 32% | 8,120 | 24% | 11,004 |
+| 42 St Shuttle | Grand Central-42 St | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 4,186 | 35% | 11,880 | 35% | 11,880 | 27% | 15,660 |
+| 42 St Shuttle | Times Sq-42 St | Grand Central-42 St | Weekday | 9:00 AM to 10:00 AM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 2,668 | 22% | 11,880 | 22% | 11,880 | 17% | 15,660 |
+| White Plains Rd express | E 180 St | 3 Av-149 St | Weekday | 6:30 AM to 7:30 AM | 12 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 4,623 | 37% | 12,600 | 35% | 13,200 | 27% | 17,400 |
+| White Plains Rd express | 3 Av-149 St | E 180 St | Weekday | 4:15 PM to 5:15 PM | 8 ![5](/src/mta_od_data/bullets/5.svg) | 8.0 | 2,645 | 35% | 7,600 | 30% | 8,800 | 23% | 11,600 |
+| Queens Blvd: Jamaica-Van Wyck to Kew Gardens-Union Tpke | Jamaica-Van Wyck | Kew Gardens-Union Tpke | Weekday | 5:30 AM to 6:30 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 1,496 | 91% | 1,650 | 34% | 4,350 | 25% | 5,895 |
+| Queens Blvd: Jamaica-Van Wyck to Kew Gardens-Union Tpke | Kew Gardens-Union Tpke | Jamaica-Van Wyck | Weekday | 3:30 PM to 4:30 PM | 10 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,187 | 33% | 12,500 | 29% | 14,500 | 21% | 19,650 |
+| Broadway: Canal St to Prince St | Prince St | Canal St | Saturday | 4:30 PM to 5:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 2,331 | 65% | 3,600 | 33% | 7,000 | 26% | 9,060 |
+| Broadway: Canal St to Prince St | Canal St | Prince St | Saturday | 1:45 PM to 2:45 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 2,236 | 62% | 3,600 | 32% | 7,000 | 25% | 9,060 |
+| Dyre Av | Morris Park | E 180 St | Weekday | 6:45 AM to 7:45 AM | 5 ![5](/src/mta_od_data/bullets/5.svg) | 5.0 | 1,795 | 40% | 4,500 | 33% | 5,500 | 25% | 7,250 |
+| Dyre Av | E 180 St | Morris Park | Weekday | 5:00 PM to 6:00 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 1,672 | 26% | 6,500 | 22% | 7,700 | 16% | 10,150 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Grant Av | Euclid Av | Weekday | 6:45 AM to 7:45 AM | 12 ![A](/src/mta_od_data/bullets/A.svg) | 12.0 | 5,508 | 34% | 16,200 | 32% | 17,400 | 23% | 24,300 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Euclid Av | Grant Av | Weekday | 3:45 PM to 4:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,564 | 39% | 9,200 | 31% | 11,600 | 22% | 16,200 |
+| Lenox Av: Harlem-148 St to 96 St | 96 St | 110 St | Weekday | 4:30 PM to 5:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,909 | 36% | 16,400 | 32% | 18,700 | 24% | 24,650 |
+| Lenox Av: Harlem-148 St to 96 St | 110 St | 96 St | Weekday | 7:45 AM to 8:45 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 7,663 | 32% | 23,900 | 30% | 25,300 | 23% | 33,350 |
+| Queens Blvd: Jamaica Center to Briarwood | Sutphin Blvd-Archer Av-JFK | Jamaica-Van Wyck | Weekday | 7:00 AM to 8:00 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 5,272 | 33% | 16,200 | 30% | 17,400 | 22% | 23,580 |
+| Queens Blvd: Jamaica Center to Briarwood | Jamaica-Van Wyck | Sutphin Blvd-Archer Av-JFK | Weekday | 3:30 PM to 4:30 PM | 10 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 3,963 | 32% | 12,500 | 27% | 14,500 | 20% | 19,650 |
+| Myrtle Av | Central Av | Myrtle Av | Weekday | 7:15 AM to 8:15 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,436 | 38% | 6,440 | 30% | 8,120 | 22% | 11,004 |
+| Myrtle Av | Myrtle Av | Central Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,219 | 34% | 6,440 | 27% | 8,120 | 20% | 11,004 |
+| 4 Av: 59 St to Bay Ridge-95 St | Bay Ridge Av | 59 St | Weekday | 7:15 AM to 8:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 3,854 | 36% | 10,850 | 30% | 13,050 | 22% | 17,685 |
+| 4 Av: 59 St to Bay Ridge-95 St | 59 St | Bay Ridge Av | Weekday | 4:15 PM to 5:15 PM | 7 ![R](/src/mta_od_data/bullets/R.svg) | 7.0 | 2,596 | 32% | 8,050 | 26% | 10,150 | 19% | 13,755 |
+| Jamaica: Jamaica Center to 121 St | 121 St | Sutphin Blvd-Archer Av-JFK | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 1,019 | 77% | 1,320 | 29% | 3,480 | 22% | 4,716 |
+| Jamaica: Jamaica Center to 121 St | Sutphin Blvd-Archer Av-JFK | 121 St | Weekday | 5:45 PM to 6:45 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 1,621 | 29% | 5,520 | 23% | 6,960 | 17% | 9,432 |
+| Broadway-7 Av: Chambers St to South Ferry | WTC Cortlandt | Chambers St | Weekday | 5:00 PM to 6:00 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 4,502 | 27% | 16,500 | 27% | 16,500 | 21% | 21,750 |
+| Broadway-7 Av: Chambers St to South Ferry | Chambers St | WTC Cortlandt | Weekday | 7:45 AM to 8:45 AM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 3,175 | 21% | 15,200 | 21% | 15,400 | 16% | 20,300 |
+| Pelham: Pelham Bay Park to Parkchester | Castle Hill Av | Parkchester | Weekday | 7:00 AM to 8:00 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 3,211 | 28% | 11,300 | 27% | 12,100 | 20% | 15,950 |
+| Pelham: Pelham Bay Park to Parkchester | Parkchester | Castle Hill Av | Weekday | 4:30 PM to 5:30 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 2,287 | 30% | 7,600 | 26% | 8,800 | 20% | 11,600 |
+| Flushing: Flushing-Main St to Mets-Willets Point | Flushing-Main St | Mets-Willets Point | Sunday | 1:15 PM to 2:15 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 2,530 | 57% | 4,400 | 26% | 9,680 | 20% | 12,760 |
+| Flushing: Flushing-Main St to Mets-Willets Point | Mets-Willets Point | Flushing-Main St | Weekday | 4:00 PM to 5:00 PM | 9 ![7X](/src/mta_od_data/bullets/7X.svg) 8 ![7](/src/mta_od_data/bullets/7.svg) | 17.0 | 5,205 | 25% | 20,570 | 25% | 20,570 | 19% | 27,115 |
+| Franklin Av Shuttle | Park Pl | Botanic Garden | Weekday | 3:30 PM to 4:30 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 543 | 32% | 1,680 | 26% | 2,100 | 20% | 2,718 |
+| Franklin Av Shuttle | Botanic Garden | Park Pl | Weekday | 5:15 PM to 6:15 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 448 | 27% | 1,680 | 21% | 2,100 | 16% | 2,718 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Aqueduct-N Conduit Av | Aqueduct Racetrack | Weekday | 5:45 AM to 6:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,200 | 55% | 2,200 | 21% | 5,800 | 15% | 8,100 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Rockaway Blvd | Aqueduct Racetrack | Weekday | 4:00 PM to 5:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,178 | 26% | 4,600 | 20% | 5,800 | 15% | 8,100 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | Gun Hill Rd | 219 St | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 1,352 | 18% | 7,600 | 15% | 8,800 | 12% | 11,600 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 219 St | Gun Hill Rd | Weekday | 8:15 AM to 9:15 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 1,191 | 14% | 8,800 | 12% | 9,900 | 9% | 13,050 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Brighton Beach | Ocean Pkwy | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,092 | 14% | 8,000 | 11% | 9,800 | 9% | 12,684 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Ocean Pkwy | Brighton Beach | Weekday | 7:45 AM to 8:45 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 1,352 | 12% | 10,840 | 11% | 12,600 | 8% | 16,308 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Avenue U | Kings Hwy | Weekday | 8:00 AM to 9:00 AM | 6 ![F](/src/mta_od_data/bullets/F.svg) | 6.0 | 883 | 13% | 6,900 | 10% | 8,700 | 7% | 11,790 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Kings Hwy | Avenue U | Weekday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 6.0 | 767 | 11% | 6,900 | 9% | 8,700 | 7% | 11,790 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 90 St | Broad Channel | Sunday | 5:15 PM to 6:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 199 | 24% | 825 | 9% | 2,175 | 7% | 2,948 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Broad Channel | Beach 90 St | Sunday | 12:15 PM to 1:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 158 | 19% | 825 | 7% | 2,175 | 5% | 2,948 |
+| Concourse: Norwood-205 St to Bedford Park Blvd | Norwood-205 St | Bedford Park Blvd | Weekday | 7:00 AM to 8:00 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 836 | 10% | 8,000 | 9% | 9,800 | 7% | 12,684 |
+| Concourse: Norwood-205 St to Bedford Park Blvd | Bedford Park Blvd | Norwood-205 St | Weekday | 4:45 PM to 5:45 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 568 | 7% | 8,000 | 6% | 9,800 | 4% | 12,684 |
+| 8 Av: Canal St to World Trade Center | World Trade Center | Canal St | Weekday | 5:15 PM to 6:15 PM | 13 ![E](/src/mta_od_data/bullets/E.svg) | 13.0 | 1,453 | 8% | 18,050 | 8% | 18,850 | 6% | 25,545 |
+| 8 Av: Canal St to World Trade Center | Canal St | World Trade Center | Weekday | 8:15 AM to 9:15 AM | 14 ![E](/src/mta_od_data/bullets/E.svg) | 14.0 | 1,453 | 7% | 19,900 | 7% | 20,300 | 5% | 27,510 |
+| Brighton: W 8 St-NY Aquarium to Coney Island-Stillwell Av | W 8 St-NY Aquarium | Coney Island-Stillwell Av | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 745 | 9% | 8,000 | 8% | 9,800 | 6% | 12,684 |
+| Brighton: W 8 St-NY Aquarium to Coney Island-Stillwell Av | Coney Island-Stillwell Av | W 8 St-NY Aquarium | Weekday | 7:45 AM to 8:45 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 838 | 9% | 9,280 | 7% | 11,200 | 6% | 14,496 |
+| Culver: W 8 St-NY Aquarium to Coney Island-Stillwell Av | Coney Island-Stillwell Av | W 8 St-NY Aquarium | Saturday | 3:00 PM to 4:00 PM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 301 | 14% | 2,200 | 5% | 5,800 | 4% | 7,860 |
+| Culver: W 8 St-NY Aquarium to Coney Island-Stillwell Av | W 8 St-NY Aquarium | Coney Island-Stillwell Av | Weekday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 6.0 | 255 | 4% | 6,900 | 3% | 8,700 | 2% | 11,790 |
+| Jerome Av express | 167 St | Burnside Av | Weekday | 10:30 AM to 11:30 AM | 3 ![4](/src/mta_od_data/bullets/4.svg) | 3.0 | 102 | 7% | 1,500 | 3% | 3,300 | 2% | 4,350 |
+| Culver express | 7 Av | Jay St-MetroTech | Weekday | 7:45 AM to 8:45 AM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 822 | 72% | 1,150 | 57% | 1,450 | 42% | 1,965 |
+| Culver express | Jay St-MetroTech | 7 Av | Weekday | 4:30 PM to 5:30 PM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 501 | 44% | 1,150 | 35% | 1,450 | 26% | 1,965 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -390,7 +655,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>By Interstation</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1495,6 +1760,1098 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Flushing local | 74 St-Broadway | 82 St-Jackson Hts | Weekday | 3:30 PM to 4:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 8,270 | 116% | 7,150 | 98% | 8,470 | 74% | 11,165 |
+| Flushing local | 82 St-Jackson Hts | 90 St-Elmhurst Av | Weekday | 3:30 PM to 4:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 7,605 | 106% | 7,150 | 90% | 8,470 | 68% | 11,165 |
+| Canarsie | 3 Av | 1 Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 16,871 | 86% | 19,720 | 86% | 19,720 | 63% | 26,724 |
+| Canarsie | 14 St-Union Sq | 3 Av | Weekday | 5:15 PM to 6:15 PM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 15,846 | 85% | 18,560 | 85% | 18,560 | 63% | 25,152 |
+| Canarsie | 1 Av | 3 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 17,758 | 81% | 22,040 | 81% | 22,040 | 59% | 29,868 |
+| Canarsie | 3 Av | 14 St-Union Sq | Weekday | 8:15 AM to 9:15 AM | 20 ![L](/src/mta_od_data/bullets/L.svg) | 20.0 | 18,466 | 80% | 23,200 | 80% | 23,200 | 59% | 31,440 |
+| Canarsie | 1 Av | Bedford Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 15,462 | 78% | 19,720 | 78% | 19,720 | 58% | 26,724 |
+| Lexington Av express | Grand Central-42 St | 14 St-Union Sq | Weekday | 5:30 PM to 6:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 13,748 | 90% | 15,300 | 78% | 17,600 | 59% | 23,200 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | 2 Av | Broadway-Lafayette St | Saturday | 2:15 PM to 3:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,616 | 204% | 2,750 | 77% | 7,250 | 57% | 9,825 |
+| Canarsie | Bedford Av | 1 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 16,964 | 77% | 22,040 | 77% | 22,040 | 57% | 29,868 |
+| Flushing local | 90 St-Elmhurst Av | Junction Blvd | Weekday | 3:30 PM to 4:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 6,469 | 90% | 7,150 | 76% | 8,470 | 58% | 11,165 |
+| Queens Blvd express | Jackson Hts-Roosevelt Av | Queens Plaza | Weekday | 8:15 AM to 9:15 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 13,072 | 81% | 16,200 | 75% | 17,400 | 55% | 23,580 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | Broadway-Lafayette St | 2 Av | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,423 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 6 Av local | Broadway-Lafayette St | W 4 St-Wash Sq | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,413 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Roosevelt Island | Lexington Av/63 St | Saturday | 10:00 AM to 11:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,407 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 6 Av local | W 4 St-Wash Sq | Broadway-Lafayette St | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,391 | 196% | 2,750 | 74% | 7,250 | 55% | 9,825 |
+| Flushing local | 82 St-Jackson Hts | 74 St-Broadway | Weekday | 6:45 AM to 7:45 AM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 11,629 | 76% | 15,290 | 74% | 15,730 | 56% | 20,735 |
+| 6 Av local | 42 St-Bryant Pk | 34 St-Herald Sq | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,312 | 193% | 2,750 | 73% | 7,250 | 54% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | Roosevelt Island | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,306 | 193% | 2,750 | 73% | 7,250 | 54% | 9,825 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | Delancey St-Essex St | 2 Av | Saturday | 2:15 PM to 3:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,287 | 192% | 2,750 | 73% | 7,250 | 54% | 9,825 |
+| 6 Av local | 34 St-Herald Sq | 23 St | Saturday | 3:30 PM to 4:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,170 | 188% | 2,750 | 71% | 7,250 | 53% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | 21 St-Queensbridge | Roosevelt Island | Saturday | 9:00 AM to 10:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,152 | 187% | 2,750 | 71% | 7,250 | 52% | 9,825 |
+| 6 Av local | 23 St | 34 St-Herald Sq | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,135 | 187% | 2,750 | 71% | 7,250 | 52% | 9,825 |
+| Lexington Av express | 14 St-Union Sq | Grand Central-42 St | Weekday | 7:45 AM to 8:45 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 16,116 | 75% | 21,400 | 70% | 23,100 | 53% | 30,450 |
+| 6 Av local | W 4 St-Wash Sq | 14 St | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,989 | 181% | 2,750 | 69% | 7,250 | 51% | 9,825 |
+| Flushing local | 90 St-Elmhurst Av | 82 St-Jackson Hts | Weekday | 6:45 AM to 7:45 AM | 12 ![7](/src/mta_od_data/bullets/7.svg) | 12.0 | 9,986 | 72% | 13,860 | 69% | 14,520 | 52% | 19,140 |
+| 6 Av local | 47-50 Sts-Rockefeller Ctr | 42 St-Bryant Pk | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,969 | 181% | 2,750 | 69% | 7,250 | 51% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Roosevelt Island | 21 St-Queensbridge | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,934 | 179% | 2,750 | 68% | 7,250 | 50% | 9,825 |
+| Crosstown | 21 St | Greenpoint Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,427 | 85% | 4,025 | 68% | 5,075 | 48% | 7,088 |
+| 6 Av local | 23 St | 14 St | Saturday | 3:30 PM to 4:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,814 | 175% | 2,750 | 66% | 7,250 | 49% | 9,825 |
+| Queens Blvd: Jackson Hts-Roosevelt Av to 21 St-Queensbridge | Jackson Hts-Roosevelt Av / 36 St | 21 St-Queensbridge | Saturday | 9:00 AM to 10:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,808 | 175% | 2,750 | 66% | 7,250 | 49% | 9,825 |
+| 6 Av local | 14 St | W 4 St-Wash Sq | Saturday | 4:00 PM to 5:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,766 | 173% | 2,750 | 66% | 7,250 | 49% | 9,825 |
+| Crosstown | Court Sq | 21 St | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,323 | 83% | 4,025 | 65% | 5,075 | 47% | 7,088 |
+| Queens Blvd: Jackson Hts-Roosevelt Av to 21 St-Queensbridge | 21 St-Queensbridge | Jackson Hts-Roosevelt Av / 36 St | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,743 | 172% | 2,750 | 65% | 7,250 | 48% | 9,825 |
+| 6 Av local | 14 St | 23 St | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,728 | 172% | 2,750 | 65% | 7,250 | 48% | 9,825 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | 2 Av | Delancey St-Essex St | Saturday | 5:30 PM to 6:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,717 | 172% | 2,750 | 65% | 7,250 | 48% | 9,825 |
+| 53 St | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 9 ![M](/src/mta_od_data/bullets/M.svg) | 22.0 | 18,977 | 71% | 26,730 | 65% | 29,290 | 48% | 39,693 |
+| Crosstown | Hoyt-Schermerhorn Sts | Fulton St | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,281 | 82% | 4,025 | 65% | 5,075 | 46% | 7,088 |
+| Canarsie | Lorimer St | Bedford Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 14,246 | 65% | 22,040 | 65% | 22,040 | 48% | 29,868 |
+| Crosstown | Fulton St | Clinton-Washington Avs | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,272 | 81% | 4,025 | 64% | 5,075 | 46% | 7,088 |
+| 6 Av local | 42 St-Bryant Pk | 47-50 Sts-Rockefeller Ctr | Saturday | 4:45 PM to 5:45 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,666 | 170% | 2,750 | 64% | 7,250 | 47% | 9,825 |
+| Jerome Av local | 149 St-Hostos | 161 St-Yankee Stadium | Weekday | 5:00 PM to 6:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 7,065 | 71% | 10,000 | 64% | 11,000 | 49% | 14,500 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,164 | 167% | 2,489 | 63% | 6,563 | 46% | 9,052 |
+| Canarsie | Bedford Av | Lorimer St | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 12,471 | 63% | 19,720 | 63% | 19,720 | 47% | 26,724 |
+| Queens Blvd express | Queens Plaza | Jackson Hts-Roosevelt Av | Weekday | 4:30 PM to 5:30 PM | 14 ![E](/src/mta_od_data/bullets/E.svg) | 14.0 | 12,816 | 64% | 19,900 | 63% | 20,300 | 47% | 27,510 |
+| Jerome Av local | 138 St-Grand Concourse | 149 St-Hostos | Weekday | 4:30 PM to 5:30 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 6,943 | 69% | 10,000 | 63% | 11,000 | 48% | 14,500 |
+| Broadway-7 Av local | Times Sq-42 St | 50 St | Weekday | 7:15 AM to 8:15 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 6,221 | 71% | 8,800 | 63% | 9,900 | 48% | 13,050 |
+| Crosstown | Greenpoint Av | 21 St | Weekday | 8:00 AM to 9:00 AM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,186 | 79% | 4,025 | 63% | 5,075 | 45% | 7,088 |
+| Flushing local | Junction Blvd | 103 St-Corona Plaza | Weekday | 3:45 PM to 4:45 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 6,074 | 73% | 8,360 | 63% | 9,680 | 48% | 12,760 |
+| Crosstown | Broadway | Metropolitan Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,181 | 79% | 4,025 | 63% | 5,075 | 45% | 7,088 |
+| Broadway-7 Av express | 14 St | 34 St-Penn Station | Weekday | 4:15 PM to 5:15 PM | 9 ![3](/src/mta_od_data/bullets/3.svg) 8 ![2](/src/mta_od_data/bullets/2.svg) | 17.0 | 11,575 | 71% | 16,400 | 62% | 18,700 | 47% | 24,650 |
+| Crosstown | Classon Av | Bedford-Nostrand Avs | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,130 | 78% | 4,025 | 62% | 5,075 | 44% | 7,088 |
+| Crosstown | Clinton-Washington Avs | Classon Av | Weekday | 5:15 PM to 6:15 PM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 3,576 | 78% | 4,600 | 62% | 5,800 | 44% | 8,100 |
+| 6 Av local | 34 St-Herald Sq | 42 St-Bryant Pk | Saturday | 4:15 PM to 5:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,462 | 162% | 2,750 | 62% | 7,250 | 45% | 9,825 |
+| Crosstown | Metropolitan Av | Nassau Av | Weekday | 5:15 PM to 6:15 PM | 6 ![G](/src/mta_od_data/bullets/G.svg) | 6.0 | 2,659 | 77% | 3,450 | 61% | 4,350 | 44% | 6,075 |
+| Crosstown | Greenpoint Av | Nassau Av | Weekday | 5:30 PM to 6:30 PM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 3,540 | 77% | 4,600 | 61% | 5,800 | 44% | 8,100 |
+| Crosstown | Flushing Av | Broadway | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 3,076 | 76% | 4,025 | 61% | 5,075 | 43% | 7,088 |
+| Broadway-7 Av express | 34 St-Penn Station | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 9 ![3](/src/mta_od_data/bullets/3.svg) | 19.0 | 12,632 | 67% | 18,800 | 60% | 20,900 | 46% | 27,550 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | East Broadway | Delancey St-Essex St | Saturday | 2:30 PM to 3:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,357 | 158% | 2,750 | 60% | 7,250 | 44% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | 57 St | Lexington Av/63 St | Saturday | 5:00 PM to 6:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,356 | 158% | 2,750 | 60% | 7,250 | 44% | 9,825 |
+| 53 St | Queens Plaza | Court Sq-23 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 8 ![M](/src/mta_od_data/bullets/M.svg) | 21.0 | 16,887 | 66% | 25,410 | 60% | 28,130 | 44% | 38,121 |
+| Crosstown | 21 St | Court Sq | Weekday | 8:15 AM to 9:15 AM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 3,438 | 75% | 4,600 | 59% | 5,800 | 42% | 8,100 |
+| Lexington Av express | Grand Central-42 St | 59 St | Weekday | 4:00 PM to 5:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 12,965 | 65% | 20,000 | 59% | 22,000 | 45% | 29,000 |
+| Crosstown | Bedford-Nostrand Avs | Myrtle-Willoughby Avs | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 2,978 | 74% | 4,025 | 59% | 5,075 | 42% | 7,088 |
+| Crosstown | Nassau Av | Metropolitan Av | Weekday | 5:30 PM to 6:30 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 2,975 | 74% | 4,025 | 59% | 5,075 | 42% | 7,088 |
+| 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 57 St | Saturday | 5:00 PM to 6:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,249 | 155% | 2,750 | 59% | 7,250 | 43% | 9,825 |
+| 6 Av: 57 St to 47-50 Sts-Rockefeller Ctr | 57 St | 47-50 Sts-Rockefeller Ctr | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,239 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | 57 St | Saturday | 1:30 PM to 2:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,239 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Crosstown | Myrtle-Willoughby Avs | Flushing Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 2,963 | 74% | 4,025 | 58% | 5,075 | 42% | 7,088 |
+| 53 St | Lexington Av/53 St | Court Sq-23 St | Sunday | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,233 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Flushing express | 74 St-Broadway | Junction Blvd | Weekday | 4:45 PM to 5:45 PM | 11 ![7X](/src/mta_od_data/bullets/7X.svg) | 11.0 | 7,751 | 62% | 12,430 | 58% | 13,310 | 44% | 17,545 |
+| 6 Av express | 42 St-Bryant Pk | 34 St-Herald Sq | Saturday | 3:30 PM to 4:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 4,033 | 112% | 3,600 | 58% | 7,000 | 45% | 9,060 |
+| Crosstown | Nassau Av | Greenpoint Av | Weekday | 5:15 PM to 6:15 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 2,922 | 73% | 4,025 | 58% | 5,075 | 41% | 7,088 |
+| Broadway-7 Av express | 72 St | Times Sq-42 St | Weekday | 8:15 AM to 9:15 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
+| Canarsie | Lorimer St | Graham Av | Weekday | 4:30 PM to 5:30 PM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 9,327 | 59% | 15,920 | 57% | 16,240 | 42% | 22,008 |
+| Lexington Av express | 59 St | 86 St | Weekday | 4:00 PM to 5:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 12,616 | 63% | 20,000 | 57% | 22,000 | 44% | 29,000 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Queensboro Plaza | 33 St-Rawson St | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,852 | 126% | 3,850 | 57% | 8,470 | 43% | 11,165 |
+| 53 St | Court Sq-23 St | Queens Plaza | Sunday | 5:00 PM to 6:00 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,150 | 151% | 2,750 | 57% | 7,250 | 42% | 9,825 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 33 St-Rawson St | 40 St-Lowery St | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,846 | 126% | 3,850 | 57% | 8,470 | 43% | 11,165 |
+| Broadway-7 Av express | 34 St-Penn Station | 14 St | Weekday | 8:00 AM to 9:00 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 22.0 | 13,843 | 61% | 22,600 | 57% | 24,200 | 43% | 31,900 |
+| Broadway-7 Av express | Times Sq-42 St | 72 St | Weekday | 5:00 PM to 6:00 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 9 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 11,299 | 64% | 17,600 | 57% | 19,800 | 43% | 26,100 |
+| 8 Av local | 50 St | 59 St-Columbus Circle | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,731 | 150% | 2,489 | 57% | 6,563 | 41% | 9,052 |
+| Lexington Av express | 14 St-Union Sq | Brooklyn Bridge-City Hall | Weekday | 5:30 PM to 6:30 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 8 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 11,192 | 64% | 17,600 | 57% | 19,800 | 43% | 26,100 |
+| 8 Av express | 59 St-Columbus Circle | 42 St-PABT | Weekday | 7:30 AM to 8:30 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 6,539 | 71% | 9,200 | 56% | 11,600 | 40% | 16,200 |
+| SAS Phase 1 | 72 St | Lexington Av/63 St | Weekday | 7:45 AM to 8:45 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 7,094 | 65% | 10,840 | 56% | 12,600 | 44% | 16,308 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 5 Av | Grand Central-42 St | Saturday | 10:15 PM to 11:15 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 5,436 | 124% | 4,400 | 56% | 9,680 | 43% | 12,760 |
+| Flushing local | Junction Blvd | 90 St-Elmhurst Av | Weekday | 6:45 AM to 7:45 AM | 12 ![7](/src/mta_od_data/bullets/7.svg) | 12.0 | 8,141 | 59% | 13,860 | 56% | 14,520 | 43% | 19,140 |
+| Jerome Av local | 161 St-Yankee Stadium | 149 St-Hostos | Saturday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 4,920 | 123% | 4,000 | 56% | 8,800 | 42% | 11,600 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | York St | East Broadway | Saturday | 2:00 PM to 3:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,053 | 147% | 2,750 | 56% | 7,250 | 41% | 9,825 |
+| 8 Av express | 125 St | 59 St-Columbus Circle | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) 7 ![D](/src/mta_od_data/bullets/D.svg) | 15.0 | 11,962 | 70% | 17,200 | 56% | 21,400 | 41% | 28,884 |
+| Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | Weekday | 8:30 AM to 9:30 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 8 ![N](/src/mta_od_data/bullets/N.svg) | 17.0 | 13,296 | 66% | 20,120 | 56% | 23,800 | 43% | 30,804 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 7 Av | 47-50 Sts-Rockefeller Ctr | Saturday | 3:15 PM to 4:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,908 | 109% | 3,600 | 56% | 7,000 | 43% | 9,060 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Brooklyn Bridge-City Hall | Fulton St | Weekday | 5:45 PM to 6:45 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 8 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 11,027 | 63% | 17,600 | 56% | 19,800 | 42% | 26,100 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 40 St-Lowery St | 46 St-Bliss St | Saturday | 10:30 PM to 11:30 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 5,381 | 122% | 4,400 | 56% | 9,680 | 42% | 12,760 |
+| Canarsie | Graham Av | Lorimer St | Weekday | 7:15 AM to 8:15 AM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 10,959 | 56% | 19,720 | 56% | 19,720 | 41% | 26,724 |
+| Crosstown | Metropolitan Av | Broadway | Weekday | 5:30 PM to 6:30 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 2,817 | 70% | 4,025 | 55% | 5,075 | 40% | 7,088 |
+| Broadway-7 Av local | 50 St | 59 St-Columbus Circle | Weekday | 5:00 PM to 6:00 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 9,074 | 55% | 16,500 | 55% | 16,500 | 42% | 21,750 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 96 St | 103 St | Weekday | 3:15 PM to 4:15 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 6,652 | 121% | 5,500 | 55% | 12,100 | 42% | 15,950 |
+| Brighton: DeKalb Av to Prospect Park | 7 Av | Atlantic Av | Weekday | 8:15 AM to 9:15 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 16.0 | 12,532 | 68% | 18,480 | 55% | 22,800 | 41% | 30,696 |
+| Fulton St express | Hoyt-Schermerhorn Sts | Nostrand Av | Weekday | 4:00 PM to 5:00 PM | 10 ![A](/src/mta_od_data/bullets/A.svg) | 10.0 | 7,959 | 64% | 12,500 | 55% | 14,500 | 39% | 20,250 |
+| Fulton St express | Nostrand Av | Hoyt-Schermerhorn Sts | Weekday | 7:00 AM to 8:00 AM | 12 ![A](/src/mta_od_data/bullets/A.svg) | 12.0 | 9,517 | 59% | 16,200 | 55% | 17,400 | 39% | 24,300 |
+| Lexington Av express | 125 St | 86 St | Weekday | 7:00 AM to 8:00 AM | 13 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 24.0 | 14,404 | 57% | 25,200 | 55% | 26,400 | 41% | 34,800 |
+| 53 St | 5 Av/53 St | Lexington Av/53 St | Sunday | 4:45 PM to 5:45 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 3,935 | 143% | 2,750 | 54% | 7,250 | 40% | 9,825 |
+| Lexington Av express | Brooklyn Bridge-City Hall | 14 St-Union Sq | Weekday | 6:45 AM to 7:45 AM | 8 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 8,341 | 64% | 13,000 | 54% | 15,400 | 41% | 20,300 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 40 St-Lowery St | 33 St-Rawson St | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,587 | 119% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| Broadway-7 Av express | Chambers St | 14 St | Weekday | 4:15 PM to 5:15 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 9,530 | 63% | 15,200 | 54% | 17,600 | 41% | 23,200 |
+| Broadway-7 Av express | Times Sq-42 St | 34 St-Penn Station | Weekday | 8:15 AM to 9:15 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 13,657 | 57% | 23,900 | 54% | 25,300 | 41% | 33,350 |
+| Broadway express | 34 St-Herald Sq | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 6,034 | 65% | 9,280 | 54% | 11,200 | 42% | 14,496 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,556 | 118% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| Crosstown | Clinton-Washington Avs | Fulton St | Weekday | 8:00 AM to 9:00 AM | 9 ![G](/src/mta_od_data/bullets/G.svg) | 9.0 | 3,496 | 64% | 5,425 | 54% | 6,525 | 38% | 9,112 |
+| Jerome Av local | 161 St-Yankee Stadium | 167 St | Weekday | 3:00 PM to 4:00 PM | 7 ![4](/src/mta_od_data/bullets/4.svg) | 7.0 | 4,122 | 118% | 3,500 | 54% | 7,700 | 41% | 10,150 |
+| Canarsie | Graham Av | Grand St | Weekday | 4:45 PM to 5:45 PM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 8,693 | 55% | 15,920 | 54% | 16,240 | 40% | 22,008 |
+| 4 Av express | 59 St | 36 St | Weekday | 8:15 AM to 9:15 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 5,234 | 65% | 8,000 | 53% | 9,800 | 41% | 12,684 |
+| 53 St | 7 Av | 5 Av/53 St | Sunday | 5:00 PM to 6:00 PM | 4 ![E](/src/mta_od_data/bullets/E.svg) | 4.0 | 3,098 | 141% | 2,200 | 53% | 5,800 | 39% | 7,860 |
+| Crosstown | Flushing Av | Myrtle-Willoughby Avs | Weekday | 5:30 PM to 6:30 PM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 3,095 | 67% | 4,600 | 53% | 5,800 | 38% | 8,100 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 33 St-Rawson St | Queensboro Plaza | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,519 | 117% | 3,850 | 53% | 8,470 | 40% | 11,165 |
+| Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 46 St-Bliss St | 40 St-Lowery St | Weekday | 5:00 AM to 6:00 AM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 5,147 | 117% | 4,400 | 53% | 9,680 | 40% | 12,760 |
+| Crosstown | Broadway | Flushing Av | Weekday | 5:30 PM to 6:30 PM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 3,078 | 67% | 4,600 | 53% | 5,800 | 38% | 8,100 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | Lexington Av/63 St | 57 St-7 Av | Weekday | 7:30 AM to 8:30 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 5,944 | 64% | 9,280 | 53% | 11,200 | 41% | 14,496 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 61 St-Woodside | 52 St | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,493 | 117% | 3,850 | 53% | 8,470 | 40% | 11,165 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 52 St | 46 St-Bliss St | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,493 | 117% | 3,850 | 53% | 8,470 | 40% | 11,165 |
+| Fulton St express | Nostrand Av | Utica Av | Weekday | 4:00 PM to 5:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 6,912 | 64% | 10,850 | 53% | 13,050 | 38% | 18,225 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Fulton St | Brooklyn Bridge-City Hall | Weekday | 6:45 AM to 7:45 AM | 9 ![4](/src/mta_od_data/bullets/4.svg) 5 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 8,151 | 61% | 13,300 | 53% | 15,400 | 40% | 20,300 |
+| Lexington Av local | 59 St | 68 St-Hunter College | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 5,234 | 59% | 8,800 | 53% | 9,900 | 40% | 13,050 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Court Sq | Queensboro Plaza | Saturday | 10:30 PM to 11:30 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,475 | 116% | 3,850 | 53% | 8,470 | 40% | 11,165 |
+| Lexington Av express | 59 St | Grand Central-42 St | Saturday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 8,092 | 116% | 7,000 | 53% | 15,400 | 40% | 20,300 |
+| 8 Av local | 81 St | 72 St | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,446 | 138% | 2,489 | 53% | 6,563 | 38% | 9,052 |
+| Broadway express | 34 St-Herald Sq | 14 St-Union Sq | Weekday | 5:00 PM to 6:00 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,226 | 61% | 21,680 | 52% | 25,200 | 41% | 32,616 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 103 St | 110 St | Weekday | 3:15 PM to 4:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 5,767 | 115% | 5,000 | 52% | 11,000 | 40% | 14,500 |
+| Broadway express | 14 St-Union Sq | Canal St | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,165 | 61% | 21,680 | 52% | 25,200 | 40% | 32,616 |
+| Lexington Av express | 86 St | 59 St | Weekday | 7:00 AM to 8:00 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 23.0 | 13,217 | 55% | 23,900 | 52% | 25,300 | 40% | 33,350 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 46 St-Bliss St | 52 St | Saturday | 10:30 PM to 11:30 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 5,053 | 115% | 4,400 | 52% | 9,680 | 40% | 12,760 |
+| 6 Av express | 47-50 Sts-Rockefeller Ctr | 42 St-Bryant Pk | Saturday | 3:30 PM to 4:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,650 | 101% | 3,600 | 52% | 7,000 | 40% | 9,060 |
+| Lexington Av express | 86 St | 125 St | Weekday | 4:15 PM to 5:15 PM | 11 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 12,021 | 56% | 21,300 | 52% | 23,100 | 39% | 30,450 |
+| Broadway-7 Av local | 59 St-Columbus Circle | 66 St-Lincoln Center | Weekday | 6:45 AM to 7:45 AM | 7 ![1](/src/mta_od_data/bullets/1.svg) | 7.0 | 4,001 | 62% | 6,500 | 52% | 7,700 | 39% | 10,150 |
+| 8 Av local | 59 St-Columbus Circle | 50 St | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,405 | 137% | 2,489 | 52% | 6,563 | 38% | 9,052 |
+| Canarsie | Grand St | Montrose Av | Weekday | 4:30 PM to 5:30 PM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 8,392 | 53% | 15,920 | 52% | 16,240 | 38% | 22,008 |
+| 8 Av local | 59 St-Columbus Circle | 72 St | Saturday | 3:00 PM to 4:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,382 | 136% | 2,489 | 52% | 6,563 | 37% | 9,052 |
+| Jerome Av local | 149 St-Hostos | 138 St-Grand Concourse | Saturday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 4,533 | 113% | 4,000 | 52% | 8,800 | 39% | 11,600 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 52 St | 61 St-Woodside | Saturday | 10:30 PM to 11:30 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 4,975 | 113% | 4,400 | 51% | 9,680 | 39% | 12,760 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Hoyt-Schermerhorn Sts | Jay St-MetroTech | Weekday | 8:45 AM to 9:45 AM | 10 ![A](/src/mta_od_data/bullets/A.svg) 6 ![C](/src/mta_od_data/bullets/C.svg) | 16.0 | 11,493 | 61% | 18,746 | 51% | 22,376 | 37% | 31,113 |
+| 8 Av express | 42 St-PABT | 34 St-Penn Station | Weekday | 7:30 AM to 8:30 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,953 | 65% | 9,200 | 51% | 11,600 | 37% | 16,200 |
+| Canarsie | Grand St | Graham Av | Weekday | 7:15 AM to 8:15 AM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 9,515 | 51% | 18,560 | 51% | 18,560 | 38% | 25,152 |
+| 4 Av express | 36 St | Atlantic Av | Weekday | 8:30 AM to 9:30 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 14.0 | 10,015 | 63% | 16,000 | 51% | 19,600 | 39% | 25,368 |
+| Lexington Av local | 51 St | Grand Central-42 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 10,676 | 51% | 20,900 | 51% | 20,900 | 39% | 27,550 |
+| Crosstown | Classon Av | Clinton-Washington Avs | Weekday | 8:00 AM to 9:00 AM | 9 ![G](/src/mta_od_data/bullets/G.svg) | 9.0 | 3,328 | 61% | 5,425 | 51% | 6,525 | 37% | 9,112 |
+| SAS Phase 1 | Lexington Av/63 St | 72 St | Weekday | 6:45 AM to 7:45 AM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 4,993 | 62% | 8,000 | 51% | 9,800 | 39% | 12,684 |
+| Broadway-7 Av local | 50 St | Times Sq-42 St | Weekday | 3:30 PM to 4:30 PM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 7,256 | 52% | 13,900 | 51% | 14,300 | 38% | 18,850 |
+| Concourse local | 155 St | 145 St | Saturday | 3:00 PM to 4:00 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,541 | 98% | 3,600 | 51% | 7,000 | 39% | 9,060 |
+| Brighton: DeKalb Av to Prospect Park | Atlantic Av | DeKalb Av | Weekday | 8:15 AM to 9:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 8 ![B](/src/mta_od_data/bullets/B.svg) | 17.0 | 12,238 | 61% | 20,040 | 51% | 24,200 | 38% | 32,508 |
+| Flushing express | Junction Blvd | Mets-Willets Point | Weekday | 5:15 PM to 6:15 PM | 12 ![7X](/src/mta_od_data/bullets/7X.svg) | 12.0 | 7,334 | 53% | 13,860 | 51% | 14,520 | 38% | 19,140 |
+| Broadway express | Times Sq-42 St | 57 St-7 Av | Weekday | 5:00 PM to 6:00 PM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 10.0 | 7,070 | 59% | 11,960 | 51% | 14,000 | 39% | 18,120 |
+| Broadway express | Times Sq-42 St | 34 St-Herald Sq | Weekday | 5:00 PM to 6:00 PM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 6,361 | 59% | 10,840 | 50% | 12,600 | 39% | 16,308 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | Delancey St-Essex St | East Broadway | Saturday | 5:30 PM to 6:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,654 | 133% | 2,750 | 50% | 7,250 | 37% | 9,825 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Hunters Point Av | Saturday | 10:00 PM to 11:00 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,258 | 111% | 3,850 | 50% | 8,470 | 38% | 11,165 |
+| Flushing local | 74 St-Broadway | 69 St | Weekday | 4:45 AM to 5:45 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,643 | 110% | 3,300 | 50% | 7,260 | 38% | 9,570 |
+| Flushing local | 69 St | 61 St-Woodside | Weekday | 4:45 AM to 5:45 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,643 | 110% | 3,300 | 50% | 7,260 | 38% | 9,570 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 103 St | 96 St | Weekday | 7:15 AM to 8:15 AM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 8,277 | 50% | 16,500 | 50% | 16,500 | 38% | 21,750 |
+| Concourse local | 161 St-Yankee Stadium | 155 St | Saturday | 3:00 PM to 4:00 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,510 | 98% | 3,600 | 50% | 7,000 | 39% | 9,060 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 6,318 | 61% | 10,400 | 50% | 12,600 | 39% | 16,308 |
+| Fulton St express | Utica Av | Nostrand Av | Weekday | 6:15 AM to 7:15 AM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 6,541 | 132% | 4,950 | 50% | 13,050 | 36% | 18,225 |
+| Crosstown | Myrtle-Willoughby Avs | Bedford-Nostrand Avs | Weekday | 5:30 PM to 6:30 PM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 2,907 | 63% | 4,600 | 50% | 5,800 | 36% | 8,100 |
+| Broadway-7 Av express | 14 St | Chambers St | Weekday | 8:15 AM to 9:15 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 22.0 | 12,121 | 54% | 22,600 | 50% | 24,200 | 38% | 31,900 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | Jay St-MetroTech | York St | Saturday | 1:15 PM to 2:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,622 | 132% | 2,750 | 50% | 7,250 | 37% | 9,825 |
+| Canarsie | Montrose Av | Grand St | Weekday | 7:00 AM to 8:00 AM | 15 ![L](/src/mta_od_data/bullets/L.svg) | 15.0 | 8,689 | 50% | 17,400 | 50% | 17,400 | 37% | 23,580 |
+| 8 Av express | 145 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,777 | 63% | 9,200 | 50% | 11,600 | 36% | 16,200 |
+| Broadway express | Canal St | 14 St-Union Sq | Weekday | 8:30 AM to 9:30 AM | 9 ![N](/src/mta_od_data/bullets/N.svg) 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 17.0 | 11,827 | 59% | 20,120 | 50% | 23,800 | 38% | 30,804 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Hunters Point Av | Court Sq | Saturday | 10:15 PM to 11:15 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 4,798 | 109% | 4,400 | 50% | 9,680 | 38% | 12,760 |
+| Brighton: DeKalb Av to Prospect Park | Prospect Park | 7 Av | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 12,690 | 59% | 21,690 | 49% | 25,650 | 37% | 34,533 |
+| Canarsie | Montrose Av | Morgan Av | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 7,456 | 52% | 14,440 | 49% | 15,080 | 36% | 20,436 |
+| Crosstown | Fulton St | Hoyt-Schermerhorn Sts | Weekday | 8:00 AM to 9:00 AM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 2,866 | 62% | 4,600 | 49% | 5,800 | 35% | 8,100 |
+| Flushing local | 103 St-Corona Plaza | Junction Blvd | Saturday | 7:00 PM to 8:00 PM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 7,767 | 109% | 7,150 | 49% | 15,730 | 37% | 20,735 |
+| Lexington Av local | 68 St-Hunter College | 59 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6](/src/mta_od_data/bullets/6.svg) 9 ![6X](/src/mta_od_data/bullets/6X.svg) | 19.0 | 10,303 | 49% | 20,900 | 49% | 20,900 | 37% | 27,550 |
+| Lexington Av local | 77 St | 68 St-Hunter College | Weekday | 8:15 AM to 9:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 10,291 | 49% | 20,900 | 49% | 20,900 | 37% | 27,550 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Times Sq-42 St | 5 Av | Saturday | 10:15 PM to 11:15 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 4,764 | 108% | 4,400 | 49% | 9,680 | 37% | 12,760 |
+| 8 Av express | 34 St-Penn Station | 14 St | Weekday | 7:30 AM to 8:30 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,702 | 62% | 9,200 | 49% | 11,600 | 35% | 16,200 |
+| 53 St | 5 Av/53 St | 7 Av | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) | 13.0 | 9,227 | 51% | 18,050 | 49% | 18,850 | 36% | 25,545 |
+| Culver local | Bergen St | Jay St-MetroTech | Weekday | 8:15 AM to 9:15 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 7,804 | 54% | 14,350 | 49% | 15,950 | 36% | 21,615 |
+| 53 St | Lexington Av/53 St | 5 Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 8 ![M](/src/mta_od_data/bullets/M.svg) | 21.0 | 13,697 | 54% | 25,410 | 49% | 28,130 | 36% | 38,121 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 125 St | 138 St-Grand Concourse | Weekday | 4:15 PM to 5:15 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 10,710 | 54% | 20,000 | 49% | 22,000 | 37% | 29,000 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Queensboro Plaza | Court Sq | Weekday | 5:00 AM to 6:00 AM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,121 | 107% | 3,850 | 49% | 8,470 | 37% | 11,165 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 15 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
+| 8 Av local | 42 St-PABT | 50 St | Saturday | 3:30 PM to 4:30 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 6,713 | 128% | 5,239 | 49% | 13,813 | 36% | 18,877 |
+| Lexington Av local | 59 St | 51 St | Weekday | 8:15 AM to 9:15 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) 9 ![6X](/src/mta_od_data/bullets/6X.svg) | 18.0 | 9,572 | 48% | 19,800 | 48% | 19,800 | 37% | 26,100 |
+| Canarsie | Morgan Av | Montrose Av | Weekday | 7:00 AM to 8:00 AM | 15 ![L](/src/mta_od_data/bullets/L.svg) | 15.0 | 8,410 | 48% | 17,400 | 48% | 17,400 | 36% | 23,580 |
+| 6 Av express | 34 St-Herald Sq | W 4 St-Wash Sq | Weekday | 5:15 PM to 6:15 PM | 9 ![B](/src/mta_od_data/bullets/B.svg) 7 ![D](/src/mta_od_data/bullets/D.svg) | 16.0 | 11,025 | 58% | 18,850 | 48% | 22,850 | 36% | 30,909 |
+| Flushing local | 111 St | 103 St-Corona Plaza | Saturday | 7:00 PM to 8:00 PM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 7,587 | 106% | 7,150 | 48% | 15,730 | 37% | 20,735 |
+| Fulton St: Jay St-MetroTech to Hoyt-Schermerhorn Sts | Jay St-MetroTech | Hoyt-Schermerhorn Sts | Weekday | 4:00 PM to 5:00 PM | 10 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 15.0 | 10,126 | 57% | 17,705 | 48% | 21,063 | 35% | 29,302 |
+| Brighton express | Church Av | Prospect Park | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) | 9.0 | 6,251 | 58% | 10,850 | 48% | 13,050 | 34% | 18,225 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 59 St-Columbus Circle | 7 Av | Saturday | 3:15 PM to 4:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,352 | 93% | 3,600 | 48% | 7,000 | 37% | 9,060 |
+| Flushing local | 103 St-Corona Plaza | 111 St | Sunday | 12:30 PM to 1:30 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 4,625 | 105% | 4,400 | 48% | 9,680 | 36% | 12,760 |
+| Crosstown | Bedford-Nostrand Avs | Classon Av | Weekday | 8:00 AM to 9:00 AM | 8 ![G](/src/mta_od_data/bullets/G.svg) | 8.0 | 2,770 | 60% | 4,600 | 48% | 5,800 | 34% | 8,100 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 110 St | 116 St-Columbia | Weekday | 3:15 PM to 4:15 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 5,778 | 105% | 5,500 | 48% | 12,100 | 36% | 15,950 |
+| Broadway-7 Av local | 72 St | 79 St | Weekday | 4:15 PM to 5:15 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 5,764 | 51% | 11,300 | 48% | 12,100 | 36% | 15,950 |
+| Broadway-7 Av express | 96 St | 72 St | Weekday | 8:00 AM to 9:00 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 22.0 | 11,521 | 51% | 22,600 | 48% | 24,200 | 36% | 31,900 |
+| Flushing local | 61 St-Woodside | 69 St | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,027 | 105% | 3,850 | 48% | 8,470 | 36% | 11,165 |
+| Broadway-7 Av local | 66 St-Lincoln Center | 72 St | Weekday | 4:15 PM to 5:15 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 6,266 | 50% | 12,600 | 47% | 13,200 | 36% | 17,400 |
+| 8 Av: Chambers St to Jay St-MetroTech | Jay St-MetroTech | High St | Weekday | 8:15 AM to 9:15 AM | 15 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 22.0 | 14,665 | 51% | 29,037 | 47% | 30,938 | 34% | 43,048 |
+| Broadway local | 28 St | 34 St-Herald Sq | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,739 | 106% | 6,350 | 47% | 14,250 | 36% | 18,885 |
+| Broadway-7 Av local | 59 St-Columbus Circle | 50 St | Weekday | 3:30 PM to 4:30 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 6,223 | 49% | 12,600 | 47% | 13,200 | 36% | 17,400 |
+| Pelham express | Hunts Point Av | 3 Av-138 St | Weekday | 8:30 AM to 9:30 AM | 7 ![6X](/src/mta_od_data/bullets/6X.svg) | 7.0 | 3,623 | 56% | 6,500 | 47% | 7,700 | 36% | 10,150 |
+| 4 Av: DeKalb Av to Atlantic Av | Atlantic Av | DeKalb Av | Weekday | 8:15 AM to 9:15 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,819 | 55% | 12,500 | 47% | 14,500 | 35% | 19,650 |
+| Flushing local | 69 St | 74 St-Broadway | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 3,980 | 103% | 3,850 | 47% | 8,470 | 36% | 11,165 |
+| Canarsie | Morgan Av | Jefferson St | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 7,065 | 49% | 14,440 | 47% | 15,080 | 35% | 20,436 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | Weekday | 5:30 PM to 6:30 PM | 13 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 18.0 | 11,898 | 51% | 23,255 | 47% | 25,413 | 34% | 35,377 |
+| Broadway express | 57 St-7 Av | Times Sq-42 St | Weekday | 8:00 AM to 9:00 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 10.0 | 6,549 | 55% | 11,960 | 47% | 14,000 | 36% | 18,120 |
+| Broadway-7 Av local | 66 St-Lincoln Center | 59 St-Columbus Circle | Weekday | 3:00 PM to 4:00 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 6,165 | 103% | 6,000 | 47% | 13,200 | 35% | 17,400 |
+| 6 Av express | W 4 St-Wash Sq | 34 St-Herald Sq | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 18.0 | 11,971 | 55% | 21,690 | 47% | 25,650 | 35% | 34,533 |
+| Brighton: DeKalb Av to Prospect Park | DeKalb Av | Atlantic Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 7 ![B](/src/mta_od_data/bullets/B.svg) | 15.0 | 9,963 | 57% | 17,330 | 47% | 21,350 | 35% | 28,671 |
+| Lexington Av local | 51 St | 59 St | Weekday | 6:45 AM to 7:45 AM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 5,132 | 51% | 10,000 | 47% | 11,000 | 35% | 14,500 |
+| Brighton: DeKalb Av to Prospect Park | Atlantic Av | 7 Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 7 ![B](/src/mta_od_data/bullets/B.svg) | 15.0 | 9,956 | 57% | 17,330 | 47% | 21,350 | 35% | 28,671 |
+| Flushing local | Mets-Willets Point | 111 St | Saturday | 7:00 PM to 8:00 PM | 13 ![7](/src/mta_od_data/bullets/7.svg) | 13.0 | 7,334 | 103% | 7,150 | 47% | 15,730 | 35% | 20,735 |
+| Flushing local | 111 St | Mets-Willets Point | Sunday | 12:45 PM to 1:45 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 4,510 | 102% | 4,400 | 47% | 9,680 | 35% | 12,760 |
+| 8 Av express | Canal St | W 4 St-Wash Sq | Weekday | 5:15 PM to 6:15 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,387 | 59% | 9,200 | 46% | 11,600 | 33% | 16,200 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Grand Central-42 St | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,369 | 102% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| Pelham: 3 Av-138 St to 125 St | 3 Av-138 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 9,696 | 46% | 20,900 | 46% | 20,900 | 35% | 27,550 |
+| Fulton St express | Utica Av | Broadway Junction | Weekday | 4:00 PM to 5:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 6,050 | 56% | 10,850 | 46% | 13,050 | 33% | 18,225 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 110 St | 103 St | Weekday | 7:15 AM to 8:15 AM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 7,133 | 47% | 15,200 | 46% | 15,400 | 35% | 20,300 |
+| Broadway express | 14 St-Union Sq | 34 St-Herald Sq | Weekday | 8:30 AM to 9:30 AM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 11,664 | 54% | 21,680 | 46% | 25,200 | 36% | 32,616 |
+| Canarsie | Jefferson St | Morgan Av | Weekday | 6:45 AM to 7:45 AM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 6,977 | 48% | 14,440 | 46% | 15,080 | 34% | 20,436 |
+| Jerome Av local | 167 St | 170 St | Weekday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 4,059 | 101% | 4,000 | 46% | 8,800 | 35% | 11,600 |
+| Broadway local | 23 St | 28 St | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,561 | 103% | 6,350 | 46% | 14,250 | 35% | 18,885 |
+| Lexington Av local | 68 St-Hunter College | 77 St | Weekday | 6:30 AM to 7:30 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 4,039 | 53% | 7,600 | 46% | 8,800 | 35% | 11,600 |
+| 8 Av express | 145 St | 125 St | Saturday | 3:15 PM to 4:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,208 | 89% | 3,600 | 46% | 7,000 | 35% | 9,060 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Court Sq | Hunters Point Av | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,322 | 101% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| 8 Av express | 125 St | 145 St | Weekday | 5:30 PM to 6:30 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,965 | 55% | 10,850 | 46% | 13,050 | 33% | 18,225 |
+| Jerome Av local | 167 St | 161 St-Yankee Stadium | Weekday | 7:00 AM to 8:00 AM | 13 ![4](/src/mta_od_data/bullets/4.svg) | 13.0 | 6,535 | 47% | 13,900 | 46% | 14,300 | 35% | 18,850 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Hunters Point Av | Vernon Blvd-Jackson Av | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,313 | 100% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | East Broadway | York St | Saturday | 4:15 PM to 5:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,306 | 120% | 2,750 | 46% | 7,250 | 34% | 9,825 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Jay St-MetroTech | Weekday | 5:30 PM to 6:30 PM | 13 ![A](/src/mta_od_data/bullets/A.svg) 6 ![C](/src/mta_od_data/bullets/C.svg) | 19.0 | 12,136 | 50% | 24,296 | 45% | 26,726 | 33% | 37,188 |
+| Broadway local | 34 St-Herald Sq | Times Sq-42 St | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,452 | 102% | 6,350 | 45% | 14,250 | 34% | 18,885 |
+| Fulton St express | Broadway Junction | Utica Av | Weekday | 6:15 AM to 7:15 AM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,894 | 119% | 4,950 | 45% | 13,050 | 32% | 18,225 |
+| Lexington Av local | Grand Central-42 St | 51 St | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 4,464 | 51% | 8,800 | 45% | 9,900 | 34% | 13,050 |
+| 4 Av express | Atlantic Av | 36 St | Weekday | 5:30 PM to 6:30 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 10,713 | 53% | 20,120 | 45% | 23,800 | 35% | 30,804 |
+| Broadway-7 Av express | 72 St | 96 St | Weekday | 4:45 PM to 5:45 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 9 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 8,889 | 51% | 17,600 | 45% | 19,800 | 34% | 26,100 |
+| West End: 36 St to Coney Island-Stillwell Av | 9 Av | 36 St | Weekday | 8:30 AM to 9:30 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 4,394 | 55% | 8,000 | 45% | 9,800 | 35% | 12,684 |
+| Brighton local | Parkside Av | Prospect Park | Weekday | 8:15 AM to 9:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 5,643 | 52% | 10,840 | 45% | 12,600 | 35% | 16,308 |
+| Broadway-7 Av local | 79 St | 86 St | Weekday | 4:15 PM to 5:15 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 5,907 | 47% | 12,600 | 45% | 13,200 | 34% | 17,400 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 7 Av | Saturday | 4:15 PM to 5:15 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,124 | 87% | 3,600 | 45% | 7,000 | 34% | 9,060 |
+| Brighton express | Prospect Park | Church Av | Weekday | 4:45 PM to 5:45 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 3,872 | 56% | 6,900 | 45% | 8,700 | 32% | 12,150 |
+| Fulton St local | Lafayette Av | Hoyt-Schermerhorn Sts | Weekday | 8:45 AM to 9:45 AM | 7 ![C](/src/mta_od_data/bullets/C.svg) | 7.0 | 4,073 | 56% | 7,287 | 44% | 9,188 | 32% | 12,673 |
+| Brighton: DeKalb Av to Prospect Park | 7 Av | Prospect Park | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 7 ![B](/src/mta_od_data/bullets/B.svg) | 15.0 | 9,457 | 55% | 17,330 | 44% | 21,350 | 33% | 28,671 |
+| 4 Av local | Union St | Atlantic Av | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,780 | 53% | 10,850 | 44% | 13,050 | 33% | 17,685 |
+| Canarsie | DeKalb Av | Jefferson St | Weekday | 6:45 AM to 7:45 AM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 7,147 | 45% | 15,920 | 44% | 16,240 | 32% | 22,008 |
+| Lexington Av local | 86 St | 77 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 9,191 | 44% | 20,900 | 44% | 20,900 | 33% | 27,550 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 138 St-Grand Concourse | 149 St-Hostos | Weekday | 3:15 PM to 4:15 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 3,383 | 97% | 3,500 | 44% | 7,700 | 33% | 10,150 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 138 St-Grand Concourse | 125 St | Weekday | 6:30 AM to 7:30 AM | 11 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 22.0 | 10,605 | 47% | 22,600 | 44% | 24,200 | 33% | 31,900 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 116 St-Columbia | 110 St | Weekday | 7:15 AM to 8:15 AM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 6,734 | 44% | 15,200 | 44% | 15,400 | 33% | 20,300 |
+| Lexington Av local | Grand Central-42 St | 33 St | Weekday | 8:30 AM to 9:30 AM | 10 ![6](/src/mta_od_data/bullets/6.svg) 9 ![6X](/src/mta_od_data/bullets/6X.svg) | 19.0 | 9,135 | 44% | 20,900 | 44% | 20,900 | 33% | 27,550 |
+| 8 Av express | 168 St | 145 St | Weekday | 7:15 AM to 8:15 AM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,675 | 52% | 10,850 | 43% | 13,050 | 31% | 18,225 |
+| 8 Av express | 42 St-PABT | 59 St-Columbus Circle | Weekday | 5:15 PM to 6:15 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,041 | 55% | 9,200 | 43% | 11,600 | 31% | 16,200 |
+| 8 Av: Chambers St to Jay St-MetroTech | Chambers St | Fulton St | Saturday | 11:00 PM to 12:00 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 3,149 | 115% | 2,750 | 43% | 7,250 | 31% | 10,125 |
+| Brighton local | Prospect Park | Parkside Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 4,854 | 52% | 9,280 | 43% | 11,200 | 33% | 14,496 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 125 St | 116 St-Columbia | Weekday | 7:15 AM to 8:15 AM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 7,141 | 43% | 16,500 | 43% | 16,500 | 33% | 21,750 |
+| Pelham local | Brook Av | 3 Av-138 St | Weekday | 7:00 AM to 8:00 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,804 | 50% | 7,600 | 43% | 8,800 | 33% | 11,600 |
+| Lenox Av: 149 St-Hostos to 135 St | 135 St | 149 St-Hostos | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 3,800 | 50% | 7,600 | 43% | 8,800 | 33% | 11,600 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 116 St-Columbia | 125 St | Weekday | 3:15 PM to 4:15 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 5,222 | 95% | 5,500 | 43% | 12,100 | 33% | 15,950 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 149 St-Hostos | 138 St-Grand Concourse | Weekday | 6:45 AM to 7:45 AM | 12 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 5,694 | 45% | 12,600 | 43% | 13,200 | 33% | 17,400 |
+| 6 Av express | Broadway-Lafayette St | W 4 St-Wash Sq | Weekday | 8:30 AM to 9:30 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 16.0 | 9,824 | 53% | 18,480 | 43% | 22,800 | 32% | 30,696 |
+| 6 Av: Broadway-Lafayette St to Delancey St-Essex St | Broadway-Lafayette St | Delancey St-Essex St | Weekday | 5:15 PM to 6:15 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 3,497 | 54% | 6,440 | 43% | 8,120 | 32% | 11,004 |
+| Broadway-7 Av local | 86 St | 96 St | Weekday | 3:00 PM to 4:00 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 4,736 | 95% | 5,000 | 43% | 11,000 | 33% | 14,500 |
+| 8 Av express | 34 St-Penn Station | 42 St-PABT | Weekday | 5:15 PM to 6:15 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,612 | 52% | 10,850 | 43% | 13,050 | 31% | 18,225 |
+| Lexington Av local | Astor Pl | 14 St-Union Sq | Saturday | 3:30 PM to 4:30 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 4,727 | 95% | 5,000 | 43% | 11,000 | 33% | 14,500 |
+| Canarsie | Jefferson St | DeKalb Av | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 6,475 | 45% | 14,440 | 43% | 15,080 | 32% | 20,436 |
+| Broadway-7 Av: Chambers St to Wall St | Wall St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 8,021 | 49% | 16,500 | 43% | 18,700 | 33% | 24,650 |
+| 6 Av: Broadway-Lafayette St to Delancey St-Essex St | Delancey St-Essex St | Broadway-Lafayette St | Weekday | 8:15 AM to 9:15 AM | 9 ![M](/src/mta_od_data/bullets/M.svg) | 9.0 | 4,476 | 52% | 8,680 | 43% | 10,440 | 32% | 14,148 |
+| Astoria | 39 Av-Dutch Kills | Queensboro Plaza | Weekday | 8:00 AM to 9:00 AM | 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 15.0 | 8,993 | 43% | 21,000 | 43% | 21,000 | 33% | 27,180 |
+| Fulton St local | Clinton-Washington Avs | Lafayette Av | Weekday | 8:30 AM to 9:30 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 3,371 | 54% | 6,246 | 43% | 7,876 | 31% | 10,863 |
+| Brighton express | Newkirk Plaza | Church Av | Weekday | 8:15 AM to 9:15 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) | 8.0 | 4,963 | 54% | 9,200 | 43% | 11,600 | 31% | 16,200 |
+| 6 Av express | 34 St-Herald Sq | 42 St-Bryant Pk | Weekday | 8:00 AM to 9:00 AM | 10 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 19.0 | 11,574 | 50% | 23,340 | 43% | 27,100 | 32% | 36,558 |
+| 4 Av express | 36 St | 59 St | Weekday | 5:30 PM to 6:30 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 4,782 | 52% | 9,280 | 43% | 11,200 | 33% | 14,496 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | York St | Jay St-MetroTech | Saturday | 4:15 PM to 5:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,080 | 112% | 2,750 | 42% | 7,250 | 31% | 9,825 |
+| 8 Av express | Chambers St | Canal St | Weekday | 5:00 PM to 6:00 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 4,919 | 53% | 9,200 | 42% | 11,600 | 30% | 16,200 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 149 St-Hostos | 3 Av-149 St | Weekday | 3:30 PM to 4:30 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 8 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 7,461 | 49% | 15,200 | 42% | 17,600 | 32% | 23,200 |
+| Jerome Av local | 170 St | Mt Eden Av | Weekday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 3,729 | 93% | 4,000 | 42% | 8,800 | 32% | 11,600 |
+| Eastern Pkwy: Wall St to Borough Hall | Clark St | Wall St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,920 | 48% | 16,500 | 42% | 18,700 | 32% | 24,650 |
+| Broadway local | 14 St-Union Sq | 23 St | Saturday | 3:15 PM to 4:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,021 | 95% | 6,350 | 42% | 14,250 | 32% | 18,885 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 145 St | 137 St-City College | Weekday | 8:30 AM to 9:30 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 4,157 | 47% | 8,800 | 42% | 9,900 | 32% | 13,050 |
+| 8 Av express | 59 St-Columbus Circle | 125 St | Weekday | 5:15 PM to 6:15 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 10,181 | 51% | 20,130 | 42% | 24,250 | 31% | 32,721 |
+| 4 Av local | Prospect Av | 4 Av-9 St | Weekday | 7:30 AM to 8:30 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,470 | 50% | 10,850 | 42% | 13,050 | 31% | 17,685 |
+| Broadway-7 Av: Chambers St to Wall St | Park Pl | Chambers St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,829 | 47% | 16,500 | 42% | 18,700 | 32% | 24,650 |
+| Lexington Av local | 23 St-Baruch College | 14 St-Union Sq | Weekday | 5:15 PM to 6:15 PM | 17 ![6](/src/mta_od_data/bullets/6.svg) | 17.0 | 7,827 | 42% | 18,700 | 42% | 18,700 | 32% | 24,650 |
+| 8 Av local | 34 St-Penn Station | 42 St-PABT | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 5,771 | 110% | 5,239 | 42% | 13,813 | 31% | 18,877 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | DeKalb Av | Jay St-MetroTech | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,446 | 50% | 10,850 | 42% | 13,050 | 31% | 17,685 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Wall St | Fulton St | Weekday | 6:30 AM to 7:30 AM | 6 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 5,498 | 51% | 10,800 | 42% | 13,200 | 32% | 17,400 |
+| 53 St | 50 St | 7 Av | Saturday | 4:00 PM to 5:00 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 3,017 | 110% | 2,750 | 42% | 7,250 | 31% | 9,825 |
+| 8 Av express | 14 St | 34 St-Penn Station | Weekday | 5:00 PM to 6:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,427 | 50% | 10,850 | 42% | 13,050 | 30% | 18,225 |
+| Lenox Av: 149 St-Hostos to 135 St | 149 St-Hostos | 135 St | Weekday | 7:30 AM to 8:30 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) | 12.0 | 5,489 | 44% | 12,600 | 42% | 13,200 | 32% | 17,400 |
+| 8 Av express | Canal St | Chambers St | Saturday | 10:45 PM to 11:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 3,014 | 110% | 2,750 | 42% | 7,250 | 30% | 10,125 |
+| Broadway local | 34 St-Herald Sq | 28 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,921 | 93% | 6,350 | 42% | 14,250 | 31% | 18,885 |
+| 6 Av express | 42 St-Bryant Pk | 47-50 Sts-Rockefeller Ctr | Sunday | 4:30 PM to 5:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 2,906 | 81% | 3,600 | 42% | 7,000 | 32% | 9,060 |
+| Fulton St local | Hoyt-Schermerhorn Sts | Lafayette Av | Saturday | 11:00 PM to 12:00 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 3,008 | 109% | 2,750 | 41% | 7,250 | 30% | 10,125 |
+| Pelham express | 3 Av-138 St | Hunts Point Av | Weekday | 4:30 PM to 5:30 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 3,648 | 48% | 7,600 | 41% | 8,800 | 31% | 11,600 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 125 St | 137 St-City College | Weekday | 4:30 PM to 5:30 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 5,466 | 43% | 12,600 | 41% | 13,200 | 31% | 17,400 |
+| 8 Av local | 72 St | 81 St | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 2,716 | 109% | 2,489 | 41% | 6,563 | 30% | 9,052 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Marcy Av | Delancey St-Essex St | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 18.0 | 8,630 | 50% | 17,360 | 41% | 20,880 | 30% | 28,296 |
+| Eastern Pkwy: Wall St to Borough Hall | Borough Hall | Clark St | Weekday | 8:00 AM to 9:00 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 7,263 | 47% | 15,300 | 41% | 17,600 | 31% | 23,200 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![R](/src/mta_od_data/bullets/R.svg) 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
+| Lexington Av local | 28 St | 23 St-Baruch College | Weekday | 5:15 PM to 6:15 PM | 16 ![6](/src/mta_od_data/bullets/6.svg) | 16.0 | 7,258 | 41% | 17,600 | 41% | 17,600 | 31% | 23,200 |
+| Canarsie | 6 Av | 14 St-Union Sq | Weekday | 5:00 PM to 6:00 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 8,126 | 41% | 19,720 | 41% | 19,720 | 30% | 26,724 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 137 St-City College | 125 St | Weekday | 7:00 AM to 8:00 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 5,878 | 42% | 13,900 | 41% | 14,300 | 31% | 18,850 |
+| Jamaica local | Hewes St | Marcy Av | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 3,813 | 52% | 7,360 | 41% | 9,280 | 30% | 12,576 |
+| Fulton St local | Lafayette Av | Clinton-Washington Avs | Saturday | 11:00 PM to 12:00 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,976 | 108% | 2,750 | 41% | 7,250 | 29% | 10,125 |
+| Eastern Pkwy: Franklin Av to President St | President St | Franklin Av | Weekday | 7:00 AM to 8:00 AM | 7 ![5](/src/mta_od_data/bullets/5.svg) 6 ![2](/src/mta_od_data/bullets/2.svg) | 13.0 | 5,862 | 49% | 11,900 | 41% | 14,300 | 31% | 18,850 |
+| Pelham express | Parkchester | Hunts Point Av | Weekday | 5:45 AM to 6:45 AM | 3 ![6X](/src/mta_od_data/bullets/6X.svg) | 3.0 | 1,352 | 90% | 1,500 | 41% | 3,300 | 31% | 4,350 |
+| Astoria | 36 Av | 39 Av-Dutch Kills | Weekday | 8:00 AM to 9:00 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 14.0 | 8,029 | 42% | 19,280 | 41% | 19,600 | 32% | 25,368 |
+| Broadway-7 Av local | 34 St-Penn Station | Times Sq-42 St | Saturday | 6:30 PM to 7:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 4,493 | 90% | 5,000 | 41% | 11,000 | 31% | 14,500 |
+| Broadway-7 Av: Chambers St to Wall St | Fulton St | Park Pl | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,621 | 46% | 16,500 | 41% | 18,700 | 31% | 24,650 |
+| 8 Av local | 50 St | 42 St-PABT | Saturday | 5:15 PM to 6:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 5,597 | 107% | 5,239 | 41% | 13,813 | 30% | 18,877 |
+| West End: 36 St to Coney Island-Stillwell Av | Fort Hamilton Pkwy | 9 Av | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,964 | 50% | 8,000 | 40% | 9,800 | 31% | 12,684 |
+| Jerome Av local | 170 St | 167 St | Weekday | 7:00 AM to 8:00 AM | 14 ![4](/src/mta_od_data/bullets/4.svg) | 14.0 | 6,229 | 41% | 15,200 | 40% | 15,400 | 31% | 20,300 |
+| 8 Av express | 14 St | W 4 St-Wash Sq | Saturday | 10:45 PM to 11:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,930 | 107% | 2,750 | 40% | 7,250 | 29% | 10,125 |
+| Queens Blvd express | Kew Gardens-Union Tpke | Forest Hills-71 Av | Weekday | 5:45 AM to 6:45 AM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 2,925 | 106% | 2,750 | 40% | 7,250 | 30% | 9,825 |
+| Jerome Av local | Mt Eden Av | 176 St | Weekday | 3:00 PM to 4:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 3,540 | 88% | 4,000 | 40% | 8,800 | 31% | 11,600 |
+| Brighton local | Church Av | Parkside Av | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 4,501 | 49% | 9,280 | 40% | 11,200 | 31% | 14,496 |
+| Lexington Av local | 33 St | 28 St | Saturday | 12:15 PM to 1:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 4,416 | 88% | 5,000 | 40% | 11,000 | 30% | 14,500 |
+| Broadway local | 28 St | 23 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,716 | 90% | 6,350 | 40% | 14,250 | 30% | 18,885 |
+| Eastern Pkwy express | Franklin Av | Atlantic Av | Weekday | 7:15 AM to 8:15 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 9,252 | 43% | 21,400 | 40% | 23,100 | 30% | 30,450 |
+| White Plains Rd local | 3 Av-149 St | Jackson Av | Weekday | 4:15 PM to 5:15 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 3,963 | 47% | 8,500 | 40% | 9,900 | 30% | 13,050 |
+| Pelham: 3 Av-138 St to 125 St | 125 St | 3 Av-138 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 16.0 | 7,032 | 40% | 17,600 | 40% | 17,600 | 30% | 23,200 |
+| 8 Av express | W 4 St-Wash Sq | 14 St | Weekday | 5:00 PM to 6:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,201 | 48% | 10,850 | 40% | 13,050 | 29% | 18,225 |
+| Broadway-7 Av local | 79 St | 72 St | Weekday | 9:00 AM to 10:00 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 5,698 | 41% | 13,900 | 40% | 14,300 | 30% | 18,850 |
+| Broadway local | 23 St | 14 St-Union Sq | Saturday | 4:15 PM to 5:15 PM | 6 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 11.0 | 6,219 | 88% | 7,070 | 40% | 15,650 | 30% | 20,697 |
+| Jamaica express | Myrtle Av | Marcy Av | Weekday | 8:45 AM to 9:45 AM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 3,677 | 50% | 7,360 | 40% | 9,280 | 29% | 12,576 |
+| Jamaica local | Myrtle Av | Flushing Av | Weekday | 7:00 AM to 8:00 AM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 2,751 | 50% | 5,520 | 40% | 6,960 | 29% | 9,432 |
+| Pelham express | Hunts Point Av | Parkchester | Weekday | 4:30 PM to 5:30 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 3,473 | 46% | 7,600 | 39% | 8,800 | 30% | 11,600 |
+| Jamaica: 121 St to Broadway Junction | Alabama Av | Broadway Junction | Weekday | 6:45 AM to 7:45 AM | 6 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 7.0 | 3,203 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Nassau St | Delancey St-Essex St | Bowery | Weekday | 9:00 AM to 10:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 3,198 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Delancey St-Essex St | Marcy Av | Saturday | 11:30 PM to 12:30 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,826 | 104% | 1,760 | 39% | 4,640 | 29% | 6,288 |
+| West End: 36 St to Coney Island-Stillwell Av | 71 St | 62 St | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,856 | 48% | 8,000 | 39% | 9,800 | 30% | 12,684 |
+| Pelham local | Cypress Av | Brook Av | Weekday | 7:00 AM to 8:00 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,463 | 46% | 7,600 | 39% | 8,800 | 30% | 11,600 |
+| Broadway-7 Av local | 28 St | 34 St-Penn Station | Weekday | 5:15 PM to 6:15 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 6,488 | 39% | 16,500 | 39% | 16,500 | 30% | 21,750 |
+| Brighton local | Parkside Av | Church Av | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 4,402 | 47% | 9,280 | 39% | 11,200 | 30% | 14,496 |
+| Jamaica local | Marcy Av | Hewes St | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 3,190 | 50% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Sea Beach | 8 Av | 59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 4,397 | 47% | 9,280 | 39% | 11,200 | 30% | 14,496 |
+| Broadway-7 Av local | 72 St | 66 St-Lincoln Center | Weekday | 9:00 AM to 10:00 AM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 5,180 | 41% | 12,600 | 39% | 13,200 | 30% | 17,400 |
+| 6 Av: 59 St-Columbus Circle to 47-50 Sts-Rockefeller Ctr | 7 Av | 59 St-Columbus Circle | Weekday | 5:30 PM to 6:30 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) 6 ![B](/src/mta_od_data/bullets/B.svg) | 13.0 | 7,259 | 49% | 14,900 | 39% | 18,500 | 29% | 24,834 |
+| Lexington Av local | Bleecker St | Astor Pl | Saturday | 3:30 PM to 4:30 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 4,309 | 86% | 5,000 | 39% | 11,000 | 30% | 14,500 |
+| West End: 36 St to Coney Island-Stillwell Av | 55 St | 50 St | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,835 | 48% | 8,000 | 39% | 9,800 | 30% | 12,684 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 181 St | 168 St-Washington Hts | Weekday | 8:30 AM to 9:30 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 3,862 | 44% | 8,800 | 39% | 9,900 | 30% | 13,050 |
+| West End: 36 St to Coney Island-Stillwell Av | 62 St | 55 St | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,821 | 48% | 8,000 | 39% | 9,800 | 30% | 12,684 |
+| Manhattan Bridge: Grand St to DeKalb Av | DeKalb Av / Atlantic Av | Grand St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,455 | 47% | 20,130 | 39% | 24,250 | 29% | 32,721 |
+| Eastern Pkwy local | Nevins St | Hoyt St | Weekday | 8:00 AM to 9:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,291 | 44% | 16,500 | 39% | 18,700 | 30% | 24,650 |
+| 8 Av express | 145 St | 168 St | Weekday | 5:45 PM to 6:45 PM | 7 ![A](/src/mta_od_data/bullets/A.svg) | 7.0 | 3,957 | 49% | 8,050 | 39% | 10,150 | 28% | 14,175 |
+| 4 Av local | 4 Av-9 St | Union St | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 5,084 | 47% | 10,850 | 39% | 13,050 | 29% | 17,685 |
+| Culver local | Jay St-MetroTech | Bergen St | Weekday | 5:30 PM to 6:30 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 6,203 | 43% | 14,350 | 39% | 15,950 | 29% | 21,615 |
+| West End: 36 St to Coney Island-Stillwell Av | 50 St | Fort Hamilton Pkwy | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,810 | 48% | 8,000 | 39% | 9,800 | 30% | 12,684 |
+| Jamaica: 121 St to Broadway Junction | Van Siclen Av | Alabama Av | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 3,149 | 49% | 6,440 | 39% | 8,120 | 29% | 11,004 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Bowling Green | Wall St | Weekday | 6:30 AM to 7:30 AM | 7 ![4](/src/mta_od_data/bullets/4.svg) 5 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 5,117 | 47% | 11,000 | 39% | 13,200 | 29% | 17,400 |
+| 6 Av express | W 4 St-Wash Sq | Broadway-Lafayette St | Saturday | 3:45 PM to 4:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 2,710 | 75% | 3,600 | 39% | 7,000 | 30% | 9,060 |
+| Eastern Pkwy express | Nevins St | Borough Hall | Weekday | 7:30 AM to 8:30 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 8,932 | 42% | 21,400 | 39% | 23,100 | 29% | 30,450 |
+| Broadway local | Times Sq-42 St | 34 St-Herald Sq | Saturday | 4:00 PM to 5:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) 4 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 4,958 | 88% | 5,630 | 39% | 12,850 | 29% | 17,073 |
+| Eastern Pkwy express | Atlantic Av | Nevins St | Weekday | 7:45 AM to 8:45 AM | 11 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 8,894 | 42% | 21,300 | 39% | 23,100 | 29% | 30,450 |
+| Queens Blvd express | Forest Hills-71 Av | Jackson Hts-Roosevelt Av | Weekday | 8:15 AM to 9:15 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) 12 ![F](/src/mta_od_data/bullets/F.svg) | 24.0 | 13,384 | 41% | 32,400 | 38% | 34,800 | 28% | 47,160 |
+| Jamaica local | Kosciuszko St | Myrtle Av | Weekday | 8:30 AM to 9:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 8.0 | 3,568 | 48% | 7,360 | 38% | 9,280 | 28% | 12,576 |
+| Canarsie | Myrtle-Wyckoff Avs | DeKalb Av | Weekday | 7:15 AM to 8:15 AM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 7,581 | 38% | 19,720 | 38% | 19,720 | 28% | 26,724 |
+| Jamaica local | Lorimer St | Hewes St | Weekday | 8:15 AM to 9:15 AM | 9 ![M](/src/mta_od_data/bullets/M.svg) | 9.0 | 4,013 | 46% | 8,680 | 38% | 10,440 | 28% | 14,148 |
+| SAS Phase 1 | 86 St | 72 St | Weekday | 8:00 AM to 9:00 AM | 10 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 11.0 | 5,916 | 44% | 13,520 | 38% | 15,400 | 30% | 19,932 |
+| 6 Av: Broadway-Lafayette St to Grand St | Broadway-Lafayette St | Grand St | Weekday | 5:15 PM to 6:15 PM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,294 | 46% | 20,130 | 38% | 24,250 | 28% | 32,721 |
+| 4 Av local | 25 St | Prospect Av | Weekday | 7:30 AM to 8:30 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,996 | 46% | 10,850 | 38% | 13,050 | 28% | 17,685 |
+| Culver local | Carroll St | Bergen St | Weekday | 8:00 AM to 9:00 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 8,300 | 44% | 18,950 | 38% | 21,750 | 28% | 29,715 |
+| Eastern Pkwy express | Crown Hts-Utica Av | Franklin Av | Weekday | 5:45 AM to 6:45 AM | 3 ![4](/src/mta_od_data/bullets/4.svg) | 3.0 | 1,258 | 84% | 1,500 | 38% | 3,300 | 29% | 4,350 |
+| Nassau St | Bowery | Canal St | Weekday | 9:00 AM to 10:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 3,087 | 48% | 6,440 | 38% | 8,120 | 28% | 11,004 |
+| Broadway-7 Av local | Times Sq-42 St | 34 St-Penn Station | Weekday | 5:15 PM to 6:15 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 6,265 | 38% | 16,500 | 38% | 16,500 | 29% | 21,750 |
+| Jerome Av local | 176 St | Burnside Av | Weekday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 3,341 | 84% | 4,000 | 38% | 8,800 | 29% | 11,600 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | 5 Av | Saturday | 2:30 PM to 3:30 PM | 11 ![7](/src/mta_od_data/bullets/7.svg) | 11.0 | 5,051 | 83% | 6,050 | 38% | 13,310 | 29% | 17,545 |
+| Concourse express | Tremont Av | 145 St | Weekday | 7:15 AM to 8:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,718 | 46% | 8,000 | 38% | 9,800 | 29% | 12,684 |
+| Jamaica local | Flushing Av | Lorimer St | Weekday | 7:00 AM to 8:00 AM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 2,638 | 48% | 5,520 | 38% | 6,960 | 28% | 9,432 |
+| Broadway-7 Av local | 34 St-Penn Station | 28 St | Weekday | 9:00 AM to 10:00 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 5,416 | 39% | 13,900 | 38% | 14,300 | 29% | 18,850 |
+| Fulton St express | Broadway Junction | Euclid Av | Weekday | 3:45 PM to 4:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 4,387 | 48% | 9,200 | 38% | 11,600 | 27% | 16,200 |
+| White Plains Rd: 3 Av-149 St to 138 St-Grand Concourse | 3 Av-149 St | 149 St-Hostos | Weekday | 7:15 AM to 8:15 AM | 14 ![5](/src/mta_od_data/bullets/5.svg) 11 ![2](/src/mta_od_data/bullets/2.svg) | 25.0 | 10,377 | 39% | 26,500 | 38% | 27,500 | 29% | 36,250 |
+| Astoria | Queensboro Plaza | 39 Av-Dutch Kills | Weekday | 5:15 PM to 6:15 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 14.0 | 7,393 | 38% | 19,280 | 38% | 19,600 | 29% | 25,368 |
+| Nostrand Av | Sterling St | President St | Weekday | 7:00 AM to 8:00 AM | 7 ![2](/src/mta_od_data/bullets/2.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 5,804 | 45% | 13,000 | 38% | 15,400 | 29% | 20,300 |
+| Canarsie | DeKalb Av | Myrtle-Wyckoff Avs | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 5,677 | 39% | 14,440 | 38% | 15,080 | 28% | 20,436 |
+| Astoria | Broadway | 36 Av | Weekday | 8:00 AM to 9:00 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 15.0 | 7,895 | 38% | 21,000 | 38% | 21,000 | 29% | 27,180 |
+| 4 Av local | 45 St | 36 St | Weekday | 7:30 AM to 8:30 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,446 | 44% | 12,500 | 38% | 14,500 | 28% | 19,650 |
+| Eastern Pkwy local | Hoyt St | Borough Hall | Weekday | 8:00 AM to 9:00 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 6,601 | 43% | 15,300 | 38% | 17,600 | 28% | 23,200 |
+| Queens Blvd local | Elmhurst Av | Jackson Hts-Roosevelt Av | Saturday | 8:15 AM to 9:15 AM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,717 | 99% | 2,750 | 37% | 7,250 | 28% | 9,825 |
+| 8 Av express | W 4 St-Wash Sq | Canal St | Saturday | 4:00 PM to 5:00 PM | 6 ![A](/src/mta_od_data/bullets/A.svg) | 6.0 | 3,255 | 99% | 3,300 | 37% | 8,700 | 27% | 12,150 |
+| White Plains Rd local | Jackson Av | Prospect Av | Weekday | 4:15 PM to 5:15 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 3,701 | 44% | 8,500 | 37% | 9,900 | 28% | 13,050 |
+| Brighton express | Church Av | Newkirk Plaza | Weekday | 4:45 PM to 5:45 PM | 7 ![B](/src/mta_od_data/bullets/B.svg) | 7.0 | 3,792 | 47% | 8,050 | 37% | 10,150 | 27% | 14,175 |
+| Eastern Pkwy local | Atlantic Av | Nevins St | Weekday | 8:00 AM to 9:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 6 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 6,570 | 43% | 15,400 | 37% | 17,600 | 28% | 23,200 |
+| Queens Blvd local | 36 St | Steinway St | Saturday | 10:45 PM to 11:45 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 4 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 4,868 | 98% | 4,950 | 37% | 13,050 | 28% | 17,685 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Fulton St | Wall St | Weekday | 5:45 PM to 6:45 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 17.0 | 6,959 | 42% | 16,500 | 37% | 18,700 | 28% | 24,650 |
+| West End: 36 St to Coney Island-Stillwell Av | 36 St | 9 Av | Weekday | 5:30 PM to 6:30 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 4,164 | 45% | 9,280 | 37% | 11,200 | 29% | 14,496 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 137 St-City College | 145 St | Weekday | 3:15 PM to 4:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 4,087 | 82% | 5,000 | 37% | 11,000 | 28% | 14,500 |
+| Astoria | 39 Av-Dutch Kills | 36 Av | Weekday | 5:15 PM to 6:15 PM | 7 ![W](/src/mta_od_data/bullets/W.svg) 6 ![N](/src/mta_od_data/bullets/N.svg) | 13.0 | 6,756 | 38% | 17,560 | 37% | 18,200 | 29% | 23,556 |
+| Sea Beach | Fort Hamilton Pkwy | 8 Av | Weekday | 8:15 AM to 9:15 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 4,157 | 45% | 9,280 | 37% | 11,200 | 29% | 14,496 |
+| Pelham local | E 143 St-St Mary's St | Cypress Av | Weekday | 5:45 AM to 6:45 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,263 | 82% | 4,000 | 37% | 8,800 | 28% | 11,600 |
+| Eastern Pkwy local | Nostrand Av | Franklin Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,849 | 44% | 6,500 | 37% | 7,700 | 28% | 10,150 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Borough Hall | Bowling Green | Weekday | 6:30 AM to 7:30 AM | 8 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 5,697 | 44% | 13,000 | 37% | 15,400 | 28% | 20,300 |
+| Culver: Hoyt-Schermerhorn Sts to Bergen St | Bergen St | Hoyt-Schermerhorn Sts | Weekday | 5:30 PM to 6:30 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 1,877 | 47% | 4,025 | 37% | 5,075 | 26% | 7,088 |
+| 53 St | 7 Av | 50 St | Weekday | 5:15 PM to 6:15 PM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 6,432 | 40% | 16,200 | 37% | 17,400 | 27% | 23,580 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 157 St | 145 St | Weekday | 8:30 AM to 9:30 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 4,066 | 41% | 10,000 | 37% | 11,000 | 28% | 14,500 |
+| Fulton St express | Euclid Av | Broadway Junction | Weekday | 6:00 AM to 7:00 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 4,287 | 97% | 4,400 | 37% | 11,600 | 26% | 16,200 |
+| Broadway-7 Av local | 86 St | 79 St | Sunday | 9:45 AM to 10:45 AM | 8 ![1](/src/mta_od_data/bullets/1.svg) | 8.0 | 3,246 | 81% | 4,000 | 37% | 8,800 | 28% | 11,600 |
+| Fulton St local | Clinton-Washington Avs | Franklin Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,674 | 97% | 2,750 | 37% | 7,250 | 26% | 10,125 |
+| 8 Av local | 23 St | 34 St-Penn Station | Saturday | 5:45 PM to 6:45 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 5,092 | 97% | 5,239 | 37% | 13,813 | 27% | 18,877 |
+| 8 Av: Inwood-207 St to 168 St | 175 St | 168 St | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 4,273 | 46% | 9,200 | 37% | 11,600 | 26% | 16,200 |
+| Broadway-7 Av: Chambers St to Wall St | Chambers St | Park Pl | Weekday | 5:30 PM to 6:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 6,469 | 42% | 15,300 | 37% | 17,600 | 28% | 23,200 |
+| Broadway local | 49 St | Times Sq-42 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,228 | 82% | 6,350 | 37% | 14,250 | 28% | 18,885 |
+| 8 Av local | 14 St | 23 St | Saturday | 7:00 PM to 8:00 PM | 6 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 11.0 | 5,549 | 97% | 5,737 | 37% | 15,126 | 27% | 20,688 |
+| Broadway local | 8 St-NYU | 14 St-Union Sq | Saturday | 3:15 PM to 4:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,225 | 82% | 6,350 | 37% | 14,250 | 28% | 18,885 |
+| Jamaica local | Hewes St | Lorimer St | Weekday | 5:15 PM to 6:15 PM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 2,549 | 46% | 5,520 | 37% | 6,960 | 27% | 9,432 |
+| Canarsie | 14 St-Union Sq | 6 Av | Saturday | 11:15 PM to 12:15 AM | 6 ![L](/src/mta_od_data/bullets/L.svg) | 6.0 | 2,548 | 96% | 2,640 | 37% | 6,960 | 27% | 9,432 |
+| Jerome Av local | Mt Eden Av | 170 St | Weekday | 7:00 AM to 8:00 AM | 14 ![4](/src/mta_od_data/bullets/4.svg) | 14.0 | 5,632 | 37% | 15,200 | 37% | 15,400 | 28% | 20,300 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Sutter Av-Rutland Rd | Crown Hts-Utica Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,814 | 43% | 6,500 | 37% | 7,700 | 28% | 10,150 |
+| 4 Av local | 36 St | 25 St | Weekday | 7:30 AM to 8:30 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,757 | 44% | 10,850 | 36% | 13,050 | 27% | 17,685 |
+| Pelham local | E 149 St | E 143 St-St Mary's St | Weekday | 5:45 AM to 6:45 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,208 | 80% | 4,000 | 36% | 8,800 | 28% | 11,600 |
+| 8 Av local | 42 St-PABT | 34 St-Penn Station | Saturday | 4:45 PM to 5:45 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 5,032 | 96% | 5,239 | 36% | 13,813 | 27% | 18,877 |
+| Lexington Av local | 33 St | Grand Central-42 St | Saturday | 3:15 PM to 4:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 4,000 | 80% | 5,000 | 36% | 11,000 | 28% | 14,500 |
+| Jamaica: 121 St to Broadway Junction | Cleveland St | Van Siclen Av | Weekday | 6:30 AM to 7:30 AM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 2,525 | 46% | 5,520 | 36% | 6,960 | 27% | 9,432 |
+| Manhattan Bridge: Grand St to DeKalb Av | Grand St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![D](/src/mta_od_data/bullets/D.svg) 8 ![B](/src/mta_od_data/bullets/B.svg) | 17.0 | 8,772 | 44% | 20,040 | 36% | 24,200 | 27% | 32,508 |
+| 6 Av: Broadway-Lafayette St to Grand St | Grand St | Broadway-Lafayette St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 18.0 | 9,296 | 43% | 21,690 | 36% | 25,650 | 27% | 34,533 |
+| White Plains Rd local | Jackson Av | 3 Av-149 St | Weekday | 7:15 AM to 8:15 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 4,340 | 38% | 11,300 | 36% | 12,100 | 27% | 15,950 |
+| 6 Av: 5 Av/53 St to 47-50 Sts-Rockefeller Ctr | 5 Av/53 St | 47-50 Sts-Rockefeller Ctr | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 3,322 | 45% | 7,360 | 36% | 9,280 | 26% | 12,576 |
+| Fulton St local | Nostrand Av | Franklin Av | Weekday | 7:15 AM to 8:15 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 2,817 | 45% | 6,246 | 36% | 7,876 | 26% | 10,863 |
+| Queens Blvd local | Steinway St | 46 St | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 4 ![F](/src/mta_od_data/bullets/F.svg) | 9.0 | 4,661 | 94% | 4,950 | 36% | 13,050 | 26% | 17,685 |
+| Broadway-7 Av: Chambers St to Wall St | Park Pl | Fulton St | Weekday | 5:15 PM to 6:15 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 6,676 | 41% | 16,400 | 36% | 18,700 | 27% | 24,650 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,087 | 80% | 6,350 | 36% | 14,250 | 27% | 18,885 |
+| Queens Blvd express | Forest Hills-71 Av | Kew Gardens-Union Tpke | Weekday | 3:30 PM to 4:30 PM | 9 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 4,651 | 43% | 10,850 | 36% | 13,050 | 26% | 17,685 |
+| Brighton express | Kings Hwy | Newkirk Plaza | Weekday | 8:00 AM to 9:00 AM | 8 ![B](/src/mta_od_data/bullets/B.svg) | 8.0 | 4,134 | 45% | 9,200 | 36% | 11,600 | 26% | 16,200 |
+| Lexington Av local | 14 St-Union Sq | Astor Pl | Saturday | 12:30 PM to 1:30 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,915 | 78% | 5,000 | 36% | 11,000 | 27% | 14,500 |
+| Jamaica local | Lorimer St | Flushing Av | Saturday | 11:45 PM to 12:45 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,650 | 94% | 1,760 | 36% | 4,640 | 26% | 6,288 |
+| Pelham local | Longwood Av | E 149 St | Weekday | 5:15 AM to 6:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,129 | 78% | 4,000 | 36% | 8,800 | 27% | 11,600 |
+| Fulton St local | Franklin Av | Nostrand Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,569 | 93% | 2,750 | 35% | 7,250 | 25% | 10,125 |
+| Jamaica local | Flushing Av | Myrtle Av | Weekday | 5:15 PM to 6:15 PM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 2,465 | 45% | 5,520 | 35% | 6,960 | 26% | 9,432 |
+| Queens Blvd express | Jackson Hts-Roosevelt Av | Forest Hills-71 Av | Saturday | 5:00 PM to 6:00 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 5,119 | 93% | 5,500 | 35% | 14,500 | 26% | 19,650 |
+| Concourse local | 145 St | 155 St | Weekday | 5:30 PM to 6:30 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 3,069 | 44% | 6,900 | 35% | 8,700 | 25% | 12,150 |
+| Lexington Av local | 28 St | 33 St | Saturday | 3:15 PM to 4:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,876 | 78% | 5,000 | 35% | 11,000 | 27% | 14,500 |
+| 42 St Shuttle | Grand Central-42 St | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 4,186 | 35% | 11,880 | 35% | 11,880 | 27% | 15,660 |
+| Jamaica local | Gates Av | Kosciuszko St | Weekday | 7:00 AM to 8:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 2 ![Z](/src/mta_od_data/bullets/Z.svg) | 9.0 | 3,674 | 42% | 8,680 | 35% | 10,440 | 26% | 14,148 |
+| Queens Blvd local | 46 St | Northern Blvd | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 5,091 | 93% | 5,500 | 35% | 14,500 | 26% | 19,650 |
+| Brighton local | Church Av | Beverley Rd | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 3,437 | 43% | 8,000 | 35% | 9,800 | 27% | 12,684 |
+| Sea Beach | 59 St | 8 Av | Weekday | 5:30 PM to 6:30 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 3,923 | 42% | 9,280 | 35% | 11,200 | 27% | 14,496 |
+| White Plains Rd express | E 180 St | 3 Av-149 St | Weekday | 6:30 AM to 7:30 AM | 12 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 4,623 | 37% | 12,600 | 35% | 13,200 | 27% | 17,400 |
+| Eastern Pkwy local | Kingston Av | Nostrand Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,695 | 41% | 6,500 | 35% | 7,700 | 27% | 10,150 |
+| 8 Av local | Canal St | Chambers St | Saturday | 5:15 PM to 6:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 2,297 | 92% | 2,489 | 35% | 6,563 | 25% | 9,052 |
+| Broadway-7 Av: Chambers St to Wall St | Fulton St | Wall St | Weekday | 5:30 PM to 6:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 6,147 | 40% | 15,300 | 35% | 17,600 | 26% | 23,200 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 168 St-Washington Hts | 157 St | Weekday | 8:30 AM to 9:30 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 3,454 | 39% | 8,800 | 35% | 9,900 | 26% | 13,050 |
+| Queens Blvd local | Jackson Hts-Roosevelt Av | Elmhurst Av | Saturday | 5:30 PM to 6:30 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,525 | 92% | 2,750 | 35% | 7,250 | 26% | 9,825 |
+| Broadway-7 Av local | Christopher St-Stonewall | 14 St | Weekday | 5:00 PM to 6:00 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 5,732 | 35% | 16,500 | 35% | 16,500 | 26% | 21,750 |
+| Fulton St local | Franklin Av | Clinton-Washington Avs | Weekday | 8:45 AM to 9:45 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 2,734 | 44% | 6,246 | 35% | 7,876 | 25% | 10,863 |
+| Broadway-7 Av local | 23 St | 28 St | Saturday | 6:30 PM to 7:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,818 | 76% | 5,000 | 35% | 11,000 | 26% | 14,500 |
+| Pelham local | Hunts Point Av | Longwood Av | Weekday | 5:15 AM to 6:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,051 | 76% | 4,000 | 35% | 8,800 | 26% | 11,600 |
+| Broadway-7 Av local | 96 St | 86 St | Sunday | 10:00 AM to 11:00 AM | 8 ![1](/src/mta_od_data/bullets/1.svg) | 8.0 | 3,047 | 76% | 4,000 | 35% | 8,800 | 26% | 11,600 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | Chambers St | Weekday | 8:15 AM to 9:15 AM | 16 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 23.0 | 11,206 | 37% | 30,487 | 35% | 32,388 | 25% | 45,073 |
+| Lexington Av local | 23 St-Baruch College | 28 St | Saturday | 3:15 PM to 4:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,800 | 76% | 5,000 | 35% | 11,000 | 26% | 14,500 |
+| Brighton local | Beverley Rd | Church Av | Weekday | 7:15 AM to 8:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 4,348 | 40% | 10,840 | 35% | 12,600 | 27% | 16,308 |
+| Lexington Av local | 14 St-Union Sq | 23 St-Baruch College | Sunday | 6:30 PM to 7:30 PM | 7 ![6](/src/mta_od_data/bullets/6.svg) | 7.0 | 2,657 | 76% | 3,500 | 35% | 7,700 | 26% | 10,150 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 191 St | 181 St | Weekday | 8:30 AM to 9:30 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 3,413 | 39% | 8,800 | 34% | 9,900 | 26% | 13,050 |
+| West End: 36 St to Coney Island-Stillwell Av | 9 Av | Fort Hamilton Pkwy | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 3,857 | 42% | 9,280 | 34% | 11,200 | 27% | 14,496 |
+| Queens Blvd: Jamaica-Van Wyck to Kew Gardens-Union Tpke | Jamaica-Van Wyck | Kew Gardens-Union Tpke | Weekday | 5:30 AM to 6:30 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 1,496 | 91% | 1,650 | 34% | 4,350 | 25% | 5,895 |
+| Nostrand Av | Winthrop St | Sterling St | Weekday | 6:45 AM to 7:45 AM | 6 ![2](/src/mta_od_data/bullets/2.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 4,540 | 42% | 10,800 | 34% | 13,200 | 26% | 17,400 |
+| West End: 36 St to Coney Island-Stillwell Av | 62 St | 71 St | Weekday | 5:45 PM to 6:45 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,368 | 42% | 8,000 | 34% | 9,800 | 27% | 12,684 |
+| Queens Blvd local | Northern Blvd | 65 St | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 4,980 | 91% | 5,500 | 34% | 14,500 | 25% | 19,650 |
+| Eastern Pkwy express | Atlantic Av | Franklin Av | Weekday | 6:30 PM to 7:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 6,036 | 75% | 8,000 | 34% | 17,600 | 26% | 23,200 |
+| White Plains Rd local | Prospect Av | Intervale Av | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 4 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 4,524 | 40% | 11,200 | 34% | 13,200 | 26% | 17,400 |
+| SAS Phase 1 | 72 St | 86 St | Weekday | 5:15 PM to 6:15 PM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 10.0 | 4,797 | 40% | 11,960 | 34% | 14,000 | 26% | 18,120 |
+| 4 Av local | Atlantic Av | Union St | Weekday | 4:30 PM to 5:30 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,470 | 41% | 10,850 | 34% | 13,050 | 25% | 17,685 |
+| Broadway local | 14 St-Union Sq | 8 St-NYU | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,880 | 77% | 6,350 | 34% | 14,250 | 26% | 18,885 |
+| Pelham local | 3 Av-138 St | Brook Av | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 3,013 | 40% | 7,600 | 34% | 8,800 | 26% | 11,600 |
+| 8 Av local | Chambers St | Canal St | Sunday | 12:00 PM to 1:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 2,246 | 90% | 2,489 | 34% | 6,563 | 25% | 9,052 |
+| West End: 36 St to Coney Island-Stillwell Av | 79 St | 71 St | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,351 | 42% | 8,000 | 34% | 9,800 | 26% | 12,684 |
+| Concourse local | 155 St | 161 St-Yankee Stadium | Weekday | 5:30 PM to 6:30 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 2,969 | 43% | 6,900 | 34% | 8,700 | 24% | 12,150 |
+| Jerome Av local | 176 St | Mt Eden Av | Weekday | 7:00 AM to 8:00 AM | 14 ![4](/src/mta_od_data/bullets/4.svg) | 14.0 | 5,255 | 35% | 15,200 | 34% | 15,400 | 26% | 20,300 |
+| Eastern Pkwy: Franklin Av to President St | Franklin Av | President St | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,876 | 75% | 2,500 | 34% | 5,500 | 26% | 7,250 |
+| Jamaica: 121 St to Broadway Junction | Norwood Av | Cleveland St | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,763 | 43% | 6,440 | 34% | 8,120 | 25% | 11,004 |
+| Jamaica express | Marcy Av | Myrtle Av | Weekday | 6:15 PM to 7:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,757 | 90% | 3,080 | 34% | 8,120 | 25% | 11,004 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 145 St | 157 St | Weekday | 3:15 PM to 4:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,732 | 75% | 5,000 | 34% | 11,000 | 26% | 14,500 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Wall St | Bowling Green | Weekday | 5:45 PM to 6:45 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 17.0 | 6,336 | 38% | 16,500 | 34% | 18,700 | 26% | 24,650 |
+| White Plains Rd local | E 180 St | Bronx Park East | Weekday | 3:45 PM to 4:45 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 2,608 | 40% | 6,500 | 34% | 7,700 | 26% | 10,150 |
+| Queens Blvd local | 65 St | Jackson Hts-Roosevelt Av | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 4,902 | 89% | 5,500 | 34% | 14,500 | 25% | 19,650 |
+| Broadway local | Times Sq-42 St | 49 St | Saturday | 6:45 PM to 7:45 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,778 | 75% | 6,350 | 34% | 14,250 | 25% | 18,885 |
+| Culver: Hoyt-Schermerhorn Sts to Bergen St | Hoyt-Schermerhorn Sts | Bergen St | Weekday | 7:30 AM to 8:30 AM | 9 ![G](/src/mta_od_data/bullets/G.svg) | 9.0 | 2,179 | 40% | 5,425 | 33% | 6,525 | 24% | 9,112 |
+| White Plains Rd local | Intervale Av | Simpson St | Weekday | 3:30 PM to 4:30 PM | 8 ![5](/src/mta_od_data/bullets/5.svg) 7 ![2](/src/mta_od_data/bullets/2.svg) | 15.0 | 5,507 | 39% | 14,100 | 33% | 16,500 | 25% | 21,750 |
+| Lexington Av local | 86 St | 96 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 16.0 | 5,874 | 33% | 17,600 | 33% | 17,600 | 25% | 23,200 |
+| Jamaica: 121 St to Broadway Junction | Alabama Av | Van Siclen Av | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 3,095 | 42% | 7,360 | 33% | 9,280 | 25% | 12,576 |
+| Eastern Pkwy: Wall St to Borough Hall | Wall St | Clark St | Weekday | 5:15 PM to 6:15 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 6,594 | 37% | 17,600 | 33% | 19,800 | 25% | 26,100 |
+| Broadway: Canal St to Prince St | Prince St | Canal St | Saturday | 4:30 PM to 5:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 2,331 | 65% | 3,600 | 33% | 7,000 | 26% | 9,060 |
+| Jamaica: 121 St to Broadway Junction | Broadway Junction | Alabama Av | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 3,085 | 42% | 7,360 | 33% | 9,280 | 25% | 12,576 |
+| Lexington Av local | 96 St | 86 St | Weekday | 8:00 AM to 9:00 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 6,946 | 33% | 20,900 | 33% | 20,900 | 25% | 27,550 |
+| White Plains Rd local | Prospect Av | Jackson Av | Weekday | 7:15 AM to 8:15 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 4,016 | 36% | 11,300 | 33% | 12,100 | 25% | 15,950 |
+| Broadway-7 Av local | 14 St | Christopher St-Stonewall | Weekday | 9:15 AM to 10:15 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 4,741 | 73% | 6,500 | 33% | 14,300 | 25% | 18,850 |
+| Broadway-7 Av local | 28 St | 23 St | Weekday | 9:15 AM to 10:15 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 4,723 | 73% | 6,500 | 33% | 14,300 | 25% | 18,850 |
+| 8 Av express | 125 St | 145 St | Weekday | 4:15 PM to 5:15 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,236 | 40% | 8,000 | 33% | 9,800 | 26% | 12,684 |
+| West End: 36 St to Coney Island-Stillwell Av | Fort Hamilton Pkwy | 50 St | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 3,694 | 40% | 9,280 | 33% | 11,200 | 25% | 14,496 |
+| Queens Blvd local | 36 St | Queens Plaza | Weekday | 4:45 AM to 5:45 AM | 2 ![E](/src/mta_od_data/bullets/E.svg) 1 ![M](/src/mta_od_data/bullets/M.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 4.0 | 1,813 | 87% | 2,090 | 33% | 5,510 | 24% | 7,467 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Jay St-MetroTech | DeKalb Av | Weekday | 5:15 PM to 6:15 PM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,768 | 38% | 12,500 | 33% | 14,500 | 24% | 19,650 |
+| 8 Av local | 81 St | 86 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,383 | 87% | 2,750 | 33% | 7,250 | 24% | 10,125 |
+| 4 Av local | 4 Av-9 St | Prospect Av | Weekday | 4:30 PM to 5:30 PM | 8 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 3,806 | 41% | 9,200 | 33% | 11,600 | 24% | 15,720 |
+| 8 Av local | 23 St | 14 St | Saturday | 5:15 PM to 6:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,527 | 86% | 5,239 | 33% | 13,813 | 24% | 18,877 |
+| Flushing express | Junction Blvd | 61 St-Woodside | Weekday | 7:45 AM to 8:45 AM | 14 ![7X](/src/mta_od_data/bullets/7X.svg) | 14.0 | 5,545 | 33% | 16,720 | 33% | 16,940 | 25% | 22,330 |
+| Queens Blvd local | Queens Plaza | 36 St | Saturday | 4:30 PM to 5:30 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,371 | 86% | 2,750 | 33% | 7,250 | 24% | 9,825 |
+| 8 Av local | 145 St | 135 St | Weekday | 7:30 AM to 8:30 AM | 7 ![B](/src/mta_od_data/bullets/B.svg) | 7.0 | 3,314 | 41% | 8,050 | 33% | 10,150 | 23% | 14,175 |
+| Lexington Av local | 77 St | 86 St | Sunday | 11:00 PM to 12:00 AM | 4 ![6](/src/mta_od_data/bullets/6.svg) | 4.0 | 1,436 | 72% | 2,000 | 33% | 4,400 | 25% | 5,800 |
+| West End: 36 St to Coney Island-Stillwell Av | 50 St | 55 St | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 3,654 | 39% | 9,280 | 33% | 11,200 | 25% | 14,496 |
+| Dyre Av | Morris Park | E 180 St | Weekday | 6:45 AM to 7:45 AM | 5 ![5](/src/mta_od_data/bullets/5.svg) | 5.0 | 1,795 | 40% | 4,500 | 33% | 5,500 | 25% | 7,250 |
+| Lexington Av local | 96 St | 103 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 7 ![6X](/src/mta_od_data/bullets/6X.svg) | 15.0 | 5,378 | 33% | 16,500 | 33% | 16,500 | 25% | 21,750 |
+| Fulton St local | Kingston-Throop Avs | Nostrand Av | Weekday | 7:15 AM to 8:15 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 2,563 | 41% | 6,246 | 33% | 7,876 | 24% | 10,863 |
+| Broadway-7 Av local | Houston St | Christopher St-Stonewall | Weekday | 5:00 PM to 6:00 PM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 5,007 | 33% | 15,200 | 33% | 15,400 | 25% | 20,300 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 5 Av | Times Sq-42 St | Saturday | 2:30 PM to 3:30 PM | 11 ![7](/src/mta_od_data/bullets/7.svg) | 11.0 | 4,323 | 71% | 6,050 | 32% | 13,310 | 25% | 17,545 |
+| Brighton local | Beverley Rd | Cortelyou Rd | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 3,178 | 40% | 8,000 | 32% | 9,800 | 25% | 12,684 |
+| Astoria | 36 Av | Broadway | Weekday | 5:30 PM to 6:30 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 14.0 | 6,356 | 33% | 19,280 | 32% | 19,600 | 25% | 25,368 |
+| 4 Av: DeKalb Av to Atlantic Av | DeKalb Av | Atlantic Av | Weekday | 4:15 PM to 5:15 PM | 8 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 3,761 | 41% | 9,200 | 32% | 11,600 | 24% | 15,720 |
+| Culver local | Smith-9 Sts | Carroll St | Weekday | 8:00 AM to 9:00 AM | 12 ![F](/src/mta_od_data/bullets/F.svg) 7 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 7,284 | 36% | 20,225 | 32% | 22,475 | 24% | 30,668 |
+| Lexington Av local | 103 St | 110 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 16.0 | 5,702 | 32% | 17,600 | 32% | 17,600 | 25% | 23,200 |
+| West End: 36 St to Coney Island-Stillwell Av | 55 St | 62 St | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 3,618 | 39% | 9,280 | 32% | 11,200 | 25% | 14,496 |
+| 8 Av local | 34 St-Penn Station | 23 St | Saturday | 4:45 PM to 5:45 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,460 | 85% | 5,239 | 32% | 13,813 | 24% | 18,877 |
+| Sea Beach | 8 Av | Fort Hamilton Pkwy | Weekday | 4:45 PM to 5:45 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 3,615 | 39% | 9,280 | 32% | 11,200 | 25% | 14,496 |
+| 6 Av: 5 Av/53 St to 47-50 Sts-Rockefeller Ctr | 47-50 Sts-Rockefeller Ctr | 5 Av/53 St | Weekday | 6:00 PM to 7:00 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,617 | 41% | 6,440 | 32% | 8,120 | 24% | 11,004 |
+| Culver local | 4 Av-9 St | Smith-9 Sts | Weekday | 8:00 AM to 9:00 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 6,993 | 37% | 18,950 | 32% | 21,750 | 24% | 29,715 |
+| Broadway local | Prince St | 8 St-NYU | Saturday | 3:15 PM to 4:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,579 | 72% | 6,350 | 32% | 14,250 | 24% | 18,885 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 168 St-Washington Hts | 181 St | Weekday | 4:30 PM to 5:30 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 4,241 | 34% | 12,600 | 32% | 13,200 | 24% | 17,400 |
+| Broadway-7 Av local | 18 St | 23 St | Saturday | 6:30 PM to 7:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,528 | 71% | 5,000 | 32% | 11,000 | 24% | 14,500 |
+| Jamaica local | Myrtle Av | Kosciuszko St | Weekday | 6:15 PM to 7:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,595 | 84% | 3,080 | 32% | 8,120 | 24% | 11,004 |
+| Jamaica: 121 St to Broadway Junction | Crescent St | Norwood Av | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,594 | 40% | 6,440 | 32% | 8,120 | 24% | 11,004 |
+| Broadway: Canal St to Prince St | Canal St | Prince St | Saturday | 1:45 PM to 2:45 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 2,236 | 62% | 3,600 | 32% | 7,000 | 25% | 9,060 |
+| Eastern Pkwy local | Hoyt St | Nevins St | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,966 | 36% | 16,500 | 32% | 18,700 | 24% | 24,650 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Bowling Green | Borough Hall | Weekday | 5:45 PM to 6:45 PM | 11 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 6,308 | 35% | 17,800 | 32% | 19,800 | 24% | 26,100 |
+| Jamaica local | Halsey St | Gates Av | Weekday | 7:00 AM to 8:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 2 ![Z](/src/mta_od_data/bullets/Z.svg) | 9.0 | 3,326 | 38% | 8,680 | 32% | 10,440 | 24% | 14,148 |
+| Sea Beach | New Utrecht Av | Fort Hamilton Pkwy | Weekday | 8:15 AM to 9:15 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 3,567 | 38% | 9,280 | 32% | 11,200 | 25% | 14,496 |
+| White Plains Rd local | Bronx Park East | Pelham Pkwy | Weekday | 3:45 PM to 4:45 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 2,444 | 38% | 6,500 | 32% | 7,700 | 24% | 10,150 |
+| 4 Av local | 53 St | 45 St | Weekday | 7:30 AM to 8:30 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,137 | 38% | 10,850 | 32% | 13,050 | 23% | 17,685 |
+| Jerome Av local | Burnside Av | 183 St | Weekday | 3:15 PM to 4:15 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) | 9.0 | 3,138 | 70% | 4,500 | 32% | 9,900 | 24% | 13,050 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Grant Av | Euclid Av | Weekday | 6:45 AM to 7:45 AM | 12 ![A](/src/mta_od_data/bullets/A.svg) | 12.0 | 5,508 | 34% | 16,200 | 32% | 17,400 | 23% | 24,300 |
+| Brighton express | Newkirk Plaza | Kings Hwy | Weekday | 5:00 PM to 6:00 PM | 7 ![B](/src/mta_od_data/bullets/B.svg) | 7.0 | 3,212 | 40% | 8,050 | 32% | 10,150 | 23% | 14,175 |
+| Eastern Pkwy: Wall St to Borough Hall | Clark St | Borough Hall | Weekday | 5:30 PM to 6:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 5,562 | 36% | 15,300 | 32% | 17,600 | 24% | 23,200 |
+| Fulton St local | Ralph Av | Utica Av | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,833 | 83% | 2,200 | 32% | 5,800 | 23% | 8,100 |
+| Lenox Av: Harlem-148 St to 96 St | 96 St | 110 St | Weekday | 4:30 PM to 5:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,909 | 36% | 16,400 | 32% | 18,700 | 24% | 24,650 |
+| Broadway local | 57 St-7 Av | 49 St | Saturday | 2:15 PM to 3:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,499 | 71% | 6,350 | 32% | 14,250 | 24% | 18,885 |
+| Jamaica: 121 St to Broadway Junction | Van Siclen Av | Cleveland St | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 2,926 | 40% | 7,360 | 32% | 9,280 | 23% | 12,576 |
+| Pelham local | Whitlock Av | Hunts Point Av | Weekday | 5:15 AM to 6:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,768 | 69% | 4,000 | 31% | 8,800 | 24% | 11,600 |
+| Brighton local | Cortelyou Rd | Beverley Rd | Weekday | 7:15 AM to 8:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 3,960 | 37% | 10,840 | 31% | 12,600 | 24% | 16,308 |
+| White Plains Rd local | Simpson St | Freeman St | Weekday | 4:00 PM to 5:00 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) 4 ![5](/src/mta_od_data/bullets/5.svg) | 11.0 | 3,803 | 38% | 10,100 | 31% | 12,100 | 24% | 15,950 |
+| Lexington Av local | 103 St | 96 St | Weekday | 5:30 AM to 6:30 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,764 | 69% | 4,000 | 31% | 8,800 | 24% | 11,600 |
+| 8 Av local | 86 St | 81 St | Saturday | 1:15 PM to 2:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 2,061 | 83% | 2,489 | 31% | 6,563 | 23% | 9,052 |
+| 8 Av: Inwood-207 St to 168 St | 168 St | 175 St | Weekday | 5:45 PM to 6:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,642 | 40% | 9,200 | 31% | 11,600 | 22% | 16,200 |
+| 8 Av local | 86 St | 96 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,272 | 83% | 2,750 | 31% | 7,250 | 22% | 10,125 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Crown Hts-Utica Av | Sutter Av-Rutland Rd | Weekday | 4:30 PM to 5:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 2,067 | 38% | 5,400 | 31% | 6,600 | 24% | 8,700 |
+| 4 Av local | Union St | 4 Av-9 St | Weekday | 4:30 PM to 5:30 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,084 | 38% | 10,850 | 31% | 13,050 | 23% | 17,685 |
+| Eastern Pkwy express | Nevins St | Atlantic Av | Weekday | 6:15 PM to 7:15 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 5,507 | 69% | 8,000 | 31% | 17,600 | 24% | 23,200 |
+| Lexington Av local | 110 St | 116 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) 7 ![6](/src/mta_od_data/bullets/6.svg) | 15.0 | 5,159 | 31% | 16,500 | 31% | 16,500 | 24% | 21,750 |
+| Culver local | Bergen St | Carroll St | Weekday | 5:30 PM to 6:30 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 18.0 | 6,341 | 37% | 17,100 | 31% | 20,300 | 23% | 27,750 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 157 St | 168 St-Washington Hts | Weekday | 3:15 PM to 4:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,430 | 69% | 5,000 | 31% | 11,000 | 24% | 14,500 |
+| Nostrand Av | President St | Sterling St | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,712 | 68% | 2,500 | 31% | 5,500 | 24% | 7,250 |
+| Eastern Pkwy express | Borough Hall | Nevins St | Weekday | 5:45 PM to 6:45 PM | 11 ![4](/src/mta_od_data/bullets/4.svg) 8 ![5](/src/mta_od_data/bullets/5.svg) | 19.0 | 6,503 | 34% | 18,900 | 31% | 20,900 | 24% | 27,550 |
+| Eastern Pkwy local | Bergen St | Atlantic Av | Weekday | 8:00 AM to 9:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,812 | 35% | 16,500 | 31% | 18,700 | 24% | 24,650 |
+| White Plains Rd local | Intervale Av | Prospect Av | Weekday | 7:00 AM to 8:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) | 10.0 | 3,418 | 34% | 10,000 | 31% | 11,000 | 24% | 14,500 |
+| Eastern Pkwy local | Crown Hts-Utica Av | Kingston Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,390 | 37% | 6,500 | 31% | 7,700 | 24% | 10,150 |
+| Queens Blvd local | Steinway St | 36 St | Weekday | 4:45 AM to 5:45 AM | 2 ![E](/src/mta_od_data/bullets/E.svg) 2 ![F](/src/mta_od_data/bullets/F.svg) 1 ![M](/src/mta_od_data/bullets/M.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 6.0 | 2,607 | 82% | 3,190 | 31% | 8,410 | 23% | 11,397 |
+| Broadway-7 Av local | 14 St | 18 St | Saturday | 6:30 PM to 7:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,404 | 68% | 5,000 | 31% | 11,000 | 23% | 14,500 |
+| Jerome Av local | Burnside Av | 176 St | Weekday | 7:00 AM to 8:00 AM | 14 ![4](/src/mta_od_data/bullets/4.svg) | 14.0 | 4,758 | 31% | 15,200 | 31% | 15,400 | 23% | 20,300 |
+| Pelham local | Brook Av | Cypress Av | Weekday | 3:45 PM to 4:45 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,718 | 36% | 7,600 | 31% | 8,800 | 23% | 11,600 |
+| Lexington Av local | 110 St | 103 St | Weekday | 5:30 AM to 6:30 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,716 | 68% | 4,000 | 31% | 8,800 | 23% | 11,600 |
+| 4 Av local | 36 St | 45 St | Weekday | 4:30 PM to 5:30 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 4,026 | 37% | 10,850 | 31% | 13,050 | 23% | 17,685 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Euclid Av | Grant Av | Weekday | 3:45 PM to 4:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,564 | 39% | 9,200 | 31% | 11,600 | 22% | 16,200 |
+| Pelham local | Elder Av | Whitlock Av | Weekday | 5:15 AM to 6:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,700 | 67% | 4,000 | 31% | 8,800 | 23% | 11,600 |
+| Lexington Av local | Astor Pl | Bleecker St | Saturday | 1:15 PM to 2:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,372 | 67% | 5,000 | 31% | 11,000 | 23% | 14,500 |
+| Queens Blvd local | Grand Av-Newtown | Elmhurst Av | Saturday | 8:15 AM to 9:15 AM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,222 | 81% | 2,750 | 31% | 7,250 | 23% | 9,825 |
+| Eastern Pkwy local | Borough Hall | Hoyt St | Weekday | 5:15 PM to 6:15 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 6,068 | 34% | 17,600 | 31% | 19,800 | 23% | 26,100 |
+| Fulton St local | Nostrand Av | Kingston-Throop Avs | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,222 | 81% | 2,750 | 31% | 7,250 | 22% | 10,125 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Dyckman St | 191 St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 3,358 | 34% | 10,000 | 31% | 11,000 | 23% | 14,500 |
+| Broadway-7 Av local | Christopher St-Stonewall | Houston St | Weekday | 9:15 AM to 10:15 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 4,359 | 67% | 6,500 | 30% | 14,300 | 23% | 18,850 |
+| Eastern Pkwy local | Franklin Av | Nostrand Av | Weekday | 4:30 PM to 5:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 2,010 | 37% | 5,400 | 30% | 6,600 | 23% | 8,700 |
+| Nostrand Av | Church Av | Winthrop St | Weekday | 6:45 AM to 7:45 AM | 6 ![2](/src/mta_od_data/bullets/2.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 12.0 | 4,008 | 37% | 10,800 | 30% | 13,200 | 23% | 17,400 |
+| Fulton St local | Rockaway Av | Ralph Av | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,759 | 80% | 2,200 | 30% | 5,800 | 22% | 8,100 |
+| Queens Blvd: Jamaica Center to Briarwood | Sutphin Blvd-Archer Av-JFK | Jamaica-Van Wyck | Weekday | 7:00 AM to 8:00 AM | 12 ![E](/src/mta_od_data/bullets/E.svg) | 12.0 | 5,272 | 33% | 16,200 | 30% | 17,400 | 22% | 23,580 |
+| Lenox Av: Harlem-148 St to 96 St | 110 St | 96 St | Weekday | 7:45 AM to 8:45 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 7,663 | 32% | 23,900 | 30% | 25,300 | 23% | 33,350 |
+| Fulton St local | Utica Av | Kingston-Throop Avs | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,756 | 80% | 2,200 | 30% | 5,800 | 22% | 8,100 |
+| Queens Blvd local | Kew Gardens-Union Tpke | 75 Av | Weekday | 5:00 AM to 6:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) 4 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 3,948 | 80% | 4,950 | 30% | 13,050 | 22% | 17,685 |
+| 8 Av local | W 4 St-Wash Sq | 14 St | Saturday | 3:15 PM to 4:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,170 | 80% | 5,239 | 30% | 13,813 | 22% | 18,877 |
+| Jamaica: 121 St to Broadway Junction | Cleveland St | Norwood Av | Weekday | 4:15 PM to 5:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,450 | 38% | 6,440 | 30% | 8,120 | 22% | 11,004 |
+| White Plains Rd local | Freeman St | 174 St | Weekday | 3:45 PM to 4:45 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 4,640 | 36% | 13,000 | 30% | 15,400 | 23% | 20,300 |
+| Nassau St | Canal St | Bowery | Saturday | 6:30 PM to 7:30 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 2,097 | 79% | 2,640 | 30% | 6,960 | 22% | 9,432 |
+| 8 Av local | 96 St | 103 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,180 | 79% | 2,750 | 30% | 7,250 | 22% | 10,125 |
+| White Plains Rd express | 3 Av-149 St | E 180 St | Weekday | 4:15 PM to 5:15 PM | 8 ![5](/src/mta_od_data/bullets/5.svg) | 8.0 | 2,645 | 35% | 7,600 | 30% | 8,800 | 23% | 11,600 |
+| Nassau St | Bowery | Delancey St-Essex St | Saturday | 11:15 PM to 12:15 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,394 | 79% | 1,760 | 30% | 4,640 | 22% | 6,288 |
+| Broadway local | 5 Av/59 St | 57 St-7 Av | Saturday | 2:30 PM to 3:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,277 | 67% | 6,350 | 30% | 14,250 | 23% | 18,885 |
+| Myrtle Av | Central Av | Myrtle Av | Weekday | 7:15 AM to 8:15 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,436 | 38% | 6,440 | 30% | 8,120 | 22% | 11,004 |
+| Broadway-7 Av local | 23 St | 18 St | Weekday | 9:15 AM to 10:15 AM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 3,955 | 66% | 6,000 | 30% | 13,200 | 23% | 17,400 |
+| Lenox Av: Harlem-148 St to 96 St | 110 St | 116 St | Weekday | 4:30 PM to 5:30 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 5,270 | 35% | 15,200 | 30% | 17,600 | 23% | 23,200 |
+| 4 Av local | Prospect Av | 25 St | Weekday | 4:30 PM to 5:30 PM | 8 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 3,471 | 38% | 9,200 | 30% | 11,600 | 22% | 15,720 |
+| Pelham local | E 143 St-St Mary's St | E 149 St | Weekday | 4:00 PM to 5:00 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,632 | 35% | 7,600 | 30% | 8,800 | 23% | 11,600 |
+| Lexington Av local | 116 St | 125 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) 7 ![6](/src/mta_od_data/bullets/6.svg) | 15.0 | 4,930 | 30% | 16,500 | 30% | 16,500 | 23% | 21,750 |
+| Concourse local | 161 St-Yankee Stadium | 167 St | Saturday | 4:30 PM to 5:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 2,079 | 58% | 3,600 | 30% | 7,000 | 23% | 9,060 |
+| Canarsie | Halsey St | Myrtle-Wyckoff Avs | Weekday | 8:00 AM to 9:00 AM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 4,811 | 30% | 15,920 | 30% | 16,240 | 22% | 22,008 |
+| Eastern Pkwy local | Nevins St | Atlantic Av | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,532 | 34% | 16,500 | 30% | 18,700 | 22% | 24,650 |
+| 4 Av: 59 St to Bay Ridge-95 St | Bay Ridge Av | 59 St | Weekday | 7:15 AM to 8:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 3,854 | 36% | 10,850 | 30% | 13,050 | 22% | 17,685 |
+| Pelham local | Cypress Av | E 143 St-St Mary's St | Weekday | 3:45 PM to 4:45 PM | 7 ![6](/src/mta_od_data/bullets/6.svg) | 7.0 | 2,273 | 35% | 6,500 | 30% | 7,700 | 22% | 10,150 |
+| Myrtle Av | Seneca Av | Myrtle-Wyckoff Avs | Weekday | 7:15 AM to 8:15 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,396 | 37% | 6,440 | 30% | 8,120 | 22% | 11,004 |
+| Concourse local | 167 St | 161 St-Yankee Stadium | Weekday | 7:00 AM to 8:00 AM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 2,565 | 37% | 6,900 | 29% | 8,700 | 21% | 12,150 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Saratoga Av | Sutter Av-Rutland Rd | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,270 | 35% | 6,500 | 29% | 7,700 | 22% | 10,150 |
+| White Plains Rd local | Simpson St | Intervale Av | Sunday | 6:45 AM to 7:45 AM | 4 ![2](/src/mta_od_data/bullets/2.svg) | 4.0 | 1,296 | 65% | 2,000 | 29% | 4,400 | 22% | 5,800 |
+| Lexington Av local | 116 St | 110 St | Weekday | 5:30 AM to 6:30 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,585 | 65% | 4,000 | 29% | 8,800 | 22% | 11,600 |
+| Queens Blvd: Jamaica Center to Briarwood | Jamaica-Van Wyck | Briarwood | Weekday | 5:00 AM to 6:00 AM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 2,125 | 77% | 2,750 | 29% | 7,250 | 22% | 9,825 |
+| Jamaica: Jamaica Center to 121 St | 121 St | Sutphin Blvd-Archer Av-JFK | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 1,019 | 77% | 1,320 | 29% | 3,480 | 22% | 4,716 |
+| Sea Beach | 18 Av | New Utrecht Av | Weekday | 8:15 AM to 9:15 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 2,866 | 36% | 8,000 | 29% | 9,800 | 23% | 12,684 |
+| Broadway local | 5 Av/59 St | Lexington Av/59 St | Saturday | 5:00 PM to 6:00 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,152 | 65% | 6,350 | 29% | 14,250 | 22% | 18,885 |
+| Broadway local | 8 St-NYU | Prince St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,145 | 65% | 6,350 | 29% | 14,250 | 22% | 18,885 |
+| Queens Blvd local | 75 Av | Forest Hills-71 Av | Weekday | 8:15 AM to 9:15 AM | 12 ![F](/src/mta_od_data/bullets/F.svg) | 12.0 | 5,051 | 31% | 16,200 | 29% | 17,400 | 21% | 23,580 |
+| Queens Blvd local | Elmhurst Av | Grand Av-Newtown | Saturday | 4:45 PM to 5:45 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 2,104 | 77% | 2,750 | 29% | 7,250 | 21% | 9,825 |
+| Queens Blvd: Jamaica-Van Wyck to Kew Gardens-Union Tpke | Kew Gardens-Union Tpke | Jamaica-Van Wyck | Weekday | 3:30 PM to 4:30 PM | 10 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,187 | 33% | 12,500 | 29% | 14,500 | 21% | 19,650 |
+| Lenox Av: Harlem-148 St to 96 St | 116 St | 110 St | Weekday | 7:15 AM to 8:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 10 ![3](/src/mta_od_data/bullets/3.svg) | 20.0 | 6,343 | 32% | 20,000 | 29% | 22,000 | 22% | 29,000 |
+| Astoria | 30 Av | Broadway | Weekday | 8:00 AM to 9:00 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 15.0 | 6,046 | 29% | 21,000 | 29% | 21,000 | 22% | 27,180 |
+| Broadway local | Lexington Av/59 St | 5 Av/59 St | Saturday | 2:15 PM to 3:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,101 | 65% | 6,350 | 29% | 14,250 | 22% | 18,885 |
+| Fulton St local | Broadway Junction | Rockaway Av | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,666 | 76% | 2,200 | 29% | 5,800 | 21% | 8,100 |
+| Sea Beach | Fort Hamilton Pkwy | New Utrecht Av | Weekday | 4:45 PM to 5:45 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 3,217 | 35% | 9,280 | 29% | 11,200 | 22% | 14,496 |
+| Culver local | 7 Av | 4 Av-9 St | Weekday | 8:00 AM to 9:00 AM | 12 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 20.0 | 6,652 | 32% | 20,800 | 29% | 23,200 | 21% | 31,680 |
+| Eastern Pkwy local | Grand Army Plaza | Bergen St | Weekday | 8:00 AM to 9:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,359 | 32% | 16,500 | 29% | 18,700 | 22% | 24,650 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 80 St | Grant Av | Weekday | 6:00 AM to 7:00 AM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 3,730 | 75% | 4,950 | 29% | 13,050 | 20% | 18,225 |
+| Jamaica: 121 St to Broadway Junction | Cypress Hills | Crescent St | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,319 | 36% | 6,440 | 29% | 8,120 | 21% | 11,004 |
+| 4 Av local | 25 St | 36 St | Weekday | 4:30 PM to 5:30 PM | 8 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 3,308 | 36% | 9,200 | 29% | 11,600 | 21% | 15,720 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 181 St | 191 St | Weekday | 4:30 PM to 5:30 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 3,447 | 31% | 11,300 | 28% | 12,100 | 22% | 15,950 |
+| Jamaica: 121 St to Broadway Junction | 111 St | 121 St | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 991 | 75% | 1,320 | 28% | 3,480 | 21% | 4,716 |
+| Queens Blvd local | Forest Hills-71 Av | 75 Av | Weekday | 4:15 PM to 5:15 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 4,540 | 32% | 14,350 | 28% | 15,950 | 21% | 21,615 |
+| 8 Av local | 103 St | 110 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,064 | 75% | 2,750 | 28% | 7,250 | 20% | 10,125 |
+| Concourse express | Fordham Rd | Tremont Av | Weekday | 7:00 AM to 8:00 AM | 6 ![D](/src/mta_od_data/bullets/D.svg) | 6.0 | 2,386 | 36% | 6,720 | 28% | 8,400 | 22% | 10,872 |
+| Queens Blvd local | 46 St | Steinway St | Weekday | 4:45 AM to 5:45 AM | 2 ![E](/src/mta_od_data/bullets/E.svg) 2 ![F](/src/mta_od_data/bullets/F.svg) 2 ![R](/src/mta_od_data/bullets/R.svg) 1 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,801 | 75% | 3,740 | 28% | 9,860 | 21% | 13,362 |
+| Lexington Av local | 125 St | 116 St | Weekday | 7:15 AM to 8:15 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) 8 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 5,919 | 28% | 20,900 | 28% | 20,900 | 21% | 27,550 |
+| Eastern Pkwy local | Nostrand Av | Kingston Av | Weekday | 4:30 PM to 5:30 PM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 2,179 | 34% | 6,500 | 28% | 7,700 | 21% | 10,150 |
+| Broadway local | 57 St-7 Av | 5 Av/59 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 4,025 | 63% | 6,350 | 28% | 14,250 | 21% | 18,885 |
+| Jamaica: 121 St to Broadway Junction | Norwood Av | Crescent St | Weekday | 4:15 PM to 5:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,292 | 36% | 6,440 | 28% | 8,120 | 21% | 11,004 |
+| 8 Av: Inwood-207 St to 168 St | 181 St | 175 St | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,275 | 36% | 9,200 | 28% | 11,600 | 20% | 16,200 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Grant Av | 80 St | Weekday | 4:00 PM to 5:00 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 3,269 | 36% | 9,200 | 28% | 11,600 | 20% | 16,200 |
+| West End: 36 St to Coney Island-Stillwell Av | 18 Av | 79 St | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,752 | 34% | 8,000 | 28% | 9,800 | 22% | 12,684 |
+| Flushing express | Mets-Willets Point | Junction Blvd | Weekday | 7:45 AM to 8:45 AM | 13 ![7X](/src/mta_od_data/bullets/7X.svg) | 13.0 | 4,412 | 29% | 15,290 | 28% | 15,730 | 21% | 20,735 |
+| Fulton St local | Kingston-Throop Avs | Utica Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 2,029 | 74% | 2,750 | 28% | 7,250 | 20% | 10,125 |
+| West End: 36 St to Coney Island-Stillwell Av | 71 St | 79 St | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 3,130 | 34% | 9,280 | 28% | 11,200 | 22% | 14,496 |
+| Eastern Pkwy local | Atlantic Av | Bergen St | Weekday | 5:00 PM to 6:00 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 5,221 | 32% | 16,500 | 28% | 18,700 | 21% | 24,650 |
+| White Plains Rd local | 174 St | West Farms Sq-E Tremont Av | Weekday | 3:30 PM to 4:30 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 15.0 | 4,589 | 33% | 14,100 | 28% | 16,500 | 21% | 21,750 |
+| Concourse express | 145 St | Tremont Av | Weekday | 4:15 PM to 5:15 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,721 | 34% | 8,000 | 28% | 9,800 | 21% | 12,684 |
+| Queens Blvd local | Northern Blvd | 46 St | Weekday | 4:30 AM to 5:30 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) 2 ![F](/src/mta_od_data/bullets/F.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 6.0 | 2,411 | 73% | 3,300 | 28% | 8,700 | 20% | 11,790 |
+| Lenox Av: Harlem-148 St to 96 St | 116 St | 125 St | Weekday | 4:30 PM to 5:30 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 4,877 | 32% | 15,200 | 28% | 17,600 | 21% | 23,200 |
+| Broadway-7 Av local | 18 St | 14 St | Weekday | 9:15 AM to 10:15 AM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 3,657 | 61% | 6,000 | 28% | 13,200 | 21% | 17,400 |
+| Jerome Av local | 183 St | Fordham Rd | Weekday | 3:15 PM to 4:15 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) | 9.0 | 2,740 | 61% | 4,500 | 28% | 9,900 | 21% | 13,050 |
+| Jamaica: 121 St to Broadway Junction | 75 St-Elderts Ln | Cypress Hills | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,245 | 35% | 6,440 | 28% | 8,120 | 20% | 11,004 |
+| Queens Blvd local | 75 Av | Kew Gardens-Union Tpke | Saturday | 4:45 PM to 5:45 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 3,999 | 73% | 5,500 | 28% | 14,500 | 20% | 19,650 |
+| Lexington Av local | Spring St | Bleecker St | Saturday | 3:15 PM to 4:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,027 | 61% | 5,000 | 28% | 11,000 | 21% | 14,500 |
+| Dyre Av | Pelham Pkwy | Morris Park | Weekday | 6:45 AM to 7:45 AM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 1,813 | 34% | 5,400 | 27% | 6,600 | 21% | 8,700 |
+| Nassau St | Canal St | Chambers St | Weekday | 8:30 AM to 9:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 10.0 | 3,182 | 32% | 10,000 | 27% | 11,600 | 20% | 15,720 |
+| Jamaica local | Chauncey St | Halsey St | Weekday | 7:00 AM to 8:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 2 ![Z](/src/mta_od_data/bullets/Z.svg) | 9.0 | 2,858 | 33% | 8,680 | 27% | 10,440 | 20% | 14,148 |
+| Broadway local | 49 St | 57 St-7 Av | Saturday | 4:00 PM to 5:00 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 3,899 | 61% | 6,350 | 27% | 14,250 | 21% | 18,885 |
+| Nostrand Av | Sterling St | Winthrop St | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,505 | 60% | 2,500 | 27% | 5,500 | 21% | 7,250 |
+| White Plains Rd local | Freeman St | Simpson St | Sunday | 6:45 AM to 7:45 AM | 4 ![2](/src/mta_od_data/bullets/2.svg) | 4.0 | 1,203 | 60% | 2,000 | 27% | 4,400 | 21% | 5,800 |
+| Queens Blvd: Jamaica Center to Briarwood | Jamaica-Van Wyck | Sutphin Blvd-Archer Av-JFK | Weekday | 3:30 PM to 4:30 PM | 10 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 3,963 | 32% | 12,500 | 27% | 14,500 | 20% | 19,650 |
+| Myrtle Av | Myrtle Av | Central Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,219 | 34% | 6,440 | 27% | 8,120 | 20% | 11,004 |
+| Broadway-7 Av: Chambers St to South Ferry | WTC Cortlandt | Chambers St | Weekday | 5:00 PM to 6:00 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 4,502 | 27% | 16,500 | 27% | 16,500 | 21% | 21,750 |
+| Lenox Av: Harlem-148 St to 96 St | 125 St | 116 St | Weekday | 8:00 AM to 9:00 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 6,884 | 29% | 23,900 | 27% | 25,300 | 21% | 33,350 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Jay St-MetroTech | Court St | Weekday | 8:15 AM to 9:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 3,545 | 33% | 10,850 | 27% | 13,050 | 20% | 17,685 |
+| Fulton St local | Liberty Av | Broadway Junction | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,571 | 71% | 2,200 | 27% | 5,800 | 19% | 8,100 |
+| Jamaica local | Kosciuszko St | Gates Av | Weekday | 4:00 PM to 5:00 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 2,509 | 34% | 7,360 | 27% | 9,280 | 20% | 12,576 |
+| Jamaica: 121 St to Broadway Junction | 104 St | 111 St | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 931 | 71% | 1,320 | 27% | 3,480 | 20% | 4,716 |
+| Queens Blvd local | 65 St | Northern Blvd | Weekday | 4:30 AM to 5:30 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) 2 ![F](/src/mta_od_data/bullets/F.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 6.0 | 2,326 | 70% | 3,300 | 27% | 8,700 | 20% | 11,790 |
+| Eastern Pkwy local | Bergen St | Grand Army Plaza | Weekday | 5:30 PM to 6:30 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 4,997 | 30% | 16,400 | 27% | 18,700 | 20% | 24,650 |
+| Pelham local | E 149 St | Longwood Av | Weekday | 4:00 PM to 5:00 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,348 | 31% | 7,600 | 27% | 8,800 | 20% | 11,600 |
+| 8 Av local | 96 St | 86 St | Saturday | 1:00 PM to 2:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 1,749 | 70% | 2,489 | 27% | 6,563 | 19% | 9,052 |
+| Brighton local | Cortelyou Rd | Newkirk Plaza | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 2,982 | 32% | 9,280 | 27% | 11,200 | 21% | 14,496 |
+| 4 Av local | 45 St | 53 St | Weekday | 5:15 PM to 6:15 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 3,475 | 32% | 10,850 | 27% | 13,050 | 20% | 17,685 |
+| Pelham: Pelham Bay Park to Parkchester | Castle Hill Av | Parkchester | Weekday | 7:00 AM to 8:00 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 3,211 | 28% | 11,300 | 27% | 12,100 | 20% | 15,950 |
+| Brighton local | Newkirk Plaza | Cortelyou Rd | Weekday | 7:15 AM to 8:15 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 3,331 | 31% | 10,840 | 26% | 12,600 | 20% | 16,308 |
+| Canarsie | Myrtle-Wyckoff Avs | Halsey St | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 3,677 | 28% | 12,960 | 26% | 13,920 | 19% | 18,864 |
+| Culver local | Carroll St | Smith-9 Sts | Weekday | 5:30 PM to 6:30 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) 7 ![G](/src/mta_od_data/bullets/G.svg) | 18.0 | 5,551 | 30% | 18,375 | 26% | 21,025 | 19% | 28,702 |
+| Eastern Pkwy local | Kingston Av | Crown Hts-Utica Av | Weekday | 4:30 PM to 5:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 1,733 | 32% | 5,400 | 26% | 6,600 | 20% | 8,700 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 207 St | Dyckman St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,886 | 29% | 10,000 | 26% | 11,000 | 20% | 14,500 |
+| Sea Beach | New Utrecht Av | 18 Av | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 3,306 | 30% | 10,840 | 26% | 12,600 | 20% | 16,308 |
+| Jamaica local | Broadway Junction | Chauncey St | Weekday | 7:00 AM to 8:00 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 2 ![Z](/src/mta_od_data/bullets/Z.svg) | 9.0 | 2,738 | 32% | 8,680 | 26% | 10,440 | 19% | 14,148 |
+| 8 Av local | 110 St | 116 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,900 | 69% | 2,750 | 26% | 7,250 | 19% | 10,125 |
+| White Plains Rd local | West Farms Sq-E Tremont Av | E 180 St | Weekday | 3:45 PM to 4:45 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 15.0 | 4,319 | 31% | 14,100 | 26% | 16,500 | 20% | 21,750 |
+| Fulton St local | Van Siclen Av | Liberty Av | Weekday | 4:45 AM to 5:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,517 | 69% | 2,200 | 26% | 5,800 | 19% | 8,100 |
+| Queens Blvd local | Briarwood | Kew Gardens-Union Tpke | Weekday | 5:00 AM to 6:00 AM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 3,793 | 69% | 5,500 | 26% | 14,500 | 19% | 19,650 |
+| 4 Av local | 59 St | 53 St | Weekday | 7:15 AM to 8:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) 1 ![W](/src/mta_od_data/bullets/W.svg) | 10.0 | 3,778 | 32% | 11,970 | 26% | 14,450 | 19% | 19,497 |
+| Eastern Pkwy local | Eastern Pkwy | Grand Army Plaza | Weekday | 6:30 AM to 7:30 AM | 6 ![2](/src/mta_od_data/bullets/2.svg) 6 ![3](/src/mta_od_data/bullets/3.svg) | 12.0 | 3,451 | 32% | 10,800 | 26% | 13,200 | 20% | 17,400 |
+| Myrtle Av | Knickerbocker Av | Central Av | Weekday | 7:00 AM to 8:00 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,123 | 33% | 6,440 | 26% | 8,120 | 19% | 11,004 |
+| Queens Blvd local | Jackson Hts-Roosevelt Av | 65 St | Weekday | 4:30 AM to 5:30 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) 2 ![F](/src/mta_od_data/bullets/F.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 6.0 | 2,274 | 69% | 3,300 | 26% | 8,700 | 19% | 11,790 |
+| Flushing: Flushing-Main St to Mets-Willets Point | Flushing-Main St | Mets-Willets Point | Sunday | 1:15 PM to 2:15 PM | 8 ![7](/src/mta_od_data/bullets/7.svg) | 8.0 | 2,530 | 57% | 4,400 | 26% | 9,680 | 20% | 12,760 |
+| Jerome Av local | 183 St | Burnside Av | Weekday | 8:15 AM to 9:15 AM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 2,871 | 29% | 10,000 | 26% | 11,000 | 20% | 14,500 |
+| 8 Av local | 14 St | W 4 St-Wash Sq | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 3,604 | 69% | 5,239 | 26% | 13,813 | 19% | 18,877 |
+| Lenox Av: Harlem-148 St to 96 St | 135 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) 10 ![3](/src/mta_od_data/bullets/3.svg) | 21.0 | 6,024 | 28% | 21,300 | 26% | 23,100 | 20% | 30,450 |
+| Pelham: Pelham Bay Park to Parkchester | Parkchester | Castle Hill Av | Weekday | 4:30 PM to 5:30 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 2,287 | 30% | 7,600 | 26% | 8,800 | 20% | 11,600 |
+| White Plains Rd local | 174 St | Freeman St | Sunday | 6:45 AM to 7:45 AM | 4 ![2](/src/mta_od_data/bullets/2.svg) | 4.0 | 1,142 | 57% | 2,000 | 26% | 4,400 | 20% | 5,800 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 88 St | 80 St | Weekday | 5:30 AM to 6:30 AM | 7 ![A](/src/mta_od_data/bullets/A.svg) | 7.0 | 2,632 | 68% | 3,850 | 26% | 10,150 | 19% | 14,175 |
+| Franklin Av Shuttle | Park Pl | Botanic Garden | Weekday | 3:30 PM to 4:30 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 543 | 32% | 1,680 | 26% | 2,100 | 20% | 2,718 |
+| 8 Av local | W 4 St-Wash Sq | Spring St | Saturday | 10:45 PM to 11:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) 4 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 3,358 | 68% | 4,950 | 26% | 13,050 | 19% | 17,985 |
+| Concourse local | 167 St | 170 St | Saturday | 4:30 PM to 5:30 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,793 | 50% | 3,600 | 26% | 7,000 | 20% | 9,060 |
+| Lenox Av: Harlem-148 St to 96 St | 125 St | 135 St | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 16.0 | 4,506 | 30% | 15,200 | 26% | 17,600 | 19% | 23,200 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 191 St | Dyckman St | Weekday | 3:30 PM to 4:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,816 | 28% | 10,000 | 26% | 11,000 | 19% | 14,500 |
+| 4 Av: 59 St to Bay Ridge-95 St | 59 St | Bay Ridge Av | Weekday | 4:15 PM to 5:15 PM | 7 ![R](/src/mta_od_data/bullets/R.svg) | 7.0 | 2,596 | 32% | 8,050 | 26% | 10,150 | 19% | 13,755 |
+| Sea Beach | 20 Av | 18 Av | Weekday | 8:15 AM to 9:15 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 2,505 | 31% | 8,000 | 26% | 9,800 | 20% | 12,684 |
+| Pelham local | Longwood Av | Hunts Point Av | Weekday | 3:45 PM to 4:45 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 2,249 | 30% | 7,600 | 26% | 8,800 | 19% | 11,600 |
+| Jamaica: 121 St to Broadway Junction | Crescent St | Cypress Hills | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 2,368 | 32% | 7,360 | 26% | 9,280 | 19% | 12,576 |
+| Jamaica: 121 St to Broadway Junction | 85 St-Forest Pkwy | 75 St-Elderts Ln | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 2,069 | 32% | 6,440 | 25% | 8,120 | 19% | 11,004 |
+| Culver local | Smith-9 Sts | 4 Av-9 St | Weekday | 5:30 PM to 6:30 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 5,535 | 29% | 18,950 | 25% | 21,750 | 19% | 29,715 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 80 St | 88 St | Weekday | 4:00 PM to 5:00 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 2,951 | 32% | 9,200 | 25% | 11,600 | 18% | 16,200 |
+| Queens Blvd: Jamaica Center to Briarwood | Briarwood | Jamaica-Van Wyck | Saturday | 4:00 PM to 5:00 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 1,842 | 67% | 2,750 | 25% | 7,250 | 19% | 9,825 |
+| Pelham local | Morrison Av-Soundview | Elder Av | Weekday | 5:15 AM to 6:15 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 2,510 | 56% | 4,500 | 25% | 9,900 | 19% | 13,050 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | Weekday | 8:15 AM to 9:15 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 3,675 | 29% | 12,500 | 25% | 14,500 | 19% | 19,650 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Sutter Av-Rutland Rd | Saratoga Av | Weekday | 4:30 PM to 5:30 PM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 1,949 | 30% | 6,500 | 25% | 7,700 | 19% | 10,150 |
+| Flushing: Flushing-Main St to Mets-Willets Point | Mets-Willets Point | Flushing-Main St | Weekday | 4:00 PM to 5:00 PM | 9 ![7X](/src/mta_od_data/bullets/7X.svg) 8 ![7](/src/mta_od_data/bullets/7.svg) | 17.0 | 5,205 | 25% | 20,570 | 25% | 20,570 | 19% | 27,115 |
+| Brighton local | Newkirk Plaza | Avenue H | Weekday | 4:30 PM to 5:30 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 2,475 | 31% | 8,000 | 25% | 9,800 | 20% | 12,684 |
+| Myrtle Av | Forest Av | Seneca Av | Weekday | 7:15 AM to 8:15 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 2,034 | 32% | 6,440 | 25% | 8,120 | 18% | 11,004 |
+| White Plains Rd local | Pelham Pkwy | Allerton Av | Weekday | 3:45 PM to 4:45 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 1,923 | 30% | 6,500 | 25% | 7,700 | 19% | 10,150 |
+| 8 Av local | 116 St | 125 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,808 | 66% | 2,750 | 25% | 7,250 | 18% | 10,125 |
+| Jamaica: 121 St to Broadway Junction | Cypress Hills | 75 St-Elderts Ln | Weekday | 4:15 PM to 5:15 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 2,313 | 31% | 7,360 | 25% | 9,280 | 18% | 12,576 |
+| Astoria | Broadway | 30 Av | Weekday | 5:30 PM to 6:30 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 14.0 | 4,879 | 25% | 19,280 | 25% | 19,600 | 19% | 25,368 |
+| 8 Av local | Spring St | Canal St | Saturday | 10:45 PM to 11:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) 4 ![E](/src/mta_od_data/bullets/E.svg) | 9.0 | 3,245 | 66% | 4,950 | 25% | 13,050 | 18% | 17,985 |
+| 8 Av local | 135 St | 145 St | Weekday | 5:15 PM to 6:15 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 2,157 | 31% | 6,900 | 25% | 8,700 | 18% | 12,150 |
+| Eastern Pkwy local | Franklin Av | Eastern Pkwy | Weekday | 5:15 AM to 6:15 AM | 5 ![2](/src/mta_od_data/bullets/2.svg) 4 ![4](/src/mta_od_data/bullets/4.svg) 1 ![3](/src/mta_od_data/bullets/3.svg) | 10.0 | 2,710 | 54% | 5,000 | 25% | 11,000 | 19% | 14,500 |
+| Jamaica local | Gates Av | Halsey St | Weekday | 4:00 PM to 5:00 PM | 8 ![J](/src/mta_od_data/bullets/J.svg) | 8.0 | 2,278 | 31% | 7,360 | 25% | 9,280 | 18% | 12,576 |
+| Canarsie | Wilson Av | Halsey St | Weekday | 8:00 AM to 9:00 AM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 3,982 | 25% | 15,920 | 25% | 16,240 | 18% | 22,008 |
+| Concourse local | 170 St | 167 St | Saturday | 8:15 AM to 9:15 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,714 | 48% | 3,600 | 24% | 7,000 | 19% | 9,060 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Rockaway Blvd | 88 St | Weekday | 5:30 AM to 6:30 AM | 6 ![A](/src/mta_od_data/bullets/A.svg) | 6.0 | 2,124 | 64% | 3,300 | 24% | 8,700 | 17% | 12,150 |
+| Myrtle Av | Myrtle-Wyckoff Avs | Seneca Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 1,982 | 31% | 6,440 | 24% | 8,120 | 18% | 11,004 |
+| 8 Av local | 135 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 7 ![B](/src/mta_od_data/bullets/B.svg) 6 ![C](/src/mta_od_data/bullets/C.svg) | 13.0 | 4,392 | 31% | 14,296 | 24% | 18,026 | 18% | 25,038 |
+| Jamaica: 121 St to Broadway Junction | Woodhaven Blvd | 104 St | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 848 | 64% | 1,320 | 24% | 3,480 | 18% | 4,716 |
+| White Plains Rd local | Bronx Park East | E 180 St | Weekday | 8:30 AM to 9:30 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 2,401 | 27% | 8,800 | 24% | 9,900 | 18% | 13,050 |
+| White Plains Rd local | West Farms Sq-E Tremont Av | 174 St | Sunday | 6:45 AM to 7:45 AM | 4 ![2](/src/mta_od_data/bullets/2.svg) | 4.0 | 1,062 | 53% | 2,000 | 24% | 4,400 | 18% | 5,800 |
+| Canarsie | 8 Av | 6 Av | Weekday | 5:00 PM to 6:00 PM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 4,454 | 24% | 18,560 | 24% | 18,560 | 18% | 25,152 |
+| Brighton local | Avenue H | Newkirk Plaza | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 2,687 | 29% | 9,280 | 24% | 11,200 | 19% | 14,496 |
+| 8 Av local | 103 St | 96 St | Sunday | 10:00 AM to 11:00 AM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 1,561 | 63% | 2,489 | 24% | 6,563 | 17% | 9,052 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 104 St | Rockaway Blvd | Weekday | 6:45 AM to 7:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,377 | 30% | 4,600 | 24% | 5,800 | 17% | 8,100 |
+| Brighton local | Avenue H | Avenue J | Weekday | 4:30 PM to 5:30 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 2,322 | 29% | 8,000 | 24% | 9,800 | 18% | 12,684 |
+| 8 Av local | Spring St | W 4 St-Wash Sq | Saturday | 3:00 PM to 4:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 3,272 | 62% | 5,239 | 24% | 13,813 | 17% | 18,877 |
+| Myrtle Av | Central Av | Knickerbocker Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 1,921 | 30% | 6,440 | 24% | 8,120 | 17% | 11,004 |
+| 8 Av local | 125 St | 135 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,714 | 62% | 2,750 | 24% | 7,250 | 17% | 10,125 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Rockaway Av | Saratoga Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 1,820 | 28% | 6,500 | 24% | 7,700 | 18% | 10,150 |
+| Franklin Av Shuttle | Franklin Av | Park Pl | Weekday | 5:00 PM to 6:00 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 493 | 29% | 1,680 | 23% | 2,100 | 18% | 2,718 |
+| Jamaica: 121 St to Broadway Junction | 121 St | 111 St | Weekday | 5:30 PM to 6:30 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 1,627 | 29% | 5,520 | 23% | 6,960 | 17% | 9,432 |
+| Queens Blvd local | Kew Gardens-Union Tpke | Briarwood | Weekday | 4:15 PM to 5:15 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 3,725 | 26% | 14,350 | 23% | 15,950 | 17% | 21,615 |
+| Sea Beach | 18 Av | 20 Av | Weekday | 4:30 PM to 5:30 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 2,284 | 29% | 8,000 | 23% | 9,800 | 18% | 12,684 |
+| Jamaica: Jamaica Center to 121 St | Sutphin Blvd-Archer Av-JFK | 121 St | Weekday | 5:45 PM to 6:45 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 1,621 | 29% | 5,520 | 23% | 6,960 | 17% | 9,432 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 88 St | Rockaway Blvd | Weekday | 4:00 PM to 5:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 3,027 | 28% | 10,850 | 23% | 13,050 | 17% | 18,225 |
+| Franklin Av Shuttle | Botanic Garden | Prospect Park | Weekday | 7:45 AM to 8:45 AM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 487 | 29% | 1,680 | 23% | 2,100 | 18% | 2,718 |
+| Nostrand Av | Beverly Rd | Church Av | Weekday | 7:00 AM to 8:00 AM | 8 ![5](/src/mta_od_data/bullets/5.svg) 7 ![2](/src/mta_od_data/bullets/2.svg) | 15.0 | 3,818 | 27% | 14,100 | 23% | 16,500 | 18% | 21,750 |
+| Myrtle Av | Myrtle-Wyckoff Avs | Knickerbocker Av | Weekday | 7:00 AM to 8:00 AM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 1,869 | 29% | 6,440 | 23% | 8,120 | 17% | 11,004 |
+| Concourse local | 170 St | 174-175 Sts | Saturday | 5:00 PM to 6:00 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,600 | 44% | 3,600 | 23% | 7,000 | 18% | 9,060 |
+| Fulton St local | Utica Av | Ralph Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,656 | 60% | 2,750 | 23% | 7,250 | 16% | 10,125 |
+| Culver local | 15 St-Prospect Park | 7 Av | Weekday | 8:00 AM to 9:00 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 4,967 | 26% | 18,950 | 23% | 21,750 | 17% | 29,715 |
+| Eastern Pkwy local | Grand Army Plaza | Eastern Pkwy | Saturday | 7:30 PM to 8:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) 5 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 2,762 | 50% | 5,500 | 23% | 12,100 | 17% | 15,950 |
+| Jamaica: 121 St to Broadway Junction | Woodhaven Blvd | 85 St-Forest Pkwy | Weekday | 6:30 AM to 7:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 1,847 | 29% | 6,440 | 23% | 8,120 | 17% | 11,004 |
+| Nostrand Av | Winthrop St | Church Av | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 1,250 | 50% | 2,500 | 23% | 5,500 | 17% | 7,250 |
+| 8 Av local | 135 St | 145 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,647 | 60% | 2,750 | 23% | 7,250 | 16% | 10,125 |
+| 4 Av: 59 St to Bay Ridge-95 St | 77 St | Bay Ridge Av | Weekday | 7:15 AM to 8:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 2,962 | 27% | 10,850 | 23% | 13,050 | 17% | 17,685 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | 207 St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,495 | 25% | 10,000 | 23% | 11,000 | 17% | 14,500 |
+| White Plains Rd local | Pelham Pkwy | Bronx Park East | Weekday | 8:30 AM to 9:30 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 2,244 | 25% | 8,800 | 23% | 9,900 | 17% | 13,050 |
+| Jerome Av local | Fordham Rd | 183 St | Weekday | 8:15 AM to 9:15 AM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 2,492 | 25% | 10,000 | 23% | 11,000 | 17% | 14,500 |
+| 8 Av: Inwood-207 St to 168 St | 175 St | 181 St | Weekday | 5:45 PM to 6:45 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 2,955 | 27% | 10,850 | 23% | 13,050 | 16% | 18,225 |
+| Canarsie | Bushwick Av-Aberdeen St | Wilson Av | Weekday | 7:15 AM to 8:15 AM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 4,196 | 23% | 18,560 | 23% | 18,560 | 17% | 25,152 |
+| West End: 36 St to Coney Island-Stillwell Av | 79 St | 18 Av | Weekday | 5:45 PM to 6:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 2,531 | 27% | 9,280 | 23% | 11,200 | 17% | 14,496 |
+| Queens Blvd express | Parsons Blvd | Kew Gardens-Union Tpke | Weekday | 7:00 AM to 8:00 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 980 | 28% | 3,450 | 23% | 4,350 | 17% | 5,895 |
+| Jamaica: 121 St to Broadway Junction | 85 St-Forest Pkwy | Woodhaven Blvd | Weekday | 5:45 AM to 6:45 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 784 | 59% | 1,320 | 23% | 3,480 | 17% | 4,716 |
+| Brighton local | Avenue J | Avenue H | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 2,521 | 27% | 9,280 | 23% | 11,200 | 17% | 14,496 |
+| 42 St Shuttle | Times Sq-42 St | Grand Central-42 St | Weekday | 9:00 AM to 10:00 AM | 18 ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 18.0 | 2,668 | 22% | 11,880 | 22% | 11,880 | 17% | 15,660 |
+| Myrtle Av | Knickerbocker Av | Myrtle-Wyckoff Avs | Weekday | 5:30 PM to 6:30 PM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 1,563 | 28% | 5,520 | 22% | 6,960 | 17% | 9,432 |
+| 4 Av local | 53 St | 59 St | Weekday | 5:15 PM to 6:15 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 2,928 | 27% | 10,850 | 22% | 13,050 | 17% | 17,685 |
+| White Plains Rd local | E 180 St | West Farms Sq-E Tremont Av | Sunday | 6:45 AM to 7:45 AM | 4 ![2](/src/mta_od_data/bullets/2.svg) | 4.0 | 987 | 49% | 2,000 | 22% | 4,400 | 17% | 5,800 |
+| Queens Blvd local | Grand Av-Newtown | Woodhaven Blvd | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 3,241 | 59% | 5,500 | 22% | 14,500 | 16% | 19,650 |
+| Jamaica: 121 St to Broadway Junction | 75 St-Elderts Ln | 85 St-Forest Pkwy | Weekday | 4:15 PM to 5:15 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 1,813 | 28% | 6,440 | 22% | 8,120 | 16% | 11,004 |
+| Queens Blvd local | Sutphin Blvd | Briarwood | Weekday | 4:45 AM to 5:45 AM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 1,292 | 59% | 2,200 | 22% | 5,800 | 16% | 7,860 |
+| Sea Beach | Bay Pkwy | 20 Av | Weekday | 8:15 AM to 9:15 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 2,174 | 27% | 8,000 | 22% | 9,800 | 17% | 12,684 |
+| Lexington Av local | Bleecker St | Spring St | Saturday | 1:45 PM to 2:45 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 2,437 | 49% | 5,000 | 22% | 11,000 | 17% | 14,500 |
+| Queens Blvd local | Woodhaven Blvd | Grand Av-Newtown | Saturday | 2:00 PM to 3:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,604 | 58% | 2,750 | 22% | 7,250 | 16% | 9,825 |
+| Canarsie | Halsey St | Wilson Av | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 3,335 | 23% | 14,440 | 22% | 15,080 | 16% | 20,436 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Dyckman St | 207 St | Weekday | 4:00 PM to 5:00 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,919 | 23% | 12,600 | 22% | 13,200 | 17% | 17,400 |
+| Concourse local | 174-175 Sts | 170 St | Saturday | 8:15 AM to 9:15 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,548 | 43% | 3,600 | 22% | 7,000 | 17% | 9,060 |
+| Pelham local | Hunts Point Av | Whitlock Av | Weekday | 3:45 PM to 4:45 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 1,945 | 26% | 7,600 | 22% | 8,800 | 17% | 11,600 |
+| Eastern Pkwy local | Eastern Pkwy | Franklin Av | Saturday | 7:30 PM to 8:30 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) 5 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 2,664 | 48% | 5,500 | 22% | 12,100 | 17% | 15,950 |
+| Jerome Av local | Fordham Rd | Kingsbridge Rd | Weekday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 1,936 | 48% | 4,000 | 22% | 8,800 | 17% | 11,600 |
+| Jamaica local | Halsey St | Chauncey St | Weekday | 4:00 PM to 5:00 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 1,782 | 28% | 6,440 | 22% | 8,120 | 16% | 11,004 |
+| Jamaica: 121 St to Broadway Junction | 111 St | 104 St | Weekday | 5:30 PM to 6:30 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 1,520 | 28% | 5,520 | 22% | 6,960 | 16% | 9,432 |
+| Brighton local | Avenue J | Avenue M | Weekday | 4:30 PM to 5:30 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 2,133 | 27% | 8,000 | 22% | 9,800 | 17% | 12,684 |
+| Culver local | 4 Av-9 St | 7 Av | Weekday | 5:30 PM to 6:30 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 18.0 | 4,414 | 26% | 17,100 | 22% | 20,300 | 16% | 27,750 |
+| Dyre Av | E 180 St | Morris Park | Weekday | 5:00 PM to 6:00 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 1,672 | 26% | 6,500 | 22% | 7,700 | 16% | 10,150 |
+| Jamaica local | Chauncey St | Broadway Junction | Weekday | 4:00 PM to 5:00 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) | 7.0 | 1,758 | 27% | 6,440 | 22% | 8,120 | 16% | 11,004 |
+| White Plains Rd local | Allerton Av | Burke Av | Weekday | 3:45 PM to 4:45 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 1,666 | 26% | 6,500 | 22% | 7,700 | 16% | 10,150 |
+| Canarsie | Broadway Junction | Bushwick Av-Aberdeen St | Weekday | 7:15 AM to 8:15 AM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 4,014 | 22% | 18,560 | 22% | 18,560 | 16% | 25,152 |
+| West End: 36 St to Coney Island-Stillwell Av | 20 Av | 18 Av | Weekday | 8:15 AM to 9:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,118 | 26% | 8,000 | 22% | 9,800 | 17% | 12,684 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Marble Hill-225 St | 215 St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,377 | 24% | 10,000 | 22% | 11,000 | 16% | 14,500 |
+| Broadway-7 Av local | Canal St | Houston St | Saturday | 5:00 PM to 6:00 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,375 | 47% | 5,000 | 22% | 11,000 | 16% | 14,500 |
+| Concourse express | Tremont Av | Fordham Rd | Weekday | 4:30 PM to 5:30 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,111 | 26% | 8,000 | 22% | 9,800 | 17% | 12,684 |
+| Nassau St | Chambers St | Canal St | Weekday | 5:45 PM to 6:45 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 7.0 | 1,746 | 27% | 6,440 | 22% | 8,120 | 16% | 11,004 |
+| Dyre Av | Gun Hill Rd | Pelham Pkwy | Weekday | 6:45 AM to 7:45 AM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 1,414 | 26% | 5,400 | 21% | 6,600 | 16% | 8,700 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Jay St-MetroTech | Weekday | 5:15 PM to 6:15 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 2,791 | 26% | 10,850 | 21% | 13,050 | 16% | 17,685 |
+| Franklin Av Shuttle | Botanic Garden | Park Pl | Weekday | 5:15 PM to 6:15 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 448 | 27% | 1,680 | 21% | 2,100 | 16% | 2,718 |
+| Concourse local | 174-175 Sts | Tremont Av | Saturday | 4:45 PM to 5:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,490 | 41% | 3,600 | 21% | 7,000 | 16% | 9,060 |
+| Fulton St local | Ralph Av | Rockaway Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,529 | 56% | 2,750 | 21% | 7,250 | 15% | 10,125 |
+| Fulton St local | Shepherd Av | Van Siclen Av | Weekday | 4:30 AM to 5:30 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,215 | 55% | 2,200 | 21% | 5,800 | 15% | 8,100 |
+| 8 Av local | Canal St | Spring St | Saturday | 3:00 PM to 4:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 2,879 | 55% | 5,239 | 21% | 13,813 | 15% | 18,877 |
+| Canarsie | Wilson Av | Bushwick Av-Aberdeen St | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 2,898 | 22% | 12,960 | 21% | 13,920 | 15% | 18,864 |
+| Pelham local | St Lawrence Av | Morrison Av-Soundview | Weekday | 5:15 AM to 6:15 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 2,057 | 46% | 4,500 | 21% | 9,900 | 16% | 13,050 |
+| Queens Blvd local | Briarwood | Sutphin Blvd | Weekday | 4:15 PM to 5:15 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 3,313 | 23% | 14,350 | 21% | 15,950 | 15% | 21,615 |
+| 8 Av local | 110 St | 103 St | Sunday | 10:00 AM to 11:00 AM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 1,362 | 55% | 2,489 | 21% | 6,563 | 15% | 9,052 |
+| Pelham local | Whitlock Av | Elder Av | Weekday | 3:45 PM to 4:45 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 1,822 | 24% | 7,600 | 21% | 8,800 | 16% | 11,600 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Aqueduct-N Conduit Av | Aqueduct Racetrack | Weekday | 5:45 AM to 6:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,200 | 55% | 2,200 | 21% | 5,800 | 15% | 8,100 |
+| Broadway-7 Av: Chambers St to South Ferry | Chambers St | WTC Cortlandt | Weekday | 7:45 AM to 8:45 AM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 3,175 | 21% | 15,200 | 21% | 15,400 | 16% | 20,300 |
+| Jamaica: 121 St to Broadway Junction | 104 St | Woodhaven Blvd | Weekday | 6:30 AM to 7:30 AM | 6 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 7.0 | 1,669 | 26% | 6,440 | 21% | 8,120 | 15% | 11,004 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | Weekday | 5:00 PM to 6:00 PM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 2,979 | 24% | 12,500 | 21% | 14,500 | 15% | 19,650 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Saratoga Av | Rockaway Av | Weekday | 4:15 PM to 5:15 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 1,350 | 25% | 5,400 | 20% | 6,600 | 16% | 8,700 |
+| Myrtle Av | Seneca Av | Forest Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 1,657 | 26% | 6,440 | 20% | 8,120 | 15% | 11,004 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Rockaway Blvd | Aqueduct Racetrack | Weekday | 4:00 PM to 5:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,178 | 26% | 4,600 | 20% | 5,800 | 15% | 8,100 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Aqueduct Racetrack | Aqueduct-N Conduit Av | Weekday | 4:00 PM to 5:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,178 | 26% | 4,600 | 20% | 5,800 | 15% | 8,100 |
+| Concourse local | Tremont Av | 174-175 Sts | Saturday | 8:15 AM to 9:15 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,413 | 39% | 3,600 | 20% | 7,000 | 16% | 9,060 |
+| Canarsie | Bushwick Av-Aberdeen St | Broadway Junction | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 2,787 | 22% | 12,960 | 20% | 13,920 | 15% | 18,864 |
+| Pelham: Pelham Bay Park to Parkchester | Zerega Av | Castle Hill Av | Weekday | 7:15 AM to 8:15 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 2,423 | 21% | 11,300 | 20% | 12,100 | 15% | 15,950 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 111 St | 104 St | Weekday | 6:45 AM to 7:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,161 | 25% | 4,600 | 20% | 5,800 | 14% | 8,100 |
+| Canarsie | Atlantic Av | Broadway Junction | Weekday | 7:15 AM to 8:15 AM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 3,713 | 20% | 18,560 | 20% | 18,560 | 15% | 25,152 |
+| Brighton local | Kings Hwy | Avenue U | Weekday | 4:30 PM to 5:30 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,956 | 24% | 8,000 | 20% | 9,800 | 15% | 12,684 |
+| Queens Blvd local | Woodhaven Blvd | 63 Dr-Rego Park | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 2,888 | 53% | 5,500 | 20% | 14,500 | 15% | 19,650 |
+| Brighton local | Avenue M | Avenue J | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 2,225 | 24% | 9,280 | 20% | 11,200 | 15% | 14,496 |
+| Broadway-7 Av local | Houston St | Canal St | Weekday | 9:15 AM to 10:15 AM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,621 | 44% | 6,000 | 20% | 13,200 | 15% | 17,400 |
+| Broadway local | Canal St | Prince St | Saturday | 2:30 PM to 3:30 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,433 | 52% | 2,750 | 20% | 7,250 | 15% | 9,825 |
+| 4 Av: 59 St to Bay Ridge-95 St | Bay Ridge Av | 77 St | Weekday | 4:15 PM to 5:15 PM | 7 ![R](/src/mta_od_data/bullets/R.svg) | 7.0 | 2,005 | 25% | 8,050 | 20% | 10,150 | 15% | 13,755 |
+| White Plains Rd local | Burke Av | Gun Hill Rd | Weekday | 4:00 PM to 5:00 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 1,517 | 23% | 6,500 | 20% | 7,700 | 15% | 10,150 |
+| Queens Blvd local | Parsons Blvd | Sutphin Blvd | Weekday | 4:45 AM to 5:45 AM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 1,143 | 52% | 2,200 | 20% | 5,800 | 15% | 7,860 |
+| Fulton St local | Rockaway Av | Broadway Junction | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,424 | 52% | 2,750 | 20% | 7,250 | 14% | 10,125 |
+| Pelham: Pelham Bay Park to Parkchester | Castle Hill Av | Zerega Av | Weekday | 4:45 PM to 5:45 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 1,729 | 23% | 7,600 | 20% | 8,800 | 15% | 11,600 |
+| Fulton St local | Euclid Av | Shepherd Av | Weekday | 4:30 AM to 5:30 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,136 | 52% | 2,200 | 20% | 5,800 | 14% | 8,100 |
+| Broadway-7 Av local | Franklin St | Canal St | Saturday | 5:15 PM to 6:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,153 | 43% | 5,000 | 20% | 11,000 | 15% | 14,500 |
+| Brighton local | Avenue M | Kings Hwy | Weekday | 4:30 PM to 5:30 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,918 | 24% | 8,000 | 20% | 9,800 | 15% | 12,684 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Rockaway Blvd | 104 St | Weekday | 4:15 PM to 5:15 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,129 | 25% | 4,600 | 19% | 5,800 | 14% | 8,100 |
+| Sea Beach | 20 Av | Bay Pkwy | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 2,448 | 23% | 10,840 | 19% | 12,600 | 15% | 16,308 |
+| Nassau St | Chambers St | Fulton St | Weekday | 8:30 AM to 9:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 10.0 | 2,247 | 22% | 10,000 | 19% | 11,600 | 14% | 15,720 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Junius St | Rockaway Av | Weekday | 7:45 AM to 8:45 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 1,489 | 23% | 6,500 | 19% | 7,700 | 15% | 10,150 |
+| Brighton local | Avenue U | Kings Hwy | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 2,164 | 23% | 9,280 | 19% | 11,200 | 15% | 14,496 |
+| Dyre Av | Morris Park | Pelham Pkwy | Weekday | 5:00 PM to 6:00 PM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 1,274 | 24% | 5,400 | 19% | 6,600 | 15% | 8,700 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Howard Beach-JFK | Aqueduct-N Conduit Av | Weekday | 5:45 AM to 6:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,119 | 51% | 2,200 | 19% | 5,800 | 14% | 8,100 |
+| Nostrand Av | Newkirk Av-Little Haiti | Beverly Rd | Weekday | 7:00 AM to 8:00 AM | 8 ![5](/src/mta_od_data/bullets/5.svg) 7 ![2](/src/mta_od_data/bullets/2.svg) | 15.0 | 3,183 | 23% | 14,100 | 19% | 16,500 | 15% | 21,750 |
+| Canarsie | Sutter Av | Atlantic Av | Weekday | 8:00 AM to 9:00 AM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 3,098 | 19% | 15,920 | 19% | 16,240 | 14% | 22,008 |
+| White Plains Rd local | Allerton Av | Pelham Pkwy | Weekday | 8:15 AM to 9:15 AM | 8 ![2](/src/mta_od_data/bullets/2.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 1,886 | 22% | 8,500 | 19% | 9,900 | 14% | 13,050 |
+| 8 Av local | 145 St | 155 St | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,379 | 50% | 2,750 | 19% | 7,250 | 14% | 10,125 |
+| Culver local | Fort Hamilton Pkwy | 15 St-Prospect Park | Weekday | 8:00 AM to 9:00 AM | 11 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 19.0 | 4,136 | 22% | 18,950 | 19% | 21,750 | 14% | 29,715 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Aqueduct Racetrack | Rockaway Blvd | Weekday | 6:15 AM to 7:15 AM | 6 ![A](/src/mta_od_data/bullets/A.svg) | 6.0 | 1,654 | 50% | 3,300 | 19% | 8,700 | 14% | 12,150 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 207 St | 215 St | Weekday | 4:45 PM to 5:45 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,509 | 20% | 12,600 | 19% | 13,200 | 14% | 17,400 |
+| Astoria | Astoria Blvd | 30 Av | Weekday | 8:00 AM to 9:00 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) 7 ![W](/src/mta_od_data/bullets/W.svg) | 15.0 | 3,991 | 19% | 21,000 | 19% | 21,000 | 15% | 27,180 |
+| Broadway local | Prince St | Canal St | Saturday | 3:30 PM to 4:30 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,377 | 50% | 2,750 | 19% | 7,250 | 14% | 9,825 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Aqueduct-N Conduit Av | Howard Beach-JFK | Weekday | 4:00 PM to 5:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 1,096 | 24% | 4,600 | 19% | 5,800 | 14% | 8,100 |
+| Franklin Av Shuttle | Park Pl | Franklin Av | Saturday | 2:30 PM to 3:30 PM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 396 | 37% | 1,080 | 19% | 2,100 | 15% | 2,718 |
+| Canarsie | 6 Av | 8 Av | Saturday | 11:15 PM to 12:15 AM | 6 ![L](/src/mta_od_data/bullets/L.svg) | 6.0 | 1,308 | 50% | 2,640 | 19% | 6,960 | 14% | 9,432 |
+| 8 Av: Inwood-207 St to 168 St | 190 St | 181 St | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 2,175 | 24% | 9,200 | 19% | 11,600 | 13% | 16,200 |
+| Queens Blvd local | Sutphin Blvd | Parsons Blvd | Weekday | 4:15 PM to 5:15 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 2,985 | 21% | 14,350 | 19% | 15,950 | 14% | 21,615 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | Weekday | 4:45 PM to 5:45 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,456 | 19% | 12,600 | 19% | 13,200 | 14% | 17,400 |
+| Lexington Av local | Canal St | Spring St | Saturday | 3:30 PM to 4:30 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 2,036 | 41% | 5,000 | 19% | 11,000 | 14% | 14,500 |
+| Brighton express | Sheepshead Bay | Kings Hwy | Weekday | 7:45 AM to 8:45 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) | 9.0 | 2,379 | 22% | 10,850 | 18% | 13,050 | 13% | 18,225 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 231 St | Marble Hill-225 St | Weekday | 8:15 AM to 9:15 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 1,795 | 20% | 8,800 | 18% | 9,900 | 14% | 13,050 |
+| 8 Av local | 116 St | 110 St | Weekday | 7:30 AM to 8:30 AM | 6 ![B](/src/mta_od_data/bullets/B.svg) 6 ![C](/src/mta_od_data/bullets/C.svg) | 12.0 | 3,004 | 23% | 13,146 | 18% | 16,576 | 13% | 23,013 |
+| Broadway-7 Av local | Chambers St | Franklin St | Saturday | 5:15 PM to 6:15 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 1,989 | 40% | 5,000 | 18% | 11,000 | 14% | 14,500 |
+| Nassau St | Fulton St | Chambers St | Weekday | 5:45 PM to 6:45 PM | 7 ![J](/src/mta_od_data/bullets/J.svg) 1 ![Z](/src/mta_od_data/bullets/Z.svg) | 8.0 | 1,667 | 23% | 7,360 | 18% | 9,280 | 13% | 12,576 |
+| Queens Blvd local | 63 Dr-Rego Park | 67 Av | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 4 ![F](/src/mta_od_data/bullets/F.svg) | 9.0 | 2,342 | 47% | 4,950 | 18% | 13,050 | 13% | 17,685 |
+| Culver local | Ditmas Av | Church Av | Weekday | 7:30 AM to 8:30 AM | 9 ![F](/src/mta_od_data/bullets/F.svg) 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 10.0 | 2,601 | 21% | 12,500 | 18% | 14,500 | 13% | 19,650 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Rockaway Av | Junius St | Weekday | 4:45 PM to 5:45 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 1,165 | 22% | 5,400 | 18% | 6,600 | 13% | 8,700 |
+| Culver local | 7 Av | 15 St-Prospect Park | Weekday | 4:00 PM to 5:00 PM | 9 ![F](/src/mta_od_data/bullets/F.svg) 7 ![G](/src/mta_od_data/bullets/G.svg) | 16.0 | 3,197 | 21% | 14,875 | 18% | 18,125 | 13% | 24,772 |
+| Brighton local | Kings Hwy | Avenue M | Saturday | 8:15 AM to 9:15 AM | 6 ![Q](/src/mta_od_data/bullets/Q.svg) | 6.0 | 1,479 | 34% | 4,320 | 18% | 8,400 | 14% | 10,872 |
+| Pelham: Pelham Bay Park to Parkchester | Westchester Sq-E Tremont Av | Zerega Av | Weekday | 7:15 AM to 8:15 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 2,129 | 19% | 11,300 | 18% | 12,100 | 13% | 15,950 |
+| Concourse local | Tremont Av | 182-183 Sts | Saturday | 4:45 PM to 5:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,223 | 34% | 3,600 | 17% | 7,000 | 13% | 9,060 |
+| Pelham: Pelham Bay Park to Parkchester | Zerega Av | Westchester Sq-E Tremont Av | Weekday | 4:45 PM to 5:45 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 1,532 | 20% | 7,600 | 17% | 8,800 | 13% | 11,600 |
+| Franklin Av Shuttle | Prospect Park | Botanic Garden | Weekday | 7:30 AM to 8:30 AM | 6 ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 6.0 | 365 | 22% | 1,680 | 17% | 2,100 | 13% | 2,718 |
+| West End: 36 St to Coney Island-Stillwell Av | 18 Av | 20 Av | Weekday | 4:45 PM to 5:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 1,942 | 21% | 9,280 | 17% | 11,200 | 13% | 14,496 |
+| Canarsie | Livonia Av | Sutter Av | Weekday | 7:45 AM to 8:45 AM | 14 ![L](/src/mta_od_data/bullets/L.svg) | 14.0 | 2,804 | 18% | 15,920 | 17% | 16,240 | 13% | 22,008 |
+| Broadway local | Canal St | City Hall | Saturday | 3:45 PM to 4:45 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,251 | 45% | 2,750 | 17% | 7,250 | 13% | 9,825 |
+| Jerome Av local | Kingsbridge Rd | Fordham Rd | Weekday | 7:00 AM to 8:00 AM | 15 ![4](/src/mta_od_data/bullets/4.svg) | 15.0 | 2,846 | 17% | 16,500 | 17% | 16,500 | 13% | 21,750 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 67 St | Broad Channel | Weekday | 6:15 AM to 7:15 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 992 | 45% | 2,200 | 17% | 5,800 | 12% | 8,100 |
+| Myrtle Av | Fresh Pond Rd | Forest Av | Weekday | 7:15 AM to 8:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) | 8.0 | 1,586 | 22% | 7,360 | 17% | 9,280 | 13% | 12,576 |
+| Pelham local | Parkchester | St Lawrence Av | Weekday | 5:15 AM to 6:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 1,503 | 38% | 4,000 | 17% | 8,800 | 13% | 11,600 |
+| Queens Blvd local | 67 Av | Forest Hills-71 Av | Saturday | 10:30 PM to 11:30 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 2,469 | 45% | 5,500 | 17% | 14,500 | 13% | 19,650 |
+| Queens Blvd local | 63 Dr-Rego Park | Woodhaven Blvd | Sunday | 10:45 PM to 11:45 PM | 4 ![F](/src/mta_od_data/bullets/F.svg) 3 ![E](/src/mta_od_data/bullets/E.svg) | 7.0 | 1,728 | 45% | 3,850 | 17% | 10,150 | 13% | 13,755 |
+| Canarsie | Broadway Junction | Atlantic Av | Weekday | 4:15 PM to 5:15 PM | 13 ![L](/src/mta_od_data/bullets/L.svg) | 13.0 | 2,560 | 18% | 14,440 | 17% | 15,080 | 13% | 20,436 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Broad Channel | Howard Beach-JFK | Weekday | 5:45 AM to 6:45 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 984 | 45% | 2,200 | 17% | 5,800 | 12% | 8,100 |
+| Jamaica: Jamaica Center to 121 St | Sutphin Blvd-Archer Av-JFK | Jamaica Center | Weekday | 5:30 AM to 6:30 AM | 3 ![J](/src/mta_od_data/bullets/J.svg) | 3.0 | 589 | 45% | 1,320 | 17% | 3,480 | 12% | 4,716 |
+| Astoria | 30 Av | Astoria Blvd | Weekday | 5:30 PM to 6:30 PM | 7 ![N](/src/mta_od_data/bullets/N.svg) 6 ![W](/src/mta_od_data/bullets/W.svg) | 13.0 | 3,071 | 17% | 17,560 | 17% | 18,200 | 13% | 23,556 |
+| Queens Blvd local | 67 Av | 63 Dr-Rego Park | Sunday | 10:45 PM to 11:45 PM | 4 ![F](/src/mta_od_data/bullets/F.svg) 3 ![E](/src/mta_od_data/bullets/E.svg) | 7.0 | 1,707 | 44% | 3,850 | 17% | 10,150 | 12% | 13,755 |
+| Queens Blvd: Jamaica Center to Briarwood | Jamaica Center | Sutphin Blvd-Archer Av-JFK | Weekday | 5:15 AM to 6:15 AM | 7 ![E](/src/mta_od_data/bullets/E.svg) | 7.0 | 1,703 | 44% | 3,850 | 17% | 10,150 | 12% | 13,755 |
+| 8 Av local | 125 St | 116 St | Sunday | 10:00 AM to 11:00 AM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 1,098 | 44% | 2,489 | 17% | 6,563 | 12% | 9,052 |
+| Broadway local | City Hall | Cortlandt St | Saturday | 3:45 PM to 4:45 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,207 | 44% | 2,750 | 17% | 7,250 | 12% | 9,825 |
+| Canarsie | Atlantic Av | Sutter Av | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 2,300 | 18% | 12,960 | 17% | 13,920 | 12% | 18,864 |
+| Canarsie | Canarsie-Rockaway Pkwy | East 105 St | Weekday | 7:00 AM to 8:00 AM | 10 ![L](/src/mta_od_data/bullets/L.svg) | 10.0 | 1,914 | 19% | 10,000 | 17% | 11,600 | 12% | 15,720 |
+| Queens Blvd local | Forest Hills-71 Av | 67 Av | Sunday | 10:30 PM to 11:30 PM | 4 ![E](/src/mta_od_data/bullets/E.svg) 3 ![F](/src/mta_od_data/bullets/F.svg) 1 ![R](/src/mta_od_data/bullets/R.svg) | 8.0 | 1,911 | 43% | 4,400 | 16% | 11,600 | 12% | 15,720 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 104 St | 111 St | Weekday | 4:15 PM to 5:15 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 955 | 21% | 4,600 | 16% | 5,800 | 12% | 8,100 |
+| Nostrand Av | Church Av | Beverly Rd | Saturday | 7:45 PM to 8:45 PM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 901 | 36% | 2,500 | 16% | 5,500 | 12% | 7,250 |
+| West End: 36 St to Coney Island-Stillwell Av | Bay Pkwy | 20 Av | Weekday | 8:15 AM to 9:15 AM | 6 ![D](/src/mta_od_data/bullets/D.svg) | 6.0 | 1,375 | 20% | 6,720 | 16% | 8,400 | 13% | 10,872 |
+| White Plains Rd local | Burke Av | Allerton Av | Weekday | 8:15 AM to 9:15 AM | 8 ![2](/src/mta_od_data/bullets/2.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 9.0 | 1,618 | 19% | 8,500 | 16% | 9,900 | 12% | 13,050 |
+| 8 Av local | 155 St | 163 St-Amsterdam Av | Saturday | 11:45 PM to 12:45 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,180 | 43% | 2,750 | 16% | 7,250 | 12% | 10,125 |
+| Concourse local | 182-183 Sts | Tremont Av | Saturday | 8:00 AM to 9:00 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,135 | 32% | 3,600 | 16% | 7,000 | 13% | 9,060 |
+| Sea Beach | Kings Hwy | Bay Pkwy | Weekday | 8:00 AM to 9:00 AM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 1,802 | 19% | 9,280 | 16% | 11,200 | 12% | 14,496 |
+| Queens Blvd express | Jamaica-179 St | Parsons Blvd | Weekday | 7:00 AM to 8:00 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 698 | 20% | 3,450 | 16% | 4,350 | 12% | 5,895 |
+| Culver local | 18 Av | Ditmas Av | Weekday | 7:15 AM to 8:15 AM | 9 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 11.0 | 2,556 | 18% | 14,350 | 16% | 15,950 | 12% | 21,615 |
+| Broadway-7 Av local | Canal St | Franklin St | Weekday | 9:15 AM to 10:15 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 2,282 | 35% | 6,500 | 16% | 14,300 | 12% | 18,850 |
+| Queens Blvd local | 169 St | Parsons Blvd | Weekday | 4:45 AM to 5:45 AM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 925 | 42% | 2,200 | 16% | 5,800 | 12% | 7,860 |
+| 4 Av: 59 St to Bay Ridge-95 St | 86 St | 77 St | Weekday | 7:15 AM to 8:15 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 2,079 | 19% | 10,850 | 16% | 13,050 | 12% | 17,685 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Pennsylvania Av | Junius St | Weekday | 7:45 AM to 8:45 AM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 1,041 | 19% | 5,400 | 16% | 6,600 | 12% | 8,700 |
+| Brighton express | Kings Hwy | Sheepshead Bay | Weekday | 5:00 PM to 6:00 PM | 7 ![B](/src/mta_od_data/bullets/B.svg) | 7.0 | 1,597 | 20% | 8,050 | 16% | 10,150 | 11% | 14,175 |
+| Brighton local | Avenue U | Neck Rd | Weekday | 3:15 PM to 4:15 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,536 | 30% | 5,040 | 16% | 9,800 | 12% | 12,684 |
+| Jerome Av local | Kingsbridge Rd | Bedford Park Blvd | Weekday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 1,373 | 34% | 4,000 | 16% | 8,800 | 12% | 11,600 |
+| Culver local | Church Av | Fort Hamilton Pkwy | Weekday | 8:00 AM to 9:00 AM | 12 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 20.0 | 3,592 | 17% | 20,800 | 15% | 23,200 | 11% | 31,680 |
+| Broadway local | City Hall | Canal St | Saturday | 3:00 PM to 4:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,121 | 41% | 2,750 | 15% | 7,250 | 11% | 9,825 |
+| 8 Av local | 155 St | 145 St | Weekday | 7:15 AM to 8:15 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 1,217 | 19% | 6,246 | 15% | 7,876 | 11% | 10,863 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Howard Beach-JFK | Broad Channel | Weekday | 4:00 PM to 5:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 893 | 19% | 4,600 | 15% | 5,800 | 11% | 8,100 |
+| Broadway local | Cortlandt St | Rector St | Saturday | 11:45 PM to 12:45 AM | 3 ![N](/src/mta_od_data/bullets/N.svg) | 3.0 | 646 | 30% | 2,160 | 15% | 4,200 | 12% | 5,436 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | Gun Hill Rd | 219 St | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 1,352 | 18% | 7,600 | 15% | 8,800 | 12% | 11,600 |
+| Canarsie | Sutter Av | Livonia Av | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 2,132 | 16% | 12,960 | 15% | 13,920 | 11% | 18,864 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Marble Hill-225 St | 231 St | Weekday | 4:45 PM to 5:45 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,021 | 16% | 12,600 | 15% | 13,200 | 12% | 17,400 |
+| Queens Blvd local | Parsons Blvd | 169 St | Weekday | 4:15 PM to 5:15 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 2,442 | 17% | 14,350 | 15% | 15,950 | 11% | 21,615 |
+| Broadway local | Rector St | Whitehall St-South Ferry | Saturday | 11:45 PM to 12:45 AM | 3 ![N](/src/mta_od_data/bullets/N.svg) | 3.0 | 639 | 30% | 2,160 | 15% | 4,200 | 12% | 5,436 |
+| Culver local | 15 St-Prospect Park | Fort Hamilton Pkwy | Weekday | 4:00 PM to 5:00 PM | 9 ![F](/src/mta_od_data/bullets/F.svg) 8 ![G](/src/mta_od_data/bullets/G.svg) | 17.0 | 2,862 | 19% | 15,450 | 15% | 18,850 | 11% | 25,785 |
+| Concourse local | 182-183 Sts | Fordham Rd | Saturday | 4:45 PM to 5:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 1,062 | 30% | 3,600 | 15% | 7,000 | 12% | 9,060 |
+| Broadway-7 Av: Chambers St to South Ferry | Rector St | WTC Cortlandt | Weekday | 5:00 PM to 6:00 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 2,499 | 15% | 16,500 | 15% | 16,500 | 11% | 21,750 |
+| White Plains Rd local | Gun Hill Rd | Burke Av | Weekday | 8:15 AM to 9:15 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 1,498 | 17% | 8,800 | 15% | 9,900 | 11% | 13,050 |
+| SAS Phase 1 | 96 St | 86 St | Weekday | 7:30 AM to 8:30 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 1,906 | 18% | 10,840 | 15% | 12,600 | 12% | 16,308 |
+| Eastern Pkwy express | Franklin Av | Crown Hts-Utica Av | Weekday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) 2 ![5](/src/mta_od_data/bullets/5.svg) | 10.0 | 1,658 | 33% | 5,000 | 15% | 11,000 | 11% | 14,500 |
+| Dyre Av | Pelham Pkwy | Gun Hill Rd | Weekday | 5:00 PM to 6:00 PM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 994 | 18% | 5,400 | 15% | 6,600 | 11% | 8,700 |
+| Fulton St local | Broadway Junction | Liberty Av | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,090 | 40% | 2,750 | 15% | 7,250 | 11% | 10,125 |
+| Broadway local | Cortlandt St | City Hall | Saturday | 3:00 PM to 4:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,082 | 39% | 2,750 | 15% | 7,250 | 11% | 9,825 |
+| 4 Av: 59 St to Bay Ridge-95 St | 77 St | 86 St | Weekday | 4:15 PM to 5:15 PM | 7 ![R](/src/mta_od_data/bullets/R.svg) | 7.0 | 1,513 | 19% | 8,050 | 15% | 10,150 | 11% | 13,755 |
+| 8 Av: Inwood-207 St to 168 St | 181 St | 190 St | Weekday | 6:00 PM to 7:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 1,942 | 18% | 10,850 | 15% | 13,050 | 11% | 18,225 |
+| Pelham: Pelham Bay Park to Parkchester | Middletown Rd | Westchester Sq-E Tremont Av | Weekday | 7:15 AM to 8:15 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 1,783 | 16% | 11,300 | 15% | 12,100 | 11% | 15,950 |
+| 8 Av local | 163 St-Amsterdam Av | 168 St | Saturday | 11:45 PM to 12:45 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,068 | 39% | 2,750 | 15% | 7,250 | 11% | 10,125 |
+| 8 Av local | 145 St | 135 St | Weekday | 7:15 AM to 8:15 AM | 6 ![C](/src/mta_od_data/bullets/C.svg) | 6.0 | 1,159 | 19% | 6,246 | 15% | 7,876 | 11% | 10,863 |
+| Canarsie | New Lots Av | Livonia Av | Weekday | 7:15 AM to 8:15 AM | 16 ![L](/src/mta_od_data/bullets/L.svg) | 16.0 | 2,713 | 15% | 18,560 | 15% | 18,560 | 11% | 25,152 |
+| Pelham local | Elder Av | Morrison Av-Soundview | Weekday | 3:45 PM to 4:45 PM | 7 ![6](/src/mta_od_data/bullets/6.svg) | 7.0 | 1,121 | 17% | 6,500 | 15% | 7,700 | 11% | 10,150 |
+| 8 Av: Inwood-207 St to 168 St | Dyckman St | 190 St | Weekday | 7:15 AM to 8:15 AM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 1,892 | 17% | 10,850 | 14% | 13,050 | 10% | 18,225 |
+| Sea Beach | Bay Pkwy | Kings Hwy | Weekday | 5:15 PM to 6:15 PM | 8 ![N](/src/mta_od_data/bullets/N.svg) | 8.0 | 1,619 | 17% | 9,280 | 14% | 11,200 | 11% | 14,496 |
+| Culver local | Avenue I | 18 Av | Weekday | 7:15 AM to 8:15 AM | 9 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 11.0 | 2,301 | 16% | 14,350 | 14% | 15,950 | 11% | 21,615 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | 34 St-Hudson Yards | Times Sq-42 St | Weekday | 5:00 PM to 6:00 PM | 13 ![7](/src/mta_od_data/bullets/7.svg) 13 ![7X](/src/mta_od_data/bullets/7X.svg) | 26.0 | 4,536 | 14% | 31,460 | 14% | 31,460 | 11% | 41,470 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Junius St | Pennsylvania Av | Weekday | 4:45 PM to 5:45 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 948 | 18% | 5,400 | 14% | 6,600 | 11% | 8,700 |
+| Fulton St local | Liberty Av | Van Siclen Av | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,039 | 38% | 2,750 | 14% | 7,250 | 10% | 10,125 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | Ozone Park-Lefferts Blvd | 111 St | Weekday | 6:45 AM to 7:45 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,030 | 18% | 5,750 | 14% | 7,250 | 10% | 10,125 |
+| Lexington Av local | Spring St | Canal St | Saturday | 3:45 PM to 4:45 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 1,558 | 31% | 5,000 | 14% | 11,000 | 11% | 14,500 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 60 St | Beach 67 St | Weekday | 6:15 AM to 7:15 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 820 | 37% | 2,200 | 14% | 5,800 | 10% | 8,100 |
+| Nostrand Av | Beverly Rd | Newkirk Av-Little Haiti | Weekday | 5:30 PM to 6:30 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 2,484 | 16% | 15,400 | 14% | 17,600 | 11% | 23,200 |
+| Culver local | Bay Pkwy | Avenue I | Weekday | 7:15 AM to 8:15 AM | 9 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 11.0 | 2,242 | 16% | 14,350 | 14% | 15,950 | 10% | 21,615 |
+| Brighton local | Neck Rd | Avenue U | Weekday | 8:15 AM to 9:15 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 1,570 | 17% | 9,280 | 14% | 11,200 | 11% | 14,496 |
+| Broadway local | Rector St | Cortlandt St | Saturday | 3:00 PM to 4:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,013 | 37% | 2,750 | 14% | 7,250 | 10% | 9,825 |
+| Concourse local | Fordham Rd | 182-183 Sts | Saturday | 8:00 AM to 9:00 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 974 | 27% | 3,600 | 14% | 7,000 | 11% | 9,060 |
+| Pelham: Pelham Bay Park to Parkchester | Westchester Sq-E Tremont Av | Middletown Rd | Weekday | 4:45 PM to 5:45 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 1,222 | 16% | 7,600 | 14% | 8,800 | 11% | 11,600 |
+| Fulton St local | Van Siclen Av | Shepherd Av | Saturday | 11:15 PM to 12:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 1,006 | 37% | 2,750 | 14% | 7,250 | 10% | 10,125 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Times Sq-42 St | 34 St-Hudson Yards | Weekday | 8:30 AM to 9:30 AM | 12 ![7](/src/mta_od_data/bullets/7.svg) 12 ![7X](/src/mta_od_data/bullets/7X.svg) | 24.0 | 4,006 | 14% | 29,040 | 14% | 29,040 | 10% | 38,280 |
+| Myrtle Av | Forest Av | Fresh Pond Rd | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 1,115 | 17% | 6,440 | 14% | 8,120 | 10% | 11,004 |
+| Broadway local | Whitehall St-South Ferry | Rector St | Saturday | 3:00 PM to 4:00 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 986 | 36% | 2,750 | 14% | 7,250 | 10% | 9,825 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Broad Channel | Beach 67 St | Weekday | 4:45 PM to 5:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 979 | 17% | 5,750 | 14% | 7,250 | 10% | 10,125 |
+| Nostrand Av | Flatbush Av | Newkirk Av-Little Haiti | Weekday | 7:00 AM to 8:00 AM | 8 ![5](/src/mta_od_data/bullets/5.svg) 7 ![2](/src/mta_od_data/bullets/2.svg) | 15.0 | 2,223 | 16% | 14,100 | 13% | 16,500 | 10% | 21,750 |
+| Queens Blvd: Jamaica Center to Briarwood | Sutphin Blvd-Archer Av-JFK | Jamaica Center | Weekday | 3:45 PM to 4:45 PM | 10 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 1,941 | 16% | 12,500 | 13% | 14,500 | 10% | 19,650 |
+| Brighton local | Neck Rd | Sheepshead Bay | Weekday | 3:15 PM to 4:15 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,305 | 26% | 5,040 | 13% | 9,800 | 10% | 12,684 |
+| Broadway-7 Av local | Franklin St | Chambers St | Weekday | 3:00 PM to 4:00 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 1,588 | 29% | 5,500 | 13% | 12,100 | 10% | 15,950 |
+| West End: 36 St to Coney Island-Stillwell Av | 20 Av | Bay Pkwy | Weekday | 4:45 PM to 5:45 PM | 8 ![D](/src/mta_od_data/bullets/D.svg) | 8.0 | 1,460 | 16% | 9,280 | 13% | 11,200 | 10% | 14,496 |
+| Dyre Av | Baychester Av | Gun Hill Rd | Weekday | 6:30 AM to 7:30 AM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 857 | 16% | 5,400 | 13% | 6,600 | 10% | 8,700 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 219 St | 225 St | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 1,141 | 15% | 7,600 | 13% | 8,800 | 10% | 11,600 |
+| Culver local | Church Av | Ditmas Av | Weekday | 4:00 PM to 5:00 PM | 9 ![F](/src/mta_od_data/bullets/F.svg) | 9.0 | 1,682 | 15% | 10,850 | 13% | 13,050 | 10% | 17,685 |
+| Canarsie | Livonia Av | New Lots Av | Weekday | 4:30 PM to 5:30 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 1,791 | 14% | 12,960 | 13% | 13,920 | 9% | 18,864 |
+| Concourse local | Kingsbridge Rd | Fordham Rd | Weekday | 7:00 AM to 8:00 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) 6 ![B](/src/mta_od_data/bullets/B.svg) | 13.0 | 2,379 | 16% | 14,900 | 13% | 18,500 | 10% | 24,834 |
+| Fulton St local | Shepherd Av | Euclid Av | Saturday | 11:30 PM to 12:30 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 931 | 34% | 2,750 | 13% | 7,250 | 9% | 10,125 |
+| Culver local | Avenue N | Bay Pkwy | Weekday | 7:15 AM to 8:15 AM | 10 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 12.0 | 2,231 | 14% | 16,200 | 13% | 17,400 | 9% | 23,580 |
+| 8 Av local | 163 St-Amsterdam Av | 155 St | Sunday | 6:00 AM to 7:00 AM | 3 ![A](/src/mta_od_data/bullets/A.svg) | 3.0 | 554 | 34% | 1,650 | 13% | 4,350 | 9% | 6,075 |
+| Canarsie | East 105 St | New Lots Av | Weekday | 7:15 AM to 8:15 AM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 2,489 | 13% | 19,720 | 13% | 19,720 | 9% | 26,724 |
+| SAS Phase 1 | 86 St | 96 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 1,589 | 15% | 10,400 | 13% | 12,600 | 10% | 16,308 |
+| Pelham local | Morrison Av-Soundview | St Lawrence Av | Saturday | 4:45 PM to 5:45 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 1,386 | 28% | 5,000 | 13% | 11,000 | 10% | 14,500 |
+| Jerome Av local | Bedford Park Blvd | Kingsbridge Rd | Weekday | 7:00 AM to 8:00 AM | 15 ![4](/src/mta_od_data/bullets/4.svg) | 15.0 | 2,059 | 12% | 16,500 | 12% | 16,500 | 9% | 21,750 |
+| Queens Blvd local | Jamaica-179 St | 169 St | Weekday | 4:45 AM to 5:45 AM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 723 | 33% | 2,200 | 12% | 5,800 | 9% | 7,860 |
+| Culver local | Fort Hamilton Pkwy | Church Av | Weekday | 4:30 PM to 5:30 PM | 11 ![F](/src/mta_od_data/bullets/F.svg) 7 ![G](/src/mta_od_data/bullets/G.svg) | 18.0 | 2,605 | 14% | 18,375 | 12% | 21,025 | 9% | 28,702 |
+| Pelham local | St Lawrence Av | Parkchester | Weekday | 6:30 AM to 7:30 AM | 7 ![6](/src/mta_od_data/bullets/6.svg) | 7.0 | 939 | 14% | 6,500 | 12% | 7,700 | 9% | 10,150 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 219 St | Gun Hill Rd | Weekday | 8:15 AM to 9:15 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 1,191 | 14% | 8,800 | 12% | 9,900 | 9% | 13,050 |
+| Pelham: Pelham Bay Park to Parkchester | Buhre Av | Middletown Rd | Weekday | 7:00 AM to 8:00 AM | 11 ![6X](/src/mta_od_data/bullets/6X.svg) | 11.0 | 1,449 | 13% | 11,300 | 12% | 12,100 | 9% | 15,950 |
+| Culver local | Ditmas Av | 18 Av | Weekday | 4:15 PM to 5:15 PM | 9 ![F](/src/mta_od_data/bullets/F.svg) | 9.0 | 1,560 | 14% | 10,850 | 12% | 13,050 | 9% | 17,685 |
+| Fulton St: Euclid Av to Ozone Park-Lefferts Blvd | 111 St | Ozone Park-Lefferts Blvd | Weekday | 4:45 PM to 5:45 PM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 866 | 15% | 5,750 | 12% | 7,250 | 9% | 10,125 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 44 St | Beach 60 St | Weekday | 6:15 AM to 7:15 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 690 | 31% | 2,200 | 12% | 5,800 | 9% | 8,100 |
+| Jerome Av local | Mosholu Pkwy | Bedford Park Blvd | Weekday | 7:00 AM to 8:00 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) | 12.0 | 1,555 | 12% | 12,600 | 12% | 13,200 | 9% | 17,400 |
+| Broadway-7 Av: Chambers St to South Ferry | WTC Cortlandt | Rector St | Weekday | 7:45 AM to 8:45 AM | 14 ![1](/src/mta_od_data/bullets/1.svg) | 14.0 | 1,801 | 12% | 15,200 | 12% | 15,400 | 9% | 20,300 |
+| 8 Av: Inwood-207 St to 168 St | 190 St | Dyckman St | Weekday | 5:45 PM to 6:45 PM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 1,345 | 15% | 9,200 | 12% | 11,600 | 8% | 16,200 |
+| Culver local | Avenue P | Avenue N | Weekday | 7:15 AM to 8:15 AM | 9 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 11.0 | 1,844 | 13% | 14,350 | 12% | 15,950 | 9% | 21,615 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Van Siclen Av | Pennsylvania Av | Weekday | 7:30 AM to 8:30 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 885 | 14% | 6,500 | 11% | 7,700 | 9% | 10,150 |
+| Queens Blvd local | 169 St | Jamaica-179 St | Weekday | 4:30 PM to 5:30 PM | 12 ![F](/src/mta_od_data/bullets/F.svg) | 12.0 | 1,985 | 12% | 16,200 | 11% | 17,400 | 8% | 23,580 |
+| Pelham: Pelham Bay Park to Parkchester | Middletown Rd | Buhre Av | Weekday | 4:45 PM to 5:45 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 1,003 | 13% | 7,600 | 11% | 8,800 | 9% | 11,600 |
+| Jerome Av local | Bedford Park Blvd | Mosholu Pkwy | Weekday | 3:15 PM to 4:15 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 995 | 25% | 4,000 | 11% | 8,800 | 9% | 11,600 |
+| Broadway-7 Av: Chambers St to South Ferry | South Ferry | Rector St | Saturday | 3:00 PM to 4:00 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 1,243 | 25% | 5,000 | 11% | 11,000 | 9% | 14,500 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Brighton Beach | Ocean Pkwy | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 1,092 | 14% | 8,000 | 11% | 9,800 | 9% | 12,684 |
+| Astoria | Astoria-Ditmars Blvd | Astoria Blvd | Weekday | 7:15 AM to 8:15 AM | 6 ![N](/src/mta_od_data/bullets/N.svg) 6 ![W](/src/mta_od_data/bullets/W.svg) | 12.0 | 1,870 | 12% | 15,840 | 11% | 16,800 | 9% | 21,744 |
+| 8 Av local | 168 St | 163 St-Amsterdam Av | Sunday | 5:45 AM to 6:45 AM | 3 ![A](/src/mta_od_data/bullets/A.svg) | 3.0 | 480 | 29% | 1,650 | 11% | 4,350 | 8% | 6,075 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 67 St | Beach 60 St | Weekday | 4:45 PM to 5:45 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 639 | 14% | 4,600 | 11% | 5,800 | 8% | 8,100 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 36 St | Beach 44 St | Weekday | 6:15 AM to 7:15 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 630 | 29% | 2,200 | 11% | 5,800 | 8% | 8,100 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Ocean Pkwy | Brighton Beach | Weekday | 7:45 AM to 8:45 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 1,352 | 12% | 10,840 | 11% | 12,600 | 8% | 16,308 |
+| Canarsie | New Lots Av | East 105 St | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 1,492 | 12% | 12,960 | 11% | 13,920 | 8% | 18,864 |
+| Sea Beach | Avenue U | Kings Hwy | Weekday | 8:00 AM to 9:00 AM | 7 ![N](/src/mta_od_data/bullets/N.svg) | 7.0 | 1,039 | 13% | 8,000 | 11% | 9,800 | 8% | 12,684 |
+| Lexington Av local | Brooklyn Bridge-City Hall | Canal St | Weekday | 5:00 AM to 6:00 AM | 4 ![6](/src/mta_od_data/bullets/6.svg) 2 ![4](/src/mta_od_data/bullets/4.svg) | 6.0 | 680 | 23% | 3,000 | 10% | 6,600 | 8% | 8,700 |
+| Culver local | 18 Av | Avenue I | Weekday | 4:15 PM to 5:15 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) | 10.0 | 1,485 | 12% | 12,500 | 10% | 14,500 | 8% | 19,650 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 225 St | 233 St | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 897 | 12% | 7,600 | 10% | 8,800 | 8% | 11,600 |
+| Culver local | Kings Hwy | Avenue P | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 739 | 27% | 2,750 | 10% | 7,250 | 8% | 9,825 |
+| Nostrand Av | Newkirk Av-Little Haiti | Flatbush Av | Weekday | 4:15 PM to 5:15 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 1,568 | 12% | 13,000 | 10% | 15,400 | 8% | 20,300 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Avenue U | Kings Hwy | Weekday | 8:00 AM to 9:00 AM | 6 ![F](/src/mta_od_data/bullets/F.svg) | 6.0 | 883 | 13% | 6,900 | 10% | 8,700 | 7% | 11,790 |
+| Concourse local | Fordham Rd | Kingsbridge Rd | Saturday | 4:45 PM to 5:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 705 | 20% | 3,600 | 10% | 7,000 | 8% | 9,060 |
+| Astoria | Astoria Blvd | Astoria-Ditmars Blvd | Weekday | 5:15 PM to 6:15 PM | 7 ![W](/src/mta_od_data/bullets/W.svg) 6 ![N](/src/mta_od_data/bullets/N.svg) | 13.0 | 1,814 | 10% | 17,560 | 10% | 18,200 | 8% | 23,556 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 225 St | 219 St | Weekday | 8:15 AM to 9:15 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 985 | 11% | 8,800 | 10% | 9,900 | 8% | 13,050 |
+| Lexington Av local | Canal St | Brooklyn Bridge-City Hall | Saturday | 12:45 AM to 1:45 AM | 4 ![6](/src/mta_od_data/bullets/6.svg) 3 ![4](/src/mta_od_data/bullets/4.svg) | 7.0 | 759 | 22% | 3,500 | 10% | 7,700 | 7% | 10,150 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 238 St | 231 St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 1,063 | 11% | 10,000 | 10% | 11,000 | 7% | 14,500 |
+| Sea Beach | Kings Hwy | Avenue U | Saturday | 4:00 PM to 5:00 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 675 | 19% | 3,600 | 10% | 7,000 | 7% | 9,060 |
+| Brighton local | Sheepshead Bay | Neck Rd | Weekday | 8:00 AM to 9:00 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 1,211 | 11% | 10,840 | 10% | 12,600 | 7% | 16,308 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Pennsylvania Av | Van Siclen Av | Weekday | 4:45 PM to 5:45 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) | 6.0 | 632 | 12% | 5,400 | 10% | 6,600 | 7% | 8,700 |
+| Jamaica: Jamaica Center to 121 St | Jamaica Center | Sutphin Blvd-Archer Av-JFK | Weekday | 5:45 PM to 6:45 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 666 | 12% | 5,520 | 10% | 6,960 | 7% | 9,432 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 25 St | Beach 36 St | Weekday | 6:15 AM to 7:15 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 555 | 25% | 2,200 | 10% | 5,800 | 7% | 8,100 |
+| West End: 36 St to Coney Island-Stillwell Av | 25 Av | Bay Pkwy | Weekday | 8:00 AM to 9:00 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 933 | 12% | 8,000 | 10% | 9,800 | 7% | 12,684 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Ocean Pkwy | W 8 St-NY Aquarium | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 933 | 12% | 8,000 | 10% | 9,800 | 7% | 12,684 |
+| Culver local | Avenue I | Bay Pkwy | Weekday | 3:45 PM to 4:45 PM | 8 ![F](/src/mta_od_data/bullets/F.svg) | 8.0 | 1,091 | 12% | 9,200 | 9% | 11,600 | 7% | 15,720 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Sheepshead Bay | Brighton Beach | Weekday | 4:45 PM to 5:45 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 6 ![B](/src/mta_od_data/bullets/B.svg) | 14.0 | 1,870 | 12% | 16,180 | 9% | 19,900 | 7% | 26,646 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 60 St | Beach 44 St | Weekday | 5:00 PM to 6:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 543 | 12% | 4,600 | 9% | 5,800 | 7% | 8,100 |
+| Culver local | Bay Pkwy | Avenue N | Weekday | 5:15 PM to 6:15 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 12.0 | 1,605 | 10% | 16,200 | 9% | 17,400 | 7% | 23,580 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 90 St | Broad Channel | Sunday | 5:15 PM to 6:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 199 | 24% | 825 | 9% | 2,175 | 7% | 2,948 |
+| Canarsie | East 105 St | Canarsie-Rockaway Pkwy | Weekday | 4:15 PM to 5:15 PM | 12 ![L](/src/mta_od_data/bullets/L.svg) | 12.0 | 1,263 | 10% | 12,960 | 9% | 13,920 | 7% | 18,864 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | W 8 St-NY Aquarium | Ocean Pkwy | Weekday | 7:45 AM to 8:45 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 9.0 | 1,135 | 10% | 10,840 | 9% | 12,600 | 7% | 16,308 |
+| Dyre Av | Gun Hill Rd | Baychester Av | Weekday | 5:15 PM to 6:15 PM | 7 ![5](/src/mta_od_data/bullets/5.svg) | 7.0 | 691 | 11% | 6,500 | 9% | 7,700 | 7% | 10,150 |
+| Nassau St | Fulton St | Broad St | Weekday | 8:30 AM to 9:30 AM | 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 10.0 | 1,029 | 10% | 10,000 | 9% | 11,600 | 7% | 15,720 |
+| 8 Av: Inwood-207 St to 168 St | Inwood-207 St | Dyckman St | Weekday | 7:00 AM to 8:00 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 1,023 | 11% | 9,200 | 9% | 11,600 | 6% | 16,200 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Kings Hwy | Avenue U | Weekday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 6.0 | 767 | 11% | 6,900 | 9% | 8,700 | 7% | 11,790 |
+| Nassau St | Broad St | Fulton St | Weekday | 5:15 PM to 6:15 PM | 6 ![J](/src/mta_od_data/bullets/J.svg) 4 ![Z](/src/mta_od_data/bullets/Z.svg) | 10.0 | 1,022 | 10% | 10,000 | 9% | 11,600 | 7% | 15,720 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 231 St | 238 St | Weekday | 4:45 PM to 5:45 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 1,153 | 9% | 12,600 | 9% | 13,200 | 7% | 17,400 |
+| Broadway-7 Av: Chambers St to South Ferry | Rector St | South Ferry | Saturday | 9:30 AM to 10:30 AM | 8 ![1](/src/mta_od_data/bullets/1.svg) | 8.0 | 766 | 19% | 4,000 | 9% | 8,800 | 7% | 11,600 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 44 St | Beach 36 St | Weekday | 5:00 PM to 6:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 496 | 11% | 4,600 | 9% | 5,800 | 6% | 8,100 |
+| Concourse: Norwood-205 St to Bedford Park Blvd | Norwood-205 St | Bedford Park Blvd | Weekday | 7:00 AM to 8:00 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 836 | 10% | 8,000 | 9% | 9,800 | 7% | 12,684 |
+| Brighton: Sheepshead Bay to W 8 St-NY Aquarium | Brighton Beach | Sheepshead Bay | Weekday | 7:45 AM to 8:45 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 17.0 | 2,055 | 10% | 20,130 | 8% | 24,250 | 6% | 32,721 |
+| Concourse local | Bedford Park Blvd | Kingsbridge Rd | Weekday | 7:00 AM to 8:00 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) 6 ![B](/src/mta_od_data/bullets/B.svg) | 13.0 | 1,559 | 10% | 14,900 | 8% | 18,500 | 6% | 24,834 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Avenue X | Avenue U | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 601 | 22% | 2,750 | 8% | 7,250 | 6% | 9,825 |
+| Dyre Av | Eastchester-Dyre Av | Baychester Av | Weekday | 6:30 AM to 7:30 AM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 528 | 10% | 5,400 | 8% | 6,600 | 6% | 8,700 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Van Cortlandt Park-242 St | 238 St | Weekday | 6:45 AM to 7:45 AM | 9 ![1](/src/mta_od_data/bullets/1.svg) | 9.0 | 788 | 9% | 8,800 | 8% | 9,900 | 6% | 13,050 |
+| Culver local | Avenue N | Avenue P | Weekday | 5:15 PM to 6:15 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 12.0 | 1,366 | 8% | 16,200 | 8% | 17,400 | 6% | 23,580 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | New Lots Av | Van Siclen Av | Weekday | 7:30 AM to 8:30 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 604 | 9% | 6,500 | 8% | 7,700 | 6% | 10,150 |
+| 8 Av: Canal St to World Trade Center | World Trade Center | Canal St | Weekday | 5:15 PM to 6:15 PM | 13 ![E](/src/mta_od_data/bullets/E.svg) | 13.0 | 1,453 | 8% | 18,050 | 8% | 18,850 | 6% | 25,545 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 233 St | 225 St | Weekday | 8:15 AM to 9:15 AM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 670 | 9% | 7,600 | 8% | 8,800 | 6% | 11,600 |
+| Brighton: W 8 St-NY Aquarium to Coney Island-Stillwell Av | W 8 St-NY Aquarium | Coney Island-Stillwell Av | Weekday | 4:45 PM to 5:45 PM | 7 ![Q](/src/mta_od_data/bullets/Q.svg) | 7.0 | 745 | 9% | 8,000 | 8% | 9,800 | 6% | 12,684 |
+| Brighton: W 8 St-NY Aquarium to Coney Island-Stillwell Av | Coney Island-Stillwell Av | W 8 St-NY Aquarium | Weekday | 7:45 AM to 8:45 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 838 | 9% | 9,280 | 7% | 11,200 | 6% | 14,496 |
+| Lenox Av: Harlem-148 St to 96 St | 145 St | 135 St | Weekday | 7:00 AM to 8:00 AM | 9 ![3](/src/mta_od_data/bullets/3.svg) | 9.0 | 741 | 8% | 8,800 | 7% | 9,900 | 6% | 13,050 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 36 St | Beach 25 St | Weekday | 5:00 PM to 6:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 434 | 9% | 4,600 | 7% | 5,800 | 5% | 8,100 |
+| West End: 36 St to Coney Island-Stillwell Av | Bay Pkwy | 25 Av | Weekday | 4:30 PM to 5:30 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 729 | 9% | 8,000 | 7% | 9,800 | 6% | 12,684 |
+| Sea Beach | Avenue U | 86 St | Saturday | 4:00 PM to 5:00 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 518 | 14% | 3,600 | 7% | 7,000 | 6% | 9,060 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Neptune Av | Avenue X | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 534 | 19% | 2,750 | 7% | 7,250 | 5% | 9,825 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Broad Channel | Beach 90 St | Sunday | 12:15 PM to 1:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 158 | 19% | 825 | 7% | 2,175 | 5% | 2,948 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Avenue U | Avenue X | Weekday | 4:45 PM to 5:45 PM | 6 ![F](/src/mta_od_data/bullets/F.svg) | 6.0 | 623 | 9% | 6,900 | 7% | 8,700 | 5% | 11,790 |
+| 8 Av: Canal St to World Trade Center | Canal St | World Trade Center | Weekday | 8:15 AM to 9:15 AM | 14 ![E](/src/mta_od_data/bullets/E.svg) | 14.0 | 1,453 | 7% | 19,900 | 7% | 20,300 | 5% | 27,510 |
+| Pelham: Pelham Bay Park to Parkchester | Pelham Bay Park | Buhre Av | Weekday | 8:15 AM to 9:15 AM | 6 ![6X](/src/mta_od_data/bullets/6X.svg) | 6.0 | 472 | 9% | 5,400 | 7% | 6,600 | 5% | 8,700 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | W 8 St-NY Aquarium | Neptune Av | Saturday | 3:00 PM to 4:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 509 | 19% | 2,750 | 7% | 7,250 | 5% | 9,825 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Far Rockaway-Mott Av | Beach 25 St | Weekday | 6:15 AM to 7:15 AM | 5 ![A](/src/mta_od_data/bullets/A.svg) | 5.0 | 508 | 18% | 2,750 | 7% | 7,250 | 5% | 10,125 |
+| Sea Beach | 86 St | Coney Island-Stillwell Av | Saturday | 1:45 PM to 2:45 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 484 | 13% | 3,600 | 7% | 7,000 | 5% | 9,060 |
+| Concourse local | Kingsbridge Rd | Bedford Park Blvd | Saturday | 4:45 PM to 5:45 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 483 | 13% | 3,600 | 7% | 7,000 | 5% | 9,060 |
+| Sea Beach | 86 St | Avenue U | Saturday | 3:00 PM to 4:00 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 478 | 13% | 3,600 | 7% | 7,000 | 5% | 9,060 |
+| 8 Av: Inwood-207 St to 168 St | Dyckman St | Inwood-207 St | Weekday | 5:45 PM to 6:45 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 887 | 8% | 10,850 | 7% | 13,050 | 5% | 18,225 |
+| Jerome Av local | Woodlawn | Mosholu Pkwy | Weekday | 6:45 AM to 7:45 AM | 10 ![4](/src/mta_od_data/bullets/4.svg) | 10.0 | 745 | 7% | 10,000 | 7% | 11,000 | 5% | 14,500 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | 233 St | Nereid Av | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 589 | 8% | 7,600 | 7% | 8,800 | 5% | 11,600 |
+| Pelham: Pelham Bay Park to Parkchester | Buhre Av | Pelham Bay Park | Weekday | 4:45 PM to 5:45 PM | 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 8.0 | 574 | 8% | 7,600 | 7% | 8,800 | 5% | 11,600 |
+| Myrtle Av | Middle Village-Metropolitan Av | Fresh Pond Rd | Weekday | 6:45 AM to 7:45 AM | 6 ![M](/src/mta_od_data/bullets/M.svg) | 6.0 | 441 | 8% | 5,520 | 6% | 6,960 | 5% | 9,432 |
+| Culver local | Avenue P | Kings Hwy | Weekday | 5:15 PM to 6:15 PM | 10 ![F](/src/mta_od_data/bullets/F.svg) 2 ![FX](/src/mta_od_data/bullets/FX.svg) | 12.0 | 1,096 | 7% | 16,200 | 6% | 17,400 | 5% | 23,580 |
+| Jerome Av local | Mosholu Pkwy | Woodlawn | Weekday | 4:45 PM to 5:45 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) | 9.0 | 622 | 7% | 8,800 | 6% | 9,900 | 5% | 13,050 |
+| Sea Beach | Coney Island-Stillwell Av | 86 St | Saturday | 3:15 PM to 4:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) | 5.0 | 423 | 12% | 3,600 | 6% | 7,000 | 5% | 9,060 |
+| Eastern Pkwy: Crown Hts-Utica Av to New Lots Av | Van Siclen Av | New Lots Av | Weekday | 4:45 PM to 5:45 PM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 448 | 7% | 6,500 | 6% | 7,700 | 4% | 10,150 |
+| Concourse: Norwood-205 St to Bedford Park Blvd | Bedford Park Blvd | Norwood-205 St | Weekday | 4:45 PM to 5:45 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 568 | 7% | 8,000 | 6% | 9,800 | 4% | 12,684 |
+| 4 Av: 59 St to Bay Ridge-95 St | Bay Ridge-95 St | 86 St | Weekday | 7:00 AM to 8:00 AM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 754 | 7% | 10,850 | 6% | 13,050 | 4% | 17,685 |
+| West End: 36 St to Coney Island-Stillwell Av | Bay 50 St | 25 Av | Weekday | 7:15 AM to 8:15 AM | 6 ![D](/src/mta_od_data/bullets/D.svg) | 6.0 | 475 | 7% | 6,720 | 6% | 8,400 | 4% | 10,872 |
+| Lenox Av: Harlem-148 St to 96 St | 135 St | 145 St | Weekday | 4:30 PM to 5:30 PM | 8 ![3](/src/mta_od_data/bullets/3.svg) | 8.0 | 496 | 7% | 7,600 | 6% | 8,800 | 4% | 11,600 |
+| Rockaway: Rockaway Blvd to Far Rockaway-Mott Av | Beach 25 St | Far Rockaway-Mott Av | Weekday | 5:00 PM to 6:00 PM | 4 ![A](/src/mta_od_data/bullets/A.svg) | 4.0 | 326 | 7% | 4,600 | 6% | 5,800 | 4% | 8,100 |
+| Dyre Av | Baychester Av | Eastchester-Dyre Av | Weekday | 5:15 PM to 6:15 PM | 6 ![5](/src/mta_od_data/bullets/5.svg) | 6.0 | 368 | 7% | 5,400 | 6% | 6,600 | 4% | 8,700 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Avenue X | Neptune Av | Weekday | 4:45 PM to 5:45 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 382 | 7% | 5,750 | 5% | 7,250 | 4% | 9,825 |
+| Culver: W 8 St-NY Aquarium to Coney Island-Stillwell Av | Coney Island-Stillwell Av | W 8 St-NY Aquarium | Saturday | 3:00 PM to 4:00 PM | 4 ![F](/src/mta_od_data/bullets/F.svg) | 4.0 | 301 | 14% | 2,200 | 5% | 5,800 | 4% | 7,860 |
+| Lenox Av: Harlem-148 St to 96 St | Harlem-148 St | 145 St | Weekday | 7:15 AM to 8:15 AM | 7 ![3](/src/mta_od_data/bullets/3.svg) | 7.0 | 386 | 6% | 6,500 | 5% | 7,700 | 4% | 10,150 |
+| Myrtle Av | Fresh Pond Rd | Middle Village-Metropolitan Av | Weekday | 5:30 PM to 6:30 PM | 7 ![M](/src/mta_od_data/bullets/M.svg) | 7.0 | 397 | 6% | 6,440 | 5% | 8,120 | 4% | 11,004 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 238 St | Van Cortlandt Park-242 St | Weekday | 4:30 PM to 5:30 PM | 11 ![1](/src/mta_od_data/bullets/1.svg) | 11.0 | 589 | 5% | 11,300 | 5% | 12,100 | 4% | 15,950 |
+| West End: 36 St to Coney Island-Stillwell Av | 25 Av | Bay 50 St | Weekday | 7:00 AM to 8:00 AM | 6 ![D](/src/mta_od_data/bullets/D.svg) | 6.0 | 404 | 6% | 6,720 | 5% | 8,400 | 4% | 10,872 |
+| Queens Blvd express | Kew Gardens-Union Tpke | Parsons Blvd | Weekday | 9:00 AM to 10:00 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 208 | 6% | 3,450 | 5% | 4,350 | 4% | 5,895 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | Nereid Av | 233 St | Weekday | 8:15 AM to 9:15 AM | 9 ![2](/src/mta_od_data/bullets/2.svg) | 9.0 | 472 | 5% | 8,800 | 5% | 9,900 | 4% | 13,050 |
+| 4 Av: 59 St to Bay Ridge-95 St | 86 St | Bay Ridge-95 St | Weekday | 5:45 PM to 6:45 PM | 9 ![R](/src/mta_od_data/bullets/R.svg) | 9.0 | 599 | 6% | 10,850 | 5% | 13,050 | 3% | 17,685 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | Wakefield-241 St | Nereid Av | Weekday | 7:00 AM to 8:00 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) | 10.0 | 492 | 5% | 10,000 | 4% | 11,000 | 3% | 14,500 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 98 St | Beach 90 St | Sunday | 5:15 PM to 6:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 96 | 12% | 825 | 4% | 2,175 | 3% | 2,948 |
+| Culver: Kings Hwy to W 8 St-NY Aquarium | Neptune Av | W 8 St-NY Aquarium | Weekday | 4:45 PM to 5:45 PM | 6 ![F](/src/mta_od_data/bullets/F.svg) | 6.0 | 380 | 6% | 6,900 | 4% | 8,700 | 3% | 11,790 |
+| White Plains Rd: Wakefield-241 St to Gun Hill Rd | Nereid Av | Wakefield-241 St | Weekday | 4:00 PM to 5:00 PM | 7 ![2](/src/mta_od_data/bullets/2.svg) | 7.0 | 326 | 5% | 6,500 | 4% | 7,700 | 3% | 10,150 |
+| West End: 36 St to Coney Island-Stillwell Av | Coney Island-Stillwell Av | Bay 50 St | Weekday | 7:15 AM to 8:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 405 | 5% | 8,000 | 4% | 9,800 | 3% | 12,684 |
+| West End: 36 St to Coney Island-Stillwell Av | Bay 50 St | Coney Island-Stillwell Av | Weekday | 6:45 AM to 7:45 AM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 270 | 5% | 5,600 | 4% | 7,000 | 3% | 9,060 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 90 St | Beach 98 St | Sunday | 12:45 PM to 1:45 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 77 | 9% | 825 | 4% | 2,175 | 3% | 2,948 |
+| Queens Blvd express | Parsons Blvd | Jamaica-179 St | Weekday | 9:00 AM to 10:00 AM | 3 ![E](/src/mta_od_data/bullets/E.svg) | 3.0 | 144 | 4% | 3,450 | 3% | 4,350 | 2% | 5,895 |
+| Jerome Av express | 167 St | Burnside Av | Weekday | 10:30 AM to 11:30 AM | 3 ![4](/src/mta_od_data/bullets/4.svg) | 3.0 | 102 | 7% | 1,500 | 3% | 3,300 | 2% | 4,350 |
+| Culver: W 8 St-NY Aquarium to Coney Island-Stillwell Av | W 8 St-NY Aquarium | Coney Island-Stillwell Av | Weekday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 6.0 | 255 | 4% | 6,900 | 3% | 8,700 | 2% | 11,790 |
+| Lenox Av: Harlem-148 St to 96 St | 145 St | Harlem-148 St | Weekday | 4:30 PM to 5:30 PM | 8 ![3](/src/mta_od_data/bullets/3.svg) | 8.0 | 251 | 3% | 7,600 | 3% | 8,800 | 2% | 11,600 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 105 St | Beach 98 St | Sunday | 5:15 PM to 6:15 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 61 | 7% | 825 | 3% | 2,175 | 2% | 2,948 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 98 St | Beach 105 St | Weekday | 6:45 AM to 7:45 AM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 55 | 3% | 1,725 | 3% | 2,175 | 2% | 2,948 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Rockaway Park-Beach 116 St | Beach 105 St | Weekday | 5:30 PM to 6:30 PM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 42 | 2% | 1,725 | 2% | 2,175 | 1% | 2,948 |
+| Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 105 St | Rockaway Park-Beach 116 St | Weekday | 6:30 AM to 7:30 AM | 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3.0 | 36 | 2% | 1,725 | 2% | 2,175 | 1% | 2,948 |
+| Culver express | 7 Av | Jay St-MetroTech | Weekday | 7:45 AM to 8:45 AM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 822 | 72% | 1,150 | 57% | 1,450 | 42% | 1,965 |
+| Culver express | Church Av | 7 Av | Weekday | 7:30 AM to 8:30 AM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 647 | 56% | 1,150 | 45% | 1,450 | 33% | 1,965 |
+| Culver express | Jay St-MetroTech | 7 Av | Weekday | 4:30 PM to 5:30 PM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 501 | 44% | 1,150 | 35% | 1,450 | 26% | 1,965 |
+| Culver express | 7 Av | Church Av | Weekday | 5:30 PM to 6:30 PM | 1 ![FX](/src/mta_od_data/bullets/FX.svg) | 1.0 | 411 | 36% | 1,150 | 28% | 1,450 | 21% | 1,965 |
+| White Plains Rd express | E 180 St | Gun Hill Rd | Weekday | 9:30 AM to 10:30 AM | 1 ![5](/src/mta_od_data/bullets/5.svg) | 1.0 | 44 | 9% | 500 | 4% | 1,100 | 3% | 1,450 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1514,30 +2871,30 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | ![L](/src/mta_od_data/bullets/L.svg) | Weekday | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
 | ![G](/src/mta_od_data/bullets/G.svg) | Weekday | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 53% | 40% | 67% | 51% | 38% | 29% | 51% | 39% |
+| ![F](/src/mta_od_data/bullets/F.svg) | Saturday | 4:30 PM to 5:30 PM | ![F](/src/mta_od_data/bullets/F.svg) | 52% | 36% | 136% | 94% | 38% | 26% | 49% | 32% |
 | ![E](/src/mta_od_data/bullets/E.svg) | Weekday | 7:45 AM to 8:45 AM | ![E](/src/mta_od_data/bullets/E.svg) | 51% | 37% | 52% | 37% | 38% | 27% | 43% | 26% |
 | ![Q](/src/mta_od_data/bullets/Q.svg) | Weekday | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 49% | 36% | 56% | 42% | 38% | 28% | 43% | 30% |
+| ![4](/src/mta_od_data/bullets/4.svg) | Saturday | 3:15 PM to 4:15 PM | ![4](/src/mta_od_data/bullets/4.svg) | 47% | 32% | 104% | 70% | 36% | 24% | 43% | 30% |
 | ![3](/src/mta_od_data/bullets/3.svg) | Weekday | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) | 44% | 21% | 47% | 23% | 34% | 16% | 42% | 24% |
-| ![4](/src/mta_od_data/bullets/4.svg) | Weekday | 7:30 AM to 8:30 AM | ![4](/src/mta_od_data/bullets/4.svg) | 42% | 31% | 43% | 32% | 32% | 24% | 42% | 31% |
 | ![2](/src/mta_od_data/bullets/2.svg) | Weekday | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) | 42% | 26% | 45% | 28% | 32% | 19% | 38% | 24% |
 | ![5](/src/mta_od_data/bullets/5.svg) | Weekday | 7:30 AM to 8:30 AM | ![5](/src/mta_od_data/bullets/5.svg) | 42% | 30% | 44% | 31% | 32% | 22% | 43% | 31% |
+| ![C](/src/mta_od_data/bullets/C.svg) | Saturday | 5:00 PM to 6:00 PM | ![C](/src/mta_od_data/bullets/C.svg) | 42% | 28% | 109% | 74% | 30% | 20% | 38% | 26% |
 | ![7](/src/mta_od_data/bullets/7.svg) | Weekday | 5:15 PM to 6:15 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 41% | 34% | 42% | 35% | 31% | 26% | 35% | 25% |
 | ![W](/src/mta_od_data/bullets/W.svg) | Weekday | 8:15 AM to 9:15 AM | ![W](/src/mta_od_data/bullets/W.svg) | 41% | 26% | 42% | 27% | 32% | 20% | 35% | 18% |
 | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | Weekday | 5:00 PM to 6:00 PM | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 41% | 35% | 41% | 35% | 31% | 27% | 34% | 24% |
 | ![N](/src/mta_od_data/bullets/N.svg) | Weekday | 5:15 PM to 6:15 PM | ![N](/src/mta_od_data/bullets/N.svg) | 41% | 30% | 47% | 35% | 31% | 23% | 35% | 25% |
-| ![F](/src/mta_od_data/bullets/F.svg) | Weekday | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) | 39% | 25% | 39% | 25% | 29% | 18% | 37% | 24% |
 | ![1](/src/mta_od_data/bullets/1.svg) | Weekday | 5:15 PM to 6:15 PM | ![1](/src/mta_od_data/bullets/1.svg) | 38% | 31% | 38% | 31% | 29% | 23% | 34% | 25% |
 | ![B](/src/mta_od_data/bullets/B.svg) | Weekday | 7:45 AM to 8:45 AM | ![B](/src/mta_od_data/bullets/B.svg) | 37% | 25% | 44% | 30% | 27% | 18% | 33% | 21% |
 | ![6](/src/mta_od_data/bullets/6.svg) | Weekday | 7:45 AM to 8:45 AM | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 36% | 29% | 37% | 30% | 27% | 22% | 33% | 23% |
-| ![C](/src/mta_od_data/bullets/C.svg) | Weekday | 8:15 AM to 9:15 AM | ![C](/src/mta_od_data/bullets/C.svg) | 35% | 21% | 45% | 27% | 26% | 15% | 30% | 18% |
+| ![D](/src/mta_od_data/bullets/D.svg) | Saturday | 3:15 PM to 4:15 PM | ![D](/src/mta_od_data/bullets/D.svg) | 35% | 25% | 68% | 48% | 27% | 19% | 31% | 22% |
 | ![M](/src/mta_od_data/bullets/M.svg) | Weekday | 8:15 AM to 9:15 AM | ![M](/src/mta_od_data/bullets/M.svg) | 34% | 21% | 42% | 26% | 25% | 16% | 33% | 19% |
 | ![A](/src/mta_od_data/bullets/A.svg) | Weekday | 5:00 PM to 6:00 PM | ![A](/src/mta_od_data/bullets/A.svg) | 34% | 25% | 35% | 26% | 24% | 18% | 34% | 26% |
 | ![J](/src/mta_od_data/bullets/J.svg) | Weekday | 8:45 AM to 9:45 AM | ![J](/src/mta_od_data/bullets/J.svg) | 33% | 25% | 42% | 32% | 25% | 19% | 27% | 15% |
-| ![D](/src/mta_od_data/bullets/D.svg) | Weekday | 7:45 AM to 8:45 AM | ![D](/src/mta_od_data/bullets/D.svg) | 33% | 23% | 39% | 27% | 26% | 18% | 34% | 23% |
 | ![Z](/src/mta_od_data/bullets/Z.svg) | Weekday | 7:45 AM to 8:45 AM | ![Z](/src/mta_od_data/bullets/Z.svg) | 32% | 28% | 37% | 33% | 24% | 21% | 32% | 28% |
 | ![R](/src/mta_od_data/bullets/R.svg) | Weekday | 7:45 AM to 8:45 AM | ![R](/src/mta_od_data/bullets/R.svg) | 29% | 18% | 34% | 21% | 22% | 13% | 24% | 16% |
 | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | Weekday | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
-| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | Saturday | 3:30 PM to 4:30 PM | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 7% | 4% | 19% | 11% | 5% | 3% | 6% | 3% |
-| **All, each in its peak hour** | | | | 41% | 28% | 44% | 30% | 31% | 21% | 37% | 24% |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | Sunday | 5:15 PM to 6:15 PM | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 7% | 5% | 19% | 14% | 5% | 4% | 6% | 4% |
+| **All, each in its peak hour** | | | | 42% | 29% | 53% | 36% | 31% | 22% | 38% | 25% |
 
 </details>
 
@@ -1565,27 +2922,27 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 | Line | Day | Peak Hour | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 Av local | Saturday | 3:30 PM to 4:30 PM | ![F](/src/mta_od_data/bullets/F.svg) | 70% | 70% | 185% | 184% | 52% | 51% | 69% | 68% |
 | Flushing local | Weekday | 3:45 PM to 4:45 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 66% | 56% | 74% | 62% | 50% | 42% | 50% | 34% |
 | 63 St | Weekday | 8:15 AM to 9:15 AM | ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 63% | 57% | 66% | 60% | 47% | 43% | 55% | 38% |
 | 53 St | Weekday | 8:00 AM to 9:00 AM | ![E](/src/mta_od_data/bullets/E.svg) ![M](/src/mta_od_data/bullets/M.svg) | 60% | 52% | 63% | 55% | 44% | 38% | 52% | 35% |
 | Crosstown | Weekday | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 60% | 58% | 75% | 73% | 43% | 42% | 58% | 56% |
 | Broadway-7 Av express | Weekday | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 59% | 53% | 63% | 56% | 45% | 40% | 53% | 46% |
+| Queens Blvd, other tracks | Saturday | 8:15 AM to 9:15 AM | ![F](/src/mta_od_data/bullets/F.svg) ![E](/src/mta_od_data/bullets/E.svg) | 57% | 45% | 151% | 118% | 42% | 33% | 48% | 28% |
 | Canarsie | Weekday | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
 | Flushing express | Weekday | 5:15 PM to 6:15 PM | ![7X](/src/mta_od_data/bullets/7X.svg) | 56% | 53% | 58% | 55% | 42% | 40% | 56% | 53% |
+| 6 Av, other tracks | Saturday | 3:30 PM to 4:30 PM | ![F](/src/mta_od_data/bullets/F.svg) ![D](/src/mta_od_data/bullets/D.svg) | 53% | 50% | 132% | 122% | 40% | 37% | 54% | 50% |
 | Queens Blvd express | Weekday | 7:15 AM to 8:15 AM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 52% | 43% | 52% | 44% | 38% | 32% | 46% | 33% |
-| Queens Blvd, other tracks | Weekday | 5:15 PM to 6:15 PM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 51% | 38% | 52% | 39% | 38% | 28% | 43% | 28% |
 | Manhattan Bridge | Weekday | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 51% | 44% | 59% | 51% | 39% | 34% | 45% | 31% |
 | Lexington Av express | Weekday | 7:45 AM to 8:45 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 51% | 47% | 52% | 48% | 39% | 36% | 52% | 46% |
 | Broadway express | Weekday | 8:15 AM to 9:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 51% | 45% | 59% | 52% | 39% | 35% | 45% | 38% |
 | Culver express | Weekday | 7:00 AM to 8:00 AM | ![FX](/src/mta_od_data/bullets/FX.svg) | 49% | 48% | 62% | 60% | 36% | 35% | 49% | 48% |
+| 6 Av express | Saturday | 3:45 PM to 4:45 PM | ![D](/src/mta_od_data/bullets/D.svg) | 48% | 47% | 93% | 91% | 37% | 36% | 43% | 41% |
 | 4 Av express | Weekday | 7:15 AM to 8:15 AM | ![N](/src/mta_od_data/bullets/N.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 46% | 54% | 52% | 37% | 35% | 43% | 35% |
 | 8 Av express | Weekday | 8:00 AM to 9:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 45% | 57% | 53% | 35% | 33% | 38% | 28% |
 | 8 Av, other tracks | Weekday | 8:15 AM to 9:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) | 47% | 25% | 51% | 28% | 34% | 18% | 38% | 21% |
 | Fulton St express | Weekday | 7:30 AM to 8:30 AM | ![A](/src/mta_od_data/bullets/A.svg) | 47% | 40% | 47% | 40% | 33% | 28% | 42% | 32% |
 | SAS Phase 1 | Weekday | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 47% | 36% | 54% | 41% | 36% | 28% | 42% | 30% |
-| 6 Av express | Weekday | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 46% | 42% | 54% | 50% | 34% | 31% | 41% | 35% |
-| 6 Av local | Weekday | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 45% | 42% | 52% | 49% | 33% | 31% | 38% | 33% |
-| 6 Av, other tracks | Weekday | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) ![M](/src/mta_od_data/bullets/M.svg) | 44% | 38% | 50% | 44% | 32% | 28% | 39% | 34% |
 | Brighton, other tracks | Weekday | 7:30 AM to 8:30 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 43% | 32% | 50% | 37% | 32% | 24% | 37% | 23% |
 | Broadway, other tracks | Weekday | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 43% | 27% | 45% | 29% | 33% | 20% | 37% | 21% |
 | Pelham express | Weekday | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) | 43% | 41% | 46% | 43% | 32% | 31% | 43% | 41% |
@@ -1599,6 +2956,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | Lenox Av | Weekday | 8:00 AM to 9:00 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 39% | 27% | 42% | 29% | 30% | 21% | 34% | 22% |
 | Jerome Av local | Weekday | 7:15 AM to 8:15 AM | ![4](/src/mta_od_data/bullets/4.svg) | 39% | 31% | 39% | 32% | 29% | 24% | 37% | 29% |
 | 4 Av local | Weekday | 7:30 AM to 8:30 AM | ![R](/src/mta_od_data/bullets/R.svg) | 39% | 37% | 46% | 43% | 29% | 27% | 33% | 26% |
+| 8 Av local | Saturday | 3:30 PM to 4:30 PM | ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) | 39% | 29% | 102% | 76% | 28% | 21% | 39% | 28% |
 | Flushing, other tracks | Weekday | 8:00 AM to 9:00 AM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 38% | 33% | 38% | 33% | 29% | 25% | 33% | 22% |
 | Pelham, other tracks | Weekday | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) ![6](/src/mta_od_data/bullets/6.svg) | 38% | 28% | 39% | 29% | 29% | 22% | 34% | 21% |
 | Jamaica express | Weekday | 7:30 AM to 8:30 AM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 37% | 36% | 42% | 40% | 28% | 26% | 37% | 36% |
@@ -1609,6 +2967,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | White Plains Rd, other tracks | Weekday | 7:15 AM to 8:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 36% | 22% | 37% | 23% | 27% | 16% | 33% | 21% |
 | Brighton express | Weekday | 7:30 AM to 8:30 AM | ![B](/src/mta_od_data/bullets/B.svg) | 36% | 32% | 43% | 39% | 26% | 23% | 32% | 24% |
 | Fulton St, other tracks | Weekday | 7:15 AM to 8:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) | 35% | 26% | 37% | 28% | 25% | 19% | 32% | 20% |
+| Broadway local | Saturday | 3:30 PM to 4:30 PM | ![R](/src/mta_od_data/bullets/R.svg) ![N](/src/mta_od_data/bullets/N.svg) | 35% | 31% | 79% | 70% | 27% | 23% | 33% | 29% |
 | Jamaica local | Weekday | 8:00 AM to 9:00 AM | ![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 35% | 32% | 43% | 40% | 26% | 24% | 29% | 17% |
 | West End | Weekday | 7:15 AM to 8:15 AM | ![D](/src/mta_od_data/bullets/D.svg) | 34% | 27% | 39% | 30% | 27% | 20% | 30% | 19% |
 | Pelham local | Weekday | 5:15 AM to 6:15 AM | ![6](/src/mta_od_data/bullets/6.svg) | 34% | 31% | 74% | 68% | 25% | 24% | 30% | 24% |
@@ -1617,22 +2976,20 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 | White Plains Rd local | Weekday | 3:30 PM to 4:30 PM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 32% | 30% | 38% | 36% | 25% | 23% | 26% | 19% |
 | Culver local | Weekday | 8:00 AM to 9:00 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 32% | 23% | 36% | 26% | 23% | 17% | 26% | 14% |
 | Nostrand Av | Weekday | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) ![2](/src/mta_od_data/bullets/2.svg) | 31% | 23% | 36% | 27% | 24% | 18% | 27% | 15% |
-| Fulton St local | Weekday | 8:00 AM to 9:00 AM | ![C](/src/mta_od_data/bullets/C.svg) | 30% | 20% | 37% | 25% | 21% | 14% | 25% | 14% |
-| 8 Av local | Weekday | 5:30 PM to 6:30 PM | ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![B](/src/mta_od_data/bullets/B.svg) | 29% | 23% | 35% | 27% | 21% | 17% | 27% | 20% |
+| Fulton St local | Saturday | 11:00 PM to 12:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) | 30% | 23% | 78% | 61% | 21% | 17% | 25% | 17% |
 | Sea Beach | Weekday | 7:30 AM to 8:30 AM | ![N](/src/mta_od_data/bullets/N.svg) | 28% | 20% | 32% | 23% | 22% | 16% | 25% | 16% |
 | Brighton local | Weekday | 7:15 AM to 8:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 28% | 23% | 33% | 26% | 22% | 18% | 24% | 19% |
+| Concourse local | Saturday | 2:15 PM to 3:15 PM | ![D](/src/mta_od_data/bullets/D.svg) | 28% | 21% | 54% | 41% | 21% | 16% | 23% | 18% |
+| Queens Blvd local | Saturday | 10:15 PM to 11:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![E](/src/mta_od_data/bullets/E.svg) ![R](/src/mta_od_data/bullets/R.svg) | 27% | 22% | 71% | 58% | 20% | 16% | 24% | 17% |
 | Dyre Av | Weekday | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) | 25% | 19% | 29% | 23% | 19% | 15% | 22% | 15% |
 | Myrtle Av | Weekday | 7:30 AM to 8:30 AM | ![M](/src/mta_od_data/bullets/M.svg) | 24% | 19% | 30% | 24% | 18% | 14% | 21% | 13% |
-| Concourse local | Weekday | 3:15 PM to 4:15 PM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 24% | 17% | 50% | 36% | 18% | 13% | 20% | 14% |
-| Broadway local | Weekday | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg) ![N](/src/mta_od_data/bullets/N.svg) | 23% | 16% | 25% | 18% | 18% | 12% | 20% | 13% |
 | Franklin Av Shuttle | Weekday | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
-| Queens Blvd local | Weekday | 7:15 AM to 8:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 22% | 18% | 25% | 20% | 16% | 13% | 19% | 14% |
-| Nassau St | Weekday | 5:00 PM to 6:00 PM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 22% | 18% | 24% | 20% | 16% | 14% | 19% | 15% |
+| Nassau St | Saturday | 5:45 PM to 6:45 PM | ![J](/src/mta_od_data/bullets/J.svg) | 23% | 19% | 60% | 49% | 17% | 14% | 21% | 17% |
 | Culver, other tracks | Weekday | 7:30 AM to 8:30 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 18% | 11% | 22% | 14% | 13% | 8% | 18% | 10% |
 | Rockaway | Weekday | 7:00 AM to 8:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 13% | 9% | 15% | 11% | 9% | 6% | 11% | 8% |
 | Concourse, other tracks | Weekday | 7:00 AM to 8:00 AM | ![D](/src/mta_od_data/bullets/D.svg) | 9% | 9% | 11% | 10% | 7% | 7% | 8% | 6% |
 | Jerome Av express | Weekday | 10:00 AM to 11:00 AM | ![4](/src/mta_od_data/bullets/4.svg) | 3% | 3% | 7% | 6% | 2% | 2% | 3% | 3% |
-| **All, each in its peak hour** | | | | 43% | 32% | 47% | 36% | 32% | 24% | 38% | 25% |
+| **All, each in its peak hour** | | | | 44% | 34% | 53% | 40% | 33% | 25% | 40% | 26% |
 
 </details>
 
@@ -1656,7 +3013,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>By Day</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Route | Weekday: Peak Hour | Weekday: Riders per Hour | Weekday: % of AW2 | Saturday: Peak Hour | Saturday: Riders per Hour | Saturday: % of AW2 | Sunday: Peak Hour | Sunday: Riders per Hour | Sunday: % of AW2 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1695,6 +3052,39 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Route | Weekday: Peak Hour | Weekday: Riders per Hour | Weekday: % of AW2 | Saturday: Peak Hour | Saturday: Riders per Hour | Saturday: % of AW2 | Sunday: Peak Hour | Sunday: Riders per Hour | Sunday: % of AW2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ![7](/src/mta_od_data/bullets/7.svg) | 3:30 PM to 4:30 PM | 8,270 | 98% | 10:15 PM to 11:15 PM | 4,852 | 57% | 12:30 PM to 1:30 PM | 5,288 | 55% |
+| ![L](/src/mta_od_data/bullets/L.svg) | 5:15 PM to 6:15 PM | 16,871 | 86% | 10:45 PM to 11:45 PM | 3,799 | 65% | 4:45 PM to 5:45 PM | 6,922 | 40% |
+| ![4](/src/mta_od_data/bullets/4.svg) | 5:30 PM to 6:30 PM | 8,021 | 81% | 3:15 PM to 4:15 PM | 5,151 | 67% | 6:15 PM to 7:15 PM | 2,888 | 53% |
+| ![F](/src/mta_od_data/bullets/F.svg) | 8:30 AM to 9:30 AM | 11,648 | 67% | 2:15 PM to 3:15 PM | 5,616 | 77% | 6:00 PM to 7:00 PM | 4,662 | 64% |
+| ![5](/src/mta_od_data/bullets/5.svg) | 5:45 PM to 6:45 PM | 5,902 | 77% | 3:15 PM to 4:15 PM | 2,724 | 41% | 3:30 PM to 4:30 PM | 2,080 | 32% |
+| ![E](/src/mta_od_data/bullets/E.svg) | 8:15 AM to 9:15 AM | 13,072 | 75% | 4:00 PM to 5:00 PM | 4,014 | 55% | 5:15 PM to 6:15 PM | 4,233 | 58% |
+| ![C](/src/mta_od_data/bullets/C.svg) | 8:15 AM to 9:15 AM | 4,874 | 53% | 5:15 PM to 6:15 PM | 4,687 | 71% | 5:00 PM to 6:00 PM | 3,322 | 51% |
+| ![G](/src/mta_od_data/bullets/G.svg) | 5:15 PM to 6:15 PM | 3,427 | 68% | 7:30 PM to 8:30 PM | 1,836 | 42% | 1:00 PM to 2:00 PM | 1,872 | 32% |
+| ![2](/src/mta_od_data/bullets/2.svg) | 5:00 PM to 6:00 PM | 7,302 | 66% | 10:45 PM to 11:45 PM | 2,911 | 53% | 4:15 PM to 5:15 PM | 3,335 | 43% |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 8:15 AM to 9:15 AM | 7,289 | 65% | 5:15 PM to 6:15 PM | 5,752 | 51% | 5:00 PM to 6:00 PM | 4,781 | 49% |
+| ![1](/src/mta_od_data/bullets/1.svg) | 7:15 AM to 8:15 AM | 6,221 | 63% | 3:15 PM to 4:15 PM | 5,176 | 47% | 7:00 PM to 8:00 PM | 3,716 | 48% |
+| ![3](/src/mta_od_data/bullets/3.svg) | 8:00 AM to 9:00 AM | 7,589 | 63% | 3:45 PM to 4:45 PM | 2,982 | 45% | 5:15 PM to 6:15 PM | 2,413 | 37% |
+| ![A](/src/mta_od_data/bullets/A.svg) | 7:15 AM to 8:15 AM | 6,854 | 59% | 10:15 PM to 11:15 PM | 2,717 | 47% | 4:15 PM to 5:15 PM | 3,099 | 36% |
+| ![D](/src/mta_od_data/bullets/D.svg) | 7:30 AM to 8:30 AM | 4,559 | 54% | 3:30 PM to 4:30 PM | 4,033 | 58% | 4:30 PM to 5:30 PM | 3,046 | 44% |
+| ![N](/src/mta_od_data/bullets/N.svg) | 8:30 AM to 9:30 AM | 5,526 | 56% | 4:00 PM to 5:00 PM | 3,050 | 54% | 5:00 PM to 6:00 PM | 2,671 | 38% |
+| ![W](/src/mta_od_data/bullets/W.svg) | 8:15 AM to 9:15 AM | 6,271 | 56% | | | | | | |
+| ![B](/src/mta_od_data/bullets/B.svg) | 8:15 AM to 9:15 AM | 6,240 | 54% | | | | | | |
+| ![6](/src/mta_od_data/bullets/6.svg) | 6:30 AM to 7:30 AM | 5,234 | 53% | 3:30 PM to 4:30 PM | 4,727 | 43% | 10:15 AM to 11:15 AM | 3,189 | 36% |
+| ![R](/src/mta_od_data/bullets/R.svg) | 8:15 AM to 9:15 AM | 6,819 | 47% | 6:45 PM to 7:45 PM | 3,573 | 49% | 5:30 PM to 6:30 PM | 2,313 | 32% |
+| ![M](/src/mta_od_data/bullets/M.svg) | 8:15 AM to 9:15 AM | 4,892 | 47% | 9:00 PM to 10:00 PM | 730 | 13% | 5:15 PM to 6:15 PM | 800 | 11% |
+| ![J](/src/mta_od_data/bullets/J.svg) | 8:45 AM to 9:45 AM | 3,505 | 43% | 11:15 PM to 12:15 AM | 1,845 | 40% | 9:30 AM to 10:30 AM | 1,472 | 25% |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | 7:30 AM to 8:30 AM | 1,859 | 40% | | | | | | |
+| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 5:00 PM to 6:00 PM | 4,186 | 35% | 12:00 PM to 1:00 PM | 1,536 | 19% | 12:15 PM to 1:15 PM | 1,549 | 20% |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 3:30 PM to 4:30 PM | 543 | 26% | 2:30 PM to 3:30 PM | 403 | 19% | 3:45 PM to 4:45 PM | 357 | 17% |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 6:00 AM to 7:00 AM | 121 | 6% | 3:30 PM to 4:30 PM | 195 | 7% | 5:15 PM to 6:15 PM | 199 | 9% |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1708,7 +3098,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Into Manhattan</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1749,6 +3139,34 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Canarsie | Bedford Av | 1 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 16,964 | 77% | 22,040 | 77% | 22,040 | 57% | 29,868 |
+| 63 St: 21 St-Queensbridge to 57 St | Roosevelt Island | Lexington Av/63 St | Saturday | 10:00 AM to 11:00 AM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,407 | 197% | 2,750 | 75% | 7,250 | 55% | 9,825 |
+| 53 St | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 9 ![M](/src/mta_od_data/bullets/M.svg) | 22.0 | 18,977 | 71% | 26,730 | 65% | 29,290 | 48% | 39,693 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | York St | East Broadway | Saturday | 2:00 PM to 3:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,053 | 147% | 2,750 | 56% | 7,250 | 41% | 9,825 |
+| Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | Weekday | 8:30 AM to 9:30 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 8 ![N](/src/mta_od_data/bullets/N.svg) | 17.0 | 13,296 | 66% | 20,120 | 56% | 23,800 | 43% | 30,804 |
+| Concourse local | 161 St-Yankee Stadium | 155 St | Saturday | 3:00 PM to 4:00 PM | 5 ![D](/src/mta_od_data/bullets/D.svg) | 5.0 | 3,510 | 98% | 3,600 | 50% | 7,000 | 39% | 9,060 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 15 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Grand Central-42 St | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,369 | 102% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| Pelham: 3 Av-138 St to 125 St | 3 Av-138 St | 125 St | Weekday | 7:15 AM to 8:15 AM | 10 ![6X](/src/mta_od_data/bullets/6X.svg) 9 ![6](/src/mta_od_data/bullets/6.svg) | 19.0 | 9,696 | 46% | 20,900 | 46% | 20,900 | 35% | 27,550 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 138 St-Grand Concourse | 125 St | Weekday | 6:30 AM to 7:30 AM | 11 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 22.0 | 10,605 | 47% | 22,600 | 44% | 24,200 | 33% | 31,900 |
+| Eastern Pkwy: Wall St to Borough Hall | Clark St | Wall St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,920 | 48% | 16,500 | 42% | 18,700 | 32% | 24,650 |
+| Lenox Av: 149 St-Hostos to 135 St | 149 St-Hostos | 135 St | Weekday | 7:30 AM to 8:30 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) | 12.0 | 5,489 | 44% | 12,600 | 42% | 13,200 | 32% | 17,400 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Marcy Av | Delancey St-Essex St | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 18.0 | 8,630 | 50% | 17,360 | 41% | 20,880 | 30% | 28,296 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![R](/src/mta_od_data/bullets/R.svg) 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
+| Manhattan Bridge: Grand St to DeKalb Av | DeKalb Av / Atlantic Av | Grand St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,455 | 47% | 20,130 | 39% | 24,250 | 29% | 32,721 |
+| Concourse express | Tremont Av | 145 St | Weekday | 7:15 AM to 8:15 AM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 3,718 | 46% | 8,000 | 38% | 9,800 | 29% | 12,684 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Borough Hall | Bowling Green | Weekday | 6:30 AM to 7:30 AM | 8 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 5,697 | 44% | 13,000 | 37% | 15,400 | 28% | 20,300 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | Weekday | 8:15 AM to 9:15 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 3,675 | 29% | 12,500 | 25% | 14,500 | 19% | 19,650 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Marble Hill-225 St | 215 St | Weekday | 8:15 AM to 9:15 AM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 2,377 | 24% | 10,000 | 22% | 11,000 | 16% | 14,500 |
+| **All, in its busiest hour** | | | Weekday | 8:15 AM to 9:15 AM | | 312.0 | 176,030 | 46% | 386,437 | 45% | 394,858 | 33% | 528,044 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1762,7 +3180,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Out of Manhattan</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1803,6 +3221,34 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Canarsie | 1 Av | Bedford Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 15,462 | 78% | 19,720 | 78% | 19,720 | 58% | 26,724 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | Roosevelt Island | Saturday | 5:15 PM to 6:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,306 | 193% | 2,750 | 73% | 7,250 | 54% | 9,825 |
+| 53 St | Lexington Av/53 St | Court Sq-23 St | Sunday | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,233 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,556 | 118% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
+| Lexington Av: 138 St-Grand Concourse to 125 St | 125 St | 138 St-Grand Concourse | Weekday | 4:15 PM to 5:15 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 10,710 | 54% | 20,000 | 49% | 22,000 | 37% | 29,000 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | Weekday | 5:30 PM to 6:30 PM | 13 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 18.0 | 11,898 | 51% | 23,255 | 47% | 25,413 | 34% | 35,377 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | East Broadway | York St | Saturday | 4:15 PM to 5:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,306 | 120% | 2,750 | 46% | 7,250 | 34% | 9,825 |
+| Lenox Av: 149 St-Hostos to 135 St | 135 St | 149 St-Hostos | Weekday | 4:00 PM to 5:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 3,800 | 50% | 7,600 | 43% | 8,800 | 33% | 11,600 |
+| Pelham: 3 Av-138 St to 125 St | 125 St | 3 Av-138 St | Weekday | 4:15 PM to 5:15 PM | 8 ![6](/src/mta_od_data/bullets/6.svg) 8 ![6X](/src/mta_od_data/bullets/6X.svg) | 16.0 | 7,032 | 40% | 17,600 | 40% | 17,600 | 30% | 23,200 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Delancey St-Essex St | Marcy Av | Saturday | 11:30 PM to 12:30 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,826 | 104% | 1,760 | 39% | 4,640 | 29% | 6,288 |
+| Manhattan Bridge: Grand St to DeKalb Av | Grand St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![D](/src/mta_od_data/bullets/D.svg) 8 ![B](/src/mta_od_data/bullets/B.svg) | 17.0 | 8,772 | 44% | 20,040 | 36% | 24,200 | 27% | 32,508 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,087 | 80% | 6,350 | 36% | 14,250 | 27% | 18,885 |
+| Concourse local | 155 St | 161 St-Yankee Stadium | Weekday | 5:30 PM to 6:30 PM | 6 ![B](/src/mta_od_data/bullets/B.svg) | 6.0 | 2,969 | 43% | 6,900 | 34% | 8,700 | 24% | 12,150 |
+| Eastern Pkwy: Wall St to Borough Hall | Wall St | Clark St | Weekday | 5:15 PM to 6:15 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 6,594 | 37% | 17,600 | 33% | 19,800 | 25% | 26,100 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Bowling Green | Borough Hall | Weekday | 5:45 PM to 6:45 PM | 11 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 6,308 | 35% | 17,800 | 32% | 19,800 | 24% | 26,100 |
+| Concourse express | 145 St | Tremont Av | Weekday | 4:15 PM to 5:15 PM | 7 ![D](/src/mta_od_data/bullets/D.svg) | 7.0 | 2,721 | 34% | 8,000 | 28% | 9,800 | 21% | 12,684 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | Weekday | 5:00 PM to 6:00 PM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 2,979 | 24% | 12,500 | 21% | 14,500 | 15% | 19,650 |
+| Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | Weekday | 4:45 PM to 5:45 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 2,456 | 19% | 12,600 | 19% | 13,200 | 14% | 17,400 |
+| **All, in its busiest hour** | | | Weekday | 5:15 PM to 6:15 PM | | 314.0 | 164,115 | 42% | 389,716 | 41% | 396,906 | 31% | 530,218 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1816,7 +3262,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Into the Core (Manhattan Below 60 St)</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1858,6 +3304,35 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Canarsie | Bedford Av | 1 Av | Weekday | 8:15 AM to 9:15 AM | 19 ![L](/src/mta_od_data/bullets/L.svg) | 19.0 | 16,964 | 77% | 22,040 | 77% | 22,040 | 57% | 29,868 |
+| 53 St | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 9 ![M](/src/mta_od_data/bullets/M.svg) | 22.0 | 18,977 | 71% | 26,730 | 65% | 29,290 | 48% | 39,693 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,164 | 167% | 2,489 | 63% | 6,563 | 46% | 9,052 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | 57 St | Saturday | 1:30 PM to 2:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,239 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Broadway-7 Av express | 72 St | Times Sq-42 St | Weekday | 8:15 AM to 9:15 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | York St | East Broadway | Saturday | 2:00 PM to 3:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,053 | 147% | 2,750 | 56% | 7,250 | 41% | 9,825 |
+| 8 Av express | 125 St | 59 St-Columbus Circle | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) 7 ![D](/src/mta_od_data/bullets/D.svg) | 15.0 | 11,962 | 70% | 17,200 | 56% | 21,400 | 41% | 28,884 |
+| Manhattan Bridge: Canal St to DeKalb Av | DeKalb Av / Atlantic Av | Canal St | Weekday | 8:30 AM to 9:30 AM | 9 ![Q](/src/mta_od_data/bullets/Q.svg) 8 ![N](/src/mta_od_data/bullets/N.svg) | 17.0 | 13,296 | 66% | 20,120 | 56% | 23,800 | 43% | 30,804 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | Lexington Av/63 St | 57 St-7 Av | Weekday | 7:30 AM to 8:30 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 5,944 | 64% | 9,280 | 53% | 11,200 | 41% | 14,496 |
+| Lexington Av express | 86 St | 59 St | Weekday | 7:00 AM to 8:00 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 23.0 | 13,217 | 55% | 23,900 | 52% | 25,300 | 40% | 33,350 |
+| Lexington Av local | 68 St-Hunter College | 59 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6](/src/mta_od_data/bullets/6.svg) 9 ![6X](/src/mta_od_data/bullets/6X.svg) | 19.0 | 10,303 | 49% | 20,900 | 49% | 20,900 | 37% | 27,550 |
+| 8 Av: Chambers St to Jay St-MetroTech | High St | Fulton St | Weekday | 8:15 AM to 9:15 AM | 15 ![A](/src/mta_od_data/bullets/A.svg) 7 ![C](/src/mta_od_data/bullets/C.svg) | 22.0 | 15,042 | 52% | 29,037 | 49% | 30,938 | 35% | 43,048 |
+| Broadway-7 Av local | 66 St-Lincoln Center | 59 St-Columbus Circle | Weekday | 3:00 PM to 4:00 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 6,165 | 103% | 6,000 | 47% | 13,200 | 35% | 17,400 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Grand Central-42 St | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,369 | 102% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| Eastern Pkwy: Wall St to Borough Hall | Clark St | Wall St | Weekday | 8:15 AM to 9:15 AM | 10 ![2](/src/mta_od_data/bullets/2.svg) 7 ![3](/src/mta_od_data/bullets/3.svg) | 17.0 | 7,920 | 48% | 16,500 | 42% | 18,700 | 32% | 24,650 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Marcy Av | Delancey St-Essex St | Weekday | 8:15 AM to 9:15 AM | 8 ![M](/src/mta_od_data/bullets/M.svg) 7 ![J](/src/mta_od_data/bullets/J.svg) 3 ![Z](/src/mta_od_data/bullets/Z.svg) | 18.0 | 8,630 | 50% | 17,360 | 41% | 20,880 | 30% | 28,296 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![R](/src/mta_od_data/bullets/R.svg) 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
+| Manhattan Bridge: Grand St to DeKalb Av | DeKalb Av / Atlantic Av | Grand St | Weekday | 8:15 AM to 9:15 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 9,455 | 47% | 20,130 | 39% | 24,250 | 29% | 32,721 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Borough Hall | Bowling Green | Weekday | 6:30 AM to 7:30 AM | 8 ![4](/src/mta_od_data/bullets/4.svg) 6 ![5](/src/mta_od_data/bullets/5.svg) | 14.0 | 5,697 | 44% | 13,000 | 37% | 15,400 | 28% | 20,300 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | Weekday | 8:15 AM to 9:15 AM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 3,675 | 29% | 12,500 | 25% | 14,500 | 19% | 19,650 |
+| **All, in its busiest hour** | | | Weekday | 8:15 AM to 9:15 AM | | 365.0 | 214,741 | 47% | 458,460 | 47% | 461,584 | 35% | 617,303 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1871,7 +3346,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Out of the Core (Manhattan Below 60 St)</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1913,6 +3388,35 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Canarsie | 1 Av | Bedford Av | Weekday | 5:15 PM to 6:15 PM | 17 ![L](/src/mta_od_data/bullets/L.svg) | 17.0 | 15,462 | 78% | 19,720 | 78% | 19,720 | 58% | 26,724 |
+| 63 St: 21 St-Queensbridge to 57 St | 57 St | Lexington Av/63 St | Saturday | 5:00 PM to 6:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,356 | 158% | 2,750 | 60% | 7,250 | 44% | 9,825 |
+| 53 St | Lexington Av/53 St | Court Sq-23 St | Sunday | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,233 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Lexington Av express | 59 St | 86 St | Weekday | 4:00 PM to 5:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 12,616 | 63% | 20,000 | 57% | 22,000 | 44% | 29,000 |
+| Broadway-7 Av express | Times Sq-42 St | 72 St | Weekday | 5:00 PM to 6:00 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 9 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 11,299 | 64% | 17,600 | 57% | 19,800 | 43% | 26,100 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,556 | 118% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| Manhattan Bridge: Canal St to DeKalb Av | Canal St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,436 | 62% | 21,680 | 53% | 25,200 | 41% | 32,616 |
+| Lexington Av local | 59 St | 68 St-Hunter College | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 5,234 | 59% | 8,800 | 53% | 9,900 | 40% | 13,050 |
+| Broadway-7 Av local | 59 St-Columbus Circle | 66 St-Lincoln Center | Weekday | 6:45 AM to 7:45 AM | 7 ![1](/src/mta_od_data/bullets/1.svg) | 7.0 | 4,001 | 62% | 6,500 | 52% | 7,700 | 39% | 10,150 |
+| 8 Av local | 59 St-Columbus Circle | 72 St | Saturday | 3:00 PM to 4:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,382 | 136% | 2,489 | 52% | 6,563 | 37% | 9,052 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 6,318 | 61% | 10,400 | 50% | 12,600 | 39% | 16,308 |
+| 8 Av: Chambers St to Jay St-MetroTech | Fulton St | High St | Weekday | 5:30 PM to 6:30 PM | 13 ![A](/src/mta_od_data/bullets/A.svg) 5 ![C](/src/mta_od_data/bullets/C.svg) | 18.0 | 11,898 | 51% | 23,255 | 47% | 25,413 | 34% | 35,377 |
+| 6 Av: Broadway-Lafayette St to Jay St-MetroTech | East Broadway | York St | Saturday | 4:15 PM to 5:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 3,306 | 120% | 2,750 | 46% | 7,250 | 34% | 9,825 |
+| 8 Av express | 59 St-Columbus Circle | 125 St | Weekday | 5:15 PM to 6:15 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 10,181 | 51% | 20,130 | 42% | 24,250 | 31% | 32,721 |
+| Jamaica: Marcy Av to Delancey St-Essex St | Delancey St-Essex St | Marcy Av | Saturday | 11:30 PM to 12:30 AM | 4 ![J](/src/mta_od_data/bullets/J.svg) | 4.0 | 1,826 | 104% | 1,760 | 39% | 4,640 | 29% | 6,288 |
+| Manhattan Bridge: Grand St to DeKalb Av | Grand St | DeKalb Av / Atlantic Av | Weekday | 5:15 PM to 6:15 PM | 9 ![D](/src/mta_od_data/bullets/D.svg) 8 ![B](/src/mta_od_data/bullets/B.svg) | 17.0 | 8,772 | 44% | 20,040 | 36% | 24,200 | 27% | 32,508 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,087 | 80% | 6,350 | 36% | 14,250 | 27% | 18,885 |
+| Eastern Pkwy: Wall St to Borough Hall | Wall St | Clark St | Weekday | 5:15 PM to 6:15 PM | 10 ![2](/src/mta_od_data/bullets/2.svg) 8 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 6,594 | 37% | 17,600 | 33% | 19,800 | 25% | 26,100 |
+| Lexington Av: Brooklyn Bridge-City Hall to Borough Hall | Bowling Green | Borough Hall | Weekday | 5:45 PM to 6:45 PM | 11 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 18.0 | 6,308 | 35% | 17,800 | 32% | 19,800 | 24% | 26,100 |
+| Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | Weekday | 5:00 PM to 6:00 PM | 10 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 2,979 | 24% | 12,500 | 21% | 14,500 | 15% | 19,650 |
+| **All, in its busiest hour** | | | Weekday | 5:15 PM to 6:15 PM | | 354.0 | 196,442 | 44% | 446,345 | 44% | 449,032 | 33% | 600,265 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1926,7 +3430,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Into Midtown (34 St to 60 St)</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1969,6 +3473,36 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 Av local | 23 St | 34 St-Herald Sq | Saturday | 3:15 PM to 4:15 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,135 | 187% | 2,750 | 71% | 7,250 | 52% | 9,825 |
+| Lexington Av express | 14 St-Union Sq | Grand Central-42 St | Weekday | 7:45 AM to 8:45 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 9 ![5](/src/mta_od_data/bullets/5.svg) | 21.0 | 16,116 | 75% | 21,400 | 70% | 23,100 | 53% | 30,450 |
+| 53 St | Court Sq-23 St | Lexington Av/53 St | Weekday | 8:15 AM to 9:15 AM | 13 ![E](/src/mta_od_data/bullets/E.svg) 9 ![M](/src/mta_od_data/bullets/M.svg) | 22.0 | 18,977 | 71% | 26,730 | 65% | 29,290 | 48% | 39,693 |
+| 8 Av local | 72 St | 59 St-Columbus Circle | Saturday | 5:00 PM to 6:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,164 | 167% | 2,489 | 63% | 6,563 | 46% | 9,052 |
+| Broadway-7 Av express | 14 St | 34 St-Penn Station | Weekday | 4:15 PM to 5:15 PM | 9 ![3](/src/mta_od_data/bullets/3.svg) 8 ![2](/src/mta_od_data/bullets/2.svg) | 17.0 | 11,575 | 71% | 16,400 | 62% | 18,700 | 47% | 24,650 |
+| 63 St: 21 St-Queensbridge to 57 St | Lexington Av/63 St | 57 St | Saturday | 1:30 PM to 2:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,239 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Broadway-7 Av express | 72 St | Times Sq-42 St | Weekday | 8:15 AM to 9:15 AM | 12 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 23.0 | 14,543 | 61% | 23,900 | 57% | 25,300 | 44% | 33,350 |
+| 8 Av express | 125 St | 59 St-Columbus Circle | Weekday | 7:15 AM to 8:15 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) 7 ![D](/src/mta_od_data/bullets/D.svg) | 15.0 | 11,962 | 70% | 17,200 | 56% | 21,400 | 41% | 28,884 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | Lexington Av/63 St | 57 St-7 Av | Weekday | 7:30 AM to 8:30 AM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) | 8.0 | 5,944 | 64% | 9,280 | 53% | 11,200 | 41% | 14,496 |
+| Lexington Av express | 86 St | 59 St | Weekday | 7:00 AM to 8:00 AM | 12 ![4](/src/mta_od_data/bullets/4.svg) 11 ![5](/src/mta_od_data/bullets/5.svg) | 23.0 | 13,217 | 55% | 23,900 | 52% | 25,300 | 40% | 33,350 |
+| Lexington Av local | 68 St-Hunter College | 59 St | Weekday | 8:15 AM to 9:15 AM | 10 ![6](/src/mta_od_data/bullets/6.svg) 9 ![6X](/src/mta_od_data/bullets/6X.svg) | 19.0 | 10,303 | 49% | 20,900 | 49% | 20,900 | 37% | 27,550 |
+| Broadway local | 28 St | 34 St-Herald Sq | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 6,739 | 106% | 6,350 | 47% | 14,250 | 36% | 18,885 |
+| Broadway-7 Av local | 66 St-Lincoln Center | 59 St-Columbus Circle | Weekday | 3:00 PM to 4:00 PM | 12 ![1](/src/mta_od_data/bullets/1.svg) | 12.0 | 6,165 | 103% | 6,000 | 47% | 13,200 | 35% | 17,400 |
+| 6 Av express | W 4 St-Wash Sq | 34 St-Herald Sq | Weekday | 8:00 AM to 9:00 AM | 9 ![B](/src/mta_od_data/bullets/B.svg) 9 ![D](/src/mta_od_data/bullets/D.svg) | 18.0 | 11,971 | 55% | 21,690 | 47% | 25,650 | 35% | 34,533 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Vernon Blvd-Jackson Av | Grand Central-42 St | Weekday | 5:00 AM to 6:00 AM | 6 ![7](/src/mta_od_data/bullets/7.svg) | 6.0 | 3,369 | 102% | 3,300 | 46% | 7,260 | 35% | 9,570 |
+| Broadway express | 14 St-Union Sq | 34 St-Herald Sq | Weekday | 8:30 AM to 9:30 AM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 11,664 | 54% | 21,680 | 46% | 25,200 | 36% | 32,616 |
+| 8 Av express | 14 St | 34 St-Penn Station | Weekday | 5:00 PM to 6:00 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) | 9.0 | 5,427 | 50% | 10,850 | 42% | 13,050 | 30% | 18,225 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Lexington Av/59 St | Weekday | 8:15 AM to 9:15 AM | 8 ![R](/src/mta_od_data/bullets/R.svg) 8 ![W](/src/mta_od_data/bullets/W.svg) 7 ![N](/src/mta_od_data/bullets/N.svg) | 23.0 | 13,447 | 45% | 30,200 | 41% | 32,600 | 31% | 42,900 |
+| Broadway-7 Av local | 28 St | 34 St-Penn Station | Weekday | 5:15 PM to 6:15 PM | 15 ![1](/src/mta_od_data/bullets/1.svg) | 15.0 | 6,488 | 39% | 16,500 | 39% | 16,500 | 30% | 21,750 |
+| 8 Av local | 23 St | 34 St-Penn Station | Saturday | 5:45 PM to 6:45 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 5,092 | 97% | 5,239 | 37% | 13,813 | 27% | 18,877 |
+| Lexington Av local | 28 St | 33 St | Saturday | 3:15 PM to 4:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 3,876 | 78% | 5,000 | 35% | 11,000 | 27% | 14,500 |
+| **All, in its busiest hour** | | | Weekday | 8:15 AM to 9:15 AM | | 394.0 | 200,601 | 40% | 498,455 | 40% | 499,542 | 30% | 666,620 |
+
+</details>
+
 <details open>
 <summary>Chart by % of Capacity</summary>
 
@@ -1982,7 +3516,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary><h2>Out of Midtown (34 St to 60 St)</h2></summary>
 
 <details>
-<summary>Table</summary>
+<summary>Table by Ridership</summary>
 
 | Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2022,6 +3556,36 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary>Chart by Capacity</summary>
 
 ![Out of Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-out-of-midtown-capacity.svg)
+
+</details>
+
+<details>
+<summary>Table by % of Capacity</summary>
+
+| Track | From | To | Day | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
+| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lexington Av express | Grand Central-42 St | 14 St-Union Sq | Weekday | 5:30 PM to 6:30 PM | 9 ![4](/src/mta_od_data/bullets/4.svg) 7 ![5](/src/mta_od_data/bullets/5.svg) | 16.0 | 13,748 | 90% | 15,300 | 78% | 17,600 | 59% | 23,200 |
+| 6 Av local | 34 St-Herald Sq | 23 St | Saturday | 3:30 PM to 4:30 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 5,170 | 188% | 2,750 | 71% | 7,250 | 53% | 9,825 |
+| 63 St: 21 St-Queensbridge to 57 St | 57 St | Lexington Av/63 St | Saturday | 5:00 PM to 6:00 PM | 5 ![F](/src/mta_od_data/bullets/F.svg) | 5.0 | 4,356 | 158% | 2,750 | 60% | 7,250 | 44% | 9,825 |
+| 53 St | Lexington Av/53 St | Court Sq-23 St | Sunday | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,233 | 154% | 2,750 | 58% | 7,250 | 43% | 9,825 |
+| Lexington Av express | 59 St | 86 St | Weekday | 4:00 PM to 5:00 PM | 10 ![4](/src/mta_od_data/bullets/4.svg) 10 ![5](/src/mta_od_data/bullets/5.svg) | 20.0 | 12,616 | 63% | 20,000 | 57% | 22,000 | 44% | 29,000 |
+| Broadway-7 Av express | 34 St-Penn Station | 14 St | Weekday | 8:00 AM to 9:00 AM | 11 ![2](/src/mta_od_data/bullets/2.svg) 11 ![3](/src/mta_od_data/bullets/3.svg) | 22.0 | 13,843 | 61% | 22,600 | 57% | 24,200 | 43% | 31,900 |
+| Broadway-7 Av express | Times Sq-42 St | 72 St | Weekday | 5:00 PM to 6:00 PM | 9 ![2](/src/mta_od_data/bullets/2.svg) 9 ![3](/src/mta_od_data/bullets/3.svg) | 18.0 | 11,299 | 64% | 17,600 | 57% | 19,800 | 43% | 26,100 |
+| Flushing: 61 St-Woodside to 34 St-Hudson Yards | Grand Central-42 St | Vernon Blvd-Jackson Av | Saturday | 10:15 PM to 11:15 PM | 7 ![7](/src/mta_od_data/bullets/7.svg) | 7.0 | 4,556 | 118% | 3,850 | 54% | 8,470 | 41% | 11,165 |
+| Lexington Av local | 59 St | 68 St-Hunter College | Weekday | 6:30 AM to 7:30 AM | 9 ![6](/src/mta_od_data/bullets/6.svg) | 9.0 | 5,234 | 59% | 8,800 | 53% | 9,900 | 40% | 13,050 |
+| Broadway express | 34 St-Herald Sq | 14 St-Union Sq | Weekday | 5:00 PM to 6:00 PM | 9 ![N](/src/mta_od_data/bullets/N.svg) 9 ![Q](/src/mta_od_data/bullets/Q.svg) | 18.0 | 13,226 | 61% | 21,680 | 52% | 25,200 | 41% | 32,616 |
+| Broadway-7 Av local | 59 St-Columbus Circle | 66 St-Lincoln Center | Weekday | 6:45 AM to 7:45 AM | 7 ![1](/src/mta_od_data/bullets/1.svg) | 7.0 | 4,001 | 62% | 6,500 | 52% | 7,700 | 39% | 10,150 |
+| 8 Av local | 59 St-Columbus Circle | 72 St | Saturday | 3:00 PM to 4:00 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,382 | 136% | 2,489 | 52% | 6,563 | 37% | 9,052 |
+| 63 St: Lexington Av/63 St to 57 St-7 Av | 57 St-7 Av | Lexington Av/63 St | Weekday | 5:00 PM to 6:00 PM | 8 ![Q](/src/mta_od_data/bullets/Q.svg) 1 ![N](/src/mta_od_data/bullets/N.svg) | 9.0 | 6,318 | 61% | 10,400 | 50% | 12,600 | 39% | 16,308 |
+| 8 Av express | 34 St-Penn Station | 14 St | Weekday | 7:30 AM to 8:30 AM | 8 ![A](/src/mta_od_data/bullets/A.svg) | 8.0 | 5,702 | 62% | 9,200 | 49% | 11,600 | 35% | 16,200 |
+| 6 Av express | 34 St-Herald Sq | W 4 St-Wash Sq | Weekday | 5:15 PM to 6:15 PM | 9 ![B](/src/mta_od_data/bullets/B.svg) 7 ![D](/src/mta_od_data/bullets/D.svg) | 16.0 | 11,025 | 58% | 18,850 | 48% | 22,850 | 36% | 30,909 |
+| 8 Av express | 59 St-Columbus Circle | 125 St | Weekday | 5:15 PM to 6:15 PM | 9 ![A](/src/mta_od_data/bullets/A.svg) 8 ![D](/src/mta_od_data/bullets/D.svg) | 17.0 | 10,181 | 51% | 20,130 | 42% | 24,250 | 31% | 32,721 |
+| Broadway local | 34 St-Herald Sq | 28 St | Saturday | 4:15 PM to 5:15 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,921 | 93% | 6,350 | 42% | 14,250 | 31% | 18,885 |
+| Lexington Av local | 33 St | 28 St | Saturday | 12:15 PM to 1:15 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 4,416 | 88% | 5,000 | 40% | 11,000 | 30% | 14,500 |
+| Broadway-7 Av local | 34 St-Penn Station | 28 St | Weekday | 9:00 AM to 10:00 AM | 13 ![1](/src/mta_od_data/bullets/1.svg) | 13.0 | 5,416 | 39% | 13,900 | 38% | 14,300 | 29% | 18,850 |
+| Broadway: Queensboro Plaza to Lexington Av/59 St | Lexington Av/59 St | Queensboro Plaza / Queens Plaza | Saturday | 5:30 PM to 6:30 PM | 5 ![N](/src/mta_od_data/bullets/N.svg) 5 ![R](/src/mta_od_data/bullets/R.svg) | 10.0 | 5,087 | 80% | 6,350 | 36% | 14,250 | 27% | 18,885 |
+| 8 Av local | 34 St-Penn Station | 23 St | Saturday | 4:45 PM to 5:45 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) 5 ![E](/src/mta_od_data/bullets/E.svg) | 10.0 | 4,460 | 85% | 5,239 | 32% | 13,813 | 24% | 18,877 |
+| **All, in its busiest hour** | | | Weekday | 5:15 PM to 6:15 PM | | 369.0 | 201,140 | 43% | 466,921 | 43% | 468,689 | 32% | 625,352 |
 
 </details>
 

@@ -260,6 +260,11 @@ in folders beside it and linked from it: weekdays, weekends, and each day of the
 all from one run (`--each-day`).
 On a weekend, every hour is against the off-peak guideline.
 
+Each section has two tables: **by Ridership**, of the hour with the most riders,
+and **by % of Capacity**, of the hour with the fullest trains of AW2, of those with at least 3.
+They can be different hours, or days: the ![F](/src/mta_od_data/bullets/F.svg) has the most riders on a weekday,
+but in October 2026 is fullest on a Saturday, with a third of the trains.
+
 It also has how full trains are over the whole of each route and line in its peak hour,
 for the average train and the average rider, by the minutes they ride
 ([`average_loads.py`](../src/mta_od_data/ridership/average_loads.py)).
