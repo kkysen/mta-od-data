@@ -14,7 +14,7 @@ Each of its routes has how many of its trains there are in that hour beside it,
 an average over the weekdays, so not always whole.
 
 The average loads are over the whole of each route or line,
-of every train leaving a stop from 7 to 9:30 AM or 4 to 6:30 PM,
+of every train leaving a stop from 7:00 to 9:30 AM or 4:00 to 6:30 PM,
 by the minutes to its next:
 
 - The **average train**'s is how full trains are, each counted alike.
@@ -37,7 +37,7 @@ The capacities:
   at the peak, as many riders as AW2 if a route's trains come every 4 minutes or less,
   and fewer the less often they come;
   otherwise about 125% of the seats.
-  The peak is 7 to 9:30 AM and 4 to 6:30 PM,
+  The peak is 7:00 to 9:30 AM and 4:00 to 6:30 PM,
   so an hour mostly outside them, as from 3:15 PM, is against the off-peak guideline.
 - **AW2** is every seat taken and 3 square feet a standing rider,
   and **AW3**, a crush load, 2 square feet,
@@ -74,7 +74,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <details>
 <summary><h2>Average Load by Route</h2></summary>
 
-Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
+Weekdays, 7:00 to 9:30 AM and 4:00 to 6:30 PM together.
 
 <details>
 <summary>Table</summary>
@@ -113,14 +113,14 @@ Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
 <details open>
 <summary>Chart in the Peak Direction</summary>
 
-![Average Load by Route in the Peak Direction, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-route.svg)
+![Average Load by Route in the Peak Direction, 7:00 to 9:30 AM and 4:00 to 6:30 PM](peak_loads-average-load-by-route.svg)
 
 </details>
 
 <details open>
 <summary>Chart in Both Directions</summary>
 
-![Average Load by Route in Both Directions, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-route-both.svg)
+![Average Load by Route in Both Directions, 7:00 to 9:30 AM and 4:00 to 6:30 PM](peak_loads-average-load-by-route-both.svg)
 
 </details>
 
@@ -129,7 +129,7 @@ Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
 <details>
 <summary><h2>Average Load by Line</h2></summary>
 
-Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
+Weekdays, 7:00 to 9:30 AM and 4:00 to 6:30 PM together.
 
 <details>
 <summary>Table</summary>
@@ -210,14 +210,14 @@ Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
 <details open>
 <summary>Chart in the Peak Direction</summary>
 
-![Average Load by Line in the Peak Direction, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-line.svg)
+![Average Load by Line in the Peak Direction, 7:00 to 9:30 AM and 4:00 to 6:30 PM](peak_loads-average-load-by-line.svg)
 
 </details>
 
 <details open>
 <summary>Chart in Both Directions</summary>
 
-![Average Load by Line in Both Directions, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-line-both.svg)
+![Average Load by Line in Both Directions, 7:00 to 9:30 AM and 4:00 to 6:30 PM](peak_loads-average-load-by-line-both.svg)
 
 </details>
 
