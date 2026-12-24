@@ -29,28 +29,42 @@ These count riders from August to December 2025, with fare evaders added back
 
 </details>
 
-### Analyses
+### Deinterlining
 
-Most of these ask what deinterlining would cost riders.
-Deinterlining means routes no longer cross between lines at a junction,
-which makes service more reliable, but takes away some riders' one-seat rides.
-These reports count how many riders would lose one,
-and how many of them could walk a short way instead of transferring.
+Deinterlining means routes no longer cross between lines at a junction.
+It makes service more reliable, but takes away some riders' one-seat rides.
+Two analyses count those riders under each plan, compared with today:
+
+- **Deinterlining** covers the whole system:
+  every trip, in both directions, that starts or ends at a station on the plan's routes.
+  It shows who gains and who loses a one-seat ride, and at which stations.
+- **One-seat rides** covers only trips from the Brooklyn side of one junction to the other side,
+  wherever they end.
+  It shows which destinations riders could still reach on one train,
+  or on one train and a short walk.
 
 <details open>
 <summary>Table</summary>
 
-| Report | Question |
-| --- | --- |
-| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) at DeKalb Av: who would lose a one-seat ride, and how far away is the other trunk? |
-| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) at Nostrand/Rogers Junction |
-| [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) ([2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md)) | One-seat rides and transfers under each DeKalb Av scenario |
-| [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md) | One-seat rides and transfers under each Nostrand/Rogers Junction scenario |
-| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap |
-| [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md) | What share of riders enter, leave, or stay within the Congestion Relief Zone? |
-| [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md)) | Which transfers that require leaving the system would save the most time if they were free? |
-| [`wait_times.md`](src/mta_od_data/analyze/wait_times.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md)) | How long do riders wait for trains? |
-| [`junctions.md`](src/mta_od_data/analyze/junctions.md) ([Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md)) | How many riders go through the junctions that could be deinterlined? |
+| Where | Plans | Deinterlining | One-seat rides |
+| --- | --- | --- | --- |
+| DeKalb Av | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av express and ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton, or the reverse | [2025](src/mta_od_data/analyze/dekalb_deinterlining.md), [2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md) | [2025](src/mta_od_data/analyze/dekalb_one_seat_rides.md) |
+| Nostrand/Rogers Junction | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Nostrand Av and ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy, or the reverse | [2025](src/mta_od_data/analyze/nostrand_deinterlining.md) | [2025](src/mta_od_data/analyze/nostrand_one_seat_rides.md) |
+| Queens Blvd | ![F](/src/mta_od_data/bullets/F.svg) through 63 St and ![M](/src/mta_od_data/bullets/M.svg) through 53 St | [2025](src/mta_od_data/analyze/fm_swap_deinterlining.md) | |
+
+</details>
+
+### Other Analyses
+
+<details open>
+<summary>Table</summary>
+
+| Analysis | Question | Reports |
+| --- | --- | --- |
+| Regional flow | What share of riders enter, leave, or stay within the Congestion Relief Zone? | [2025](src/mta_od_data/analyze/regional_flow.md) |
+| Free transfers | Which transfers that require leaving the system would save riders the most time if they were free? | [Aug-Dec 2025](src/mta_od_data/analyze/free_transfers.md), [Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md) |
+| Wait times | How long do riders wait for trains? | [Aug-Dec 2025](src/mta_od_data/analyze/wait_times.md), [Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md) |
+| Junctions | How many riders go through 36 St in Queens, DeKalb Av, and Nostrand Av? | [Jan-Nov 2026](src/mta_od_data/analyze/junctions.md), [Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md) |
 
 </details>
 

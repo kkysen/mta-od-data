@@ -9,21 +9,77 @@ Each takes `--csv-out` for row-level detail and `--markdown-out` for a report,
 and every committed report here has a `Produced by` line with the exact command that made it.
 Run any subcommand's `--help` for every option.
 
-The MTA has floated "deinterlining" several subway junctions:
+Two of the analyses are about deinterlining, and compare plans for it with today:
+[`deinterlining`](#deinterlining) and [`one-seat-rides`](#one-seat-rides).
+The rest are separate:
+[`regional-flow`](#regional-flow), [`free-transfers`](#free-transfers),
+[`wait-times`](#wait-times), and [`junctions`](#junctions).
+
+## The Two Deinterlining Analyses
+
+The MTA has floated deinterlining several subway junctions:
 no longer letting two pairs of routes cross between trunks there,
 in exchange for more reliable service.
 (A trunk is a line that several routes share.)
-`one-seat-rides` and `deinterlining` measure what that would mean for riders.
-Both cover two junctions:
+Both analyses count one-seat rides (trips without a transfer) under each plan,
+but over different trips, so their totals and percentages can't be compared:
 
-- **DeKalb Av**: ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) trains (6 Av express trunk)
-  and ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) trains (Broadway express trunk) would no longer cross between trunks in Manhattan.
-  This covers weekday trips on the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)
-  that start in Brooklyn, south of Atlantic Av-Barclays Ctr.
-- **Nostrand/Rogers Junction**: the MTA plans to send the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) to the Nostrand Av Line
-  and the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) to Eastern Pkwy/New Lots.
-  Today, the ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) interline.
-  This covers weekday trips on the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) that start south of Franklin Av.
+<details open>
+<summary>Table</summary>
+
+| | `deinterlining` | `one-seat-rides` |
+| --- | --- | --- |
+| Trips | any with an end at a station on the plan's routes | from stations on those routes on one side of a junction, to anywhere on the other |
+| Directions | both | one: out of Brooklyn |
+| Short walk instead of a transfer | at either end | at the destination |
+| A slower route, like the ![R](/src/mta_od_data/bullets/R.svg) | counts like any other | counts only if riders couldn't reach an express that serves the destination |
+| Shows | who gains and loses a one-seat ride, by station pair and by station | where riders go, and how far that is from a station on their own trains |
+| Plans | anything that changes which routes stop at a station | which pair of routes runs on each of two lines |
+| Defined in | [`scenarios.json5`](scenarios.json5) | command-line flags |
+
+</details>
+
+The plans in the reports:
+
+- **DeKalb Av** (both): the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av express and the ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton, or the reverse.
+- **Nostrand/Rogers Junction** (both): the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Nostrand Av
+  and the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy, which the MTA plans, or the reverse.
+- **Queens Blvd** (`deinterlining` only): the ![F](/src/mta_od_data/bullets/F.svg) through 63 St and the ![M](/src/mta_od_data/bullets/M.svg) through 53 St.
+
+## `deinterlining`
+
+Labels every OD pair with an origin or destination on the selected scenarios' routes
+as a one-seat ride or a transfer,
+under today's routing and under any number of scenarios that change which routes run where,
+all in one pass over the same OD pairs.
+It handles junctions that `one-seat-rides`, with its single boundary, can't describe.
+A scenario changes which routes serve individual stations,
+so it can describe express/local swaps within one trunk (Columbus Circle)
+as well as swaps between whole lines.
+Scenarios are in [`scenarios.json5`](scenarios.json5),
+grouped into categories, each listing the routes it covers.
+`--category` selects a category.
+Every scenario is compared with today's actual routing,
+and selecting two categories runs every combination of their scenarios.
+
+```sh
+uv run mta-od-data analyze deinterlining --category Nostrand
+```
+
+`--year` picks which year's OD data to use (default 2025).
+
+DeKalb's report also has a section on just the trips through the junction:
+those with one end at DeKalb Av or beyond it in Brooklyn, and the other end not.
+It gives the net number of effective one-seat rides kept
+(one-seat rides, plus trips that end a short walk away),
+and the change with fare evaders counted too.
+
+Design: [`deinterlining_design.md`](deinterlining_design.md).
+Reports:
+[`dekalb_deinterlining.md`](dekalb_deinterlining.md)
+([2026's](2026/dekalb_deinterlining.md)),
+[`nostrand_deinterlining.md`](nostrand_deinterlining.md),
+[`fm_swap_deinterlining.md`](fm_swap_deinterlining.md).
 
 ## `one-seat-rides`
 
@@ -114,41 +170,6 @@ because no authoritative boundary data is included here.
 Support for GeoJSON polygons
 (e.g. NYC's Neighborhood Tabulation Areas)
 could be added as another kind of `Region` without changing the CLI.
-
-## `deinterlining`
-
-Labels every OD pair with an origin or destination on the selected scenarios' routes
-as a one-seat ride or a transfer,
-under today's routing and under any number of scenarios that change which routes run where,
-all in one pass over the same OD pairs.
-It handles junctions that `one-seat-rides`, with its single boundary, can't describe.
-A scenario changes which routes serve individual stations,
-so it can describe express/local swaps within one trunk (Columbus Circle)
-as well as swaps between whole lines.
-Scenarios are in [`scenarios.json5`](scenarios.json5),
-grouped into categories, each listing the routes it covers.
-`--category` selects a category.
-Every scenario is compared with today's actual routing,
-and selecting two categories runs every combination of their scenarios.
-
-```sh
-uv run mta-od-data analyze deinterlining --category Nostrand
-```
-
-`--year` picks which year's OD data to use (default 2025).
-
-DeKalb's report also has a section on just the trips through the junction:
-those with one end at DeKalb Av or beyond it in Brooklyn, and the other end not.
-It gives the net number of effective one-seat rides kept
-(one-seat rides, plus trips that end a short walk away),
-and the change with fare evaders counted too.
-
-Design: [`deinterlining_design.md`](deinterlining_design.md).
-Reports:
-[`dekalb_deinterlining.md`](dekalb_deinterlining.md)
-([2026's](2026/dekalb_deinterlining.md)),
-[`nostrand_deinterlining.md`](nostrand_deinterlining.md),
-[`fm_swap_deinterlining.md`](fm_swap_deinterlining.md).
 
 ## `free-transfers`
 
