@@ -87,8 +87,10 @@ def hour_from(quarter: int) -> str:
 
 
 def short_hour(hour: str) -> str:
-    """`8:00 AM to 9:00 AM` as `8:00 to 9:00 AM`, for a chart."""
-    return re.sub(r" ([AP]M) to (.*\1)$", r" to \2", hour)
+    """`8:00 AM to 9:00 AM` as `8:00 to 9:00 AM`, for a chart,
+    and one past noon, as `11:30 AM to 12:30 PM`, on two lines."""
+    short = re.sub(r" ([AP]M) to (.*\1)$", r" to \2", hour)
+    return short if short != hour else hour.replace(" to ", " to\n")
 
 
 def cells(p: Peak) -> list[str]:

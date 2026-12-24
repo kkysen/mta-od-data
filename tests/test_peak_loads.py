@@ -226,7 +226,9 @@ def test_a_charts_stations_are_stacked() -> None:
 
 def test_a_charts_hours_say_am_or_pm_once() -> None:
     assert short_hour("8:15 AM to 9:15 AM") == "8:15 to 9:15 AM"
-    assert short_hour("11:30 AM to 12:30 PM") == "11:30 AM to 12:30 PM"
+    past_noon = "11:30 AM to 12:30 PM"
+    assert short_hour(past_noon) == "11:30 AM to\n12:30 PM"
+    assert one_line(short_hour(past_noon)) == past_noon
 
 
 def test_a_charts_routes_are_beside_their_own_stations() -> None:

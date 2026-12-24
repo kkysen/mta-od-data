@@ -33,7 +33,7 @@ TITLE_FONT = 15
 # Between a label's lines.
 LINE_H = 16
 # The longest station's name on one line, in `stacked`.
-LINE_CHARS = 20
+LINE_CHARS = 16
 # Characters' widths, by the font's size, each rounded up: DejaVu Sans's,
 # as it's the widest of those the charts may be shown in.
 WIDTHS = {
@@ -147,7 +147,8 @@ def stacked(stations: str) -> str:
 
 
 def one_line(part: str) -> str:
-    """A label's `stacked` column as it was."""
+    """A label's column as it was before it was split into lines."""
+    part = part.replace(" to\n", " to ")
     return " / ".join(filter(None, part.replace("-\n", "-").split("\n")))
 
 
