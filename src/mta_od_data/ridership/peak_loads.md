@@ -49,7 +49,7 @@ an average over the weekdays, so not always whole.
 
 </details>
 
-(0.0%) 0 of the trains' 251,123 runs between two stops a day are between ones no line in `lines.json5` has, on a reroute, so on no track here.
+(0.0%) 0 of the trains' 227,030 runs between two stops a day are on no track in `lines.json5`, as on some reroutes, so on none here.
 
 Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/peak_loads.md`.
 

@@ -157,7 +157,12 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
 def test_a_hop_on_no_line_is_counted_as_off_them(
     tracks: Tracks, config: Config
 ) -> None:
-    got = loads([("7", "N", "726", "701", 32, 10.0, 2.0)], tracks, config, 1)
+    rows: list[TrainRow] = [
+        ("7", "N", "726", "701", 32, 10.0, 2.0),
+        # The next morning's, counted on its own date.
+        ("7", "N", "726", "701", 32 + 96, 0.0, 2.0),
+    ]
+    got = loads(rows, tracks, config, 1)
     assert (got.off_lines, got.trips) == (2, 2)
     # It still leaves Manhattan.
     out = next(x for x in got.areas if x.name == "Manhattan" and not x.entering)

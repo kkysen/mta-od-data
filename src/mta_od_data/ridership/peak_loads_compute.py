@@ -30,6 +30,10 @@ from mta_od_data.ridership.compute import base_route, pairs, track_hops
 HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
 
+# The quarter hours that start in a service day, 4 AM to 4 AM.
+# A date is routed on past it, for its last riders to arrive,
+# on trains that are the next date's.
+SERVICE_DAY = range(4 * 4, 28 * 4)
 # The quarter hours in the hour loads are counted over.
 QUARTERS = 4
 
@@ -493,11 +497,12 @@ def loads(
     )
     off = trips = 0.0
     for route, direction, a, b, quarter, riders, trains in rows:
-        trips += trains
+        in_day = trains if quarter in SERVICE_DAY else 0.0
+        trips += in_day
         routes[base_route(route), direction][a, b].add(quarter, route, riders, trains)
         over = tracks.segments(route, (a, b))
         if not over:
-            off += trains
+            off += in_day
         for s in over:
             segments[s].add(quarter, route, riders, trains)
             if len(over) == 1:

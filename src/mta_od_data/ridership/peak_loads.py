@@ -340,8 +340,8 @@ def peak_loads(
         *(INTRO % "\n".join(per_car)).splitlines(),
         "",
         f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
-        f"{got.trips:,.0f} runs between two stops a day are between ones "
-        "no line in `lines.json5` has, on a reroute, so on no track here.",
+        f"{got.trips:,.0f} runs between two stops a day "
+        "are on no track in `lines.json5`, as on some reroutes, so on none here.",
         "",
         f"Produced by `{produced_by(ctx)}`.",
         *(
