@@ -194,6 +194,8 @@ by the minutes to its next:
   and **both ways** together.
 - A line's express and local tracks are apart, with every route's trains on them,
   and its **other tracks** are where it doesn't have both.
+  Its routes are those with at least 5%% of its trains' minutes,
+  the most first.
 - Riders here are an average weekday's of each month and day of the week,
   so days busier than others, and trains late or bunched, aren't in either average.
 
@@ -244,18 +246,21 @@ def shares(sums: Sums) -> list[tuple[float, float]]:
 
 
 def average_table(head: str, rows: Sequence[Average]) -> list[str]:
-    """Those whose average rider's train is fullest first, then all together."""
+    """Those whose average rider's train is fullest first, then all together,
+    with their routes if they're lines."""
+    lined = any(r.routes for r in rows)
     peak, both = Sums(), Sums()
     for r in rows:
         peak.update(r.peak_direction)
         both.update(r.both)
     ranked = sorted(rows, key=lambda r: (-shares(r.peak_direction)[0][0], r.of))
     return [
-        table_row(head, *AVERAGE_HEADS),
-        table_rule("l" + "r" * len(AVERAGE_HEADS)),
+        table_row(head, *(["Routes"] if lined else []), *AVERAGE_HEADS),
+        table_rule("l" * (1 + lined) + "r" * len(AVERAGE_HEADS)),
         *(
             table_row(
                 r.of,
+                *([",".join(r.routes)] if lined else []),
                 *(
                     f"{x:.0%}"
                     for pair in [*shares(r.peak_direction), shares(r.both)[0]]
@@ -267,6 +272,11 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
     ]
 
 
+def line_label(row: Mapping[str, str]) -> list[str]:
+    """A line of an `average_table`, and its routes."""
+    return [row["Line"], row["Routes"]]
+
+
 def average_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
 ) -> list[tuple[str, str, str]]:
@@ -274,6 +284,7 @@ def average_charts(
     rows = [row for row in table if not row.startswith(f"| {ALL_AVERAGE} |")]
     total = dict(zip(chart_cells(table[0]), chart_cells(table[-1]), strict=True))
     slug = slugged(section)
+    lined = "Routes" in total
     ways = [
         ("Chart in the Peak Direction", "the Peak Direction", "", ""),
         ("Chart in Both Directions", "Both Directions", "Both Ways: ", "-both"),
@@ -289,6 +300,8 @@ def average_charts(
                 columns,
                 ["Average rider's train, % of AW2", "Average train, % of AW2"],
                 f"7 to 9:30 AM and 4 to 6:30 PM; all, {rider} and {train}",
+                label=line_label if lined else None,
+                align="rl" if lined else "r",
             )
         )
     saved = save_charts(markdown_out, rows, 1, subtitle, charts)

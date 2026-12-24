@@ -24,6 +24,8 @@ by the minutes to its next:
   and **both ways** together.
 - A line's express and local tracks are apart, with every route's trains on them,
   and its **other tracks** are where it doesn't have both.
+  Its routes are those with at least 5% of its trains' minutes,
+  the most first.
 - Riders here are an average weekday's of each month and day of the week,
   so days busier than others, and trains late or bunched, aren't in either average.
 
@@ -128,76 +130,76 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 <details>
 <summary>Table</summary>
 
-| Line | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 53 St | 53% | 46% | 57% | 50% | 39% | 34% | 45% | 33% |
-| 63 St | 53% | 47% | 61% | 54% | 39% | 35% | 45% | 34% |
-| Broadway-7 Av express | 51% | 46% | 57% | 51% | 39% | 35% | 47% | 41% |
-| Lexington Av express | 49% | 45% | 52% | 47% | 38% | 34% | 48% | 41% |
-| Flushing local | 49% | 36% | 51% | 38% | 37% | 27% | 37% | 21% |
-| Canarsie | 48% | 34% | 49% | 34% | 36% | 25% | 41% | 23% |
-| Queens Blvd, other tracks | 47% | 36% | 53% | 41% | 35% | 27% | 40% | 25% |
-| Queens Blvd express | 47% | 40% | 49% | 42% | 34% | 29% | 40% | 28% |
-| Broadway express | 46% | 42% | 55% | 50% | 36% | 33% | 42% | 36% |
-| Crosstown | 46% | 44% | 58% | 55% | 33% | 31% | 46% | 43% |
-| 4 Av express | 45% | 42% | 54% | 50% | 35% | 32% | 39% | 30% |
-| Manhattan Bridge | 44% | 39% | 53% | 46% | 34% | 29% | 38% | 27% |
-| Fulton St express | 43% | 38% | 45% | 40% | 30% | 27% | 37% | 28% |
-| 8 Av express | 41% | 38% | 50% | 46% | 30% | 28% | 34% | 27% |
-| Brighton, other tracks | 41% | 29% | 49% | 35% | 30% | 21% | 34% | 20% |
-| 6 Av express | 40% | 36% | 50% | 44% | 30% | 27% | 36% | 30% |
-| Pelham express | 40% | 36% | 45% | 41% | 30% | 28% | 40% | 36% |
-| 8 Av, other tracks | 39% | 22% | 43% | 24% | 28% | 15% | 32% | 19% |
-| Jerome Av local | 38% | 29% | 41% | 31% | 29% | 22% | 33% | 23% |
-| Culver express | 38% | 35% | 48% | 44% | 28% | 26% | 38% | 35% |
-| Flushing express | 38% | 32% | 40% | 34% | 29% | 24% | 38% | 32% |
-| Flushing, other tracks | 38% | 32% | 38% | 32% | 28% | 24% | 32% | 22% |
-| 6 Av, other tracks | 36% | 31% | 42% | 36% | 27% | 23% | 33% | 27% |
-| Broadway-7 Av local | 36% | 30% | 36% | 30% | 27% | 23% | 34% | 27% |
-| SAS Phase 1 | 35% | 26% | 42% | 30% | 27% | 20% | 35% | 25% |
-| Lenox Av | 34% | 24% | 37% | 27% | 26% | 18% | 29% | 20% |
-| Lexington Av, other tracks | 33% | 27% | 36% | 29% | 25% | 21% | 33% | 25% |
-| Broadway, other tracks | 33% | 22% | 36% | 25% | 25% | 17% | 28% | 19% |
-| Jamaica express | 33% | 30% | 40% | 36% | 24% | 23% | 33% | 30% |
-| Eastern Pkwy express | 33% | 26% | 36% | 28% | 25% | 20% | 28% | 18% |
-| 6 Av local | 33% | 28% | 38% | 33% | 24% | 21% | 29% | 24% |
-| Fulton St, other tracks | 33% | 24% | 36% | 27% | 23% | 17% | 29% | 18% |
-| Pelham, other tracks | 32% | 22% | 33% | 23% | 24% | 17% | 27% | 16% |
-| Lexington Av local | 32% | 25% | 32% | 25% | 24% | 19% | 31% | 23% |
-| Brighton express | 32% | 26% | 39% | 33% | 23% | 19% | 27% | 19% |
-| Broadway-7 Av, other tracks | 32% | 24% | 33% | 25% | 24% | 18% | 29% | 21% |
-| White Plains Rd, other tracks | 31% | 20% | 34% | 21% | 24% | 15% | 27% | 16% |
-| West End | 31% | 22% | 38% | 26% | 24% | 17% | 26% | 15% |
-| White Plains Rd express | 31% | 28% | 34% | 30% | 24% | 21% | 31% | 26% |
-| 4 Av local | 31% | 28% | 38% | 35% | 23% | 21% | 26% | 21% |
-| 42 St Shuttle | 31% | 24% | 31% | 24% | 23% | 18% | 26% | 20% |
-| Eastern Pkwy, other tracks | 31% | 24% | 36% | 28% | 23% | 18% | 25% | 16% |
-| Astoria | 31% | 23% | 31% | 24% | 24% | 18% | 26% | 16% |
-| Jamaica local | 30% | 27% | 37% | 34% | 22% | 20% | 24% | 16% |
-| Jamaica, other tracks | 29% | 25% | 36% | 31% | 22% | 18% | 25% | 19% |
-| Eastern Pkwy local | 29% | 24% | 34% | 28% | 22% | 18% | 24% | 15% |
-| 4 Av, other tracks | 28% | 20% | 34% | 24% | 20% | 15% | 23% | 14% |
-| Concourse express | 27% | 25% | 34% | 31% | 21% | 19% | 27% | 24% |
-| Brighton local | 26% | 21% | 31% | 25% | 20% | 16% | 21% | 16% |
-| Sea Beach | 26% | 18% | 31% | 21% | 20% | 14% | 22% | 13% |
-| White Plains Rd local | 26% | 21% | 29% | 23% | 19% | 16% | 21% | 16% |
-| Culver local | 24% | 17% | 28% | 20% | 18% | 13% | 20% | 12% |
-| Nassau St | 24% | 19% | 29% | 23% | 18% | 14% | 21% | 13% |
-| Fulton St local | 24% | 17% | 30% | 21% | 18% | 12% | 20% | 12% |
-| Nostrand Av | 24% | 18% | 28% | 20% | 18% | 13% | 20% | 12% |
-| Queens Blvd local | 22% | 17% | 26% | 20% | 16% | 12% | 19% | 12% |
-| 8 Av local | 22% | 17% | 25% | 20% | 16% | 12% | 20% | 14% |
-| Franklin Av Shuttle | 20% | 18% | 26% | 23% | 16% | 14% | 18% | 16% |
-| Myrtle Av | 20% | 16% | 26% | 20% | 15% | 12% | 17% | 10% |
-| Concourse local | 19% | 12% | 24% | 15% | 14% | 9% | 15% | 9% |
-| Broadway local | 19% | 14% | 21% | 16% | 14% | 11% | 18% | 13% |
-| Dyre Av | 18% | 13% | 21% | 15% | 14% | 10% | 15% | 9% |
-| Pelham local | 18% | 12% | 20% | 13% | 14% | 9% | 18% | 13% |
-| Culver, other tracks | 16% | 9% | 20% | 11% | 11% | 6% | 16% | 8% |
-| Rockaway | 12% | 8% | 15% | 10% | 9% | 6% | 11% | 7% |
-| Concourse, other tracks | 6% | 5% | 7% | 6% | 5% | 4% | 5% | 4% |
-| Jerome Av express | 3% | 2% | 3% | 3% | 2% | 2% | 3% | 2% |
-| **All** | 37% | 27% | 41% | 30% | 28% | 20% | 33% | 21% |
+| Line | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53 St | ![E](/src/mta_od_data/bullets/E.svg) ![M](/src/mta_od_data/bullets/M.svg) ![F](/src/mta_od_data/bullets/F.svg) | 53% | 46% | 57% | 50% | 39% | 34% | 45% | 33% |
+| 63 St | ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![M](/src/mta_od_data/bullets/M.svg) | 53% | 47% | 61% | 54% | 39% | 35% | 45% | 34% |
+| Broadway-7 Av express | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 51% | 46% | 57% | 51% | 39% | 35% | 47% | 41% |
+| Lexington Av express | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 49% | 45% | 52% | 47% | 38% | 34% | 48% | 41% |
+| Flushing local | ![7](/src/mta_od_data/bullets/7.svg) | 49% | 36% | 51% | 38% | 37% | 27% | 37% | 21% |
+| Canarsie | ![L](/src/mta_od_data/bullets/L.svg) | 48% | 34% | 49% | 34% | 36% | 25% | 41% | 23% |
+| Queens Blvd, other tracks | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 47% | 36% | 53% | 41% | 35% | 27% | 40% | 25% |
+| Queens Blvd express | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 47% | 40% | 49% | 42% | 34% | 29% | 40% | 28% |
+| Broadway express | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 46% | 42% | 55% | 50% | 36% | 33% | 42% | 36% |
+| Crosstown | ![G](/src/mta_od_data/bullets/G.svg) | 46% | 44% | 58% | 55% | 33% | 31% | 46% | 43% |
+| 4 Av express | ![N](/src/mta_od_data/bullets/N.svg) ![D](/src/mta_od_data/bullets/D.svg) | 45% | 42% | 54% | 50% | 35% | 32% | 39% | 30% |
+| Manhattan Bridge | ![N](/src/mta_od_data/bullets/N.svg) ![D](/src/mta_od_data/bullets/D.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 44% | 39% | 53% | 46% | 34% | 29% | 38% | 27% |
+| Fulton St express | ![A](/src/mta_od_data/bullets/A.svg) | 43% | 38% | 45% | 40% | 30% | 27% | 37% | 28% |
+| 8 Av express | ![A](/src/mta_od_data/bullets/A.svg) ![D](/src/mta_od_data/bullets/D.svg) | 41% | 38% | 50% | 46% | 30% | 28% | 34% | 27% |
+| Brighton, other tracks | ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 41% | 29% | 49% | 35% | 30% | 21% | 34% | 20% |
+| 6 Av express | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 40% | 36% | 50% | 44% | 30% | 27% | 36% | 30% |
+| Pelham express | ![6X](/src/mta_od_data/bullets/6X.svg) | 40% | 36% | 45% | 41% | 30% | 28% | 40% | 36% |
+| 8 Av, other tracks | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) | 39% | 22% | 43% | 24% | 28% | 15% | 32% | 19% |
+| Jerome Av local | ![4](/src/mta_od_data/bullets/4.svg) | 38% | 29% | 41% | 31% | 29% | 22% | 33% | 23% |
+| Culver express | ![FX](/src/mta_od_data/bullets/FX.svg) | 38% | 35% | 48% | 44% | 28% | 26% | 38% | 35% |
+| Flushing express | ![7X](/src/mta_od_data/bullets/7X.svg) | 38% | 32% | 40% | 34% | 29% | 24% | 38% | 32% |
+| Flushing, other tracks | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 38% | 32% | 38% | 32% | 28% | 24% | 32% | 22% |
+| 6 Av, other tracks | ![F](/src/mta_od_data/bullets/F.svg) ![D](/src/mta_od_data/bullets/D.svg) ![M](/src/mta_od_data/bullets/M.svg) ![B](/src/mta_od_data/bullets/B.svg) | 36% | 31% | 42% | 36% | 27% | 23% | 33% | 27% |
+| Broadway-7 Av local | ![1](/src/mta_od_data/bullets/1.svg) | 36% | 30% | 36% | 30% | 27% | 23% | 34% | 27% |
+| SAS Phase 1 | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 35% | 26% | 42% | 30% | 27% | 20% | 35% | 25% |
+| Lenox Av | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 34% | 24% | 37% | 27% | 26% | 18% | 29% | 20% |
+| Lexington Av, other tracks | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 33% | 27% | 36% | 29% | 25% | 21% | 33% | 25% |
+| Broadway, other tracks | ![R](/src/mta_od_data/bullets/R.svg) ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 33% | 22% | 36% | 25% | 25% | 17% | 28% | 19% |
+| Jamaica express | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 33% | 30% | 40% | 36% | 24% | 23% | 33% | 30% |
+| Eastern Pkwy express | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 33% | 26% | 36% | 28% | 25% | 20% | 28% | 18% |
+| 6 Av local | ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 33% | 28% | 38% | 33% | 24% | 21% | 29% | 24% |
+| Fulton St, other tracks | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) | 33% | 24% | 36% | 27% | 23% | 17% | 29% | 18% |
+| Pelham, other tracks | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 32% | 22% | 33% | 23% | 24% | 17% | 27% | 16% |
+| Lexington Av local | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 32% | 25% | 32% | 25% | 24% | 19% | 31% | 23% |
+| Brighton express | ![B](/src/mta_od_data/bullets/B.svg) | 32% | 26% | 39% | 33% | 23% | 19% | 27% | 19% |
+| Broadway-7 Av, other tracks | ![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 32% | 24% | 33% | 25% | 24% | 18% | 29% | 21% |
+| White Plains Rd, other tracks | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 31% | 20% | 34% | 21% | 24% | 15% | 27% | 16% |
+| West End | ![D](/src/mta_od_data/bullets/D.svg) | 31% | 22% | 38% | 26% | 24% | 17% | 26% | 15% |
+| White Plains Rd express | ![5](/src/mta_od_data/bullets/5.svg) | 31% | 28% | 34% | 30% | 24% | 21% | 31% | 26% |
+| 4 Av local | ![R](/src/mta_od_data/bullets/R.svg) | 31% | 28% | 38% | 35% | 23% | 21% | 26% | 21% |
+| 42 St Shuttle | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 31% | 24% | 31% | 24% | 23% | 18% | 26% | 20% |
+| Eastern Pkwy, other tracks | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 31% | 24% | 36% | 28% | 23% | 18% | 25% | 16% |
+| Astoria | ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 31% | 23% | 31% | 24% | 24% | 18% | 26% | 16% |
+| Jamaica local | ![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 30% | 27% | 37% | 34% | 22% | 20% | 24% | 16% |
+| Jamaica, other tracks | ![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 29% | 25% | 36% | 31% | 22% | 18% | 25% | 19% |
+| Eastern Pkwy local | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) | 29% | 24% | 34% | 28% | 22% | 18% | 24% | 15% |
+| 4 Av, other tracks | ![R](/src/mta_od_data/bullets/R.svg) | 28% | 20% | 34% | 24% | 20% | 15% | 23% | 14% |
+| Concourse express | ![D](/src/mta_od_data/bullets/D.svg) | 27% | 25% | 34% | 31% | 21% | 19% | 27% | 24% |
+| Brighton local | ![Q](/src/mta_od_data/bullets/Q.svg) | 26% | 21% | 31% | 25% | 20% | 16% | 21% | 16% |
+| Sea Beach | ![N](/src/mta_od_data/bullets/N.svg) | 26% | 18% | 31% | 21% | 20% | 14% | 22% | 13% |
+| White Plains Rd local | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 26% | 21% | 29% | 23% | 19% | 16% | 21% | 16% |
+| Culver local | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 24% | 17% | 28% | 20% | 18% | 13% | 20% | 12% |
+| Nassau St | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 24% | 19% | 29% | 23% | 18% | 14% | 21% | 13% |
+| Fulton St local | ![C](/src/mta_od_data/bullets/C.svg) | 24% | 17% | 30% | 21% | 18% | 12% | 20% | 12% |
+| Nostrand Av | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 24% | 18% | 28% | 20% | 18% | 13% | 20% | 12% |
+| Queens Blvd local | ![R](/src/mta_od_data/bullets/R.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 22% | 17% | 26% | 20% | 16% | 12% | 19% | 12% |
+| 8 Av local | ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![B](/src/mta_od_data/bullets/B.svg) | 22% | 17% | 25% | 20% | 16% | 12% | 20% | 14% |
+| Franklin Av Shuttle | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 20% | 18% | 26% | 23% | 16% | 14% | 18% | 16% |
+| Myrtle Av | ![M](/src/mta_od_data/bullets/M.svg) | 20% | 16% | 26% | 20% | 15% | 12% | 17% | 10% |
+| Concourse local | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) | 19% | 12% | 24% | 15% | 14% | 9% | 15% | 9% |
+| Broadway local | ![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg) ![N](/src/mta_od_data/bullets/N.svg) | 19% | 14% | 21% | 16% | 14% | 11% | 18% | 13% |
+| Dyre Av | ![5](/src/mta_od_data/bullets/5.svg) | 18% | 13% | 21% | 15% | 14% | 10% | 15% | 9% |
+| Pelham local | ![6](/src/mta_od_data/bullets/6.svg) | 18% | 12% | 20% | 13% | 14% | 9% | 18% | 13% |
+| Culver, other tracks | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 16% | 9% | 20% | 11% | 11% | 6% | 16% | 8% |
+| Rockaway | ![A](/src/mta_od_data/bullets/A.svg) ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 12% | 8% | 15% | 10% | 9% | 6% | 11% | 7% |
+| Concourse, other tracks | ![D](/src/mta_od_data/bullets/D.svg) | 6% | 5% | 7% | 6% | 5% | 4% | 5% | 4% |
+| Jerome Av express | ![4](/src/mta_od_data/bullets/4.svg) | 3% | 2% | 3% | 3% | 2% | 2% | 3% | 2% |
+| **All** | | 37% | 27% | 41% | 30% | 28% | 20% | 33% | 21% |
 
 </details>
 

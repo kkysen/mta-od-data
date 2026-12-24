@@ -23,6 +23,11 @@ then an average weekday's trains, their minutes, their riders' minutes,
 and the sum over trains of their minutes by their riders squared."""
 
 
+# The least of a line's trains' minutes that are a route's for it to be one of its:
+# fewer are mostly a few trains, as the W's few on 4 Av are 1 to 3%.
+OWN = 0.05
+
+
 @dataclass(slots=True)
 class Fullness:
     """How full trains are of one kind of capacity, summed to average."""
@@ -81,6 +86,8 @@ class Average:
     peak_direction: Sums
     # and in both.
     both: Sums
+    # A line's routes, those with the most of its trains' minutes first.
+    routes: tuple[str, ...] = ()
 
 
 def period_rows(days: int, config: Config) -> list[PeriodRow]:
@@ -146,6 +153,8 @@ def averages(
     routes = defaultdict(lambda: defaultdict(Sums))
     lines: defaultdict[str, defaultdict[tuple[int, str], Sums]]
     lines = defaultdict(lambda: defaultdict(Sums))
+    on: defaultdict[str, defaultdict[str, float]]
+    on = defaultdict(lambda: defaultdict(float))
     for route, direction, a, b, period, _, *sums in rows:
         minutes, rider_minutes, squares = sums
         holds = train_capacity(config, trains[direction, (a, b), period], route, period)
@@ -157,11 +166,14 @@ def averages(
             # By its line's own direction, as routes' can differ on it.
             way = "forward" if s.forward else "back"
             share = 1 / len(over)
+            on[s.track.line][route] += minutes * share
             lines[s.track.line][period, way].add(
                 minutes * share, rider_minutes * share, squares * share, holds
             )
 
-    def average(of: str, ways: Mapping[tuple[int, str], Sums]) -> Average:
+    def average(
+        of: str, ways: Mapping[tuple[int, str], Sums], on: tuple[str, ...] = ()
+    ) -> Average:
         peak, both = Sums(), Sums()
         for period in range(len(config.peak_periods)):
             sums = [s for (p, _), s in sorted(ways.items()) if p == period]
@@ -169,12 +181,21 @@ def averages(
                 peak.update(max(sums, key=lambda s: s.rider_minutes))
             for s in sums:
                 both.update(s)
-        return Average(of, peak, both)
+        return Average(of, peak, both, on)
+
+    def own(line: str) -> tuple[str, ...]:
+        least = OWN * sum(on[line].values())
+        most = sorted(on[line].items(), key=lambda x: (-x[1], x[0]))
+        return tuple(route for route, minutes in most if minutes >= least)
 
     return (
         [average(of, ways) for of, ways in routes.items()],
         [
-            average(f"{of}, other tracks" if f"{of} express" in lines else of, ways)
+            average(
+                f"{of}, other tracks" if f"{of} express" in lines else of,
+                ways,
+                own(of),
+            )
             for of, ways in lines.items()
         ],
     )

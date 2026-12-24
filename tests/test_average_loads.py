@@ -33,6 +33,18 @@ def test_riders_weigh_the_fullest_trains_more() -> None:
         assert both.average_rider(both.aw2) == pytest.approx(4.54 / 5.4)
 
 
+def test_a_line_has_its_own_routes_but_not_strays() -> None:
+    config = load_config(on=date(2025, 9, 30))
+    # On 4 Av's local tracks from 45 St to 53 St.
+    rows = [
+        (route, "S", "R39", "R40", 0, minutes, minutes, minutes, minutes)
+        for route, minutes in [("W", 4.0), ("N", 16.0), ("R", 80.0)]
+    ]
+    routes, [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
+    assert (line.of, line.routes) == ("4 Av local", ("R", "N"))
+    assert [r.routes for r in routes] == [(), (), ()]
+
+
 def test_only_trains_leaving_in_the_peak_periods_count() -> None:
     config = load_config(on=date(2025, 9, 30))
     seven = 7 * 3600
