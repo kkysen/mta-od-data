@@ -29,7 +29,9 @@ from mta_od_data.ridership.peak_loads import (
     day_hour,
     highlights,
     hourly,
+    interstation_charts_link,
     matched,
+    section_body,
     short_hour,
     short_line,
 )
@@ -377,6 +379,15 @@ def test_every_kind_of_day_links_to_the_others() -> None:
     saturday = day_links(SATURDAY, "x.md")
     assert "[Highest](../x.md)" in saturday
     assert "**Saturday** | [Sunday](../sunday/x.md)" in saturday
+
+
+def test_a_section_without_charts_has_its_note_first() -> None:
+    table = ["| Track |", "| --- |", "| 4 Av |"]
+    note = interstation_charts_link("x.md")
+    assert "(../x.md#by-interstation)" in note
+    body = section_body({Measure.RIDERS: table}, {}, note, opened=False)
+    assert body == "\n".join([note, "", *table])
+    assert section_body({Measure.RIDERS: table}, {}, opened=False) == "\n".join(table)
 
 
 def test_a_list_in_words() -> None:

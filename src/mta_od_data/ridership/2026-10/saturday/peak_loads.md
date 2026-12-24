@@ -533,19 +533,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 <details>
 <summary><h2>By Interstation</h2></summary>
 
-<details open>
-<summary>Chart by Ridership</summary>
-
-![Each Interstation's Peak Load, Each Way](peak_loads-interstations.svg)
-
-</details>
-
-<details>
-<summary>Chart by Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by Capacity](peak_loads-interstations-capacity.svg)
-
-</details>
+The charts are only in the [main report](../peak_loads.md#by-interstation), for the highest of the weekday, Saturday, and Sunday averages.
 
 <details>
 <summary>Table by Ridership</summary>
@@ -1592,13 +1580,6 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 98 St | Beach 105 St | 4:18 PM to 5:18 PM | 4 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4.0 | 39 | 4% | 1,100 | 1% | 2,900 | 1% | 4,050 |
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Rockaway Park-Beach 116 St | Beach 105 St | 3:30 PM to 4:30 PM | 4 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4.0 | 37 | 3% | 1,100 | 1% | 2,900 | 1% | 4,050 |
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 105 St | Rockaway Park-Beach 116 St | 8:02 PM to 9:02 PM | 4 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4.0 | 28 | 3% | 1,100 | 1% | 2,900 | 1% | 4,050 |
-
-</details>
-
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
 
 </details>
 

@@ -312,7 +312,7 @@ def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, lis
     out = {
         "By Route": layout.table("Route", pairs(got.routes, layout.of, measure)),
         "By Track": layout.table("Track", pairs(got.tracks, layout.of, measure)),
-        "By Interstation": layout.table("Track", ranked(got.interstations)),
+        BY_INTERSTATION: layout.table("Track", ranked(got.interstations)),
     }
     for area in got.areas:
         way = "Into" if area.entering else "Out of"
@@ -351,13 +351,31 @@ class Shown:
     file: str
 
 
+BY_INTERSTATION = "By Interstation"
+
+
+def interstation_charts_link(name: str) -> str:
+    """What a kind of day's report has in place of its interstation charts.
+    They have a row for every interstation,
+    so they're much larger than the other charts,
+    and only the main report, `name` in the folder above, has them."""
+    return (
+        f"The charts are only in the [main report](../{name}#by-interstation), "
+        f"for the highest of the {listed([d.name for d in HIGHEST_OF])} averages."
+    )
+
+
 def section_body(
-    tables: Tables, charts: Mapping[Measure, Sequence[Shown]], *, opened: bool
+    tables: Tables,
+    charts: Mapping[Measure, Sequence[Shown]],
+    note: str = "",
+    *,
+    opened: bool,
 ) -> str:
-    """Each table, with its charts above it."""
-    lines: list[str] = []
+    """The `note`, if any, then each table, with its charts above it."""
+    lines = [note]
     for measure, table in tables.items():
-        for c in charts[measure]:
+        for c in charts.get(measure, ()):
             opened_chart = c.summary != BY_CAPACITY
             lines += [
                 "",
@@ -526,7 +544,7 @@ def section_charts(
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
         "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
-        "By Interstation": (
+        BY_INTERSTATION: (
             "interstations",
             "Each Interstation's Peak Load, Each Way",
         ),
@@ -707,11 +725,12 @@ def section(
     tables: Tables,
     charts: Mapping[Measure, Sequence[Shown]],
     out: Path | None,
+    note: str = "",
 ) -> list[str]:
     """A section of the report.
     In a file, only `By Route` starts open, and every table starts closed.
     Printed, everything is open, since there are no charts to show."""
-    body = section_body(tables, charts, opened=not out)
+    body = section_body(tables, charts, note, opened=not out)
     lines = collapsible_section(title, body, opened=not out)
     if title == "By Route":
         lines[0] = details(opened=True)
@@ -766,9 +785,13 @@ class Pages:
         } | {
             section: section_charts(out, section, table, subtitle, layout.peak_label)
             for section, table in peaks.items()
+            if not (day and section == BY_INTERSTATION)
         }
+        notes: dict[str, str] = {}
+        if day and out:
+            notes[BY_INTERSTATION] = interstation_charts_link(out.name)
         # The averages go between the system-wide peaks and the area sections.
-        system = ("By Route", "By Track", "By Interstation")
+        system = ("By Route", "By Track", BY_INTERSTATION)
         sections = {s: peaks[s] for s in system} | averaged
         if day is None:
             sections[BY_DAY] = {m: by_day_table(by_day, m) for m in TABLE_SUMMARIES}
@@ -807,7 +830,12 @@ class Pages:
             *(
                 line
                 for title, tables in sections.items()
-                for line in ("", *section(title, tables, charts[title], out))
+                for line in (
+                    "",
+                    *section(
+                        title, tables, charts.get(title, {}), out, notes.get(title, "")
+                    ),
+                )
             ),
             "",
             "## How to Read This",
