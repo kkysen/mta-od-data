@@ -102,20 +102,36 @@ def cells(p: Peak) -> list[str]:
     ]
 
 
-def peak_label(row: Mapping[str, str]) -> dict[str, str]:
-    """Where and when a `Layout.table` row's load peaks, its routes
-    and their trains an hour between the two stations,
-    as `by_trip.md`'s charts have each route's train,
-    after its line if it's a track's."""
-    # Without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`.
-    line = {"Line": row["Track"].partition(": ")[0]} if "Track" in row else {}
-    return {
-        **line,
-        "From": stacked(row["From"]),
-        "TPH": row["Routes"],
-        "To": stacked(row["To"]),
-        "Peak Hour": short_hour(row["Peak Hour"]),
-    }
+def matched(trains: Sequence[tuple[str, str, str]]) -> tuple[str, str, str]:
+    """A chart's label's `From`, `TPH`, and `To`, from each route's:
+    its trains an hour on a line of their own,
+    beside its own station where they go from or to different ones."""
+    # Those between the same two together, in the order they're in.
+    groups: dict[tuple[str, str], list[str]] = {}
+    for a, tph, b in trains:
+        groups.setdefault((a, b), []).append(tph)
+    ends = [[stacked(x).split("\n") for x in hop] for hop in groups]
+    # A long station's name can need more lines than its routes.
+    heights = [
+        max(len(tphs), *map(len, hop)) if len(groups) > 1 else len(tphs)
+        for tphs, hop in zip(groups.values(), ends, strict=True)
+    ]
+
+    def column(parts: Sequence[Sequence[str]]) -> str:
+        return "\n".join(
+            line
+            for part, height in zip(parts, heights, strict=True)
+            for line in [*part, *[""] * (height - len(part))]
+        )
+
+    def station(end: int) -> str:
+        names = {hop[end] for hop in groups}
+        # In the middle, if it's every route's.
+        return (
+            stacked(names.pop()) if len(names) == 1 else column([h[end] for h in ends])
+        )
+
+    return station(0), column(list(groups.values())), station(1)
 
 
 def by_riders(load: Load) -> float:
@@ -127,6 +143,8 @@ class Layout:
 
     def __init__(self, names: Names) -> None:
         self.names = names
+        # A `table` row's `From`, `TPH`, and `To` in a chart, by its first cells.
+        self.labels: dict[tuple[str, ...], tuple[str, str, str]] = {}
 
     def stop(self, stops: Sequence[str]) -> str:
         return " / ".join(dict.fromkeys(self.names.stop.get(s, s) for s in stops))
@@ -140,14 +158,40 @@ class Layout:
         return f"{x.line}: {self.stop([a])} to {self.stop([b])}"
 
     def table(self, head: str, rows: Sequence[Load]) -> list[str]:
-        return [
-            table_row(head, *HEADS),
-            table_rule("l" + RULE),
-            *(
-                table_row(self.of(r.of), self.stop(r.a), self.stop(r.b), *cells(r.peak))
-                for r in rows
-            ),
+        out = [table_row(head, *HEADS), table_rule("l" + RULE)]
+        for r in rows:
+            row = [self.of(r.of), self.stop(r.a), self.stop(r.b), *cells(r.peak)]
+            out.append(table_row(*row))
+            self.labels[tuple(row[: HEADS.index("Trains") + 1])] = matched(
+                [
+                    (
+                        self.stop([hop[0]] if hop else r.a),
+                        f"{hourly(n)} [{route}]",
+                        self.stop([hop[1]] if hop else r.b),
+                    )
+                    for (route, n), hop in zip(r.peak.routes, r.hops, strict=True)
+                ]
+            )
+        return out
+
+    def peak_label(self, row: Mapping[str, str]) -> dict[str, str]:
+        """Where and when a `table` row's load peaks, its routes
+        and their trains an hour between the two stations,
+        as `by_trip.md`'s charts have each route's train,
+        after its line if it's a track's."""
+        # Without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`.
+        line = {"Line": row["Track"].partition(": ")[0]} if "Track" in row else {}
+        of = row["Track"] if "Track" in row else row["Route"]
+        a, tph, b = self.labels[
+            of, row["From"], row["To"], row["Peak Hour"], row["Routes"]
         ]
+        return {
+            **line,
+            "From": a,
+            "TPH": tph,
+            "To": b,
+            "Peak Hour": short_hour(row["Peak Hour"]),
+        }
 
 
 def pairs_by_riders(
@@ -340,7 +384,11 @@ CHART_SUMMARIES = (
 
 
 def section_charts(
-    markdown_out: Path | None, section: str, table: list[str], subtitle: str
+    markdown_out: Path | None,
+    section: str,
+    table: list[str],
+    subtitle: str,
+    label: Callable[[Mapping[str, str]], Mapping[str, str]],
 ) -> list[tuple[str, str, str]]:
     """A section's charts, each one's summary, title, and file,
     saved beside the report by `save_charts`:
@@ -362,7 +410,7 @@ def section_charts(
             f"all, {total['Peak Hour']}: {total['Riders per Hour']} "
             f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
         )
-    align = "rmlr" if section == "By Route" else "lrmlr"
+    align = "rrlr" if section == "By Route" else "lrrlr"
     chart = Chart(
         slug,
         title,
@@ -370,7 +418,7 @@ def section_charts(
         ["Riders per hour", "AW2 capacity (% full)", "Guideline capacity (% full)"],
         "Riders per Hour",
         note,
-        label=peak_label,
+        label=label,
         align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline"},
         # Each capacity's is as in the other chart.
@@ -387,7 +435,7 @@ def section_charts(
         ],
         "Riders per Hour",
         note,
-        label=peak_label,
+        label=label,
         align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline", "AW3": "% of AW3"},
         colors=(2, 1, 3),
@@ -399,7 +447,7 @@ def section_charts(
         ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
         "% of Capacity",
         note,
-        label=peak_label,
+        label=label,
         align=align,
         colors=(2, 1, 3),
     )
@@ -464,7 +512,9 @@ def peak_loads(
         section: average_charts(markdown_out, section, table, subtitle)
         for section, table in averaged.items()
     } | {
-        section: section_charts(markdown_out, section, table, subtitle)
+        section: section_charts(
+            markdown_out, section, table, subtitle, layout.peak_label
+        )
         for section, table in peaks.items()
     }
     # The averages are between the whole system's peaks and the areas'.

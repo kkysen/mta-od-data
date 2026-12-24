@@ -6,9 +6,10 @@ import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
 from mta_od_data.ridership.charts import Chart, one_line, stacked, table_charts
-from mta_od_data.ridership.peak_loads import hourly, short_hour
+from mta_od_data.ridership.peak_loads import hourly, matched, short_hour
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
+    Track,
     Tracks,
     TrainRow,
     load_config,
@@ -226,3 +227,42 @@ def test_a_charts_stations_are_stacked() -> None:
 def test_a_charts_hours_say_am_or_pm_once() -> None:
     assert short_hour("8:15 AM to 9:15 AM") == "8:15 to 9:15 AM"
     assert short_hour("11:30 AM to 12:30 PM") == "11:30 AM to 12:30 PM"
+
+
+def test_a_charts_routes_are_beside_their_own_stations() -> None:
+    dekalb, atlantic, canal = "DeKalb Av", "Atlantic Av", "Canal St"
+    assert matched(
+        [
+            (atlantic, "10 [N]", canal),
+            (dekalb, "9 [Q]", canal),
+            (atlantic, "1 [W]", canal),
+        ]
+    ) == ("Atlantic Av\n\nDeKalb Av", "10 [N]\n1 [W]\n9 [Q]", canal)
+    # The same ones once, in the middle, though its name is on two lines.
+    assert matched([("1 Av", "9 [L]", "Jackson Hts-Roosevelt Av")]) == (
+        "1 Av",
+        "9 [L]",
+        "Jackson Hts-\nRoosevelt Av",
+    )
+    # A name on two lines leaves room for both.
+    assert matched(
+        [("Jackson Hts-Roosevelt Av", "8 [F]", "21 St"), ("36 St", "7 [M]", "21 St")]
+    ) == ("Jackson Hts-\nRoosevelt Av\n36 St", "8 [F]\n\n7 [M]", "21 St")
+
+
+def test_a_tracks_routes_have_the_stations_they_stop_at(
+    tracks: Tracks, config: Config
+) -> None:
+    # Over the Manhattan Bridge, the N to Atlantic Av, and the Q to DeKalb Av.
+    rows: list[TrainRow] = [
+        ("N", "S", "Q01", "R31", 32, 100.0, 5.0),
+        ("Q", "S", "Q01", "R30", 32, 50.0, 4.0),
+    ]
+    got = loads(rows, tracks, config, 1)
+    [bridge] = [
+        x for x in got.tracks if isinstance(x.of, Track) and "Bridge" in x.of.line
+    ]
+    assert dict(zip([r for r, _ in bridge.peak.routes], bridge.hops, strict=True)) == {
+        "N": ("Q01", "R31"),
+        "Q": ("Q01", "R30"),
+    }

@@ -426,6 +426,9 @@ class Load:
     a: tuple[str, ...]
     b: tuple[str, ...]
     peak: Peak
+    # Which of them each of `peak.routes`' trains go between, or most of its do,
+    # or `None` if they pass one, or only go between others.
+    hops: tuple[Hop | None, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -506,6 +509,9 @@ def loads(
     ends: defaultdict[Segment, defaultdict[Hop, float]] = defaultdict(
         lambda: defaultdict(float)
     )
+    # And each route's.
+    route_ends: defaultdict[tuple[Segment, str], defaultdict[Hop, float]]
+    route_ends = defaultdict(lambda: defaultdict(float))
     off = trips = 0.0
     for route, direction, a, b, quarter, riders, trains in rows:
         in_day = trains if quarter in SERVICE_DAY else 0.0
@@ -518,6 +524,7 @@ def loads(
             segments[s].add(quarter, route, riders, trains)
             if len(over) == 1:
                 ends[s][a, b] += trains
+                route_ends[s, route][a, b] += trains
         for name, stops in config.areas.items():
             for entering in (True, False):
                 if s := crossing(over, (a, b), stops, entering):
@@ -534,6 +541,14 @@ def loads(
             tuple(dict.fromkeys(a for a, _ in hops)),
             tuple(dict.fromkeys(b for _, b in hops)),
             p,
+            tuple(
+                max(
+                    (h for h in hops if route_ends[s, route].get(h)),
+                    key=route_ends[s, route].__getitem__,
+                    default=None,
+                )
+                for route, _ in p.routes
+            ),
         )
 
     def highest[K: (Hop, Segment)](peaks: Iterable[tuple[K, Peak]]) -> tuple[K, Peak]:
@@ -542,7 +557,7 @@ def loads(
     route_loads = []
     for (route, _), flows in routes.items():
         (a, b), p = highest((h, peak(f, config)) for h, f in flows.items())
-        route_loads.append(Load(route, (a,), (b,), p))
+        route_loads.append(Load(route, (a,), (b,), p, ((a, b),) * len(p.routes)))
 
     by_track: defaultdict[tuple[Track, bool], list[tuple[Segment, Peak]]]
     by_track = defaultdict(list)

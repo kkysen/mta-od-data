@@ -29,12 +29,41 @@ WIDTH = 760
 # and GitHub shrinks a wide one to its page, and so its text.
 MIN_PLOT_W = 360
 FONT = 12
+TITLE_FONT = 15
 # Between a label's lines.
-LINE_H = 14
+LINE_H = 16
 # The longest station's name on one line, in `stacked`.
-LINE_CHARS = 22
-# An average glyph's width at `FONT`, for sizing the label column.
-CHAR_W = 6.6
+LINE_CHARS = 20
+# Characters' widths, by the font's size, each rounded up: DejaVu Sans's,
+# as it's the widest of those the charts may be shown in.
+WIDTHS = {
+    c: width
+    for width, chars in {
+        0.3: "'IJijl",
+        0.35: " ,./:;\\|",
+        0.4: "()-[]ft",
+        0.45: "!r²",
+        0.5: '"*_`',
+        0.55: "?csz",
+        0.6: "FLkvxy",
+        0.65: "$0123456789EPSTYabdeghnopqu{}",
+        0.7: "ABCKRVXZ",
+        0.75: "NU",
+        0.8: "&DGHOQ",
+        0.85: "#+<=>^w~",
+        0.9: "M",
+        1.0: "%@Wm",
+    }.items()
+    for c in chars
+}
+# How much wider bold is.
+BOLD = 1.15
+# Between a label's columns, and more before the plot,
+# for its first tick's number, centered on its edge.
+COLUMN_GAP = 12
+PLOT_GAP = 6
+# Between text and a bullet.
+SPACE = 4
 # A route's bullet, and the space around each.
 BULLET = 15
 BULLET_GAP = 1
@@ -61,7 +90,7 @@ text {
   font-size: %(font)spx;
   fill: var(--ink2);
 }
-.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.title { font-size: %(title)spx; font-weight: 600; fill: var(--ink); }
 .label { fill: var(--ink); }
 .head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
@@ -119,7 +148,7 @@ def stacked(stations: str) -> str:
 
 def one_line(part: str) -> str:
     """A label's `stacked` column as it was."""
-    return part.replace("-\n", "-").replace("\n", " / ")
+    return " / ".join(filter(None, part.replace("-\n", "-").split("\n")))
 
 
 def cells(row: str) -> list[str]:
@@ -195,6 +224,7 @@ def style() -> str:
         "light": "".join(f"--s{i}:{c[0]};" for i, c in enumerate(SERIES)),
         "dark": "".join(f"--s{i}:{c[1]};" for i, c in enumerate(SERIES)),
         "font": FONT,
+        "title": TITLE_FONT,
         "series": "\n".join(
             f".s{i} {{ fill: var(--s{i}); }}" for i in range(len(SERIES))
         ),
@@ -221,6 +251,10 @@ def piece_widths(found: Sequence[str | Bullet]) -> list[float]:
     ]
 
 
+def text_width(s: str, size: float = FONT) -> float:
+    return sum(WIDTHS.get(c, 1.0) for c in s) * size
+
+
 def is_count(piece: str) -> bool:
     return piece.lstrip("<").replace(".", "").isdigit()
 
@@ -228,9 +262,8 @@ def is_count(piece: str) -> bool:
 def piece_width(piece: str | Bullet) -> float:
     if isinstance(piece, Bullet):
         return BULLET + BULLET_GAP
-    # Wider than `CHAR_W` has it, as a bullet would cover what's too wide,
-    # and with a space on the side by its bullets.
-    return (len(piece) + 1) * (CHAR_W + 0.6)
+    # With a space on the side by its bullets.
+    return text_width(piece) + SPACE
 
 
 def label_width(part: str) -> float:
@@ -240,7 +273,7 @@ def label_width(part: str) -> float:
 def line_width(part: str) -> float:
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
-        return len(part) * CHAR_W
+        return text_width(part)
     return sum(piece_widths(found))
 
 
@@ -262,7 +295,7 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
             out.append(piece.shapes(left, y - BULLET / 2, BULLET))
         else:
             # A space from the bullet it's before, or at the label's end.
-            end = x if x == right else x - CHAR_W / 2
+            end = x if x == right else x - SPACE
             attrs = ' class="label" text-anchor="end"'
             out.append(text(end, y + 4, piece, attrs))
         x -= w
@@ -285,8 +318,7 @@ def bar_chart(
     n = len(series)
     # Each label column's width, and where its text is anchored.
     col_ws = [
-        # A heading's bold, so wider.
-        max(len(h) * CHAR_W * 1.25, *(label_width(b.label[j]) for b in bars))
+        max(text_width(h) * BOLD, *(label_width(b.label[j]) for b in bars))
         for j, h in enumerate(heads)
     ]
     anchors = []
@@ -295,21 +327,34 @@ def bar_chart(
         anchors.append(
             {"l": (x, "start"), "m": (x + w / 2, "middle")}.get(a, (x + w, "end"))
         )
-        x += w + 8
-    # More before the plot, for its first tick's number, centered on its edge.
-    label_w = x - PAD + 14
-    value_w = max(len(t) for b in bars for t in b.texts) * CHAR_W
-    plot_x = PAD + label_w
-    width = max(WIDTH, plot_x + MIN_PLOT_W + value_w + 6 + PAD)
-    plot_w = width - plot_x - PAD - value_w - 6
-    bars_h = n * BAR_H + (n - 1) * BAR_GAP
-    lines = max(part.count("\n") + 1 for b in bars for part in b.label)
-    row_h = max(bars_h, lines * LINE_H if lines > 1 else 0)
-    top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0) + HEAD_H
-    bottom = top + len(bars) * (row_h + ROW_GAP)
-    height = bottom + AXIS_H + PAD
+        x += w + COLUMN_GAP
+    plot_x = x + PLOT_GAP
     vmax = max((v for b in bars for v in b.values if v is not None), default=0)
     ticks = nice_ticks(vmax)
+    # How far bars' texts go past the last tick, or half its number does.
+    past = max(
+        text_width(f"{ticks[-1]:,g}%") / 2,
+        *(
+            4 + text_width(t) - (1 - v / ticks[-1]) * MIN_PLOT_W
+            for b in bars
+            for v, t in zip(b.values, b.texts, strict=True)
+            if v is not None
+        ),
+    )
+    width = max(
+        WIDTH,
+        plot_x + MIN_PLOT_W + past + PAD,
+        text_width(title, TITLE_FONT) * BOLD + 2 * PAD,
+        text_width(subtitle) + 2 * PAD,
+    )
+    plot_w = width - plot_x - PAD - past
+    bars_h = n * BAR_H + (n - 1) * BAR_GAP
+    # Each row's as tall as its bars, or its label if that's of more lines.
+    lines = [max(part.count("\n") + 1 for part in b.label) for b in bars]
+    row_hs = [max(bars_h, k * LINE_H if k > 1 else 0) for k in lines]
+    top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0) + HEAD_H
+    bottom = top + sum(h + ROW_GAP for h in row_hs)
+    height = bottom + AXIS_H + PAD
     unit = "%" if all(t.endswith("%") for b in bars for t in b.texts) else ""
     scale = plot_w / ticks[-1]
 
@@ -330,7 +375,7 @@ def bar_chart(
             'width="12" height="12" rx="2"/>'
         )
         out.append(text(x + 18, y + 10, s))
-        x += 18 + len(s) * CHAR_W + 20
+        x += 18 + text_width(s) + 20
     for (ax, anchor), h in zip(anchors, heads, strict=True):
         out.append(text(ax, top - 10, h, f' class="head" text-anchor="{anchor}"'))
     for y in (top - 26, bottom + 34):
@@ -344,8 +389,8 @@ def bar_chart(
         )
         for y in (top - 10, bottom + 16):
             out.append(text(x, y, f"{t:,g}{unit}", ' text-anchor="middle"'))
-    for r, b in enumerate(bars):
-        y0 = top + r * (row_h + ROW_GAP) + ROW_GAP / 2
+    y0 = top + ROW_GAP / 2
+    for b, row_h in zip(bars, row_hs, strict=True):
         for (ax, anchor), part in zip(anchors, b.label, strict=True):
             several = part.split("\n")
             y = y0 + row_h / 2 - (len(several) - 1) / 2 * LINE_H
@@ -364,5 +409,6 @@ def bar_chart(
                 f"<title>{tip}</title></path>"
             )
             out.append(text(plot_x + w + 4, y + BAR_H - 2, b.texts[i]))
+        y0 += row_h + ROW_GAP
     out.append("</svg>")
     return "\n".join(out) + "\n"
