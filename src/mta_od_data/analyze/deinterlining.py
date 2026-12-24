@@ -8,13 +8,15 @@ Unlike `one_seat_rides.py`
 (one latitude boundary, two named corridors converging into two named
 trunks, origin-side reassignment only),
 this classifies *every* origin/destination pair
-with either end on one of the comparison's routes,
-symmetrically: a swap changes a trip the same way whichever way it runs.
-The subset with *both* ends on them is reported alongside,
-since a junction's effect washes out in a systemwide total.
-Kept independent of it,
-duplicating a couple of small helpers rather than importing them;
-reconcile if the two ever merge.
+with either end on one of the comparison's routes.
+It treats both directions alike,
+since a swap changes a trip the same way whichever way it runs.
+It also reports the pairs with *both* ends on those routes separately,
+since a junction's effect is hard to see in a total
+that includes trips with only one end on them.
+This module is independent of `one_seat_rides.py`,
+and duplicates a couple of small helpers instead of importing them.
+Reconcile them if the two ever merge.
 """
 
 import csv
@@ -73,8 +75,8 @@ class Junction:
     those with one end past it, and the other not."""
 
     name: str
-    # The side with fewer exceptions: `borough`, but for the complexes
-    # in it that are on the junction's other side.
+    # `borough` is the side of the junction that needs fewer exceptions,
+    # and `excluding` lists the complexes in it that are on the other side.
     borough: str
     past: str
     excluding: frozenset[int]
@@ -88,7 +90,7 @@ class Junction:
         return self.is_past(origin) != self.is_past(destination)
 
 
-# By the category whose trips it splits.
+# Keyed by the scenario category the junction belongs to.
 JUNCTIONS = {
     "DeKalb": Junction(
         name="DeKalb Av",
@@ -111,14 +113,14 @@ class Walk:
     a one-seat ride; see `ScenarioWalks.shortest_walk`, which measures it."""
 
     # Within the comparison's `--close-threshold-m`.
-    # Only meaningful against a pair that isn't already a one-seat ride.
+    # Only meaningful for a pair that isn't already a one-seat ride.
     close: bool
     dist_m: float
     # The station the walk reaches, named under the scenario.
     station: str | None
     # Which end the walk is at.
-    # Symmetric in the pair, but not a property of it:
-    # which end is the shorter walk is exactly what this records.
+    # Reversing the trip offers the same two walks,
+    # but the shorter one is then at the other end.
     at_origin: bool
 
 
@@ -145,26 +147,25 @@ class TripEnd:
 
     def label(self, other: TripEnd) -> str:
         """This end as the baseline names it,
-        carrying what a scenario does to it.
+        plus what the scenario changes about it.
 
-        `8 Av (N)` against `8 Av (B)` reads `8 Av (N→B)`.
-        A changed-pairs row is about the change,
-        and naming only today's routes
-        left a reader to look up what the scenario does to that station,
-        which is the one thing the row is for.
+        `8 Av (N)` today and `8 Av (B)` under the scenario reads `8 Av (N→B)`.
+        A row in the changed-pairs table is about the change,
+        and showing only today's routes
+        would make a reader look up what the scenario does to that station.
 
-        The routes it loses, not all the routes it had:
-        `8 Av (N→B)` is the whole of what the scenario does there, and
-        `B,Q→N,Q` spent its left-hand side restating a `Q` that stayed
-        put, which the right-hand side says anyway.
-        Everything it has after, though, since that is what a rider
-        boards. Where it loses nothing -- a station gaining a route --
-        there is nothing to factor out and the left is what it had.
+        Left of the arrow are only the routes the station loses:
+        `B,Q→N,Q` would repeat a `Q` that stays,
+        which the right side already shows.
+        Right of the arrow are all the routes it has afterward,
+        since those are what a rider boards.
+        If the station loses no route (it only gains one),
+        the left side shows all the routes it had.
 
         Usually only the routes differ.
-        A route move can take the narrowed station name with it,
-        though, and then there is no shared name to factor out
-        and both halves are named in full.
+        Moving a route can also change the narrowed station name.
+        Then there is no shared name to factor out,
+        and both sides are named in full.
         """
         if (self.station, self.routes) == (other.station, other.routes):
             return self.name
@@ -205,9 +206,11 @@ class ODPair:
         """The station the walk reaches, and which end of the trip it is
         at, empty where there is none to make.
 
-        The station walked *to*, which is the actionable half, tagged
-        with the end it is at rather than an arrow, so it reads the same
-        whichever way round the row is oriented.
+        This names the station at the far side of the walk,
+        which is what a rider needs to know.
+        It is tagged with the end of the trip (`origin` or `dest`)
+        instead of an arrow,
+        so it reads the same whichever direction the row is written in.
         """
         if self.one_seat:
             return ""
@@ -240,10 +243,9 @@ class ODPair:
         `Walk`, so each one's fields are inlined under the field's own
         name as a prefix (`origin_id`, `walk_dist_m`).
 
-        The prefix rather than their bare names,
-        which is what a nested field loses by being flattened:
-        `at_origin` says nothing beside an `origin_id` column,
-        and a lone `station` doesn't say which end's.
+        Without the prefix, flattening would lose information:
+        `at_origin` means nothing next to an `origin_id` column,
+        and a column named `station` doesn't say which end it is.
         """
         row: dict[str, Any] = {}
         for name, value in asdict(self).items():
@@ -257,13 +259,13 @@ class ODPair:
 class Outcome(StrEnum):
     """What a scenario leaves a rider with.
 
-    Three states, not two:
-    losing a one-seat ride to a 200m walk
+    There are three states, not two.
+    Replacing a one-seat ride with a 200m walk
     and losing it outright
-    are the same drop in the direct column
-    and nothing like the same thing for a rider,
-    which is why the comparison reports transitions
-    and not a single signed number.
+    lower the direct count equally,
+    but are very different for a rider.
+    So the comparison reports how riders move between states,
+    not just one signed number.
     """
 
     DIRECT = "direct"
@@ -272,13 +274,13 @@ class Outcome(StrEnum):
 
     @property
     def effective(self) -> bool:
-        """Whether this counts towards effective one-seat."""
+        """Whether this counts as an effective one-seat ride."""
         return self is not Outcome.FAR
 
 
-# One row of the OD extract, once its two complex ids are complexes:
-# the parquet knows only ids, and `resolve_pairs` is where they stop
-# being ids, so nothing downstream has to hold a map to look one up.
+# One row of the OD extract, with its two complex ids replaced by complexes.
+# The parquet file has only ids, and `resolve_pairs` looks them up,
+# so later code never needs a map from id to complex.
 type ODRow = tuple[Complex, Complex, float]
 
 
@@ -289,11 +291,12 @@ def resolve_pairs(
 ) -> list[ODRow]:
     """The extract's pairs with their ids looked up.
 
-    Nothing here tests whether a complex is one the file has: an id it
-    lacks resolves to a `MissingComplex`, which says so itself the
-    moment a scenario reads a field of it. An id past the *end* is the
-    one case an index can't answer for, so `IndexError` is caught here
-    and named, once, rather than tested for per pair.
+    This doesn't check that each complex is in the complex file.
+    A missing id resolves to a `MissingComplex`,
+    which raises as soon as a scenario reads one of its fields.
+    An id past the last one in the file can't be indexed at all,
+    so that `IndexError` is caught here and reported,
+    instead of testing every pair for it.
     """
     try:
         return [
@@ -319,9 +322,9 @@ class Walks:
     """One run's station data, everything measuring a walk needs
     that a scenario doesn't supply.
 
-    Nothing here answers on its own: `for_scenario` binds it to the
-    scenario that says which stations serve what, which is the other
-    half of every question below.
+    `for_scenario` combines it with a scenario,
+    which says which stations serve which routes.
+    Both are needed to measure a walk.
 
     `eq=False` so both these classes hash by identity, which their
     `@cache`d methods need: the fields are dicts and lists, and a
@@ -342,11 +345,11 @@ class ScenarioWalks:
     """How far a rider without a one-seat ride would have to walk under
     one scenario, and so whether the trip is still effectively one.
 
-    One of these per scenario rather than one shared: which stations
-    serve a corridor is exactly what a scenario changes, so a lookup
-    shared across scenarios would answer with today's routes under every
-    one of them. The caches below are keyed per scenario for the same
-    reason, `self` being part of every key.
+    There is one of these per scenario,
+    because a scenario changes which stations serve a corridor.
+    A lookup shared between scenarios
+    would answer with today's routes for all of them.
+    The caches below are also per scenario, since `self` is part of every key.
     """
 
     walks: Walks
@@ -361,9 +364,9 @@ class ScenarioWalks:
         """Every complex's routes under this scenario, worked out once.
 
         `Scenario.routes_of` is a dict lookup and a set intersection,
-        and `classify` asks it twice per OD pair, which on a
-        three-scenario run over 250k pairs is 780k calls for 445
-        distinct answers.
+        and `classify` calls it twice per OD pair.
+        For three scenarios over 250k pairs,
+        that would be 780k calls for 445 distinct answers.
         """
         return {
             complex: self.scenario.routes_of(complex)
@@ -372,16 +375,16 @@ class ScenarioWalks:
 
     @cache  # noqa: B019  (see `corridor_stations`)
     def ends_by_complex(self) -> dict[Complex, TripEnd]:
-        """How every complex reads under this scenario, worked out once.
+        """How every complex is labelled under this scenario, worked out once.
 
-        Its narrowed station name and its route list are as fixed for
-        the scenario as its routes are, and `classify` names both ends
-        of every OD pair: another 780k calls for 445 answers, each one
-        sorting a route set and joining it.
+        A complex's narrowed station name and route list
+        don't change within a scenario,
+        and `classify` needs them for both ends of every OD pair.
+        That would be another 780k calls for 445 answers,
+        each sorting and joining a set of routes.
 
-        A `TripEnd` rather than the two strings, since that is what a
-        row wants: its `id` is the complex's, so the pair is two
-        lookups.
+        These are `TripEnd`s rather than two strings,
+        since a row needs a `TripEnd`, and its `id` is the complex's.
         """
         return {
             complex: TripEnd(
@@ -393,22 +396,23 @@ class ScenarioWalks:
         }
 
     # B019: `cache` on a method stores its entries on the *function*,
-    # keyed by `self` among the arguments, so every `ScenarioWalks` ever
-    # built stays alive with its measurements until the process ends.
-    # That is what a command wants -- it classifies each scenario once
-    # and exits -- but a long-lived caller comparing scenario after
-    # scenario would grow this without bound, and wants its own cache.
+    # with `self` as part of the key,
+    # so every `ScenarioWalks` ever built stays in memory
+    # with its measurements until the process ends.
+    # That is fine for a command, which classifies each scenario once and exits.
+    # A long-running caller comparing many scenarios
+    # would grow this without limit, and should use its own cache.
     @cache  # noqa: B019
     def corridor_stations(self, corridor_routes: Routes) -> list[Station]:
         """The stations a rider could board this corridor at,
         under this scenario.
 
-        Per station, not per complex.
-        The distance is measured to a station's own coordinates, and
-        a complex can span physically separate stations
-        (Times Sq-42 St and 42 St-Port Authority Bus Terminal are
-        200m apart), so crediting every station of a complex with
-        every route the complex has understated a walk by up to that.
+        These are stations, not complexes.
+        The distance is measured to a station's own coordinates,
+        and one complex can contain physically separate stations.
+        Times Sq-42 St and 42 St-Port Authority Bus Terminal are 200m apart,
+        so giving every station in a complex all of the complex's routes
+        could understate a walk by that much.
         """
         return [
             station
@@ -418,18 +422,20 @@ class ScenarioWalks:
 
     @cache  # noqa: B019  (see `corridor_stations`)
     def corridor_points(self, complex: Complex) -> tuple[Station, ...]:
-        """Where a rider of this comparison stands at this complex.
+        """The stations in this complex to measure a rider's walk from.
 
-        Its stations that serve one of the comparison's routes, not all
-        of them: a rider walking to or from Times Sq for the N,Q,R is on
-        its Broadway station, and crediting them with the 7's, 386m
-        away, would measure a walk they don't take. It is the same
-        narrowing the row's own label makes when it reads
+        Only the stations that serve one of the comparison's routes.
+        A rider walking to or from Times Sq for the N,Q,R
+        is at its Broadway station.
+        Including the 7 station, 386m away,
+        would measure a walk they don't make.
+        The row's label narrows the name the same way:
         `Times Sq-42 St (N,Q,R)`.
 
-        All of them when none serves one, which is a complex the other
-        end put in scope: there is no corridor station to stand on, so
-        the complex is all that is known about where they are.
+        If no station here serves a comparison route,
+        all of the complex's stations are used.
+        Such a complex is in a pair only because of the other end,
+        and nothing more precise is known about where its riders are.
         """
         stations = self.complex_stations.by_complex[complex]
         on_corridor = tuple(
@@ -441,11 +447,11 @@ class ScenarioWalks:
     def min_dist_to_route(
         self, complex: Complex, route: str
     ) -> tuple[float, Station] | None:
-        """The nearest station this route stops at, and how far.
+        """The nearest station where this route stops, and the distance to it.
 
-        `None` when the route stops nowhere under this scenario, e.g. a
-        synthetic one no scenario uses yet, or one every scenario in the
-        comparison takes off the map.
+        `None` when the route stops nowhere under this scenario,
+        e.g. a synthetic route no scenario uses yet,
+        or a route that every scenario in the comparison removes.
         """
         candidates = self.corridor_stations(frozenset({route}))
         if not candidates:
@@ -469,16 +475,18 @@ class ScenarioWalks:
     ) -> tuple[float, Station] | None:
         """The nearest station a rider could board this corridor at.
 
-        The nearest of a set of routes is the nearest of each route's
-        own nearest, so the sweep is keyed per route: one per (station,
-        route), a few thousand, where keying it on the set swept once
-        per distinct set, which is every combination of routes the
-        scenarios put on a station.
+        The nearest station on a set of routes
+        is the closest of each route's own nearest station.
+        So the search is cached per (station, route), a few thousand searches.
+        Caching it per set of routes would search again
+        for every combination of routes the scenarios put on a station.
 
-        `None` when there is nothing to measure to: either the station
-        has no route in this comparison at all, so there is no corridor
-        of its own to measure against, or none of these routes stops
-        anywhere. The caller decides what an unmeasurable end means.
+        `None` when there is nothing to measure to:
+        either `corridor_routes` is empty,
+        because the station at the other end of the trip
+        has none of the comparison's routes,
+        or none of these routes stops anywhere.
+        The caller decides what that means.
         """
         # Sorted, so which of two equally distant stations wins doesn't
         # depend on a `frozenset`'s iteration order.
@@ -499,17 +507,16 @@ class ScenarioWalks:
         """The shorter of the two walks that would turn this trip into a
         one-seat ride.
 
-        Two ways to do that, and a rider can take either:
+        A rider can do this in either of two ways:
 
-        - walk at the destination end: ride your own corridor to the
-          station nearest the destination, and walk from there;
+        - walk at the destination end: ride a route from the origin
+          to its station nearest the destination, and walk from there;
         - walk at the origin end: walk to the nearest station served
           by a route that reaches the destination, and ride that.
 
-        Taking the minimum makes the result symmetric,
-        which the underlying fact is:
+        Taking the shorter of the two makes the result symmetric:
         `A -> B` and `B -> A` offer the same two walks,
-        so they must classify alike.
+        so they must be classified the same way.
         """
         options = [
             (self.min_dist_to_corridor(dest, origin_routes), False),
@@ -519,18 +526,18 @@ class ScenarioWalks:
             (*best, at_origin) for best, at_origin in options if best is not None
         ]
         if not measured:
-            # Neither end has a route in this comparison *under this
-            # scenario*, so there is no corridor at either end to walk
-            # to and no walk that would make the trip a one-seat ride:
-            # `far`, which is what `NO_WALK` classifies as.
+            # Neither end has one of the comparison's routes
+            # *under this scenario*,
+            # so no walk would make the trip a one-seat ride.
+            # `NO_WALK` classifies it as `far`.
             #
-            # Reachable, and not a bug in scoping: a pair is fetched if
-            # either end is in `scope_ids`, which is the union across
-            # scenarios, while a corridor to measure against is per
-            # scenario. A scenario that takes a station's every
-            # comparison route away strands it under that scenario
-            # alone, and a trip from there to somewhere off the routes
-            # entirely has nothing measurable at either end.
+            # This can happen, and isn't a scoping bug.
+            # A pair is fetched if either end is in `scope_ids`,
+            # which combines every scenario,
+            # but routes are per scenario.
+            # A scenario can remove every comparison route from a station,
+            # and then a trip from there to a station off those routes
+            # has nothing to measure at either end.
             return NO_WALK
 
         # Keyed on the distance alone: two equal walks would otherwise
@@ -596,9 +603,8 @@ class ScenarioWalks:
 
 @dataclass(slots=True, frozen=True)
 class RiderStats:
-    """One-seat split over some set of pairs,
-    so the same arithmetic serves the whole comparison
-    and the both-ends subset of it."""
+    """How many riders in a set of pairs get a one-seat or close one-seat ride.
+    Used both for the whole comparison and for its both-ends subset."""
 
     total: float
     one_seat: float
@@ -606,10 +612,10 @@ class RiderStats:
 
     @classmethod
     def of(cls, rows: Sequence[ODPair]) -> RiderStats:
-        """Summed in row order,
-        the order every scenario classifies the same pairs in,
-        so two scenarios' totals differ only where their classifications
-        do and not in how the floats were added up."""
+        """Summed in row order.
+        Every scenario classifies the same pairs in the same order,
+        so two scenarios' totals differ only where their classifications do,
+        and never because the floats were added in a different order."""
         return cls(
             total=sum(row.riders for row in rows),
             one_seat=sum(row.riders for row in rows if row.one_seat),
@@ -637,27 +643,23 @@ class RiderStats:
     def delta(self, value: float, base: float | None) -> str:
         """How `value` differs from `base`, empty where there is none.
 
-        Its own cell rather than trailing the level in that one, so that
-        a column holds one kind of number: levels line up under levels
-        down the table, and the baseline's row, which has no change to
-        show, leaves a blank instead of ending where the others' changes
-        begin.
+        The change gets its own cell instead of following the level,
+        so that each column holds one kind of number.
+        Levels line up down the table,
+        and the baseline row, which has no change, leaves a blank cell.
         """
         if base is None:
             return ""
-        # `pct` of the change, not the change in `pct`:
-        # identical either way, every scenario classifying the same
-        # pairs and so sharing a total, and this one can't drift if
-        # that ever stops being true without the subtraction above
-        # becoming meaningless first.
+        # The percentage of the change, not the change in percentage.
+        # The two are equal, since every scenario classifies the same pairs
+        # and so has the same total.
         change = value - base
         return f"{change:+,.0f} ({self.pct(change):+.1f}%)"
 
     def markdown_row(self, label: str, baseline: RiderStats | None = None) -> str:
-        """`baseline` adds each column's change against it,
-        saving the reader the subtraction.
-        `None` for the baseline's own row, which has nothing to differ
-        from."""
+        """`baseline` adds each column's change from it,
+        so the reader doesn't have to subtract.
+        It is `None` for the baseline's own row."""
         against: tuple[float | None, ...] = (
             (None, None, None)
             if baseline is None
@@ -701,10 +703,10 @@ class RiderStats:
 
 @dataclass(slots=True, frozen=True)
 class TripEndStats:
-    """One end of a trip--an origin or a destination--summed over every
-    trip with the other end anywhere.
-    The same shape either way,
-    since a pair contributes its one classification to both of its ends."""
+    """One station as an origin or as a destination,
+    summed over every trip with the other end at any station.
+    Both cases have the same shape,
+    since a pair's classification counts at both of its ends."""
 
     name: str
     stats: RiderStats
@@ -715,20 +717,20 @@ class TripEndStats:
     ) -> dict[int, TripEndStats]:
         """Every station `end` picks out, keyed by complex.
 
-        Keyed by first appearance in `rows`,
-        which is the order the report's ties fall out in
-        (see the `ORDER BY` the pairs are fetched with).
+        The keys are in order of first appearance in `rows`,
+        which decides the order of tied stations in the report
+        (see the `ORDER BY` in the query that fetches the pairs).
         """
         by_station: defaultdict[int, list[ODPair]] = defaultdict(list)
         for row in rows:
             by_station[end(row).id].append(row)
         return {
             station_id: cls(
-                # The pair rows' own labels, not a second naming of the
-                # same stations: displaying every real route here
-                # (`Times Sq-42 St/PABT (1,2,3,7,A,C,E,N,Q,R,S,W)`) gave
-                # one report two conventions, and named the station by
-                # routes no row in it is about.
+                # Use the same labels as the pair rows.
+                # Listing every real route here
+                # (`Times Sq-42 St/PABT (1,2,3,7,A,C,E,N,Q,R,S,W)`)
+                # would name a station two ways in one report,
+                # with routes no row is about.
                 name=end(station_rows[0]).name,
                 stats=RiderStats.of(station_rows),
             )
@@ -740,10 +742,10 @@ class TripEndStats:
 class SymmetricPair:
     """Both directions of one station pair, as a single row.
 
-    A swap changes a trip the same way whichever way it runs,
-    so listing A->B and B->A separately
-    spent two of the top N slots on one fact,
-    and buried the pair that would otherwise have been last.
+    A swap changes a trip the same way whichever way it runs.
+    Listing A->B and B->A separately
+    would spend two of the top N rows on the same fact,
+    and push another pair out of the table.
 
     Every classification here is symmetric--`one_seat` because a shared
     route is a shared route, `close`/`dist_m` because a rider can walk
@@ -782,9 +784,9 @@ class SymmetricPair:
 class ScenarioResult:
     scenario: Scenario
     overall: RiderStats
-    # Pairs with both ends on the comparison's routes, a subset of `overall`:
-    # the trips the routes could plausibly carry end to end,
-    # where a swap shows up undiluted by trips only half in scope.
+    # Pairs with both ends on the comparison's routes, a subset of `overall`.
+    # These are the trips the routes could carry from start to finish.
+    # Trips with only one end on the routes don't dilute a swap's effect here.
     both_ends: RiderStats
     # Those of `both_ends` through the comparison's junction, if it has one.
     through: RiderStats
@@ -794,13 +796,12 @@ class ScenarioResult:
 
     @classmethod
     def of(cls, scenario: Scenario, rows: list[ODPair]) -> ScenarioResult:
-        """Every number in a result is a cut of its rows,
-        so `classify` classifies and this counts,
-        rather than one pass keeping six running totals in step."""
-        # Both-ends only, to match the tables these feed:
-        # a station off the comparison's routes has no one-seat
-        # ridership to or from anywhere, so it would only ever add
-        # rows reading 0.0%.
+        """Every number in a result is computed from its rows.
+        `classify` builds the rows and this counts them,
+        instead of one pass keeping six running totals in step."""
+        # Station totals use both-ends rows only, like the tables they feed.
+        # A station off the comparison's routes has no one-seat riders,
+        # so it would only add rows reading 0.0%.
         both_ends = [row for row in rows if row.both_ends]
         return cls(
             scenario=scenario,
@@ -850,12 +851,12 @@ class ScenarioResult:
                 f"- Total: {t.total:,.0f} riders",
                 f"- One-seat: {t.pct(t.one_seat):.1f}% ({t.one_seat:,.0f})",
                 f"- Close one-seat: {t.pct(t.close):.1f}% "
-                f"({t.close:,.0f}), within {close_threshold_m:.0f}m of a "
-                f"station on the scenario-effective origin corridor",
+                f"({t.close:,.0f}), with a walk of "
+                f"{close_threshold_m:.0f}m or less at one end",
                 f"- Effective one-seat: {t.pct(t.effective):.1f}% ({t.effective:,.0f})",
                 f"- Either end on the routes: {self.overall.total:,.0f} "
-                f"riders, {self.overall.pct(self.overall.effective):.1f}% "
-                f"effective one-seat",
+                f"riders, of which {self.overall.pct(self.overall.effective):.1f}% "
+                f"have an effective one-seat ride",
                 "",
             ]
 
@@ -868,12 +869,16 @@ class ScenarioResult:
 
         lines += [f"{h2} Top {top_n} Origin/Destination Pairs", ""]
         pairs: list[str] = [
-            "Both ends on the comparison's routes, per that section of the "
-            "comparison above. Each row is both directions of one station "
-            "pair, their riders summed, oriented so the arrow points the "
-            "way more of them travel. Every column but the riders is "
-            "symmetric, so one value covers both directions; `Walk` names the "
-            "station the shorter walk reaches, and the end it is at.",
+            "These pairs have both ends on the comparison's routes. Each row "
+            "adds up the riders in both directions between two stations, and "
+            "is written in the busier direction. The other columns are the "
+            "same in both directions. `% Total` is the pair's share of all "
+            "riders with both ends on these routes. `Type` is `1-seat` for a "
+            "one-seat ride and `xfer` for a trip that needs a transfer. For a "
+            "transfer, `Close?` says whether it is a close one-seat ride "
+            "(`close`) or not (`far`), `Dist` is the length of the shorter "
+            "walk, and `Walk` says whether that walk is at the origin or the "
+            "destination and names the station at the other end of the walk.",
             "",
             "| # | Riders | % Total | Type | Close? | Dist | Walk | "
             "Origin ↔ Destination |",
@@ -899,17 +904,14 @@ class ScenarioResult:
                 )
             )
         pairs.append("")
-        # Folded away, being the detail behind the sections above rather
-        # than something a reader passes through on the way down.
-        # The heading stays out, so that the report's outline still says
-        # what is here; everything under it is what unfolds.
+        # Collapsed, since this is detail behind the sections above.
+        # The heading stays outside, so the report's outline still lists it.
         lines += collapsed(f"Show {top_n} Rows", pairs)
 
-        # Origins and destinations both, and not one table standing in for
-        # the other: a station's one-seat share is not symmetric, since
-        # "close one-seat" measures the *destination* against the origin's
-        # corridor. A terminal that reads well as an origin can read badly
-        # as a destination.
+        # There are separate origin and destination tables,
+        # because they total different sets of trips.
+        # A station's one-seat share as an origin
+        # can differ from its share as a destination.
         for label, end, stats in (
             ("origin", "destinations", self.origin_stats),
             ("destination", "origins", self.destination_stats),
@@ -920,8 +922,9 @@ class ScenarioResult:
                 "",
             ]
             section = [
-                "Both ends on the comparison's routes, per that section of "
-                "the comparison above.",
+                "These are riders with both ends on the comparison's routes. "
+                "`1-Seat %` is the share of them with a one-seat ride, and "
+                "`Effective %` the share with an effective one-seat ride.",
                 "",
                 f"| Riders | 1-Seat % | Effective % | {label.capitalize()} |",
                 table_rule("rrrl"),
@@ -941,10 +944,10 @@ class ScenarioResult:
 
         if csv_out:
             lines.append(
-                f"_Full row-level detail (one row per direction, every "
-                f"origin/destination pair with either end on the routes, "
-                f"not just the top {top_n}): `{csv_out}`, whose `both_ends` "
-                f"column is what the tables above filter on._"
+                f"_`{csv_out}` has the full data, not just the top {top_n}: "
+                f"one row per direction for every origin/destination pair with "
+                f"either end on the routes. The tables above use only the rows "
+                f"where its `both_ends` column is true._"
             )
             lines.append("")
         return "\n".join(lines)
@@ -952,7 +955,7 @@ class ScenarioResult:
 
 @dataclass(slots=True, frozen=True)
 class Change:
-    """One station pair whose outcome a scenario moved."""
+    """One station pair whose outcome a scenario changes."""
 
     before: Outcome
     after: Outcome
@@ -963,8 +966,8 @@ class Change:
     label: str
 
 
-# Every way an outcome can move, in the order the matrix reads:
-# what a rider had, then what they are left with.
+# Every way an outcome can change, in the matrix's order:
+# first the old outcome, then the new one.
 TRANSITIONS = tuple(
     (before, after) for before in Outcome for after in Outcome if before is not after
 )
@@ -975,8 +978,8 @@ class StationChanges:
     """What a scenario does at one station, over every changed pair with
     an end there.
 
-    A pair counts at both of its ends, being a change at each, so these
-    add up to twice the riders the matrix counts.
+    A changed pair counts at both of its ends,
+    so these add up to twice the changed riders in the matrix.
     """
 
     # As the baseline names it, carrying what the scenario does to it,
@@ -992,10 +995,10 @@ class StationChanges:
     def magnitude(self) -> float:
         """How much `net` is worth, whichever way it went.
 
-        What the table sorts on: a station that costs 5,000 riders their
-        one-seat ride and one that wins 5,000 theirs are the same size
-        of thing to a reader, and one of them would sort last by `net`
-        itself.
+        The table sorts on this.
+        A station where 5,000 riders lose their one-seat ride
+        matters as much as one where 5,000 gain it,
+        but sorting by `net` would put one of them last.
         """
         return abs(self.net)
 
@@ -1012,7 +1015,7 @@ class StationChanges:
 
 @dataclass(slots=True, frozen=True)
 class Transitions:
-    """Where one scenario's riders end up relative to another's.
+    """How riders' outcomes under one scenario compare with those under another.
 
     Both scenarios classify the same `pairs` list in the same order,
     so the two `rows` lists are positionally aligned
@@ -1059,8 +1062,8 @@ class Transitions:
                     )
                 )
 
-        # Grouped the same way the pair tables are, so a reader comparing
-        # the two isn't matching one row against two.
+        # Both directions are combined, as in the pair tables,
+        # so rows in the two tables correspond one to one.
         by_transition: defaultdict[tuple[Outcome, Outcome], list[ODPair]] = defaultdict(
             list
         )
@@ -1071,11 +1074,12 @@ class Transitions:
                 before=before,
                 after=after,
                 pair=symmetric,
-                # Named from the baseline, since a reader knows the pair
-                # by what serves it today, and a `Was direct` row
-                # labelled with the scenario's routes would assert a
-                # one-seat ride between route sets sharing none. Each end
-                # carries what the scenario does to it (`8 Av (N->B)`).
+                # Named as today's routes name it, which is how a reader
+                # knows the pair. Labelling a `was direct` row
+                # with only the scenario's routes
+                # would claim a one-seat ride between two route sets
+                # that share no route.
+                # Each end also shows what the scenario changes (`8 Av (N->B)`).
                 label=baseline_labels[
                     symmetric.forward.origin.id,
                     symmetric.forward.destination.id,
@@ -1100,10 +1104,10 @@ class Transitions:
                 StationChanges(label=end_labels[station_id], riders=dict(moved))
                 for station_id, moved in by_station.items()
             ),
-            # By what the scenario does to a station, not by how much
-            # it stirs there: a station whose riders only move between
-            # `direct` and `close` keeps every one of them effective,
-            # and sorts by the `total` behind it once that is said.
+            # Sorted by the net effect, not by how many riders change.
+            # A station whose riders only move between `direct` and `close`
+            # keeps them all effective, so it has a net of zero.
+            # Stations with equal nets are sorted by `total`.
             key=attrgetter("magnitude", "total"),
             reverse=True,
         )
@@ -1111,8 +1115,7 @@ class Transitions:
         return cls(
             baseline_name=baseline.scenario.name,
             scenario_name=result.scenario.name,
-            # Plain, so that a cell never asked for stays absent
-            # instead of being created by the asking.
+            # A plain `dict`, so that reading a missing cell doesn't create it.
             riders=dict(riders),
             total=sum(riders.values()),
             changed=changed,
@@ -1123,9 +1126,8 @@ class Transitions:
         return self.riders.get((before, after), 0.0)
 
     def pct(self, riders: float) -> str:
-        """Shares of the same both-ends total the comparison table uses,
-        so a matrix cell and a table column are read against the same
-        denominator."""
+        """A percentage of the same both-ends total the comparison table uses,
+        so matrix cells and table columns can be compared."""
         if not self.total:
             return "0.0%"
         return f"{100 * riders / self.total:.1f}%"
@@ -1155,18 +1157,21 @@ class Transitions:
         lines = [
             f"{h2} What Changed, against {self.baseline_name}",
             "",
-            f"Every both-ends rider, and their share of the "
-            f"{self.total:,.0f} of them: **was** is what "
-            f"{self.baseline_name} gives them, **now** what "
-            f"{self.scenario_name} would. Off-diagonal cells are the whole "
-            f"effect of the swap; the diagonal is everyone it leaves alone. "
-            f"`direct` is a one-seat ride, `close` a one-seat ride after a "
-            f"walk of {close_threshold_m:.0f}m or less, `far` neither.",
+            f"This table covers all {self.total:,.0f} riders with both ends "
+            f"on the comparison's routes. Rows (**was**) are what "
+            f"{self.baseline_name} gives them, and columns (**now**) what "
+            f"{self.scenario_name} would. Each cell is a number of riders and "
+            f"its share of that total. Riders on the diagonal keep the same "
+            f"outcome, and the other cells are the whole effect of the swap. "
+            f"`direct` is a one-seat ride, `close` is a close one-seat ride "
+            f"(a walk of {close_threshold_m:.0f}m or less), and `far` is "
+            f"neither. Below the table, `Gained` counts riders who go from "
+            f"`far` to `direct` or `close`, `Lost` counts those who go the "
+            f"other way, and `Net` is the difference.",
             "",
-            # Each label carries its own axis, rather than a corner cell
-            # naming both and leaving the reader to apply it.
-            # `was`/`now` are the words the changed-pairs table below
-            # already uses for the same two states.
+            # Each label says `was` or `now`, so no corner cell
+            # has to name the two axes.
+            # The changed-pairs table below uses the same two words.
             "| Riders | " + " | ".join(f"now {o}" for o in order) + " |",
             table_rule("l" + "r" * len(order)),
         ]
@@ -1181,9 +1186,8 @@ class Transitions:
                     ),
                 )
             )
-        # Of an effective one-seat ride, which the paragraph above the
-        # matrix has just said in full; three labels are enough to read
-        # the three numbers by.
+        # Gains and losses of an effective one-seat ride,
+        # as the paragraph above the matrix explains.
         lines += [
             "",
             f"- Gained: {self.gained:,.0f} ({self.pct(self.gained)})",
@@ -1196,11 +1200,13 @@ class Transitions:
             lines += [
                 f"{h2} Biggest Changes, against {self.baseline_name}",
                 "",
-                f"The top {top_n} station pairs by riders whose outcome "
-                f"moved, both directions combined as above. An end reads "
-                f"`today→{self.scenario_name}` where its routes change, "
-                f"and today's alone where they don't; `Dist` and `Walk` "
-                f"are the walk under {self.scenario_name}, as in the "
+                f"These are the {top_n} station pairs with the most riders "
+                f"among those whose outcome changes, with both directions "
+                f"added together. Where a station's routes change, it shows "
+                f"the routes it loses (or all its routes, if it loses none), "
+                f"an arrow, and its routes under {self.scenario_name}. "
+                f"Otherwise it shows its routes today. `Dist` and `Walk` "
+                f"describe the walk under {self.scenario_name}, as in the "
                 f"pairs table below.",
                 "",
                 "| # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |",
@@ -1225,14 +1231,15 @@ class Transitions:
             lines += [
                 f"{h2} Biggest Changes by Station, against {self.baseline_name}",
                 "",
-                f"The same changed pairs as above, added up at the stations "
-                f"they run between: the top {top_n} by `Net`, which is "
-                f"riders gaining an effective one-seat ride here less those "
-                f"losing one, taken either way round. A station whose "
-                f"riders only move between `direct` and `close` keeps them "
-                f"all effective and nets nothing, however many moved. A "
-                f"pair is a change at both of its ends and counts at each, "
-                f"so `Riders` runs to twice what the matrix counts.",
+                f"This table adds up all the changed pairs by station. A "
+                f"pair counts at both of its ends, so across all stations "
+                f"`Riders` comes to twice the riders who change outcome in the "
+                f"matrix. `Net` is the riders here who gain an effective "
+                f"one-seat ride minus those who lose one, counting both "
+                f"directions. The top {top_n} stations are ranked by the size "
+                f"of `Net`, whether it is a gain or a loss. Riders who only "
+                f"move between `direct` and `close` still have an effective "
+                f"one-seat ride, so they don't count toward `Net`.",
                 "",
                 "| # | Riders | Net | "
                 + " | ".join(f"{before}→{after}" for before, after in TRANSITIONS)
@@ -1244,9 +1251,8 @@ class Transitions:
                     table_row(
                         str(i),
                         f"{station.total:,.0f}",
-                        # Signed, except when it's nothing to sign: a
-                        # station whose riders all stay effective, moving
-                        # only between `direct` and `close`, nets zero.
+                        # Signed, except for zero, which a station gets
+                        # if its riders only move between `direct` and `close`.
                         f"{station.net:+,.0f}" if station.net else "0",
                         *(
                             f"{moved:,.0f}" if (moved := station.riders.get(t)) else ""
@@ -1261,25 +1267,28 @@ class Transitions:
 
 @dataclass(slots=True, frozen=True)
 class ScenarioComparison:
-    """The `routes` universe is the union of the selected scenarios' own,
-    applied to all of them alike.
-    Scenarios classified under different universes aren't comparable:
-    origins in scope are the union either way,
-    so the narrower one carries the other's riders in its total
-    while never giving them a one-seat ride."""
+    """The scenarios to compare, and the routes to compare them over.
+
+    `routes` combines the routes of all the selected scenarios,
+    and applies to every scenario alike.
+    Scenarios classified over different routes aren't comparable:
+    the station complexes in scope are combined either way,
+    so a scenario with fewer routes would count the others' riders in its total
+    without ever giving them a one-seat ride."""
 
     routes: Routes
     scenarios: list[Scenario]
-    # The categories these scenarios were selected from, in file order,
-    # which is what the report is titled after: "F/M Swap" says which
-    # junction is being compared, where the route universe it works out
-    # to doesn't.
+    # The categories these scenarios were selected from, in file order.
+    # The report's title uses them:
+    # "F/M Swap" says which junction is being compared,
+    # which the list of routes doesn't.
     categories: tuple[str, ...]
 
     @property
     def junction(self) -> Junction | None:
-        """The one junction every scenario here is about, if there is one:
-        with two categories, a trip through either isn't about both."""
+        """The one junction every scenario here is about, if there is one.
+        With two categories, a trip through one junction
+        isn't necessarily through the other."""
         if len(self.categories) != 1:
             return None
         return JUNCTIONS.get(self.categories[0])
@@ -1319,8 +1328,8 @@ class ScenarioComparisonResult:
         `combine_scenarios` puts `CURRENT` first in every category's
         options, so the all-unchanged combination is the first result."""
         baseline = self.results[0]
-        # By its overrides, not its name: the name is a label, while
-        # "overrides nothing" is what makes a scenario today's routing.
+        # Checked by its overrides, not its name, which is only a label.
+        # Overriding nothing is what makes a scenario today's routing.
         assert not baseline.scenario.overrides, (
             f"expected an unchanged baseline first, got "
             f"{baseline.scenario.name!r} with "
@@ -1328,10 +1337,11 @@ class ScenarioComparisonResult:
         )
         return baseline
 
-    # Every `Transitions` walks both scenarios' rows and regroups the
-    # pairs that moved, and both the printed summary and the markdown
-    # want the same one. Cached, rather than passed from one to the
-    # other, since neither reads the other's output.
+    # Building a `Transitions` reads both scenarios' rows
+    # and regroups the pairs that changed,
+    # and both the printed summary and the markdown need it.
+    # It is cached rather than passed from one to the other,
+    # since neither uses the other's output.
     @cache  # noqa: B019  (see `ScenarioWalks.corridor_stations`)
     def transitions(self, result: ScenarioResult) -> Transitions | None:
         """`None` for the baseline itself, which cannot differ from
@@ -1342,9 +1352,9 @@ class ScenarioComparisonResult:
 
     @property
     def labelled(self) -> bool:
-        """Whether output has to name which scenario it's describing.
-        With one there's nothing to tell apart,
-        and no comparison table to write either."""
+        """Whether output has to say which scenario it describes.
+        With only one scenario, it doesn't,
+        and there is no comparison table to write."""
         return len(self.results) > 1
 
     def csv_paths(self, csv_out: Path | None) -> list[Path | None]:
@@ -1394,37 +1404,38 @@ class ScenarioComparisonResult:
             "Effective 1-Seat | Δ |\n" + table_rule("l" + "r" * 7)
         )
 
-        # Both ends first, and every detailed table below scoped to it:
-        # it's the denominator a reader needs, the trips these routes could
-        # carry end to end. Trips with only one end on them can never be a
-        # one-seat ride under any scenario (that needs a shared route, which
-        # puts both ends in scope), so they only ever dilute the rate.
-        # Two cuts of one classification, as sibling `###` tables:
-        # neither is *the* number, they answer different questions,
-        # and nesting one under the other implied a precedence
-        # that isn't there.
-        # Both-ends comes first because it's the denominator the
-        # detailed tables below are scoped to.
+        # The both-ends table comes first,
+        # and the detailed tables below cover the same riders.
+        # These are the trips the routes could carry from start to finish.
+        # A trip with only one end on them can never be a one-seat ride,
+        # since that needs a shared route, which puts both ends in scope,
+        # so such trips only lower the percentages.
+        #
+        # The two are sibling `###` tables,
+        # since they answer different questions
+        # and neither is a part of the other's answer.
         lines = [
             "## Scenario Comparison",
             "",
-            f"Two cuts of the same classification. Neither is the whole "
-            f"answer: the first says what a scenario does to the riders it "
-            f"can reach, the second how much of the system it reaches at "
-            f"all. In both, only how many riders get a one-seat ride "
-            f"changes between scenarios, never the total. Each `Δ` is "
-            f"against {self.baseline.scenario.name}. Close one-seat "
-            f"counts a transfer trip whose destination is within "
-            f"{close_threshold_m:.0f}m of a station on that scenario's "
-            f"effective origin corridor.",
+            f"`Both Ends on the Comparison's Routes` shows what each "
+            f"scenario does for the riders it could give a one-seat ride. "
+            f"`Either End on the Comparison's Routes` adds riders with only "
+            f"one end on those routes, to show the effect against every trip "
+            f"that uses them at either end. In each table, the total number "
+            f"of riders is the same under every scenario. `Direct 1-Seat` "
+            f"counts one-seat rides, `Close 1-Seat` counts close one-seat "
+            f"rides (a walk of {close_threshold_m:.0f}m or less), and "
+            f"`Effective 1-Seat` counts both. Each `Δ` is the change from "
+            f"{self.baseline.scenario.name}.",
             "",
             "### Both Ends on the Comparison's Routes",
             "",
-            f"The {self.results[0].both_ends.total:,.0f} riders whose origin "
-            f"*and* destination are served by {routes}: the trips these "
-            f"routes could carry end to end, including the many that keep a "
-            f"one-seat ride whatever the scenario. Every table below is "
-            f"scoped to these.",
+            f"This table covers the {self.results[0].both_ends.total:,.0f} "
+            f"riders whose origin *and* destination are served by {routes}. "
+            f"These are the trips these routes could carry from start to "
+            f"finish, including the many that keep a one-seat ride under every "
+            f"scenario. Apart from the `Either End` table, every table in this "
+            f"report covers only these riders, or some of them.",
             "",
             header,
         ]
@@ -1441,12 +1452,13 @@ class ScenarioComparisonResult:
                 "",
                 f"### Through {junction.name}",
                 "",
-                f"The {self.baseline.through.total:,.0f} riders of those above "
-                f"with one end {junction.past} and the other not, "
-                f"whose trips go through the junction. "
-                f"`Kept` is each scenario's effective one-seat riders "
-                f"over {self.baseline.scenario.name}'s: net, "
-                f"so riders gaining a one-seat ride make up for ones losing it.",
+                f"This table covers the {self.baseline.through.total:,.0f} of "
+                f"those riders with one end {junction.past} and the other not, "
+                f"so their trips go through the junction. `Kept` is a "
+                f"scenario's effective one-seat riders as a percentage of "
+                f"{self.baseline.scenario.name}'s. It is a net figure: riders "
+                f"who gain an effective one-seat ride offset riders who lose "
+                f"one.",
                 "",
                 "| Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | "
                 "Effective 1-Seat | Δ | Kept |",
@@ -1472,21 +1484,23 @@ class ScenarioComparisonResult:
             )
             lines += [
                 "",
-                "The OD data is of paid riders. Counting fare evaders too, "
-                f"at the {evasion:.1%} the MTA's rates average over these months, "
-                f"the effective one-seat changes are: {net}.",
+                "The OD data counts only riders who paid. Including fare "
+                f"evaders, at {evasion:.1%} (the average of the MTA's fare "
+                f"evasion rates over these months), the changes in effective "
+                f"one-seat riders through {junction.name} are: {net}.",
             ]
 
         lines += [
             "",
             "### Either End on the Comparison's Routes",
             "",
-            f"The wider {self.results[0].overall.total:,.0f} riders with "
-            f"*either* end served by {routes}, the above among them. The "
-            f"difference is transfer trips with one end off these routes "
-            f"entirely, which no scenario here can change: they can only "
-            f"dilute the rate, which is why a junction's effect washes out "
-            f"against this total.",
+            f"This table covers the {self.results[0].overall.total:,.0f} "
+            f"riders with *either* end served by {routes}, including everyone "
+            f"in the `Both Ends` table. The added riders need a transfer under "
+            f"every scenario, because one end of their trip has none of these "
+            f"routes. Some of them have a close one-seat ride, and that can "
+            f"differ between scenarios. These riders lower every percentage, "
+            f"so a junction's effect looks much smaller against this total.",
             "",
             header,
         ]
@@ -1592,19 +1606,18 @@ def deinterlining(
         Path,
         Option(
             help=(
-                "JSON file, a JSON object of {category: [{'name': str, "
+                "A JSON file containing {category: [{'name': str, "
                 "'description': str, 'routes': [route, ...], 'overrides': "
                 "[{'line': str, 'add': [route, ...], 'remove': [route, "
                 "...], 'stations': [station_name, ...]}, ...]}, ...]}. "
                 "Each override group applies the same add/remove to every "
-                "station listed; 'routes' must cover every route the "
-                "scenario moves. 'line' (e.g. '8th Av - Fulton St') is "
-                "required on every group: it disambiguates station names "
-                "shared by several complexes, and states which physical "
-                "line the group applies to. --category selects by the "
-                'top-level key; "Current" (today\'s real routing) is built '
-                "in rather than defined here. Trailing commas are "
-                "tolerated."
+                "station listed. 'routes' must include every route the "
+                "scenario moves. Every group needs a 'line' (e.g. '8th Av - "
+                "Fulton St'): it tells apart complexes that share a station "
+                "name, and says which physical line the group applies to. "
+                '--category selects by the top-level key. "Current" '
+                "(today's real routing) is built in, so don't define it here. "
+                "Trailing commas are allowed."
             ),
         ),
     ] = SCENARIOS_FILE,
@@ -1626,9 +1639,9 @@ def deinterlining(
         Path | None,
         Option(
             help=(
-                "Optional: dump classified per-OD-pair rows here. Suffixed per "
-                "scenario (e.g. `_current`, `_<scenario-file-stem>`) when "
-                "comparing more than one."
+                "Optional: write every classified OD pair here. When comparing "
+                "more than one scenario, each gets its own file, with a suffix "
+                "(e.g. `_current`, `_<scenario-file-stem>`)."
             )
         ),
     ] = None,
@@ -1640,20 +1653,21 @@ def deinterlining(
         int, Option(help="Row count for the markdown top-pairs/top-destinations tables")
     ] = 25,
 ) -> None:
-    """Systemwide deinterlining scenario comparator:
-    classify every origin/destination pair
+    """Systemwide deinterlining scenario comparator.
+
+    Classifies every origin/destination pair
     with either end on one of the selected scenarios' routes
-    as one-seat or transfer,
+    as a one-seat ride or a transfer,
     under today's routing and any number of route-override scenarios,
-    all in one pass over the same fetched OD pairs.
+    all in one pass over the same OD pairs.
 
     Unlike `one-seat-rides`,
-    there's no latitude boundary and no origin-side-only corridor
-    restriction--a scenario can reassign which routes serve a
-    *destination* station too, e.g. Columbus Circle's stopping-pattern
-    swap--and no primary/non-primary route distinction:
-    any route a rider shares with their destination counts,
-    even a "slower" one.
+    there's no latitude boundary
+    and the corridors aren't limited to the origin side:
+    a scenario can also change which routes serve a *destination* station,
+    e.g. in Columbus Circle's stopping-pattern swap.
+    There's also no distinction between primary and non-primary routes:
+    any route serving both ends counts, even a "slower" one.
     See `deinterlining_design.md` for why.
 
     \b
@@ -1704,11 +1718,11 @@ def deinterlining(
     print(f"Route universe: {sorted(routes_set)}")
     print(f"Day filter: {days_list if days_list else 'all days'} ({day_type_label})")
 
-    # Systemwide, but not literally every station:
+    # Systemwide, but not every station:
     # a station only matters
     # if some scenario gives it one of the comparison's routes.
-    # Either end putting a pair in scope, since a swap changes a trip
-    # the same way whichever direction it runs.
+    # A pair is in scope if either end is such a station,
+    # since a swap changes a trip the same way in either direction.
     scope = frozenset(c for c in complexes if any(sc.routes_of(c) for sc in scenarios))
     print(
         f"Complexes in scope: {len(scope):,} of {len(complexes):,} "
@@ -1742,14 +1756,13 @@ def deinterlining(
         FROM read_parquet(?)
         WHERE {day_filter_sql} AND {scope_filter_sql}
         GROUP BY 1, 2
-        -- Not decorative: a bare GROUP BY returns a different row order
-        -- from one run to the next, and that order is load-bearing.
-        -- Every top-N sort is stable, so ties fall out in whatever order
-        -- rows arrived, and `SymmetricPair` picks its forward direction
-        -- by rider count, which two equal directions leave to the same
-        -- coin flip. Reports are committed and diffed against a fresh
-        -- run, so any tie reaching a visible row would flake the
-        -- snapshot tests rather than fail them honestly.
+        -- Required: a bare GROUP BY returns rows in a different order
+        -- from one run to the next, and the report depends on that order.
+        -- Every top-N sort is stable, so tied rows stay in the order they
+        -- arrived, and `SymmetricPair` picks its forward direction by rider
+        -- count, so the order also decides it when the two are equal.
+        -- Reports are committed and compared with a fresh run,
+        -- so a visible tie would make the snapshot tests flaky.
         ORDER BY 1, 2
     """
     fetched: list[tuple[int, int, float]] = cached_rows(
@@ -1795,11 +1808,20 @@ def deinterlining(
                 "",
                 f"Average {day_type_label} ridership ({n_distinct_days} distinct "
                 f"days in the data, {coverage.first_month} to "
-                f"{coverage.last_month}), over every origin/destination pair "
+                f"{coverage.last_month}), for every origin/destination pair "
                 f"with both ends served by {','.join(sorted(routes_set))} "
-                f"under any scenario compared here. Pairs with only one end "
-                f"on those routes are reported alongside as context, but "
-                f"can't be a one-seat ride under any of them.",
+                f"under any scenario compared here. The comparison also gives "
+                f"totals that include pairs with only one end on those routes.",
+                "",
+                f"A one-seat ride is a trip without a transfer: here, at least "
+                f"one of {','.join(sorted(routes_set))} serves both the origin "
+                f"and the destination station. A close one-seat ride is a trip "
+                f"that needs a transfer, but would not with a walk of "
+                f"{close_threshold_m:.0f}m or less (in a straight line) at one "
+                f"end. The walk can be at the origin, to a station with a train "
+                f"to the destination, or at the destination, from a station "
+                f"that a train from the origin reaches. An effective one-seat "
+                f"ride is either a one-seat ride or a close one.",
                 "",
                 f"Produced by `{invocation}`.",
                 "",

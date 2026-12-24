@@ -1,21 +1,26 @@
 """How long riders wait for trains, by `mta-od-data raptor assign-range`'s routing.
 
-Each date's `wait-histogram-<date>.parquet`, beside its paths,
-counts its riders by how long they wait, in 10 s bins, by the hour they enter.
-Riders enter evenly over their hour,
-so a journey's riders entering between two departures wait evenly over a range,
-and the histogram is exact, not the per-path means `wait_s` gives,
-which leave out how a path's riders' waits spread.
+Each date has a `wait-histogram-<date>.parquet` file,
+in the same folder as its paths,
+which counts riders by how long they wait, in 10 s bins,
+and by the hour they enter.
+Riders are assumed to enter evenly over their hour,
+so those on a journey who enter between two departures
+have waits spread evenly over a range.
+This makes the histogram exact.
+The per-path mean waits in `wait_s` would hide
+how waits vary among a path's riders.
 
-Two waits: the total, from entering until leaving the train at the destination,
-less riding and walking (the paths' `wait_s`),
-and the first platform's alone, from entering, less the walks to it,
-until the first train leaves.
-The total less the first is the transfers'.
+There are two kinds of wait.
+The total wait runs from entering until leaving the train at the destination,
+minus time spent riding and walking (the paths' `wait_s`).
+The first-platform wait runs from entering until the first train leaves,
+minus the walk to the platform.
+The total minus the first-platform wait is the time spent waiting at transfers.
 
-Each date counts by its manifest's `days`, as an average day.
-The OD data's riders as routed, with no OD scaling or fare evasion,
-as `free-transfers` counts them.
+Each date is weighted by its `days` in the manifest, to give an average day.
+Riders are counted from the OD data as routed,
+with no OD scaling or fare evasion, as `free-transfers` counts them.
 """
 
 import sys
@@ -34,12 +39,12 @@ from mta_od_data.invocation import produced_by
 
 app = Typer()
 
-# As `raptor/src/assign.rs`'s `WAIT_BIN` and `WAIT_SECS`:
-# bins' width, and where the one open-ended bin of longer waits starts.
+# These match `WAIT_BIN` and `WAIT_SECS` in `raptor/src/assign.rs`:
+# the width of each bin, and the start of the open-ended bin for longer waits.
 WAIT_BIN = 10
 WAIT_SECS = 3 * 60 * 60
 
-# The histograms' kinds, and what the report calls them.
+# The kinds of histogram and their names in the report.
 KINDS = {
     "total": "Total Wait (First Platform and Transfers)",
     "first_platform": "Wait on the First Platform",
@@ -49,7 +54,7 @@ KINDS = {
 @dataclass(frozen=True, slots=True)
 class Period:
     name: str
-    # Service-day hours, 4 to 27: 24 to 27 are midnight to 4 am.
+    # Service-day hours from 4 to 27, where 24 to 27 are midnight to 4 am.
     hours: frozenset[int]
 
 
@@ -65,21 +70,22 @@ PERCENTILES = (0.5, 0.75, 0.9, 0.95)
 
 @dataclass(frozen=True, slots=True)
 class Bin:
-    """An average day's riders waiting from `start` seconds for `WAIT_BIN`,
-    or from `WAIT_SECS` on if it's that, and their mean wait."""
+    """An average day's riders in one bin, and their mean wait.
+    The bin covers waits of `WAIT_BIN` seconds from `start`,
+    or every wait from `WAIT_SECS` on if `start` is `WAIT_SECS`."""
 
     start: int
     riders: float
     mean: float
 
 
-# `(kind, hour)`'s bins, by start.
+# The bins for each `(kind, hour)`, sorted by start.
 type Histograms = dict[tuple[str, int], list[Bin]]
 
 
 def histograms(manifest: Path) -> tuple[Histograms, int]:
-    """An average day's histograms over `manifest`'s dates, each by its `days`,
-    and how many days that is."""
+    """An average day's histograms over `manifest`'s dates,
+    each weighted by its `days`, and the total number of days."""
     rows = read_manifest(manifest)
     days = sum(int(row["days"]) for row in rows)
     parts = []
@@ -111,12 +117,12 @@ def histograms(manifest: Path) -> tuple[Histograms, int]:
 class Stats:
     riders: float
     mean: float
-    # Each of `PERCENTILES`', `None` past `WAIT_SECS`.
+    # One per `PERCENTILES` entry, `None` if it's past `WAIT_SECS`.
     percentiles: list[float | None]
 
 
 def merge(bins: list[Bin]) -> list[Bin]:
-    """`bins` of several hours as one hour's, by start."""
+    """Combine the bins of several hours into one set, sorted by start."""
     riders: dict[int, float] = defaultdict(float)
     secs: dict[int, float] = defaultdict(float)
     for b in bins:
@@ -126,8 +132,8 @@ def merge(bins: list[Bin]) -> list[Bin]:
 
 
 def stats(bins: list[Bin]) -> Stats:
-    """`bins`' riders, mean wait, and percentiles,
-    each read as riders spread evenly over its bin."""
+    """The riders, mean wait, and percentiles of `bins`.
+    Percentiles assume riders are spread evenly within each bin."""
     bins = merge(bins)
     riders = sum(b.riders for b in bins)
     mean = sum(b.riders * b.mean for b in bins) / riders
@@ -194,17 +200,17 @@ CSV_FIELDS = ["kind", "hour", "bin_s", "riders", "mean_s"]
 def wait_times(
     ctx: Context,
     csv_out: Annotated[
-        Path | None, Option(help="An average day's histograms, as CSV")
+        Path | None, Option(help="Write an average day's histograms to this CSV file")
     ] = None,
     month: Annotated[
         str | None,
-        Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
+        Option(help="Route only this month (YYYY-MM), not all the reports' dates"),
     ] = None,
     markdown_out: Annotated[Path | None, Option(help="The report")] = None,
 ) -> None:
-    """How long riders wait for trains, in all and on the first platform:
+    """How long riders wait for trains, in total and on the first platform:
     mean and percentiles, all day, at the peaks, and overnight."""
-    # Here, not at the top: `builds` imports `scale_od`,
+    # Imported here to avoid a cycle: `builds` imports `scale_od`,
     # which imports `analyze.common`, and so this package.
     from mta_od_data.builds import report_dates, routed
 
@@ -232,21 +238,19 @@ def wait_times(
         preamble = [
             "# Wait Times",
             "",
-            "How long riders wait for trains on an average weekday "
-            f"({days} weekdays, as `assign-range` routes them), "
-            "in all and on the first platform alone: "
-            "from entering until leaving the train at the destination, "
-            "less riding and walking, "
-            "and from entering, less the walk to it, until the first train. "
-            "Every rider's wait, not each path's mean, "
-            "so the percentiles count how waits spread between departures. "
-            "Hours are when riders enter.",
+            "This report shows how long riders wait for trains on an average "
+            f"weekday ({days} weekdays, routed by `assign-range`). The total "
+            "wait is the time from entering until leaving the train at the "
+            "destination, minus riding and walking. The wait on the first "
+            "platform is the time from entering until the first train leaves, "
+            "minus the walk to the platform. Both use every rider's own wait, "
+            "not each path's average, so the percentiles reflect how waits vary "
+            "between departures. Hours are the hours when riders enter.",
             "",
-            "Riders are taken to enter evenly over their hour, "
-            "not timing their arrival for a train. "
-            "That overstates waits where trains are infrequent, "
-            "overnight and on lines with long headways, "
-            "since riders there time their arrival to the schedule.",
+            "Riders are assumed to enter evenly over their hour, without timing "
+            "their arrival to catch a train. This overstates waits where trains "
+            "are infrequent (overnight and on lines with long headways), since "
+            "riders there do time their arrival to the schedule.",
             "",
             f"Produced by `{produced_by(ctx)}`.",
             "",

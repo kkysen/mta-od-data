@@ -1,10 +1,10 @@
-"""Markdown table syntax, kept apart from what the tables say.
+"""Markdown table syntax, kept separate from the tables' contents.
 
-Deliberately not `tabulate` or another table library:
-they pad every cell to its column's width,
-and a committed report repadded because one number gained a digit
-is a diff the size of the table for a change the size of a digit.
-See `table_rule` for the rest of that argument.
+This deliberately doesn't use `tabulate` or another table library.
+They pad every cell to its column's width,
+so when one number in a committed report gains a digit,
+the whole table is repadded and shows up in the diff.
+See `table_rule`.
 """
 
 import re
@@ -13,11 +13,11 @@ from mta_od_data.bullets import with_bullets
 
 
 def table_rule(alignments: str) -> str:
-    """A markdown table's header rule, `l`/`r` per column.
+    """A markdown table's header rule, with one `l` or `r` per column.
 
-    Right-aligned numeric columns so a reader can compare magnitudes
+    Numeric columns are right-aligned so a reader can compare magnitudes
     down a column at a glance.
-    Alignment markers only, not padding:
+    The rule has only alignment markers, with no padding:
     a rendered table lines up either way,
     while padding the source to the widest cell
     means one number gaining a digit repads its whole column
@@ -30,13 +30,14 @@ def table_rule(alignments: str) -> str:
 def table_row(*cells: str) -> str:
     """One markdown table row, `| |` for an empty cell.
 
-    Not `|  |`: a cell padded on both sides of nothing
-    is trailing whitespace, which markdown linters flag.
+    An empty cell isn't written as `|  |`,
+    because padding on both sides of nothing is trailing whitespace,
+    which markdown linters flag.
     """
     return "|" + "|".join(f" {cell} " if cell else " " for cell in cells) + "|"
 
 
-# Words a title has in lowercase, unless they're its first.
+# Words that stay lowercase in a title unless they're its first word.
 MINOR_WORDS = frozenset(
     [
         "a",
@@ -58,8 +59,9 @@ MINOR_WORDS = frozenset(
 
 
 def title_case(text: str) -> str:
-    """`text` with its major words capitalized, as a page's title has them,
-    for one made from names that aren't: `6 Av express` as `6 Av Express`."""
+    """`text` with its major words capitalized, as in a page title.
+    This is for titles made from names that aren't capitalized that way,
+    so `6 Av express` becomes `6 Av Express`."""
     return re.sub(
         r"(?<![\w'-])[a-z]+",
         lambda m: (
@@ -70,23 +72,26 @@ def title_case(text: str) -> str:
 
 
 def published(report: str, *, opened: bool) -> str:
-    """`report` as it's committed: its tables collapsible, and its routes bullets."""
+    """`report` in the form that's committed:
+    its tables collapsible and its route names shown as bullets."""
     return with_bullets(collapsible_tables(report, opened=opened))
 
 
 def collapsible_tables(report: str, *, opened: bool) -> str:
-    """`report` with each table not already in a `<details>` in one of its own,
-    `opened` or not to begin with.
+    """`report` with each table that isn't already inside a `<details>`
+    wrapped in its own `<details>`, which starts open if `opened`.
 
-    Over the whole report just before it's written, not at each table,
-    so no table can be left out.
-    A report with charts has its tables closed, as the charts are easier to read;
-    one without has them open, as they're all it has to show.
+    This runs over the whole report just before it's written,
+    instead of at each table, so no table can be missed.
+    A report with charts starts with its tables closed,
+    since the charts are easier to read.
+    A report without charts starts with its tables open,
+    since the tables are all it has to show.
     """
     out: list[str] = []
     depth = 0
     in_table = False
-    # And a last line that's no table's, to end one at the report's end.
+    # The extra `None` line closes a table that ends the report.
     for line in [*report.split("\n"), None]:
         row = line is not None and line.startswith("|") and depth == 0
         if row and not in_table:
@@ -102,8 +107,8 @@ def collapsible_tables(report: str, *, opened: bool) -> str:
 
 
 def collapsible_chart(title: str, file: str, summary: str = "Chart") -> list[str]:
-    """A chart, open to begin with, under its `summary`:
-    one of its own if another chart is under the same heading."""
+    """A chart, open to begin with, under its `summary`.
+    Give it a distinct `summary` if another chart is under the same heading."""
     return [
         details(opened=True),
         f"<summary>{summary}</summary>",
@@ -115,9 +120,11 @@ def collapsible_chart(title: str, file: str, summary: str = "Chart") -> list[str
 
 
 def collapsible_section(title: str, body: str, *, opened: bool) -> list[str]:
-    """A section a reader opens by clicking its heading, its own tables collapsible.
+    """A section that a reader opens by clicking its heading.
+    Its tables are also collapsible.
 
-    The heading is HTML, as Markdown's isn't one inside a `<summary>`."""
+    The heading is written in HTML,
+    because Markdown heading syntax doesn't work inside a `<summary>`."""
     return [
         details(opened=opened),
         f"<summary><h2>{title}</h2></summary>",
@@ -133,10 +140,11 @@ def details(*, opened: bool) -> str:
 
 
 def collapsed(summary: str, body: list[str]) -> list[str]:
-    """A section a reader opens by clicking its `summary`.
+    """A section that a reader opens by clicking its `summary`.
 
-    Markdown has no such thing, so this is the HTML both GitHub and most
-    viewers render for it. The blank lines are what makes the markdown
-    inside it markdown: without them a table renders as its own source.
+    Markdown has no syntax for this,
+    so this uses the HTML that GitHub and most viewers render.
+    The blank lines make the markdown inside render as markdown.
+    Without them, a table shows up as raw source.
     """
     return ["<details>", f"<summary>{summary}</summary>", "", *body, "</details>", ""]

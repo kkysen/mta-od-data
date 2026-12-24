@@ -31,10 +31,11 @@ class DayType(StrEnum):
 
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
 
-# DuckDB's spill directory: on disk, since `/tmp` here is tmpfs (RAM),
-# and in the repo's scratch folder, not a cache, as spills aren't results to keep.
+# DuckDB's spill directory. It is on disk, since `/tmp` here is tmpfs (RAM).
+# It is in the repo's scratch folder rather than a cache,
+# since spill files aren't results to keep.
 SCRATCH = ROOT / ".scratch" / "duckdb"
-# Results kept to be read back, keyed by what they're computed from.
+# Saved results, keyed by their inputs.
 CACHE = Path.home() / ".cache" / "mta-od-data"
 DAY_TYPE_PRESETS: dict[DayType, tuple[str, ...] | None] = {
     DayType.WEEKDAY: WEEKDAYS,
@@ -44,9 +45,9 @@ DAY_TYPE_PRESETS: dict[DayType, tuple[str, ...] | None] = {
 }
 
 
-# The routes serving something: a station, a complex, a corridor, a
-# scenario. Here rather than in `scenarios.py`, which is where it was
-# and which imports this module, so nothing here could say it.
+# The routes serving a station, complex, corridor, or scenario.
+# It is defined here rather than in `scenarios.py`,
+# which imports this module, so that this module can use it.
 type Routes = frozenset[str]
 
 
@@ -84,13 +85,13 @@ class Coord:
 
 @dataclass(slots=True, frozen=True, eq=False)
 class HashByField[T: DataclassInstance]:
-    """A dataclass wrapped so that it hashes and compares by its fields,
-    whatever it does itself.
+    """A wrapper that makes a dataclass hash and compare by its fields,
+    whatever the class itself does.
 
-    For `intern`, whose whole job is to find the object a value is
-    already equal to, on types that answer `==` by identity.
-    The type is part of the key, so one pool can hold several kinds
-    without two of them colliding on equal fields.
+    For `intern`, which has to find an equal existing object
+    for types that compare by identity.
+    The type is part of the key, so one pool can hold several types
+    without objects with equal fields colliding.
     """
 
     value: T
@@ -98,10 +99,9 @@ class HashByField[T: DataclassInstance]:
     @property
     def key(self) -> tuple[type[T], tuple[Hashable, ...]]:
         value = self.value
-        # `f.compare`, so this says what the dataclass's own `__eq__`
-        # would: a field left out of that is one the type doesn't count
-        # as part of what it is, and counting it here would split two
-        # values the type calls equal.
+        # Only fields with `f.compare`, like the dataclass's own `__eq__`.
+        # Including an excluded field would separate
+        # two values the type considers equal.
         return type(value), tuple(
             getattr(value, f.name) for f in fields(value) if f.compare
         )
@@ -116,19 +116,19 @@ class HashByField[T: DataclassInstance]:
 
 
 def intern[T: DataclassInstance](pool: dict[HashByField[T], T], value: T) -> T:
-    """`value`, or whatever equal thing was interned before it.
+    """`value`, or an equal object that was interned earlier.
 
-    What lets `Complex` and `Station` be compared by identity: a run
-    loads each file once, but nothing stops a second load, and two
-    objects of equal value have to be one object for `eq=False` to
-    mean what it says.
+    This is what allows `Complex` and `Station` to compare by identity.
+    A run loads each file once, but nothing prevents a second load,
+    and with `eq=False`, equal values must be the same object.
 
-    By the fields, not by the id: ids are unique only within one
-    station file, so keying on them would hand a run with another
-    station file the rows of whichever file was read first.
+    Values are matched by their fields, not their ids.
+    Ids are only unique within one station file,
+    so matching by id would give a run using another station file
+    the rows of whichever file was read first.
 
-    Loading is the only way in, so a directly constructed one isn't
-    interned; the tests build a few, and never two of equal value.
+    Only loading interns. Objects constructed directly aren't interned.
+    The tests construct a few, never two with equal values.
     """
     return pool.setdefault(HashByField(value), value)
 
@@ -136,10 +136,9 @@ def intern[T: DataclassInstance](pool: dict[HashByField[T], T], value: T) -> T:
 class Place(Protocol):
     """Somewhere a `regions.Region` can be asked about.
 
-    A `Complex` and a `Station` are both one, and share nothing else:
-    a region is about where a station is and which borough it's in,
-    which is the one question that doesn't care whether it's being
-    asked about a whole complex or one line's stop within it.
+    Both `Complex` and `Station` are places, and share nothing else.
+    A region depends only on where a station is and its borough,
+    which works the same for a whole complex or one line's stop in it.
     """
 
     @property
@@ -154,29 +153,29 @@ class Place(Protocol):
 def display_station(name: str, routes: Routes) -> str:
     """A station's name with the routes serving it, `"DeKalb Av (B,Q,R)"`.
 
-    Shared by `Complex` and `Station` rather than inherited:
-    the two agree on how a station reads, and on nothing else,
-    since a complex's name and routes are the merge of its stations'
-    (`"62 St/New Utrecht Av (D,N,W)"` over `"62 St (N,W)"`).
+    `Complex` and `Station` both call this instead of sharing a base class,
+    since they agree only on how a station is labelled.
+    A complex's name and routes combine its stations'
+    (`"62 St/New Utrecht Av (D,N,W)"` includes `"62 St (N,W)"`).
     """
     return f"{name} ({','.join(sorted(routes))})"
 
 
-# `eq=False` to be hashed and compared by identity, which is what these
-# are: `load_all` interns them, one object per complex for the life of a
-# run, so two `Complex`es are the same complex exactly when they are the
-# same object. A generated `__eq__`/`__hash__` would instead walk every
-# field -- a `frozenset` of routes and a `Coord` among them -- on a type
-# used as a dict key hundreds of thousands of times a run.
+# `eq=False` makes these hash and compare by identity.
+# `load_all` interns them, so a run has one object per complex,
+# and two `Complex`es are the same complex exactly when they are one object.
+# A generated `__eq__`/`__hash__` would read every field
+# (including a `frozenset` of routes and a `Coord`),
+# on a type used as a dict key hundreds of thousands of times a run.
 @dataclass(slots=True, frozen=True, eq=False)
 class Complex:
     """A station complex: everything a rider can reach without a
     MetroCard, which is what the OD data counts trips between.
 
-    Its `name`, `routes`, and `loc` are the merge of the `Station`s in
-    it, and differ from every one of them where the complex has more
-    than one: the name lists them all, the routes are the union, and
-    the point is a centroid that can sit well off any of the stations.
+    Its `name`, `routes`, and `loc` combine those of its `Station`s.
+    With more than one station, they differ from each station's:
+    the name lists them all, the routes are all their routes,
+    and the location is a centroid that can be far from every station.
     """
 
     complex_id: int
@@ -193,10 +192,10 @@ class Complex:
     def display(self, routes: Routes | None = None) -> str:
         return display_station(self.name, self.routes if routes is None else routes)
 
-    # Every `Complex` ever built, by its field values, so that two of
-    # them are equal exactly when they are the same object, which is
-    # what `eq=False` above assumes. Never emptied, which costs one
-    # entry per complex per distinct station file: 445 for the real one.
+    # Every `Complex` ever built, keyed by its field values,
+    # so that equal ones are the same object, as `eq=False` above assumes.
+    # Never emptied: it holds one entry per complex per distinct station file,
+    # 445 for the real one.
     _interned: ClassVar[dict[HashByField[Complex], Complex]] = {}
 
     @classmethod
@@ -215,11 +214,12 @@ class Complex:
     def load_all(cls, path: Path) -> ComplexesById:
         """Every complex, at the index its id is.
 
-        A `tuple` rather than a `dict`, because a complex id is a small
-        dense integer: 445 of them below 637, so the holes cost 1.5K of
-        `MISSING_COMPLEX` and a lookup is an index rather than a hash.
-        A tuple rather than a list because its items are inline, one
-        dereference fewer: over the 356k lookups a run makes, 6.5ms
+        This is a `tuple` rather than a `dict`,
+        because complex ids are small and dense: 445 of them below 637.
+        The unused ids cost 1.5K of `MISSING_COMPLEX`,
+        and a lookup is an index instead of a hash.
+        A tuple stores its items inline, unlike a list:
+        over a run's 356k lookups, it takes 6.5ms,
         against 8.0ms for a list and 11.3ms for a dict.
 
         Loading is also what interns them, one object per complex for
@@ -231,18 +231,19 @@ class Complex:
 
 @cache
 def connection() -> duckdb.DuckDBPyConnection:
-    """The process's in-memory duckdb, opened when first asked for.
+    """The process's in-memory DuckDB, opened when first needed.
 
-    Shared rather than one per command, `duckdb.connect()` being 6ms
-    and every `analyze` command wanting exactly one. Nothing to close:
-    an in-memory instance holds no file open, and the queries here read
-    parquet by name without leaving anything behind in it.
+    It is shared rather than one per command,
+    since `duckdb.connect()` takes 6ms
+    and every `analyze` command needs exactly one.
+    It needs no closing: it holds no file open,
+    and the queries here read parquet files by name and leave nothing behind.
 
-    Not a cache of anything the database knows, which is a separate
-    question with the answer "no": `parquet_metadata_cache` is off by
-    default, and reusing a connection measures no faster than opening
-    one, the extract being in the page cache and the time going to
-    decompressing and aggregating it either way.
+    Reusing it doesn't cache anything from the database.
+    `parquet_metadata_cache` is off by default,
+    and reusing a connection is no faster than opening one,
+    since the extract is in the page cache
+    and the time goes to decompressing and aggregating it.
 
     Capped, since by default DuckDB takes most of RAM and every core:
     uncapped work over the OD data has run this 15 GB WSL box out of memory
@@ -283,10 +284,10 @@ def cached_rows(
     """`query`'s rows, from the on-disk cache if it ran before on the same `reads`,
     which must be every file it reads, so they're never served from other data.
 
-    For the scans of the OD extract every `analyze` command starts with:
-    a full pass over its 121M rows, against a few hundred thousand rows out,
-    so a run whose data hasn't changed doesn't read it at all,
-    whatever changed in the Python that lays the rows out."""
+    This is for the scans of the OD extract that start every `analyze` command.
+    Each reads all 121M rows and returns a few hundred thousand.
+    If the data hasn't changed, a run doesn't read it at all,
+    whatever has changed in the Python that formats the rows."""
     file = QUERIES / f"{query_key(query, params, reads)}.pickle"
     if file.exists():
         with file.open("rb") as f:
@@ -302,9 +303,9 @@ def cached_rows(
 
 
 def read_csv_text(path: Path) -> str:
-    """A reference CSV's text, `newline=""` as the `csv` module wants
-    it: the reader handles a line ending inside a quoted field itself,
-    and only sees one if nothing translated it first."""
+    """A reference CSV's text, read with `newline=""` as the `csv` module needs.
+    It handles line endings inside quoted fields itself,
+    so they must not be translated first."""
     return path.read_text(newline="")
 
 
@@ -312,16 +313,17 @@ def read_csv_rows(text: str) -> Iterator[dict[str, str]]:
     return DictReader(StringIO(text, newline=""))
 
 
-# Keyed by what the files say rather than by where they are, so that a
-# file rewritten under a name already read is read again. The reading
-# is what makes that key affordable: 0.05ms of the 2.7ms a complex file
-# costs to load, against a `stat` that can't tell two writes of one
-# nanosecond apart. The extract is keyed the other way for want of the
-# same option, 351MB being no way to check.
+# Cached by the file's text rather than its path,
+# so a file rewritten under the same name is read again.
+# This is affordable because reading takes only 0.05ms
+# of the 2.7ms it costs to load a complex file,
+# and `stat` can't distinguish two writes in the same nanosecond.
+# The extract is cached by `stat` instead,
+# since reading its 351MB to check it isn't practical.
 @cache
 def _complexes_by_id(path: Path, text: str) -> ComplexesById:
-    """`Complex.load_all`'s parse. Takes the `path` as well as the text
-    because a hole holds it, to name the file to refetch."""
+    """`Complex.load_all`'s parse. It takes `path` as well as `text`
+    so that each `MissingComplex` can name the file to refetch."""
     by_id: dict[int, Complex] = {
         (complex := Complex.load(row)).complex_id: complex
         for row in read_csv_rows(text)
@@ -336,9 +338,8 @@ def _complexes_by_id(path: Path, text: str) -> ComplexesById:
 def _stations(text: str, complexes_by_id: ComplexesById) -> list[Station]:
     """`Station.load_all`'s parse.
 
-    The list is shared by every caller, so it is theirs to read and not
-    to alter; nothing has ever had reason to, the stations themselves
-    being frozen.
+    Every caller shares the list, so callers must not modify it.
+    None has needed to, and the stations are frozen.
     """
     return [Station.load(row, complexes_by_id) for row in read_csv_rows(text)]
 
@@ -352,24 +353,25 @@ class MissingComplexError(Exception):
 
 
 class MissingComplex(Complex):
-    """What stands at an id no complex has, so that `ComplexesById` can
-    be a tuple of `Complex` rather than of `Complex | None`.
+    """A placeholder for an id that no complex has,
+    so that `ComplexesById` can be a tuple of `Complex`,
+    not of `Complex | None`.
 
-    With a `None` there, every one of the ~20 places that looks up an
-    id it already trusts would have to rule it out again; with this,
-    they read as they did when the ids were a `dict`.
+    With `None`, each of the ~20 places that look up a trusted id
+    would have to check for it.
+    With this, they can use the result as they did when this was a `dict`.
 
-    Its `Complex` fields are never set, so reading one doesn't return a
-    blank station: the empty slot falls through to `__getattr__`, which
-    says which id was asked for and what to do about it. Nothing has to
-    test for one, which is the point -- a run that never meets a
-    missing complex never pays for the possibility, and one that does
-    gets the message at the moment it reads a field.
+    Its `Complex` fields are never set.
+    Reading one falls through to `__getattr__`,
+    which raises an error naming the missing id and what to do about it.
+    Nothing has to test for a missing complex:
+    a run that never meets one pays nothing,
+    and one that does gets the message when it reads a field.
     """
 
-    # No `__slots__` of its own: a subclass of a `slots=True` dataclass
-    # can't declare them, and a `__dict__` on the handful of holes a
-    # complex file has costs nothing.
+    # No `__slots__` here: a subclass of a `slots=True` dataclass
+    # can't declare them.
+    # The `__dict__` costs almost nothing for the few missing ids.
     def __init__(self, missing_id: int, complexes_path: Path) -> None:
         # `object.__setattr__` because `Complex` is frozen, and no
         # `super().__init__`: the whole point is that its fields stay
@@ -395,30 +397,31 @@ def complexes_of(complexes_by_id: ComplexesById) -> tuple[Complex, ...]:
     return tuple(c for c in complexes_by_id if not isinstance(c, MissingComplex))
 
 
-# By identity, like `Complex`, and for the same reason: `Station.load_all`
-# builds one object per row of the reference data, and nothing else
-# constructs one. Field-wise hashing would be worse here than there,
-# since a `Station` holds its `Complex` and would hash that too.
+# Compared by identity, like `Complex`, and for the same reason:
+# `Station.load_all` builds one object per row of the reference data,
+# and nothing else constructs one.
+# Hashing by fields would cost even more here,
+# since it would also hash the station's `Complex`.
 @dataclass(slots=True, frozen=True, eq=False)
 class Station:
-    """One line's stop, which is what the reference data calls a
-    station: `62 St` on the Sea Beach line, as against the
-    `62 St/New Utrecht Av` complex it belongs to.
+    """One line's stop, which the reference data calls a station:
+    e.g. `62 St` on the Sea Beach line,
+    part of the `62 St/New Utrecht Av` complex.
 
-    Not a station, though the code used to call it one: the source has
-    a row per (complex, line), both directions together, and express
-    and local tracks together (`59 St-Columbus Circle` on `8th Av -
-    Fulton St` is one row reading `A C B D`).
+    The source has one row per (complex, line),
+    covering both directions, and both express and local tracks
+    (`59 St-Columbus Circle` on `8th Av - Fulton St`
+    is one row reading `A C B D`).
     """
 
-    # The complex this is part of, rather than its id: `Complex.load_all`
-    # interns them, so this is the one object for that complex, and the
-    # code that used to look one up by id has it in hand.
+    # The complex this is part of, not just its id.
+    # `Complex.load_all` interns them,
+    # so this is the only object for that complex.
     complex: Complex
-    # This stop's own name and routes, which are the complex's only
-    # where the complex is a single station: 86 of the 496 stations
-    # serve routes their complex has more of, and 38 are named
-    # differently.
+    # This stop's own name and routes.
+    # They match the complex's only if it has a single station:
+    # 86 of the 496 stations have a complex with more routes,
+    # and 38 are named differently from their complex.
     name: str
     routes: Routes
     # This stop's own point, not the complex's centroid, which for a
@@ -439,8 +442,8 @@ class Station:
     def complex_id(self) -> int:
         return self.complex.complex_id
 
-    # Where a station is, is where its complex is: the two agree on
-    # `borough` and `cbd` for all 496 of them, being the same place.
+    # A station's `borough` and `cbd` are its complex's:
+    # they agree for all 496 stations.
     @property
     def borough(self) -> str:
         return self.complex.borough
@@ -482,9 +485,9 @@ class Station:
     def load_all(cls, path: Path, complexes_by_id: ComplexesById) -> list[Station]:
         """Every station in `path`, remembered by what the file says.
 
-        No `path` in the key, unlike the complexes: a `Station` holds
-        nothing that names the file it was read from, so two paths of
-        one text have the same stations to hand back.
+        Unlike for complexes, `path` isn't part of the cache key:
+        a `Station` holds nothing that names its file,
+        so two files with the same text give the same stations.
         """
         return _stations(read_csv_text(path), complexes_by_id)
 
@@ -495,17 +498,16 @@ def station_name(
 ) -> str:
     """`complex_name` narrowed to the stations `routes` actually stops at.
 
-    A complex's name lists every station merged into it
-    ("Chambers St/WTC/Park Pl/Cortlandt St"),
-    which is the widest column in most reports
-    and mostly about routes the row has nothing to do with.
-    The R stops only at Cortlandt St there, so an `(R)` row says that.
+    A complex's name lists every station in it
+    ("Chambers St/WTC/Park Pl/Cortlandt St").
+    That makes the widest column in most reports,
+    mostly with names unrelated to the row's routes.
+    The R stops only at Cortlandt St there, so an `(R)` row says just that.
 
-    Only when the routes land on exactly one *named* station.
-    Two names means the complex really is the smallest thing
-    that covers them
-    (Times Sq-42 St and 42 St-Port Authority Bus Terminal, for A,C,N),
-    and several stations sharing one name collapse to it anyway
+    The name is only narrowed if the routes stop at exactly one *named* station.
+    With two names, the complex is the smallest thing that covers them
+    (Times Sq-42 St and 42 St-Port Authority Bus Terminal, for A,C,N).
+    Several stations sharing one name count as one
     (34 St-Herald Sq's 6 Av and Broadway stations).
     """
     names = {p.name for p in stations if p.routes & routes}
@@ -522,48 +524,45 @@ def haversine(c1: Coord, c2: Coord) -> float:
     return 2 * r * asin(sqrt(a))
 
 
-# No `slots=True`: a slot named `distance` would collide with the method
-# of that name below, silently, the slot winning and the method
-# disappearing. Nothing is given up for it, there being one of these per
-# run: slots are worth having on `ODPair` and `Walk`, of which a
-# comparison builds hundreds of thousands, and worth nothing here.
+# No `slots=True`: a slot named `distance`
+# would silently replace the method of that name below.
+# This costs nothing, since there is one of these per run.
+# Slots matter for `ODPair` and `Walk`,
+# of which a comparison builds hundreds of thousands.
 #
-# `eq=False` because a table of stations has no meaningful equality and
-# no cheap hash: two of them holding the same stations still aren't
-# interchangeable, and a frozen dataclass's generated hash would raise
-# on the `dict` anyway. `distance`'s cache doesn't key on it -- it wraps
-# a bound method, so the table is the closure, not the key.
+# `eq=False` because comparing station tables is meaningless,
+# and there is no cheap hash: a frozen dataclass's generated hash
+# would raise on the `dict` anyway.
+# `distance`'s cache doesn't include the table in its key,
+# since it wraps a bound method.
 @dataclass(frozen=True, eq=False)
 class ComplexStations:
     """The `Station`s in each complex: what a complex reads as, and
     what a walk to or from it is measured between.
 
-    The two go together because they are the same question asked twice.
-    A complex is several stations, so naming one means narrowing to the
-    stations a route set reaches, and walking to one means reaching
-    whichever of its stations is nearest: a rider bound for Times Sq on
-    the N,Q,R is on its Broadway station both for what the row calls it
-    and for how far they walk.
+    Both uses narrow a complex to the stations a set of routes reaches.
+    For naming, those stations give the name.
+    For walking, the walk goes to whichever of them is nearest:
+    a rider going to Times Sq on the N,Q,R
+    uses its Broadway station for both.
     """
 
     by_complex: dict[Complex, tuple[Station, ...]]
 
     def __post_init__(self) -> None:
-        # Each table remembers its own distances, shadowing the method
-        # below with a cached one. `@cache` on the method itself would
-        # be a store on the *function*, keyed by `self` and kept for the
-        # life of the process, however briefly the table was wanted.
-        # `object.__setattr__` because the dataclass is frozen: normal
-        # assignment raises, and this is how a frozen one fills in what
-        # it derives from its fields.
+        # Each table caches its own distances,
+        # by replacing the method below with a cached one.
+        # `@cache` on the method itself would store entries on the *function*,
+        # keyed by `self`, for the life of the process.
+        # `object.__setattr__` is needed because the dataclass is frozen.
         object.__setattr__(self, "distance", cache(self.distance))
 
     def distance(self, station: Station, other: Station) -> float:
-        """Metres between two stations, remembered per table.
+        """Metres between two stations, cached per table.
 
-        The stations themselves, which is affordable because they are
-        interned and so hash by identity: hashing one by its fields
-        would cost more than the `haversine` this is caching.
+        The stations themselves are the cache key.
+        That is cheap because they are interned and hash by identity.
+        Hashing their fields would cost more than the `haversine` it saves.
         """
         return haversine(station.loc, other.loc)
 
@@ -580,16 +579,15 @@ class ComplexStations:
         by_complex: defaultdict[Complex, list[Station]] = defaultdict(list)
         for station in stations:
             by_complex[station.complex].append(station)
-        # Every one of the 445 real complexes has stations of its own,
-        # and a walk is only ever measured between stations, so a
-        # complex without any is a station file this can't answer for.
-        # It used to fall back to the complex's centroid, silently
-        # measuring to a point no rider stands at.
+        # All 445 real complexes have stations,
+        # and walks are only measured between stations,
+        # so a station file with a complex lacking them can't be used.
+        # Falling back to the complex's centroid
+        # would measure to a point where no rider stands.
         without = sorted(set(complexes) - set(by_complex), key=attrgetter("complex_id"))
         if without:
-            # All of them, not a first few: this is a station file that
-            # can't be worked with, and which complexes are missing is
-            # the whole of what there is to say about it. At most 445.
+            # Name all of them (at most 445):
+            # which complexes are missing is what's needed to fix the file.
             named = ", ".join(f"{c.name} ({c.complex_id})" for c in without)
             raise ValueError(
                 f"{len(without)} complexes have no stations of their own "
@@ -610,9 +608,10 @@ class DayFilterError(Exception):
 class DayCoverage:
     """How much of the extract a day filter selects.
 
-    The extract has no dates: every row is already an average over one
-    (year, month, day of week), which is why a "day" here is one such group
-    and the span is a range of months rather than of dates.
+    The extract has no dates: each row is already an average
+    over one (year, month, day of week).
+    So a "day" here is one such group,
+    and the time span is a range of months, not dates.
     """
 
     n_days: int
@@ -626,23 +625,23 @@ class DayCoverage:
         day_filter_sql: str,
         day_params: list[str],
     ) -> DayCoverage:
-        """How much of `parquet` the filter selects, remembered.
+        """How much of `parquet` the filter selects, cached.
 
-        Every command asks this of the same extract with the same filter
-        before it asks anything else, and the answer is a property of
-        the file, so a process running several commands (the snapshot
-        tests, or any script driving `app`) pays for one scan of it
-        rather than one each.
+        Every command asks this first, of the same extract with the same filter,
+        and the answer depends only on the file.
+        So a process running several commands
+        (the snapshot tests, or a script driving `app`)
+        scans it once instead of once per command.
         """
         coverage = _day_coverage(
             extract_version(parquet), day_filter_sql, tuple(day_params)
         )
         if isinstance(coverage, DayFilterError):
-            # A new one per call, from the remembered one's arguments:
-            # `raise coverage` would append this raise's frames to the
-            # traceback of the one already stored, so a second caller
-            # would be handed the first caller's stack and the object
-            # would collect a frame for every call that ever failed.
+            # Raise a new exception each time, with the cached one's arguments.
+            # `raise coverage` would add this raise's frames
+            # to the cached object's traceback,
+            # so the next caller would see this caller's stack,
+            # and the traceback would grow with every failed call.
             raise DayFilterError(*coverage.args)
         return coverage
 
@@ -652,9 +651,8 @@ class DayCoverage:
         return f"{year}-{month:02d}"
 
 
-# The extract as a cache key. Not the path alone, which goes on naming
-# the same file after `fetch od` has rewritten it with another month's
-# data in it.
+# The extract's cache key. The path alone isn't enough,
+# since `fetch od` can rewrite the same file with another month's data.
 type ExtractVersion = tuple[Path, int, int]
 
 
@@ -671,15 +669,16 @@ def _day_coverage(
 ) -> DayCoverage | DayFilterError:
     """`DayCoverage.query`'s scan, keyed by what it reads.
 
-    Its own connection rather than the caller's: nothing here depends on
-    session state, and a result shared between callers can't be tied to
-    whichever connection happened to miss the cache first.
-    Also kept on disk by `cached_rows`, for the next process;
-    `@cache` saves this one from even hashing the query again.
-    An empty filter is remembered too, as the error it would raise:
-    `@cache` stores nothing when a call raises, so raising here would
-    rescan the whole extract for every repeat of a question already
-    answered. `query` does the raising.
+    It doesn't use the caller's connection:
+    nothing here depends on session state,
+    and a shared result shouldn't depend on
+    whichever connection first missed the cache.
+    `cached_rows` also saves it on disk for later processes,
+    and `@cache` saves this one from even hashing the query again.
+    A filter matching nothing is cached too, as the error to raise.
+    `@cache` stores nothing when a call raises,
+    so raising here would rescan the extract on every repeat.
+    `query` does the raising.
     """
     parquet, _mtime_ns, _size = version
     query = f"""
@@ -693,10 +692,11 @@ def _day_coverage(
     (result,) = cached_rows(query, [str(parquet), *day_params], [parquet])
     n_days, first, last = result
     if not n_days:
-        # Before anything divides by it: every command averages its
-        # ridership over `n_days`, and `MIN`/`MAX` over no rows are
-        # NULL, so an unguarded empty filter is a division by zero
-        # or a `None` where a month should be.
+        # Check before anything divides by `n_days`.
+        # Every command averages ridership over it,
+        # and `MIN`/`MAX` over no rows are NULL,
+        # so an empty filter would otherwise cause a division by zero
+        # or a `None` month.
         selected = ", ".join(day_params) or "all days"
         return DayFilterError(
             f"no rows in {parquet} match the day filter ({selected}); "
@@ -726,10 +726,11 @@ class Names:
     combined_of: dict[str, list[str]] = field(default_factory=dict)
 
 
-# Complexes the MTA lists apart but riders can walk between without a fare,
-# shown as one virtual complex as well as each on its own:
-# those of the passages routing walks between them, like the 42 St Connection
-# between Times Sq and 42 St-Bryant Pk/5 Av.
+# Some complexes that the MTA lists separately
+# are connected by walks that need no extra fare.
+# Each such group is also shown as one virtual complex.
+# These are the passages that routing walks,
+# like the 42 St Connection between Times Sq and 42 St-Bryant Pk/5 Av.
 PASSAGES = ROOT / "raptor" / "passages.json5"
 COMBINED_COMPLEXES = [
     tuple(str(c) for c in p["complexes"])

@@ -1,8 +1,9 @@
 """What a deinterlining scenario is, and how one is read off a file.
 
-Route overrides and the station data they resolve against, no ridership:
-what a scenario does to a rider is `deinterlining.py`'s half,
-which imports this one and not the other way round.
+This has the route overrides and the station data they are matched to,
+but no ridership.
+What a scenario does to riders is in `deinterlining.py`,
+which imports this module (and not the reverse).
 See `deinterlining_design.md` for why per-station overrides
 replace `one_seat_rides.py`'s corridor-A/corridor-B machinery.
 """
@@ -33,9 +34,9 @@ SCENARIOS_FILE = ROOT / "src" / "mta_od_data" / "analyze" / "scenarios.json5"
 
 
 class ScenarioError(Exception):
-    """Raised rather than exiting,
-    so everything but `deinterlining()` itself
-    stays usable as a library function."""
+    """Raised instead of exiting,
+    so that everything except `deinterlining()` itself
+    can be used as a library function."""
 
 
 def slugify(name: str) -> str:
@@ -54,12 +55,12 @@ class RouteDelta:
     def conflict(self) -> Routes:
         """Routes this delta both adds and removes.
 
-        `apply` removes before it adds, so a route in both survives,
-        and the delta silently means "add" whatever the author intended.
-        Two deltas that disagree about a route
-        have no defensible merge, so callers raise instead:
-        this is the whole of `#5`, a plan combining two junctions
-        where both move the same route at the same station.
+        `apply` removes before it adds, so a route in both is kept,
+        and the delta silently means "add", whatever the author intended.
+        Two deltas that disagree about a route can't sensibly be merged,
+        so callers raise an error instead.
+        This was `#5`: a plan combining two junctions
+        that both move the same route at the same station.
         """
         return self.add & self.remove
 
@@ -67,8 +68,8 @@ class RouteDelta:
         return (station.routes - self.remove) | self.add
 
 
-# A complex and the line an override named,
-# which is what a delta is keyed by; see `Scenario.overrides` for why both.
+# A delta is keyed by a complex and the line the override named.
+# See `Scenario.overrides` for why both are needed.
 type OverrideKey = tuple[Complex, str]
 type Overrides = dict[OverrideKey, RouteDelta]
 
@@ -77,11 +78,11 @@ def merge_override(overrides: Overrides, key: OverrideKey, delta: RouteDelta) ->
     """Merge `delta` into whatever `key` already holds.
 
     Returns the routes the two disagree about, empty when they agree.
-    A disagreement leaves `overrides` untouched
-    and is the caller's to report.
-    Only `combine_scenarios` merges: within one scenario a station is
-    named once (`Scenario.load` raises otherwise), so there is nothing
-    to merge it with.
+    When they disagree, `overrides` is left unchanged,
+    and the caller reports the conflict.
+    Only `combine_scenarios` merges.
+    Within one scenario, a station is named only once
+    (`Scenario.load` raises otherwise), so there is nothing to merge.
     """
     existing = overrides.get(key)
     merged = delta if existing is None else existing | delta
@@ -93,19 +94,19 @@ def merge_override(overrides: Overrides, key: OverrideKey, delta: RouteDelta) ->
 def check_unique[T: Hashable](values: list[T]) -> list[T]:
     """A list field's values, rejected if any repeats.
 
-    Every list in a scenario file is a set written down:
-    the stations a group is about, the routes it moves,
-    the routes a scenario is about.
-    A repeat therefore says nothing the single mention didn't,
-    and reads as one of the two mistakes it usually is:
-    a station pasted twice while the list was being edited,
-    or a second entry that was meant to name a different station
-    and never got renamed.
-    Neither can be seen in a report,
-    since both collapse to the same set before anything is computed.
+    Every list in a scenario file is really a set:
+    the stations a group covers, the routes it moves,
+    and the routes a scenario is about.
+    A repeated value adds nothing,
+    and usually means one of two mistakes:
+    a station pasted twice while editing the list,
+    or a second entry that was meant to be a different station
+    and was never renamed.
+    Neither would show in a report,
+    since the list becomes a set before anything is computed.
     """
-    # In the order the file has them, since that's where a reader
-    # goes looking, which a `Counter` keeps by being a `dict`.
+    # Listed in the file's order, which is where a reader will look.
+    # A `Counter` is a `dict`, so it keeps that order.
     duplicates = [value for value, n in Counter(values).items() if n > 1]
     if duplicates:
         raise ValueError(f"duplicate entries: {duplicates}")
@@ -115,10 +116,10 @@ def check_unique[T: Hashable](values: list[T]) -> list[T]:
 def check_sorted(values: list[str]) -> list[str]:
     """A list field's values, rejected unless already in order.
 
-    A route list is a set too, so its order carries nothing and is
-    free to be the one that makes two lists comparable by eye:
-    whether `["B", "D", "N", "Q", "R"]` and another scenario's routes
-    are the same set shouldn't depend on what order each was typed in.
+    A route list is also a set, so its order has no meaning.
+    Requiring sorted order lets a reader compare two lists by eye
+    to see whether they are the same set,
+    such as two scenarios' `["B", "D", "N", "Q", "R"]`.
     """
     ordered = sorted(values)
     if values != ordered:
@@ -126,14 +127,14 @@ def check_sorted(values: list[str]) -> list[str]:
     return values
 
 
-# `uniqueItems` so `scenarios.schema.json` says this too:
-# the validator runs on a real load, but the schema is what an editor
-# has to flag the repeat with, at the point it's being typed.
-# A bare assignment with a legacy `TypeVar`, rather than the PEP 695
-# `type UniqueList[T]` the rest of this file's aliases are written as:
-# pydantic gives a `type` alias its own `$defs` entry, shared by every
-# field using it, and `scenario_schema.py` bakes a different `enum`
-# into each field.
+# `uniqueItems` puts this rule in `scenarios.schema.json` too.
+# The validator only runs on a real load,
+# but an editor can use the schema to flag a repeat as it is typed.
+# This is a plain assignment with an old-style `TypeVar`,
+# unlike the `type UniqueList[T]` syntax of this file's other aliases,
+# because pydantic gives a `type` alias one `$defs` entry
+# shared by every field that uses it,
+# and `scenario_schema.py` adds a different `enum` to each field.
 T = TypeVar("T", bound=Hashable)
 
 UniqueList = Annotated[
@@ -143,19 +144,19 @@ UniqueList = Annotated[
 ]
 
 
-# Routes only, and `str` rather than `T`,
-# since being sorted takes an order and not just equality.
-# JSON Schema has no keyword for it, so unlike `uniqueItems`
-# this one is the validator's alone to say.
+# Only used for routes.
+# It is `str` rather than `T`, since sorting needs an order, not just equality.
+# JSON Schema has no keyword for sorted lists,
+# so unlike `uniqueItems`, only the validator checks this.
 SortedUniqueList = Annotated[UniqueList[str], AfterValidator(check_sorted)]
 
 
 class OverrideGroup(BaseModel):
-    """`line` (e.g. "8th Av - Fulton St") is required
-    even where a station name is already unique:
-    names are shared by several complexes ("72 St" is three),
-    and it says which physical line a group is about
-    without cross-referencing `stations.csv`."""
+    """`line` (e.g. "8th Av - Fulton St") is required,
+    even where a station name is already unique.
+    Some names are shared by several complexes (there are three "72 St"s),
+    and `line` says which physical line a group is about
+    without having to look in `stations.csv`."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -166,11 +167,11 @@ class OverrideGroup(BaseModel):
 
 
 class ScenarioEntry(BaseModel):
-    """`routes` is the universe this scenario is about
-    (e.g. A,B,C,D for a Columbus Circle swap):
-    which routes count towards a one-seat ride,
-    and which origins are worth classifying at all.
-    A comparison uses the union of the selected scenarios';
+    """`routes` lists the routes this scenario is about
+    (e.g. A,B,C,D for a Columbus Circle swap).
+    Only these count towards a one-seat ride,
+    and only stations they serve put a trip in scope.
+    A comparison uses the routes of all the selected scenarios combined;
     see `ScenarioComparison`."""
 
     model_config = ConfigDict(extra="forbid")
@@ -181,9 +182,9 @@ class ScenarioEntry(BaseModel):
     overrides: list[OverrideGroup] = Field(default_factory=list)
 
 
-# An empty category (`min_length=1`) would silently contribute zero
-# combinations to `combine_scenarios`'s cartesian product.
-# Also what `scenarios.schema.json` is generated from,
+# `min_length=1` rejects an empty category,
+# which would silently add no options to `combine_scenarios`'s combinations.
+# `scenarios.schema.json` is also generated from this;
 # see `tests/test_scenarios_schema.py`.
 SCENARIO_FILE_ADAPTER = TypeAdapter(
     dict[str, Annotated[list[ScenarioEntry], Field(min_length=1)]]
@@ -192,19 +193,18 @@ SCENARIO_FILE_ADAPTER = TypeAdapter(
 
 @dataclass(slots=True, frozen=True)
 class StationIndex:
-    # The complexes a (station name, line) names, which is all of them
-    # rather than the last one seen: a name shared by two complexes on
-    # one line has no right answer, and `resolve` says so instead of
-    # picking whichever the CSV happened to end with.
+    # All the complexes a (station name, line) refers to.
+    # If two complexes on one line share a name, there is no right choice,
+    # so `resolve` raises instead of using whichever came last in the CSV.
     by_name_line: dict[tuple[str, str], frozenset[Complex]]
     known_routes: frozenset[str]
     # A scenario's overrides are declared per line and resolved to a
     # complex, so applying them needs the complex's stations.
     complex_stations: ComplexStations
-    # The `station_id` a (name, line) is at, for `check_station_order`.
-    # The lowest, for the rare complex whose stations of one name on
-    # one line are several rows: they're adjacent in the source data,
-    # so which one represents them can't change an order.
+    # The `station_id` of each (name, line), for `check_station_order`.
+    # A few complexes have several rows with one name on one line.
+    # The lowest id is used: the rows are adjacent in the source data,
+    # so the choice can't change the order.
     station_id_by_name_line: dict[tuple[str, str], int]
 
     @classmethod
@@ -246,8 +246,8 @@ class StationIndex:
     def routes_on_line(self, complex: Complex, line: str) -> Routes:
         """What the complex's stations *on this line* serve.
 
-        Not the complex's own routes, which are every line's together:
-        a delta names a line and applies to that line's stations alone.
+        This isn't all the complex's routes, which cover every line.
+        A delta names a line and applies only to that line's stations.
         """
         return frozenset(
             route
@@ -261,13 +261,13 @@ class StationIndex:
     ) -> None:
         """A group's stations must run along its line, either way.
 
-        `station_id` runs along a line, so a group written by walking
-        the line is already in order, ascending or descending depending
-        on which end it was walked from, and one written any other way
-        has a station somewhere it isn't passed.
-        Both directions stay legal because a group is usually written
-        outward from the junction it's about, which is the order it's
-        read in, and which end that is depends on the junction.
+        `station_id` numbers run along a line,
+        so stations listed in the order the line passes them
+        are already in ascending or descending order.
+        Any other order means a station is out of place.
+        Both directions are allowed,
+        since a group is usually listed outward from the junction it's about,
+        and which direction that is depends on the junction.
         """
         ids = [
             self.station_id_by_name_line[station, group.line]
@@ -303,9 +303,9 @@ class Scenario:
     name: str
     description: str
     category: str
-    # What everything below is already narrowed to:
-    # the entry's own `routes` as loaded,
-    # the whole comparison's once combined.
+    # The routes that everything below is limited to:
+    # the entry's own `routes` when loaded,
+    # and the whole comparison's once combined.
     # Empty on `CURRENT` until then.
     routes: Routes
     # Keyed by the complex *and the line the override named*, because a
@@ -313,9 +313,9 @@ class Scenario:
     # West End and Sea Beach stations a scenario moves separately, and
     # a delta keyed by the complex alone would apply to both.
     overrides: Overrides
-    # A complex's routes are the union of its stations', which the
-    # station data holds to exactly, so these stay derived rather than
-    # tracked.
+    # A complex's routes are exactly the union of its stations' routes,
+    # in the station data too,
+    # so both of these are derived from `overrides`.
     effective_routes: dict[Complex, Routes]
     station_routes: dict[Station, Routes]
 
@@ -329,10 +329,10 @@ class Scenario:
     def routes_at(self, station: Station) -> Routes:
         """One station's routes under this scenario.
 
-        What decides whether a rider can board a corridor *here*, as
-        opposed to somewhere else in the same complex: `corridor_stations`
-        measures a walk to a station's own coordinates, and a complex can
-        span 200m.
+        This decides whether a rider can board a corridor *here*,
+        rather than somewhere else in the same complex.
+        `corridor_stations` measures walks to a station's own coordinates,
+        and a complex can span 200m.
         """
         return self.station_routes.get(station, station.routes & self.routes)
 
@@ -451,14 +451,14 @@ class Scenario:
         routes: Routes,
         complex_stations: ComplexStations,
     ) -> Scenario:
-        """`routes` is the whole comparison's universe
+        """`routes` is every route in the whole comparison
         (`ScenarioComparison`),
-        not these scenarios' own,
-        which is also why a single-element `scenarios` isn't returned
-        as-is, its `effective_routes` being narrowed to just its own."""
+        not just these scenarios' own.
+        So even a single scenario isn't returned unchanged,
+        since its `effective_routes` are limited to its own routes."""
         overrides: Overrides = {}
-        # Which scenario last touched a key, to name both sides of a
-        # disagreement rather than just the second one.
+        # The scenario that last set each key,
+        # so that a conflict can name both scenarios.
         source: dict[OverrideKey, str] = {}
         for scenario in scenarios:
             for key, delta in scenario.overrides.items():
@@ -478,15 +478,15 @@ class Scenario:
         effective_routes, station_routes = cls.resolve_routes(
             overrides, complex_stations, routes
         )
-        # A category left unchanged contributes nothing to the name:
-        # "Current + A/C CPW Express" and "A/C CPW Express" describe the
-        # same routing, and the longer one gets longer with every
-        # category selected. Only when *every* category is unchanged is
-        # there nothing else to say, and then it's `Current` once rather
-        # than "Current + Current".
-        # By identity, not by an empty `overrides`: a scenario file is
-        # free to declare one that happens to change nothing, and that
-        # one still has a name worth printing.
+        # A category left unchanged adds nothing to the name.
+        # "Current + A/C CPW Express" and "A/C CPW Express"
+        # describe the same routing,
+        # and the longer form would grow with every category selected.
+        # If *every* category is unchanged, the name is just `Current`,
+        # not "Current + Current".
+        # This compares by identity, not by empty `overrides`:
+        # a scenario file may declare a scenario that changes nothing,
+        # and its name should still be printed.
         changed = [s for s in scenarios if s is not CURRENT]
         named = changed or [CURRENT]
         return cls(
@@ -500,8 +500,8 @@ class Scenario:
         )
 
 
-# Today's real routing, which no scenario file has to declare.
-# Its empty `routes` is what makes it adopt the comparison's universe
+# Today's real routing, which scenario files don't need to declare.
+# Its `routes` is empty, so it takes on the comparison's routes
 # (see `ScenarioComparison`).
 CURRENT = Scenario(
     name="Current",
@@ -536,8 +536,7 @@ class ScenarioCategory:
 
 
 def parse_json5(path: Path) -> Any:
-    """`path` parsed, and parsed once for as long as it says the same
-    thing.
+    """Parses `path`, reusing the result while the file's text is the same.
 
     JSON5, not JSON:
     tolerates the trailing comma before a closing `}`/`]`
@@ -547,22 +546,23 @@ def parse_json5(path: Path) -> Any:
     which for a repeated category name is a whole category's
     scenarios silently missing from the report.
     """
-    # Keyed by the text and not by the path, so rereading is what
-    # decides whether the parse still applies. Reading this file is
-    # 0.01ms against the 27ms of parsing it, which buys a key that
-    # can't go stale: a path with a `stat` behind it, as the extract
-    # has, would answer for a file rewritten inside one nanosecond,
-    # and a path alone would answer for any rewrite at all.
+    # The cache is keyed by the file's text, not its path,
+    # so the file is always reread.
+    # Reading it takes 0.01ms, and parsing it 27ms,
+    # so the cache can't go stale for little cost.
+    # A key of the path plus `stat` results (as used for the extract)
+    # could miss a rewrite within the same nanosecond,
+    # and the path alone would miss every rewrite.
     return parse_json5_text(path.read_text())
 
 
 @cache
 def parse_json5_text(text: str) -> Any:
-    """The parse `parse_json5` remembers.
+    """The cached parse behind `parse_json5`.
 
-    The result is shared by every caller, so it is theirs to read and
-    not to alter; `ScenarioFile.load` hands it straight to pydantic,
-    which builds its own models out of it.
+    Every caller shares the result, so callers must not modify it.
+    `ScenarioFile.load` passes it straight to pydantic,
+    which builds its own models from it.
     """
     return json5.loads(text, allow_duplicate_keys=False)
 
@@ -596,12 +596,13 @@ class ScenarioFile:
     def check_names(categories: list[ScenarioCategory], path: Path) -> None:
         """No two scenarios may share a name, or a slug.
 
-        A name heads its section of the report and a slug names its CSV,
-        so two scenarios that agree on either are two sections a reader
-        can't tell apart, and one file silently overwriting the other.
-        Slugs, since `slugify` drops punctuation:
-        "A/C CPW Express" and "A C CPW Express" are two names
-        and one `a_c_cpw_express.csv`.
+        A scenario's name heads its report section,
+        and its slug names its CSV file.
+        Two scenarios sharing either would give
+        two sections a reader can't tell apart,
+        or one file silently overwriting the other.
+        `slugify` drops punctuation, so "A/C CPW Express" and "A C CPW Express"
+        are different names but both give `a_c_cpw_express.csv`.
         """
         by_slug: defaultdict[str, list[str]] = defaultdict(list)
         for category in categories:
@@ -646,9 +647,9 @@ class ScenarioFile:
         )
 
     def combine_scenarios(self, baseline: list[Scenario]) -> list[Scenario]:
-        """`baseline` is an option for *every* category
-        rather than one extra combination alongside them:
-        leaving a category unchanged is itself one of its choices.
+        """`baseline` is one of the options for *every* category,
+        not one extra combination added at the end:
+        a category can be left unchanged.
         So two categories with two scenarios each
         give nine combinations, not four."""
         if not self.categories:

@@ -1,8 +1,8 @@
 """The JSON Schema an editor validates a scenario file against.
 
-Editor-time only: nothing here runs during an analysis,
-and `ScenarioFile.load` re-checks every value itself
-against whichever station data was actually passed.
+The schema is only used by editors. Nothing here runs during an analysis,
+and `ScenarioFile.load` checks every value again
+against the station data it is given.
 """
 
 import json
@@ -23,14 +23,14 @@ def generate_scenario_schema(
     complexes_path: Path = DATA / "complexes.csv",
     stations_path: Path = DATA / "stations.csv",
 ) -> str:
-    """The JSON Schema for a scenario file,
-    with real line, station, and route values baked in as `enum`s
-    so an editor can autocomplete them and flag a typo.
+    """The JSON Schema for a scenario file.
+    It includes the real line, station, and route names as `enum`s,
+    so that an editor can autocomplete them and flag typos.
 
-    Those `enum`s are an editor-time snapshot only:
-    a real load re-checks
-    against the complexes and stations read then,
-    which can legitimately differ from these defaults.
+    The `enum`s are only a snapshot for editing.
+    A real load checks the values
+    against the complexes and stations it reads then,
+    which may differ from these defaults.
 
     Regenerate `scenarios.schema.json` with:
 
@@ -51,10 +51,10 @@ def generate_scenario_schema(
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "Deinterlining scenario file",
         "description": (
-            "A JSON object mapping category name to the deinterlining "
-            "scenarios in it, for `mta-od-data analyze deinterlining` "
+            "A JSON object mapping each category name to its deinterlining "
+            "scenarios, for `mta-od-data analyze deinterlining` "
             "(--scenario-file, scenarios.json5 by default). See "
-            "OverrideGroup/ScenarioEntry in deinterlining.py for the models "
+            "OverrideGroup/ScenarioEntry in scenarios.py for the models "
             "this is generated from."
         ),
         **SCENARIO_FILE_ADAPTER.json_schema(),

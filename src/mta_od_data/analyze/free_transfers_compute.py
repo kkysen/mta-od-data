@@ -1,32 +1,38 @@
 """What `mta-od-data analyze free-transfers` computes,
-and its result cached on disk (`mta_od_data.artifacts`),
-apart from `free_transfers.py`, which lays it out,
-so a report whose wording changes isn't recomputed.
+with the result cached on disk (`mta_od_data.artifacts`).
+It's separate from `free_transfers.py`, which lays out the report,
+so changing the report's wording doesn't recompute the result.
 
 Compares two runs of `mta-od-data raptor assign-range` over the same dates:
-one as today, where the only transfers out of the system
-are the free ones `transfers.txt` has
-(Lexington Av/59 St and 63 St, Junius St and Livonia Av),
-and one with `--street-walks`, changing trains between any complexes on the streets,
-out one entrance and in another, with no fare.
+one of today's service, where the only transfers that require leaving the system
+are the free ones in `transfers.txt`
+(Lexington Av/59 St and 63 St, and Junius St and Livonia Av),
+and one with `--street-walks`, where riders can change trains
+between any two complexes by walking on the streets,
+out one entrance and in another, without paying a fare.
 
-Each OD row's time saved is its mean journey as today
-less each of its paths' with free transfers, by its riders on each path:
-from entering at its origin to leaving the train at its destination.
-A path's saving is split evenly between the transfers out of the system it makes,
-grouped by the two complexes each joins, either way.
-Paths making none can save or lose a little too,
-as riders split between journeys by their cost (`raptor/assign.json5`),
-and some can take a slower one when quicker ones are added;
-those are counted, not attributed.
+Each OD row's time saved is its mean journey time today
+minus the journey time of each of its paths with free transfers,
+weighted by the riders on each path.
+Journeys run from entering at the origin to leaving the train at the destination.
+A path's saving is split evenly between
+the transfers that require leaving the system that it makes,
+grouped by the two complexes each transfer joins, in either direction.
+Paths with no such transfers can also gain or lose a little time,
+because riders split between journeys by their cost (`raptor/assign.json5`),
+and some can end up on a slower journey when quicker ones are added.
+Their time is counted but not attributed to any transfer.
 
-Every transfer is free at once, so two that serve the same riders split them,
-and either alone would save more than its share here.
+Every transfer is free at once,
+so two transfers that serve the same riders split them,
+and either one alone would save more than its share here.
 
-Each complex's riders changing trains there, today and with free transfers,
-pair each ride with the journey's next one, past any walk,
-as `mta-od-data ridership` does,
-and count each change once at each complex it gets off or on at (once if both).
+To count the riders changing trains at each complex,
+today and with free transfers,
+each ride is paired with the journey's next ride, skipping any walk,
+as `mta-od-data ridership` does.
+Each change counts once at the complex where the rider gets off
+and once where they get on, or only once if those are the same.
 """
 
 import sys
@@ -43,16 +49,17 @@ from mta_od_data.extension import extensions
 
 
 def street_transfers(d: DatePaths) -> Path:
-    """The transfers `--street-walks` added on `d`'s date, beside its paths."""
+    """The file of transfers `--street-walks` added on `d`'s date,
+    in the same folder as its paths."""
     return d.paths.with_name(f"street-transfers-{d.day}.csv")
 
 
 @dataclass(slots=True)
 class Pair:
-    """Transfers between two complexes, either way, averaged over a day."""
+    """Transfers between two complexes, in either direction, on an average day."""
 
     complexes: tuple[str, str]
-    # Riders making it each way, by `complexes`' order.
+    # Riders in each direction: from the first of `complexes`, then from the second.
     riders: list[float]
     # Rider-seconds saved, split among each path's transfers.
     saved: float = 0.0
@@ -74,9 +81,9 @@ class Totals:
 
 @dataclass(slots=True)
 class Transferring:
-    """Riders changing trains at a complex, averaged over a day,
-    each change once at each complex it gets off or on at (once if both),
-    as `mta-od-data ridership` counts them."""
+    """Riders changing trains at a complex on an average day.
+    Each change counts once at each complex where the rider gets off or on
+    (once if they're the same), as in `mta-od-data ridership`."""
 
     complex: str
     today: float = 0.0
@@ -92,10 +99,10 @@ class Transferring:
 class Compared:
     """`compare`'s result."""
 
-    # By the two complexes, in order.
+    # Keyed by the two complex IDs, sorted.
     pairs: dict[tuple[str, str], Pair]
     totals: Totals
-    # By complex.
+    # Keyed by complex ID.
     transferring: dict[str, Transferring]
     # The weekdays averaged over.
     days: int
@@ -107,8 +114,9 @@ def _complex_of(stations: Path) -> dict[str, str]:
 
 
 def _added(transfers: Path) -> dict[tuple[str, str], int]:
-    """The seconds each of `street_transfers`' takes, by the stations it joins,
-    the shortest if there's more than one, between their platforms."""
+    """The walk time in seconds of each transfer in a `street_transfers` file,
+    keyed by the two stations it joins.
+    If there's more than one walk between their platforms, the shortest wins."""
     walks: dict[tuple[str, str], int] = {}
     with transfers.open(newline="") as f:
         for r in DictReader(f):
@@ -118,10 +126,11 @@ def _added(transfers: Path) -> dict[tuple[str, str], int]:
 
 
 def compare(today: Path, free: Path, stations: Path) -> Compared:
-    """Each pair of complexes' transfers out of the system,
-    the totals, and each complex's riders changing trains, today and with them,
-    averaged over the dates both manifests route, by their days,
-    and how many days that is."""
+    """The transfers that require leaving the system between each pair of complexes,
+    the totals, and the riders changing trains at each complex,
+    today and with those transfers free.
+    These are averaged over the dates that both manifests route,
+    each weighted by its `days`, and the result includes the number of days."""
     complex_of = _complex_of(stations)
 
     def joined(a: str, b: str) -> tuple[str, str]:
@@ -138,7 +147,8 @@ def compare(today: Path, free: Path, stations: Path) -> Compared:
     transferring: dict[str, Transferring] = {}
 
     def changing(changes: list[tuple[str, str, float]]) -> Iterator[tuple[str, float]]:
-        """Each change once at each complex it gets off or on at (once if both)."""
+        """Each change, once at each complex where the rider gets off or on
+        (once if they're the same)."""
         for off, on, riders in changes:
             for c in sorted({complex_of[off], complex_of[on]}):
                 yield c, riders
@@ -176,12 +186,13 @@ def compare(today: Path, free: Path, stations: Path) -> Compared:
 
 
 def cached_compare(today: Path, free: Path, stations: Path) -> Compared:
-    """`compare`'s result, from the cache if it's there for the same inputs:
-    this module's source and what it imports, `raptor` included, which compares them,
-    `stations` by content,
-    and every file of both routing runs by size and modification time.
-    Not `builds`, which only makes those files:
-    a change to it that matters rewrites them, and so changes the key."""
+    """`compare`'s result, from the cache if the inputs haven't changed.
+    The cache key covers this module's source and what it imports
+    (including `raptor`, which does the comparison),
+    the contents of `stations`,
+    and the size and modification time of every file from both routing runs.
+    It leaves out `builds`, which only creates those files:
+    a change to `builds` that matters rewrites them, which changes the key."""
     entry = artifact_key(
         [*modules(__name__, extensions()), stations],
         [*files(today.parent), *files(free.parent)],

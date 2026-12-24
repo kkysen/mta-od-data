@@ -1,7 +1,7 @@
 """What `mta-od-data analyze junctions` computes,
-and its result cached on disk (`mta_od_data.artifacts`),
-apart from `junctions.py`, which lays it out,
-so a report whose wording changes isn't recomputed.
+with the result cached on disk (`mta_od_data.artifacts`).
+It's separate from `junctions.py`, which lays out the report,
+so changing the report's wording doesn't recompute the result.
 """
 
 from calendar import monthrange
@@ -29,7 +29,7 @@ from mta_od_data.extension import extensions
 @dataclass(frozen=True, slots=True)
 class Junction:
     name: str
-    # Its tracks, each as the stops on either side of it, by GTFS stop ID.
+    # Its tracks, each given as the GTFS stop IDs of the stops on either side.
     tracks: tuple[tuple[str, str], ...]
 
 
@@ -51,7 +51,7 @@ JUNCTIONS = [
         (("239", "241"), ("239", "248"), ("239", "250")),
     ),
 ]
-# Riders on any of each, and on each alone.
+# Riders on any of these routes, then riders on each route.
 ROUTES = [("B", "D", "N", "Q"), ("B",), ("D",), ("N",), ("Q",)]
 
 
@@ -61,7 +61,7 @@ def group_name(routes: Sequence[str]) -> str:
 
 @dataclass(slots=True)
 class Riders:
-    """Rider-days, paid and with evaders, of the dates added."""
+    """Rider-days, paid only and with evaders, summed over the dates added."""
 
     paid: float = 0.0
     all: float = 0.0
@@ -69,7 +69,7 @@ class Riders:
 
 @dataclass(slots=True)
 class Counted:
-    """`groups`' riders over `days` weekdays."""
+    """Each group's riders, summed over `days` weekdays."""
 
     days: int = 0
     groups: defaultdict[str, Riders] = field(
@@ -81,7 +81,8 @@ class Counted:
         return Riders(riders.paid / self.days, riders.all / self.days)
 
 
-# Each junction's and group of routes' legs, by number, of `load_legs`' `leg_stops`.
+# Finds the legs (by number, from `load_legs`' `leg_stops` table)
+# that belong to each junction and each group of routes.
 LEG_GROUPS = """
     WITH rides AS (
         SELECT leg, route::VARCHAR AS route, stops::VARCHAR[] AS stops
@@ -97,7 +98,8 @@ LEG_GROUPS = """
 
 
 def group_tables() -> None:
-    """Each junction's tracks, both ways, and each group's routes, as temp tables."""
+    """Make temp tables of each junction's tracks, in both directions,
+    and each group's routes."""
     db = connection()
     db.execute(
         "CREATE OR REPLACE TEMP TABLE tracks (name VARCHAR, a VARCHAR, b VARCHAR)"
@@ -125,14 +127,15 @@ def _month_end(day: date) -> date:
 def count_month(
     manifest: Path, rows: Sequence[dict[str, str]], evasion: FareEvasion
 ) -> Counted:
-    """The riders of `rows`, one month's of `manifest`'s."""
-    # Here, not at the top: `ridership` imports `analyze.common`, and so this package.
+    """The riders of `rows`, which are one month's rows of `manifest`."""
+    # Imported here to avoid a cycle:
+    # `ridership` imports `analyze.common`, and so this package.
     from mta_od_data.ridership.compute import by_label, load_legs
 
     group_tables()
     riders = load_path_riders(manifest, [Counting(), Counting(evasion=evasion)], rows)
     load_legs(riders)
-    # Each path once per group, however many of its legs are in it.
+    # Each path counts once per group, however many of its legs are in it.
     groups = {
         name: Riders(paid * riders.days, every * riders.days)
         for name, paid, every in by_label(riders, LEG_GROUPS)
@@ -141,8 +144,10 @@ def count_month(
 
 
 def count(manifest: Path) -> dict[str, Counted]:
-    """`manifest`'s riders by month, `YYYY-MM`, each month's cached by itself,
-    so a run of one month, or of another more, counts only what no run has."""
+    """`manifest`'s riders by month (`YYYY-MM`).
+    Each month is cached separately,
+    so a run over one month, or with one more month,
+    only computes the months that no earlier run has."""
     by_month: defaultdict[str, list[dict[str, str]]] = defaultdict(list)
     for row in read_manifest(manifest):
         by_month[row["date"][:7]].append(row)
@@ -152,8 +157,9 @@ def count(manifest: Path) -> dict[str, Counted]:
         evasion = filled(
             load_fare_evasion(None), _month_end(date.fromisoformat(f"{month}-01"))
         )
-        # The files by size and time, not where they are:
-        # each run of a date has hard links to the same ones (`routing.join_runs`).
+        # The key identifies files by size and modification time, not path,
+        # because every run of a date has hard links
+        # to the same files (`routing.join_runs`).
         files = [
             (row["days"], *((st.st_size, st.st_mtime_ns) for st in stats))
             for row in rows
