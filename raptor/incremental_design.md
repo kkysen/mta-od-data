@@ -6,15 +6,16 @@ with results proven equal to a full run.
 
 ## Where the time goes now
 
-Measured on 2026-11-18, before routing took a fifth of the CPU it did then
+Measured on 2026-11-18.
+Since then, routing has dropped to a fifth of the CPU it took
 (see `assign_days` in [`raptor_design.md`](raptor_design.md)),
-which makes Stage 1 below, already dropped, worth still less:
+so Stage 1 below, already dropped, is worth even less:
 
 - Full routing, 25 dates, two runs (as today and with `--street-walks`): about 8:30,
   roughly 10 s a date, most of it `assign::route` over every origin.
 - September alone, 5 dates, two runs: 1:17.
 - A September regeneration of every report: 3:14 to 4:37.
-  The earlier reading, that most of it was `ridership`'s `compute`, doesn't hold, see below.
+  An earlier reading, that most of it was `ridership`'s `compute`, is wrong (see below).
 - A commit changing nothing the reports read: about 5 s (all cached).
 
 Measured later (2026-12-05, `main` at `d40914f`, September 2025),
@@ -37,12 +38,12 @@ as the commit's snapshot tests run them:
   (`pytest -m "e2e and not full"`) take 5.6 s in all.
 
 So `compute` is about 22 s of a September regeneration that takes minutes,
-and isn't most of it.
+which is not most of that time.
 What dominates an uncached regeneration is most likely routing itself,
 but that hasn't been measured (it needs a September reroute).
 Stage 1 below was measured on two real changes and dropped:
 it would save at most about a fifth of the routing.
-Stage 2 is held, see its Measured section.
+Stage 2 is held, for the reasons in its Measured section.
 
 ## How routing is split today
 
@@ -50,29 +51,30 @@ Stage 2 is held, see its Measured section.
 (`Timetable::routes_like`), and assigns each group's OD rows at once with `assign_days`.
 
 `assign_days` (`raptor/src/assign.rs`) takes each origin complex
-independently and in parallel:
-a range query (`Labels::range`) over the whole service day from that origin's stops
-to every destination's,
-then for each destination with riders, its journeys turned into departure intervals,
-each date's OD rows' riders shared over them,
-and each ride's riders added to its train's loads (`TripLoads`),
-which only accumulate: no origin reads another's loads.
+independently and in parallel.
+It runs a range query (`Labels::range`) over the whole service day
+from that origin's stops to every destination's.
+Then, for each destination with riders, it turns the journeys into departure intervals,
+shares each date's OD rows' riders over them,
+and adds each ride's riders to its train's loads (`TripLoads`).
+The loads only accumulate: no origin reads another's loads.
 
-So the natural unit of incremental work is an (origin complex, timetable group):
-about 430 origins a group,
+So the natural unit of incremental work is an (origin complex, timetable group).
+There are about 430 origins in a group,
 and an origin's routes and split rows depend only on the timetable, the config,
 and that origin's own OD rows.
-Its departure times are already inside the unit, as one range query.
+One range query already covers all of the unit's departure times.
 
 ## Stage 1: reroute only the origins a change can affect
 
-Dropped, as measured below (Measured): kept as the record of what it would take.
+Stage 1 is dropped because of the measurements below (Measured).
+This section is kept as a record of what it would take.
 
 ### What to keep from the previous run
 
-For each timetable group, each origin's intervals, path texts, and legs,
-some of which the run's `paths-*.parquet` and `path-texts-*.parquet` already hold in another form,
-plus, for the tests below, a small summary per (origin, stop, round):
+Keep, for each timetable group, each origin's intervals, path texts, and legs.
+The run's `paths-*.parquet` and `path-texts-*.parquet` already hold some of these in another form.
+For the tests below, also keep a small summary per (origin, stop, round):
 
 - the fewest seconds from leaving the origin to reaching the stop on that many rides,
   over the day's departures (`t_min`);
@@ -80,50 +82,54 @@ plus, for the tests below, a small summary per (origin, stop, round):
 - and which stops and footpaths any of the origin's kept journeys use.
 
 Size: about 430 origins times about 1,500 stops (after platforms are split) times 5 rounds
-(`max_rides`), two 4-byte numbers each: about 30 MB a group,
+(`max_rides`), two 4-byte numbers each.
+That is about 30 MB a group,
 small next to a run's 2.5 GB of Parquet (`~/.cache/mta-od-data/routing/<key>/`).
 The stops and footpaths used per origin are a few thousand entries each, a few MB a group.
 
 ### Finding the affected origins
 
-By the kind of change, comparing the new timetable with the previous run's:
+Compare the new timetable with the previous run's, and handle each kind of change:
 
 - **A walk or transfer removed or made longer** (a footpath `(a, b, secs)`):
   only journeys using it get worse, and only destinations whose kept journeys used it
-  can change, including journeys it used to beat coming back.
-  Reroute the origins any of whose kept journeys walk it.
-  Exact, from the used-footpaths summary.
+  can change.
+  Journeys that it used to beat can also come back.
+  Reroute every origin with a kept journey that walks it.
+  The used-footpaths summary makes this test exact.
 - **A walk or transfer added or made shorter**:
-  it can only help a departure that reaches `a`
+  such a change can only help a departure that reaches `a`
   and then reaches `b` sooner through it than without it.
   For a round `k`, it can't help origin `o` if `t_min(o, a, k) + secs >= t_max(o, b, k')`
   for every round `k' >= k`; reroute every origin it might help.
   This is a bound, not exact: it never skips an origin that changes,
   but may reroute some that don't.
-  How many it rules out at a walk inside one complex is the first open question.
+  How many origins the bound rules out for a walk inside one complex is the first open question.
 - **A timetable change** (a trip added, removed or retimed, a new feed version):
-  a removed or slower trip is like a longer walk (origins whose journeys ride it);
+  a removed or slower trip is like a longer walk (reroute the origins whose journeys ride it);
   an added or faster one is like a shorter walk, bounded at the stops it serves.
   A new feed version changes too much: route it in full.
-- **OD rows changed** (a new OD Parquet, new factors): no rerouting at all,
-  only re-splitting the origins whose rows changed; with a new extract, all of them.
+- **OD rows changed** (a new OD Parquet, new factors): there is no rerouting at all,
+  only re-splitting of the origins whose rows changed.
+  With a new extract, that is all of them.
 - **The config** (`raptor/assign.json5`): speeds and stair times change every walk at once,
-  and `max_rides` or weights change every query or every split: route in full.
-  Only the split weights could be re-split without rerouting.
+  and `max_rides` or weights change every query or every split, so route in full.
+  Only a change to the split weights could be re-split without rerouting.
 - **The code** (`raptor` itself, `routing.py`): always in full.
 
-Each affected origin is rerouted with the new timetable;
-every other origin's routes and split rows are copied from the previous run,
-and the date's `trips`, `platform-waits`, and `wait-histogram` are recomputed from the loads,
-as the sum of every origin's riders on each train,
-or updated by the changed origins' old and new riders.
+Each affected origin is rerouted with the new timetable.
+Every other origin's routes and split rows are copied from the previous run.
+The date's `trips`, `platform-waits`, and `wait-histogram` are then recomputed from the loads,
+either as the sum of every origin's riders on each train,
+or by updating them with the changed origins' old and new riders.
 
 ### Measured
 
-The most stage 1 can save on a change is the origins whose paths don't change.
-Counted on two real changes, each between two cached September routing runs (5 dates),
-comparing each date's path rows, per (hour, origin, destination, path text,
-riders rounded to 0.001), between the two runs' `paths-<date>.parquet`
+The most stage 1 can save on a change is the work for the origins whose paths don't change.
+This was counted on two real changes,
+each between two cached September routing runs (5 dates).
+For each date, the path rows, per (hour, origin, destination, path text,
+riders rounded to 0.001), were compared between the two runs' `paths-<date>.parquet`
 joined to their `path-texts-<date>.parquet`
 (`.scratch/changed_origins.py` in the main checkout, not committed):
 
@@ -136,9 +142,10 @@ joined to their `path-texts-<date>.parquet`
 
 Even a change to one transfer reaches most origins,
 since riders split across paths by their cost:
-a path a little cheaper or dearer shifts riders on every OD row that has it as a choice.
-So rerouting by origin would save at most about a fifth of the routing,
-for all the summaries and bounds above, and stage 1 is dropped.
+a path that gets a little cheaper or dearer shifts riders on every OD row that has it as a choice.
+So even with all the summaries and bounds above,
+rerouting by origin would save at most about a fifth of the routing,
+and stage 1 is dropped.
 The changed rows, though, are few, which is what stage 2 needs.
 
 ## Stage 2: recount only the changed rows
@@ -147,89 +154,94 @@ The changed rows, though, are few, which is what stage 2 needs.
 Most of what they produce are sums over (origin, destination, path, hour) rows:
 riders by station, line, route, segment and hour, and time saved.
 The new sums are the previous run's,
-less what the changed origins' old rows contributed, plus what their new rows do.
+minus what the changed origins' old rows contributed, plus what their new rows contribute.
 
 ### What to keep
 
-The previous run's results before they're laid out,
-which `cache.py` and `cached_compare` already pickle,
-broken down by origin so a changed origin's share can be taken out:
-about 430 times each report's rows.
+Keep the previous run's results before they're laid out,
+which `cache.py` and `cached_compare` already pickle.
+Break them down by origin, so that a changed origin's share can be taken out.
+That is about 430 times each report's rows.
 Most reports have a few thousand rows, so this is tens to hundreds of MB.
 The changed origins' old rows can be read from the previous run's Parquet,
 which stays in the cache.
 
 ### What isn't a plain sum
 
-- Peaks (the busiest hour, the most crowded train): kept as per-hour or per-train sums,
-  which are sums, with the peak picked after.
-- Ratios (time saved per rider, riders per m²): sums of numerator and denominator.
-- `DISTINCT` lists (routes, legs, lines used): kept with counts, dropping a name at zero.
-- Anything truly not decomposable, if one turns up: recomputed in full.
+- Peaks (the busiest hour, the most crowded train): keep per-hour or per-train sums,
+  and pick the peak afterwards.
+- Ratios (time saved per rider, riders per m²): keep sums of the numerator and denominator.
+- `DISTINCT` lists (routes, legs, lines used): keep a count for each name,
+  and drop the name when its count reaches zero.
+- If a result turns up that can't be broken down this way, recompute it in full.
 
 ### Measured
 
 Profiled on the same run as "Where the time goes now".
 One real routing change (2026-11-18, the level climbs) changed the riders of 0.9% of the
-2.89M averaged September paths (25,809), carrying 0.6% of riders.
+2.89M averaged September paths (25,809), which carry 0.6% of riders.
 
-Stage 2 could skip loading legs, building events, and route and line rows for unchanged paths:
-about 46% of `compute`, from about 536 G to about 290 G instructions,
+Stage 2 could skip loading legs, building events, and route and line rows for unchanged paths.
+That is about 46% of `compute`:
+from about 536 G to about 290 G instructions,
 and from about 22 s to about 12 s.
 It can't skip averaging path riders,
-which reads every path to find the changes,
-nor the train-based steps, without also diffing the trips files.
+because that step reads every path to find the changes.
+Nor can it skip the train-based steps without also diffing the trips files.
 
 That saves about 10 s, and only on a commit that changes routing,
 out of a regeneration that takes minutes, so stage 2 is held.
 Platform directions and route service (7% of `compute`, and independent of routing)
-spent their time parsing the GTFS feeds,
-which are instead cached by content.
+spent their time parsing the GTFS feeds.
+Those are now cached by content instead.
 
 ## Finer than an origin
 
 Measured on 2026-12-23, on a full regeneration with nothing cached
-(`pytest -m full`, 105 date runs on 23 timetables, 3:16),
-by where its instructions go:
+(`pytest -m full`, 105 date runs on 23 timetables, 3:16).
+Its instructions go to:
 
 - splitting riders over paths, 30%;
 - searching (`Labels::range`), 24%;
 - the reports' sums, reading and writing Parquet, and the rest, 46%.
 
 So no way of searching less can save more than about a quarter,
-as dates whose trains are the same already share one search.
+and dates whose trains are the same already share one search.
 
 - **Rerouting only the destinations or hours a changed walk reaches**: not built.
   One search finds an origin's journeys to every destination,
-  and nearly every origin has some that change (Stage 1's Measured),
-  so they'd nearly all be searched still, to find which.
+  and nearly every origin has some journeys that change (Stage 1's Measured),
+  so nearly all origins would still be searched, to find which.
   Skipping even all the searching and splitting would save at most about half,
   and would take keeping every origin's journeys from the run before.
 - **Sharing the hours two timetables have in common**: not built.
-  A Friday's trains are the other weekdays' exactly until about 22:00, in the feeds from 2025-08 to 2026-11,
-  so by departures, 43% (2025) to 48% (2026) of searching repeats another timetable's,
-  allowing 3 hours for each journey.
-  That's at most about 11% of a regeneration,
-  less searching the evening again to start the shared hours from,
-  and proving no journey kept in them arrives after the trains differ.
+  In the feeds from 2025-08 to 2026-11,
+  a Friday's trains are exactly the other weekdays' until about 22:00.
+  So, counting by departures and allowing 3 hours for each journey,
+  43% (2025) to 48% (2026) of searching repeats another timetable's.
+  Sharing it would save at most about 11% of a regeneration,
+  minus the cost of searching the evening again to start the shared hours from,
+  and of proving that no journey kept in them arrives after the trains differ.
 - **Splitting once for all of a timetable's dates**: built (`Worker::set_splits`).
-  How an hour's riders split depends on the timetable and weights, not the date,
-  whose own riders are only multiplied by it.
+  How an hour's riders split depends on the timetable and weights, not the date.
+  Each date's own riders are only multiplied by the split.
   Routing 8 dates alike takes 8.6% fewer instructions and about 10% fewer cycles,
-  and one date the same as before.
+  and routing one date takes the same as before.
   Also counting every date's waits at once, side by side in memory,
-  made no clear difference in cycles, so it's not done.
+  made no clear difference in cycles, so that isn't done.
 
 ## Proving it equal to a full run
 
-The incremental path is only an optimization,
+An incremental run is only an optimization,
 so every result must be byte-identical to a full run's.
 
-- CI, on each PR changing what they read, reroutes and recounts in full and compares the reports (`pytest -m full`),
-  so an incremental result that differs fails it.
-- A test running both paths on a small fixture (a few origins, one changed walk)
-  and comparing the outputs exactly, for every kind of change above.
-- At first, a debug flag that runs both and diffs them on real data, per origin.
+- On each PR that changes what the reports read,
+  CI reroutes and recounts in full and compares the reports (`pytest -m full`),
+  so an incremental result that differs fails CI.
+- A test that runs both the full and the incremental path on a small fixture
+  (a few origins, one changed walk)
+  and compares the outputs exactly, for every kind of change above.
+- At first, also a debug flag that runs both and diffs them on real data, per origin.
 
 ## Order to build it in
 
@@ -243,20 +255,20 @@ so every result must be byte-identical to a full run's.
 2. **Stage 2 for the `ridership` recount**, held:
    it would save about 10 s of about 22 s, only on a commit that changes routing (Stage 2's Measured).
    Revisit if routing is made fast, or if a September reroute shows `compute` is most of a regeneration.
-   It would work from the rows that changed between the previous routing run of the same dates and the new one,
-   then OD-only and report-only changes, where the changed rows are easy to find.
+   It would work from the rows that changed between the previous routing run of the same dates and the new one.
+   After that would come OD-only and report-only changes, where the changed rows are easy to find.
 3. ~~**Stage 1 for removed or longer walks**, the exact case.~~ Dropped with stage 1.
 4. ~~**Stage 1 for added or shorter walks**, with the bound, measuring how many origins it keeps.~~ Dropped with stage 1.
 5. ~~**Timetable changes within a feed version.**~~ Dropped with stage 1.
 
 ## Open questions
 
-- What dominates an uncached September regeneration:
-  routing is the likely answer, but that hasn't been measured,
-  and it needs a September reroute timed alongside the `compute` and test times above.
+- What dominates an uncached September regeneration?
+  Routing is the likely answer, but that hasn't been measured.
+  Measuring it needs a September reroute timed alongside the `compute` and test times above.
   Until then stage 2 stays held.
 
-These were stage 1's, moot now it's dropped.
+These were stage 1's questions, and are moot now that it's dropped.
 
 - How many origins the added-walk bound rules out in practice:
   if it keeps most of them, stage 1 needs exact per-departure labels instead,
