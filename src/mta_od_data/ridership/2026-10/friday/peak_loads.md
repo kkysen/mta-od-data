@@ -19,7 +19,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Each Route's Peak Load Point, Each Way, by Capacity](peak_loads-routes-capacity.svg)
@@ -168,7 +168,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Each Track's Peak Load Point, Each Way, by Capacity](peak_loads-tracks-capacity.svg)
@@ -606,7 +606,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Each Interstation's Peak Load, Each Way, by Capacity](peak_loads-interstations-capacity.svg)
@@ -2978,7 +2978,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Into Manhattan, by Track, by Capacity](peak_loads-into-manhattan-capacity.svg)
@@ -3060,7 +3060,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Out of Manhattan, by Track, by Capacity](peak_loads-out-of-manhattan-capacity.svg)
@@ -3142,7 +3142,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Into the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-into-the-core-capacity.svg)
@@ -3226,7 +3226,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Out of the Core (Manhattan Below 60 St), by Track, by Capacity](peak_loads-out-of-the-core-capacity.svg)
@@ -3310,7 +3310,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Into Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-into-midtown-capacity.svg)
@@ -3396,7 +3396,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 </details>
 
-<details open>
+<details>
 <summary>Chart by Capacity</summary>
 
 ![Out of Midtown (34 St to 60 St), by Track, by Capacity](peak_loads-out-of-midtown-capacity.svg)

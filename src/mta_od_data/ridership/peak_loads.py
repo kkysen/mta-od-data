@@ -338,6 +338,10 @@ TABLE_SUMMARIES = {
 }
 
 
+# Less important than the other charts, so it starts out collapsed.
+BY_CAPACITY = "Chart by Capacity"
+
+
 @dataclass(frozen=True, slots=True)
 class Shown:
     """A chart shown above its table."""
@@ -354,7 +358,11 @@ def section_body(
     lines: list[str] = []
     for measure, table in tables.items():
         for c in charts[measure]:
-            lines += ["", *collapsible_chart(c.title, c.file, c.summary)]
+            opened_chart = c.summary != BY_CAPACITY
+            lines += [
+                "",
+                *collapsible_chart(c.title, c.file, c.summary, opened=opened_chart),
+            ]
         if len(tables) > 1:
             lines += [
                 *("", details(opened=opened)),
@@ -578,7 +586,7 @@ def section_charts(
         colors=(2, 1, 3),
     )
     charts = {
-        Measure.RIDERS: {"Chart by Ridership": chart, "Chart by Capacity": capacity},
+        Measure.RIDERS: {"Chart by Ridership": chart, BY_CAPACITY: capacity},
         Measure.SHARE: {"Chart by % of Capacity": full},
     }
     return {
