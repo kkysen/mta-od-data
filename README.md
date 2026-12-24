@@ -46,11 +46,13 @@ Two analyses count those riders under each scenario, compared with today:
 <details open>
 <summary>Table</summary>
 
-| Category | Scenarios | Deinterlining | One-Seat Rides |
-| --- | --- | --- | --- |
-| DeKalb | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express; ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express | [2025](src/mta_od_data/analyze/dekalb_deinterlining.md), [2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md) | [2025](src/mta_od_data/analyze/dekalb_one_seat_rides.md) |
-| Nostrand | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand; ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand | [2025](src/mta_od_data/analyze/nostrand_deinterlining.md) | [2025](src/mta_od_data/analyze/nostrand_one_seat_rides.md) |
-| ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) Swap | ![F](/src/mta_od_data/bullets/F.svg) 63 St | [2025](src/mta_od_data/analyze/fm_swap_deinterlining.md) | |
+| Category | Scenario | Routes | Deinterlining | One-Seat Rides |
+| --- | --- | --- | --- | --- |
+| DeKalb | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av express, ![B](/src/mta_od_data/bullets/B.svg) Sea Beach, ![D](/src/mta_od_data/bullets/D.svg) West End, ![N](/src/mta_od_data/bullets/N.svg) Brighton express, ![Q](/src/mta_od_data/bullets/Q.svg) Brighton local | [2025](src/mta_od_data/analyze/dekalb_deinterlining.md), [2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md) | [2025](src/mta_od_data/analyze/dekalb_one_seat_rides.md) |
+| DeKalb | ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express | ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av express, ![N](/src/mta_od_data/bullets/N.svg) Sea Beach, ![Q](/src/mta_od_data/bullets/Q.svg) West End, ![B](/src/mta_od_data/bullets/B.svg) Brighton express, ![D](/src/mta_od_data/bullets/D.svg) Brighton local | [2025](src/mta_od_data/analyze/dekalb_deinterlining.md), [2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md) | [2025](src/mta_od_data/analyze/dekalb_one_seat_rides.md) |
+| Nostrand | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand, ![4](/src/mta_od_data/bullets/4.svg) Eastern Pkwy express, ![5](/src/mta_od_data/bullets/5.svg) Eastern Pkwy local past Franklin Av | [2025](src/mta_od_data/analyze/nostrand_deinterlining.md) | [2025](src/mta_od_data/analyze/nostrand_one_seat_rides.md) |
+| Nostrand | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand, ![2](/src/mta_od_data/bullets/2.svg) Eastern Pkwy express, ![3](/src/mta_od_data/bullets/3.svg) Eastern Pkwy local past Franklin Av | [2025](src/mta_od_data/analyze/nostrand_deinterlining.md) | [2025](src/mta_od_data/analyze/nostrand_one_seat_rides.md) |
+| ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) Swap | ![F](/src/mta_od_data/bullets/F.svg) 63 St | ![F](/src/mta_od_data/bullets/F.svg) 63 St, ![M](/src/mta_od_data/bullets/M.svg) 53 St | [2025](src/mta_od_data/analyze/fm_swap_deinterlining.md) | |
 
 </details>
 
