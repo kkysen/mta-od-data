@@ -26,9 +26,9 @@ Most reports have two columns of riders:
 - **2019**: as if the OD data were scaled to 2019's counted station entries,
   before the pandemic (`mta-od-data scale-od`).
 
-The **Peak Hour** is the hour with the most riders in the first column,
-named by the time it starts.
-Riders are counted in the hour their trains are there.
+The **Peak Hour** is the 60 minutes with the most riders in the first column,
+shown by the time it starts, which can be any minute.
+Riders are counted when their trains are there.
 **Riders in Peak Hour** (or **On + Off in Peak Hour**) is how many riders that hour has.
 
 ### Peak loads: [`peak_loads.md`](../src/mta_od_data/ridership/peak_loads.md)

@@ -6,9 +6,9 @@ from mta_od_data.ridership.day_types import SATURDAY, WEEKDAY, Dates
 from mta_od_data.ridership.trips import (
     crowded_trains,
     highest_trains,
-    line_hours,
+    line_minutes,
     load_trip_stops,
-    place_hours,
+    place_minutes,
     platform_loads,
 )
 
@@ -59,7 +59,11 @@ def test_trains_average_over_the_weekdays_they_run(tmp_path: Path) -> None:
     # On the SAS line: 10 + 5 on one date, 2 + 5 on the other,
     # averaged over 4 weekdays.
     line_hops_table(SAS)
-    assert line_hours(False, days) == [("SAS", 8, (15 * 3 + 7 * 1) / 4)]
+    [(name, joining)] = line_minutes(False, days)
+    assert name == "SAS"
+    # They board at 8:00 and 8:01.
+    assert joining[480:483].tolist() == [(10 * 3 + 2 * 1) / 4, 5, 0]
+    assert joining.sum() == (15 * 3 + 7 * 1) / 4
     (train,) = crowded_trains(["Q"], 1, Dates((0, 1), 4))
     assert (train.peak, train.peak_stop, train.peak_next, train.days) == (
         (15 * 3 + 7 * 1) / 4,
@@ -74,11 +78,11 @@ def test_trains_average_over_the_weekdays_they_run(tmp_path: Path) -> None:
     assert [t.peak for t in (*first, *second)] == [15, 7]
     [highest] = highest_trains({WEEKDAY: second, SATURDAY: first}, 1)
     assert (highest.day, highest.peak) == (SATURDAY, 15)
-    # Riders getting on or off at 63 St in the 8:00 to 9:00 AM hour.
-    hours = {(s, p, h): r for s, _, p, h, r in place_hours(False, days)}
-    assert hours["B08", "p63", 8] == 5.0
+    # Riders getting on or off at 63 St at 8:01.
+    minutes = {(s, p): r for s, _, p, r in place_minutes(False, days)}
+    assert minutes["B08", "p63"][481] == 5.0
     # 57 St's platform is found by the segment arriving there.
-    assert hours["R14", "p57", 8] == (15 * 3 + 7 * 1) / 4
+    assert minutes["R14", "p57"][482] == (15 * 3 + 7 * 1) / 4
 
 
 def test_crowded_trains_peak_on_their_routes_usual_line(tmp_path: Path) -> None:

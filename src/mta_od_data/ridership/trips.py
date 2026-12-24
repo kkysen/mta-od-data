@@ -25,6 +25,7 @@ from typing import Any
 from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import FareEvasion, read_manifest
 from mta_od_data.ridership.day_types import Dates, DayType
+from mta_od_data.ridership.peak_hours import SERVICE_DAY, no_minutes
 
 # NYCT's GTFS: direction 0 is northbound, its stops' `N` platforms.
 DIRECTIONS = {0: "N", 1: "S"}
@@ -236,47 +237,66 @@ def platform_loads(
     ).fetchall()
 
 
-def place_hours(with_route: bool, days: int) -> list[tuple[Any, ...]]:
-    """Riders getting on and off `route_groups`' routes' trains at each stop,
-    by stop, direction, platform (from `directions`), route (if `with_route`),
-    and the hour the train is there,
-    as `(stop, dir, platform, [route,] hour, riders)` rows for an average weekday."""
-    grp = ", grp" if with_route else ""
-    join_route = "JOIN route_groups g ON g.route = t.route_id" if with_route else ""
-    return (
+def by_minute(query: str) -> list[tuple[Any, ...]]:
+    """`(*key, riders by minute)` rows, from a query for `*key, minute, riders`.
+    Trains after the service day are left out, since they belong to the next date."""
+    rows = (
         connection()
         .execute(
             f"""
-            SELECT stop_id, dir, coalesce(leaving.pa, arriving.pb, '') AS platform{grp},
-                departure // 3600 AS hour, sum((boardings + alightings) * w) / {days}
-            FROM trip_stops t {join_route}
-            LEFT JOIN directions leaving
-                ON leaving.route = t.route_id AND leaving.a = t.stop_id
-                AND leaving.b = t.next_stop
-            LEFT JOIN directions arriving
-                ON arriving.route = t.route_id AND arriving.a = t.prev_stop
-                AND arriving.b = t.stop_id
-            WHERE t.route_id IN (SELECT route FROM route_groups)
+            SELECT * EXCLUDE (minute, riders), list(minute), list(riders)
+            FROM ({query})
+            WHERE minute < {SERVICE_DAY.stop}
             GROUP BY ALL
+            ORDER BY ALL
             """
         )
         .fetchall()
     )
+    out = []
+    for *key, minutes, riders in rows:
+        each = no_minutes()
+        each[minutes] = riders
+        out.append((*key, each))
+    return out
 
 
-def route_hours(days: int) -> list[tuple[Any, ...]]:
+def place_minutes(with_route: bool, days: int) -> list[tuple[Any, ...]]:
+    """Riders getting on and off `route_groups`' routes' trains at each stop,
+    by stop, direction, platform (from `directions`), route (if `with_route`),
+    and the minute the train leaves (or, at its last stop, arrives),
+    as `(stop, dir, platform, [route,] riders by minute)` rows
+    for an average weekday."""
+    grp = ", grp" if with_route else ""
+    join_route = "JOIN route_groups g ON g.route = t.route_id" if with_route else ""
+    return by_minute(
+        f"""
+        SELECT stop_id, dir, coalesce(leaving.pa, arriving.pb, '') AS platform{grp},
+            departure // 60 AS minute,
+            (sum((boardings + alightings) * w) / {days})::DOUBLE AS riders
+        FROM trip_stops t {join_route}
+        LEFT JOIN directions leaving
+            ON leaving.route = t.route_id AND leaving.a = t.stop_id
+            AND leaving.b = t.next_stop
+        LEFT JOIN directions arriving
+            ON arriving.route = t.route_id AND arriving.a = t.prev_stop
+            AND arriving.b = t.stop_id
+        WHERE t.route_id IN (SELECT route FROM route_groups)
+        GROUP BY ALL
+        """
+    )
+
+
+def route_minutes(days: int) -> list[tuple[Any, ...]]:
     """Riders boarding the trains of each row in `route_groups`,
-    by the hour they board, as `(route, hour, riders)` rows."""
-    return (
-        connection()
-        .execute(
-            f"""
-            SELECT grp, departure // 3600 AS hour, sum(boardings * w) / {days}
-            FROM trip_stops JOIN route_groups ON route = route_id
-            GROUP BY ALL
-            """
-        )
-        .fetchall()
+    by the minute they leave, as `(route, riders by minute)` rows."""
+    return by_minute(
+        f"""
+        SELECT grp, departure // 60 AS minute,
+            (sum(boardings * w) / {days})::DOUBLE AS riders
+        FROM trip_stops JOIN route_groups ON route = route_id
+        GROUP BY ALL
+        """
     )
 
 
@@ -289,50 +309,46 @@ def hop_on(hop: str, route: str) -> str:
     )
 
 
-def line_hours(with_route: bool, days: int) -> list[tuple[Any, ...]]:
+def line_minutes(with_route: bool, days: int) -> list[tuple[Any, ...]]:
     """Riders joining each line's track (`line_hops`) on trains,
-    by the hour they join, as `(line, [route,] hour, riders)` rows.
+    by the minute they join, as `(line, [route,] riders by minute)` rows.
 
     At a stop where a train's next hop is on the line,
     riders who board there join the line.
     If the hop before wasn't on the line, everyone staying on joins it too."""
     grp = ", grp" if with_route else ""
-    return (
-        connection()
-        .execute(
-            f"""
-            WITH stops AS (
-                SELECT DISTINCT route_id, coalesce(prev_stop, '') AS prev,
-                    stop_id, next_stop
-                FROM trip_stops
-                WHERE route_id IN (SELECT route FROM route_groups)
-            ),
-            -- Each stop's lines, matched once for all trains with the same
-            -- previous and next stops there.
-            stop_lines AS (
-                SELECT route_id, prev, stop_id, next_stop, o.name,
-                    i.name IS NOT NULL AS on_in
-                FROM stops t
-                JOIN line_hops o
-                    ON o.a = t.stop_id AND o.b = t.next_stop
-                    AND {hop_on("o", "t.route_id")}
-                LEFT JOIN line_hops i
-                    ON i.name = o.name AND i.a = t.prev AND i.b = t.stop_id
-                    AND {hop_on("i", "t.route_id")}
-            ),
-            s AS (
-                SELECT name, route_id, departure, w, boardings, load, on_in
-                FROM (
-                    SELECT *, coalesce(prev_stop, '') AS prev FROM trip_stops
-                ) JOIN stop_lines USING (route_id, prev, stop_id, next_stop)
-            )
-            SELECT name{grp}, departure // 3600 AS hour,
-                sum(if(on_in, boardings, load) * w) / {days}
-            FROM s {"JOIN route_groups ON route = route_id" if with_route else ""}
-            GROUP BY ALL
-            """
+    return by_minute(
+        f"""
+        WITH stops AS (
+            SELECT DISTINCT route_id, coalesce(prev_stop, '') AS prev,
+                stop_id, next_stop
+            FROM trip_stops
+            WHERE route_id IN (SELECT route FROM route_groups)
+        ),
+        -- Each stop's lines, matched once for all trains with the same
+        -- previous and next stops there.
+        stop_lines AS (
+            SELECT route_id, prev, stop_id, next_stop, o.name,
+                i.name IS NOT NULL AS on_in
+            FROM stops t
+            JOIN line_hops o
+                ON o.a = t.stop_id AND o.b = t.next_stop
+                AND {hop_on("o", "t.route_id")}
+            LEFT JOIN line_hops i
+                ON i.name = o.name AND i.a = t.prev AND i.b = t.stop_id
+                AND {hop_on("i", "t.route_id")}
+        ),
+        s AS (
+            SELECT name, route_id, departure, w, boardings, load, on_in
+            FROM (
+                SELECT *, coalesce(prev_stop, '') AS prev FROM trip_stops
+            ) JOIN stop_lines USING (route_id, prev, stop_id, next_stop)
         )
-        .fetchall()
+        SELECT name{grp}, departure // 60 AS minute,
+            (sum(if(on_in, boardings, load) * w) / {days})::DOUBLE AS riders
+        FROM s {"JOIN route_groups ON route = route_id" if with_route else ""}
+        GROUP BY ALL
+        """
     )
 
 

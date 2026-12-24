@@ -19,17 +19,19 @@ import numpy as np
 
 from mta_od_data.ridership.compute import base_route
 from mta_od_data.ridership.day_types import Dates, DayType
-from mta_od_data.ridership.peak_loads_compute import (
+from mta_od_data.ridership.peak_hours import (
     HOUR,
+    Minutes,
+    by_hour,
+    last_highest,
+    no_minutes,
+)
+from mta_od_data.ridership.peak_loads_compute import (
     Capacity,
     Config,
     Hop,
-    Minutes,
     Tracks,
-    by_hour,
     hop_sums,
-    last_highest,
-    no_minutes,
 )
 
 type HopRow = tuple[str, str, str, str, int, float, float, float, float]

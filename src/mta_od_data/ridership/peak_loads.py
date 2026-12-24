@@ -48,8 +48,8 @@ from mta_od_data.ridership.day_types import (
     described,
     listed,
 )
+from mta_od_data.ridership.peak_hours import HOUR
 from mta_od_data.ridership.peak_loads_compute import (
-    HOUR,
     Config,
     Load,
     Measure,

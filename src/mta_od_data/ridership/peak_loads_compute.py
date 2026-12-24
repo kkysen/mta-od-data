@@ -4,11 +4,7 @@ compared with the trains' capacity there (`peak_loads.json5`).
 
 A load is every rider on every train leaving one stop for the next,
 in one direction, over the 60 minutes with the most riders, so it's in riders per hour.
-The 60 minutes can start at any minute.
-If they could only start on the hour or quarter hour,
-a train that leaves one stop just before the hour ends and the next stop just after
-would count at the first stop but not the second,
-which can move the peak load point to the wrong stop.
+The 60 minutes can start at any minute (`peak_hours.py`).
 Its capacity is the capacity of those same trains, which depends on each route's cars,
 and for the guideline, also on how often the trains run there.
 
@@ -36,16 +32,18 @@ from numpy.typing import NDArray
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership.compute import base_route, pairs, track_hops
 from mta_od_data.ridership.day_types import Dates, DayType
+from mta_od_data.ridership.peak_hours import (
+    HOUR,
+    SERVICE_DAY,
+    Minutes,
+    by_hour,
+    last_highest,
+    no_minutes,
+)
 
 HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
 
-# The minutes of a service day, 4 AM to 4 AM.
-# Routing a date continues past the end of its service day
-# so its last riders can arrive, on trains that belong to the next date.
-SERVICE_DAY = range(4 * 60, 28 * 60)
-# The number of minutes that loads are counted over.
-HOUR = 60
 # The fewest trains, on average, for an hour to count as a place's fullest.
 ENOUGH = 3
 # An hour with fewer, such as the one with the first express of the morning,
@@ -63,9 +61,6 @@ FEWEST = 1
 # page 1-12, and the R262's (contract R34262) the same.
 AW2_SQFT = 3
 AW3_SQFT = 2
-
-type Minutes = NDArray[np.float64]
-"""An amount for each minute from midnight to the end of the service day."""
 
 type Hop = tuple[str, str]
 """A train's stop and its next stop."""
@@ -392,27 +387,6 @@ class Tracks:
         if len(ways) > 1:
             raise ValueError(f"{route} {hop}: on {ways}")
         return ways[0].segments if ways else ()
-
-
-def by_hour(by_minute: Minutes) -> Minutes:
-    """The total of the 60 minutes starting at each minute.
-    Hours that would go past the end stop there."""
-    before = np.concatenate([[0.0], np.cumsum(by_minute)])
-    starts = np.arange(len(by_minute))
-    return before[np.minimum(starts + HOUR, len(by_minute))] - before[starts]
-
-
-def last_highest(amounts: Minutes) -> int:
-    """The minute with the highest amount.
-    Every hour with the same trains ties, so the last of them is used,
-    which starts when its first train leaves.
-    Amounts are rounded, so that rounding errors in adding them don't break ties."""
-    rounded = np.round(amounts, 6)
-    return int(np.flatnonzero(rounded == rounded.max())[-1])
-
-
-def no_minutes() -> Minutes:
-    return np.zeros(SERVICE_DAY.stop)
 
 
 @dataclass(slots=True)
