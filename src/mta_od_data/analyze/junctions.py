@@ -42,7 +42,7 @@ from mta_od_data.prepare import od_parquet as year_parquet
 app = Typer()
 
 YEAR = 2026
-ROUTES_THROUGH = "DeKalb Av"
+ROUTES_THROUGH = "DeKalb Junction"
 
 
 def total(by_month: dict[str, Counted]) -> Counted:
@@ -113,7 +113,7 @@ def junctions(
     markdown_out: Annotated[Path | None, Option(help="The report")] = None,
 ) -> None:
     """Riders through the junctions involved in deinterlining,
-    and on the routes through DeKalb Av, on an average weekday."""
+    and on the routes through DeKalb Junction, on an average weekday."""
     # Imported here to avoid a cycle: `builds` imports `scale_od`,
     # which imports `analyze.common`, and so this package.
     from mta_od_data.builds import report_dates, routed
@@ -142,7 +142,7 @@ def junctions(
             "# Riders Through Junctions",
             "",
             "Riders on trains through the deinterlining junctions, and on the "
-            "routes through DeKalb Av, on an average weekday "
+            "routes through DeKalb Junction, on an average weekday "
             f"({min(by_month)} to {max(by_month)}). Everyone on a train counts, "
             "wherever they get on or off. [How to read this](#how-to-read-this).",
             "",

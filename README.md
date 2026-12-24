@@ -64,7 +64,7 @@ Two analyses count those riders under each scenario, compared with today:
 | Regional Flow | What share of riders enter, leave, or stay within the Congestion Relief Zone? | [2025](src/mta_od_data/analyze/regional_flow.md) |
 | Free Transfers | Which transfers that require leaving the system would save riders the most time if they were free? | [Aug-Dec 2025](src/mta_od_data/analyze/free_transfers.md), [Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md) |
 | Wait Times | How long do riders wait for trains? | [Aug-Dec 2025](src/mta_od_data/analyze/wait_times.md), [Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md) |
-| Junctions | How many riders go through 36 St in Queens, DeKalb Av, and Nostrand Av? | [Jan-Nov 2026](src/mta_od_data/analyze/junctions.md), [Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md) |
+| Junctions | How many riders go through 36 St Junction in Queens, DeKalb Junction, and Nostrand Junction? | [Jan-Nov 2026](src/mta_od_data/analyze/junctions.md), [Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md) |
 
 </details>
 

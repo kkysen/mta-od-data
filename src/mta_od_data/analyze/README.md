@@ -41,10 +41,10 @@ but over different trips, so their totals and percentages can't be compared:
 
 The scenarios in the reports, by their category in [`scenarios.json5`](scenarios.json5):
 
-- **DeKalb** (both analyses):
+- **DeKalb** (both analyses), at DeKalb Junction:
   - **![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express**, with the ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton.
   - **![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express**, with the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on Brighton.
-- **Nostrand** (both analyses), at Nostrand/Rogers Junction:
+- **Nostrand** (both analyses), at Nostrand Junction:
   - **![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand**, with the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) on Eastern Pkwy, which the MTA plans.
   - **![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand**, with the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) on Eastern Pkwy.
 - **![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) Swap** (`deinterlining` only):
@@ -231,8 +231,8 @@ Report: [`wait_times.md`](wait_times.md).
 ## `junctions`
 
 This counts how many riders are on trains through each junction that could be deinterlined:
-36 St in Queens (for the ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap), DeKalb Av, and Nostrand Av.
-It also counts riders on the routes through DeKalb Av.
+36 St Junction in Queens (for the ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap), DeKalb Junction, and Nostrand Junction.
+It also counts riders on the routes through DeKalb Junction.
 The counts are for an average weekday of 2026, with and without fare evaders.
 If the routing hasn't been done with the current inputs yet, it's done first.
 
@@ -243,7 +243,7 @@ uv run mta-od-data analyze junctions
 A rider goes through a junction if a train they're on runs over one of its tracks,
 from the last stop before the junction to the first stop after it,
 whether or not the train stops at either.
-Each rider is counted once per junction, and once for the DeKalb Av routes as a group.
+Each rider is counted once per junction, and once for the routes through DeKalb Junction as a group.
 Fare evaders are estimated using the MTA's evasion rate for each date's quarter.
 For quarters with no published rate yet, the latest published rate is used.
 

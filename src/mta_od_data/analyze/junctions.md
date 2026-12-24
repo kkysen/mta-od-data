@@ -1,6 +1,6 @@
 # Riders Through Junctions
 
-Riders on trains through the deinterlining junctions, and on the routes through DeKalb Av, on an average weekday (2026-01 to 2026-11). Everyone on a train counts, wherever they get on or off. [How to read this](#how-to-read-this).
+Riders on trains through the deinterlining junctions, and on the routes through DeKalb Junction, on an average weekday (2026-01 to 2026-11). Everyone on a train counts, wherever they get on or off. [How to read this](#how-to-read-this).
 
 ## Through Each Junction
 
@@ -9,9 +9,9 @@ Riders on trains through the deinterlining junctions, and on the routes through 
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
-| 36 St, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 360,929 | 403,631 |
-| DeKalb Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 270,219 | 302,194 |
-| Nostrand Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 145,781 | 163,030 |
+| 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 360,929 | 403,631 |
+| DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 270,219 | 302,194 |
+| Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 145,781 | 163,030 |
 
 </details>
 
@@ -20,7 +20,7 @@ By month, without evaders:
 <details open>
 <summary>Table</summary>
 
-| Month | Weekdays | 36 St, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | DeKalb Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Nostrand Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
+| Month | Weekdays | 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | --- | ---: | ---: | ---: | ---: |
 | 2026-01 | 22 | 326,485 | 240,315 | 134,218 |
 | 2026-02 | 20 | 337,184 | 247,794 | 142,611 |
@@ -36,7 +36,7 @@ By month, without evaders:
 
 </details>
 
-## On the Routes Through DeKalb Av
+## On the Routes Through DeKalb Junction
 
 These count riders anywhere on these routes, not only those going through the junction. A rider who uses more than one of the routes counts once in the first row.
 

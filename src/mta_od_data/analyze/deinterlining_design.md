@@ -8,7 +8,7 @@ so some differ slightly from the current reports.
 
 ## Context
 
-`one-seat-rides` was built for one junction: DeKalb Av.
+`one-seat-rides` was built for one junction: DeKalb Junction.
 Adding a second (Nostrand) and trying a third (Columbus Circle)
 showed that its model doesn't generalize.
 That model consists of one latitude boundary,

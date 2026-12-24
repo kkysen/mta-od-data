@@ -93,7 +93,7 @@ class Junction:
 # Keyed by the scenario category the junction belongs to.
 JUNCTIONS = {
     "DeKalb": Junction(
-        name="DeKalb Av",
+        name="DeKalb Junction",
         borough="Bk",
         past="at DeKalb Av or beyond it in Brooklyn",
         # Borough Hall/Court St and Jay St-MetroTech, which the R reaches

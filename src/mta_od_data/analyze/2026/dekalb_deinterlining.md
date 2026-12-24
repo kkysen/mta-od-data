@@ -6,7 +6,7 @@ One-seat rides for riders on ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_
 
 ## Scenario Comparison
 
-### Through DeKalb Av
+### Through DeKalb Junction
 
 These 214,570 riders have both ends on ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) and go through the junction: one end is at DeKalb Av or beyond it in Brooklyn, and the other isn't.
 
@@ -21,7 +21,7 @@ These 214,570 riders have both ends on ![B](/src/mta_od_data/bullets/B.svg) ![D]
 
 </details>
 
-The OD data counts only riders who paid. Including fare evaders, at 10.6% (the average of the MTA's fare evasion rates over these months), the changes in effective one-seat riders through DeKalb Av are: ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express, -16,185; ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express, -27,873.
+The OD data counts only riders who paid. Including fare evaders, at 10.6% (the average of the MTA's fare evasion rates over these months), the changes in effective one-seat riders through DeKalb Junction are: ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express, -16,185; ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express, -27,873.
 
 ### Both Ends on the Comparison's Routes
 

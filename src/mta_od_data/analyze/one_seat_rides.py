@@ -870,7 +870,7 @@ def one_seat_rides(
     The default scenario, which this was built for, is
     weekday trips on B/D/N/Q
     originating south of Atlantic Av-Barclays Ctr in Brooklyn,
-    heading toward Manhattan through the DeKalb Av interlining junction.
+    heading toward Manhattan through DeKalb Junction.
 
     \b
     Examples:
@@ -890,7 +890,7 @@ def one_seat_rides(
             --markdown-out src/mta_od_data/analyze/dekalb_one_seat_rides.md
 
     \b
-        # A different junction/trunk pair: Nostrand/Rogers Jct, where MTA's
+        # A different junction/trunk pair: Nostrand Junction, where MTA's
         # planned deinterlining reroutes 2,3 to the Nostrand Av Line and 4,5
         # to Eastern Pkwy/New Lots (today's actual routing is 2,5/3,4)
         mta-od-data analyze one-seat-rides --boundary-complex-id 626 \\
