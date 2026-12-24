@@ -4,6 +4,7 @@ and the loads into and out of Manhattan, its core, and Midtown,
 in riders an hour in one direction, against the trains' capacity
 (`peak_loads_compute.py`)."""
 
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from datetime import timedelta
@@ -37,7 +38,7 @@ from mta_od_data.ridership.average_loads import (
     averages,
     hop_rows,
 )
-from mta_od_data.ridership.charts import Chart
+from mta_od_data.ridership.charts import Chart, stacked
 from mta_od_data.ridership.charts import cells as chart_cells
 from mta_od_data.ridership.peak_loads_compute import (
     Load,
@@ -85,6 +86,11 @@ def hour_from(quarter: int) -> str:
     return f"{clock_time(quarter * 900)} to {clock_time((quarter + 4) * 900)}"
 
 
+def short_hour(hour: str) -> str:
+    """`8:00 AM to 9:00 AM` as `8:00 to 9:00 AM`, for a chart."""
+    return re.sub(r" ([AP]M) to (.*\1)$", r" to \2", hour)
+
+
 def cells(p: Peak) -> list[str]:
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
@@ -105,10 +111,10 @@ def peak_label(row: Mapping[str, str]) -> dict[str, str]:
     line = {"Line": row["Track"].partition(": ")[0]} if "Track" in row else {}
     return {
         **line,
-        "From": row["From"],
+        "From": stacked(row["From"]),
         "TPH": row["Routes"],
-        "To": row["To"],
-        "Peak Hour": row["Peak Hour"],
+        "To": stacked(row["To"]),
+        "Peak Hour": short_hour(row["Peak Hour"]),
     }
 
 
@@ -287,7 +293,7 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
 def average_label(row: Mapping[str, str]) -> dict[str, str]:
     """An `average_table` row's route, or line and its routes, and its peak hour."""
     of = ("Line", "Routes") if "Line" in row else ("Route",)
-    return {h: row[h] for h in (*of, "Peak Hour")}
+    return {h: row[h] for h in of} | {"Peak Hour": short_hour(row["Peak Hour"])}
 
 
 def average_charts(

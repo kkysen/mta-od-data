@@ -25,9 +25,14 @@ SERIES = [
 ]
 
 WIDTH = 760
-# The least a chart's bars get, however long its labels: it widens instead.
-MIN_PLOT_W = 480
+# The least a chart's bars get, however long its labels: it widens instead,
+# and GitHub shrinks a wide one to its page, and so its text.
+MIN_PLOT_W = 360
 FONT = 12
+# Between a label's lines.
+LINE_H = 14
+# The longest station's name on one line, in `stacked`.
+LINE_CHARS = 22
 # An average glyph's width at `FONT`, for sizing the label column.
 CHAR_W = 6.6
 # A route's bullet, and the space around each.
@@ -68,7 +73,8 @@ text {
 class Bar:
     """A row's bars: each series' value, and its text as the table shows it."""
 
-    # Its label's columns, laid out aligned with the other rows'.
+    # Its label's columns, laid out aligned with the other rows',
+    # each of one or more lines.
     label: Sequence[str]
     values: Sequence[float | None]
     texts: Sequence[str]
@@ -95,6 +101,25 @@ class Chart:
     shares: Mapping[str, str] = field(default_factory=dict)
     # Each series' color in `SERIES`, for one to be the same across charts.
     colors: Sequence[int] = (0, 1)
+
+
+def stacked(stations: str) -> str:
+    """Stations, as `Queensboro Plaza / Queens Plaza`, a line each,
+    and a long one's name on two, split at the hyphen nearest its middle."""
+
+    def lines(name: str) -> list[str]:
+        cuts = [i + 1 for i, c in enumerate(name) if c == "-"]
+        if len(name) <= LINE_CHARS or not cuts:
+            return [name]
+        cut = min(cuts, key=lambda i: max(i, len(name) - i))
+        return [name[:cut], name[cut:]]
+
+    return "\n".join(x for name in stations.split(" / ") for x in lines(name))
+
+
+def one_line(part: str) -> str:
+    """A label's `stacked` column as it was."""
+    return part.replace("-\n", "-").replace("\n", " / ")
 
 
 def cells(row: str) -> list[str]:
@@ -209,6 +234,10 @@ def piece_width(piece: str | Bullet) -> float:
 
 
 def label_width(part: str) -> float:
+    return max(map(line_width, part.split("\n")))
+
+
+def line_width(part: str) -> float:
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
         return len(part) * CHAR_W
@@ -216,7 +245,8 @@ def label_width(part: str) -> float:
 
 
 def label(x: float, y: float, part: str, anchor: str) -> list[str]:
-    """A label's column with its middle at `y`, its routes drawn as bullets."""
+    """A line of a label's column with its middle at `y`,
+    its routes drawn as bullets."""
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
         return [text(x, y + 4, part, f' class="label" text-anchor="{anchor}"')]
@@ -272,7 +302,9 @@ def bar_chart(
     plot_x = PAD + label_w
     width = max(WIDTH, plot_x + MIN_PLOT_W + value_w + 6 + PAD)
     plot_w = width - plot_x - PAD - value_w - 6
-    row_h = n * BAR_H + (n - 1) * BAR_GAP
+    bars_h = n * BAR_H + (n - 1) * BAR_GAP
+    lines = max(part.count("\n") + 1 for b in bars for part in b.label)
+    row_h = max(bars_h, lines * LINE_H if lines > 1 else 0)
     top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0) + HEAD_H
     bottom = top + len(bars) * (row_h + ROW_GAP)
     height = bottom + AXIS_H + PAD
@@ -315,13 +347,18 @@ def bar_chart(
     for r, b in enumerate(bars):
         y0 = top + r * (row_h + ROW_GAP) + ROW_GAP / 2
         for (ax, anchor), part in zip(anchors, b.label, strict=True):
-            out += label(ax, y0 + row_h / 2, part, anchor)
+            several = part.split("\n")
+            y = y0 + row_h / 2 - (len(several) - 1) / 2 * LINE_H
+            for i, line in enumerate(several):
+                out += label(ax, y + i * LINE_H, line, anchor)
         for i, v in enumerate(b.values):
             if v is None:
                 continue
-            y = y0 + i * (BAR_H + BAR_GAP)
+            y = y0 + (row_h - bars_h) / 2 + i * (BAR_H + BAR_GAP)
             w = max(v * scale, 1)
-            tip = escape(f"{' '.join(b.label)}, {series[i]}: {b.texts[i]}")
+            tip = escape(
+                f"{' '.join(map(one_line, b.label))}, {series[i]}: {b.texts[i]}"
+            )
             out.append(
                 f'<path class="s{colors[i]}" d="{bar_path(plot_x, y, w, BAR_H)}">'
                 f"<title>{tip}</title></path>"

@@ -5,8 +5,8 @@ from itertools import pairwise
 import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
-from mta_od_data.ridership.charts import Chart, table_charts
-from mta_od_data.ridership.peak_loads import hourly
+from mta_od_data.ridership.charts import Chart, one_line, stacked, table_charts
+from mta_od_data.ridership.peak_loads import hourly, short_hour
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
     Tracks,
@@ -211,3 +211,18 @@ def test_a_charts_labels_and_axis_have_headings() -> None:
     svg = table_charts(table, 2, "", [named])["x"]
     assert ">Where</text>" in svg
     assert ">Line</text>" not in svg
+
+
+def test_a_charts_stations_are_stacked() -> None:
+    both = "Queensboro Plaza / Queens Plaza"
+    assert stacked(both) == "Queensboro Plaza\nQueens Plaza"
+    # A long name is split at a hyphen, and a short one isn't.
+    long = "Sutphin Blvd-Archer Av-JFK"
+    assert stacked(long) == "Sutphin Blvd-\nArcher Av-JFK"
+    assert stacked("Court Sq-23 St") == "Court Sq-23 St"
+    assert [one_line(stacked(x)) for x in (both, long)] == [both, long]
+
+
+def test_a_charts_hours_say_am_or_pm_once() -> None:
+    assert short_hour("8:15 AM to 9:15 AM") == "8:15 to 9:15 AM"
+    assert short_hour("11:30 AM to 12:30 PM") == "11:30 AM to 12:30 PM"
