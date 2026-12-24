@@ -145,8 +145,9 @@
     tracks: [["D01", "D03"]],
     // Bedford Park Blvd to 145 St.
     local: [["D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "D13"]],
-    // Some Ds in rush hours run nonstop from Tremont Av to 145 St.
-    express: [["D03", "D05", "D07", "D11", "D13"], ["D07", "D13"]],
+    // Express Ds run nonstop from Tremont Av to 145 St,
+    // as 161 St-Yankee Stadium has no express platform.
+    express: [["D03", "D05", "D07", "D13"]],
   },
   "6 Av": {
     tracks: [

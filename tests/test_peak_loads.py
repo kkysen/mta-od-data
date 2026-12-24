@@ -77,6 +77,8 @@ def test_express_and_local_trains_are_on_their_own_tracks(tracks: Tracks) -> Non
     assert over(tracks, "2", "127", "128") == [("Broadway-7 Av express", "127", "128")]
     assert over(tracks, "1", "127", "128") == [("Broadway-7 Av local", "127", "128")]
     assert over(tracks, "1", "128", "127") == [("Broadway-7 Av local", "128", "127")]
+    # Past 161 St-Yankee Stadium, which has no express platform.
+    assert over(tracks, "D", "D07", "D13") == [("Concourse express", "D07", "D13")]
 
 
 def test_skipping_a_station_goes_over_both_sides_of_it(tracks: Tracks) -> None:
