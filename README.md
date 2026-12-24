@@ -50,11 +50,11 @@ The last two route, and have a version over September 2025 alone too.
 
 | Report | Question |
 | --- | --- |
-| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the B, D, N, and Q at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
-| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the 2, 3, 4, and 5 at Nostrand/Rogers Junction |
+| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
+| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) at Nostrand/Rogers Junction |
 | [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) ([2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md)) | One-seat rides and transfers under each DeKalb Av scenario |
 | [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md) | One-seat rides and transfers under each Nostrand/Rogers Junction scenario |
-| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an F/M swap |
+| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap |
 | [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md) | What share of riders enter, leave, or stay within the Congestion Relief Zone? |
 | [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md)) | Which transfers out of the system would save the most time if free? |
 | [`wait_times.md`](src/mta_od_data/analyze/wait_times.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md)) | How long do riders wait for trains? |

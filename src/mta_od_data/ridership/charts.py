@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from html import escape
 from math import ceil, floor, log10
 
+from mta_od_data.bullets import Bullet, pieces
+
 # Categorical slots 1 and 2 (blue, orange), validated for both modes
 # (`dataviz` skill's `validate_palette.js`): light, then dark.
 SERIES = [("#2a78d6", "#3987e5"), ("#eb6834", "#d95926")]
@@ -22,6 +24,9 @@ MIN_PLOT_W = 480
 FONT = 12
 # An average glyph's width at `FONT`, for sizing the label column.
 CHAR_W = 6.6
+# A route's bullet, and the space around each.
+BULLET = 15
+BULLET_GAP = 1
 BAR_H = 12
 BAR_GAP = 2
 ROW_GAP = 8
@@ -152,6 +157,44 @@ def text(x: float, y: float, s: str, attrs: str = "") -> str:
     return f'<text x="{x:.1f}" y="{y:.1f}"{attrs}>{escape(s)}</text>'
 
 
+def piece_width(piece: str | Bullet) -> float:
+    if isinstance(piece, Bullet):
+        return BULLET + BULLET_GAP
+    # Wider than `CHAR_W` has it, as a bullet would cover what's too wide,
+    # and with a space on the side by its bullets.
+    return (len(piece) + 1) * (CHAR_W + 0.6)
+
+
+def label_width(part: str) -> float:
+    found = pieces(part)
+    if len(found) == 1 and isinstance(found[0], str):
+        return len(part) * CHAR_W
+    return sum(piece_width(p) for p in found)
+
+
+def label(x: float, y: float, part: str, anchor: str) -> list[str]:
+    """A label's column with its middle at `y`, its routes drawn as bullets."""
+    found = pieces(part)
+    if len(found) == 1 and isinstance(found[0], str):
+        return [text(x, y + 4, part, f' class="label" text-anchor="{anchor}"')]
+    width = sum(piece_width(p) for p in found)
+    # From its right end, which right-aligned columns are lined up by.
+    x += {"start": width, "middle": width / 2, "end": 0}[anchor]
+    right = x
+    out = []
+    for piece in reversed(found):
+        if isinstance(piece, Bullet):
+            left = x - BULLET - BULLET_GAP / 2
+            out.append(piece.shapes(left, y - BULLET / 2, BULLET))
+        else:
+            # A space from the bullet it's before, or at the label's end.
+            end = x if x == right else x - CHAR_W / 2
+            attrs = ' class="label" text-anchor="end"'
+            out.append(text(end, y + 4, piece, attrs))
+        x -= piece_width(piece)
+    return out
+
+
 def bar_chart(
     title: str,
     subtitle: str,
@@ -163,7 +206,7 @@ def bar_chart(
     each labelled with its text."""
     n = len(series)
     # Each label column's width, and where its text is anchored.
-    col_ws = [max(len(b.label[j]) for b in bars) * CHAR_W for j in range(len(align))]
+    col_ws = [max(label_width(b.label[j]) for b in bars) for j in range(len(align))]
     anchors = []
     x = PAD
     for a, w in zip(align, col_ws, strict=True):
@@ -211,14 +254,7 @@ def bar_chart(
     for r, b in enumerate(bars):
         y0 = top + r * (row_h + ROW_GAP) + ROW_GAP / 2
         for (ax, anchor), part in zip(anchors, b.label, strict=True):
-            out.append(
-                text(
-                    ax,
-                    y0 + row_h / 2 + 4,
-                    part,
-                    f' class="label" text-anchor="{anchor}"',
-                )
-            )
+            out += label(ax, y0 + row_h / 2, part, anchor)
         for i, v in enumerate(b.values):
             if v is None:
                 continue

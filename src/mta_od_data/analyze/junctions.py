@@ -29,7 +29,7 @@ from mta_od_data.analyze.junctions_compute import (
     count,
     group_name,
 )
-from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.analyze.path_riders import load_fare_evasion
 from mta_od_data.downloads import od_parquet
 from mta_od_data.invocation import produced_by
@@ -157,5 +157,5 @@ def junctions(
             "",
         ]
         report = "\n".join([*preamble, ""]) + report
-        markdown_out.write_text(collapsible_tables(report, opened=True))
+        markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

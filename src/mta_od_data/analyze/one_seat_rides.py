@@ -20,7 +20,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.downloads import complexes_csv, od_parquet, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -642,7 +642,7 @@ def run_scenario(
             f"{','.join(sorted(corridor_b_assigned_primary))} (each origin's "
             f"one-seat eligibility swaps in these assigned primary routes in "
             f"place of its real current primary routes; any non-primary route "
-            f"it already has (e.g. R, which never crosses the junction) is "
+            f"it already has (e.g. [R], which never crosses the junction) is "
             f"unaffected, and a station touching both corridors keeps access "
             f"to both)."
         )
@@ -1327,5 +1327,5 @@ def one_seat_rides(
             render_notes(close_threshold_m=close_threshold_m),
         ]
         report = "\n---\n\n".join(sections)
-        markdown_out.write_text(collapsible_tables(report, opened=True))
+        markdown_out.write_text(published(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

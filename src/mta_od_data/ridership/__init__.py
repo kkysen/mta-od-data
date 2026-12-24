@@ -42,6 +42,7 @@ from mta_od_data.analyze.markdown import (
     table_rule,
 )
 from mta_od_data.analyze.path_riders import read_manifest
+from mta_od_data.bullets import with_bullets
 from mta_od_data.invocation import produced_by
 from mta_od_data.ridership.cache import cached_compute
 from mta_od_data.ridership.charts import Chart, table_charts
@@ -801,7 +802,7 @@ def write(report: str, markdown_out: Path | None) -> None:
     if markdown_out is None:
         print(report, end="")
     else:
-        markdown_out.write_text(report)
+        markdown_out.write_text(with_bullets(report))
         print(f"Wrote {markdown_out}")
 
 

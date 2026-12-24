@@ -13,9 +13,9 @@ Produced by `mta-od-data analyze junctions --markdown-out src/mta_od_data/analyz
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
-| 36 St, Queens (E,F,M,R) | 360,929 | 403,631 |
-| DeKalb Av (B,D,N,Q) | 270,219 | 302,194 |
-| Nostrand Av (2,3,4,5) | 145,781 | 163,030 |
+| 36 St, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 360,929 | 403,631 |
+| DeKalb Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 270,219 | 302,194 |
+| Nostrand Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 145,781 | 163,030 |
 
 </details>
 
@@ -24,7 +24,7 @@ By month, without evaders:
 <details open>
 <summary>The table</summary>
 
-| Month | Weekdays | 36 St, Queens (E,F,M,R) | DeKalb Av (B,D,N,Q) | Nostrand Av (2,3,4,5) |
+| Month | Weekdays | 36 St, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | DeKalb Av (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Nostrand Av (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | --- | ---: | ---: | ---: | ---: |
 | 2026-01 | 22 | 326,485 | 240,315 | 134,218 |
 | 2026-02 | 20 | 337,184 | 247,794 | 142,611 |
@@ -49,11 +49,11 @@ Anywhere on them, not only through the junction. Riders on more than one of them
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |
-| B, D, N, or Q | 1,034,733 | 1,157,148 |
-| B | 228,731 | 255,788 |
-| D | 285,465 | 319,240 |
-| N | 262,441 | 293,488 |
-| Q | 327,960 | 366,757 |
+| ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 1,034,733 | 1,157,148 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 228,731 | 255,788 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 285,465 | 319,240 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 262,441 | 293,488 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 327,960 | 366,757 |
 
 </details>
 
@@ -62,7 +62,7 @@ By month, without evaders:
 <details open>
 <summary>The table</summary>
 
-| Month | Weekdays | B, D, N, or Q | B | D | N | Q |
+| Month | Weekdays | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | ![B](/src/mta_od_data/bullets/B.svg) | ![D](/src/mta_od_data/bullets/D.svg) | ![N](/src/mta_od_data/bullets/N.svg) | ![Q](/src/mta_od_data/bullets/Q.svg) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-01 | 22 | 937,322 | 203,767 | 253,190 | 242,469 | 304,050 |
 | 2026-02 | 20 | 972,780 | 212,204 | 266,056 | 250,141 | 313,139 |

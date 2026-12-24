@@ -15,7 +15,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.analyze.regions import (
     Region,
     RegionPreset,
@@ -412,5 +412,5 @@ def regional_flow(
             result.render_markdown(day_type=day_type, top_n=top_n, csv_out=csv_out),
         ]
         report = "\n---\n\n".join(sections)
-        markdown_out.write_text(collapsible_tables(report, opened=True))
+        markdown_out.write_text(published(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

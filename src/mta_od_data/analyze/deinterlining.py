@@ -45,7 +45,7 @@ from mta_od_data.analyze.common import (
 )
 from mta_od_data.analyze.markdown import (
     collapsed,
-    collapsible_tables,
+    published,
     table_row,
     table_rule,
 )
@@ -1814,5 +1814,5 @@ def deinterlining(
             top_n=top_n,
             csv_out=csv_out,
         )
-        markdown_out.write_text(collapsible_tables(report, opened=True))
+        markdown_out.write_text(published(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

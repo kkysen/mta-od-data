@@ -1,4 +1,4 @@
-"""Reports' tables and charts are each in a `<details>` of their own."""
+"""Reports' tables and charts are collapsible, and their routes are bullets."""
 
 import re
 
@@ -6,6 +6,8 @@ import pytest
 
 from mta_od_data import ROOT
 from mta_od_data.analyze.markdown import collapsible_tables
+from mta_od_data.bullets import BULLETS, HERE, URL, pieces, with_bullets
+from mta_od_data.bullets.__main__ import svg
 
 TABLE = "| A |\n| --- |\n| 1 |"
 
@@ -38,3 +40,53 @@ def test_every_committed_table_and_chart_is_collapsible() -> None:
         assert collapsible_tables(text, opened=True) == text, path
         outside = re.sub(r"<details.*?</details>", "", text, flags=re.DOTALL)
         assert "\n![" not in outside, path
+
+
+def test_every_committed_route_is_a_bullet() -> None:
+    reports = [ROOT / "README.md", ROOT / "raptor" / "README.md"]
+    reports += (ROOT / "src").rglob("*.md")
+    for path in reports:
+        # A design doc has its routes as the code does.
+        if not path.stem.endswith("_design"):
+            assert with_bullets(path.read_text()) == path.read_text(), path
+
+
+def said(report: str) -> str:
+    """`report` as it's copied, in plain text, each bullet in `<>`."""
+    return re.sub(rf"!\[([^]]*)\]\({URL}/\w+\.svg\)", r"<\1>", with_bullets(report))
+
+
+@pytest.mark.parametrize(
+    ("text", "copied"),
+    [
+        ("served by B,D,N,Q,R: the", "served by <B> <D> <N> <Q> <R>: the"),
+        ("the B, D, N, or Q.", "the <B> <D> <N> <Q>."),
+        ("36 St (N/R) and 5 Av (6X)", "36 St (<N> <R>) and 5 Av (<6X>)"),
+        ("4 Av (Q→B,D)", "4 Av (<Q>→<B> <D>)"),
+        ("14 St (E,J,Z), E", "14 St (<E> <J> <Z>), <E>"),
+        ("F 63 St, like [R], at", "<F> 63 St, like <R>, at"),
+        ("| Route | # |\n| 7 | 7 |", "| Route | # |\n| <7> | 7 |"),
+        ("| Route |\n| FS |", "| Route |\n| <S (Franklin Av)> |"),
+        ("| Day | B |", "| Day | <B> |"),
+        # Not routes: numbers, times, names, code, and links.
+        ("A 7 Av/6 Av trip, 6,307 at 4:07", "A 7 Av/6 Av trip, 6,307 at 4:07"),
+        ("`--routes B,D` [A,C](x.md)", "`--routes B,D` [A,C](x.md)"),
+        ("R143, R160, and R179", "R143, R160, and R179"),
+    ],
+)
+def test_routes_are_bullets(text: str, copied: str) -> None:
+    assert said(text) == copied
+
+
+def test_every_bullet_is_drawn() -> None:
+    assert {p.stem for p in HERE.glob("*.svg")} == set(BULLETS)
+    for route, bullet in BULLETS.items():
+        assert (HERE / f"{route}.svg").read_text() == svg(bullet)
+
+
+def test_a_labels_bullets_have_no_separators() -> None:
+    label = pieces("Times Sq-42 St (1,2), Uptown")
+    assert label == ["Times Sq-42 St", BULLETS["1"], BULLETS["2"], "Uptown"]
+    assert pieces("4 Av: R") == ["4 Av:", BULLETS["R"]]
+    assert pieces("GS") == [BULLETS["GS"]]
+    assert pieces("8:15 AM to 9:15 AM") == ["8:15 AM to 9:15 AM"]

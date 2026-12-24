@@ -7,6 +7,8 @@ is a diff the size of the table for a change the size of a digit.
 See `table_rule` for the rest of that argument.
 """
 
+from mta_od_data.bullets import with_bullets
+
 
 def table_rule(alignments: str) -> str:
     """A markdown table's header rule, `l`/`r` per column.
@@ -30,6 +32,11 @@ def table_row(*cells: str) -> str:
     is trailing whitespace, which markdown linters flag.
     """
     return "|" + "|".join(f" {cell} " if cell else " " for cell in cells) + "|"
+
+
+def published(report: str, *, opened: bool) -> str:
+    """`report` as it's committed: its tables collapsible, and its routes bullets."""
+    return with_bullets(collapsible_tables(report, opened=opened))
 
 
 def collapsible_tables(report: str, *, opened: bool) -> str:

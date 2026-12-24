@@ -152,7 +152,7 @@ From the whole complex (Times Sq-42 St/PABT) down to one platform.
   A route counts at a platform only if a tenth of its daytime trains there stop at it,
   so a route that's local only overnight isn't listed.
   [`direction_labels.json5`](../src/mta_od_data/ridership/direction_labels.json5) fixes MTA's labels
-  where they don't fit a route, like the G at Hoyt-Schermerhorn Sts.
+  where they don't fit a route, like the ![G](/src/mta_od_data/bullets/G.svg) at Hoyt-Schermerhorn Sts.
 
 The columns:
 
@@ -163,7 +163,7 @@ The columns:
 - **Riders Transferring**: riders changing from one ride to the next there,
   each change once at the place it gets off at and once at the place it gets on at,
   or once if those are the same place.
-  So a change from the 7 to the N at Queensboro Plaza counts once at each of its two stations,
+  So a change from the ![7](/src/mta_od_data/bullets/7.svg) to the ![N](/src/mta_od_data/bullets/N.svg) at Queensboro Plaza counts once at each of its two stations,
   and once at its complex.
 - **Staying On**: riders on trains that stop there and who stay on.
 
@@ -211,13 +211,13 @@ plus the 53 St and 63 St tunnels, the Manhattan Bridge, and SAS Phase 1 (57 St-7
 Some trunks are also split into their stretches, each counting only its own hops:
 Hillside Av and Queens Blvd east and west of Forest Hills-71 Av,
 Culver north and south of Church Av,
-and the A's Lefferts, Far Rockaway, and Rockaway Park branches.
+and the ![A](/src/mta_od_data/bullets/A.svg)'s Lefferts, Far Rockaway, and Rockaway Park branches.
 A trunk with express tracks is also two lines, `<trunk> local` and `<trunk> express`,
 for riders on each track over the stretch where it has both:
 a ride skipping a station is on the express tracks,
 and one between express stations with nothing between them is on whichever its route runs on by day,
-the A's express tracks or the C's local ones between Canal St and Chambers St.
-The J and Z's skip-stop is on the local tracks.
+the ![A](/src/mta_od_data/bullets/A.svg)'s express tracks or the ![C](/src/mta_od_data/bullets/C.svg)'s local ones between Canal St and Chambers St.
+The ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)'s skip-stop is on the local tracks.
 
 ### By train: [`by_trip.md`](../src/mta_od_data/ridership/by_trip.md)
 
@@ -226,7 +226,7 @@ A train is the same across dates if it has the same route, direction, first depa
 Only trains fullest on their route's usual line count:
 between stations at least a tenth of the route's trains stop at,
 so not the few rush-hour Rs to 96 St fullest via Second Av,
-though an E to Jamaica-179 St fullest on Queens Blvd counts.
+though an ![E](/src/mta_od_data/bullets/E.svg) to Jamaica-179 St fullest on Queens Blvd counts.
 
 - **Train**: its first departure and its terminals.
 - **Peak Load**: riders on board at its fullest, averaged over the weekdays it runs.
@@ -258,11 +258,11 @@ of one fall day's riders into the core:
 from 8 to 9 AM it has 254,745 on the subway,
 and the report for September 2025 215,750, 85% of them,
 and from 5 to 6 PM out of it, 225,363, and 196,442 from 5:15 PM, 87%.
-By track, each in its own busiest hour, it has 100% of the 4 and 5's from the Upper East Side in the morning,
-99% of the 7's, 96% of the 2 and 3's from the Upper West Side, 92% of the L's,
-85% of those by 53 St, and 80% of the A and C's from Brooklyn.
-The farthest off are the 1's, with 72%, the 4 and 5's from Brooklyn, with 76%,
-and 63 St's, with 113%, the F and Q together.
+By track, each in its own busiest hour, it has 100% of the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)'s from the Upper East Side in the morning,
+99% of the ![7](/src/mta_od_data/bullets/7.svg)'s, 96% of the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)'s from the Upper West Side, 92% of the ![L](/src/mta_od_data/bullets/L.svg)'s,
+85% of those by 53 St, and 80% of the ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg)'s from Brooklyn.
+The farthest off are the ![1](/src/mta_od_data/bullets/1.svg)'s, with 72%, the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)'s from Brooklyn, with 76%,
+and 63 St's, with 113%, the ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) together.
 Some of the shortfall may be from riders entering evenly through their hour,
 which flattens the peak within it.
 
@@ -276,6 +276,6 @@ which flattens the peak within it.
 - Routing starts at the platform:
   there's no time from fare gate to platform, and riders enter evenly through their hour.
 - An express route running local at night is still counted on the express tracks
-  between express stations with no station between, like the A from 42 St to 34 St.
+  between express stations with no station between, like the ![A](/src/mta_od_data/bullets/A.svg) from 42 St to 34 St.
 - Only August to December 2025 is routed,
   since earlier GTFS versions haven't been fetched.
