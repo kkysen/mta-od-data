@@ -6,7 +6,7 @@ import pytest
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership import DEFAULT_LINES
-from mta_od_data.ridership.average_loads import averages, period_rows
+from mta_od_data.ridership.average_loads import averages, hop_rows
 from mta_od_data.ridership.peak_loads_compute import Tracks, load_config
 
 # An L's capacity: 8 cars of 145.
@@ -18,14 +18,18 @@ def test_riders_weigh_the_fullest_trains_more() -> None:
     # From Bedford Av to 1 Av, 4 minutes: one train full, and one empty,
     # then on to 3 Av, 1 minute, both half full.
     rows = [
-        ("L", "N", "L08", "L06", 0, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
-        ("L", "N", "L06", "L05", 0, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
+        ("L", "N", "L08", "L06", 33, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
+        ("L", "N", "L06", "L05", 36, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
         # Fewer riders the other way.
-        ("L", "S", "L06", "L08", 0, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
+        ("L", "S", "L06", "L08", 34, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
+        # Just outside the hour, either side.
+        ("L", "N", "L08", "L06", 32, 1.0, 4.0, 0.9 * L, 0.2 * L * L),
+        ("L", "N", "L08", "L06", 37, 1.0, 4.0, 0.1 * L, 0.1 * L * L),
     ]
     [route], [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
     assert (route.of, line.of) == ("L", "Canarsie")
     for got in (route, line):
+        assert got.quarter == 33
         peak, both = got.peak_direction, got.both
         assert peak.average_train(peak.aw2) == pytest.approx(5 / 10)
         assert peak.average_rider(peak.aw2) == pytest.approx(4.5 / 5)
@@ -37,16 +41,14 @@ def test_a_line_has_its_own_routes_but_not_strays() -> None:
     config = load_config(on=date(2025, 9, 30))
     # On 4 Av's local tracks from 45 St to 53 St.
     rows = [
-        (route, "S", "R39", "R40", 0, minutes, minutes, minutes, minutes)
+        (route, "S", "R39", "R40", 33, minutes, minutes, minutes, minutes)
         for route, minutes in [("W", 4.0), ("N", 16.0), ("R", 80.0)]
     ]
-    routes, [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
+    _, [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
     assert (line.of, line.routes) == ("4 Av local", ("R", "N"))
-    assert [r.routes for r in routes] == [(), (), ()]
 
 
-def test_only_trains_leaving_in_the_peak_periods_count() -> None:
-    config = load_config(on=date(2025, 9, 30))
+def test_trains_count_in_the_quarter_hour_they_leave() -> None:
     seven = 7 * 3600
     stops = ", ".join(
         f"(0, 't{i}', 0, 'L', 'N', {n}, '{stop}', {after!r}, {start + at}, "
@@ -65,10 +67,12 @@ def test_only_trains_leaving_in_the_peak_periods_count() -> None:
         """
     )
     try:
-        # Over 2 days, a train a day from Bedford Av, and 2 from 1 Av.
-        assert period_rows(2, config) == [
-            ("L", "N", "L06", "L05", 0, 2.0, 2.0, 100.0, 5000.0),
-            ("L", "N", "L08", "L06", 0, 1.0, 4.0, 400.0, 40000.0),
+        # Over 2 days, a train a day from Bedford Av before 7 AM and one after,
+        # and both from 1 Av after.
+        assert hop_rows(2) == [
+            ("L", "N", "L06", "L05", 28, 2.0, 2.0, 100.0, 5000.0),
+            ("L", "N", "L08", "L06", 27, 1.0, 4.0, 400.0, 40000.0),
+            ("L", "N", "L08", "L06", 28, 1.0, 4.0, 400.0, 40000.0),
         ]
     finally:
         connection().execute("DROP TABLE trip_stops")

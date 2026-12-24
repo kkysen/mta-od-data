@@ -35,7 +35,7 @@ from mta_od_data.ridership.average_loads import (
     Average,
     Sums,
     averages,
-    period_rows,
+    hop_rows,
 )
 from mta_od_data.ridership.charts import Chart
 from mta_od_data.ridership.charts import cells as chart_cells
@@ -70,9 +70,7 @@ HEADS = [
 # The row of an area's every track together.
 ALL = "**All, in its busiest hour**"
 # And of an average's every route or line together.
-ALL_AVERAGE = "**All**"
-# When its trains leave: `peak_loads.json5`'s `peak_periods`.
-AVERAGE_HOURS = "7:00 to 9:30 AM and 4:00 to 6:30 PM"
+ALL_AVERAGE = "**All, each in its peak hour**"
 RULE = "llrl" + "r" * 8
 
 
@@ -83,12 +81,14 @@ def hourly(trains: float) -> str:
     return f"{trains:.1f}".removesuffix(".0")
 
 
+def hour_from(quarter: int) -> str:
+    return f"{clock_time(quarter * 900)} to {clock_time((quarter + 4) * 900)}"
+
+
 def cells(p: Peak) -> list[str]:
-    start = clock_time(p.quarter * 900)
-    end = clock_time((p.quarter + 4) * 900)
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
-        f"{start} to {end}",
+        hour_from(p.quarter),
         " ".join(f"{hourly(n)} [{r}]" for r, n in p.routes),
         f"{p.trains:.1f}",
         f"{p.riders:,.0f}",
@@ -186,17 +186,18 @@ Each of its routes has how many of its trains there are in that hour beside it,
 an average over the weekdays, so not always whole.
 
 The average loads are over the whole of each route or line,
-of every train leaving a stop from 7:00 to 9:30 AM or 4:00 to 6:30 PM,
-by the minutes to its next:
+of every train leaving a stop in its **peak hour**, by the minutes to its next.
+That's the 60 minutes, starting on any quarter hour,
+that riders spend the most time on its trains in, in one direction:
 
 - The **average train**'s is how full trains are, each counted alike.
 - The **average rider**'s is how full riders' trains are, each rider counted alike,
   so a packed train counts for more than an empty one.
-- They're in the **peak direction**, the one with more riders in each period,
-  and **both ways** together.
+- They're in the **peak direction**, the one with that hour,
+  and **both ways** together in the same hour.
 - A line's express and local tracks are apart, with every route's trains on them,
   and its **other tracks** are where it doesn't have both.
-  Its routes are those with at least 5%% of its trains' minutes,
+  Its routes are those with at least 5%% of its trains' minutes in the hour,
   the most first.
 - Riders here are an average weekday's of each month and day of the week,
   so days busier than others, and trains late or bunched, aren't in either average.
@@ -248,35 +249,36 @@ def shares(sums: Sums) -> list[tuple[float, float]]:
 
 
 def average_table(head: str, rows: Sequence[Average]) -> list[str]:
-    """Those whose average rider's train is fullest first, then all together,
-    with their routes if they're lines."""
-    lined = any(r.routes for r in rows)
+    """Those whose average rider's train is fullest first, then all together."""
     peak, both = Sums(), Sums()
     for r in rows:
         peak.update(r.peak_direction)
         both.update(r.both)
+
+    def percents(peak: Sums, both: Sums) -> list[str]:
+        return [f"{x:.0%}" for pair in [*shares(peak), shares(both)[0]] for x in pair]
+
     ranked = sorted(rows, key=lambda r: (-shares(r.peak_direction)[0][0], r.of))
     return [
-        table_row(head, *(["Routes"] if lined else []), *AVERAGE_HEADS),
-        table_rule("l" * (1 + lined) + "r" * len(AVERAGE_HEADS)),
+        table_row(head, "Peak Hour", "Routes", *AVERAGE_HEADS),
+        table_rule("lrl" + "r" * len(AVERAGE_HEADS)),
         *(
             table_row(
                 r.of,
-                *([",".join(r.routes)] if lined else []),
-                *(
-                    f"{x:.0%}"
-                    for pair in [*shares(r.peak_direction), shares(r.both)[0]]
-                    for x in pair
-                ),
+                hour_from(r.quarter),
+                ",".join(r.routes),
+                *percents(r.peak_direction, r.both),
             )
-            for r in [*ranked, Average(ALL_AVERAGE, peak, both)]
+            for r in ranked
         ),
+        table_row(ALL_AVERAGE, "", "", *percents(peak, both)),
     ]
 
 
-def line_label(row: Mapping[str, str]) -> list[str]:
-    """A line of an `average_table`, and its routes."""
-    return [row["Line"], row["Routes"]]
+def average_label(row: Mapping[str, str]) -> list[str]:
+    """An `average_table` row's route, or line and its routes, and its peak hour."""
+    of = [row["Line"], row["Routes"]] if "Line" in row else [row["Route"]]
+    return [*of, row["Peak Hour"]]
 
 
 def average_charts(
@@ -286,9 +288,8 @@ def average_charts(
     rows = [row for row in table if not row.startswith(f"| {ALL_AVERAGE} |")]
     total = dict(zip(chart_cells(table[0]), chart_cells(table[-1]), strict=True))
     slug = slugged(section)
-    lined = "Routes" in total
     ways = [
-        ("Chart in the Peak Direction", "the Peak Direction", "", ""),
+        ("Chart in the Peak Direction", "Peak Direction", "", ""),
         ("Chart in Both Directions", "Both Directions", "Both Ways: ", "-both"),
     ]
     charts = []
@@ -298,12 +299,12 @@ def average_charts(
         charts.append(
             Chart(
                 f"{slug}{suffix}",
-                f"{section} in {which}, {AVERAGE_HOURS}",
+                f"{section} in Its Peak Hour, {which}",
                 columns,
                 ["Average rider's train, % of AW2", "Average train, % of AW2"],
                 f"all, {rider} and {train}",
-                label=line_label if lined else None,
-                align="rl" if lined else "r",
+                label=average_label,
+                align="rlr" if "Line" in total else "rr",
             )
         )
     saved = save_charts(markdown_out, rows, 1, subtitle, charts)
@@ -428,7 +429,7 @@ def peak_loads(
     config = load_config(on=end)
     tracks = Tracks(lines, config)
     got = loads(train_rows(days), tracks, config, days)
-    by_route, by_line = averages(period_rows(days, config), tracks, config)
+    by_route, by_line = averages(hop_rows(days), tracks, config)
     layout = Layout(load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES))
     averaged = {
         "Average Load by Route": average_table("Route", by_route),
@@ -480,11 +481,6 @@ def peak_loads(
                     title,
                     "\n".join(
                         [
-                            *(
-                                [f"Weekdays, {AVERAGE_HOURS} together.", ""]
-                                if title in averaged
-                                else []
-                            ),
                             *table,
                             *(
                                 x

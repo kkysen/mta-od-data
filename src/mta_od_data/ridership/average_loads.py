@@ -1,4 +1,4 @@
-"""How full trains are over whole routes and lines in the peak periods,
+"""How full trains are over whole routes and lines in each one's peak hour,
 as the average train and the average rider have it.
 
 Each train between each two stops it makes in a row is as full
@@ -15,10 +15,16 @@ from dataclasses import dataclass, field
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership.compute import base_route
-from mta_od_data.ridership.peak_loads_compute import Capacity, Config, Hop, Tracks
+from mta_od_data.ridership.peak_loads_compute import (
+    QUARTERS,
+    Capacity,
+    Config,
+    Hop,
+    Tracks,
+)
 
-type PeriodRow = tuple[str, str, str, str, int, float, float, float, float]
-"""A route, direction, stop, next stop, and peak period's index,
+type HopRow = tuple[str, str, str, str, int, float, float, float, float]
+"""A route, direction, stop, next stop, and quarter hour,
 then an average weekday's trains, their minutes, their riders' minutes,
 and the sum over trains of their minutes by their riders squared."""
 
@@ -79,24 +85,37 @@ class Sums:
 
 @dataclass(frozen=True, slots=True)
 class Average:
-    """A route's or line's trains in the peak periods."""
+    """A route's or line's trains in its peak hour:
+    the one its riders spend the most time on them in, in one direction."""
 
     of: str
-    # In each period, only the direction with more riders,
+    # The quarter hour it starts, from midnight.
+    quarter: int
+    # In that direction,
     peak_direction: Sums
-    # and in both.
+    # and in both, in the same hour.
     both: Sums
-    # A line's routes, those with the most of its trains' minutes first.
-    routes: tuple[str, ...] = ()
+    # Its routes, those with the most of its trains' minutes first.
+    routes: tuple[str, ...]
 
 
-def period_rows(days: int, config: Config) -> list[PeriodRow]:
-    """An average weekday's trains between each two stops in each peak period,
+@dataclass(frozen=True, slots=True)
+class Run:
+    """A route's trains between two stops in a quarter hour,
+    or a line's share of them."""
+
+    route: str
+    direction: str
+    hop: Hop
+    quarter: int
+    minutes: float
+    rider_minutes: float
+    squares: float
+
+
+def hop_rows(days: int) -> list[HopRow]:
+    """An average weekday's trains between each two stops in each quarter hour,
     from `trip_stops`, by when they leave."""
-    periods = ", ".join(
-        f"({i}, {start * 3600}, {end * 3600})"
-        for i, (start, end) in enumerate(config.peak_periods)
-    )
     return (
         connection()
         .execute(
@@ -112,13 +131,12 @@ def period_rows(days: int, config: Config) -> list[PeriodRow]:
                 FROM trip_stops
                 WHERE route_id != 'SI'
             )
-            SELECT route, dir, a, b, period, sum(days)::DOUBLE / {days},
+            SELECT route, dir, a, b, departure // 900 AS quarter,
+                sum(days)::DOUBLE / {days},
                 sum(days * minutes)::DOUBLE / {days},
                 sum(days * minutes * riders)::DOUBLE / {days},
                 sum(days * minutes * riders * riders)::DOUBLE / {days}
             FROM hops
-            JOIN (VALUES {periods}) p(period, since, until)
-                ON departure >= since AND departure < until
             WHERE b IS NOT NULL
             GROUP BY ALL
             ORDER BY ALL
@@ -128,74 +146,70 @@ def period_rows(days: int, config: Config) -> list[PeriodRow]:
     )
 
 
-def train_capacity(
-    config: Config, trains: Mapping[str, float], route: str, period: int
-) -> Capacity:
-    """What one of `route`'s trains holds, with `trains` of each route
-    over the period, for how often its schedule's come."""
-    start, end = config.peak_periods[period]
-    hourly = {r: n / (end - start) for r, n in trains.items()}
-    together = sum(
-        n for r, n in hourly.items() if config.schedule(r) == config.schedule(route)
-    )
-    return config.train(route, 60 / together)
-
-
 def averages(
-    rows: Sequence[PeriodRow], tracks: Tracks, config: Config
+    rows: Sequence[HopRow], tracks: Tracks, config: Config
 ) -> tuple[list[Average], list[Average]]:
     """Each route's and each line's, a line's express and local tracks apart
     from each other, and from its other tracks, where it has only the one kind."""
     trains: defaultdict[tuple[str, Hop, int], dict[str, float]] = defaultdict(dict)
-    for route, direction, a, b, period, n, *_ in rows:
-        trains[direction, (a, b), period][route] = n
-    routes: defaultdict[str, defaultdict[tuple[int, str], Sums]]
-    routes = defaultdict(lambda: defaultdict(Sums))
-    lines: defaultdict[str, defaultdict[tuple[int, str], Sums]]
-    lines = defaultdict(lambda: defaultdict(Sums))
-    on: defaultdict[str, defaultdict[str, float]]
-    on = defaultdict(lambda: defaultdict(float))
-    for route, direction, a, b, period, _, *sums in rows:
-        minutes, rider_minutes, squares = sums
-        holds = train_capacity(config, trains[direction, (a, b), period], route, period)
-        routes[base_route(route)][period, direction].add(
-            minutes, rider_minutes, squares, holds
+    # By direction.
+    routes: defaultdict[str, defaultdict[str, list[Run]]]
+    routes = defaultdict(lambda: defaultdict(list))
+    lines: defaultdict[str, defaultdict[str, list[Run]]]
+    lines = defaultdict(lambda: defaultdict(list))
+    for route, direction, a, b, quarter, n, *sums in rows:
+        trains[direction, (a, b), quarter][route] = n
+        routes[base_route(route)][direction].append(
+            Run(route, direction, (a, b), quarter, *sums)
         )
         over = tracks.segments(route, (a, b))
         for s in over:
             # By its line's own direction, as routes' can differ on it.
-            way = "forward" if s.forward else "back"
-            share = 1 / len(over)
-            on[s.track.line][route] += minutes * share
-            lines[s.track.line][period, way].add(
-                minutes * share, rider_minutes * share, squares * share, holds
+            lines[s.track.line]["forward" if s.forward else "back"].append(
+                Run(route, direction, (a, b), quarter, *(x / len(over) for x in sums))
             )
 
-    def average(
-        of: str, ways: Mapping[tuple[int, str], Sums], on: tuple[str, ...] = ()
-    ) -> Average:
-        peak, both = Sums(), Sums()
-        for period in range(len(config.peak_periods)):
-            sums = [s for (p, _), s in sorted(ways.items()) if p == period]
-            if sums:
-                peak.update(max(sums, key=lambda s: s.rider_minutes))
-            for s in sums:
-                both.update(s)
-        return Average(of, peak, both, on)
+    def holds(run: Run, start: int) -> Capacity:
+        """What one of its trains holds in the hour from `start`,
+        for how often its schedule's come."""
+        if not config.at_peak(start):
+            return config.train(run.route, None)
+        schedule = config.schedule(run.route)
+        together = sum(
+            n
+            for q in range(start, start + QUARTERS)
+            for r, n in trains.get((run.direction, run.hop, q), {}).items()
+            if config.schedule(r) == schedule
+        )
+        return config.train(run.route, 60 / together)
 
-    def own(line: str) -> tuple[str, ...]:
-        least = OWN * sum(on[line].values())
-        most = sorted(on[line].items(), key=lambda x: (-x[1], x[0]))
-        return tuple(route for route, minutes in most if minutes >= least)
+    def average(of: str, ways: Mapping[str, Sequence[Run]]) -> Average:
+        riders: defaultdict[tuple[int, str], float] = defaultdict(float)
+        for way, runs in ways.items():
+            for run in runs:
+                # In every hour it's in.
+                for k in range(QUARTERS):
+                    riders[run.quarter - k, way] += run.rider_minutes
+        start, peak_way = max(sorted(riders), key=lambda x: riders[x])
+        peak, both = Sums(), Sums()
+        on: defaultdict[str, float] = defaultdict(float)
+        for way, runs in ways.items():
+            for run in runs:
+                if not start <= run.quarter < start + QUARTERS:
+                    continue
+                on[run.route] += run.minutes
+                for to in (both, peak) if way == peak_way else (both,):
+                    to.add(
+                        run.minutes, run.rider_minutes, run.squares, holds(run, start)
+                    )
+        most = sorted(on.items(), key=lambda x: (-x[1], x[0]))
+        own = tuple(r for r, minutes in most if minutes >= OWN * sum(on.values()))
+        return Average(of, start, peak, both, own)
 
     return (
         [average(of, ways) for of, ways in routes.items()],
         [
-            average(
-                f"{of}, other tracks" if f"{of} express" in lines else of,
-                ways,
-                own(of),
-            )
+            average(f"{of}, other tracks" if f"{of} express" in lines else of, ways)
             for of, ways in lines.items()
         ],
     )

@@ -148,8 +148,7 @@ class Config:
 
     def capacity(self, trains: Mapping[str, float], quarter: int) -> Capacity:
         """What `trains`, each route's in the hour from `quarter`, hold together."""
-        middle = quarter / QUARTERS + 0.5
-        at_peak = any(start <= middle <= end for start, end in self.peak_periods)
+        at_peak = self.at_peak(quarter)
         by_schedule: defaultdict[str, float] = defaultdict(float)
         for route, n in trains.items():
             by_schedule[self.schedule(route)] += n
@@ -158,6 +157,11 @@ class Config:
             headway = 60 / by_schedule[self.schedule(route)] if at_peak and n else None
             out += self.train(route, headway) * n
         return out
+
+    def at_peak(self, quarter: int) -> bool:
+        """Whether the hour from `quarter` is mostly in a peak period."""
+        middle = quarter / QUARTERS + 0.5
+        return any(start <= middle <= end for start, end in self.peak_periods)
 
     def train(self, route: str, headway: float | None) -> Capacity:
         """What one of `route`'s trains holds, on average,
