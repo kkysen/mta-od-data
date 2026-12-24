@@ -8,7 +8,7 @@ so it reads the same embedded in a Markdown report on GitHub or opened alone.
 """
 
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from html import escape
 from math import ceil, floor, log10
 
@@ -85,8 +85,8 @@ class Chart:
     # and each column's alignment: `l`eft, `m`iddle, or `r`ight.
     label: Callable[[Mapping[str, str]], Sequence[str]] | None = None
     align: str = "r"
-    # The column with the first series' share of something, shown after its value.
-    share: str | None = None
+    # By a series' column, the one with a share shown after its value.
+    shares: Mapping[str, str] = field(default_factory=dict)
     # Each series' color in `SERIES`, for one to be the same across charts.
     colors: Sequence[int] = (0, 1)
 
@@ -115,17 +115,14 @@ def table_charts(
     out: dict[str, str] = {}
     for c in charts:
         idx = [head.index(col) for col in c.columns]
-        share = head.index(c.share) if c.share else None
+        shares = {head.index(k): head.index(v) for k, v in c.shares.items()}
         bars: list[Bar] = [
             Bar(
                 c.label(dict(zip(head, r, strict=True)))
                 if c.label
                 else [": ".join(r[:keys])],
                 [number(r[i]) for i in idx],
-                [
-                    f"{r[i]} ({r[share]})" if share is not None and n == 0 else r[i]
-                    for n, i in enumerate(idx)
-                ],
+                [f"{r[i]} ({r[shares[i]]})" if i in shares else r[i] for i in idx],
             )
             for r in rows
             if r[idx[0]]

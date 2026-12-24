@@ -156,12 +156,14 @@ def test_a_hop_on_no_line_is_counted_as_off_them(
     assert [x.peak.riders for x in out.tracks] == [10]
 
 
-def test_a_charts_first_bar_has_its_share_beside_it() -> None:
+def test_a_charts_bars_have_their_shares_beside_them() -> None:
     table = ["| Route | Riders | % | Room |", "| --- | --- | --- | --- |"]
-    chart = Chart("x", "X", ["Riders", "Room"], ["Riders", "Room"], share="%")
+    chart = Chart(
+        "x", "X", ["Riders", "Room"], ["Riders", "Room"], shares={"Room": "%"}
+    )
     svg = table_charts([*table, "| L | 1,500 | 75% | 2,000 |"], 1, "", [chart])["x"]
-    assert ">1,500 (75%)</text>" in svg
-    assert ">2,000</text>" in svg
+    assert ">1,500</text>" in svg
+    assert ">2,000 (75%)</text>" in svg
 
 
 def test_a_routes_trains_an_hour_are_whole_unless_they_arent() -> None:

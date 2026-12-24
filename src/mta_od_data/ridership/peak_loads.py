@@ -210,17 +210,19 @@ def section_charts(
         total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
         note += (
             f"; all, {total['Peak Hour']}: {total['Riders per Hour']} "
-            f"({total['% of Guideline']} of {total['Guideline']})"
+            f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
         )
     chart = Chart(
         slug,
         title,
-        ["Riders per Hour", "Guideline"],
-        ["Riders per hour (% of guideline)", "Guideline capacity"],
+        ["Riders per Hour", "AW2", "Guideline"],
+        ["Riders per hour", "AW2 capacity (% full)", "Guideline capacity (% full)"],
         note,
         label=peak_label,
         align="rmlr",
-        share="% of Guideline",
+        shares={"AW2": "% of AW2", "Guideline": "% of Guideline"},
+        # Each capacity's is as in the other chart.
+        colors=(0, 2, 1),
     )
     full = Chart(
         f"{slug}-full",
@@ -230,7 +232,6 @@ def section_charts(
         note,
         label=peak_label,
         align="rmlr",
-        # The guideline's is as in the other chart.
         colors=(2, 1, 3),
     )
     return save_charts(markdown_out, rows, 1, subtitle, [chart, full])

@@ -19,7 +19,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Out of Midtown (34 St to 60 St), by track, by % of capacity</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22; trains per hour beside each route; all, 5:15 PM to 6:15 PM: 201,140 (43% of 466,921)</text>
+<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22; trains per hour beside each route; all, 5:15 PM to 6:15 PM: 201,140 (43% of AW2, 43% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">% of AW2</text>
 <rect class="s1" x="106.8" y="64" width="12" height="12" rx="2"/>
