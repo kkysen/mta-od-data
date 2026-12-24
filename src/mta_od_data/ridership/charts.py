@@ -27,6 +27,8 @@ CHAR_W = 6.6
 # A route's bullet, and the space around each.
 BULLET = 15
 BULLET_GAP = 1
+# More before a train count between bullets, to go with the one after it.
+COUNT_GAP = 7
 BAR_H = 12
 BAR_GAP = 2
 ROW_GAP = 8
@@ -157,6 +159,17 @@ def text(x: float, y: float, s: str, attrs: str = "") -> str:
     return f'<text x="{x:.1f}" y="{y:.1f}"{attrs}>{escape(s)}</text>'
 
 
+def piece_widths(found: Sequence[str | Bullet]) -> list[float]:
+    return [
+        piece_width(p) + (COUNT_GAP if i and isinstance(p, str) and is_count(p) else 0)
+        for i, p in enumerate(found)
+    ]
+
+
+def is_count(piece: str) -> bool:
+    return piece.lstrip("<").replace(".", "").isdigit()
+
+
 def piece_width(piece: str | Bullet) -> float:
     if isinstance(piece, Bullet):
         return BULLET + BULLET_GAP
@@ -169,7 +182,7 @@ def label_width(part: str) -> float:
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
         return len(part) * CHAR_W
-    return sum(piece_width(p) for p in found)
+    return sum(piece_widths(found))
 
 
 def label(x: float, y: float, part: str, anchor: str) -> list[str]:
@@ -177,12 +190,13 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
         return [text(x, y + 4, part, f' class="label" text-anchor="{anchor}"')]
-    width = sum(piece_width(p) for p in found)
+    widths = piece_widths(found)
+    width = sum(widths)
     # From its right end, which right-aligned columns are lined up by.
     x += {"start": width, "middle": width / 2, "end": 0}[anchor]
     right = x
     out = []
-    for piece in reversed(found):
+    for piece, w in zip(reversed(found), reversed(widths), strict=True):
         if isinstance(piece, Bullet):
             left = x - BULLET - BULLET_GAP / 2
             out.append(piece.shapes(left, y - BULLET / 2, BULLET))
@@ -191,7 +205,7 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
             end = x if x == right else x - CHAR_W / 2
             attrs = ' class="label" text-anchor="end"'
             out.append(text(end, y + 4, piece, attrs))
-        x -= piece_width(piece)
+        x -= w
     return out
 
 

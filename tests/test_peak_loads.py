@@ -5,6 +5,7 @@ import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
 from mta_od_data.ridership.charts import Chart, table_charts
+from mta_od_data.ridership.peak_loads import hourly
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
     Tracks,
@@ -134,6 +135,7 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     north = next(x for x in got.routes if x.a == ("L08",))
     assert (north.b, north.peak.quarter) == (("L06",), 31)
     assert (north.peak.riders, north.peak.trains) == (4000, 20)
+    assert north.peak.routes == (("L", 20),)
     assert north.peak.capacity.aw2 == 20 * 8 * 145
     # The same trains' track, and into Manhattan, but not Midtown.
     assert north.peak in [x.peak for x in got.tracks]
@@ -160,3 +162,7 @@ def test_a_charts_first_bar_has_its_share_beside_it() -> None:
     svg = table_charts([*table, "| L | 1,500 | 75% | 2,000 |"], 1, "", [chart])["x"]
     assert ">1,500 (75%)</text>" in svg
     assert ">2,000</text>" in svg
+
+
+def test_a_routes_trains_an_hour_are_whole_unless_they_arent() -> None:
+    assert [hourly(n) for n in (20.0, 9.3, 14.96, 0.02)] == ["20", "9.3", "15", "<0.1"]

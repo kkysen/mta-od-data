@@ -373,8 +373,8 @@ class Peak:
     riders: float
     trains: float
     capacity: Capacity
-    # Its trains' routes, those with the most first.
-    routes: tuple[str, ...]
+    # Its trains by route, those with the most first.
+    routes: tuple[tuple[str, float], ...]
 
 
 def peak(flow: Flow, config: Config) -> Peak:
@@ -395,7 +395,9 @@ def peak(flow: Flow, config: Config) -> Peak:
         sum(trains.values()),
         config.capacity(trains, start),
         tuple(
-            r for r, n in sorted(trains.items(), key=lambda x: (-x[1], x[0])) if n > 0
+            (r, n)
+            for r, n in sorted(trains.items(), key=lambda x: (-x[1], x[0]))
+            if n > 0
         ),
     )
 

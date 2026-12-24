@@ -63,13 +63,20 @@ ALL = "**All, in its busiest hour**"
 RULE = "llrl" + "r" * 8
 
 
+def hourly(trains: float) -> str:
+    """A route's trains an hour, `15` or `9.3`, as they're a weekday's average."""
+    if trains < 0.05:
+        return "<0.1"
+    return f"{trains:.1f}".removesuffix(".0")
+
+
 def cells(p: Peak) -> list[str]:
     start = clock_time(p.quarter * 900)
     end = clock_time((p.quarter + 4) * 900)
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
         f"{start} to {end}",
-        ", ".join(p.routes),
+        " ".join(f"{hourly(n)} [{r}]" for r, n in p.routes),
         f"{p.trains:.1f}",
         f"{p.riders:,.0f}",
         *(x for c in capacities for x in (f"{p.riders / c:.0%}", f"{c:,.0f}")),
@@ -77,8 +84,9 @@ def cells(p: Peak) -> list[str]:
 
 
 def peak_label(row: Mapping[str, str]) -> list[str]:
-    """Where and when a `Layout.table` row's load peaks, its routes between
-    the two stations, as `by_trip.md`'s charts have each route's train."""
+    """Where and when a `Layout.table` row's load peaks, its routes
+    and their trains an hour between the two stations,
+    as `by_trip.md`'s charts have each route's train."""
     return [row["From"], row["Routes"], row["To"], row["Peak Hour"]]
 
 
@@ -155,6 +163,8 @@ and the capacities are what those trains hold.
 A route's or track's row in each direction is its peak load point:
 where it has the most riders in an hour.
 A track's trains are every route's that go over it.
+Each of its routes has how many of its trains there are in that hour beside it,
+an average over the weekdays, so not always whole.
 
 - **Guideline** is NYCT's loading guideline,
   as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
@@ -194,11 +204,11 @@ def section_chart(
     }.get(section, (slugged(section), f"{section}, by track"))
     # An area's total is many times any of its tracks, so it's not a bar with them.
     rows = [row for row in table if not row.startswith(f"| {ALL} |")]
-    note = ""
+    note = "trains per hour beside each route"
     for row in table[len(rows) :]:
         total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
-        note = (
-            f"all, {total['Peak Hour']}: {total['Riders per Hour']} "
+        note += (
+            f"; all, {total['Peak Hour']}: {total['Riders per Hour']} "
             f"({total['% of Guideline']} of {total['Guideline']})"
         )
     chart = Chart(

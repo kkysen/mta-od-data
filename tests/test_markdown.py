@@ -68,6 +68,7 @@ def said(report: str) -> str:
         ("| Route | # |\n| 7 | 7 |", "| Route | # |\n| <7> | 7 |"),
         ("| Route |\n| FS |", "| Route |\n| <S (Franklin Av)> |"),
         ("| Day | B |", "| Day | <B> |"),
+        ("| 15 [E] 9.3 [6X] |", "| 15 <E> 9.3 <6X> |"),
         # Not routes: numbers, times, names, code, and links.
         ("A 7 Av/6 Av trip, 6,307 at 4:07", "A 7 Av/6 Av trip, 6,307 at 4:07"),
         ("`--routes B,D` [A,C](x.md)", "`--routes B,D` [A,C](x.md)"),
@@ -88,5 +89,6 @@ def test_a_labels_bullets_have_no_separators() -> None:
     label = pieces("Times Sq-42 St (1,2), Uptown")
     assert label == ["Times Sq-42 St", BULLETS["1"], BULLETS["2"], "Uptown"]
     assert pieces("4 Av: R") == ["4 Av:", BULLETS["R"]]
+    assert pieces("15 [E] 9.3 [F]") == ["15", BULLETS["E"], "9.3", BULLETS["F"]]
     assert pieces("GS") == [BULLETS["GS"]]
     assert pieces("8:15 AM to 9:15 AM") == ["8:15 AM to 9:15 AM"]
