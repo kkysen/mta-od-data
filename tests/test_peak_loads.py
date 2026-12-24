@@ -5,7 +5,16 @@ from itertools import pairwise
 import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
-from mta_od_data.ridership.charts import Chart, one_line, stacked, table_charts
+from mta_od_data.ridership.charts import (
+    COLUMN_GAP,
+    PAD,
+    Chart,
+    label_columns,
+    label_width,
+    one_line,
+    stacked,
+    table_charts,
+)
 from mta_od_data.ridership.peak_loads import hourly, matched, short_hour, short_line
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
@@ -216,10 +225,13 @@ def test_a_charts_labels_and_axis_have_headings() -> None:
 
 def test_a_charts_stations_are_stacked() -> None:
     both = "Queensboro Plaza / Queens Plaza"
-    assert stacked(both) == "Queensboro Plaza\nQueens Plaza"
-    # A long name is split at a hyphen, and a short one isn't.
+    assert stacked(both) == "Queensboro \nPlaza\nQueens Plaza"
+    # A long name is split in two, and a short one isn't.
     long = "Sutphin Blvd-Archer Av-JFK"
     assert stacked(long) == "Sutphin Blvd-\nArcher Av-JFK"
+    # At a hyphen or slash before a space, even if that's less even.
+    assert stacked("Lexington Av/53 St") == "Lexington Av/\n53 St"
+    assert stacked("138 St-Grand Concourse") == "138 St-\nGrand Concourse"
     assert stacked("Court Sq-23 St") == "Court Sq-23 St"
     assert [one_line(stacked(x)) for x in (both, long)] == [both, long]
 
@@ -227,7 +239,7 @@ def test_a_charts_stations_are_stacked() -> None:
 def test_a_charts_hours_say_am_or_pm_once() -> None:
     assert short_hour("8:15 AM to 9:15 AM") == "8:15 to 9:15 AM"
     past_noon = "11:30 AM to 12:30 PM"
-    assert short_hour(past_noon) == "11:30 AM to\n12:30 PM"
+    assert short_hour(past_noon) == "11:30 AM to \n12:30 PM"
     assert one_line(short_hour(past_noon)) == past_noon
 
 
@@ -271,6 +283,16 @@ def test_a_tracks_routes_have_the_stations_they_stop_at(
 
 
 def test_a_charts_lines_have_express_or_local_below() -> None:
-    assert short_line("8 Av express") == "8 Av\nexpress"
+    assert short_line("8 Av express") == "8 Av \nexpress"
     assert one_line(short_line("8 Av express")) == "8 Av express"
     assert short_line("Flushing: 61 St-Woodside to 34 St-Hudson Yards") == "Flushing"
+
+
+def test_a_charts_columns_share_their_space() -> None:
+    long, short = "White Plains Rd", "8 Av"
+    rows = [[long, short], [short, long]]
+    ((left, _), (right, _)), end = label_columns(["", ""], rows, "lr")
+    # Each row has a long one and a short one, so there's no need for two long ones.
+    assert left == PAD
+    assert right - left == label_width(long) + COLUMN_GAP + label_width(short)
+    assert end == right + COLUMN_GAP

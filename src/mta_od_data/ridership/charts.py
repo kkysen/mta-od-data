@@ -33,8 +33,8 @@ FONT = 12
 TITLE_FONT = 15
 # Between a label's lines.
 LINE_H = 16
-# The longest station's name on one line, in `stacked`.
-LINE_CHARS = 16
+# The widest station's name on one line, in `stacked`.
+LINE_W = 110
 # Characters' widths, by the font's size, each rounded up: DejaVu Sans's,
 # as it's the widest of those the charts may be shown in.
 WIDTHS = {
@@ -135,22 +135,32 @@ class Chart:
 
 def stacked(stations: str) -> str:
     """Stations, as `Queensboro Plaza / Queens Plaza`, a line each,
-    and a long one's name on two, split at the hyphen nearest its middle."""
+    and a long one's name on two, where its longer one is shortest.
+    That's after a hyphen or slash, as `Lexington Av/` and `53 St`, if both then fit,
+    or else a space too, by which `one_line` tells them from two stations."""
 
     def lines(name: str) -> list[str]:
-        cuts = [i + 1 for i, c in enumerate(name) if c == "-"]
-        if len(name) <= LINE_CHARS or not cuts:
+        if text_width(name) <= LINE_W:
             return [name]
-        cut = min(cuts, key=lambda i: max(i, len(name) - i))
-        return [name[:cut], name[cut:]]
+
+        def split(at: str) -> list[tuple[str, str]]:
+            return [
+                (name[: i + 1], name[i + 1 :]) for i, c in enumerate(name) if c in at
+            ]
+
+        def width(halves: tuple[str, str]) -> float:
+            return max(text_width(half.rstrip()) for half in halves)
+
+        fit = [halves for halves in split("-/") if width(halves) <= LINE_W]
+        return list(min(fit or split("-/ "), key=width, default=(name,)))
 
     return "\n".join(x for name in stations.split(" / ") for x in lines(name))
 
 
 def one_line(part: str) -> str:
     """A label's column as it was before it was split into lines."""
-    part = re.sub(r"(?<= to)\n|\n(?=(?:express|local)$)", " ", part)
-    return " / ".join(filter(None, part.replace("-\n", "-").split("\n")))
+    whole = re.sub(r"(?<=[-/ ])\n", "", part)
+    return " / ".join(filter(None, whole.split("\n")))
 
 
 def cells(row: str) -> list[str]:
@@ -269,7 +279,7 @@ def piece_width(piece: str | Bullet) -> float:
 
 
 def label_width(part: str) -> float:
-    return max(map(line_width, part.split("\n")))
+    return max(line_width(line.rstrip()) for line in part.split("\n"))
 
 
 def line_width(part: str) -> float:
@@ -304,6 +314,38 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
     return out
 
 
+def label_columns(
+    heads: Sequence[str], labels: Sequence[Sequence[str]], align: str
+) -> tuple[list[tuple[float, str]], float]:
+    """Where each of the labels' columns is anchored, and how, and where the next is.
+
+    A left-aligned one and a right-aligned one after it share their space,
+    as wide as the row that fills it most, not as each's widest."""
+    # Each row's widths, the headings' first, which are bold.
+    rows = [
+        [text_width(h) * BOLD for h in heads],
+        *([label_width(part) for part in row] for row in labels),
+    ]
+    anchors: list[tuple[float, str]] = []
+    x: float = PAD
+    j = 0
+    while j < len(align):
+        if align[j : j + 2] == "lr":
+            w = max(r[j] + COLUMN_GAP + r[j + 1] for r in rows)
+            anchors += [(x, "start"), (x + w, "end")]
+            j += 2
+        else:
+            w = max(r[j] for r in rows)
+            anchors.append(
+                {"l": (x, "start"), "m": (x + w / 2, "middle")}.get(
+                    align[j], (x + w, "end")
+                )
+            )
+            j += 1
+        x += w + COLUMN_GAP
+    return anchors, x
+
+
 def bar_chart(
     title: str,
     subtitle: str,
@@ -318,18 +360,8 @@ def bar_chart(
     each labelled with its text, under its labels' `heads`,
     with the `axis` and its ticks above and below, as many are taller than a screen."""
     n = len(series)
-    # Each label column's width, and where its text is anchored.
-    col_ws = [
-        max(text_width(h) * BOLD, *(label_width(b.label[j]) for b in bars))
-        for j, h in enumerate(heads)
-    ]
-    anchors = []
-    x = PAD
-    for a, w in zip(align, col_ws, strict=True):
-        anchors.append(
-            {"l": (x, "start"), "m": (x + w / 2, "middle")}.get(a, (x + w, "end"))
-        )
-        x += w + COLUMN_GAP
+    # Where each label column's text is anchored, and the columns' end.
+    anchors, x = label_columns(heads, [b.label for b in bars], align)
     plot_x = x + PLOT_GAP
     vmax = max((v for b in bars for v in b.values if v is not None), default=0)
     ticks = nice_ticks(vmax)
@@ -397,7 +429,7 @@ def bar_chart(
             several = part.split("\n")
             y = y0 + row_h / 2 - (len(several) - 1) / 2 * LINE_H
             for i, line in enumerate(several):
-                out += label(ax, y + i * LINE_H, line, anchor)
+                out += label(ax, y + i * LINE_H, line.rstrip(), anchor)
         for i, v in enumerate(b.values):
             if v is None:
                 continue
