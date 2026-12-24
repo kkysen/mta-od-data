@@ -7,7 +7,6 @@ compared with the trains' capacity (`peak_loads_compute.py`)."""
 import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import timedelta
 from pathlib import Path
 from typing import Annotated
 
@@ -22,7 +21,7 @@ from mta_od_data.analyze.markdown import (
     table_rule,
     title_case,
 )
-from mta_od_data.analyze.path_riders import filled, load_fare_evasion, read_manifest
+from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.invocation import produced_by
 from mta_od_data.ridership import (
     DEFAULT_COMPLEXES,
@@ -35,16 +34,13 @@ from mta_od_data.ridership import (
 from mta_od_data.ridership.average_loads import (
     Average,
     Sums,
-    averages,
     highest_averages,
-    hop_rows,
 )
 from mta_od_data.ridership.charts import Chart, one_line, stacked
 from mta_od_data.ridership.charts import cells as chart_cells
 from mta_od_data.ridership.day_types import (
     DAY_TYPES,
     HIGHEST_OF,
-    Dates,
     DayType,
     day_links,
     day_out,
@@ -59,15 +55,11 @@ from mta_od_data.ridership.peak_loads_compute import (
     Peak,
     PeakLoads,
     Track,
-    Tracks,
     highest_loads,
     load_config,
-    load_hops,
-    loads,
-    train_rows,
     with_few,
 )
-from mta_od_data.ridership.trips import load_trip_stops
+from mta_od_data.ridership.peak_loads_found import Found, cached_found
 
 app = Typer()
 
@@ -614,25 +606,6 @@ def slugged(section: str) -> str:
     return section.partition(" (")[0].lower().replace("'", "").replace(" ", "-")
 
 
-@dataclass(frozen=True, slots=True)
-class Found:
-    """A report page's data: for one kind of day,
-    or the highest over several kinds."""
-
-    peaks: Mapping[Measure, PeakLoads]
-    routes: list[Average]
-    lines: list[Average]
-
-
-def found_on(day: DayType, over: Dates, tracks: Tracks, config: Config) -> Found:
-    # Every weekend hour is compared with the off-peak guideline.
-    config = replace(config, peak_periods=[]) if day.weekend else config
-    return Found(
-        loads(train_rows(over), tracks, config, over.days),
-        *averages(hop_rows(over), tracks, config),
-    )
-
-
 def highest(by_day: Mapping[DayType, Found]) -> Found:
     return Found(
         {
@@ -903,18 +876,10 @@ def peak_loads(
         raise BadParameter("needs --markdown-out", param_hint="--each-day")
     start, end = report_dates(month)
     manifest = routed(start=start, end=end, weekends=True)
-    evasion = None
-    if fare_evasion:
-        # Trains running past midnight on the last date count on the next date.
-        evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
-    load_trip_stops(manifest, evasion)
-    load_hops()
+    days = DAY_TYPES if each_day else HIGHEST_OF
+    found = cached_found(manifest, days, lines, end, fare_evasion)
     config = load_config(on=end)
-    tracks = Tracks(lines, config)
     dates = read_manifest(manifest)
-    found: dict[DayType, Found] = {}
-    for day in DAY_TYPES if each_day else HIGHEST_OF:
-        found[day] = found_on(day, day.of(dates), tracks, config)
     pages = Pages(
         load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
         config,
