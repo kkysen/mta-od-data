@@ -35,6 +35,7 @@ from mta_od_data.ridership.peak_loads import (
     hourly,
     interstation_charts_link,
     matched,
+    period_links,
     section_body,
     short_hour,
     short_line,
@@ -407,6 +408,19 @@ def test_every_kind_of_day_links_to_the_others() -> None:
     saturday = day_links(SATURDAY, "x.md")
     assert "[Highest](../x.md)" in saturday
     assert "**Saturday** | [Sunday](../sunday/x.md)" in saturday
+
+
+def test_each_period_links_to_the_others() -> None:
+    assert period_links(None, None, "x.md") == (
+        "**Aug-Dec 2025** | [Sep 2025](2025-09/x.md) | [Oct 2026](2026-10/x.md)"
+    )
+    # A kind of day's report links to the same kind of day, if there is one.
+    assert period_links("2026-10", SATURDAY, "x.md") == (
+        "[Aug-Dec 2025](../../saturday/x.md) | [Sep 2025](../../2025-09/x.md) "
+        "| **Oct 2026**"
+    )
+    # A month that isn't committed has no others to link to.
+    assert period_links("2026-01", None, "x.md") is None
 
 
 def test_a_section_without_charts_has_its_note_first() -> None:

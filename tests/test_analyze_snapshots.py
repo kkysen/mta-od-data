@@ -193,10 +193,17 @@ SNAPSHOTS = [
         ANALYZE_DIR / "junctions.md",
         month="2026-10",
     ),
-    *routed_snapshots(
-        "peak-loads",
-        ["mta-od-data", "peak-loads"],
-        RIDERSHIP_DIR / "peak_loads.md",
+    Snapshot(
+        name="peak-loads",
+        cmd=["mta-od-data", "peak-loads", "--each-day"],
+        path=RIDERSHIP_DIR / "peak_loads.md",
+        full=True,
+        each_day=True,
+    ),
+    Snapshot(
+        name="peak-loads-2025-09",
+        cmd=["mta-od-data", "peak-loads", "--month", "2025-09"],
+        path=RIDERSHIP_DIR / "2025-09" / "peak_loads.md",
     ),
     # The F and M swapped their tunnels to Queens on weekdays in December 2025,
     # after most of the other reports' dates.

@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="934" viewBox="0 0 760 934" role="img" aria-label="Average Load by Route in Its Peak Hour, Peak Direction">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.head { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16" y="31" class="title">Average Load by Route in Its Peak Hour, Peak Direction</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 31% and 21%</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34" y="74">Average rider&#x27;s train</text>
+<rect class="s1" x="184.2" y="64" width="12" height="12" rx="2"/>
+<text x="202.2" y="74">Average train</text>
+<text x="58.1" y="118" class="head" text-anchor="end">Route</text>
+<text x="176.9" y="118" class="head" text-anchor="end">Peak Hour</text>
+<text x="462.5" y="102" class="head" text-anchor="middle">% of AW2</text>
+<text x="462.5" y="910" class="head" text-anchor="middle">% of AW2</text>
+<line class="grid" x1="194.9" x2="194.9" y1="124" y2="876"/>
+<text x="194.9" y="118" text-anchor="middle">0%</text>
+<text x="194.9" y="892" text-anchor="middle">0%</text>
+<line class="grid" x1="302" x2="302" y1="124" y2="876"/>
+<text x="302" y="118" text-anchor="middle">10%</text>
+<text x="302" y="892" text-anchor="middle">10%</text>
+<line class="grid" x1="409" x2="409" y1="124" y2="876"/>
+<text x="409" y="118" text-anchor="middle">20%</text>
+<text x="409" y="892" text-anchor="middle">20%</text>
+<line class="grid" x1="516.1" x2="516.1" y1="124" y2="876"/>
+<text x="516.1" y="118" text-anchor="middle">30%</text>
+<text x="516.1" y="892" text-anchor="middle">30%</text>
+<line class="grid" x1="623.1" x2="623.1" y1="124" y2="876"/>
+<text x="623.1" y="118" text-anchor="middle">40%</text>
+<text x="623.1" y="892" text-anchor="middle">40%</text>
+<line class="grid" x1="730.2" x2="730.2" y1="124" y2="876"/>
+<text x="730.2" y="118" text-anchor="middle">50%</text>
+<text x="730.2" y="892" text-anchor="middle">50%</text>
+<circle cx="50.1" cy="145" r="7.5" fill="#eb6800"/><text x="50.1" y="148.8" class="b0">F</text>
+<text x="176.9" y="149" class="label" text-anchor="end">4:55 to 5:55 PM</text>
+<path class="s0" d="M194.9,132h488.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="691.4" y="142">46%</text>
+<path class="s1" d="M194.9,146h327.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="530.8" y="156">31%</text>
+<circle cx="50.1" cy="179" r="7.5" fill="#0062cf"/><text x="50.1" y="182.8" class="b0">E</text>
+<text x="176.9" y="183" class="label" text-anchor="end">5:16 to 6:16 PM</text>
+<path class="s0" d="M194.9,166h435a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="637.8" y="176">41%</text>
+<path class="s1" d="M194.9,180h349.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="552.2" y="190">33%</text>
+<circle cx="50.1" cy="213" r="7.5" fill="#0062cf"/><text x="50.1" y="216.8" class="b0">C</text>
+<text x="176.9" y="217" class="label" text-anchor="end">4:43 to 5:43 PM</text>
+<path class="s0" d="M194.9,200h381.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="584.3" y="210">36%</text>
+<path class="s1" d="M194.9,214h252.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="455.8" y="224">24%</text>
+<circle cx="50.1" cy="247" r="7.5" fill="#f6bc26"/><text x="50.1" y="250.8" class="b3">Q</text>
+<text x="176.9" y="251" class="label" text-anchor="end">4:47 to 5:47 PM</text>
+<path class="s0" d="M194.9,234h360a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="562.9" y="244">34%</text>
+<path class="s1" d="M194.9,248h274.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="477.3" y="258">26%</text>
+<circle cx="50.1" cy="281" r="7.5" fill="#009952"/><text x="50.1" y="284.8" class="b0">4</text>
+<text x="176.9" y="285" class="label" text-anchor="end">4:12 to 5:12 PM</text>
+<path class="s0" d="M194.9,268h349.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="552.2" y="278">33%</text>
+<path class="s1" d="M194.9,282h252.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="455.8" y="292">24%</text>
+<circle cx="50.1" cy="315" r="7.5" fill="#d82233"/><text x="50.1" y="318.8" class="b0">1</text>
+<text x="176.9" y="319" class="label" text-anchor="end">4:28 to 5:28 PM</text>
+<path class="s0" d="M194.9,302h338.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="541.5" y="312">32%</text>
+<path class="s1" d="M194.9,316h252.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="455.8" y="326">24%</text>
+<circle cx="50.1" cy="349" r="7.5" fill="#7c858c"/><text x="50.1" y="352.8" class="b0">L</text>
+<text x="176.9" y="353" class="label" text-anchor="end">5:09 to 6:09 PM</text>
+<path class="s0" d="M194.9,336h338.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="541.5" y="346">32%</text>
+<path class="s1" d="M194.9,350h199.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="402.3" y="360">19%</text>
+<circle cx="50.1" cy="383" r="7.5" fill="#f6bc26"/><text x="50.1" y="386.8" class="b3">N</text>
+<text x="176.9" y="387" class="label" text-anchor="end">4:23 to 5:23 PM</text>
+<path class="s0" d="M194.9,370h327.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="530.8" y="380">31%</text>
+<path class="s1" d="M194.9,384h263.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="466.5" y="394">25%</text>
+<circle cx="50.1" cy="417" r="7.5" fill="#9a38a1"/><text x="50.1" y="420.8" class="b0">7</text>
+<text x="176.9" y="421" class="label" text-anchor="end">5:03 to 6:03 PM</text>
+<path class="s0" d="M194.9,404h317.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="520.1" y="414">30%</text>
+<path class="s1" d="M194.9,418h274.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="477.3" y="428">26%</text>
+<circle cx="50.1" cy="451" r="7.5" fill="#eb6800"/><text x="50.1" y="454.8" class="b0">D</text>
+<text x="176.9" y="455" class="label" text-anchor="end">4:17 to 5:17 PM</text>
+<path class="s0" d="M194.9,438h295.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="498.7" y="448">28%</text>
+<path class="s1" d="M194.9,452h220.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="423.7" y="462">21%</text>
+<circle cx="50.1" cy="485" r="7.5" fill="#0062cf"/><text x="50.1" y="488.8" class="b0">A</text>
+<text x="176.9" y="489" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M194.9,472h295.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="498.7" y="482">28%</text>
+<path class="s1" d="M194.9,486h220.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="423.7" y="496">21%</text>
+<circle cx="50.1" cy="519" r="7.5" fill="#d82233"/><text x="50.1" y="522.8" class="b0">2</text>
+<text x="176.9" y="523" class="label" text-anchor="end">3:58 to 4:58 PM</text>
+<path class="s0" d="M194.9,506h285.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="488" y="516">27%</text>
+<path class="s1" d="M194.9,520h199.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="402.3" y="530">19%</text>
+<circle cx="50.1" cy="553" r="7.5" fill="#7c858c"/><text x="50.1" y="556.8" class="b0">S</text>
+<text x="176.9" y="557" class="label" text-anchor="end">12:10 to 1:10 PM</text>
+<path class="s0" d="M194.9,540h274.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="477.3" y="550">26%</text>
+<path class="s1" d="M194.9,554h231.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="434.4" y="564">22%</text>
+<circle cx="50.1" cy="587" r="7.5" fill="#f6bc26"/><text x="50.1" y="590.8" class="b3">R</text>
+<text x="176.9" y="591" class="label" text-anchor="end">4:36 to 5:36 PM</text>
+<path class="s0" d="M194.9,574h274.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="477.3" y="584">26%</text>
+<path class="s1" d="M194.9,588h210.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="413" y="598">20%</text>
+<circle cx="50.1" cy="621" r="7.5" fill="#009952"/><text x="50.1" y="624.8" class="b0">6</text>
+<text x="176.9" y="625" class="label" text-anchor="end">4:28 to 5:28 PM</text>
+<path class="s0" d="M194.9,608h263.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="466.5" y="618">25%</text>
+<path class="s1" d="M194.9,622h199.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="402.3" y="632">19%</text>
+<circle cx="50.1" cy="655" r="7.5" fill="#d82233"/><text x="50.1" y="658.8" class="b0">3</text>
+<text x="176.9" y="659" class="label" text-anchor="end">4:06 to 5:06 PM</text>
+<path class="s0" d="M194.9,642h263.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="466.5" y="652">25%</text>
+<path class="s1" d="M194.9,656h178a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="380.9" y="666">17%</text>
+<circle cx="50.1" cy="689" r="7.5" fill="#799534"/><text x="50.1" y="692.8" class="b0">G</text>
+<text x="176.9" y="693" class="label" text-anchor="end">4:10 to 5:10 PM</text>
+<path class="s0" d="M194.9,676h252.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="455.8" y="686">24%</text>
+<path class="s1" d="M194.9,690h199.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="402.3" y="700">19%</text>
+<circle cx="50.1" cy="723" r="7.5" fill="#009952"/><text x="50.1" y="726.8" class="b0">5</text>
+<text x="176.9" y="727" class="label" text-anchor="end">4:00 to 5:00 PM</text>
+<path class="s0" d="M194.9,710h242.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="445.1" y="720">23%</text>
+<path class="s1" d="M194.9,724h156.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="359.5" y="734">15%</text>
+<circle cx="50.1" cy="757" r="7.5" fill="#7c858c"/><text x="48.3" y="760.8" class="b0">S</text><text x="53.7" y="757" class="b2">F</text>
+<text x="176.9" y="761" class="label" text-anchor="end">3:51 to 4:51 PM</text>
+<path class="s0" d="M194.9,744h178a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="380.9" y="754">17%</text>
+<path class="s1" d="M194.9,758h145.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="348.8" y="768">14%</text>
+<circle cx="50.1" cy="791" r="7.5" fill="#7c858c"/><text x="48.3" y="794.8" class="b0">S</text><text x="53.7" y="791" class="b2">R</text>
+<text x="176.9" y="795" class="label" text-anchor="end">5:10 to 6:10 PM</text>
+<path class="s0" d="M194.9,778h178a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="380.9" y="788">17%</text>
+<path class="s1" d="M194.9,792h38.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="241.7" y="802">4%</text>
+<circle cx="50.1" cy="825" r="7.5" fill="#8e5c33"/><text x="50.1" y="828.8" class="b0">J</text>
+<text x="176.9" y="829" class="label" text-anchor="end">5:45 to 6:45 PM</text>
+<path class="s0" d="M194.9,812h167.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="370.2" y="822">16%</text>
+<path class="s1" d="M194.9,826h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="338.1" y="836">13%</text>
+<circle cx="50.1" cy="859" r="7.5" fill="#eb6800"/><text x="50.1" y="862.8" class="b0">M</text>
+<text x="176.9" y="863" class="label" text-anchor="end">5:19 to 6:19 PM</text>
+<path class="s0" d="M194.9,846h92.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="295.2" y="856">9%</text>
+<path class="s1" d="M194.9,860h70.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H194.9z"/>
+<text x="273.8" y="870">7%</text>
+</svg>

@@ -338,6 +338,42 @@ TABLE_SUMMARIES = {
 }
 
 
+@dataclass(frozen=True, slots=True)
+class Period:
+    """The dates of a committed report, which the others link to."""
+
+    title: str
+    # Its `--month`, which names its folder.
+    # The main report has neither, and its folder has the other reports' folders.
+    month: str | None
+    # Whether it has a report for each kind of day.
+    each_day: bool
+
+
+PERIODS = [
+    Period("Aug-Dec 2025", None, each_day=True),
+    Period("Sep 2025", "2025-09", each_day=False),
+    Period("Oct 2026", "2026-10", each_day=True),
+]
+
+
+def period_links(month: str | None, day: DayType | None, name: str) -> str | None:
+    """The links to the other periods' reports, as shown in `month`'s report for `day`:
+    to the same kind of day if they have it, and otherwise to their main report.
+    There are none if `month` has no committed report."""
+    if month not in [p.month for p in PERIODS]:
+        return None
+    up = "../" * ((month is not None) + (day is not None))
+
+    def link(p: Period) -> str:
+        if p.month == month:
+            return f"**{p.title}**"
+        folders = [p.month, day.slug if day and p.each_day else None]
+        return f"[{p.title}]({up}{''.join(f'{x}/' for x in folders if x)}{name})"
+
+    return " | ".join(map(link, PERIODS))
+
+
 # Less important than the other charts, so it starts out collapsed.
 BY_CAPACITY = "Chart by Capacity"
 
@@ -747,6 +783,8 @@ class Pages:
     manifest: Sequence[Mapping[str, str]]
     fare_evasion: bool
     produced_by: str
+    # The `--month` it's for, if any.
+    month: str | None
     # Whether there are reports for each kind of day to link to.
     each_day: bool
 
@@ -814,11 +852,7 @@ class Pages:
         report = [
             f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
             "",
-            *(
-                [day_links(day, markdown_out.name), ""]
-                if self.each_day and markdown_out
-                else []
-            ),
+            *(line for links in self.links(day, markdown_out) for line in (links, "")),
             "Riders per hour, in one direction, on the busiest stretch "
             "of each route and track, compared with the trains' capacity. "
             f"{which} for {span}{counted}. "
@@ -854,6 +888,17 @@ class Pages:
             f"Produced by `{self.produced_by}`.",
         ]
         write("\n".join(report) + "\n", out)
+
+    def links(self, day: DayType | None, markdown_out: Path | None) -> list[str]:
+        """The links to the reports for other dates, then for other kinds of day."""
+        if markdown_out is None:
+            return []
+        name = markdown_out.name
+        periods = period_links(self.month, day, name)
+        return [
+            *([periods] if periods else []),
+            *([day_links(day, name)] if self.each_day else []),
+        ]
 
     def per_car(self) -> list[str]:
         lines = [
@@ -924,6 +969,7 @@ def peak_loads(
         dates,
         fare_evasion,
         str(produced_by(ctx)),
+        month,
         each_day,
     )
     compared = {day: found[day] for day in HIGHEST_OF}

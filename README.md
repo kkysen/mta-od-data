@@ -17,7 +17,7 @@ These count riders from August to December 2025, with fare evaders added back
 
 | Report | Riders By | Other Dates |
 | --- | --- | --- |
-| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | load against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md), and [each kind of day](src/mta_od_data/ridership/2026-10/weekday/peak_loads.md) |
+| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | load against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md), and [each kind of day](src/mta_od_data/ridership/weekday/peak_loads.md) |
 | [`by_platform.md`](src/mta_od_data/ridership/by_platform.md) | platform, also per m² of platform | [Sep 2025](src/mta_od_data/ridership/2025-09/by_platform.md) |
 | [`by_station.md`](src/mta_od_data/ridership/by_station.md) | station | [Sep 2025](src/mta_od_data/ridership/2025-09/by_station.md) |
 | [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, counting everyone who rides its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |

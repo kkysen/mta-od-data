@@ -1,5 +1,7 @@
 # Peak Loads on Mondays
 
+[Aug-Dec 2025](../../monday/peak_loads.md) | [Sep 2025](../../2025-09/peak_loads.md) | **Oct 2026**
+
 [Highest](../peak_loads.md) | [Weekday](../weekday/peak_loads.md) | **Monday** | [Tuesday](../tuesday/peak_loads.md) | [Wednesday](../wednesday/peak_loads.md) | [Thursday](../thursday/peak_loads.md) | [Friday](../friday/peak_loads.md) | [Weekend](../weekend/peak_loads.md) | [Saturday](../saturday/peak_loads.md) | [Sunday](../sunday/peak_loads.md)
 
 Riders per hour, in one direction, on the busiest stretch of each route and track, compared with the trains' capacity. Numbers are for an average Monday for 2026-10-19, including fare evaders. [How to read this](#how-to-read-this).
