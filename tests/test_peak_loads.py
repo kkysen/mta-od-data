@@ -166,3 +166,15 @@ def test_a_charts_first_bar_has_its_share_beside_it() -> None:
 
 def test_a_routes_trains_an_hour_are_whole_unless_they_arent() -> None:
     assert [hourly(n) for n in (20.0, 9.3, 14.96, 0.02)] == ["20", "9.3", "15", "<0.1"]
+
+
+def test_a_chart_of_shares_is_ranked_by_the_first() -> None:
+    table = ["| Route | % | AW3 |", "| --- | --- | --- |"]
+    table += ["| L | 74% | 60% |", "| E | 103% | 50% |"]
+    chart = Chart("x", "X", ["%", "AW3"], ["%", "AW3"], colors=(2, 1))
+    svg = table_charts(table, 1, "", [chart])["x"]
+    assert svg.index(">103%</text>") < svg.index(">74%</text>")
+    # The axis is in %, and the colors are the ones it's given.
+    assert ">100%</text>" in svg
+    assert 'class="s2"' in svg
+    assert 'class="s0"' not in svg

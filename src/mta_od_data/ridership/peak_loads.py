@@ -194,10 +194,11 @@ an average over the weekdays, so not always whole.
 """
 
 
-def section_chart(
+def section_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
 ) -> list[tuple[str, str]]:
-    """A section's chart, saved beside the report, by `save_charts`."""
+    """A section's charts, saved beside the report, by `save_charts`:
+    by riders, and by how full of its capacity each is."""
     slug, title = {
         "By route": ("routes", "Each route's peak load point, each way"),
         "By track": ("tracks", "Each track's peak load point, each way"),
@@ -221,7 +222,18 @@ def section_chart(
         align="rmlr",
         share="% of Guideline",
     )
-    return save_charts(markdown_out, rows, 1, subtitle, [chart])
+    full = Chart(
+        f"{slug}-full",
+        f"{title}, by % of capacity",
+        ["% of AW2", "% of Guideline", "% of AW3"],
+        ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
+        note,
+        label=peak_label,
+        align="rmlr",
+        # The guideline's is as in the other chart.
+        colors=(2, 1, 3),
+    )
+    return save_charts(markdown_out, rows, 1, subtitle, [chart, full])
 
 
 def slugged(section: str) -> str:
@@ -267,7 +279,7 @@ def peak_loads(
     evaders = " with fare evaders" if fare_evasion else ""
     subtitle = f"Average weekday{evaders}, {dates[0]} to {dates[-1]}"
     charts = {
-        section: section_chart(markdown_out, section, table, subtitle)
+        section: section_charts(markdown_out, section, table, subtitle)
         for section, table in sections.items()
     }
     per_car = [

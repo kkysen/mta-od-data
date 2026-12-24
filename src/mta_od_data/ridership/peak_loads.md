@@ -117,6 +117,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Each route's peak load point, each way, by % of capacity](peak_loads-routes-full.svg)
+
+</details>
+
 ## By track
 
 <details>
@@ -329,6 +336,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Each track's peak load point, each way, by % of capacity](peak_loads-tracks-full.svg)
+
+</details>
+
 ## Into Manhattan
 
 <details>
@@ -366,6 +380,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Manhattan, by track, by % of capacity](peak_loads-into-manhattan-full.svg)
+
+</details>
+
 ## Out of Manhattan
 
 <details>
@@ -400,6 +421,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 <summary>The chart</summary>
 
 ![Out of Manhattan, by track](peak_loads-out-of-manhattan.svg)
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Manhattan, by track, by % of capacity](peak_loads-out-of-manhattan-full.svg)
 
 </details>
 
@@ -441,6 +469,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-into-the-core-full.svg)
+
+</details>
+
 ## Out of the core (Manhattan below 60 St)
 
 <details>
@@ -476,6 +511,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 <summary>The chart</summary>
 
 ![Out of the core (Manhattan below 60 St), by track](peak_loads-out-of-the-core.svg)
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-out-of-the-core-full.svg)
 
 </details>
 
@@ -518,6 +560,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-into-midtown-full.svg)
+
+</details>
+
 ## Out of Midtown (34 St to 60 St)
 
 <details>
@@ -554,5 +603,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 <summary>The chart</summary>
 
 ![Out of Midtown (34 St to 60 St), by track](peak_loads-out-of-midtown.svg)
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-out-of-midtown-full.svg)
 
 </details>

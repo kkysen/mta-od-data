@@ -14,9 +14,15 @@ from math import ceil, floor, log10
 
 from mta_od_data.bullets import Bullet, pieces
 
-# Categorical slots 1 and 2 (blue, orange), validated for both modes
-# (`dataviz` skill's `validate_palette.js`): light, then dark.
-SERIES = [("#2a78d6", "#3987e5"), ("#eb6834", "#d95926")]
+# Categorical colors (blue, orange, aqua, violet): light, then dark.
+# The first two, and the last three, are validated together for both modes
+# (`dataviz` skill's `validate_palette.js`).
+SERIES = [
+    ("#2a78d6", "#3987e5"),
+    ("#eb6834", "#d95926"),
+    ("#00b894", "#00a888"),
+    ("#6a4ce2", "#9887ef"),
+]
 
 WIDTH = 760
 # The least a chart's bars get, however long its labels: it widens instead.
@@ -81,6 +87,8 @@ class Chart:
     align: str = "r"
     # The column with the first series' share of something, shown after its value.
     share: str | None = None
+    # Each series' color in `SERIES`, for one to be the same across charts.
+    colors: Sequence[int] = (0, 1)
 
 
 def cells(row: str) -> list[str]:
@@ -89,7 +97,8 @@ def cells(row: str) -> list[str]:
 
 
 def number(text: str) -> float | None:
-    return float(text.replace(",", "")) if text else None
+    """A cell's, `1,234` or `56%`."""
+    return float(text.replace(",", "").removesuffix("%")) if text else None
 
 
 def first_value(bar: Bar) -> float:
@@ -123,7 +132,7 @@ def table_charts(
         ]
         bars.sort(key=first_value, reverse=True)
         sub = f"{subtitle}; {c.note}" if c.note else subtitle
-        out[c.slug] = bar_chart(c.title, sub, c.series, bars, c.align)
+        out[c.slug] = bar_chart(c.title, sub, c.series, bars, c.align, c.colors)
     return out
 
 
@@ -142,7 +151,9 @@ def style() -> str:
         "light": "".join(f"--s{i}:{c[0]};" for i, c in enumerate(SERIES)),
         "dark": "".join(f"--s{i}:{c[1]};" for i, c in enumerate(SERIES)),
         "font": FONT,
-        "series": "\n".join(f".s{i} {{ fill: var(--s{i}); }}" for i in range(2)),
+        "series": "\n".join(
+            f".s{i} {{ fill: var(--s{i}); }}" for i in range(len(SERIES))
+        ),
     }
 
 
@@ -215,6 +226,7 @@ def bar_chart(
     series: Sequence[str],
     bars: Sequence[Bar],
     align: str = "r",
+    colors: Sequence[int] = (0, 1),
 ) -> str:
     """Horizontal bars, one row per `bars`, in its order, one bar per `series`,
     each labelled with its text."""
@@ -239,6 +251,7 @@ def bar_chart(
     height = bottom + AXIS_H + PAD
     vmax = max((v for b in bars for v in b.values if v is not None), default=0)
     ticks = nice_ticks(vmax)
+    unit = "%" if all(t.endswith("%") for b in bars for t in b.texts) else ""
     scale = plot_w / ticks[-1]
 
     out = [
@@ -254,7 +267,8 @@ def bar_chart(
     for i, s in enumerate(series if n > 1 else []):
         y = PAD + TITLE_H
         out.append(
-            f'<rect class="s{i}" x="{x}" y="{y}" width="12" height="12" rx="2"/>'
+            f'<rect class="s{colors[i]}" x="{x}" y="{y}" '
+            'width="12" height="12" rx="2"/>'
         )
         out.append(text(x + 18, y + 10, s))
         x += 18 + len(s) * CHAR_W + 20
@@ -264,7 +278,7 @@ def bar_chart(
             f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" '
             f'y1="{top - 4}" y2="{bottom}"/>'
         )
-        out.append(text(x, bottom + 16, f"{t:,g}", ' text-anchor="middle"'))
+        out.append(text(x, bottom + 16, f"{t:,g}{unit}", ' text-anchor="middle"'))
     for r, b in enumerate(bars):
         y0 = top + r * (row_h + ROW_GAP) + ROW_GAP / 2
         for (ax, anchor), part in zip(anchors, b.label, strict=True):
@@ -276,7 +290,7 @@ def bar_chart(
             w = max(v * scale, 1)
             tip = escape(f"{' '.join(b.label)}, {series[i]}: {b.texts[i]}")
             out.append(
-                f'<path class="s{i}" d="{bar_path(plot_x, y, w, BAR_H)}">'
+                f'<path class="s{colors[i]}" d="{bar_path(plot_x, y, w, BAR_H)}">'
                 f"<title>{tip}</title></path>"
             )
             out.append(text(plot_x + w + 4, y + BAR_H - 2, b.texts[i]))
