@@ -31,9 +31,11 @@ These count riders from August to December 2025, with fare evaders added back
 
 ### Analyses
 
-Deinterlining means no longer letting routes cross between lines at a junction,
-a one-seat ride is a trip without a transfer,
-and a trunk is a line that several routes share.
+Most of these ask what deinterlining would cost riders.
+Deinterlining means routes no longer cross between lines at a junction,
+which makes service more reliable, but takes away some riders' one-seat rides.
+These reports count how many riders would lose one,
+and how many of them could walk a short way instead of transferring.
 
 <details open>
 <summary>Table</summary>
