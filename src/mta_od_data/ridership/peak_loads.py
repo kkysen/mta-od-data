@@ -93,6 +93,12 @@ def short_hour(hour: str) -> str:
     return short if short != hour else hour.replace(" to ", " to\n")
 
 
+def short_line(track: str) -> str:
+    """A track's line for a chart, with `express` or `local` on its own line,
+    and without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`."""
+    return re.sub(r" (express|local)$", r"\n\1", track.partition(": ")[0])
+
+
 def cells(p: Peak) -> list[str]:
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
@@ -181,8 +187,7 @@ class Layout:
         and their trains an hour between the two stations,
         as `by_trip.md`'s charts have each route's train,
         after its line if it's a track's."""
-        # Without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`.
-        line = {"Line": row["Track"].partition(": ")[0]} if "Track" in row else {}
+        line = {"Line": short_line(row["Track"])} if "Track" in row else {}
         of = row["Track"] if "Track" in row else row["Route"]
         a, tph, b = self.labels[
             of, row["From"], row["To"], row["Peak Hour"], row["Routes"]

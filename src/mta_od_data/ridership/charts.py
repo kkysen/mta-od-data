@@ -7,6 +7,7 @@ and is a standalone SVG with its own light and dark colors,
 so it reads the same embedded in a Markdown report on GitHub or opened alone.
 """
 
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html import escape
@@ -148,7 +149,7 @@ def stacked(stations: str) -> str:
 
 def one_line(part: str) -> str:
     """A label's column as it was before it was split into lines."""
-    part = part.replace(" to\n", " to ")
+    part = re.sub(r"(?<= to)\n|\n(?=(?:express|local)$)", " ", part)
     return " / ".join(filter(None, part.replace("-\n", "-").split("\n")))
 
 

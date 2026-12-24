@@ -6,7 +6,7 @@ import pytest
 
 from mta_od_data.ridership import DEFAULT_LINES
 from mta_od_data.ridership.charts import Chart, one_line, stacked, table_charts
-from mta_od_data.ridership.peak_loads import hourly, matched, short_hour
+from mta_od_data.ridership.peak_loads import hourly, matched, short_hour, short_line
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
     Track,
@@ -268,3 +268,9 @@ def test_a_tracks_routes_have_the_stations_they_stop_at(
         "N": ("Q01", "R31"),
         "Q": ("Q01", "R30"),
     }
+
+
+def test_a_charts_lines_have_express_or_local_below() -> None:
+    assert short_line("8 Av express") == "8 Av\nexpress"
+    assert one_line(short_line("8 Av express")) == "8 Av express"
+    assert short_line("Flushing: 61 St-Woodside to 34 St-Hudson Yards") == "Flushing"
