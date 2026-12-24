@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** Queens Blvd express, Jackson Hts-Roosevelt Av to Queens Plaza, 7:30 to 8:30 AM: 27,370 per hour.
-- **Fullest:** Flushing local, 74 St-Broadway to 82 St-Jackson Hts, 3:45 to 4:45 PM: 81% of capacity (AW2), on 8.0 trains.
-- **Into the core, busiest hour:** 8:00 to 9:00 AM: 180,542 riders per hour, 38% of capacity (AW2).
+- **Most riders in an hour:** ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) from Jackson Hts-Roosevelt Av to Queens Plaza (Queens Blvd express), with 27,370 riders from 7:30 to 8:30 AM.
+- **Fullest trains:** ![7](/src/mta_od_data/bullets/7.svg) from 74 St-Broadway to 82 St-Jackson Hts (Flushing local), at 81% of capacity from 3:45 to 4:45 PM, with 8 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

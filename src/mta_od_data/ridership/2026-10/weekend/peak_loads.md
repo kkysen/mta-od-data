@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** Canarsie, 14 St-Union Sq to 3 Av, 5:30 to 6:30 PM: 7,575 per hour.
-- **Fullest:** 6 Av, Broadway-Lafayette St to 2 Av, 5:15 to 6:15 PM: 81% of capacity (AW2), on 5.0 trains.
-- **Into the core, busiest hour:** 1:15 to 2:15 PM: 75,903 riders per hour, 32% of capacity (AW2).
+- **Most riders in an hour:** ![L](/src/mta_od_data/bullets/L.svg) from 14 St-Union Sq to 3 Av (Canarsie), with 7,575 riders from 5:30 to 6:30 PM.
+- **Fullest trains:** ![F](/src/mta_od_data/bullets/F.svg) from Broadway-Lafayette St to 2 Av (6 Av), at 81% of capacity from 5:15 to 6:15 PM, with 5 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

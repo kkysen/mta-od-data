@@ -419,7 +419,7 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
         assert sorted(round(x.peak.trains, 1) for x in shown) == [0.2, 1.0, 5.0]
 
 
-def test_the_highlights_are_the_busiest_and_fullest_tracks_and_the_core(
+def test_the_highlights_are_the_busiest_and_fullest_tracks(
     tracks: Tracks, config: Config
 ) -> None:
     # The L into Manhattan at 8 AM has more riders,
@@ -430,10 +430,10 @@ def test_the_highlights_are_the_busiest_and_fullest_tracks_and_the_core(
     ]
     names = Names({}, {}, {}, stop={"L08": "Bedford Av", "L06": "1 Av"})
     got = highlights(loads(rows, tracks, config, 1), Layout(names))
-    most, full, core = got
-    assert most.startswith("- **Most riders:** ")
-    assert "Bedford Av to 1 Av, 7:15 to 8:15 AM" in most
-    assert most.endswith("9,000 per hour.")
-    assert "701 to 702" in full
-    assert full.endswith("% of capacity (AW2), on 3.0 trains.")
-    assert "7:15 to 8:15 AM: 9,000 riders" in core
+    most, full = got
+    assert most.startswith(
+        "- **Most riders in an hour:** [L] from Bedford Av to 1 Av (Canarsie)"
+    )
+    assert most.endswith("with 9,000 riders from 7:15 to 8:15 AM.")
+    assert full.startswith("- **Fullest trains:** [7] from 701 to 702 (Flushing")
+    assert full.endswith("with 3 trains.")

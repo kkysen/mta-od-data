@@ -4,9 +4,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** 53 St, Court Sq-23 St to Lexington Av/53 St, 8:00 to 9:00 AM on weekdays: 19,217 per hour.
-- **Fullest:** Flushing local, 74 St-Broadway to 82 St-Jackson Hts, 3:30 to 4:30 PM on weekdays: 98% of capacity (AW2), on 7.0 trains.
-- **Into the core, busiest hour:** 8:00 to 9:00 AM on weekdays: 215,750 riders per hour, 45% of capacity (AW2).
+- **Most riders in an hour:** ![E](/src/mta_od_data/bullets/E.svg) ![M](/src/mta_od_data/bullets/M.svg) from Court Sq-23 St to Lexington Av/53 St (53 St), with 19,217 riders from 8:00 to 9:00 AM on weekdays.
+- **Fullest trains:** ![7](/src/mta_od_data/bullets/7.svg) from 74 St-Broadway to 82 St-Jackson Hts (Flushing local), at 98% of capacity from 3:30 to 4:30 PM on weekdays, with 7 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

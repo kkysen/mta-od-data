@@ -262,39 +262,34 @@ def pairs(
 
 def highlights(found: Mapping[Measure, PeakLoads], layout: Layout) -> list[str]:
     """A bullet each for the track with the most riders in an hour,
-    the fullest track, and the busiest hour into the core."""
+    and the one with the fullest trains."""
+
+    def where(x: Load) -> str:
+        routes = " ".join(f"[{r}]" for r, _ in x.peak.routes)
+        line = x.of.line if isinstance(x.of, Track) else x.of
+        return f"{routes} from {layout.stop(x.a)} to {layout.stop(x.b)} ({line})"
 
     def when(p: Peak) -> str:
         hour = one_line(short_hour(hour_from(p.quarter)))
         return f"{hour} on {p.day.several}" if p.day else hour
 
-    def where(x: Load) -> str:
-        # The line's name alone, since the stops follow it.
-        name = x.of.line if isinstance(x.of, Track) else x.of
-        return f"{name}, {layout.stop(x.a)} to {layout.stop(x.b)}"
+    def first(measure: Measure) -> list[Load]:
+        return pairs(found[measure].tracks, layout.of, measure)[:1]
 
-    riders = found[Measure.RIDERS]
-    # Not the hours with fewer than 3 trains, which are a poor headline.
-    full = found[Measure.SHARE]
-    out: list[str] = []
-    for x in pairs(riders.tracks, layout.of, Measure.RIDERS)[:1]:
-        out.append(
-            f"- **Most riders:** {where(x)}, {when(x.peak)}: "
-            f"{x.peak.riders:,.0f} per hour."
-        )
-    for x in pairs(full.tracks, layout.of, Measure.SHARE)[:1]:
-        out.append(
-            f"- **Fullest:** {where(x)}, {when(x.peak)}: "
-            f"{x.peak.share:.0%} of capacity (AW2), on {x.peak.trains:.1f} trains."
-        )
-    for area in riders.areas:
-        if area.entering and area.name.startswith("The core"):
-            p = area.total
-            out.append(
-                f"- **Into the core, busiest hour:** {when(p)}: "
-                f"{p.riders:,.0f} riders per hour, {p.share:.0%} of capacity (AW2)."
-            )
-    return out
+    return [
+        *(
+            f"- **Most riders in an hour:** {where(x)}, "
+            f"with {x.peak.riders:,.0f} riders from {when(x.peak)}."
+            for x in first(Measure.RIDERS)
+        ),
+        # Not from the hours with fewer than 3 trains, which are a poor headline.
+        *(
+            f"- **Fullest trains:** {where(x)}, "
+            f"at {x.peak.share:.0%} of capacity from {when(x.peak)}, "
+            f"with {hourly(x.peak.trains)} trains."
+            for x in first(Measure.SHARE)
+        ),
+    ]
 
 
 # A section's tables, by the measure each one's rows are ranked on.

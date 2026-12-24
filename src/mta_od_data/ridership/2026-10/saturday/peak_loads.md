@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** Broadway-7 Av express, 34 St-Penn Station to Times Sq-42 St, 4:45 to 5:45 PM: 8,547 per hour.
-- **Fullest:** 6 Av, 2 Av to Broadway-Lafayette St, 5:45 to 6:45 PM: 94% of capacity (AW2), on 5.0 trains.
-- **Into the core, busiest hour:** 2:30 to 3:30 PM: 83,989 riders per hour, 35% of capacity (AW2).
+- **Most riders in an hour:** ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) from 34 St-Penn Station to Times Sq-42 St (Broadway-7 Av express), with 8,547 riders from 4:45 to 5:45 PM.
+- **Fullest trains:** ![F](/src/mta_od_data/bullets/F.svg) from 2 Av to Broadway-Lafayette St (6 Av), at 94% of capacity from 5:45 to 6:45 PM, with 5 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** 53 St, Court Sq-23 St to Lexington Av/53 St, 8:00 to 9:00 AM: 34,933 per hour.
-- **Fullest:** Canarsie, 14 St-Union Sq to 3 Av, 5:15 to 6:15 PM: 97% of capacity (AW2), on 17.0 trains.
-- **Into the core, busiest hour:** 8:00 to 9:00 AM: 265,769 riders per hour, 55% of capacity (AW2).
+- **Most riders in an hour:** ![F](/src/mta_od_data/bullets/F.svg) ![E](/src/mta_od_data/bullets/E.svg) from Court Sq-23 St to Lexington Av/53 St (53 St), with 34,933 riders from 8:00 to 9:00 AM.
+- **Fullest trains:** ![L](/src/mta_od_data/bullets/L.svg) from 14 St-Union Sq to 3 Av (Canarsie), at 97% of capacity from 5:15 to 6:15 PM, with 17 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

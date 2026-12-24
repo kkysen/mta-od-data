@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** 53 St, Court Sq-23 St to Lexington Av/53 St, 8:00 to 9:00 AM on weekdays: 31,558 per hour.
-- **Fullest:** 6 Av, 2 Av to Broadway-Lafayette St, 5:45 to 6:45 PM on Saturdays: 94% of capacity (AW2), on 5.0 trains.
-- **Into the core, busiest hour:** 8:00 to 9:00 AM on weekdays: 232,616 riders per hour, 49% of capacity (AW2).
+- **Most riders in an hour:** ![F](/src/mta_od_data/bullets/F.svg) ![E](/src/mta_od_data/bullets/E.svg) from Court Sq-23 St to Lexington Av/53 St (53 St), with 31,558 riders from 8:00 to 9:00 AM on weekdays.
+- **Fullest trains:** ![F](/src/mta_od_data/bullets/F.svg) from 2 Av to Broadway-Lafayette St (6 Av), at 94% of capacity from 5:45 to 6:45 PM on Saturdays, with 5 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>

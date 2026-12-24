@@ -6,9 +6,8 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 
 ## Highlights
 
-- **Most riders:** Manhattan Bridge, Canal St to DeKalb Av / Atlantic Av, 5:00 to 6:00 PM: 6,454 per hour.
-- **Fullest:** 6 Av, Broadway-Lafayette St to 2 Av, 5:30 to 6:30 PM: 69% of capacity (AW2), on 5.0 trains.
-- **Into the core, busiest hour:** 1:00 to 2:00 PM: 66,918 riders per hour, 29% of capacity (AW2).
+- **Most riders in an hour:** ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) from Canal St to DeKalb Av / Atlantic Av (Manhattan Bridge), with 6,454 riders from 5:00 to 6:00 PM.
+- **Fullest trains:** ![F](/src/mta_od_data/bullets/F.svg) from Broadway-Lafayette St to 2 Av (6 Av), at 69% of capacity from 5:30 to 6:30 PM, with 5 trains.
 
 <details open>
 <summary><h2>By Route</h2></summary>
