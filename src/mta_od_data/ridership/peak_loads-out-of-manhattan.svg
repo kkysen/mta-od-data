@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Out of Manhattan, by Track</text>
-<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-08-19 to 2025-12-22; all, 5:15 to 6:15 PM: 153,127 (38% of AW2, 39% of guideline)</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-08-19 to 2025-12-22; all, 5:08 to 6:08 PM: 154,627 (38% of AW2, 39% of guideline)</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -32,81 +32,81 @@ text {
 <text x="261.0" y="118.0" class="head" text-anchor="end">TPH</text>
 <text x="273.0" y="118.0" class="head" text-anchor="start">To</text>
 <text x="492.6" y="118.0" class="head" text-anchor="end">Peak Hour</text>
-<text x="793.4" y="102.0" class="head" text-anchor="middle">Riders per Hour</text>
-<text x="793.4" y="1114.0" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="790.7" y="102.0" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="790.7" y="1114.0" class="head" text-anchor="middle">Riders per Hour</text>
 <line class="grid" x1="510.6" x2="510.6" y1="124" y2="1080"/>
 <text x="510.6" y="118.0" text-anchor="middle">0</text>
 <text x="510.6" y="1096.0" text-anchor="middle">0</text>
-<line class="grid" x1="652.0" x2="652.0" y1="124" y2="1080"/>
-<text x="652.0" y="118.0" text-anchor="middle">10,000</text>
-<text x="652.0" y="1096.0" text-anchor="middle">10,000</text>
-<line class="grid" x1="793.4" x2="793.4" y1="124" y2="1080"/>
-<text x="793.4" y="118.0" text-anchor="middle">20,000</text>
-<text x="793.4" y="1096.0" text-anchor="middle">20,000</text>
-<line class="grid" x1="934.8" x2="934.8" y1="124" y2="1080"/>
-<text x="934.8" y="118.0" text-anchor="middle">30,000</text>
-<text x="934.8" y="1096.0" text-anchor="middle">30,000</text>
-<line class="grid" x1="1076.2" x2="1076.2" y1="124" y2="1080"/>
-<text x="1076.2" y="118.0" text-anchor="middle">40,000</text>
-<text x="1076.2" y="1096.0" text-anchor="middle">40,000</text>
+<line class="grid" x1="650.7" x2="650.7" y1="124" y2="1080"/>
+<text x="650.7" y="118.0" text-anchor="middle">10,000</text>
+<text x="650.7" y="1096.0" text-anchor="middle">10,000</text>
+<line class="grid" x1="790.7" x2="790.7" y1="124" y2="1080"/>
+<text x="790.7" y="118.0" text-anchor="middle">20,000</text>
+<text x="790.7" y="1096.0" text-anchor="middle">20,000</text>
+<line class="grid" x1="930.8" x2="930.8" y1="124" y2="1080"/>
+<text x="930.8" y="118.0" text-anchor="middle">30,000</text>
+<text x="930.8" y="1096.0" text-anchor="middle">30,000</text>
+<line class="grid" x1="1070.9" x2="1070.9" y1="124" y2="1080"/>
+<text x="1070.9" y="118.0" text-anchor="middle">40,000</text>
+<text x="1070.9" y="1096.0" text-anchor="middle">40,000</text>
 <text x="16.0" y="160.0" class="label" text-anchor="start">53 St</text>
 <text x="201.4" y="152.0" class="label" text-anchor="end">Lexington Av/</text>
 <text x="201.4" y="168.0" class="label" text-anchor="end">53 St</text>
 <circle cx="253.0" cy="140.0" r="7.5" fill="#0062cf"/><text x="253.0" y="143.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
 <text x="241.0" y="144.0" class="label" text-anchor="end">15</text>
 <circle cx="253.0" cy="156.0" r="7.5" fill="#eb6800"/><text x="253.0" y="159.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="241.0" y="160.0" class="label" text-anchor="end">5.4</text>
+<text x="241.0" y="160.0" class="label" text-anchor="end">6.2</text>
 <circle cx="253.0" cy="172.0" r="7.5" fill="#eb6800"/><text x="253.0" y="175.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="241.0" y="176.0" class="label" text-anchor="end">3.1</text>
+<text x="241.0" y="176.0" class="label" text-anchor="end">3.3</text>
 <text x="273.0" y="160.0" class="label" text-anchor="start">Court Sq-23 St</text>
-<text x="492.6" y="160.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,136.0h241.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-241.8z"><title>53 St Lexington Av/53 St 15 [E] / 5.4 [M] / 3.1 [F] Court Sq-23 St 5:15 to 6:15 PM, Riders per hour: 17,385</title></path>
-<text x="760.4" y="146.0">17,385</text>
-<path class="s2" d="M510.6,150.0h456.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-456.8z"><title>53 St Lexington Av/53 St 15 [E] / 5.4 [M] / 3.1 [F] Court Sq-23 St 5:15 to 6:15 PM, AW2 capacity (% full): 32,590 (53%)</title></path>
-<text x="975.4" y="160.0">32,590 (53%)</text>
-<path class="s1" d="M510.6,164.0h425.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-425.1z"><title>53 St Lexington Av/53 St 15 [E] / 5.4 [M] / 3.1 [F] Court Sq-23 St 5:15 to 6:15 PM, Guideline capacity (% full): 30,347 (57%)</title></path>
-<text x="943.7" y="174.0">30,347 (57%)</text>
+<text x="492.6" y="160.0" class="label" text-anchor="end">5:09 to 6:09 PM</text>
+<path class="s0" d="M510.6,136.0h251.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-251.9z"><title>53 St Lexington Av/53 St 15 [E] / 6.2 [M] / 3.3 [F] Court Sq-23 St 5:09 to 6:09 PM, Riders per hour: 18,272</title></path>
+<text x="770.5" y="146.0">18,272</text>
+<path class="s2" d="M510.6,150.0h469.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-469.6z"><title>53 St Lexington Av/53 St 15 [E] / 6.2 [M] / 3.3 [F] Court Sq-23 St 5:09 to 6:09 PM, AW2 capacity (% full): 33,815 (54%)</title></path>
+<text x="988.2" y="160.0">33,815 (54%)</text>
+<path class="s1" d="M510.6,164.0h434.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-434.7z"><title>53 St Lexington Av/53 St 15 [E] / 6.2 [M] / 3.3 [F] Court Sq-23 St 5:09 to 6:09 PM, Guideline capacity (% full): 31,318 (58%)</title></path>
+<text x="953.3" y="174.0">31,318 (58%)</text>
 <text x="16.0" y="212.0" class="label" text-anchor="start">Canarsie</text>
 <text x="201.4" y="212.0" class="label" text-anchor="end">1 Av</text>
 <circle cx="253.0" cy="208.0" r="7.5" fill="#7c858c"/><text x="253.0" y="211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<text x="241.0" y="212.0" class="label" text-anchor="end">17</text>
+<text x="241.0" y="212.0" class="label" text-anchor="end">17.4</text>
 <text x="273.0" y="212.0" class="label" text-anchor="start">Bedford Av</text>
-<text x="492.6" y="212.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,188.0h195.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-195.9z"><title>Canarsie 1 Av 17 [L] Bedford Av 5:15 to 6:15 PM, Riders per hour: 14,137</title></path>
-<text x="714.5" y="198.0">14,137</text>
-<path class="s2" d="M510.6,202.0h274.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.8z"><title>Canarsie 1 Av 17 [L] Bedford Av 5:15 to 6:15 PM, AW2 capacity (% full): 19,720 (72%)</title></path>
-<text x="793.4" y="212.0">19,720 (72%)</text>
-<path class="s1" d="M510.6,216.0h274.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.8z"><title>Canarsie 1 Av 17 [L] Bedford Av 5:15 to 6:15 PM, Guideline capacity (% full): 19,720 (72%)</title></path>
-<text x="793.4" y="226.0">19,720 (72%)</text>
-<text x="16.0" y="260.0" class="label" text-anchor="start">Manhattan Bridge</text>
-<text x="201.4" y="260.0" class="label" text-anchor="end">Canal St</text>
-<circle cx="253.0" cy="248.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="241.0" y="252.0" class="label" text-anchor="end">9</text>
-<circle cx="253.0" cy="264.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="267.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="241.0" y="268.0" class="label" text-anchor="end">9</text>
-<text x="273.0" y="252.0" class="label" text-anchor="start">Atlantic Av</text>
-<text x="273.0" y="268.0" class="label" text-anchor="start">DeKalb Av</text>
-<text x="492.6" y="260.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,236.0h174.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.6z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, Riders per hour: 12,633</title></path>
-<text x="693.2" y="246.0">12,633</text>
-<path class="s2" d="M510.6,250.0h352.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-352.3z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, AW2 capacity (% full): 25,200 (50%)</title></path>
-<text x="870.9" y="260.0">25,200 (50%)</text>
-<path class="s1" d="M510.6,264.0h302.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-302.6z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, Guideline capacity (% full): 21,680 (58%)</title></path>
-<text x="821.2" y="274.0">21,680 (58%)</text>
-<text x="16.0" y="308.0" class="label" text-anchor="start">8 Av</text>
-<text x="201.4" y="308.0" class="label" text-anchor="end">Fulton St</text>
-<circle cx="253.0" cy="296.0" r="7.5" fill="#0062cf"/><text x="253.0" y="299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="241.0" y="300.0" class="label" text-anchor="end">14.4</text>
-<circle cx="253.0" cy="312.0" r="7.5" fill="#0062cf"/><text x="253.0" y="315.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="241.0" y="316.0" class="label" text-anchor="end">6.4</text>
-<text x="273.0" y="308.0" class="label" text-anchor="start">High St</text>
+<text x="492.6" y="212.0" class="label" text-anchor="end">5:16 to 6:16 PM</text>
+<path class="s0" d="M510.6,188.0h198.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-198.1z"><title>Canarsie 1 Av 17.4 [L] Bedford Av 5:16 to 6:16 PM, Riders per hour: 14,430</title></path>
+<text x="716.7" y="198.0">14,430</text>
+<path class="s2" d="M510.6,202.0h279.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-279.0z"><title>Canarsie 1 Av 17.4 [L] Bedford Av 5:16 to 6:16 PM, AW2 capacity (% full): 20,204 (71%)</title></path>
+<text x="797.6" y="212.0">20,204 (71%)</text>
+<path class="s1" d="M510.6,216.0h279.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-279.0z"><title>Canarsie 1 Av 17.4 [L] Bedford Av 5:16 to 6:16 PM, Guideline capacity (% full): 20,204 (71%)</title></path>
+<text x="797.6" y="226.0">20,204 (71%)</text>
+<text x="16.0" y="260.0" class="label" text-anchor="start">8 Av</text>
+<text x="201.4" y="260.0" class="label" text-anchor="end">Fulton St</text>
+<circle cx="253.0" cy="248.0" r="7.5" fill="#0062cf"/><text x="253.0" y="251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="241.0" y="252.0" class="label" text-anchor="end">15</text>
+<circle cx="253.0" cy="264.0" r="7.5" fill="#0062cf"/><text x="253.0" y="267.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="241.0" y="268.0" class="label" text-anchor="end">6</text>
+<text x="273.0" y="260.0" class="label" text-anchor="start">High St</text>
+<text x="492.6" y="260.0" class="label" text-anchor="end">5:17 to 6:17 PM</text>
+<path class="s0" d="M510.6,236.0h175.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.7z"><title>8 Av Fulton St 15 [A] / 6 [C] High St 5:17 to 6:17 PM, Riders per hour: 12,830</title></path>
+<text x="694.3" y="246.0">12,830</text>
+<path class="s2" d="M510.6,250.0h411.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-411.0z"><title>8 Av Fulton St 15 [A] / 6 [C] High St 5:17 to 6:17 PM, AW2 capacity (% full): 29,626 (43%)</title></path>
+<text x="929.6" y="260.0">29,626 (43%)</text>
+<path class="s1" d="M510.6,264.0h388.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-388.1z"><title>8 Av Fulton St 15 [A] / 6 [C] High St 5:17 to 6:17 PM, Guideline capacity (% full): 27,996 (46%)</title></path>
+<text x="906.7" y="274.0">27,996 (46%)</text>
+<text x="16.0" y="308.0" class="label" text-anchor="start">Manhattan Bridge</text>
+<text x="201.4" y="308.0" class="label" text-anchor="end">Canal St</text>
+<circle cx="253.0" cy="296.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="241.0" y="300.0" class="label" text-anchor="end">9</text>
+<circle cx="253.0" cy="312.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="315.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="241.0" y="316.0" class="label" text-anchor="end">9</text>
+<text x="273.0" y="300.0" class="label" text-anchor="start">Atlantic Av</text>
+<text x="273.0" y="316.0" class="label" text-anchor="start">DeKalb Av</text>
 <text x="492.6" y="308.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,284.0h174.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.2z"><title>8 Av Fulton St 14.4 [A] / 6.4 [C] High St 5:15 to 6:15 PM, Riders per hour: 12,601</title></path>
-<text x="692.8" y="294.0">12,601</text>
-<path class="s2" d="M510.6,298.0h410.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-410.7z"><title>8 Av Fulton St 14.4 [A] / 6.4 [C] High St 5:15 to 6:15 PM, AW2 capacity (% full): 29,329 (43%)</title></path>
-<text x="929.3" y="308.0">29,329 (43%)</text>
-<path class="s1" d="M510.6,312.0h382.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-382.8z"><title>8 Av Fulton St 14.4 [A] / 6.4 [C] High St 5:15 to 6:15 PM, Guideline capacity (% full): 27,353 (46%)</title></path>
-<text x="901.4" y="322.0">27,353 (46%)</text>
+<path class="s0" d="M510.6,284.0h172.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.9z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, Riders per hour: 12,633</title></path>
+<text x="691.5" y="294.0">12,633</text>
+<path class="s2" d="M510.6,298.0h349.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-349.0z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, AW2 capacity (% full): 25,200 (50%)</title></path>
+<text x="867.6" y="308.0">25,200 (50%)</text>
+<path class="s1" d="M510.6,312.0h299.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-299.7z"><title>Manhattan Bridge Canal St 9 [N] / 9 [Q] Atlantic Av / DeKalb Av 5:15 to 6:15 PM, Guideline capacity (% full): 21,680 (58%)</title></path>
+<text x="818.3" y="322.0">21,680 (58%)</text>
 <text x="16.0" y="356.0" class="label" text-anchor="start">Flushing</text>
 <text x="201.4" y="348.0" class="label" text-anchor="end">Grand Central-</text>
 <text x="201.4" y="364.0" class="label" text-anchor="end">42 St</text>
@@ -116,28 +116,28 @@ text {
 <text x="241.0" y="364.0" class="label" text-anchor="end">13</text>
 <text x="273.0" y="348.0" class="label" text-anchor="start">Vernon Blvd-</text>
 <text x="273.0" y="364.0" class="label" text-anchor="start">Jackson Av</text>
-<text x="492.6" y="356.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,332.0h161.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-161.2z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 5:15 to 6:15 PM, Riders per hour: 11,682</title></path>
-<text x="679.8" y="342.0">11,682</text>
-<path class="s2" d="M510.6,346.0h440.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-440.8z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 5:15 to 6:15 PM, AW2 capacity (% full): 31,460 (37%)</title></path>
-<text x="959.4" y="356.0">31,460 (37%)</text>
-<path class="s1" d="M510.6,360.0h440.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-440.8z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 5:15 to 6:15 PM, Guideline capacity (% full): 31,460 (37%)</title></path>
-<text x="959.4" y="370.0">31,460 (37%)</text>
+<text x="492.6" y="356.0" class="label" text-anchor="end">4:56 to 5:56 PM</text>
+<path class="s0" d="M510.6,332.0h160.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-160.0z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 4:56 to 5:56 PM, Riders per hour: 11,710</title></path>
+<text x="678.6" y="342.0">11,710</text>
+<path class="s2" d="M510.6,346.0h436.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-436.6z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 4:56 to 5:56 PM, AW2 capacity (% full): 31,460 (37%)</title></path>
+<text x="955.2" y="356.0">31,460 (37%)</text>
+<path class="s1" d="M510.6,360.0h436.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-436.6z"><title>Flushing Grand Central-42 St 13 [7] / 13 [7X] Vernon Blvd-Jackson Av 4:56 to 5:56 PM, Guideline capacity (% full): 31,460 (37%)</title></path>
+<text x="955.2" y="370.0">31,460 (37%)</text>
 <text x="16.0" y="404.0" class="label" text-anchor="start">63 St</text>
 <text x="201.4" y="396.0" class="label" text-anchor="end">Lexington Av/</text>
 <text x="201.4" y="412.0" class="label" text-anchor="end">63 St</text>
 <circle cx="253.0" cy="392.0" r="7.5" fill="#eb6800"/><text x="253.0" y="395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="241.0" y="396.0" class="label" text-anchor="end">10.9</text>
+<text x="241.0" y="396.0" class="label" text-anchor="end">11.7</text>
 <circle cx="253.0" cy="408.0" r="7.5" fill="#eb6800"/><text x="253.0" y="411.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="241.0" y="412.0" class="label" text-anchor="end">2</text>
+<text x="241.0" y="412.0" class="label" text-anchor="end">1.8</text>
 <text x="273.0" y="404.0" class="label" text-anchor="start">Roosevelt Island</text>
-<text x="492.6" y="404.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,380.0h148.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-148.5z"><title>63 St Lexington Av/63 St 10.9 [F] / 2 [M] Roosevelt Island 5:15 to 6:15 PM, Riders per hour: 10,785</title></path>
-<text x="667.1" y="390.0">10,785</text>
-<path class="s2" d="M510.6,394.0h251.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-251.9z"><title>63 St Lexington Av/63 St 10.9 [F] / 2 [M] Roosevelt Island 5:15 to 6:15 PM, AW2 capacity (% full): 18,098 (60%)</title></path>
-<text x="770.5" y="404.0">18,098 (60%)</text>
-<path class="s1" d="M510.6,408.0h221.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.7z"><title>63 St Lexington Av/63 St 10.9 [F] / 2 [M] Roosevelt Island 5:15 to 6:15 PM, Guideline capacity (% full): 15,965 (68%)</title></path>
-<text x="740.3" y="418.0">15,965 (68%)</text>
+<text x="492.6" y="404.0" class="label" text-anchor="end">5:18 to 6:18 PM</text>
+<path class="s0" d="M510.6,380.0h154.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.0z"><title>63 St Lexington Av/63 St 11.7 [F] / 1.8 [M] Roosevelt Island 5:18 to 6:18 PM, Riders per hour: 11,283</title></path>
+<text x="672.6" y="390.0">11,283</text>
+<path class="s2" d="M510.6,394.0h261.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-261.6z"><title>63 St Lexington Av/63 St 11.7 [F] / 1.8 [M] Roosevelt Island 5:18 to 6:18 PM, AW2 capacity (% full): 18,965 (59%)</title></path>
+<text x="780.2" y="404.0">18,965 (59%)</text>
+<path class="s1" d="M510.6,408.0h236.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-236.9z"><title>63 St Lexington Av/63 St 11.7 [F] / 1.8 [M] Roosevelt Island 5:18 to 6:18 PM, Guideline capacity (% full): 17,197 (66%)</title></path>
+<text x="755.5" y="418.0">17,197 (66%)</text>
 <text x="16.0" y="452.0" class="label" text-anchor="start">Lexington Av</text>
 <text x="201.4" y="452.0" class="label" text-anchor="end">125 St</text>
 <circle cx="253.0" cy="440.0" r="7.5" fill="#009952"/><text x="253.0" y="443.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
@@ -146,32 +146,32 @@ text {
 <text x="241.0" y="460.0" class="label" text-anchor="end">11</text>
 <text x="273.0" y="444.0" class="label" text-anchor="start">138 St-</text>
 <text x="273.0" y="460.0" class="label" text-anchor="start">Grand Concourse</text>
-<text x="492.6" y="452.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
-<path class="s0" d="M510.6,428.0h142.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-142.8z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:45 to 5:45 PM, Riders per hour: 10,385</title></path>
-<text x="661.4" y="438.0">10,385</text>
-<path class="s2" d="M510.6,442.0h353.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-353.7z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:45 to 5:45 PM, AW2 capacity (% full): 25,300 (41%)</title></path>
-<text x="872.3" y="452.0">25,300 (41%)</text>
-<path class="s1" d="M510.6,456.0h333.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-333.9z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:45 to 5:45 PM, Guideline capacity (% full): 23,900 (43%)</title></path>
-<text x="852.5" y="466.0">23,900 (43%)</text>
+<text x="492.6" y="452.0" class="label" text-anchor="end">4:33 to 5:33 PM</text>
+<path class="s0" d="M510.6,428.0h147.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.1z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:33 to 5:33 PM, Riders per hour: 10,790</title></path>
+<text x="665.7" y="438.0">10,790</text>
+<path class="s2" d="M510.6,442.0h350.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-350.4z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:33 to 5:33 PM, AW2 capacity (% full): 25,300 (43%)</title></path>
+<text x="869.0" y="452.0">25,300 (43%)</text>
+<path class="s1" d="M510.6,456.0h330.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-330.8z"><title>Lexington Av 125 St 12 [5] / 11 [4] 138 St-Grand Concourse 4:33 to 5:33 PM, Guideline capacity (% full): 23,900 (45%)</title></path>
+<text x="849.4" y="466.0">23,900 (45%)</text>
 <text x="16.0" y="512.0" class="label" text-anchor="start">Broadway</text>
 <text x="201.4" y="504.0" class="label" text-anchor="end">Lexington Av/</text>
 <text x="201.4" y="520.0" class="label" text-anchor="end">59 St</text>
 <circle cx="253.0" cy="484.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="487.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
 <text x="241.0" y="488.0" class="label" text-anchor="end">9</text>
-<circle cx="253.0" cy="516.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="519.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<circle cx="253.0" cy="516.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="519.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
 <text x="241.0" y="520.0" class="label" text-anchor="end">7</text>
-<circle cx="253.0" cy="532.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="535.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="241.0" y="536.0" class="label" text-anchor="end">6</text>
+<circle cx="253.0" cy="532.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="535.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<text x="241.0" y="536.0" class="label" text-anchor="end">7</text>
 <text x="273.0" y="488.0" class="label" text-anchor="start">Queens Plaza</text>
 <text x="273.0" y="520.0" class="label" text-anchor="start">Queensboro</text>
 <text x="273.0" y="536.0" class="label" text-anchor="start">Plaza</text>
-<text x="492.6" y="512.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M510.6,488.0h142.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-142.2z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [W] / 6 [N] Queens Plaza / Queensboro Plaza 5:00 to 6:00 PM, Riders per hour: 10,336</title></path>
-<text x="660.8" y="498.0">10,336</text>
-<path class="s2" d="M510.6,502.0h437.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-437.9z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [W] / 6 [N] Queens Plaza / Queensboro Plaza 5:00 to 6:00 PM, AW2 capacity (% full): 31,250 (33%)</title></path>
-<text x="956.5" y="512.0">31,250 (33%)</text>
-<path class="s1" d="M510.6,516.0h397.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-397.7z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [W] / 6 [N] Queens Plaza / Queensboro Plaza 5:00 to 6:00 PM, Guideline capacity (% full): 28,410 (36%)</title></path>
-<text x="916.3" y="526.0">28,410 (36%)</text>
+<text x="492.6" y="512.0" class="label" text-anchor="end">5:04 to 6:04 PM</text>
+<path class="s0" d="M510.6,488.0h147.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.1z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [N] / 7 [W] Queens Plaza / Queensboro Plaza 5:04 to 6:04 PM, Riders per hour: 10,787</title></path>
+<text x="665.7" y="498.0">10,787</text>
+<path class="s2" d="M510.6,502.0h453.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-453.3z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [N] / 7 [W] Queens Plaza / Queensboro Plaza 5:04 to 6:04 PM, AW2 capacity (% full): 32,650 (33%)</title></path>
+<text x="971.9" y="512.0">32,650 (33%)</text>
+<path class="s1" d="M510.6,516.0h418.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-418.0z"><title>Broadway Lexington Av/59 St 9 [R] / 7 [N] / 7 [W] Queens Plaza / Queensboro Plaza 5:04 to 6:04 PM, Guideline capacity (% full): 30,130 (36%)</title></path>
+<text x="936.6" y="526.0">30,130 (36%)</text>
 <text x="16.0" y="572.0" class="label" text-anchor="start">Manhattan Bridge</text>
 <text x="201.4" y="572.0" class="label" text-anchor="end">Grand St</text>
 <circle cx="253.0" cy="560.0" r="7.5" fill="#eb6800"/><text x="253.0" y="563.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
@@ -180,151 +180,151 @@ text {
 <text x="241.0" y="580.0" class="label" text-anchor="end">9</text>
 <text x="273.0" y="564.0" class="label" text-anchor="start">DeKalb Av</text>
 <text x="273.0" y="580.0" class="label" text-anchor="start">Atlantic Av</text>
-<text x="492.6" y="572.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M510.6,548.0h122.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.4z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:00 to 6:00 PM, Riders per hour: 8,940</title></path>
-<text x="641.0" y="558.0">8,940</text>
-<path class="s2" d="M510.6,562.0h358.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-358.7z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:00 to 6:00 PM, AW2 capacity (% full): 25,650 (35%)</title></path>
-<text x="877.3" y="572.0">25,650 (35%)</text>
-<path class="s1" d="M510.6,576.0h302.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-302.7z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:00 to 6:00 PM, Guideline capacity (% full): 21,690 (41%)</title></path>
-<text x="821.3" y="586.0">21,690 (41%)</text>
+<text x="492.6" y="572.0" class="label" text-anchor="end">5:11 to 6:11 PM</text>
+<path class="s0" d="M510.6,548.0h124.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-124.6z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:11 to 6:11 PM, Riders per hour: 9,180</title></path>
+<text x="643.2" y="558.0">9,180</text>
+<path class="s2" d="M510.6,562.0h355.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-355.3z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:11 to 6:11 PM, AW2 capacity (% full): 25,650 (36%)</title></path>
+<text x="873.9" y="572.0">25,650 (36%)</text>
+<path class="s1" d="M510.6,576.0h299.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-299.8z"><title>Manhattan Bridge Grand St 9 [B] / 9 [D] DeKalb Av / Atlantic Av 5:11 to 6:11 PM, Guideline capacity (% full): 21,690 (42%)</title></path>
+<text x="818.4" y="586.0">21,690 (42%)</text>
 <text x="16.0" y="624.0" class="label" text-anchor="start">Jamaica</text>
 <text x="201.4" y="616.0" class="label" text-anchor="end">Delancey St-</text>
 <text x="201.4" y="632.0" class="label" text-anchor="end">Essex St</text>
-<circle cx="253.0" cy="604.0" r="7.5" fill="#eb6800"/><text x="253.0" y="607.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<circle cx="253.0" cy="604.0" r="7.5" fill="#8e5c33"/><text x="253.0" y="607.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="241.0" y="608.0" class="label" text-anchor="end">7</text>
-<circle cx="253.0" cy="620.0" r="7.5" fill="#8e5c33"/><text x="253.0" y="623.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<text x="241.0" y="624.0" class="label" text-anchor="end">6</text>
+<circle cx="253.0" cy="620.0" r="7.5" fill="#eb6800"/><text x="253.0" y="623.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="241.0" y="624.0" class="label" text-anchor="end">7</text>
 <circle cx="253.0" cy="636.0" r="7.5" fill="#8e5c33"/><text x="253.0" y="639.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
 <text x="241.0" y="640.0" class="label" text-anchor="end">5</text>
 <text x="273.0" y="624.0" class="label" text-anchor="start">Marcy Av</text>
-<text x="492.6" y="624.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,600.0h94.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.7z"><title>Jamaica Delancey St-Essex St 7 [M] / 6 [J] / 5 [Z] Marcy Av 5:15 to 6:15 PM, Riders per hour: 6,982</title></path>
-<text x="613.3" y="610.0">6,982</text>
-<path class="s2" d="M510.6,614.0h291.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-291.2z"><title>Jamaica Delancey St-Essex St 7 [M] / 6 [J] / 5 [Z] Marcy Av 5:15 to 6:15 PM, AW2 capacity (% full): 20,880 (33%)</title></path>
-<text x="809.8" y="624.0">20,880 (33%)</text>
-<path class="s1" d="M510.6,628.0h249.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-249.4z"><title>Jamaica Delancey St-Essex St 7 [M] / 6 [J] / 5 [Z] Marcy Av 5:15 to 6:15 PM, Guideline capacity (% full): 17,920 (39%)</title></path>
-<text x="768.0" y="638.0">17,920 (39%)</text>
+<text x="492.6" y="624.0" class="label" text-anchor="end">5:11 to 6:11 PM</text>
+<path class="s0" d="M510.6,600.0h100.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.5z"><title>Jamaica Delancey St-Essex St 7 [J] / 7 [M] / 5 [Z] Marcy Av 5:11 to 6:11 PM, Riders per hour: 7,462</title></path>
+<text x="619.1" y="610.0">7,462</text>
+<path class="s2" d="M510.6,614.0h304.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-304.7z"><title>Jamaica Delancey St-Essex St 7 [J] / 7 [M] / 5 [Z] Marcy Av 5:11 to 6:11 PM, AW2 capacity (% full): 22,040 (34%)</title></path>
+<text x="823.3" y="624.0">22,040 (34%)</text>
+<path class="s1" d="M510.6,628.0h267.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.7z"><title>Jamaica Delancey St-Essex St 7 [J] / 7 [M] / 5 [Z] Marcy Av 5:11 to 6:11 PM, Guideline capacity (% full): 19,400 (38%)</title></path>
+<text x="786.3" y="638.0">19,400 (38%)</text>
 <text x="16.0" y="676.0" class="label" text-anchor="start">6 Av</text>
 <text x="201.4" y="676.0" class="label" text-anchor="end">East Broadway</text>
 <circle cx="253.0" cy="664.0" r="7.5" fill="#eb6800"/><text x="253.0" y="667.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="241.0" y="668.0" class="label" text-anchor="end">10</text>
+<text x="241.0" y="668.0" class="label" text-anchor="end">11</text>
 <polygon points="253.0,672.5 260.5,680.0 253.0,687.5 245.5,680.0" fill="#eb6800"/><text x="253.0" y="683.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="241.0" y="684.0" class="label" text-anchor="end">2</text>
+<text x="241.0" y="684.0" class="label" text-anchor="end">1</text>
 <text x="273.0" y="676.0" class="label" text-anchor="start">York St</text>
-<text x="492.6" y="676.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,652.0h94.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.0z"><title>6 Av East Broadway 10 [F] / 2 [FX] York St 5:15 to 6:15 PM, Riders per hour: 6,932</title></path>
-<text x="612.6" y="662.0">6,932</text>
-<path class="s2" d="M510.6,666.0h242.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-242.0z"><title>6 Av East Broadway 10 [F] / 2 [FX] York St 5:15 to 6:15 PM, AW2 capacity (% full): 17,400 (40%)</title></path>
-<text x="760.6" y="676.0">17,400 (40%)</text>
-<path class="s1" d="M510.6,680.0h225.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-225.1z"><title>6 Av East Broadway 10 [F] / 2 [FX] York St 5:15 to 6:15 PM, Guideline capacity (% full): 16,200 (43%)</title></path>
-<text x="743.7" y="690.0">16,200 (43%)</text>
+<text x="492.6" y="676.0" class="label" text-anchor="end">5:27 to 6:27 PM</text>
+<path class="s0" d="M510.6,652.0h94.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.3z"><title>6 Av East Broadway 11 [F] / 1 [FX] York St 5:27 to 6:27 PM, Riders per hour: 7,016</title></path>
+<text x="612.9" y="662.0">7,016</text>
+<path class="s2" d="M510.6,666.0h239.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.7z"><title>6 Av East Broadway 11 [F] / 1 [FX] York St 5:27 to 6:27 PM, AW2 capacity (% full): 17,400 (40%)</title></path>
+<text x="758.3" y="676.0">17,400 (40%)</text>
+<path class="s1" d="M510.6,680.0h222.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.9z"><title>6 Av East Broadway 11 [F] / 1 [FX] York St 5:27 to 6:27 PM, Guideline capacity (% full): 16,200 (43%)</title></path>
+<text x="741.5" y="690.0">16,200 (43%)</text>
 <text x="16.0" y="724.0" class="label" text-anchor="start">Pelham</text>
 <text x="201.4" y="724.0" class="label" text-anchor="end">125 St</text>
-<circle cx="253.0" cy="712.0" r="7.5" fill="#009952"/><text x="253.0" y="715.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="241.0" y="716.0" class="label" text-anchor="end">8</text>
-<polygon points="253.0,720.5 260.5,728.0 253.0,735.5 245.5,728.0" fill="#009952"/><text x="253.0" y="731.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<polygon points="253.0,704.5 260.5,712.0 253.0,719.5 245.5,712.0" fill="#009952"/><text x="253.0" y="715.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="241.0" y="716.0" class="label" text-anchor="end">10</text>
+<circle cx="253.0" cy="728.0" r="7.5" fill="#009952"/><text x="253.0" y="731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
 <text x="241.0" y="732.0" class="label" text-anchor="end">8</text>
 <text x="273.0" y="724.0" class="label" text-anchor="start">3 Av-138 St</text>
-<text x="492.6" y="724.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
-<path class="s0" d="M510.6,700.0h91.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.0z"><title>Pelham 125 St 8 [6] / 8 [6X] 3 Av-138 St 4:15 to 5:15 PM, Riders per hour: 6,719</title></path>
-<text x="609.6" y="710.0">6,719</text>
-<path class="s2" d="M510.6,714.0h244.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-244.9z"><title>Pelham 125 St 8 [6] / 8 [6X] 3 Av-138 St 4:15 to 5:15 PM, AW2 capacity (% full): 17,600 (38%)</title></path>
-<text x="763.5" y="724.0">17,600 (38%)</text>
-<path class="s1" d="M510.6,728.0h244.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-244.9z"><title>Pelham 125 St 8 [6] / 8 [6X] 3 Av-138 St 4:15 to 5:15 PM, Guideline capacity (% full): 17,600 (38%)</title></path>
-<text x="763.5" y="738.0">17,600 (38%)</text>
+<text x="492.6" y="724.0" class="label" text-anchor="end">4:43 to 5:43 PM</text>
+<path class="s0" d="M510.6,700.0h94.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.3z"><title>Pelham 125 St 10 [6X] / 8 [6] 3 Av-138 St 4:43 to 5:43 PM, Riders per hour: 7,015</title></path>
+<text x="612.9" y="710.0">7,015</text>
+<path class="s2" d="M510.6,714.0h273.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-273.3z"><title>Pelham 125 St 10 [6X] / 8 [6] 3 Av-138 St 4:43 to 5:43 PM, AW2 capacity (% full): 19,800 (35%)</title></path>
+<text x="791.9" y="724.0">19,800 (35%)</text>
+<path class="s1" d="M510.6,728.0h273.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-273.3z"><title>Pelham 125 St 10 [6X] / 8 [6] 3 Av-138 St 4:43 to 5:43 PM, Guideline capacity (% full): 19,800 (35%)</title></path>
+<text x="791.9" y="738.0">19,800 (35%)</text>
 <text x="16.0" y="772.0" class="label" text-anchor="start">Eastern Pkwy</text>
 <text x="201.4" y="772.0" class="label" text-anchor="end">Wall St</text>
 <circle cx="253.0" cy="760.0" r="7.5" fill="#d82233"/><text x="253.0" y="763.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="241.0" y="764.0" class="label" text-anchor="end">10</text>
+<text x="241.0" y="764.0" class="label" text-anchor="end">11</text>
 <circle cx="253.0" cy="776.0" r="7.5" fill="#d82233"/><text x="253.0" y="779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
 <text x="241.0" y="780.0" class="label" text-anchor="end">8</text>
 <text x="273.0" y="772.0" class="label" text-anchor="start">Clark St</text>
-<text x="492.6" y="772.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,748.0h82.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.4z"><title>Eastern Pkwy Wall St 10 [2] / 8 [3] Clark St 5:15 to 6:15 PM, Riders per hour: 6,109</title></path>
-<text x="601.0" y="758.0">6,109</text>
-<path class="s2" d="M510.6,762.0h276.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-276.0z"><title>Eastern Pkwy Wall St 10 [2] / 8 [3] Clark St 5:15 to 6:15 PM, AW2 capacity (% full): 19,800 (31%)</title></path>
-<text x="794.6" y="772.0">19,800 (31%)</text>
-<path class="s1" d="M510.6,776.0h244.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-244.9z"><title>Eastern Pkwy Wall St 10 [2] / 8 [3] Clark St 5:15 to 6:15 PM, Guideline capacity (% full): 17,600 (35%)</title></path>
-<text x="763.5" y="786.0">17,600 (35%)</text>
+<text x="492.6" y="772.0" class="label" text-anchor="end">5:06 to 6:06 PM</text>
+<path class="s0" d="M510.6,748.0h85.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-85.9z"><title>Eastern Pkwy Wall St 11 [2] / 8 [3] Clark St 5:06 to 6:06 PM, Riders per hour: 6,416</title></path>
+<text x="604.5" y="758.0">6,416</text>
+<path class="s2" d="M510.6,762.0h288.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-288.7z"><title>Eastern Pkwy Wall St 11 [2] / 8 [3] Clark St 5:06 to 6:06 PM, AW2 capacity (% full): 20,900 (31%)</title></path>
+<text x="807.3" y="772.0">20,900 (31%)</text>
+<path class="s1" d="M510.6,776.0h260.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.7z"><title>Eastern Pkwy Wall St 11 [2] / 8 [3] Clark St 5:06 to 6:06 PM, Guideline capacity (% full): 18,900 (34%)</title></path>
+<text x="779.3" y="786.0">18,900 (34%)</text>
 <text x="16.0" y="820.0" class="label" text-anchor="start">Lexington Av</text>
 <text x="201.4" y="820.0" class="label" text-anchor="end">Bowling Green</text>
 <circle cx="253.0" cy="808.0" r="7.5" fill="#009952"/><text x="253.0" y="811.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
 <text x="241.0" y="812.0" class="label" text-anchor="end">11</text>
 <circle cx="253.0" cy="824.0" r="7.5" fill="#009952"/><text x="253.0" y="827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="241.0" y="828.0" class="label" text-anchor="end">9</text>
+<text x="241.0" y="828.0" class="label" text-anchor="end">8</text>
 <text x="273.0" y="820.0" class="label" text-anchor="start">Borough Hall</text>
-<text x="492.6" y="820.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s0" d="M510.6,796.0h81.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-81.8z"><title>Lexington Av Bowling Green 11 [4] / 9 [5] Borough Hall 5:30 to 6:30 PM, Riders per hour: 6,066</title></path>
-<text x="600.4" y="806.0">6,066</text>
-<path class="s2" d="M510.6,810.0h307.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-307.1z"><title>Lexington Av Bowling Green 11 [4] / 9 [5] Borough Hall 5:30 to 6:30 PM, AW2 capacity (% full): 22,000 (28%)</title></path>
-<text x="825.7" y="820.0">22,000 (28%)</text>
-<path class="s1" d="M510.6,824.0h280.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.2z"><title>Lexington Av Bowling Green 11 [4] / 9 [5] Borough Hall 5:30 to 6:30 PM, Guideline capacity (% full): 20,100 (30%)</title></path>
-<text x="798.8" y="834.0">20,100 (30%)</text>
+<text x="492.6" y="820.0" class="label" text-anchor="end">5:52 to 6:52 PM</text>
+<path class="s0" d="M510.6,796.0h83.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.1z"><title>Lexington Av Bowling Green 11 [4] / 8 [5] Borough Hall 5:52 to 6:52 PM, Riders per hour: 6,219</title></path>
+<text x="601.7" y="806.0">6,219</text>
+<path class="s2" d="M510.6,810.0h288.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-288.7z"><title>Lexington Av Bowling Green 11 [4] / 8 [5] Borough Hall 5:52 to 6:52 PM, AW2 capacity (% full): 20,900 (30%)</title></path>
+<text x="807.3" y="820.0">20,900 (30%)</text>
+<path class="s1" d="M510.6,824.0h260.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-260.7z"><title>Lexington Av Bowling Green 11 [4] / 8 [5] Borough Hall 5:52 to 6:52 PM, Guideline capacity (% full): 18,900 (33%)</title></path>
+<text x="779.3" y="834.0">18,900 (33%)</text>
 <text x="16.0" y="860.0" class="label" text-anchor="start">Concourse</text>
 <text x="16.0" y="876.0" class="label" text-anchor="start">local</text>
 <text x="201.4" y="868.0" class="label" text-anchor="end">155 St</text>
 <circle cx="253.0" cy="856.0" r="7.5" fill="#eb6800"/><text x="253.0" y="859.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
 <text x="241.0" y="860.0" class="label" text-anchor="end">7</text>
 <circle cx="253.0" cy="872.0" r="7.5" fill="#eb6800"/><text x="253.0" y="875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="241.0" y="876.0" class="label" text-anchor="end">5</text>
+<text x="241.0" y="876.0" class="label" text-anchor="end">6</text>
 <text x="273.0" y="860.0" class="label" text-anchor="start">161 St-</text>
 <text x="273.0" y="876.0" class="label" text-anchor="start">Yankee Stadium</text>
-<text x="492.6" y="868.0" class="label" text-anchor="end">3:15 to 4:15 PM</text>
-<path class="s0" d="M510.6,844.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>Concourse local 155 St 7 [D] / 5 [B] 161 St-Yankee Stadium 3:15 to 4:15 PM, Riders per hour: 4,073</title></path>
-<text x="572.2" y="854.0">4,073</text>
-<path class="s2" d="M510.6,858.0h237.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-237.1z"><title>Concourse local 155 St 7 [D] / 5 [B] 161 St-Yankee Stadium 3:15 to 4:15 PM, AW2 capacity (% full): 17,050 (24%)</title></path>
-<text x="755.7" y="868.0">17,050 (24%)</text>
-<path class="s1" d="M510.6,872.0h106.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.2z"><title>Concourse local 155 St 7 [D] / 5 [B] 161 St-Yankee Stadium 3:15 to 4:15 PM, Guideline capacity (% full): 7,790 (52%)</title></path>
-<text x="624.8" y="882.0">7,790 (52%)</text>
+<text x="492.6" y="868.0" class="label" text-anchor="end">3:21 to 4:21 PM</text>
+<path class="s0" d="M510.6,844.0h56.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-56.6z"><title>Concourse local 155 St 7 [D] / 6 [B] 161 St-Yankee Stadium 3:21 to 4:21 PM, Riders per hour: 4,325</title></path>
+<text x="575.2" y="854.0">4,325</text>
+<path class="s2" d="M510.6,858.0h255.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.1z"><title>Concourse local 155 St 7 [D] / 6 [B] 161 St-Yankee Stadium 3:21 to 4:21 PM, AW2 capacity (% full): 18,500 (23%)</title></path>
+<text x="773.7" y="868.0">18,500 (23%)</text>
+<path class="s1" d="M510.6,872.0h112.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-112.8z"><title>Concourse local 155 St 7 [D] / 6 [B] 161 St-Yankee Stadium 3:21 to 4:21 PM, Guideline capacity (% full): 8,340 (52%)</title></path>
+<text x="631.4" y="882.0">8,340 (52%)</text>
 <text x="16.0" y="916.0" class="label" text-anchor="start">Lenox Av</text>
 <text x="201.4" y="916.0" class="label" text-anchor="end">135 St</text>
 <circle cx="253.0" cy="912.0" r="7.5" fill="#d82233"/><text x="253.0" y="915.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="241.0" y="916.0" class="label" text-anchor="end">10</text>
+<text x="241.0" y="916.0" class="label" text-anchor="end">9</text>
 <text x="273.0" y="916.0" class="label" text-anchor="start">149 St-Hostos</text>
-<text x="492.6" y="916.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M510.6,892.0h49.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.5z"><title>Lenox Av 135 St 10 [2] 149 St-Hostos 5:00 to 6:00 PM, Riders per hour: 3,784</title></path>
-<text x="568.1" y="902.0">3,784</text>
-<path class="s2" d="M510.6,906.0h151.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-151.5z"><title>Lenox Av 135 St 10 [2] 149 St-Hostos 5:00 to 6:00 PM, AW2 capacity (% full): 11,000 (34%)</title></path>
-<text x="670.1" y="916.0">11,000 (34%)</text>
-<path class="s1" d="M510.6,920.0h137.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.4z"><title>Lenox Av 135 St 10 [2] 149 St-Hostos 5:00 to 6:00 PM, Guideline capacity (% full): 10,000 (38%)</title></path>
-<text x="656.0" y="930.0">10,000 (38%)</text>
-<text x="16.0" y="964.0" class="label" text-anchor="start">Broadway</text>
-<text x="201.4" y="956.0" class="label" text-anchor="end">Whitehall St-</text>
-<text x="201.4" y="972.0" class="label" text-anchor="end">South Ferry</text>
-<circle cx="253.0" cy="960.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="963.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="241.0" y="964.0" class="label" text-anchor="end">10</text>
-<text x="273.0" y="964.0" class="label" text-anchor="start">Court St</text>
-<text x="492.6" y="964.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M510.6,940.0h36.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.9z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:00 to 6:00 PM, Riders per hour: 2,893</title></path>
-<text x="555.5" y="950.0">2,893</text>
-<path class="s2" d="M510.6,954.0h201.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-201.0z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:00 to 6:00 PM, AW2 capacity (% full): 14,500 (20%)</title></path>
-<text x="719.6" y="964.0">14,500 (20%)</text>
-<path class="s1" d="M510.6,968.0h172.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.8z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:00 to 6:00 PM, Guideline capacity (% full): 12,500 (23%)</title></path>
-<text x="691.4" y="978.0">12,500 (23%)</text>
-<text x="16.0" y="1004.0" class="label" text-anchor="start">Concourse</text>
-<text x="16.0" y="1020.0" class="label" text-anchor="start">express</text>
-<text x="201.4" y="1012.0" class="label" text-anchor="end">145 St</text>
-<circle cx="253.0" cy="1008.0" r="7.5" fill="#eb6800"/><text x="253.0" y="1011.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="241.0" y="1012.0" class="label" text-anchor="end">8.4</text>
-<text x="273.0" y="1012.0" class="label" text-anchor="start">Tremont Av</text>
-<text x="492.6" y="1012.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,988.0h34.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.9z"><title>Concourse express 145 St 8.4 [D] Tremont Av 5:15 to 6:15 PM, Riders per hour: 2,751</title></path>
-<text x="553.5" y="998.0">2,751</text>
-<path class="s2" d="M510.6,1002.0h162.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-162.6z"><title>Concourse express 145 St 8.4 [D] Tremont Av 5:15 to 6:15 PM, AW2 capacity (% full): 11,784 (23%)</title></path>
-<text x="681.2" y="1012.0">11,784 (23%)</text>
-<path class="s1" d="M510.6,1016.0h136.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-136.4z"><title>Concourse express 145 St 8.4 [D] Tremont Av 5:15 to 6:15 PM, Guideline capacity (% full): 9,931 (28%)</title></path>
-<text x="655.0" y="1026.0">9,931 (28%)</text>
+<text x="492.6" y="916.0" class="label" text-anchor="end">4:11 to 5:11 PM</text>
+<path class="s0" d="M510.6,892.0h51.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.6z"><title>Lenox Av 135 St 9 [2] 149 St-Hostos 4:11 to 5:11 PM, Riders per hour: 3,969</title></path>
+<text x="570.2" y="902.0">3,969</text>
+<path class="s2" d="M510.6,906.0h134.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-134.7z"><title>Lenox Av 135 St 9 [2] 149 St-Hostos 4:11 to 5:11 PM, AW2 capacity (% full): 9,900 (40%)</title></path>
+<text x="653.3" y="916.0">9,900 (40%)</text>
+<path class="s1" d="M510.6,920.0h119.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.3z"><title>Lenox Av 135 St 9 [2] 149 St-Hostos 4:11 to 5:11 PM, Guideline capacity (% full): 8,800 (45%)</title></path>
+<text x="637.9" y="930.0">8,800 (45%)</text>
+<text x="16.0" y="956.0" class="label" text-anchor="start">Concourse</text>
+<text x="16.0" y="972.0" class="label" text-anchor="start">express</text>
+<text x="201.4" y="964.0" class="label" text-anchor="end">145 St</text>
+<circle cx="253.0" cy="960.0" r="7.5" fill="#eb6800"/><text x="253.0" y="963.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="241.0" y="964.0" class="label" text-anchor="end">9</text>
+<text x="273.0" y="964.0" class="label" text-anchor="start">Tremont Av</text>
+<text x="492.6" y="964.0" class="label" text-anchor="end">5:17 to 6:17 PM</text>
+<path class="s0" d="M510.6,940.0h37.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.3z"><title>Concourse express 145 St 9 [D] Tremont Av 5:17 to 6:17 PM, Riders per hour: 2,952</title></path>
+<text x="555.9" y="950.0">2,952</text>
+<path class="s2" d="M510.6,954.0h172.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.5z"><title>Concourse express 145 St 9 [D] Tremont Av 5:17 to 6:17 PM, AW2 capacity (% full): 12,600 (23%)</title></path>
+<text x="691.1" y="964.0">12,600 (23%)</text>
+<path class="s1" d="M510.6,968.0h147.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.8z"><title>Concourse express 145 St 9 [D] Tremont Av 5:17 to 6:17 PM, Guideline capacity (% full): 10,840 (27%)</title></path>
+<text x="666.4" y="978.0">10,840 (27%)</text>
+<text x="16.0" y="1012.0" class="label" text-anchor="start">Broadway</text>
+<text x="201.4" y="1004.0" class="label" text-anchor="end">Whitehall St-</text>
+<text x="201.4" y="1020.0" class="label" text-anchor="end">South Ferry</text>
+<circle cx="253.0" cy="1008.0" r="7.5" fill="#f6bc26"/><text x="253.0" y="1011.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="241.0" y="1012.0" class="label" text-anchor="end">10</text>
+<text x="273.0" y="1012.0" class="label" text-anchor="start">Court St</text>
+<text x="492.6" y="1012.0" class="label" text-anchor="end">5:10 to 6:10 PM</text>
+<path class="s0" d="M510.6,988.0h37.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.1z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:10 to 6:10 PM, Riders per hour: 2,935</title></path>
+<text x="555.7" y="998.0">2,935</text>
+<path class="s2" d="M510.6,1002.0h199.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-199.1z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:10 to 6:10 PM, AW2 capacity (% full): 14,500 (20%)</title></path>
+<text x="717.7" y="1012.0">14,500 (20%)</text>
+<path class="s1" d="M510.6,1016.0h171.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-171.1z"><title>Broadway Whitehall St-South Ferry 10 [R] Court St 5:10 to 6:10 PM, Guideline capacity (% full): 12,500 (23%)</title></path>
+<text x="689.7" y="1026.0">12,500 (23%)</text>
 <text x="16.0" y="1060.0" class="label" text-anchor="start">Broadway-7 Av</text>
 <text x="201.4" y="1060.0" class="label" text-anchor="end">215 St</text>
 <circle cx="253.0" cy="1056.0" r="7.5" fill="#d82233"/><text x="253.0" y="1059.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
 <text x="241.0" y="1060.0" class="label" text-anchor="end">14</text>
 <text x="273.0" y="1052.0" class="label" text-anchor="start">Marble Hill-</text>
 <text x="273.0" y="1068.0" class="label" text-anchor="start">225 St</text>
-<text x="492.6" y="1060.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M510.6,1036.0h29.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.4z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:15 to 6:15 PM, Riders per hour: 2,363</title></path>
-<text x="548.0" y="1046.0">2,363</text>
-<path class="s2" d="M510.6,1050.0h213.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.8z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:15 to 6:15 PM, AW2 capacity (% full): 15,400 (15%)</title></path>
-<text x="732.4" y="1060.0">15,400 (15%)</text>
-<path class="s1" d="M510.6,1064.0h210.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-210.9z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:15 to 6:15 PM, Guideline capacity (% full): 15,200 (16%)</title></path>
-<text x="729.5" y="1074.0">15,200 (16%)</text>
+<text x="492.6" y="1060.0" class="label" text-anchor="end">5:06 to 6:06 PM</text>
+<path class="s0" d="M510.6,1036.0h30.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-30.6z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:06 to 6:06 PM, Riders per hour: 2,470</title></path>
+<text x="549.2" y="1046.0">2,470</text>
+<path class="s2" d="M510.6,1050.0h211.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-211.7z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:06 to 6:06 PM, AW2 capacity (% full): 15,400 (16%)</title></path>
+<text x="730.3" y="1060.0">15,400 (16%)</text>
+<path class="s1" d="M510.6,1064.0h208.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-208.9z"><title>Broadway-7 Av 215 St 14 [1] Marble Hill-225 St 5:06 to 6:06 PM, Guideline capacity (% full): 15,200 (16%)</title></path>
+<text x="727.5" y="1074.0">15,200 (16%)</text>
 </svg>

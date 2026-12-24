@@ -39,7 +39,7 @@ the peak load between each two neighboring stations on a track,
 and how many ride into and out of Manhattan, its core below 60 St, and Midtown.
 It compares these numbers with how many riders the trains there can hold.
 
-- **Peak Hour**: the 60 minutes with the most riders, starting on any quarter hour.
+- **Peak Hour**: the 60 minutes with the most riders, which can start at any minute.
 - **Riders per Hour**: everyone on board the trains leaving **From** for **To** during that hour,
   in one direction.
 - **Guideline**, **AW2**, **AW3**: how many riders those trains can hold,

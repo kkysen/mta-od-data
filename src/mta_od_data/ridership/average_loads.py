@@ -15,19 +15,25 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from functools import cache
 
+import numpy as np
+
 from mta_od_data.ridership.compute import base_route
 from mta_od_data.ridership.day_types import Dates, DayType
 from mta_od_data.ridership.peak_loads_compute import (
-    QUARTERS,
+    HOUR,
     Capacity,
     Config,
     Hop,
+    Minutes,
     Tracks,
+    by_hour,
     hop_sums,
+    last_highest,
+    no_minutes,
 )
 
 type HopRow = tuple[str, str, str, str, int, float, float, float, float]
-"""A route, direction, stop, next stop, and quarter hour,
+"""A route, direction, stop, next stop, and minute,
 then, on an average day, the number of trains, their minutes, their riders' minutes,
 and the sum over trains of minutes times riders squared."""
 
@@ -93,8 +99,8 @@ class Average:
     the hour in which riders spend the most time on them, in one direction."""
 
     of: str
-    # The quarter hour it starts, from midnight.
-    quarter: int
+    # The minute it starts, from midnight.
+    start: int
     # The sums in that direction,
     peak_direction: Sums
     # and in both directions in the same hour.
@@ -107,20 +113,20 @@ class Average:
 
 @dataclass(frozen=True, slots=True)
 class Run:
-    """A route's trains between two stops in one quarter hour,
+    """A route's trains between two stops in one minute,
     or one line's share of them."""
 
     route: str
     direction: str
     hop: Hop
-    quarter: int
+    minute: int
     minutes: float
     rider_minutes: float
     squares: float
 
 
 def hop_rows(over: Dates) -> list[HopRow]:
-    """The trains between each two stops, by the quarter hour they leave in,
+    """The trains between each two stops, by the minute they leave in,
     from `hops`."""
     return hop_sums(["trains", "minutes", "rider_minutes", "squares"], over)
 
@@ -137,19 +143,19 @@ def averages(
     routes = defaultdict(lambda: defaultdict(list))
     lines: defaultdict[str, defaultdict[str, list[Run]]]
     lines = defaultdict(lambda: defaultdict(list))
-    for route, direction, a, b, quarter, n, *sums in rows:
-        trains[direction, (a, b), quarter][route] = n
+    for route, direction, a, b, minute, n, *sums in rows:
+        trains[direction, (a, b), minute][route] = n
         routes[base_route(route)][direction].append(
-            Run(route, direction, (a, b), quarter, *sums)
+            Run(route, direction, (a, b), minute, *sums)
         )
         over = tracks.segments(route, (a, b))
         for s in over:
             # Use the line's own direction, since routes can disagree on a line.
             lines[s.track.line]["forward" if s.forward else "back"].append(
-                Run(route, direction, (a, b), quarter, *(x / len(over) for x in sums))
+                Run(route, direction, (a, b), minute, *(x / len(over) for x in sums))
             )
 
-    # Cached because it's asked for once per quarter hour and line of a route.
+    # Cached because it's asked for once per minute and line of a route.
     @cache
     def holds(route: str, direction: str, hop: Hop, start: int) -> Capacity:
         """What one of a route's trains holds in the hour from `start`,
@@ -159,8 +165,8 @@ def averages(
         schedule = config.schedule(route)
         together = sum(
             n
-            for q in range(start, start + QUARTERS)
-            for r, n in trains.get((direction, hop, q), {}).items()
+            for minute in range(start, start + HOUR)
+            for r, n in trains.get((direction, hop, minute), {}).items()
             if config.schedule(r) == schedule
         )
         return config.train(route, 60 / together)
@@ -171,21 +177,18 @@ def averages(
     }
 
     def average(of: str, ways: Mapping[str, Sequence[Run]]) -> Average:
-        by_quarter: defaultdict[tuple[int, str], float] = defaultdict(float)
+        by_minute: defaultdict[str, Minutes] = defaultdict(no_minutes)
         for way, runs in ways.items():
             for run in runs:
-                by_quarter[run.quarter, way] += run.rider_minutes
-        riders: defaultdict[tuple[int, str], float] = defaultdict(float)
-        for (quarter, way), minutes in by_quarter.items():
-            # Add the quarter hour to every hour that contains it.
-            for k in range(QUARTERS):
-                riders[quarter - k, way] += minutes
-        start, peak_way = max(sorted(riders), key=lambda x: riders[x])
+                by_minute[way][run.minute] += run.rider_minutes
+        riders = {way: by_hour(by_minute[way]) for way in sorted(ways)}
+        peak_way = max(riders, key=lambda way: np.max(riders[way]))
+        start = last_highest(riders[peak_way])
         peak, both = Sums(), Sums()
         on: defaultdict[str, float] = defaultdict(float)
         for way, runs in ways.items():
             for run in runs:
-                if not start <= run.quarter < start + QUARTERS:
+                if not start <= run.minute < start + HOUR:
                     continue
                 on[run.route] += run.minutes
                 holding = holds(run.route, run.direction, run.hop, start)

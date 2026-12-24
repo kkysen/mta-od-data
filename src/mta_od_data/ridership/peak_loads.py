@@ -49,6 +49,7 @@ from mta_od_data.ridership.day_types import (
     listed,
 )
 from mta_od_data.ridership.peak_loads_compute import (
+    HOUR,
     Config,
     Load,
     Measure,
@@ -103,8 +104,9 @@ def hourly(trains: float) -> str:
     return f"{trains:.1f}".removesuffix(".0")
 
 
-def hour_from(quarter: int) -> str:
-    return f"{clock_time(quarter * 900)} to {clock_time((quarter + 4) * 900)}"
+def hour_from(start: int) -> str:
+    """The hour from minute `start`, counted from midnight."""
+    return f"{clock_time(start * 60)} to {clock_time((start + HOUR) * 60)}"
 
 
 def short_hour(hour: str) -> str:
@@ -137,7 +139,7 @@ def cells(p: Peak) -> list[str]:
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
         *day_cells(p.day),
-        hour_from(p.quarter),
+        hour_from(p.start),
         " ".join(f"{hourly(n)} [{r}]" for r, n in p.routes),
         f"{p.trains:.1f}",
         f"{p.riders:,.0f}",
@@ -262,7 +264,7 @@ def highlights(found: Mapping[Measure, PeakLoads], layout: Layout) -> list[str]:
         return f"{routes} from {layout.stop(x.a)} to {layout.stop(x.b)} ({line})"
 
     def when(p: Peak) -> str:
-        hour = one_line(short_hour(hour_from(p.quarter)))
+        hour = one_line(short_hour(hour_from(p.start)))
         return f"{hour} on {p.day.several}" if p.day else hour
 
     def first(measure: Measure) -> list[Load]:
@@ -367,7 +369,7 @@ def section_body(
 HOW_TO_READ = """\
 - **Load**: how many riders are on the trains leaving one stop for the next,
   in one direction, in the **peak hour**.
-  That's the 60 minutes with the most riders, starting on any quarter hour.
+  That's the 60 minutes with the most riders, which can start at any minute.
 - **Peak load point**: where a route or track has its highest load.
 - **Interstation**: the stretch between two neighboring stations on a track.
   On an express track, it passes the local stations in between.
@@ -450,7 +452,7 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
             table_row(
                 r.of,
                 *day_cells(r.day),
-                hour_from(r.quarter),
+                hour_from(r.start),
                 ",".join(r.routes),
                 *percents(r.peak_direction, r.both),
             )
@@ -638,7 +640,7 @@ def by_day_table(by_day: Mapping[DayType, Found], measure: Measure) -> list[str]
         if p is None:
             return [""] * len(BY_DAY_HEADS)
         return [
-            hour_from(p.quarter),
+            hour_from(p.start),
             f"{p.riders:,.0f}",
             f"{p.share:.0%}",
         ]

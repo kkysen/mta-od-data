@@ -28,18 +28,18 @@ def test_riders_weigh_the_fullest_trains_more() -> None:
     # Two trains take 4 minutes from Bedford Av to 1 Av, one full and one empty.
     # Then they take 1 minute on to 3 Av, both half full.
     rows = [
-        ("L", "N", "L08", "L06", 33, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
-        ("L", "N", "L06", "L05", 36, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
+        ("L", "N", "L08", "L06", 495, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
+        ("L", "N", "L06", "L05", 540, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
         # Fewer riders the other way.
-        ("L", "S", "L06", "L08", 34, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
+        ("L", "S", "L06", "L08", 510, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
         # Just before and just after the hour.
-        ("L", "N", "L08", "L06", 32, 1.0, 4.0, 0.9 * L, 0.2 * L * L),
-        ("L", "N", "L08", "L06", 37, 1.0, 4.0, 0.1 * L, 0.1 * L * L),
+        ("L", "N", "L08", "L06", 480, 1.0, 4.0, 0.9 * L, 0.2 * L * L),
+        ("L", "N", "L08", "L06", 555, 1.0, 4.0, 0.1 * L, 0.1 * L * L),
     ]
     [route], [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
     assert (route.of, line.of) == ("L", "Canarsie")
     for got in (route, line):
-        assert got.quarter == 33
+        assert got.start == 495
         peak, both = got.peak_direction, got.both
         assert peak.average_train(peak.aw2) == pytest.approx(5 / 10)
         assert peak.average_rider(peak.aw2) == pytest.approx(4.5 / 5)
@@ -51,14 +51,14 @@ def test_a_line_has_its_own_routes_but_not_strays() -> None:
     config = load_config(on=date(2025, 9, 30))
     # On 4 Av's local tracks from 45 St to 53 St.
     rows = [
-        (route, "S", "R39", "R40", 33, minutes, minutes, minutes, minutes)
+        (route, "S", "R39", "R40", 495, minutes, minutes, minutes, minutes)
         for route, minutes in [("W", 4.0), ("N", 16.0), ("R", 80.0)]
     ]
     _, [line] = averages(rows, Tracks(DEFAULT_LINES, config), config)
     assert (line.of, line.routes) == ("4 Av local", ("R", "N"))
 
 
-def test_trains_count_in_the_quarter_hour_they_leave() -> None:
+def test_trains_count_in_the_minute_they_leave() -> None:
     seven = 7 * 3600
     stops = ", ".join(
         f"(0, 't{i}', 0, 'L', 'N', {n}, '{stop}', {after!r}, {start + at}, "
@@ -78,12 +78,13 @@ def test_trains_count_in_the_quarter_hour_they_leave() -> None:
     )
     try:
         load_hops()
-        # There are 2 days. On each, one train leaves Bedford Av before 7 AM
-        # and one after, and both leave 1 Av after 7 AM.
+        # There are 2 days. On each, a train leaves Bedford Av at 6:59 and 7:00 AM,
+        # and each leaves 1 Av 4 minutes later.
         assert hop_rows(Dates((0,), 2)) == [
-            ("L", "N", "L06", "L05", 28, 2.0, 2.0, 100.0, 5000.0),
-            ("L", "N", "L08", "L06", 27, 1.0, 4.0, 400.0, 40000.0),
-            ("L", "N", "L08", "L06", 28, 1.0, 4.0, 400.0, 40000.0),
+            ("L", "N", "L06", "L05", 423, 1.0, 1.0, 50.0, 2500.0),
+            ("L", "N", "L06", "L05", 424, 1.0, 1.0, 50.0, 2500.0),
+            ("L", "N", "L08", "L06", 419, 1.0, 4.0, 400.0, 40000.0),
+            ("L", "N", "L08", "L06", 420, 1.0, 4.0, 400.0, 40000.0),
         ]
         # Another date has no rows.
         assert hop_rows(Dates((1,), 2)) == []
@@ -96,7 +97,7 @@ def test_the_highest_average_is_on_the_day_its_fullest() -> None:
     tracks = Tracks(DEFAULT_LINES, config)
 
     def on(riders: float) -> list[Average]:
-        row = ("L", "N", "L08", "L06", 33, 1.0, 4.0, 4 * riders, 4 * riders**2)
+        row = ("L", "N", "L08", "L06", 495, 1.0, 4.0, 4 * riders, 4 * riders**2)
         return averages([row], tracks, config)[0]
 
     [got] = highest_averages({WEEKDAY: on(100), SUNDAY: on(200)})

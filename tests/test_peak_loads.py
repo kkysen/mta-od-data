@@ -82,26 +82,26 @@ def test_the_guideline_falls_with_trains_less_often(config: Config) -> None:
 def test_routes_on_one_schedule_share_its_headway(config: Config) -> None:
     # At 8 AM, 8 N and 8 W trains an hour make a train every 3.75 minutes,
     # not every 7.5.
-    both = config.capacity({"N": 8, "W": 8}, 8 * 4)
+    both = config.capacity({"N": 8, "W": 8}, 8 * 60)
     assert both.guideline == both.aw2 == 16 * 8 * 175
-    alone = config.capacity({"N": 8}, 8 * 4)
+    alone = config.capacity({"N": 8}, 8 * 60)
     assert alone.guideline == 8 * 8 * 145
     # Express trains count as their route's trains.
-    assert config.capacity({"7": 8, "7X": 8}, 8 * 4).guideline == 16 * 11 * 110
+    assert config.capacity({"7": 8, "7X": 8}, 8 * 60).guideline == 16 * 11 * 110
     # Noon is off-peak however often trains come.
-    assert config.capacity({"N": 16}, 12 * 4).guideline == 16 * 8 * 90
+    assert config.capacity({"N": 16}, 12 * 60).guideline == 16 * 8 * 90
 
 
 def test_a_routes_trains_by_how_many_there_are(config: Config) -> None:
     # The C's 19 trains: 9 with 8 R179 cars, and 10 with 10 R211 cars.
-    c = config.capacity({"C": 19}, 8 * 4)
+    c = config.capacity({"C": 19}, 8 * 60)
     assert c.aw2 == pytest.approx((9 * 8 + 10 * 10) * 145)
 
 
 def test_trains_as_they_were_on_a_date(config: Config) -> None:
     # The Rockaway Park shuttle's R211s, with fewer seats, came in June 2026.
-    before = config.capacity({"H": 1}, 8 * 4)
-    after = load_config(on=date(2026, 10, 1)).capacity({"H": 1}, 8 * 4)
+    before = config.capacity({"H": 1}, 8 * 60)
+    after = load_config(on=date(2026, 10, 1)).capacity({"H": 1}, 8 * 60)
     assert before.aw2 == after.aw2
     assert after.aw3 > before.aw3
 
@@ -161,15 +161,15 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     # with 5 trains and a load every 15 minutes.
     riders = [100.0, 900.0, 1000.0, 1000.0, 1100.0, 800.0, 100.0]
     rows: list[TrainRow] = [
-        ("L", "N", "L08", "L06", 30 + i, r, 5.0) for i, r in enumerate(riders)
+        ("L", "N", "L08", "L06", 450 + 15 * i, r, 5.0) for i, r in enumerate(riders)
     ]
     # Fewer riders farther on, and in the other direction.
-    rows += [("L", "N", "L06", "L05", q, r / 2, n) for *_, q, r, n in rows]
-    rows += [("L", "S", "L06", "L08", 32, 50.0, 1.0)]
+    rows += [("L", "N", "L06", "L05", m, r / 2, n) for *_, m, r, n in rows]
+    rows += [("L", "S", "L06", "L08", 480, 50.0, 1.0)]
     got = loads(rows, tracks, config, 1)[Measure.RIDERS]
 
     north = next(x for x in got.routes if x.a == ("L08",))
-    assert (north.b, north.peak.quarter) == (("L06",), 31)
+    assert (north.b, north.peak.start) == (("L06",), 7 * 60 + 45)
     assert (north.peak.riders, north.peak.trains) == (4000, 20)
     assert north.peak.routes == (("L", 20),)
     assert north.peak.capacity.aw2 == 20 * 8 * 145
@@ -189,13 +189,26 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     assert got.off_lines == 0
 
 
+def test_the_peak_hour_can_start_at_any_minute(tracks: Tracks, config: Config) -> None:
+    # An L leaves Bedford Av every 5 minutes, 7:31 to 8:26 AM and then at 8:29,
+    # and takes 3 minutes to 1 Av, where a few more riders get on than off.
+    leaving = [*range(7 * 60 + 31, 8 * 60 + 30, 5), 8 * 60 + 29]
+    rows: list[TrainRow] = [("L", "N", "L08", "L06", m, 1000.0, 1.0) for m in leaving]
+    rows += [("L", "N", "L06", "L05", m + 3, 1010.0, 1.0) for m in leaving]
+    (route,) = loads(rows, tracks, config, 1)[Measure.RIDERS].routes
+    # From 7:30 to 8:30, the last train has left Bedford Av but not 1 Av,
+    # but every train leaves 1 Av in the hour from 7:34.
+    assert (route.a, route.b) == (("L06",), ("L05",))
+    assert (route.peak.start, route.peak.trains) == (7 * 60 + 34, 13)
+
+
 def test_a_hop_on_no_line_is_counted_as_off_them(
     tracks: Tracks, config: Config
 ) -> None:
     rows: list[TrainRow] = [
-        ("7", "N", "726", "701", 32, 10.0, 2.0),
-        # The next morning's train, which is counted on its own date.
-        ("7", "N", "726", "701", 32 + 96, 0.0, 2.0),
+        ("7", "N", "726", "701", 8 * 60, 10.0, 2.0),
+        # A train before 4 AM, which is counted on the date before.
+        ("7", "N", "726", "701", 3 * 60, 0.0, 2.0),
     ]
     got = loads(rows, tracks, config, 1)[Measure.RIDERS]
     assert (got.off_lines, got.trips) == (2, 2)
@@ -295,8 +308,8 @@ def test_a_tracks_routes_have_the_stations_they_stop_at(
 ) -> None:
     # Over the Manhattan Bridge: the N runs to Atlantic Av, and the Q to DeKalb Av.
     rows: list[TrainRow] = [
-        ("N", "S", "Q01", "R31", 32, 100.0, 5.0),
-        ("Q", "S", "Q01", "R30", 32, 50.0, 4.0),
+        ("N", "S", "Q01", "R31", 8 * 60, 100.0, 5.0),
+        ("Q", "S", "Q01", "R30", 8 * 60, 50.0, 4.0),
     ]
     got = loads(rows, tracks, config, 1)[Measure.RIDERS]
     [bridge] = [
@@ -330,8 +343,8 @@ def test_the_highest_load_is_on_its_own_day(tracks: Tracks, config: Config) -> N
     # and a Saturday has more from 1 Av on to 3 Av.
     def on(first: float, second: float) -> PeakLoads:
         rows: list[TrainRow] = [
-            ("L", "N", "L06", "L05", 32, second, 2.0),
-            ("L", "N", "L08", "L06", 32, first, 2.0),
+            ("L", "N", "L06", "L05", 8 * 60, second, 2.0),
+            ("L", "N", "L08", "L06", 8 * 60, first, 2.0),
         ]
         return loads(rows, tracks, config, 1)[Measure.RIDERS]
 
@@ -394,24 +407,23 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
     l_train = 8 * 145
     rows: list[TrainRow] = [
         # 8 AM has the most riders, but noon has fuller trains.
-        ("L", "N", "L08", "L06", 32, 9 * l_train, 18.0),
-        ("L", "N", "L08", "L06", 48, 4 * l_train, 5.0),
+        ("L", "N", "L08", "L06", 8 * 60, 9 * l_train, 18.0),
+        ("L", "N", "L08", "L06", 12 * 60, 4 * l_train, 5.0),
         # 5 AM has a single train that's fuller still, so that hour is only added.
-        ("L", "N", "L08", "L06", 20, 0.9 * l_train, 1.0),
+        ("L", "N", "L08", "L06", 5 * 60, 0.9 * l_train, 1.0),
         # Midnight's train is even fuller,
         # but it runs only on some days, so it doesn't count.
-        ("L", "N", "L08", "L06", 96, 0.2 * l_train, 0.2),
+        ("L", "N", "L08", "L06", 24 * 60, 0.2 * l_train, 0.2),
         # Such a train counts only if there's nothing else, as for the H.
-        ("H", "S", "H04", "H12", 40, 20.0, 0.2),
+        ("H", "S", "H04", "H12", 10 * 60, 20.0, 0.2),
     ]
     got = loads(rows, tracks, config, 1)
-    quarters = {
-        measure: {x.of: x.peak.quarter for x in found.routes}
+    starts = {
+        measure: {x.of: x.peak.start for x in found.routes}
         for measure, found in got.items()
     }
-    assert quarters[Measure.RIDERS]["L"] <= 32 < quarters[Measure.RIDERS]["L"] + 4
-    assert quarters[Measure.SHARE]["L"] <= 48 < quarters[Measure.SHARE]["L"] + 4
-    assert quarters[Measure.SHARE]["H"] <= 40 < quarters[Measure.SHARE]["H"] + 4
+    assert starts[Measure.RIDERS] == {"L": 8 * 60, "H": 10 * 60}
+    assert starts[Measure.SHARE] == {"L": 12 * 60, "H": 10 * 60}
 
     both = with_few(got[Measure.SHARE], got[Measure.FEW])
     # Shown: the H's hour, and the L's 5 AM and noon hours.
@@ -425,8 +437,8 @@ def test_the_highlights_are_the_busiest_and_fullest_tracks(
     # The L into Manhattan at 8 AM has more riders,
     # and the 7 at noon has fewer but fuller trains.
     rows: list[TrainRow] = [
-        ("L", "N", "L08", "L06", 32, 9000.0, 18.0),
-        ("7", "S", "701", "702", 48, 4000.0, 3.0),
+        ("L", "N", "L08", "L06", 8 * 60, 9000.0, 18.0),
+        ("7", "S", "701", "702", 12 * 60, 4000.0, 3.0),
     ]
     names = Names({}, {}, {}, stop={"L08": "Bedford Av", "L06": "1 Av"})
     got = highlights(loads(rows, tracks, config, 1), Layout(names))
@@ -434,6 +446,6 @@ def test_the_highlights_are_the_busiest_and_fullest_tracks(
     assert most.startswith(
         "- **Most riders in an hour:** [L] from Bedford Av to 1 Av (Canarsie)"
     )
-    assert most.endswith("with 9,000 riders from 7:15 to 8:15 AM.")
+    assert most.endswith("with 9,000 riders from 8:00 to 9:00 AM.")
     assert full.startswith("- **Fullest trains:** [7] from 701 to 702 (Flushing")
     assert full.endswith("with 3 trains.")
