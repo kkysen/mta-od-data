@@ -17,317 +17,321 @@ text {
 .s1 { fill: var(--s1); }
 .s2 { fill: var(--s2); }
 .s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16.0" y="51.0">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:25 to 2:25 PM: 76,912 (32% of AW2, 74% of guideline)</text>
+<text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:25 to 2:25 PM: 76,912 (32% of AW2, 74% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
-<text x="34.0" y="74.0">AW2 capacity (% full)</text>
-<rect class="s1" x="188.39999999999998" y="64" width="12" height="12" rx="2"/>
-<text x="206.4" y="74.0">Guideline capacity (% full)</text>
-<rect class="s3" x="392.0" y="64" width="12" height="12" rx="2"/>
-<text x="410.0" y="74.0">AW3 capacity, a crush load (% full)</text>
-<text x="16.0" y="118.0" class="head" text-anchor="start">Line</text>
-<text x="213.4" y="118.0" class="head" text-anchor="end">From</text>
-<text x="273.0" y="118.0" class="head" text-anchor="end">TPH</text>
-<text x="285.0" y="118.0" class="head" text-anchor="start">To</text>
-<text x="498.0" y="118.0" class="head" text-anchor="end">Peak Hour</text>
-<text x="696.0" y="102.0" class="head" text-anchor="middle">Riders per Hour</text>
-<text x="696.0" y="1146.0" class="head" text-anchor="middle">Riders per Hour</text>
-<line class="grid" x1="516.0" x2="516.0" y1="124" y2="1112"/>
-<text x="516.0" y="118.0" text-anchor="middle">0</text>
-<text x="516.0" y="1128.0" text-anchor="middle">0</text>
-<line class="grid" x1="588.0" x2="588.0" y1="124" y2="1112"/>
-<text x="588.0" y="118.0" text-anchor="middle">5,000</text>
-<text x="588.0" y="1128.0" text-anchor="middle">5,000</text>
-<line class="grid" x1="660.0" x2="660.0" y1="124" y2="1112"/>
-<text x="660.0" y="118.0" text-anchor="middle">10,000</text>
-<text x="660.0" y="1128.0" text-anchor="middle">10,000</text>
-<line class="grid" x1="732.0" x2="732.0" y1="124" y2="1112"/>
-<text x="732.0" y="118.0" text-anchor="middle">15,000</text>
-<text x="732.0" y="1128.0" text-anchor="middle">15,000</text>
-<line class="grid" x1="804.0" x2="804.0" y1="124" y2="1112"/>
-<text x="804.0" y="118.0" text-anchor="middle">20,000</text>
-<text x="804.0" y="1128.0" text-anchor="middle">20,000</text>
-<line class="grid" x1="876.0" x2="876.0" y1="124" y2="1112"/>
-<text x="876.0" y="118.0" text-anchor="middle">25,000</text>
-<text x="876.0" y="1128.0" text-anchor="middle">25,000</text>
-<text x="16.0" y="156.0" class="label" text-anchor="start">Manhattan Bridge</text>
-<text x="213.4" y="148.0" class="label" text-anchor="end">DeKalb Av</text>
-<text x="213.4" y="164.0" class="label" text-anchor="end">Atlantic Av</text>
-<circle cx="265.0" cy="144.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="147.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="253.0" y="148.0" class="label" text-anchor="end">8</text>
-<circle cx="265.0" cy="160.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="253.0" y="164.0" class="label" text-anchor="end">5.4</text>
-<text x="285.0" y="156.0" class="label" text-anchor="start">Canal St</text>
-<text x="498.0" y="156.0" class="label" text-anchor="end">10:19 to 11:19 AM</text>
-<path class="s2" d="M516.0,132.0h267.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.0z"><title>Manhattan Bridge DeKalb Av / Atlantic Av 8 [Q] / 5.4 [N] Canal St 10:19 to 11:19 AM, AW2 capacity (% full): 18,822 (32%)</title></path>
-<text x="791.0" y="142.0">18,822 (32%)</text>
-<path class="s1" d="M516.0,146.0h135.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.4z"><title>Manhattan Bridge DeKalb Av / Atlantic Av 8 [Q] / 5.4 [N] Canal St 10:19 to 11:19 AM, Guideline capacity (% full): 9,680 (61%)</title></path>
-<text x="659.4" y="156.0">9,680 (61%)</text>
-<path class="s3" d="M516.0,160.0h346.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-346.8z"><title>Manhattan Bridge DeKalb Av / Atlantic Av 8 [Q] / 5.4 [N] Canal St 10:19 to 11:19 AM, AW3 capacity, a crush load (% full): 24,361 (24%)</title></path>
-<text x="870.8" y="170.0">24,361 (24%)</text>
-<text x="16.0" y="204.0" class="label" text-anchor="start">Canarsie</text>
-<text x="213.4" y="204.0" class="label" text-anchor="end">Bedford Av</text>
-<circle cx="265.0" cy="200.0" r="7.5" fill="#7c858c"/><text x="265.0" y="203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<text x="253.0" y="204.0" class="label" text-anchor="end">15</text>
-<text x="285.0" y="204.0" class="label" text-anchor="start">1 Av</text>
-<text x="498.0" y="204.0" class="label" text-anchor="end">2:01 to 3:01 PM</text>
-<path class="s2" d="M516.0,180.0h246.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.6z"><title>Canarsie Bedford Av 15 [L] 1 Av 2:01 to 3:01 PM, AW2 capacity (% full): 17,400 (30%)</title></path>
-<text x="770.6" y="190.0">17,400 (30%)</text>
-<path class="s1" d="M516.0,194.0h91.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.0z"><title>Canarsie Bedford Av 15 [L] 1 Av 2:01 to 3:01 PM, Guideline capacity (% full): 6,600 (80%)</title></path>
-<text x="615.0" y="204.0">6,600 (80%)</text>
-<path class="s3" d="M516.0,208.0h335.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-335.6z"><title>Canarsie Bedford Av 15 [L] 1 Av 2:01 to 3:01 PM, AW3 capacity, a crush load (% full): 23,580 (22%)</title></path>
-<text x="859.6" y="218.0">23,580 (22%)</text>
-<text x="16.0" y="252.0" class="label" text-anchor="start">Jamaica</text>
-<text x="213.4" y="252.0" class="label" text-anchor="end">Marcy Av</text>
-<circle cx="265.0" cy="240.0" r="7.5" fill="#8e5c33"/><text x="265.0" y="243.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<text x="253.0" y="244.0" class="label" text-anchor="end">7.1</text>
-<circle cx="265.0" cy="256.0" r="7.5" fill="#eb6800"/><text x="265.0" y="259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="253.0" y="260.0" class="label" text-anchor="end">7.1</text>
-<text x="285.0" y="244.0" class="label" text-anchor="start">Delancey St-</text>
-<text x="285.0" y="260.0" class="label" text-anchor="start">Essex St</text>
-<text x="498.0" y="252.0" class="label" text-anchor="end">2:05 to 3:05 PM</text>
-<path class="s2" d="M516.0,228.0h233.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-233.6z"><title>Jamaica Marcy Av 7.1 [J] / 7.1 [M] Delancey St-Essex St 2:05 to 3:05 PM, AW2 capacity (% full): 16,498 (15%)</title></path>
-<text x="757.6" y="238.0">16,498 (15%)</text>
-<path class="s1" d="M516.0,242.0h86.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.1z"><title>Jamaica Marcy Av 7.1 [J] / 7.1 [M] Delancey St-Essex St 2:05 to 3:05 PM, Guideline capacity (% full): 6,258 (40%)</title></path>
-<text x="610.1" y="252.0">6,258 (40%)</text>
-<path class="s3" d="M516.0,256.0h317.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-317.9z"><title>Jamaica Marcy Av 7.1 [J] / 7.1 [M] Delancey St-Essex St 2:05 to 3:05 PM, AW3 capacity, a crush load (% full): 22,357 (11%)</title></path>
-<text x="841.9" y="266.0">22,357 (11%)</text>
-<text x="16.0" y="292.0" class="label" text-anchor="start">Lexington Av</text>
-<text x="16.0" y="308.0" class="label" text-anchor="start">express</text>
-<text x="213.4" y="300.0" class="label" text-anchor="end">86 St</text>
-<circle cx="265.0" cy="288.0" r="7.5" fill="#009952"/><text x="265.0" y="291.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="253.0" y="292.0" class="label" text-anchor="end">8</text>
-<circle cx="265.0" cy="304.0" r="7.5" fill="#009952"/><text x="265.0" y="307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="253.0" y="308.0" class="label" text-anchor="end">6.6</text>
-<text x="285.0" y="300.0" class="label" text-anchor="start">59 St</text>
-<text x="498.0" y="300.0" class="label" text-anchor="end">2:37 to 3:37 PM</text>
-<path class="s2" d="M516.0,276.0h226.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-226.6z"><title>Lexington Av express 86 St 8 [4] / 6.6 [5] 59 St 2:37 to 3:37 PM, AW2 capacity (% full): 16,011 (30%)</title></path>
-<text x="750.6" y="286.0">16,011 (30%)</text>
-<path class="s1" d="M516.0,290.0h100.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.8z"><title>Lexington Av express 86 St 8 [4] / 6.6 [5] 59 St 2:37 to 3:37 PM, Guideline capacity (% full): 7,278 (67%)</title></path>
-<text x="624.8" y="300.0">7,278 (67%)</text>
-<path class="s3" d="M516.0,304.0h299.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-299.9z"><title>Lexington Av express 86 St 8 [4] / 6.6 [5] 59 St 2:37 to 3:37 PM, AW3 capacity, a crush load (% full): 21,106 (23%)</title></path>
-<text x="823.9" y="314.0">21,106 (23%)</text>
-<text x="16.0" y="348.0" class="label" text-anchor="start">8 Av</text>
-<text x="213.4" y="348.0" class="label" text-anchor="end">High St</text>
-<circle cx="265.0" cy="336.0" r="7.5" fill="#0062cf"/><text x="265.0" y="339.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="253.0" y="340.0" class="label" text-anchor="end">6.4</text>
-<circle cx="265.0" cy="352.0" r="7.5" fill="#0062cf"/><text x="265.0" y="355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="253.0" y="356.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="348.0" class="label" text-anchor="start">Fulton St</text>
-<text x="498.0" y="348.0" class="label" text-anchor="end">1:06 to 2:06 PM</text>
-<path class="s2" d="M516.0,324.0h225.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-225.1z"><title>8 Av High St 6.4 [A] / 5 [C] Fulton St 1:06 to 2:06 PM, AW2 capacity (% full): 15,908 (31%)</title></path>
-<text x="749.1" y="334.0">15,908 (31%)</text>
-<path class="s1" d="M516.0,338.0h82.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.9z"><title>8 Av High St 6.4 [A] / 5 [C] Fulton St 1:06 to 2:06 PM, Guideline capacity (% full): 6,034 (82%)</title></path>
-<text x="606.9" y="348.0">6,034 (82%)</text>
-<path class="s3" d="M516.0,352.0h314.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.3z"><title>8 Av High St 6.4 [A] / 5 [C] Fulton St 1:06 to 2:06 PM, AW3 capacity, a crush load (% full): 22,102 (22%)</title></path>
-<text x="838.3" y="362.0">22,102 (22%)</text>
-<text x="16.0" y="388.0" class="label" text-anchor="start">8 Av</text>
-<text x="16.0" y="404.0" class="label" text-anchor="start">express</text>
-<text x="213.4" y="396.0" class="label" text-anchor="end">125 St</text>
-<circle cx="265.0" cy="384.0" r="7.5" fill="#0062cf"/><text x="265.0" y="387.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="253.0" y="388.0" class="label" text-anchor="end">6</text>
-<circle cx="265.0" cy="400.0" r="7.5" fill="#eb6800"/><text x="265.0" y="403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="253.0" y="404.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="388.0" class="label" text-anchor="start">59 St-</text>
-<text x="285.0" y="404.0" class="label" text-anchor="start">Columbus Circle</text>
-<text x="498.0" y="396.0" class="label" text-anchor="end">1:35 to 2:35 PM</text>
-<path class="s2" d="M516.0,372.0h222.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.1z"><title>8 Av express 125 St 6 [A] / 5 [D] 59 St-Columbus Circle 1:35 to 2:35 PM, AW2 capacity (% full): 15,700 (32%)</title></path>
-<text x="746.1" y="382.0">15,700 (32%)</text>
-<path class="s1" d="M516.0,386.0h95.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.4z"><title>8 Av express 125 St 6 [A] / 5 [D] 59 St-Columbus Circle 1:35 to 2:35 PM, Guideline capacity (% full): 6,900 (73%)</title></path>
-<text x="619.4" y="396.0">6,900 (73%)</text>
-<path class="s3" d="M516.0,400.0h301.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-301.4z"><title>8 Av express 125 St 6 [A] / 5 [D] 59 St-Columbus Circle 1:35 to 2:35 PM, AW3 capacity, a crush load (% full): 21,210 (24%)</title></path>
-<text x="825.4" y="410.0">21,210 (24%)</text>
-<text x="16.0" y="436.0" class="label" text-anchor="start">Broadway-7 Av</text>
-<text x="16.0" y="452.0" class="label" text-anchor="start">express</text>
-<text x="213.4" y="444.0" class="label" text-anchor="end">72 St</text>
-<circle cx="265.0" cy="432.0" r="7.5" fill="#d82233"/><text x="265.0" y="435.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="253.0" y="436.0" class="label" text-anchor="end">8</text>
-<circle cx="265.0" cy="448.0" r="7.5" fill="#d82233"/><text x="265.0" y="451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="253.0" y="452.0" class="label" text-anchor="end">6</text>
-<text x="285.0" y="444.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="498.0" y="444.0" class="label" text-anchor="end">1:25 to 2:25 PM</text>
-<path class="s2" d="M516.0,420.0h217.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-217.8z"><title>Broadway-7 Av express 72 St 8 [2] / 6 [3] Times Sq-42 St 1:25 to 2:25 PM, AW2 capacity (% full): 15,400 (43%)</title></path>
-<text x="741.8" y="430.0">15,400 (43%)</text>
-<path class="s1" d="M516.0,434.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Broadway-7 Av express 72 St 8 [2] / 6 [3] Times Sq-42 St 1:25 to 2:25 PM, Guideline capacity (% full): 7,000 (95%)</title></path>
-<text x="620.8" y="444.0">7,000 (95%)</text>
-<path class="s3" d="M516.0,448.0h288.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-288.3z"><title>Broadway-7 Av express 72 St 8 [2] / 6 [3] Times Sq-42 St 1:25 to 2:25 PM, AW3 capacity, a crush load (% full): 20,300 (33%)</title></path>
-<text x="812.3" y="458.0">20,300 (33%)</text>
-<text x="16.0" y="492.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="213.4" y="492.0" class="label" text-anchor="end">Clark St</text>
-<circle cx="265.0" cy="480.0" r="7.5" fill="#d82233"/><text x="265.0" y="483.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="253.0" y="484.0" class="label" text-anchor="end">7.4</text>
-<circle cx="265.0" cy="496.0" r="7.5" fill="#d82233"/><text x="265.0" y="499.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="253.0" y="500.0" class="label" text-anchor="end">6.6</text>
-<text x="285.0" y="492.0" class="label" text-anchor="start">Wall St</text>
-<text x="498.0" y="492.0" class="label" text-anchor="end">12:45 to 1:45 PM</text>
-<path class="s2" d="M516.0,468.0h217.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-217.8z"><title>Eastern Pkwy Clark St 7.4 [2] / 6.6 [3] Wall St 12:45 to 1:45 PM, AW2 capacity (% full): 15,400 (21%)</title></path>
-<text x="741.8" y="478.0">15,400 (21%)</text>
-<path class="s1" d="M516.0,482.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Eastern Pkwy Clark St 7.4 [2] / 6.6 [3] Wall St 12:45 to 1:45 PM, Guideline capacity (% full): 7,000 (47%)</title></path>
-<text x="620.8" y="492.0">7,000 (47%)</text>
-<path class="s3" d="M516.0,496.0h288.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-288.3z"><title>Eastern Pkwy Clark St 7.4 [2] / 6.6 [3] Wall St 12:45 to 1:45 PM, AW3 capacity, a crush load (% full): 20,300 (16%)</title></path>
-<text x="812.3" y="506.0">20,300 (16%)</text>
-<text x="16.0" y="552.0" class="label" text-anchor="start">Broadway</text>
-<text x="213.4" y="528.0" class="label" text-anchor="end">Queensboro</text>
-<text x="213.4" y="544.0" class="label" text-anchor="end">Plaza</text>
-<text x="213.4" y="560.0" class="label" text-anchor="end">Queens Plaza</text>
-<circle cx="265.0" cy="524.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="527.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="253.0" y="528.0" class="label" text-anchor="end">5</text>
-<circle cx="265.0" cy="556.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="559.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="253.0" y="560.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="544.0" class="label" text-anchor="start">Lexington Av/</text>
-<text x="285.0" y="560.0" class="label" text-anchor="start">59 St</text>
-<text x="498.0" y="552.0" class="label" text-anchor="end">10:14 to 11:14 AM</text>
-<path class="s2" d="M516.0,528.0h201.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-201.2z"><title>Broadway Queensboro Plaza / Queens Plaza 5 [N] / 5 [R] Lexington Av/59 St 10:14 to 11:14 AM, AW2 capacity (% full): 14,250 (35%)</title></path>
-<text x="725.2" y="538.0">14,250 (35%)</text>
-<path class="s1" d="M516.0,542.0h87.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.4z"><title>Broadway Queensboro Plaza / Queens Plaza 5 [N] / 5 [R] Lexington Av/59 St 10:14 to 11:14 AM, Guideline capacity (% full): 6,350 (79%)</title></path>
-<text x="611.4" y="552.0">6,350 (79%)</text>
-<path class="s3" d="M516.0,556.0h267.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.9z"><title>Broadway Queensboro Plaza / Queens Plaza 5 [N] / 5 [R] Lexington Av/59 St 10:14 to 11:14 AM, AW3 capacity, a crush load (% full): 18,885 (27%)</title></path>
-<text x="791.9" y="566.0">18,885 (27%)</text>
-<text x="16.0" y="612.0" class="label" text-anchor="start">Flushing</text>
-<text x="213.4" y="604.0" class="label" text-anchor="end">Vernon Blvd-</text>
-<text x="213.4" y="620.0" class="label" text-anchor="end">Jackson Av</text>
-<circle cx="265.0" cy="608.0" r="7.5" fill="#9a38a1"/><text x="265.0" y="611.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<text x="253.0" y="612.0" class="label" text-anchor="end">11.1</text>
-<text x="285.0" y="604.0" class="label" text-anchor="start">Grand Central-</text>
-<text x="285.0" y="620.0" class="label" text-anchor="start">42 St</text>
-<text x="498.0" y="612.0" class="label" text-anchor="end">9:17 to 10:17 AM</text>
-<path class="s2" d="M516.0,588.0h189.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.6z"><title>Flushing Vernon Blvd-Jackson Av 11.1 [7] Grand Central-42 St 9:17 to 10:17 AM, AW2 capacity (% full): 13,444 (38%)</title></path>
-<text x="713.6" y="598.0">13,444 (38%)</text>
-<path class="s1" d="M516.0,602.0h84.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.0z"><title>Flushing Vernon Blvd-Jackson Av 11.1 [7] Grand Central-42 St 9:17 to 10:17 AM, Guideline capacity (% full): 6,111 (83%)</title></path>
-<text x="608.0" y="612.0">6,111 (83%)</text>
-<path class="s3" d="M516.0,616.0h251.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-251.2z"><title>Flushing Vernon Blvd-Jackson Av 11.1 [7] Grand Central-42 St 9:17 to 10:17 AM, AW3 capacity, a crush load (% full): 17,722 (29%)</title></path>
-<text x="775.2" y="626.0">17,722 (29%)</text>
-<text x="16.0" y="660.0" class="label" text-anchor="start">63 St</text>
-<text x="213.4" y="652.0" class="label" text-anchor="end">Lexington Av/</text>
-<text x="213.4" y="668.0" class="label" text-anchor="end">63 St</text>
-<circle cx="265.0" cy="656.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="659.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="253.0" y="660.0" class="label" text-anchor="end">8</text>
-<text x="285.0" y="660.0" class="label" text-anchor="start">57 St-7 Av</text>
-<text x="498.0" y="660.0" class="label" text-anchor="end">6:07 to 7:07 PM</text>
-<path class="s2" d="M516.0,636.0h157.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-157.3z"><title>63 St Lexington Av/63 St 8 [Q] 57 St-7 Av 6:07 to 7:07 PM, AW2 capacity (% full): 11,200 (33%)</title></path>
-<text x="681.3" y="646.0">11,200 (33%)</text>
-<path class="s1" d="M516.0,650.0h78.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.9z"><title>63 St Lexington Av/63 St 8 [Q] 57 St-7 Av 6:07 to 7:07 PM, Guideline capacity (% full): 5,760 (64%)</title></path>
-<text x="602.9" y="660.0">5,760 (64%)</text>
-<path class="s3" d="M516.0,664.0h204.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.7z"><title>63 St Lexington Av/63 St 8 [Q] 57 St-7 Av 6:07 to 7:07 PM, AW3 capacity, a crush load (% full): 14,496 (25%)</title></path>
-<text x="728.7" y="674.0">14,496 (25%)</text>
-<text x="16.0" y="700.0" class="label" text-anchor="start">Broadway-7 Av</text>
-<text x="16.0" y="716.0" class="label" text-anchor="start">local</text>
-<text x="213.4" y="700.0" class="label" text-anchor="end">66 St-</text>
-<text x="213.4" y="716.0" class="label" text-anchor="end">Lincoln Center</text>
-<circle cx="265.0" cy="704.0" r="7.5" fill="#d82233"/><text x="265.0" y="707.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<text x="253.0" y="708.0" class="label" text-anchor="end">10</text>
-<text x="285.0" y="700.0" class="label" text-anchor="start">59 St-</text>
-<text x="285.0" y="716.0" class="label" text-anchor="start">Columbus Circle</text>
-<text x="498.0" y="708.0" class="label" text-anchor="end">4:06 to 5:06 PM</text>
-<path class="s2" d="M516.0,684.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 66 St-Lincoln Center 10 [1] 59 St-Columbus Circle 4:06 to 5:06 PM, AW2 capacity (% full): 11,000 (43%)</title></path>
-<text x="678.4" y="694.0">11,000 (43%)</text>
-<path class="s1" d="M516.0,698.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Broadway-7 Av local 66 St-Lincoln Center 10 [1] 59 St-Columbus Circle 4:06 to 5:06 PM, Guideline capacity (% full): 5,000 (95%)</title></path>
-<text x="592.0" y="708.0">5,000 (95%)</text>
-<path class="s3" d="M516.0,712.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>Broadway-7 Av local 66 St-Lincoln Center 10 [1] 59 St-Columbus Circle 4:06 to 5:06 PM, AW3 capacity, a crush load (% full): 14,500 (33%)</title></path>
-<text x="728.8" y="722.0">14,500 (33%)</text>
-<text x="16.0" y="748.0" class="label" text-anchor="start">Lexington Av</text>
-<text x="16.0" y="764.0" class="label" text-anchor="start">local</text>
-<text x="213.4" y="748.0" class="label" text-anchor="end">68 St-</text>
-<text x="213.4" y="764.0" class="label" text-anchor="end">Hunter College</text>
-<circle cx="265.0" cy="752.0" r="7.5" fill="#009952"/><text x="265.0" y="755.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="253.0" y="756.0" class="label" text-anchor="end">10</text>
-<text x="285.0" y="756.0" class="label" text-anchor="start">59 St</text>
-<text x="498.0" y="756.0" class="label" text-anchor="end">3:57 to 4:57 PM</text>
-<path class="s2" d="M516.0,732.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Lexington Av local 68 St-Hunter College 10 [6] 59 St 3:57 to 4:57 PM, AW2 capacity (% full): 11,000 (41%)</title></path>
-<text x="678.4" y="742.0">11,000 (41%)</text>
-<path class="s1" d="M516.0,746.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Lexington Av local 68 St-Hunter College 10 [6] 59 St 3:57 to 4:57 PM, Guideline capacity (% full): 5,000 (90%)</title></path>
-<text x="592.0" y="756.0">5,000 (90%)</text>
-<path class="s3" d="M516.0,760.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>Lexington Av local 68 St-Hunter College 10 [6] 59 St 3:57 to 4:57 PM, AW3 capacity, a crush load (% full): 14,500 (31%)</title></path>
-<text x="728.8" y="770.0">14,500 (31%)</text>
-<text x="16.0" y="804.0" class="label" text-anchor="start">Lexington Av</text>
-<text x="213.4" y="804.0" class="label" text-anchor="end">Borough Hall</text>
-<circle cx="265.0" cy="800.0" r="7.5" fill="#009952"/><text x="265.0" y="803.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="253.0" y="804.0" class="label" text-anchor="end">8</text>
-<text x="285.0" y="804.0" class="label" text-anchor="start">Bowling Green</text>
-<text x="498.0" y="804.0" class="label" text-anchor="end">2:14 to 3:14 PM</text>
-<path class="s2" d="M516.0,780.0h122.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.7z"><title>Lexington Av Borough Hall 8 [4] Bowling Green 2:14 to 3:14 PM, AW2 capacity (% full): 8,800 (21%)</title></path>
-<text x="646.7" y="790.0">8,800 (21%)</text>
-<path class="s1" d="M516.0,794.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>Lexington Av Borough Hall 8 [4] Bowling Green 2:14 to 3:14 PM, Guideline capacity (% full): 4,000 (47%)</title></path>
-<text x="577.6" y="804.0">4,000 (47%)</text>
-<path class="s3" d="M516.0,808.0h163.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.0z"><title>Lexington Av Borough Hall 8 [4] Bowling Green 2:14 to 3:14 PM, AW3 capacity, a crush load (% full): 11,600 (16%)</title></path>
-<text x="687.0" y="818.0">11,600 (16%)</text>
-<text x="16.0" y="852.0" class="label" text-anchor="start">Manhattan Bridge</text>
-<text x="213.4" y="852.0" class="label" text-anchor="end">Atlantic Av</text>
-<circle cx="265.0" cy="848.0" r="7.5" fill="#eb6800"/><text x="265.0" y="851.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="253.0" y="852.0" class="label" text-anchor="end">6</text>
-<text x="285.0" y="852.0" class="label" text-anchor="start">Grand St</text>
-<text x="498.0" y="852.0" class="label" text-anchor="end">9:47 to 10:47 AM</text>
-<path class="s2" d="M516.0,828.0h117.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-117.0z"><title>Manhattan Bridge Atlantic Av 6 [D] Grand St 9:47 to 10:47 AM, AW2 capacity (% full): 8,400 (27%)</title></path>
-<text x="641.0" y="838.0">8,400 (27%)</text>
-<path class="s1" d="M516.0,842.0h58.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.2z"><title>Manhattan Bridge Atlantic Av 6 [D] Grand St 9:47 to 10:47 AM, Guideline capacity (% full): 4,320 (53%)</title></path>
-<text x="582.2" y="852.0">4,320 (53%)</text>
-<path class="s3" d="M516.0,856.0h152.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-152.6z"><title>Manhattan Bridge Atlantic Av 6 [D] Grand St 9:47 to 10:47 AM, AW3 capacity, a crush load (% full): 10,872 (21%)</title></path>
-<text x="676.6" y="866.0">10,872 (21%)</text>
-<text x="16.0" y="900.0" class="label" text-anchor="start">63 St</text>
-<text x="213.4" y="892.0" class="label" text-anchor="end">Lexington Av/</text>
-<text x="213.4" y="908.0" class="label" text-anchor="end">63 St</text>
-<circle cx="265.0" cy="896.0" r="7.5" fill="#eb6800"/><text x="265.0" y="899.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="253.0" y="900.0" class="label" text-anchor="end">5.4</text>
-<text x="285.0" y="900.0" class="label" text-anchor="start">57 St</text>
-<text x="498.0" y="900.0" class="label" text-anchor="end">10:35 to 11:35 AM</text>
-<path class="s2" d="M516.0,876.0h109.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.7z"><title>63 St Lexington Av/63 St 5.4 [F] 57 St 10:35 to 11:35 AM, AW2 capacity (% full): 7,894 (54%)</title></path>
-<text x="633.7" y="886.0">7,894 (54%)</text>
-<path class="s1" d="M516.0,890.0h39.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.1z"><title>63 St Lexington Av/63 St 5.4 [F] 57 St 10:35 to 11:35 AM, Guideline capacity (% full): 2,994 (143%)</title></path>
-<text x="563.1" y="900.0">2,994 (143%)</text>
-<path class="s3" d="M516.0,904.0h150.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-150.1z"><title>63 St Lexington Av/63 St 5.4 [F] 57 St 10:35 to 11:35 AM, AW3 capacity, a crush load (% full): 10,698 (40%)</title></path>
-<text x="674.1" y="914.0">10,698 (40%)</text>
-<text x="16.0" y="948.0" class="label" text-anchor="start">Broadway</text>
-<text x="213.4" y="948.0" class="label" text-anchor="end">Court St</text>
-<circle cx="265.0" cy="944.0" r="7.5" fill="#f6bc26"/><text x="265.0" y="947.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="253.0" y="948.0" class="label" text-anchor="end">5.4</text>
-<text x="285.0" y="940.0" class="label" text-anchor="start">Whitehall St-</text>
-<text x="285.0" y="956.0" class="label" text-anchor="start">South Ferry</text>
-<text x="498.0" y="948.0" class="label" text-anchor="end">12:24 to 1:24 PM</text>
-<path class="s2" d="M516.0,924.0h109.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.7z"><title>Broadway Court St 5.4 [R] Whitehall St-South Ferry 12:24 to 1:24 PM, AW2 capacity (% full): 7,894 (12%)</title></path>
-<text x="633.7" y="934.0">7,894 (12%)</text>
-<path class="s1" d="M516.0,938.0h39.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.1z"><title>Broadway Court St 5.4 [R] Whitehall St-South Ferry 12:24 to 1:24 PM, Guideline capacity (% full): 2,994 (32%)</title></path>
-<text x="563.1" y="948.0">2,994 (32%)</text>
-<path class="s3" d="M516.0,952.0h150.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-150.1z"><title>Broadway Court St 5.4 [R] Whitehall St-South Ferry 12:24 to 1:24 PM, AW3 capacity, a crush load (% full): 10,698 (9%)</title></path>
-<text x="674.1" y="962.0">10,698 (9%)</text>
-<text x="16.0" y="996.0" class="label" text-anchor="start">6 Av</text>
-<text x="213.4" y="996.0" class="label" text-anchor="end">York St</text>
-<circle cx="265.0" cy="992.0" r="7.5" fill="#eb6800"/><text x="265.0" y="995.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="253.0" y="996.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="996.0" class="label" text-anchor="start">East Broadway</text>
-<text x="498.0" y="996.0" class="label" text-anchor="end">1:22 to 2:22 PM</text>
-<path class="s2" d="M516.0,972.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>6 Av York St 5 [F] East Broadway 1:22 to 2:22 PM, AW2 capacity (% full): 7,250 (53%)</title></path>
-<text x="624.4" y="982.0">7,250 (53%)</text>
-<path class="s1" d="M516.0,986.0h35.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.6z"><title>6 Av York St 5 [F] East Broadway 1:22 to 2:22 PM, Guideline capacity (% full): 2,750 (140%)</title></path>
-<text x="559.6" y="996.0">2,750 (140%)</text>
-<path class="s3" d="M516.0,1000.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>6 Av York St 5 [F] East Broadway 1:22 to 2:22 PM, AW3 capacity, a crush load (% full): 9,825 (39%)</title></path>
-<text x="661.5" y="1010.0">9,825 (39%)</text>
-<text x="16.0" y="1044.0" class="label" text-anchor="start">53 St</text>
-<text x="213.4" y="1044.0" class="label" text-anchor="end">Court Sq-23 St</text>
-<circle cx="265.0" cy="1040.0" r="7.5" fill="#0062cf"/><text x="265.0" y="1043.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="253.0" y="1044.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="1036.0" class="label" text-anchor="start">Lexington Av/</text>
-<text x="285.0" y="1052.0" class="label" text-anchor="start">53 St</text>
-<text x="498.0" y="1044.0" class="label" text-anchor="end">9:42 to 10:42 AM</text>
-<path class="s2" d="M516.0,1020.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>53 St Court Sq-23 St 5 [E] Lexington Av/53 St 9:42 to 10:42 AM, AW2 capacity (% full): 7,250 (52%)</title></path>
-<text x="624.4" y="1030.0">7,250 (52%)</text>
-<path class="s1" d="M516.0,1034.0h35.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.6z"><title>53 St Court Sq-23 St 5 [E] Lexington Av/53 St 9:42 to 10:42 AM, Guideline capacity (% full): 2,750 (137%)</title></path>
-<text x="559.6" y="1044.0">2,750 (137%)</text>
-<path class="s3" d="M516.0,1048.0h137.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-137.5z"><title>53 St Court Sq-23 St 5 [E] Lexington Av/53 St 9:42 to 10:42 AM, AW3 capacity, a crush load (% full): 9,825 (38%)</title></path>
-<text x="661.5" y="1058.0">9,825 (38%)</text>
-<text x="16.0" y="1084.0" class="label" text-anchor="start">8 Av</text>
-<text x="16.0" y="1100.0" class="label" text-anchor="start">local</text>
-<text x="213.4" y="1092.0" class="label" text-anchor="end">72 St</text>
-<circle cx="265.0" cy="1088.0" r="7.5" fill="#0062cf"/><text x="265.0" y="1091.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="253.0" y="1092.0" class="label" text-anchor="end">5</text>
-<text x="285.0" y="1084.0" class="label" text-anchor="start">59 St-</text>
-<text x="285.0" y="1100.0" class="label" text-anchor="start">Columbus Circle</text>
-<text x="498.0" y="1092.0" class="label" text-anchor="end">5:11 to 6:11 PM</text>
-<path class="s2" d="M516.0,1068.0h90.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.5z"><title>8 Av local 72 St 5 [C] 59 St-Columbus Circle 5:11 to 6:11 PM, AW2 capacity (% full): 6,563 (60%)</title></path>
-<text x="614.5" y="1078.0">6,563 (60%)</text>
-<path class="s1" d="M516.0,1082.0h31.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-31.8z"><title>8 Av local 72 St 5 [C] 59 St-Columbus Circle 5:11 to 6:11 PM, Guideline capacity (% full): 2,489 (158%)</title></path>
-<text x="555.8" y="1092.0">2,489 (158%)</text>
-<path class="s3" d="M516.0,1096.0h126.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.3z"><title>8 Av local 72 St 5 [C] 59 St-Columbus Circle 5:11 to 6:11 PM, AW3 capacity, a crush load (% full): 9,052 (43%)</title></path>
-<text x="650.3" y="1106.0">9,052 (43%)</text>
+<text x="34" y="74">AW2 capacity (% full)</text>
+<rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
+<text x="206.4" y="74">Guideline capacity (% full)</text>
+<rect class="s3" x="392" y="64" width="12" height="12" rx="2"/>
+<text x="410" y="74">AW3 capacity, a crush load (% full)</text>
+<text x="16" y="118" class="head">Line</text>
+<text x="213.4" y="118" class="head" text-anchor="end">From</text>
+<text x="273" y="118" class="head" text-anchor="end">TPH</text>
+<text x="285" y="118" class="head">To</text>
+<text x="498" y="118" class="head" text-anchor="end">Peak Hour</text>
+<text x="696" y="102" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="696" y="1146" class="head" text-anchor="middle">Riders per Hour</text>
+<line class="grid" x1="516" x2="516" y1="124" y2="1112"/>
+<text x="516" y="118" text-anchor="middle">0</text>
+<text x="516" y="1128" text-anchor="middle">0</text>
+<line class="grid" x1="588" x2="588" y1="124" y2="1112"/>
+<text x="588" y="118" text-anchor="middle">5,000</text>
+<text x="588" y="1128" text-anchor="middle">5,000</text>
+<line class="grid" x1="660" x2="660" y1="124" y2="1112"/>
+<text x="660" y="118" text-anchor="middle">10,000</text>
+<text x="660" y="1128" text-anchor="middle">10,000</text>
+<line class="grid" x1="732" x2="732" y1="124" y2="1112"/>
+<text x="732" y="118" text-anchor="middle">15,000</text>
+<text x="732" y="1128" text-anchor="middle">15,000</text>
+<line class="grid" x1="804" x2="804" y1="124" y2="1112"/>
+<text x="804" y="118" text-anchor="middle">20,000</text>
+<text x="804" y="1128" text-anchor="middle">20,000</text>
+<line class="grid" x1="876" x2="876" y1="124" y2="1112"/>
+<text x="876" y="118" text-anchor="middle">25,000</text>
+<text x="876" y="1128" text-anchor="middle">25,000</text>
+<text x="16" y="156" class="label">Manhattan Bridge</text>
+<text x="213.4" y="148" class="label" text-anchor="end">DeKalb Av</text>
+<text x="213.4" y="164" class="label" text-anchor="end">Atlantic Av</text>
+<circle cx="265" cy="144" r="7.5" fill="#f6bc26"/><text x="265" y="147.8" class="b3">Q</text>
+<text x="253" y="148" class="label" text-anchor="end">8</text>
+<circle cx="265" cy="160" r="7.5" fill="#f6bc26"/><text x="265" y="163.8" class="b3">N</text>
+<text x="253" y="164" class="label" text-anchor="end">5.4</text>
+<text x="285" y="156" class="label">Canal St</text>
+<text x="498" y="156" class="label" text-anchor="end">10:19 to 11:19 AM</text>
+<path class="s2" d="M516,132h267a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="791" y="142">18,822 (32%)</text>
+<path class="s1" d="M516,146h135.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="659.4" y="156">9,680 (61%)</text>
+<path class="s3" d="M516,160h346.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="870.8" y="170">24,361 (24%)</text>
+<text x="16" y="204" class="label">Canarsie</text>
+<text x="213.4" y="204" class="label" text-anchor="end">Bedford Av</text>
+<circle cx="265" cy="200" r="7.5" fill="#7c858c"/><text x="265" y="203.8" class="b0">L</text>
+<text x="253" y="204" class="label" text-anchor="end">15</text>
+<text x="285" y="204" class="label">1 Av</text>
+<text x="498" y="204" class="label" text-anchor="end">2:01 to 3:01 PM</text>
+<path class="s2" d="M516,180h246.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="770.6" y="190">17,400 (30%)</text>
+<path class="s1" d="M516,194h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="615" y="204">6,600 (80%)</text>
+<path class="s3" d="M516,208h335.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="859.6" y="218">23,580 (22%)</text>
+<text x="16" y="252" class="label">Jamaica</text>
+<text x="213.4" y="252" class="label" text-anchor="end">Marcy Av</text>
+<circle cx="265" cy="240" r="7.5" fill="#8e5c33"/><text x="265" y="243.8" class="b0">J</text>
+<text x="253" y="244" class="label" text-anchor="end">7.1</text>
+<circle cx="265" cy="256" r="7.5" fill="#eb6800"/><text x="265" y="259.8" class="b0">M</text>
+<text x="253" y="260" class="label" text-anchor="end">7.1</text>
+<text x="285" y="244" class="label">Delancey St-</text>
+<text x="285" y="260" class="label">Essex St</text>
+<text x="498" y="252" class="label" text-anchor="end">2:05 to 3:05 PM</text>
+<path class="s2" d="M516,228h233.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="757.6" y="238">16,498 (15%)</text>
+<path class="s1" d="M516,242h86.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="610.1" y="252">6,258 (40%)</text>
+<path class="s3" d="M516,256h317.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="841.9" y="266">22,357 (11%)</text>
+<text x="16" y="292" class="label">Lexington Av</text>
+<text x="16" y="308" class="label">express</text>
+<text x="213.4" y="300" class="label" text-anchor="end">86 St</text>
+<circle cx="265" cy="288" r="7.5" fill="#009952"/><text x="265" y="291.8" class="b0">4</text>
+<text x="253" y="292" class="label" text-anchor="end">8</text>
+<circle cx="265" cy="304" r="7.5" fill="#009952"/><text x="265" y="307.8" class="b0">5</text>
+<text x="253" y="308" class="label" text-anchor="end">6.6</text>
+<text x="285" y="300" class="label">59 St</text>
+<text x="498" y="300" class="label" text-anchor="end">2:37 to 3:37 PM</text>
+<path class="s2" d="M516,276h226.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="750.6" y="286">16,011 (30%)</text>
+<path class="s1" d="M516,290h100.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="624.8" y="300">7,278 (67%)</text>
+<path class="s3" d="M516,304h299.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="823.9" y="314">21,106 (23%)</text>
+<text x="16" y="348" class="label">8 Av</text>
+<text x="213.4" y="348" class="label" text-anchor="end">High St</text>
+<circle cx="265" cy="336" r="7.5" fill="#0062cf"/><text x="265" y="339.8" class="b0">A</text>
+<text x="253" y="340" class="label" text-anchor="end">6.4</text>
+<circle cx="265" cy="352" r="7.5" fill="#0062cf"/><text x="265" y="355.8" class="b0">C</text>
+<text x="253" y="356" class="label" text-anchor="end">5</text>
+<text x="285" y="348" class="label">Fulton St</text>
+<text x="498" y="348" class="label" text-anchor="end">1:06 to 2:06 PM</text>
+<path class="s2" d="M516,324h225.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="749.1" y="334">15,908 (31%)</text>
+<path class="s1" d="M516,338h82.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="606.9" y="348">6,034 (82%)</text>
+<path class="s3" d="M516,352h314.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="838.3" y="362">22,102 (22%)</text>
+<text x="16" y="388" class="label">8 Av</text>
+<text x="16" y="404" class="label">express</text>
+<text x="213.4" y="396" class="label" text-anchor="end">125 St</text>
+<circle cx="265" cy="384" r="7.5" fill="#0062cf"/><text x="265" y="387.8" class="b0">A</text>
+<text x="253" y="388" class="label" text-anchor="end">6</text>
+<circle cx="265" cy="400" r="7.5" fill="#eb6800"/><text x="265" y="403.8" class="b0">D</text>
+<text x="253" y="404" class="label" text-anchor="end">5</text>
+<text x="285" y="388" class="label">59 St-</text>
+<text x="285" y="404" class="label">Columbus Circle</text>
+<text x="498" y="396" class="label" text-anchor="end">1:35 to 2:35 PM</text>
+<path class="s2" d="M516,372h222.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="746.1" y="382">15,700 (32%)</text>
+<path class="s1" d="M516,386h95.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="619.4" y="396">6,900 (73%)</text>
+<path class="s3" d="M516,400h301.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="825.4" y="410">21,210 (24%)</text>
+<text x="16" y="436" class="label">Broadway-7 Av</text>
+<text x="16" y="452" class="label">express</text>
+<text x="213.4" y="444" class="label" text-anchor="end">72 St</text>
+<circle cx="265" cy="432" r="7.5" fill="#d82233"/><text x="265" y="435.8" class="b0">2</text>
+<text x="253" y="436" class="label" text-anchor="end">8</text>
+<circle cx="265" cy="448" r="7.5" fill="#d82233"/><text x="265" y="451.8" class="b0">3</text>
+<text x="253" y="452" class="label" text-anchor="end">6</text>
+<text x="285" y="444" class="label">Times Sq-42 St</text>
+<text x="498" y="444" class="label" text-anchor="end">1:25 to 2:25 PM</text>
+<path class="s2" d="M516,420h217.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="741.8" y="430">15,400 (43%)</text>
+<path class="s1" d="M516,434h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="620.8" y="444">7,000 (95%)</text>
+<path class="s3" d="M516,448h288.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="812.3" y="458">20,300 (33%)</text>
+<text x="16" y="492" class="label">Eastern Pkwy</text>
+<text x="213.4" y="492" class="label" text-anchor="end">Clark St</text>
+<circle cx="265" cy="480" r="7.5" fill="#d82233"/><text x="265" y="483.8" class="b0">2</text>
+<text x="253" y="484" class="label" text-anchor="end">7.4</text>
+<circle cx="265" cy="496" r="7.5" fill="#d82233"/><text x="265" y="499.8" class="b0">3</text>
+<text x="253" y="500" class="label" text-anchor="end">6.6</text>
+<text x="285" y="492" class="label">Wall St</text>
+<text x="498" y="492" class="label" text-anchor="end">12:45 to 1:45 PM</text>
+<path class="s2" d="M516,468h217.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="741.8" y="478">15,400 (21%)</text>
+<path class="s1" d="M516,482h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="620.8" y="492">7,000 (47%)</text>
+<path class="s3" d="M516,496h288.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="812.3" y="506">20,300 (16%)</text>
+<text x="16" y="552" class="label">Broadway</text>
+<text x="213.4" y="528" class="label" text-anchor="end">Queensboro</text>
+<text x="213.4" y="544" class="label" text-anchor="end">Plaza</text>
+<text x="213.4" y="560" class="label" text-anchor="end">Queens Plaza</text>
+<circle cx="265" cy="524" r="7.5" fill="#f6bc26"/><text x="265" y="527.8" class="b3">N</text>
+<text x="253" y="528" class="label" text-anchor="end">5</text>
+<circle cx="265" cy="556" r="7.5" fill="#f6bc26"/><text x="265" y="559.8" class="b3">R</text>
+<text x="253" y="560" class="label" text-anchor="end">5</text>
+<text x="285" y="544" class="label">Lexington Av/</text>
+<text x="285" y="560" class="label">59 St</text>
+<text x="498" y="552" class="label" text-anchor="end">10:14 to 11:14 AM</text>
+<path class="s2" d="M516,528h201.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="725.2" y="538">14,250 (35%)</text>
+<path class="s1" d="M516,542h87.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="611.4" y="552">6,350 (79%)</text>
+<path class="s3" d="M516,556h267.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="791.9" y="566">18,885 (27%)</text>
+<text x="16" y="612" class="label">Flushing</text>
+<text x="213.4" y="604" class="label" text-anchor="end">Vernon Blvd-</text>
+<text x="213.4" y="620" class="label" text-anchor="end">Jackson Av</text>
+<circle cx="265" cy="608" r="7.5" fill="#9a38a1"/><text x="265" y="611.8" class="b0">7</text>
+<text x="253" y="612" class="label" text-anchor="end">11.1</text>
+<text x="285" y="604" class="label">Grand Central-</text>
+<text x="285" y="620" class="label">42 St</text>
+<text x="498" y="612" class="label" text-anchor="end">9:17 to 10:17 AM</text>
+<path class="s2" d="M516,588h189.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="713.6" y="598">13,444 (38%)</text>
+<path class="s1" d="M516,602h84a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="608" y="612">6,111 (83%)</text>
+<path class="s3" d="M516,616h251.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="775.2" y="626">17,722 (29%)</text>
+<text x="16" y="660" class="label">63 St</text>
+<text x="213.4" y="652" class="label" text-anchor="end">Lexington Av/</text>
+<text x="213.4" y="668" class="label" text-anchor="end">63 St</text>
+<circle cx="265" cy="656" r="7.5" fill="#f6bc26"/><text x="265" y="659.8" class="b3">Q</text>
+<text x="253" y="660" class="label" text-anchor="end">8</text>
+<text x="285" y="660" class="label">57 St-7 Av</text>
+<text x="498" y="660" class="label" text-anchor="end">6:07 to 7:07 PM</text>
+<path class="s2" d="M516,636h157.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="681.3" y="646">11,200 (33%)</text>
+<path class="s1" d="M516,650h78.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="602.9" y="660">5,760 (64%)</text>
+<path class="s3" d="M516,664h204.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="728.7" y="674">14,496 (25%)</text>
+<text x="16" y="700" class="label">Broadway-7 Av</text>
+<text x="16" y="716" class="label">local</text>
+<text x="213.4" y="700" class="label" text-anchor="end">66 St-</text>
+<text x="213.4" y="716" class="label" text-anchor="end">Lincoln Center</text>
+<circle cx="265" cy="704" r="7.5" fill="#d82233"/><text x="265" y="707.8" class="b0">1</text>
+<text x="253" y="708" class="label" text-anchor="end">10</text>
+<text x="285" y="700" class="label">59 St-</text>
+<text x="285" y="716" class="label">Columbus Circle</text>
+<text x="498" y="708" class="label" text-anchor="end">4:06 to 5:06 PM</text>
+<path class="s2" d="M516,684h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="678.4" y="694">11,000 (43%)</text>
+<path class="s1" d="M516,698h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="592" y="708">5,000 (95%)</text>
+<path class="s3" d="M516,712h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="728.8" y="722">14,500 (33%)</text>
+<text x="16" y="748" class="label">Lexington Av</text>
+<text x="16" y="764" class="label">local</text>
+<text x="213.4" y="748" class="label" text-anchor="end">68 St-</text>
+<text x="213.4" y="764" class="label" text-anchor="end">Hunter College</text>
+<circle cx="265" cy="752" r="7.5" fill="#009952"/><text x="265" y="755.8" class="b0">6</text>
+<text x="253" y="756" class="label" text-anchor="end">10</text>
+<text x="285" y="756" class="label">59 St</text>
+<text x="498" y="756" class="label" text-anchor="end">3:57 to 4:57 PM</text>
+<path class="s2" d="M516,732h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="678.4" y="742">11,000 (41%)</text>
+<path class="s1" d="M516,746h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="592" y="756">5,000 (90%)</text>
+<path class="s3" d="M516,760h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="728.8" y="770">14,500 (31%)</text>
+<text x="16" y="804" class="label">Lexington Av</text>
+<text x="213.4" y="804" class="label" text-anchor="end">Borough Hall</text>
+<circle cx="265" cy="800" r="7.5" fill="#009952"/><text x="265" y="803.8" class="b0">4</text>
+<text x="253" y="804" class="label" text-anchor="end">8</text>
+<text x="285" y="804" class="label">Bowling Green</text>
+<text x="498" y="804" class="label" text-anchor="end">2:14 to 3:14 PM</text>
+<path class="s2" d="M516,780h122.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="646.7" y="790">8,800 (21%)</text>
+<path class="s1" d="M516,794h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="577.6" y="804">4,000 (47%)</text>
+<path class="s3" d="M516,808h163a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="687" y="818">11,600 (16%)</text>
+<text x="16" y="852" class="label">Manhattan Bridge</text>
+<text x="213.4" y="852" class="label" text-anchor="end">Atlantic Av</text>
+<circle cx="265" cy="848" r="7.5" fill="#eb6800"/><text x="265" y="851.8" class="b0">D</text>
+<text x="253" y="852" class="label" text-anchor="end">6</text>
+<text x="285" y="852" class="label">Grand St</text>
+<text x="498" y="852" class="label" text-anchor="end">9:47 to 10:47 AM</text>
+<path class="s2" d="M516,828h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="641" y="838">8,400 (27%)</text>
+<path class="s1" d="M516,842h58.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="582.2" y="852">4,320 (53%)</text>
+<path class="s3" d="M516,856h152.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="676.6" y="866">10,872 (21%)</text>
+<text x="16" y="900" class="label">63 St</text>
+<text x="213.4" y="892" class="label" text-anchor="end">Lexington Av/</text>
+<text x="213.4" y="908" class="label" text-anchor="end">63 St</text>
+<circle cx="265" cy="896" r="7.5" fill="#eb6800"/><text x="265" y="899.8" class="b0">F</text>
+<text x="253" y="900" class="label" text-anchor="end">5.4</text>
+<text x="285" y="900" class="label">57 St</text>
+<text x="498" y="900" class="label" text-anchor="end">10:35 to 11:35 AM</text>
+<path class="s2" d="M516,876h109.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="633.7" y="886">7,894 (54%)</text>
+<path class="s1" d="M516,890h39.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="563.1" y="900">2,994 (143%)</text>
+<path class="s3" d="M516,904h150.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="674.1" y="914">10,698 (40%)</text>
+<text x="16" y="948" class="label">Broadway</text>
+<text x="213.4" y="948" class="label" text-anchor="end">Court St</text>
+<circle cx="265" cy="944" r="7.5" fill="#f6bc26"/><text x="265" y="947.8" class="b3">R</text>
+<text x="253" y="948" class="label" text-anchor="end">5.4</text>
+<text x="285" y="940" class="label">Whitehall St-</text>
+<text x="285" y="956" class="label">South Ferry</text>
+<text x="498" y="948" class="label" text-anchor="end">12:24 to 1:24 PM</text>
+<path class="s2" d="M516,924h109.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="633.7" y="934">7,894 (12%)</text>
+<path class="s1" d="M516,938h39.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="563.1" y="948">2,994 (32%)</text>
+<path class="s3" d="M516,952h150.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="674.1" y="962">10,698 (9%)</text>
+<text x="16" y="996" class="label">6 Av</text>
+<text x="213.4" y="996" class="label" text-anchor="end">York St</text>
+<circle cx="265" cy="992" r="7.5" fill="#eb6800"/><text x="265" y="995.8" class="b0">F</text>
+<text x="253" y="996" class="label" text-anchor="end">5</text>
+<text x="285" y="996" class="label">East Broadway</text>
+<text x="498" y="996" class="label" text-anchor="end">1:22 to 2:22 PM</text>
+<path class="s2" d="M516,972h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="624.4" y="982">7,250 (53%)</text>
+<path class="s1" d="M516,986h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="559.6" y="996">2,750 (140%)</text>
+<path class="s3" d="M516,1000h137.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="661.5" y="1010">9,825 (39%)</text>
+<text x="16" y="1044" class="label">53 St</text>
+<text x="213.4" y="1044" class="label" text-anchor="end">Court Sq-23 St</text>
+<circle cx="265" cy="1040" r="7.5" fill="#0062cf"/><text x="265" y="1043.8" class="b0">E</text>
+<text x="253" y="1044" class="label" text-anchor="end">5</text>
+<text x="285" y="1036" class="label">Lexington Av/</text>
+<text x="285" y="1052" class="label">53 St</text>
+<text x="498" y="1044" class="label" text-anchor="end">9:42 to 10:42 AM</text>
+<path class="s2" d="M516,1020h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="624.4" y="1030">7,250 (52%)</text>
+<path class="s1" d="M516,1034h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="559.6" y="1044">2,750 (137%)</text>
+<path class="s3" d="M516,1048h137.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="661.5" y="1058">9,825 (38%)</text>
+<text x="16" y="1084" class="label">8 Av</text>
+<text x="16" y="1100" class="label">local</text>
+<text x="213.4" y="1092" class="label" text-anchor="end">72 St</text>
+<circle cx="265" cy="1088" r="7.5" fill="#0062cf"/><text x="265" y="1091.8" class="b0">C</text>
+<text x="253" y="1092" class="label" text-anchor="end">5</text>
+<text x="285" y="1084" class="label">59 St-</text>
+<text x="285" y="1100" class="label">Columbus Circle</text>
+<text x="498" y="1092" class="label" text-anchor="end">5:11 to 6:11 PM</text>
+<path class="s2" d="M516,1068h90.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="614.5" y="1078">6,563 (60%)</text>
+<path class="s1" d="M516,1082h31.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="555.8" y="1092">2,489 (158%)</text>
+<path class="s3" d="M516,1096h126.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="650.3" y="1106">9,052 (43%)</text>
 </svg>

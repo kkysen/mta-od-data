@@ -17,116 +17,120 @@ text {
 .s1 { fill: var(--s1); }
 .s2 { fill: var(--s2); }
 .s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Riders per Train-km</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
-<text x="58.1" y="94.0" class="head" text-anchor="end">Route</text>
-<text x="399.1" y="78.0" class="head" text-anchor="middle">Riders per Train-km</text>
-<text x="399.1" y="758.0" class="head" text-anchor="middle">Riders per Train-km</text>
+<text x="16" y="31" class="title">Riders per Train-km</text>
+<text x="16" y="51">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
+<text x="58.1" y="94" class="head" text-anchor="end">Route</text>
+<text x="399.1" y="78" class="head" text-anchor="middle">Riders per Train-km</text>
+<text x="399.1" y="758" class="head" text-anchor="middle">Riders per Train-km</text>
 <line class="grid" x1="76.1" x2="76.1" y1="100" y2="724"/>
-<text x="76.1" y="94.0" text-anchor="middle">0</text>
-<text x="76.1" y="740.0" text-anchor="middle">0</text>
+<text x="76.1" y="94" text-anchor="middle">0</text>
+<text x="76.1" y="740" text-anchor="middle">0</text>
 <line class="grid" x1="291.4" x2="291.4" y1="100" y2="724"/>
-<text x="291.4" y="94.0" text-anchor="middle">50</text>
-<text x="291.4" y="740.0" text-anchor="middle">50</text>
+<text x="291.4" y="94" text-anchor="middle">50</text>
+<text x="291.4" y="740" text-anchor="middle">50</text>
 <line class="grid" x1="506.8" x2="506.8" y1="100" y2="724"/>
-<text x="506.8" y="94.0" text-anchor="middle">100</text>
-<text x="506.8" y="740.0" text-anchor="middle">100</text>
+<text x="506.8" y="94" text-anchor="middle">100</text>
+<text x="506.8" y="740" text-anchor="middle">100</text>
 <line class="grid" x1="722.1" x2="722.1" y1="100" y2="724"/>
-<text x="722.1" y="94.0" text-anchor="middle">150</text>
-<text x="722.1" y="740.0" text-anchor="middle">150</text>
-<circle cx="50.1" cy="114.0" r="7.5" fill="#7c858c"/><text x="50.1" y="117.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<path class="s0" d="M76.1,108.0h610.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-610.6z"><title>GS, Sep 2025: 142.7</title></path>
-<text x="694.7" y="118.0">142.7</text>
-<polygon points="50.1,126.5 57.6,134.0 50.1,141.5 42.6,134.0" fill="#9a38a1"/><text x="50.1" y="137.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<path class="s0" d="M76.1,128.0h269.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-269.9z"><title>7X, Sep 2025: 63.6</title></path>
-<text x="354.0" y="138.0">63.6</text>
-<polygon points="50.1,146.5 57.6,154.0 50.1,161.5 42.6,154.0" fill="#009952"/><text x="50.1" y="157.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<path class="s0" d="M76.1,148.0h229.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-229.0z"><title>6X, Sep 2025: 54.1</title></path>
-<text x="313.1" y="158.0">54.1</text>
-<circle cx="50.1" cy="174.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="177.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<path class="s0" d="M76.1,168.0h225.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-225.6z"><title>7, Sep 2025: 53.3</title></path>
-<text x="309.6" y="178.0">53.3</text>
-<circle cx="50.1" cy="194.0" r="7.5" fill="#9a38a1"/><text x="48.3" y="197.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text><text x="53.7" y="194.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,188.0h219.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-219.1z"><title>7L, Sep 2025: 51.8</title></path>
-<text x="303.2" y="198.0">51.8</text>
-<circle cx="50.1" cy="214.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="217.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<path class="s0" d="M76.1,208.0h213.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-213.9z"><title>W, Sep 2025: 50.6</title></path>
-<text x="298.0" y="218.0">50.6</text>
-<circle cx="50.1" cy="234.0" r="7.5" fill="#d82233"/><text x="50.1" y="237.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<path class="s0" d="M76.1,228.0h207.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-207.9z"><title>1, Sep 2025: 49.2</title></path>
-<text x="292.0" y="238.0">49.2</text>
-<circle cx="50.1" cy="254.0" r="7.5" fill="#009952"/><text x="50.1" y="257.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<path class="s0" d="M76.1,248.0h193.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-193.7z"><title>6, Sep 2025: 45.9</title></path>
-<text x="277.8" y="258.0">45.9</text>
-<circle cx="50.1" cy="274.0" r="7.5" fill="#7c858c"/><text x="50.1" y="277.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,268.0h192.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-192.0z"><title>L, Sep 2025: 45.5</title></path>
-<text x="276.1" y="278.0">45.5</text>
-<circle cx="50.1" cy="294.0" r="7.5" fill="#009952"/><text x="48.3" y="297.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text><text x="53.7" y="294.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,288.0h186.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-186.8z"><title>6L, Sep 2025: 44.3</title></path>
-<text x="270.9" y="298.0">44.3</text>
-<circle cx="50.1" cy="314.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="317.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<path class="s0" d="M76.1,308.0h182.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.9z"><title>Q, Sep 2025: 43.4</title></path>
-<text x="267.0" y="318.0">43.4</text>
-<circle cx="50.1" cy="334.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="337.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<path class="s0" d="M76.1,328.0h182.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.5z"><title>Z, Sep 2025: 43.3</title></path>
-<text x="266.6" y="338.0">43.3</text>
-<polygon points="50.1,346.5 57.6,354.0 50.1,361.5 42.6,354.0" fill="#eb6800"/><text x="50.1" y="357.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,348.0h174.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.3z"><title>FX, Sep 2025: 41.4</title></path>
-<text x="258.4" y="358.0">41.4</text>
-<circle cx="50.1" cy="374.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="377.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<path class="s0" d="M76.1,368.0h173.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-173.0z"><title>R, Sep 2025: 41.1</title></path>
-<text x="257.1" y="378.0">41.1</text>
-<circle cx="50.1" cy="394.0" r="7.5" fill="#0062cf"/><text x="50.1" y="397.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<path class="s0" d="M76.1,388.0h172.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.2z"><title>E, Sep 2025: 40.9</title></path>
-<text x="256.2" y="398.0">40.9</text>
-<circle cx="50.1" cy="414.0" r="7.5" fill="#0062cf"/><text x="50.1" y="417.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<path class="s0" d="M76.1,408.0h163.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.5z"><title>C, Sep 2025: 38.9</title></path>
-<text x="247.6" y="418.0">38.9</text>
-<circle cx="50.1" cy="434.0" r="7.5" fill="#009952"/><text x="50.1" y="437.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<path class="s0" d="M76.1,428.0h153.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-153.2z"><title>4, Sep 2025: 36.5</title></path>
-<text x="237.3" y="438.0">36.5</text>
-<circle cx="50.1" cy="454.0" r="7.5" fill="#eb6800"/><text x="50.1" y="457.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<path class="s0" d="M76.1,448.0h144.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.6z"><title>B, Sep 2025: 34.5</title></path>
-<text x="228.7" y="458.0">34.5</text>
-<circle cx="50.1" cy="474.0" r="7.5" fill="#eb6800"/><text x="50.1" y="477.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<path class="s0" d="M76.1,468.0h144.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.2z"><title>M, Sep 2025: 34.4</title></path>
-<text x="228.2" y="478.0">34.4</text>
-<circle cx="50.1" cy="494.0" r="7.5" fill="#d82233"/><text x="50.1" y="497.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<path class="s0" d="M76.1,488.0h139.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.0z"><title>3, Sep 2025: 33.2</title></path>
-<text x="223.1" y="498.0">33.2</text>
-<circle cx="50.1" cy="514.0" r="7.5" fill="#eb6800"/><text x="50.1" y="517.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,508.0h138.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.1z"><title>F, Sep 2025: 33.0</title></path>
-<text x="222.2" y="518.0">33.0</text>
-<circle cx="50.1" cy="534.0" r="7.5" fill="#eb6800"/><text x="48.3" y="537.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text><text x="53.7" y="534.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,528.0h138.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.1z"><title>FL, Sep 2025: 33.0</title></path>
-<text x="222.2" y="538.0">33.0</text>
-<circle cx="50.1" cy="554.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="557.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<path class="s0" d="M76.1,548.0h134.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-134.3z"><title>N, Sep 2025: 32.1</title></path>
-<text x="218.3" y="558.0">32.1</text>
-<circle cx="50.1" cy="574.0" r="7.5" fill="#799534"/><text x="50.1" y="577.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<path class="s0" d="M76.1,568.0h132.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.5z"><title>G, Sep 2025: 31.7</title></path>
-<text x="216.6" y="578.0">31.7</text>
-<circle cx="50.1" cy="594.0" r="7.5" fill="#009952"/><text x="50.1" y="597.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<path class="s0" d="M76.1,588.0h126.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.9z"><title>5, Sep 2025: 30.4</title></path>
-<text x="211.0" y="598.0">30.4</text>
-<circle cx="50.1" cy="614.0" r="7.5" fill="#0062cf"/><text x="50.1" y="617.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<path class="s0" d="M76.1,608.0h119.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.2z"><title>A, Sep 2025: 28.6</title></path>
-<text x="203.3" y="618.0">28.6</text>
-<circle cx="50.1" cy="634.0" r="7.5" fill="#d82233"/><text x="50.1" y="637.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<path class="s0" d="M76.1,628.0h117.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-117.0z"><title>2, Sep 2025: 28.1</title></path>
-<text x="201.1" y="638.0">28.1</text>
-<circle cx="50.1" cy="654.0" r="7.5" fill="#7c858c"/><text x="48.3" y="657.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="654.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,648.0h114.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-114.4z"><title>FS, Sep 2025: 27.5</title></path>
-<text x="198.5" y="658.0">27.5</text>
-<circle cx="50.1" cy="674.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="677.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<path class="s0" d="M76.1,668.0h111.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.4z"><title>J, Sep 2025: 26.8</title></path>
-<text x="195.5" y="678.0">26.8</text>
-<circle cx="50.1" cy="694.0" r="7.5" fill="#eb6800"/><text x="50.1" y="697.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<path class="s0" d="M76.1,688.0h106.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.7z"><title>D, Sep 2025: 25.7</title></path>
-<text x="190.8" y="698.0">25.7</text>
-<circle cx="50.1" cy="714.0" r="7.5" fill="#7c858c"/><text x="48.3" y="717.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="714.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<path class="s0" d="M76.1,708.0h14.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.5z"><title>H, Sep 2025: 4.3</title></path>
-<text x="98.6" y="718.0">4.3</text>
+<text x="722.1" y="94" text-anchor="middle">150</text>
+<text x="722.1" y="740" text-anchor="middle">150</text>
+<circle cx="50.1" cy="114" r="7.5" fill="#7c858c"/><text x="50.1" y="117.8" class="b0">S</text>
+<path class="s0" d="M76.1,108h610.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="694.7" y="118">142.7</text>
+<polygon points="50.1,126.5 57.6,134 50.1,141.5 42.6,134" fill="#9a38a1"/><text x="50.1" y="137.2" class="b1">7</text>
+<path class="s0" d="M76.1,128h269.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="354" y="138">63.6</text>
+<polygon points="50.1,146.5 57.6,154 50.1,161.5 42.6,154" fill="#009952"/><text x="50.1" y="157.2" class="b1">6</text>
+<path class="s0" d="M76.1,148h229a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="313.1" y="158">54.1</text>
+<circle cx="50.1" cy="174" r="7.5" fill="#9a38a1"/><text x="50.1" y="177.8" class="b0">7</text>
+<path class="s0" d="M76.1,168h225.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="309.6" y="178">53.3</text>
+<circle cx="50.1" cy="194" r="7.5" fill="#9a38a1"/><text x="48.3" y="197.8" class="b0">7</text><text x="53.7" y="194" class="b2">L</text>
+<path class="s0" d="M76.1,188h219.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="303.2" y="198">51.8</text>
+<circle cx="50.1" cy="214" r="7.5" fill="#f6bc26"/><text x="50.1" y="217.8" class="b3">W</text>
+<path class="s0" d="M76.1,208h213.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="298" y="218">50.6</text>
+<circle cx="50.1" cy="234" r="7.5" fill="#d82233"/><text x="50.1" y="237.8" class="b0">1</text>
+<path class="s0" d="M76.1,228h207.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="292" y="238">49.2</text>
+<circle cx="50.1" cy="254" r="7.5" fill="#009952"/><text x="50.1" y="257.8" class="b0">6</text>
+<path class="s0" d="M76.1,248h193.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="277.8" y="258">45.9</text>
+<circle cx="50.1" cy="274" r="7.5" fill="#7c858c"/><text x="50.1" y="277.8" class="b0">L</text>
+<path class="s0" d="M76.1,268h192a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="276.1" y="278">45.5</text>
+<circle cx="50.1" cy="294" r="7.5" fill="#009952"/><text x="48.3" y="297.8" class="b0">6</text><text x="53.7" y="294" class="b2">L</text>
+<path class="s0" d="M76.1,288h186.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="270.9" y="298">44.3</text>
+<circle cx="50.1" cy="314" r="7.5" fill="#f6bc26"/><text x="50.1" y="317.8" class="b3">Q</text>
+<path class="s0" d="M76.1,308h182.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="267" y="318">43.4</text>
+<circle cx="50.1" cy="334" r="7.5" fill="#8e5c33"/><text x="50.1" y="337.8" class="b0">Z</text>
+<path class="s0" d="M76.1,328h182.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="266.6" y="338">43.3</text>
+<polygon points="50.1,346.5 57.6,354 50.1,361.5 42.6,354" fill="#eb6800"/><text x="50.1" y="357.2" class="b1">F</text>
+<path class="s0" d="M76.1,348h174.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="258.4" y="358">41.4</text>
+<circle cx="50.1" cy="374" r="7.5" fill="#f6bc26"/><text x="50.1" y="377.8" class="b3">R</text>
+<path class="s0" d="M76.1,368h173a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="257.1" y="378">41.1</text>
+<circle cx="50.1" cy="394" r="7.5" fill="#0062cf"/><text x="50.1" y="397.8" class="b0">E</text>
+<path class="s0" d="M76.1,388h172.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="256.2" y="398">40.9</text>
+<circle cx="50.1" cy="414" r="7.5" fill="#0062cf"/><text x="50.1" y="417.8" class="b0">C</text>
+<path class="s0" d="M76.1,408h163.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="247.6" y="418">38.9</text>
+<circle cx="50.1" cy="434" r="7.5" fill="#009952"/><text x="50.1" y="437.8" class="b0">4</text>
+<path class="s0" d="M76.1,428h153.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="237.3" y="438">36.5</text>
+<circle cx="50.1" cy="454" r="7.5" fill="#eb6800"/><text x="50.1" y="457.8" class="b0">B</text>
+<path class="s0" d="M76.1,448h144.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="228.7" y="458">34.5</text>
+<circle cx="50.1" cy="474" r="7.5" fill="#eb6800"/><text x="50.1" y="477.8" class="b0">M</text>
+<path class="s0" d="M76.1,468h144.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="228.2" y="478">34.4</text>
+<circle cx="50.1" cy="494" r="7.5" fill="#d82233"/><text x="50.1" y="497.8" class="b0">3</text>
+<path class="s0" d="M76.1,488h139a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="223.1" y="498">33.2</text>
+<circle cx="50.1" cy="514" r="7.5" fill="#eb6800"/><text x="50.1" y="517.8" class="b0">F</text>
+<path class="s0" d="M76.1,508h138.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="222.2" y="518">33.0</text>
+<circle cx="50.1" cy="534" r="7.5" fill="#eb6800"/><text x="48.3" y="537.8" class="b0">F</text><text x="53.7" y="534" class="b2">L</text>
+<path class="s0" d="M76.1,528h138.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="222.2" y="538">33.0</text>
+<circle cx="50.1" cy="554" r="7.5" fill="#f6bc26"/><text x="50.1" y="557.8" class="b3">N</text>
+<path class="s0" d="M76.1,548h134.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="218.3" y="558">32.1</text>
+<circle cx="50.1" cy="574" r="7.5" fill="#799534"/><text x="50.1" y="577.8" class="b0">G</text>
+<path class="s0" d="M76.1,568h132.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="216.6" y="578">31.7</text>
+<circle cx="50.1" cy="594" r="7.5" fill="#009952"/><text x="50.1" y="597.8" class="b0">5</text>
+<path class="s0" d="M76.1,588h126.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="211" y="598">30.4</text>
+<circle cx="50.1" cy="614" r="7.5" fill="#0062cf"/><text x="50.1" y="617.8" class="b0">A</text>
+<path class="s0" d="M76.1,608h119.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="203.3" y="618">28.6</text>
+<circle cx="50.1" cy="634" r="7.5" fill="#d82233"/><text x="50.1" y="637.8" class="b0">2</text>
+<path class="s0" d="M76.1,628h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="201.1" y="638">28.1</text>
+<circle cx="50.1" cy="654" r="7.5" fill="#7c858c"/><text x="48.3" y="657.8" class="b0">S</text><text x="53.7" y="654" class="b2">F</text>
+<path class="s0" d="M76.1,648h114.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="198.5" y="658">27.5</text>
+<circle cx="50.1" cy="674" r="7.5" fill="#8e5c33"/><text x="50.1" y="677.8" class="b0">J</text>
+<path class="s0" d="M76.1,668h111.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="195.5" y="678">26.8</text>
+<circle cx="50.1" cy="694" r="7.5" fill="#eb6800"/><text x="50.1" y="697.8" class="b0">D</text>
+<path class="s0" d="M76.1,688h106.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="190.8" y="698">25.7</text>
+<circle cx="50.1" cy="714" r="7.5" fill="#7c858c"/><text x="48.3" y="717.8" class="b0">S</text><text x="53.7" y="714" class="b2">R</text>
+<path class="s0" d="M76.1,708h14.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="98.6" y="718">4.3</text>
 </svg>

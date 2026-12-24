@@ -17,198 +17,202 @@ text {
 .s1 { fill: var(--s1); }
 .s2 { fill: var(--s2); }
 .s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load by Day, by % of Capacity</text>
-<text x="16.0" y="51.0">Average weekday, Saturday, and Sunday with fare evaders, 2026-10-15 to 2026-10-21</text>
+<text x="16" y="31" class="title">Each Route&#x27;s Peak Load by Day, by % of Capacity</text>
+<text x="16" y="51">Average weekday, Saturday, and Sunday with fare evaders, 2026-10-15 to 2026-10-21</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
-<text x="34.0" y="74.0">Weekday</text>
+<text x="34" y="74">Weekday</text>
 <rect class="s1" x="111.6" y="64" width="12" height="12" rx="2"/>
-<text x="129.6" y="74.0">Saturday</text>
-<rect class="s2" x="206.0" y="64" width="12" height="12" rx="2"/>
-<text x="224.0" y="74.0">Sunday</text>
-<text x="58.1" y="118.0" class="head" text-anchor="end">Route</text>
-<text x="401.2" y="102.0" class="head" text-anchor="middle">% of AW2</text>
-<text x="401.2" y="1362.0" class="head" text-anchor="middle">% of AW2</text>
+<text x="129.6" y="74">Saturday</text>
+<rect class="s2" x="206" y="64" width="12" height="12" rx="2"/>
+<text x="224" y="74">Sunday</text>
+<text x="58.1" y="118" class="head" text-anchor="end">Route</text>
+<text x="401.2" y="102" class="head" text-anchor="middle">% of AW2</text>
+<text x="401.2" y="1362" class="head" text-anchor="middle">% of AW2</text>
 <line class="grid" x1="76.1" x2="76.1" y1="124" y2="1328"/>
-<text x="76.1" y="118.0" text-anchor="middle">0</text>
-<text x="76.1" y="1344.0" text-anchor="middle">0</text>
+<text x="76.1" y="118" text-anchor="middle">0</text>
+<text x="76.1" y="1344" text-anchor="middle">0</text>
 <line class="grid" x1="206.1" x2="206.1" y1="124" y2="1328"/>
-<text x="206.1" y="118.0" text-anchor="middle">20</text>
-<text x="206.1" y="1344.0" text-anchor="middle">20</text>
+<text x="206.1" y="118" text-anchor="middle">20</text>
+<text x="206.1" y="1344" text-anchor="middle">20</text>
 <line class="grid" x1="336.2" x2="336.2" y1="124" y2="1328"/>
-<text x="336.2" y="118.0" text-anchor="middle">40</text>
-<text x="336.2" y="1344.0" text-anchor="middle">40</text>
+<text x="336.2" y="118" text-anchor="middle">40</text>
+<text x="336.2" y="1344" text-anchor="middle">40</text>
 <line class="grid" x1="466.2" x2="466.2" y1="124" y2="1328"/>
-<text x="466.2" y="118.0" text-anchor="middle">60</text>
-<text x="466.2" y="1344.0" text-anchor="middle">60</text>
+<text x="466.2" y="118" text-anchor="middle">60</text>
+<text x="466.2" y="1344" text-anchor="middle">60</text>
 <line class="grid" x1="596.3" x2="596.3" y1="124" y2="1328"/>
-<text x="596.3" y="118.0" text-anchor="middle">80</text>
-<text x="596.3" y="1344.0" text-anchor="middle">80</text>
+<text x="596.3" y="118" text-anchor="middle">80</text>
+<text x="596.3" y="1344" text-anchor="middle">80</text>
 <line class="grid" x1="726.3" x2="726.3" y1="124" y2="1328"/>
-<text x="726.3" y="118.0" text-anchor="middle">100</text>
-<text x="726.3" y="1344.0" text-anchor="middle">100</text>
-<circle cx="50.1" cy="152.0" r="7.5" fill="#eb6800"/><text x="50.1" y="155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,132.0h607.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-607.2z"><title>F, Weekday: 94%</title></path>
-<text x="691.3" y="142.0">94%</text>
-<path class="s1" d="M76.1,146.0h607.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-607.2z"><title>F, Saturday: 94%</title></path>
-<text x="691.3" y="156.0">94%</text>
-<path class="s2" d="M76.1,160.0h451.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-451.1z"><title>F, Sunday: 70%</title></path>
-<text x="535.2" y="170.0">70%</text>
-<circle cx="50.1" cy="200.0" r="7.5" fill="#7c858c"/><text x="50.1" y="203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,180.0h561.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-561.7z"><title>L, Weekday: 87%</title></path>
-<text x="645.8" y="190.0">87%</text>
-<path class="s1" d="M76.1,194.0h327.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-327.6z"><title>L, Saturday: 51%</title></path>
-<text x="411.7" y="204.0">51%</text>
-<path class="s2" d="M76.1,208.0h249.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-249.6z"><title>L, Sunday: 39%</title></path>
-<text x="333.7" y="218.0">39%</text>
-<circle cx="50.1" cy="248.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<path class="s0" d="M76.1,228.0h535.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-535.7z"><title>7, Weekday: 83%</title></path>
-<text x="619.8" y="238.0">83%</text>
-<path class="s1" d="M76.1,242.0h425.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-425.1z"><title>7, Saturday: 66%</title></path>
-<text x="509.2" y="252.0">66%</text>
-<path class="s2" d="M76.1,256.0h347.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-347.1z"><title>7, Sunday: 54%</title></path>
-<text x="431.2" y="266.0">54%</text>
-<circle cx="50.1" cy="296.0" r="7.5" fill="#009952"/><text x="50.1" y="299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<path class="s0" d="M76.1,276.0h535.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-535.7z"><title>4, Weekday: 83%</title></path>
-<text x="619.8" y="286.0">83%</text>
-<path class="s1" d="M76.1,290.0h399.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-399.1z"><title>4, Saturday: 62%</title></path>
-<text x="483.2" y="300.0">62%</text>
-<path class="s2" d="M76.1,304.0h275.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-275.6z"><title>4, Sunday: 43%</title></path>
-<text x="359.7" y="314.0">43%</text>
-<circle cx="50.1" cy="344.0" r="7.5" fill="#009952"/><text x="50.1" y="347.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<path class="s0" d="M76.1,324.0h529.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-529.2z"><title>5, Weekday: 82%</title></path>
-<text x="613.3" y="334.0">82%</text>
-<path class="s1" d="M76.1,338.0h269.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-269.1z"><title>5, Saturday: 42%</title></path>
-<text x="353.2" y="348.0">42%</text>
-<path class="s2" d="M76.1,352.0h204.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.1z"><title>5, Sunday: 32%</title></path>
-<text x="288.2" y="362.0">32%</text>
-<circle cx="50.1" cy="392.0" r="7.5" fill="#d82233"/><text x="50.1" y="395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<path class="s0" d="M76.1,372.0h496.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-496.7z"><title>2, Weekday: 77%</title></path>
-<text x="580.8" y="382.0">77%</text>
-<path class="s1" d="M76.1,386.0h438.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-438.1z"><title>2, Saturday: 68%</title></path>
-<text x="522.2" y="396.0">68%</text>
-<path class="s2" d="M76.1,400.0h308.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-308.1z"><title>2, Sunday: 48%</title></path>
-<text x="392.2" y="410.0">48%</text>
-<circle cx="50.1" cy="440.0" r="7.5" fill="#799534"/><text x="50.1" y="443.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<path class="s0" d="M76.1,420.0h490.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-490.2z"><title>G, Weekday: 76%</title></path>
-<text x="574.2" y="430.0">76%</text>
-<path class="s1" d="M76.1,434.0h269.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-269.1z"><title>G, Saturday: 42%</title></path>
-<text x="353.2" y="444.0">42%</text>
-<path class="s2" d="M76.1,448.0h171.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-171.6z"><title>G, Sunday: 27%</title></path>
-<text x="255.6" y="458.0">27%</text>
-<circle cx="50.1" cy="488.0" r="7.5" fill="#0062cf"/><text x="50.1" y="491.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<path class="s0" d="M76.1,468.0h464.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-464.2z"><title>E, Weekday: 72%</title></path>
-<text x="548.2" y="478.0">72%</text>
-<path class="s1" d="M76.1,482.0h418.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-418.6z"><title>E, Saturday: 65%</title></path>
-<text x="502.7" y="492.0">65%</text>
-<path class="s2" d="M76.1,496.0h399.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-399.1z"><title>E, Sunday: 62%</title></path>
-<text x="483.2" y="506.0">62%</text>
-<circle cx="50.1" cy="536.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="539.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<path class="s0" d="M76.1,516.0h457.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-457.6z"><title>Q, Weekday: 71%</title></path>
-<text x="541.7" y="526.0">71%</text>
-<path class="s1" d="M76.1,530.0h353.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-353.6z"><title>Q, Saturday: 55%</title></path>
-<text x="437.7" y="540.0">55%</text>
-<path class="s2" d="M76.1,544.0h347.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-347.1z"><title>Q, Sunday: 54%</title></path>
-<text x="431.2" y="554.0">54%</text>
-<circle cx="50.1" cy="584.0" r="7.5" fill="#d82233"/><text x="50.1" y="587.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<path class="s0" d="M76.1,564.0h438.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-438.1z"><title>3, Weekday: 68%</title></path>
-<text x="522.2" y="574.0">68%</text>
-<path class="s1" d="M76.1,578.0h399.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-399.1z"><title>3, Saturday: 62%</title></path>
-<text x="483.2" y="588.0">62%</text>
-<path class="s2" d="M76.1,592.0h269.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-269.1z"><title>3, Sunday: 42%</title></path>
-<text x="353.2" y="602.0">42%</text>
-<circle cx="50.1" cy="632.0" r="7.5" fill="#d82233"/><text x="50.1" y="635.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<path class="s0" d="M76.1,612.0h418.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-418.6z"><title>1, Weekday: 65%</title></path>
-<text x="502.7" y="622.0">65%</text>
-<path class="s1" d="M76.1,626.0h399.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-399.1z"><title>1, Saturday: 62%</title></path>
-<text x="483.2" y="636.0">62%</text>
-<path class="s2" d="M76.1,640.0h327.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-327.6z"><title>1, Sunday: 51%</title></path>
-<text x="411.7" y="650.0">51%</text>
-<circle cx="50.1" cy="680.0" r="7.5" fill="#0062cf"/><text x="50.1" y="683.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<path class="s0" d="M76.1,660.0h412.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-412.1z"><title>A, Weekday: 64%</title></path>
-<text x="496.2" y="670.0">64%</text>
-<path class="s1" d="M76.1,674.0h347.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-347.1z"><title>A, Saturday: 54%</title></path>
-<text x="431.2" y="684.0">54%</text>
-<path class="s2" d="M76.1,688.0h236.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-236.6z"><title>A, Sunday: 37%</title></path>
-<text x="320.7" y="698.0">37%</text>
-<circle cx="50.1" cy="728.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<path class="s0" d="M76.1,708.0h392.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-392.6z"><title>N, Weekday: 61%</title></path>
-<text x="476.7" y="718.0">61%</text>
-<path class="s1" d="M76.1,722.0h405.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-405.6z"><title>N, Saturday: 63%</title></path>
-<text x="489.7" y="732.0">63%</text>
-<path class="s2" d="M76.1,736.0h275.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-275.6z"><title>N, Sunday: 43%</title></path>
-<text x="359.7" y="746.0">43%</text>
-<circle cx="50.1" cy="776.0" r="7.5" fill="#eb6800"/><text x="50.1" y="779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<path class="s0" d="M76.1,756.0h392.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-392.6z"><title>B, Weekday: 61%</title></path>
-<text x="476.7" y="766.0">61%</text>
-<circle cx="50.1" cy="824.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<path class="s0" d="M76.1,804.0h379.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-379.6z"><title>W, Weekday: 59%</title></path>
-<text x="463.7" y="814.0">59%</text>
-<circle cx="50.1" cy="872.0" r="7.5" fill="#009952"/><text x="50.1" y="875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<path class="s0" d="M76.1,852.0h360.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-360.1z"><title>6, Weekday: 56%</title></path>
-<text x="444.2" y="862.0">56%</text>
-<path class="s1" d="M76.1,866.0h347.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-347.1z"><title>6, Saturday: 54%</title></path>
-<text x="431.2" y="876.0">54%</text>
-<path class="s2" d="M76.1,880.0h269.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-269.1z"><title>6, Sunday: 42%</title></path>
-<text x="353.2" y="890.0">42%</text>
-<circle cx="50.1" cy="920.0" r="7.5" fill="#eb6800"/><text x="50.1" y="923.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<path class="s0" d="M76.1,900.0h353.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-353.6z"><title>D, Weekday: 55%</title></path>
-<text x="437.7" y="910.0">55%</text>
-<path class="s1" d="M76.1,914.0h412.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-412.1z"><title>D, Saturday: 64%</title></path>
-<text x="496.2" y="924.0">64%</text>
-<path class="s2" d="M76.1,928.0h308.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-308.1z"><title>D, Sunday: 48%</title></path>
-<text x="392.2" y="938.0">48%</text>
-<circle cx="50.1" cy="968.0" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<path class="s0" d="M76.1,948.0h353.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-353.6z"><title>M, Weekday: 55%</title></path>
-<text x="437.7" y="958.0">55%</text>
-<path class="s1" d="M76.1,962.0h119.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.5z"><title>M, Saturday: 19%</title></path>
-<text x="203.6" y="972.0">19%</text>
-<path class="s2" d="M76.1,976.0h74.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.0z"><title>M, Sunday: 12%</title></path>
-<text x="158.1" y="986.0">12%</text>
-<circle cx="50.1" cy="1016.0" r="7.5" fill="#0062cf"/><text x="50.1" y="1019.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<path class="s0" d="M76.1,996.0h314.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.6z"><title>C, Weekday: 49%</title></path>
-<text x="398.7" y="1006.0">49%</text>
-<path class="s1" d="M76.1,1010.0h470.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-470.7z"><title>C, Saturday: 73%</title></path>
-<text x="554.7" y="1020.0">73%</text>
-<path class="s2" d="M76.1,1024.0h340.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-340.6z"><title>C, Sunday: 53%</title></path>
-<text x="424.7" y="1034.0">53%</text>
-<circle cx="50.1" cy="1064.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="1067.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<path class="s0" d="M76.1,1044.0h295.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-295.1z"><title>R, Weekday: 46%</title></path>
-<text x="379.2" y="1054.0">46%</text>
-<path class="s1" d="M76.1,1058.0h379.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-379.6z"><title>R, Saturday: 59%</title></path>
-<text x="463.7" y="1068.0">59%</text>
-<path class="s2" d="M76.1,1072.0h256.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-256.1z"><title>R, Sunday: 40%</title></path>
-<text x="340.2" y="1082.0">40%</text>
-<circle cx="50.1" cy="1112.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<path class="s0" d="M76.1,1092.0h275.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-275.6z"><title>J, Weekday: 43%</title></path>
-<text x="359.7" y="1102.0">43%</text>
-<path class="s1" d="M76.1,1106.0h301.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-301.6z"><title>J, Saturday: 47%</title></path>
-<text x="385.7" y="1116.0">47%</text>
-<path class="s2" d="M76.1,1120.0h152.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-152.1z"><title>J, Sunday: 24%</title></path>
-<text x="236.1" y="1130.0">24%</text>
-<circle cx="50.1" cy="1160.0" r="7.5" fill="#7c858c"/><text x="50.1" y="1163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<path class="s0" d="M76.1,1140.0h262.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-262.6z"><title>GS, Weekday: 41%</title></path>
-<text x="346.7" y="1150.0">41%</text>
-<path class="s1" d="M76.1,1154.0h145.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-145.5z"><title>GS, Saturday: 23%</title></path>
-<text x="229.6" y="1164.0">23%</text>
-<path class="s2" d="M76.1,1168.0h152.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-152.1z"><title>GS, Sunday: 24%</title></path>
-<text x="236.1" y="1178.0">24%</text>
-<circle cx="50.1" cy="1208.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<path class="s0" d="M76.1,1188.0h243.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-243.1z"><title>Z, Weekday: 38%</title></path>
-<text x="327.2" y="1198.0">38%</text>
-<circle cx="50.1" cy="1256.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1256.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,1236.0h165.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-165.1z"><title>FS, Weekday: 26%</title></path>
-<text x="249.1" y="1246.0">26%</text>
-<path class="s1" d="M76.1,1250.0h132.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.5z"><title>FS, Saturday: 21%</title></path>
-<text x="216.6" y="1260.0">21%</text>
-<path class="s2" d="M76.1,1264.0h106.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.5z"><title>FS, Sunday: 17%</title></path>
-<text x="190.6" y="1274.0">17%</text>
-<circle cx="50.1" cy="1304.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1304.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<path class="s0" d="M76.1,1284.0h35.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.0z"><title>H, Weekday: 6%</title></path>
-<text x="119.1" y="1294.0">6%</text>
-<path class="s1" d="M76.1,1298.0h22.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-22.0z"><title>H, Saturday: 4%</title></path>
-<text x="106.1" y="1308.0">4%</text>
-<path class="s2" d="M76.1,1312.0h22.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-22.0z"><title>H, Sunday: 4%</title></path>
-<text x="106.1" y="1322.0">4%</text>
+<text x="726.3" y="118" text-anchor="middle">100</text>
+<text x="726.3" y="1344" text-anchor="middle">100</text>
+<circle cx="50.1" cy="152" r="7.5" fill="#eb6800"/><text x="50.1" y="155.8" class="b0">F</text>
+<path class="s0" d="M76.1,132h607.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="691.3" y="142">94%</text>
+<path class="s1" d="M76.1,146h607.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="691.3" y="156">94%</text>
+<path class="s2" d="M76.1,160h451.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="535.2" y="170">70%</text>
+<circle cx="50.1" cy="200" r="7.5" fill="#7c858c"/><text x="50.1" y="203.8" class="b0">L</text>
+<path class="s0" d="M76.1,180h561.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="645.8" y="190">87%</text>
+<path class="s1" d="M76.1,194h327.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="411.7" y="204">51%</text>
+<path class="s2" d="M76.1,208h249.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="333.7" y="218">39%</text>
+<circle cx="50.1" cy="248" r="7.5" fill="#9a38a1"/><text x="50.1" y="251.8" class="b0">7</text>
+<path class="s0" d="M76.1,228h535.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="619.8" y="238">83%</text>
+<path class="s1" d="M76.1,242h425.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="509.2" y="252">66%</text>
+<path class="s2" d="M76.1,256h347.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="431.2" y="266">54%</text>
+<circle cx="50.1" cy="296" r="7.5" fill="#009952"/><text x="50.1" y="299.8" class="b0">4</text>
+<path class="s0" d="M76.1,276h535.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="619.8" y="286">83%</text>
+<path class="s1" d="M76.1,290h399.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="483.2" y="300">62%</text>
+<path class="s2" d="M76.1,304h275.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="359.7" y="314">43%</text>
+<circle cx="50.1" cy="344" r="7.5" fill="#009952"/><text x="50.1" y="347.8" class="b0">5</text>
+<path class="s0" d="M76.1,324h529.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="613.3" y="334">82%</text>
+<path class="s1" d="M76.1,338h269.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="353.2" y="348">42%</text>
+<path class="s2" d="M76.1,352h204.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="288.2" y="362">32%</text>
+<circle cx="50.1" cy="392" r="7.5" fill="#d82233"/><text x="50.1" y="395.8" class="b0">2</text>
+<path class="s0" d="M76.1,372h496.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="580.8" y="382">77%</text>
+<path class="s1" d="M76.1,386h438.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="522.2" y="396">68%</text>
+<path class="s2" d="M76.1,400h308.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="392.2" y="410">48%</text>
+<circle cx="50.1" cy="440" r="7.5" fill="#799534"/><text x="50.1" y="443.8" class="b0">G</text>
+<path class="s0" d="M76.1,420h490.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="574.2" y="430">76%</text>
+<path class="s1" d="M76.1,434h269.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="353.2" y="444">42%</text>
+<path class="s2" d="M76.1,448h171.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="255.6" y="458">27%</text>
+<circle cx="50.1" cy="488" r="7.5" fill="#0062cf"/><text x="50.1" y="491.8" class="b0">E</text>
+<path class="s0" d="M76.1,468h464.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="548.2" y="478">72%</text>
+<path class="s1" d="M76.1,482h418.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="502.7" y="492">65%</text>
+<path class="s2" d="M76.1,496h399.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="483.2" y="506">62%</text>
+<circle cx="50.1" cy="536" r="7.5" fill="#f6bc26"/><text x="50.1" y="539.8" class="b3">Q</text>
+<path class="s0" d="M76.1,516h457.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="541.7" y="526">71%</text>
+<path class="s1" d="M76.1,530h353.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="437.7" y="540">55%</text>
+<path class="s2" d="M76.1,544h347.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="431.2" y="554">54%</text>
+<circle cx="50.1" cy="584" r="7.5" fill="#d82233"/><text x="50.1" y="587.8" class="b0">3</text>
+<path class="s0" d="M76.1,564h438.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="522.2" y="574">68%</text>
+<path class="s1" d="M76.1,578h399.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="483.2" y="588">62%</text>
+<path class="s2" d="M76.1,592h269.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="353.2" y="602">42%</text>
+<circle cx="50.1" cy="632" r="7.5" fill="#d82233"/><text x="50.1" y="635.8" class="b0">1</text>
+<path class="s0" d="M76.1,612h418.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="502.7" y="622">65%</text>
+<path class="s1" d="M76.1,626h399.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="483.2" y="636">62%</text>
+<path class="s2" d="M76.1,640h327.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="411.7" y="650">51%</text>
+<circle cx="50.1" cy="680" r="7.5" fill="#0062cf"/><text x="50.1" y="683.8" class="b0">A</text>
+<path class="s0" d="M76.1,660h412.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="496.2" y="670">64%</text>
+<path class="s1" d="M76.1,674h347.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="431.2" y="684">54%</text>
+<path class="s2" d="M76.1,688h236.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="320.7" y="698">37%</text>
+<circle cx="50.1" cy="728" r="7.5" fill="#f6bc26"/><text x="50.1" y="731.8" class="b3">N</text>
+<path class="s0" d="M76.1,708h392.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="476.7" y="718">61%</text>
+<path class="s1" d="M76.1,722h405.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="489.7" y="732">63%</text>
+<path class="s2" d="M76.1,736h275.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="359.7" y="746">43%</text>
+<circle cx="50.1" cy="776" r="7.5" fill="#eb6800"/><text x="50.1" y="779.8" class="b0">B</text>
+<path class="s0" d="M76.1,756h392.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="476.7" y="766">61%</text>
+<circle cx="50.1" cy="824" r="7.5" fill="#f6bc26"/><text x="50.1" y="827.8" class="b3">W</text>
+<path class="s0" d="M76.1,804h379.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="463.7" y="814">59%</text>
+<circle cx="50.1" cy="872" r="7.5" fill="#009952"/><text x="50.1" y="875.8" class="b0">6</text>
+<path class="s0" d="M76.1,852h360.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="444.2" y="862">56%</text>
+<path class="s1" d="M76.1,866h347.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="431.2" y="876">54%</text>
+<path class="s2" d="M76.1,880h269.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="353.2" y="890">42%</text>
+<circle cx="50.1" cy="920" r="7.5" fill="#eb6800"/><text x="50.1" y="923.8" class="b0">D</text>
+<path class="s0" d="M76.1,900h353.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="437.7" y="910">55%</text>
+<path class="s1" d="M76.1,914h412.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="496.2" y="924">64%</text>
+<path class="s2" d="M76.1,928h308.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="392.2" y="938">48%</text>
+<circle cx="50.1" cy="968" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" class="b0">M</text>
+<path class="s0" d="M76.1,948h353.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="437.7" y="958">55%</text>
+<path class="s1" d="M76.1,962h119.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="203.6" y="972">19%</text>
+<path class="s2" d="M76.1,976h74a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="158.1" y="986">12%</text>
+<circle cx="50.1" cy="1016" r="7.5" fill="#0062cf"/><text x="50.1" y="1019.8" class="b0">C</text>
+<path class="s0" d="M76.1,996h314.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="398.7" y="1006">49%</text>
+<path class="s1" d="M76.1,1010h470.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="554.7" y="1020">73%</text>
+<path class="s2" d="M76.1,1024h340.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="424.7" y="1034">53%</text>
+<circle cx="50.1" cy="1064" r="7.5" fill="#f6bc26"/><text x="50.1" y="1067.8" class="b3">R</text>
+<path class="s0" d="M76.1,1044h295.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="379.2" y="1054">46%</text>
+<path class="s1" d="M76.1,1058h379.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="463.7" y="1068">59%</text>
+<path class="s2" d="M76.1,1072h256.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="340.2" y="1082">40%</text>
+<circle cx="50.1" cy="1112" r="7.5" fill="#8e5c33"/><text x="50.1" y="1115.8" class="b0">J</text>
+<path class="s0" d="M76.1,1092h275.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="359.7" y="1102">43%</text>
+<path class="s1" d="M76.1,1106h301.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="385.7" y="1116">47%</text>
+<path class="s2" d="M76.1,1120h152.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="236.1" y="1130">24%</text>
+<circle cx="50.1" cy="1160" r="7.5" fill="#7c858c"/><text x="50.1" y="1163.8" class="b0">S</text>
+<path class="s0" d="M76.1,1140h262.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="346.7" y="1150">41%</text>
+<path class="s1" d="M76.1,1154h145.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="229.6" y="1164">23%</text>
+<path class="s2" d="M76.1,1168h152.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="236.1" y="1178">24%</text>
+<circle cx="50.1" cy="1208" r="7.5" fill="#8e5c33"/><text x="50.1" y="1211.8" class="b0">Z</text>
+<path class="s0" d="M76.1,1188h243.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="327.2" y="1198">38%</text>
+<circle cx="50.1" cy="1256" r="7.5" fill="#7c858c"/><text x="48.3" y="1259.8" class="b0">S</text><text x="53.7" y="1256" class="b2">F</text>
+<path class="s0" d="M76.1,1236h165.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="249.1" y="1246">26%</text>
+<path class="s1" d="M76.1,1250h132.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="216.6" y="1260">21%</text>
+<path class="s2" d="M76.1,1264h106.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="190.6" y="1274">17%</text>
+<circle cx="50.1" cy="1304" r="7.5" fill="#7c858c"/><text x="48.3" y="1307.8" class="b0">S</text><text x="53.7" y="1304" class="b2">R</text>
+<path class="s0" d="M76.1,1284h35a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="119.1" y="1294">6%</text>
+<path class="s1" d="M76.1,1298h22a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="106.1" y="1308">4%</text>
+<path class="s2" d="M76.1,1312h22a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="106.1" y="1322">4%</text>
 </svg>

@@ -5,16 +5,20 @@ from itertools import pairwise
 import pytest
 
 from mta_od_data.analyze.common import Names
+from mta_od_data.bullets import BULLETS
 from mta_od_data.ridership import DEFAULT_LINES
 from mta_od_data.ridership.charts import (
+    BULLET_CLASSES,
     COLUMN_GAP,
     PAD,
     Chart,
+    bar_path,
     label_columns,
     label_width,
     one_line,
     stacked,
     table_charts,
+    tick_label,
 )
 from mta_od_data.ridership.day_types import (
     DAY_TYPES,
@@ -227,6 +231,30 @@ def test_a_charts_bars_have_their_shares_beside_them() -> None:
     svg = table_charts([*table, "| L | 1,500 | 75% | 2,000 |"], 1, "", [chart])["x"]
     assert ">1,500</text>" in svg
     assert ">2,000 (75%)</text>" in svg
+
+
+def test_an_axis_number_is_written_out() -> None:
+    ticks = (0.0, 3 * 0.1, 2.5, 200_000.0, 1_200_000.0)
+    assert [tick_label(t) for t in ticks] == ["0", "0.3", "2.5", "200,000", "1,200,000"]
+
+
+def test_a_bars_path_has_no_needless_digits() -> None:
+    long = bar_path(100, 20, 50, 12)
+    assert long == "M100,20h46a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H100z"
+    # A short bar's corners are smaller, and rounded like everything else.
+    short = bar_path(100.04, 20, 2.2091382124999996, 12)
+    assert short == "M100,20h0a2.2,2.2 0 0 1 2.2,2.2v7.6a2.2,2.2 0 0 1 -2.2,2.2H100z"
+
+
+def test_a_charts_bullets_share_their_styles() -> None:
+    table = ["| Route | Riders |", "| --- | --- |", *(f"| {r} | 1 |" for r in "LNE")]
+    chart = Chart("x", "X", ["Riders"], ["Riders"], "Riders")
+    svg = table_charts(table, 1, "", [chart])["x"]
+    assert "style=" not in svg
+    white, black = (
+        f'class="{BULLET_CLASSES[BULLETS[r].letter_style(10.5)]}"' for r in "LN"
+    )
+    assert (svg.count(white), svg.count(black)) == (2, 1)
 
 
 def test_a_routes_trains_an_hour_are_whole_unless_they_arent() -> None:
