@@ -26,7 +26,7 @@ import json5
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership.compute import base_route, pairs, track_hops
-from mta_od_data.ridership.day_types import DayType
+from mta_od_data.ridership.day_types import Dates, DayType
 
 HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
@@ -378,15 +378,6 @@ class Flow:
         for q, trains in other.trains.items():
             for route, n in trains.items():
                 self.trains[q][route] += n
-
-
-@dataclass(frozen=True, slots=True)
-class Dates:
-    """Some of a run's dates, by their rows in its manifest, to average over."""
-
-    dates: tuple[int, ...]
-    # How many days they stand for.
-    days: int
 
 
 @dataclass(frozen=True, slots=True)

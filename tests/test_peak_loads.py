@@ -15,10 +15,16 @@ from mta_od_data.ridership.charts import (
     stacked,
     table_charts,
 )
-from mta_od_data.ridership.day_types import DAY_TYPES, SATURDAY, WEEKDAY, listed
+from mta_od_data.ridership.day_types import (
+    DAY_TYPES,
+    SATURDAY,
+    WEEKDAY,
+    day_links,
+    described,
+    listed,
+)
 from mta_od_data.ridership.peak_loads import (
     day_hour,
-    day_links,
     hourly,
     matched,
     short_hour,
@@ -350,3 +356,18 @@ def test_every_kind_of_day_links_to_the_others() -> None:
 
 def test_a_list_in_words() -> None:
     assert [listed("abc"[:n]) for n in (1, 2, 3)] == ["a", "a and b", "a, b, and c"]
+
+
+def test_a_report_says_which_days_its_of() -> None:
+    manifest = [
+        {"date": "2026-10-16", "day_of_week": "Friday", "days": "5"},
+        {"date": "2026-10-17", "day_of_week": "Saturday", "days": "4"},
+    ]
+    assert [d.of(manifest).dates for d in (WEEKDAY, SATURDAY)] == [(0,), (1,)]
+    subtitle, riders = described([SATURDAY], manifest, "", "each load")
+    assert subtitle == "Average Saturday, 2026-10-17"
+    assert "Average Saturday riders, over 4 Saturdays as on 2026-10-17 (" in riders
+    subtitle, riders = described([WEEKDAY, SATURDAY], manifest, "", "each load")
+    highest = "the highest of an average weekday's and Saturday's"
+    assert subtitle == f"T{highest[1:]}, 2026-10-16 to 2026-10-17"
+    assert riders.startswith(f"Riders, each load {highest}, over 5 weekdays and 4 ")

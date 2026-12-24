@@ -12,9 +12,8 @@ from mta_od_data.ridership.average_loads import (
     highest_averages,
     hop_rows,
 )
-from mta_od_data.ridership.day_types import SUNDAY, WEEKDAY
+from mta_od_data.ridership.day_types import SUNDAY, WEEKDAY, Dates
 from mta_od_data.ridership.peak_loads_compute import (
-    Dates,
     Tracks,
     load_config,
     load_hops,

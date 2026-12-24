@@ -49,7 +49,7 @@ an ordinary date in that month with that weekday,
 with no holiday on it or the next date, and no clock change
 (see "representative-date rule" in [`raptor_design.md`](raptor_design.md)).
 August to December 2025 is 25 dates, Monday to Friday.
-`mta-od-data peak-loads` routes its Saturdays and Sundays too, 10 more.
+`by_trip.md` and `peak_loads.md` route its Saturdays and Sundays too, 10 more.
 
 - **`manifest.csv`**: one row per routed date.
   - `date`, and the `year`, `month`, and `day_of_week` of the OD data it stands for.
@@ -119,7 +119,7 @@ Each also has its charts beside it, `<report>-<chart>.svg`, linked at its end:
 its rows ranked by each of its measures, every row,
 each bar labelled with its number in the table.
 
-Every number but `peak_loads.md`'s is an average weekday over the routed range (Aug-Dec 2025),
+Every number but `by_trip.md`'s and `peak_loads.md`'s is an average weekday over the routed range (Aug-Dec 2025),
 with fare evaders added, since the OD data leaves them out
 (each date's riders over 1 less that quarter's evasion rate).
 Most reports have two columns of riders:
@@ -231,10 +231,14 @@ so not the few rush-hour Rs to 96 St fullest via Second Av,
 though an ![E](/src/mta_od_data/bullets/E.svg) to Jamaica-179 St fullest on Queens Blvd counts.
 
 - **Train**: its first departure and its terminals.
-- **Peak Load**: riders on board at its fullest, averaged over the weekdays it runs.
+- **Peak Load**: riders on board at its fullest, averaged over the days it runs.
 - **Train Length (ft)**, **Peak per Car\***: its length, and that load per 60 ft car of it.
 - **Peak Between**, **Leaving At**: where and when it's that full.
-- **Weekdays Run**: how many of the range's weekdays it ran on.
+- **Days Run**: how many of the range's days of its kind it ran on.
+
+Each route's is on whichever of an average weekday, Saturday, or Sunday it's highest on,
+and [October 2026's](../src/mta_od_data/ridership/2026-10/by_trip.md) has each kind of day's too,
+as `peak_loads.md` does.
 
 ### Peak loads: [`peak_loads.md`](../src/mta_od_data/ridership/peak_loads.md)
 

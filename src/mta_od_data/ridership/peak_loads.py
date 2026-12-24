@@ -44,13 +44,16 @@ from mta_od_data.ridership.charts import cells as chart_cells
 from mta_od_data.ridership.day_types import (
     DAY_TYPES,
     HIGHEST_OF,
-    WEEKDAY,
+    Dates,
     DayType,
+    day_links,
+    day_out,
+    day_under,
+    described,
     listed,
 )
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
-    Dates,
     Load,
     Peak,
     PeakLoads,
@@ -128,11 +131,8 @@ def day_cells(day: DayType | None) -> list[str]:
 
 
 def day_hour(row: Mapping[str, str]) -> str:
-    """A row's peak hour, for a chart, with its day below if it's not a weekday,
-    as nearly all are."""
-    hour = short_hour(row["Peak Hour"])
-    day = row.get("Day", WEEKDAY.title)
-    return hour if day == WEEKDAY.title else f"{hour} \n{day}"
+    """A row's peak hour, for a chart, and its day."""
+    return day_under(short_hour(row["Peak Hour"]), row)
 
 
 def cells(p: Peak) -> list[str]:
@@ -607,31 +607,14 @@ def by_day_charts(
     ]
 
 
-def day_out(markdown_out: Path, day: DayType | None) -> Path:
-    """Where a kind of day's report goes: in its folder beside the highest's."""
-    if day is None:
-        return markdown_out
-    return markdown_out.parent / day.slug / markdown_out.name
-
-
-def day_links(day: DayType | None, name: str) -> str:
-    """Links between the reports of each kind of day, from `day`'s."""
-    up = "" if day is None else "../"
-    pages = [("Highest", None, f"{up}{name}")]
-    pages += [(d.title, d, f"{up}{d.slug}/{name}") for d in DAY_TYPES]
-    return " | ".join(
-        f"**{title}**" if d == day else f"[{title}]({link})" for title, d, link in pages
-    )
-
-
 @dataclass(frozen=True, slots=True)
 class Pages:
     """What every kind of day's report shares."""
 
     names: Names
     config: Config
-    # The dates routed, each one's day of the week, and how many days it stands for.
-    dates: Sequence[tuple[str, str, int]]
+    # The dates routed.
+    manifest: Sequence[Mapping[str, str]]
     fare_evasion: bool
     produced_by: str
     # Whether there's a report for each kind of day, to link to.
@@ -649,22 +632,10 @@ class Pages:
         if out:
             out.parent.mkdir(exist_ok=True)
         of = [day] if day else list(by_day)
-        dates = sorted(
-            date for date, name, _ in self.dates if any(name in d.days for d in of)
-        )
         evaders = " with fare evaders" if self.fare_evasion else ""
-        one = len(dates) == 1
-        span = dates[0] if one else f"{dates[0]} to {dates[-1]}"
-        days = listed(
-            [d.count(sum(n for _, name, n in self.dates if name in d.days)) for d in of]
-        )
-        if day:
-            subtitle = f"Average {day.name}{evaders}, {span}"
-            riders = f"Average {day.name} riders{evaders}"
-        else:
-            average = "the highest of an average " + listed([f"{d.name}'s" for d in of])
-            subtitle = f"{average[0].upper()}{average[1:]}{evaders}, {span}"
-            riders = f"Riders{evaders}, each load {average}"
+        subtitle, riders = described(of, self.manifest, evaders, "each load")
+        # The highest's comparison is of each day's own.
+        span = subtitle.rpartition(", ")[2]
 
         layout = Layout(self.names, day_column=day is None)
         averaged = {
@@ -700,8 +671,7 @@ class Pages:
                 if self.each_day and markdown_out
                 else []
             ),
-            f"{riders}, over {days} {'as on' if one else 'from'} {span} "
-            "(as `raptor assign-range` routes them).",
+            riders,
             *(INTRO % "\n".join(self.per_car())).splitlines(),
             "",
             f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
@@ -797,15 +767,10 @@ def peak_loads(
     load_hops()
     config = load_config(on=end)
     tracks = Tracks(lines, config)
-    dates = [
-        (row["date"], row["day_of_week"], int(row["days"]))
-        for row in read_manifest(manifest)
-    ]
+    dates = read_manifest(manifest)
     found: dict[DayType, Found] = {}
     for day in DAY_TYPES if each_day else HIGHEST_OF:
-        on = [(i, n) for i, (_, name, n) in enumerate(dates) if name in day.days]
-        over = Dates(tuple(i for i, _ in on), sum(n for _, n in on))
-        found[day] = found_on(day, over, tracks, config)
+        found[day] = found_on(day, day.of(dates), tracks, config)
     pages = Pages(
         load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
         config,

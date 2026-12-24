@@ -57,7 +57,16 @@ from mta_od_data.ridership.compute import (
     load_train_lengths,
     period,
 )
-from mta_od_data.ridership.trips import Train
+from mta_od_data.ridership.day_types import (
+    DAY_TYPES,
+    HIGHEST_OF,
+    DayType,
+    day_links,
+    day_out,
+    day_under,
+    described,
+)
+from mta_od_data.ridership.trips import Train, highest_trains
 
 app = Typer()
 
@@ -511,6 +520,13 @@ def ridership(
         str | None,
         Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
     ] = None,
+    each_day: Annotated[
+        bool,
+        Option(
+            help="--by trip: write each kind of day's too, weekdays', weekends', "
+            "and each day of the week's, in folders beside --markdown-out"
+        ),
+    ] = False,
     markdown_out: Annotated[
         Path | None, Option(help="Write the report here, not to stdout")
     ] = None,
@@ -540,52 +556,35 @@ def ridership(
             "optionally crossed with route",
             param_hint="--by",
         )
+    if each_day and (By.TRIP not in dims or markdown_out is None):
+        raise BadParameter(
+            "needs --by trip and --markdown-out", param_hint="--each-day"
+        )
     # Only once the arguments are good, as these can route for minutes.
     od_factors = [fit_od_factors(DEFAULT_SCALED_TO, to_counts=True)]
     routing = "as `raptor assign-range` routes them"
-    manifest = routed(start=start, end=end)
+    manifest = routed(start=start, end=end, weekends=By.TRIP in dims)
     got = cached_compute(
-        by, route, manifest, od_factors, unscaled, fare_evasion, lines, top
+        by,
+        route,
+        manifest,
+        od_factors,
+        unscaled,
+        fare_evasion,
+        lines,
+        top,
+        (DAY_TYPES if each_day else HIGHEST_OF) if By.TRIP in dims else (),
     )
     days, cols = got.days, got.cols
     if By.TRIP in dims:
-        table = trip_table(
-            got.trains,
-            load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
-            period(manifest),
-        ) + ["", CAR_NOTE]
-        label = period(manifest)
-        charts = save_charts(
-            markdown_out,
-            table,
-            2,
-            chart_subtitle(manifest, fare_evasion),
-            [
-                Chart(
-                    "peak-load",
-                    "Each Route's Most Crowded Train",
-                    [f"Peak Load, {label}"],
-                    ["Peak load"],
-                    "Riders on the Train",
-                    label=peak_label,
-                    align="rmlr",
-                ),
-                Chart(
-                    "peak-per-car",
-                    "Each Route's Most Crowded Train, per Car*",
-                    ["Peak per Car\\*"],
-                    ["Peak per car"],
-                    "Riders per Car*",
-                    CAR_CHART_NOTE,
-                    peak_label,
-                    "rmlr",
-                ),
-            ],
-        )
-        report = render(
-            ctx, by, route, manifest, routing, days, [], fare_evasion, table, charts
-        )
-        write(report, markdown_out)
+        compared = {day: got.trains[day] for day in HIGHEST_OF}
+        pages: dict[DayType | None, list[Train]] = {None: highest_trains(compared, top)}
+        if each_day:
+            pages = {**pages, **got.trains}
+        for day, trains in pages.items():
+            trip_page(
+                ctx, route, manifest, fare_evasion, trains, day, each_day, markdown_out
+            )
         return
     with_route = By.ROUTE in dims and len(dims) > 1
 
@@ -756,11 +755,87 @@ def ridership(
     write(report, markdown_out)
 
 
+def trip_page(
+    ctx: Context,
+    route: Sequence[str],
+    manifest: Path,
+    fare_evasion: bool,
+    trains: Sequence[Train],
+    day: DayType | None,
+    each_day: bool,
+    markdown_out: Path | None,
+) -> None:
+    """The `--by trip` report of a kind of day, or without one,
+    that of the highest of `HIGHEST_OF`'s."""
+    out = markdown_out and day_out(markdown_out, day)
+    if out:
+        out.parent.mkdir(exist_ok=True)
+    label = period(manifest)
+    table = trip_table(trains, load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES), label)
+    table += ["", CAR_NOTE]
+    evaders = " with fare evaders" if fare_evasion else ""
+    subtitle, riders = described(
+        [day] if day else HIGHEST_OF,
+        read_manifest(manifest),
+        evaders,
+        "each route's most crowded train",
+    )
+    charts = save_charts(
+        out,
+        table,
+        2,
+        subtitle,
+        [
+            Chart(
+                "peak-load",
+                "Each Route's Most Crowded Train",
+                [f"Peak Load, {label}"],
+                ["Peak load"],
+                "Riders on the Train",
+                label=peak_label,
+                align="rmlr",
+            ),
+            Chart(
+                "peak-per-car",
+                "Each Route's Most Crowded Train, per Car*",
+                ["Peak per Car\\*"],
+                ["Peak per car"],
+                "Riders per Car*",
+                CAR_CHART_NOTE,
+                peak_label,
+                "rmlr",
+            ),
+        ],
+    )
+    scope = f" on {', '.join(route)}" if route else ""
+    on = f" on {title_case(day.several)}" if day else ""
+    lines = [
+        f"# Ridership by Trip{scope}{on}",
+        "",
+        *([day_links(day, out.name), ""] if each_day and out else []),
+        riders,
+        "A train's load is its riders on board between two stops, "
+        "averaged over the days it runs: "
+        "a train is the same on any date with the same route, direction, "
+        "first stop, and departure from it.",
+        "",
+        f"Produced by `{produced_by(ctx)}`.",
+        "",
+        *table_and_charts(table, charts),
+    ]
+    write("\n".join(lines) + "\n", out)
+
+
 def peak_label(row: Mapping[str, str]) -> dict[str, str]:
     """Where and when a `trip_table` row's train is fullest,
     its route between the two stations: `Court Sq-23 St`, `F`, ...."""
     a, b = row["Peak Between"].split(" to ")
-    return {"From": a, "Route": row["Route"], "To": b, "Leaving At": row["Leaving At"]}
+    return {
+        "From": a,
+        "Route": row["Route"],
+        "To": b,
+        "Leaving At": day_under(row["Leaving At"], row),
+    }
 
 
 def peak_hour_label(row: Mapping[str, str]) -> dict[str, str]:
@@ -819,11 +894,12 @@ def clock_time(secs: int) -> str:
     return f"{(hour - 1) % 12 + 1}:{secs % 3600 // 60:02} {'AM' if hour < 12 else 'PM'}"
 
 
-def trip_table(trains: list[Train], names: Names, label: str) -> list[str]:
+def trip_table(trains: Sequence[Train], names: Names, label: str) -> list[str]:
     def stop(s: str) -> str:
         return names.stop.get(s, s)
 
     lengths = load_train_lengths()
+    day_column = any(t.day for t in trains)
 
     lines = [
         table_row(
@@ -833,10 +909,11 @@ def trip_table(trains: list[Train], names: Names, label: str) -> list[str]:
             "Train Length (ft)",
             "Peak per Car\\*",
             "Peak Between",
+            *(["Day"] if day_column else []),
             "Leaving At",
-            "Weekdays Run",
+            "Days Run",
         ),
-        table_rule("llrrrllr"),
+        table_rule("llrrrl" + "l" * day_column + "lr"),
     ]
     for t in trains:
         lines.append(
@@ -848,6 +925,7 @@ def trip_table(trains: list[Train], names: Names, label: str) -> list[str]:
                 fmt(lengths.get(t.route)),
                 fmt(t.peak / lengths[t.route] * CAR_FT if t.route in lengths else None),
                 f"{stop(t.peak_stop)} to {stop(t.peak_next)}",
+                *([t.day.title] if t.day else []),
                 clock_time(t.peak_departure),
                 str(t.days),
             )
@@ -891,13 +969,6 @@ def render(
                 "(getting on or off at a place, boarding a route, or joining a line), "
                 "and those riders."
             ]
-            if cols
-            else [
-                "A train's load is its riders on board between two stops, "
-                "averaged over the weekdays it runs: "
-                "a train is the same on any date with the same route, direction, "
-                "first stop, and departure from it."
-            ]
         ),
         *(
             [
@@ -915,6 +986,15 @@ def render(
         "",
         f"Produced by `{produced_by(ctx)}`.",
         "",
+        *table_and_charts(table, charts),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def table_and_charts(
+    table: Sequence[str], charts: Sequence[tuple[str, str]]
+) -> list[str]:
+    return [
         # Each under its own heading, to link to, and collapsible, as they're long:
         # GitHub keeps `<details>`, but not the styles a scrolling box would take.
         "## Table",
@@ -938,7 +1018,6 @@ def render(
             )
         ),
     ]
-    return "\n".join(lines) + "\n"
 
 
 def escaped(title: str) -> str:

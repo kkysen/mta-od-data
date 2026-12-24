@@ -197,6 +197,15 @@ SNAPSHOTS = [
         path=RIDERSHIP_DIR / "2026-10" / "peak_loads.md",
         each_day=True,
     ),
+    Snapshot(
+        name="ridership-by-trip-2026-10",
+        cmd=[
+            *("mta-od-data", "ridership", "--by", "trip"),
+            *("--month", "2026-10", "--each-day"),
+        ],
+        path=RIDERSHIP_DIR / "2026-10" / "by_trip.md",
+        each_day=True,
+    ),
     *(
         snapshot
         for by in [

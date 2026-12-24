@@ -15,12 +15,11 @@ from dataclasses import dataclass, field, replace
 from functools import cache
 
 from mta_od_data.ridership.compute import base_route
-from mta_od_data.ridership.day_types import DayType
+from mta_od_data.ridership.day_types import Dates, DayType
 from mta_od_data.ridership.peak_loads_compute import (
     QUARTERS,
     Capacity,
     Config,
-    Dates,
     Hop,
     Tracks,
     hop_sums,

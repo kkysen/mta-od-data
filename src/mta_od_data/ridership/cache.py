@@ -19,6 +19,7 @@ Not every file under `data/`, as that's also where commands write their outputs,
 like `one-seat-rides`' `--csv-out`, and rewriting one would miss every entry.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from mta_od_data.analyze.path_riders import DEFAULT_FARE_EVASION, fetch_fare_evasion
@@ -27,6 +28,7 @@ from mta_od_data.artifacts import key as artifact_key
 from mta_od_data.extension import extensions
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR
 from mta_od_data.ridership.compute import By, Computed, compute
+from mta_od_data.ridership.day_types import DayType
 
 # Each report's rows, by `key`.
 ROWS = CACHE / "ridership"
@@ -65,9 +67,13 @@ def cached_compute(
     fare_evasion: bool,
     lines: Path,
     top: int,
+    day_types: Sequence[DayType] = (),
 ) -> Computed:
     """`compute`'s rows, from the cache if they're there for the same inputs."""
-    args = (by, route, manifest, od_factors, unscaled, fare_evasion, lines, top)
+    args = (
+        *(by, route, manifest, od_factors, unscaled, fare_evasion, lines, top),
+        day_types,
+    )
     # The manifest's own directory too, for its dates' files, wherever it is.
     paths = [*files(manifest.parent, skip=[ROWS]), manifest, *od_factors, lines]
     return cached_value(ROWS / f"{key(args, paths)}.pickle", lambda: compute(*args))
