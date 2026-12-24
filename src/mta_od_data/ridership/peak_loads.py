@@ -6,12 +6,12 @@ in riders an hour in one direction, against the trains' capacity
 
 import re
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import timedelta
 from pathlib import Path
 from typing import Annotated
 
-from typer import Context, Option, Typer
+from typer import BadParameter, Context, Option, Typer
 
 from mta_od_data.analyze.common import Names, load_names
 from mta_od_data.analyze.markdown import (
@@ -36,17 +36,29 @@ from mta_od_data.ridership.average_loads import (
     Average,
     Sums,
     averages,
+    highest_averages,
     hop_rows,
 )
-from mta_od_data.ridership.charts import Chart, stacked
+from mta_od_data.ridership.charts import Chart, one_line, stacked
 from mta_od_data.ridership.charts import cells as chart_cells
+from mta_od_data.ridership.day_types import (
+    DAY_TYPES,
+    HIGHEST_OF,
+    WEEKDAY,
+    DayType,
+    listed,
+)
 from mta_od_data.ridership.peak_loads_compute import (
+    Config,
+    Dates,
     Load,
     Peak,
     PeakLoads,
     Track,
     Tracks,
+    highest_loads,
     load_config,
+    load_hops,
     loads,
     train_rows,
 )
@@ -72,7 +84,18 @@ HEADS = [
 ALL = "**All, in its busiest hour**"
 # And of an average's every route or line together.
 ALL_AVERAGE = "**All, each in its peak hour**"
-RULE = "llrl" + "r" * 8
+
+
+def with_day(heads: Sequence[str], day_column: bool) -> list[str]:
+    """`heads`, with a `Day` before the `Peak Hour`, if it has one."""
+    hour = heads.index("Peak Hour")
+    return [*heads[:hour], *(["Day"] if day_column else []), *heads[hour:]]
+
+
+def rule(heads: Sequence[str]) -> str:
+    """A table's under `heads`, whose text is on the left, and the rest numbers."""
+    text = {"Route", "Track", "Line", "From", "To", "Day", "Routes"}
+    return table_rule("".join("l" if h in text else "r" for h in heads))
 
 
 def hourly(trains: float) -> str:
@@ -99,9 +122,23 @@ def short_line(track: str) -> str:
     return re.sub(r" (express|local)$", r" \n\1", track.partition(": ")[0])
 
 
+def day_cells(day: DayType | None) -> list[str]:
+    """A row's kind of day, before its hour, if it's the highest of several's."""
+    return [day.title] if day else []
+
+
+def day_hour(row: Mapping[str, str]) -> str:
+    """A row's peak hour, for a chart, with its day below if it's not a weekday,
+    as nearly all are."""
+    hour = short_hour(row["Peak Hour"])
+    day = row.get("Day", WEEKDAY.title)
+    return hour if day == WEEKDAY.title else f"{hour} \n{day}"
+
+
 def cells(p: Peak) -> list[str]:
     capacities = [p.capacity.guideline, p.capacity.aw2, p.capacity.aw3]
     return [
+        *day_cells(p.day),
         hour_from(p.quarter),
         " ".join(f"{hourly(n)} [{r}]" for r, n in p.routes),
         f"{p.trains:.1f}",
@@ -149,8 +186,10 @@ def by_riders(load: Load) -> float:
 class Layout:
     """Lays loads out as tables, naming their stops and tracks."""
 
-    def __init__(self, names: Names) -> None:
+    def __init__(self, names: Names, day_column: bool = False) -> None:
         self.names = names
+        # With the kind of day each row is on.
+        self.heads = with_day(HEADS, day_column)
         # A `table` row's `From`, `TPH`, and `To` in a chart, by its first cells.
         self.labels: dict[tuple[str, ...], tuple[str, str, str]] = {}
 
@@ -166,11 +205,12 @@ class Layout:
         return f"{x.line}: {self.stop([a])} to {self.stop([b])}"
 
     def table(self, head: str, rows: Sequence[Load]) -> list[str]:
-        out = [table_row(head, *HEADS), table_rule("l" + RULE)]
+        heads = [head, *self.heads]
+        out = [table_row(*heads), rule(heads)]
         for r in rows:
             row = [self.of(r.of), self.stop(r.a), self.stop(r.b), *cells(r.peak)]
             out.append(table_row(*row))
-            self.labels[tuple(row[: HEADS.index("Trains") + 1])] = matched(
+            self.labels[tuple(row[: heads.index("Trains")])] = matched(
                 [
                     (
                         self.stop([hop[0]] if hop else r.a),
@@ -189,15 +229,16 @@ class Layout:
         after its line if it's a track's."""
         line = {"Line": short_line(row["Track"])} if "Track" in row else {}
         of = row["Track"] if "Track" in row else row["Route"]
+        day = [row["Day"]] if "Day" in row else []
         a, tph, b = self.labels[
-            of, row["From"], row["To"], row["Peak Hour"], row["Routes"]
+            of, row["From"], row["To"], *day, row["Peak Hour"], row["Routes"]
         ]
         return {
             **line,
             "From": a,
             "TPH": tph,
             "To": b,
-            "Peak Hour": short_hour(row["Peak Hour"]),
+            "Peak Hour": day_hour(row),
         }
 
 
@@ -249,7 +290,7 @@ so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
-an average over the weekdays, so not always whole.
+an average over the days, so not always whole.
 
 The average loads are over the whole of each route or line,
 of every train leaving a stop in its **peak hour**, by the minutes to its next.
@@ -265,7 +306,7 @@ that riders spend the most time on its trains in, in one direction:
   and its **other tracks** are where it doesn't have both.
   Its routes are those with at least 5%% of its trains' minutes in the hour,
   the most first.
-- Riders here are an average weekday's of each month and day of the week,
+- Riders here are an average day's of each month and day of the week,
   so days busier than others, and trains late or bunched, aren't in either average.
 
 The capacities:
@@ -276,8 +317,9 @@ The capacities:
   at the peak, as many riders as AW2 if a route's trains come every 4 minutes or less,
   and fewer the less often they come;
   otherwise about 125%% of the seats.
-  The peak is 7:00 to 9:30 AM and 4:00 to 6:30 PM,
-  so an hour mostly outside them, as from 3:15 PM, is against the off-peak guideline.
+  The peak is 7:00 to 9:30 AM and 4:00 to 6:30 PM on weekdays,
+  so an hour mostly outside them, as from 3:15 PM, is against the off-peak guideline,
+  and so is every hour on a weekend.
 - **AW2** is every seat taken and 3 square feet a standing rider,
   and **AW3**, a crush load, 2 square feet,
   as NYCT's newest cars' specifications have them, like the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%%20Tech%%20Spec.pdf).
@@ -325,26 +367,29 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
         return [f"{x:.0%}" for pair in [*shares(peak), shares(both)[0]] for x in pair]
 
     ranked = sorted(rows, key=lambda r: (-shares(r.peak_direction)[0][0], r.of))
+    day_column = any(r.day for r in rows)
+    heads = with_day([head, "Peak Hour", "Routes", *AVERAGE_HEADS], day_column)
     return [
-        table_row(head, "Peak Hour", "Routes", *AVERAGE_HEADS),
-        table_rule("lrl" + "r" * len(AVERAGE_HEADS)),
+        table_row(*heads),
+        rule(heads),
         *(
             table_row(
                 r.of,
+                *day_cells(r.day),
                 hour_from(r.quarter),
                 ",".join(r.routes),
                 *percents(r.peak_direction, r.both),
             )
             for r in ranked
         ),
-        table_row(ALL_AVERAGE, "", "", *percents(peak, both)),
+        table_row(ALL_AVERAGE, *([""] * day_column), "", "", *percents(peak, both)),
     ]
 
 
 def average_label(row: Mapping[str, str]) -> dict[str, str]:
     """An `average_table` row's route, or line and its routes, and its peak hour."""
     of = ("Line", "Routes") if "Line" in row else ("Route",)
-    return {h: row[h] for h in of} | {"Peak Hour": short_hour(row["Peak Hour"])}
+    return {h: row[h] for h in of} | {"Peak Hour": day_hour(row)}
 
 
 def average_charts(
@@ -414,7 +459,7 @@ def section_charts(
     for row in table[len(rows) :]:
         total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
         note += (
-            f"all, {total['Peak Hour']}: {total['Riders per Hour']} "
+            f"all, {one_line(day_hour(total))}: {total['Riders per Hour']} "
             f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
         )
     align = "rrlr" if section == "By Route" else "lrrlr"
@@ -471,6 +516,244 @@ def slugged(section: str) -> str:
     return section.partition(" (")[0].lower().replace("'", "").replace(" ", "-")
 
 
+@dataclass(frozen=True, slots=True)
+class Found:
+    """What a page is of: one kind of day's, or the highest of several's."""
+
+    peaks: PeakLoads
+    routes: list[Average]
+    lines: list[Average]
+
+
+def found_on(day: DayType, over: Dates, tracks: Tracks, config: Config) -> Found:
+    # Every hour of a weekend is against the off-peak guideline.
+    config = replace(config, peak_periods=[]) if day.weekend else config
+    return Found(
+        loads(train_rows(over), tracks, config, over.days),
+        *averages(hop_rows(over), tracks, config),
+    )
+
+
+def highest(by_day: Mapping[DayType, Found]) -> Found:
+    return Found(
+        highest_loads({day: found.peaks for day, found in by_day.items()}),
+        highest_averages({day: found.routes for day, found in by_day.items()}),
+        highest_averages({day: found.lines for day, found in by_day.items()}),
+    )
+
+
+# The highest's section comparing the kinds of day it's of.
+BY_DAY = "By Day"
+BY_DAY_HEADS = ["Peak Hour", "Riders per Hour", "% of AW2"]
+
+
+def by_day_table(by_day: Mapping[DayType, Found]) -> list[str]:
+    """Each route's peak load on each kind of day, the most riders first."""
+    peaks: dict[str, dict[DayType, Peak]] = {}
+    for day, found in by_day.items():
+        for x in found.peaks.routes:
+            assert isinstance(x.of, str)
+            days = peaks.setdefault(x.of, {})
+            if day not in days or x.peak.riders > days[day].riders:
+                days[day] = x.peak
+
+    def on(p: Peak | None) -> list[str]:
+        if p is None:
+            return [""] * len(BY_DAY_HEADS)
+        return [
+            hour_from(p.quarter),
+            f"{p.riders:,.0f}",
+            f"{p.riders / p.capacity.aw2:.0%}",
+        ]
+
+    heads = ["Route", *(f"{day.title}: {h}" for day in by_day for h in BY_DAY_HEADS)]
+    ranked = sorted(
+        peaks.items(), key=lambda x: (-max(p.riders for p in x[1].values()), x[0])
+    )
+    return [
+        table_row(*heads),
+        rule(heads),
+        *(
+            table_row(route, *(c for day in by_day for c in on(days.get(day))))
+            for route, days in ranked
+        ),
+    ]
+
+
+def by_day_charts(
+    markdown_out: Path | None, table: list[str], subtitle: str, days: Sequence[DayType]
+) -> list[tuple[str, str, str]]:
+    names = [day.title for day in days]
+    kinds = [
+        ("Chart by Ridership", "by-day", "", "Riders per Hour"),
+        ("Chart by % of Capacity", "by-day-full", ", by % of Capacity", "% of AW2"),
+    ]
+    charts = [
+        Chart(
+            slug,
+            f"Each Route's Peak Load by Day{of}",
+            [f"{name}: {column}" for name in names],
+            names,
+            column,
+            colors=(0, 1, 2),
+        )
+        for _, slug, of, column in kinds
+    ]
+    saved = save_charts(markdown_out, table, 1, subtitle, charts)
+    # There are none if the report isn't to a file.
+    return [
+        (summary, title, file)
+        for (summary, *_), (title, file) in zip(kinds, saved, strict=False)
+    ]
+
+
+def day_out(markdown_out: Path, day: DayType | None) -> Path:
+    """Where a kind of day's report goes: in its folder beside the highest's."""
+    if day is None:
+        return markdown_out
+    return markdown_out.parent / day.slug / markdown_out.name
+
+
+def day_links(day: DayType | None, name: str) -> str:
+    """Links between the reports of each kind of day, from `day`'s."""
+    up = "" if day is None else "../"
+    pages = [("Highest", None, f"{up}{name}")]
+    pages += [(d.title, d, f"{up}{d.slug}/{name}") for d in DAY_TYPES]
+    return " | ".join(
+        f"**{title}**" if d == day else f"[{title}]({link})" for title, d, link in pages
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class Pages:
+    """What every kind of day's report shares."""
+
+    names: Names
+    config: Config
+    # The dates routed, each one's day of the week, and how many days it stands for.
+    dates: Sequence[tuple[str, str, int]]
+    fare_evasion: bool
+    produced_by: str
+    # Whether there's a report for each kind of day, to link to.
+    each_day: bool
+
+    def write(
+        self,
+        found: Found,
+        day: DayType | None,
+        by_day: Mapping[DayType, Found],
+        markdown_out: Path | None,
+    ) -> None:
+        """`day`'s report, or without one, that of the highest of `by_day`'s."""
+        out = markdown_out and day_out(markdown_out, day)
+        if out:
+            out.parent.mkdir(exist_ok=True)
+        of = [day] if day else list(by_day)
+        dates = sorted(
+            date for date, name, _ in self.dates if any(name in d.days for d in of)
+        )
+        evaders = " with fare evaders" if self.fare_evasion else ""
+        one = len(dates) == 1
+        span = dates[0] if one else f"{dates[0]} to {dates[-1]}"
+        days = listed(
+            [d.count(sum(n for _, name, n in self.dates if name in d.days)) for d in of]
+        )
+        if day:
+            subtitle = f"Average {day.name}{evaders}, {span}"
+            riders = f"Average {day.name} riders{evaders}"
+        else:
+            average = "the highest of an average " + listed([f"{d.name}'s" for d in of])
+            subtitle = f"{average[0].upper()}{average[1:]}{evaders}, {span}"
+            riders = f"Riders{evaders}, each load {average}"
+
+        layout = Layout(self.names, day_column=day is None)
+        averaged = {
+            "Average Load by Route": average_table("Route", found.routes),
+            "Average Load by Line": average_table("Line", found.lines),
+        }
+        peaks = tables(found.peaks, layout)
+        charts = {
+            section: average_charts(out, section, table, subtitle)
+            for section, table in averaged.items()
+        } | {
+            section: section_charts(out, section, table, subtitle, layout.peak_label)
+            for section, table in peaks.items()
+        }
+        # The averages are between the whole system's peaks and the areas'.
+        system = ("By Route", "By Track", "By Interstation")
+        sections = {s: peaks[s] for s in system} | averaged
+        if day is None:
+            sections[BY_DAY] = by_day_table(by_day)
+            charts[BY_DAY] = by_day_charts(
+                out,
+                sections[BY_DAY],
+                f"Average {listed([d.name for d in of])}{evaders}, {span}",
+                of,
+            )
+        sections |= peaks
+        got = found.peaks
+        report = [
+            f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
+            "",
+            *(
+                [day_links(day, markdown_out.name), ""]
+                if self.each_day and markdown_out
+                else []
+            ),
+            f"{riders}, over {days} {'as on' if one else 'from'} {span} "
+            "(as `raptor assign-range` routes them).",
+            *(INTRO % "\n".join(self.per_car())).splitlines(),
+            "",
+            f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
+            f"{got.trips:,.0f} runs between two stops a day "
+            "are on no track in `lines.json5`, as on some reroutes, so on none here.",
+            "",
+            f"Produced by `{self.produced_by}`.",
+            *(
+                line
+                for title, table in sections.items()
+                for line in (
+                    "",
+                    *collapsible_section(
+                        title,
+                        "\n".join(
+                            [
+                                *table,
+                                *(
+                                    x
+                                    for summary, chart, file in charts[title]
+                                    for x in (
+                                        "",
+                                        *collapsible_chart(chart, file, summary),
+                                    )
+                                ),
+                            ]
+                        ),
+                        # Closed, as there are many, to find one by its heading.
+                        opened=not out,
+                    ),
+                )
+            ),
+        ]
+        write("\n".join(report) + "\n", out)
+
+    def per_car(self) -> list[str]:
+        # Open, unlike the others, as it's short and has no chart.
+        lines = [
+            details(opened=True),
+            "<summary>What Each Car Holds</summary>",
+            "",
+            table_row("Car", "Seats", "AW2", "AW3"),
+            table_rule("lrrr"),
+        ]
+        for kind, car in self.config.cars.items():
+            c = car.capacity(None)
+            lines.append(
+                table_row(kind, f"{car.seats}", f"{c.aw2:.0f}", f"{c.aw3:.0f}")
+            )
+        return [*lines, "", "</details>"]
+
+
 @app.command()
 def peak_loads(
     ctx: Context,
@@ -483,96 +766,56 @@ def peak_loads(
         str | None,
         Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
     ] = None,
+    each_day: Annotated[
+        bool,
+        Option(
+            help="Write each kind of day's too, weekdays', weekends', "
+            "and each day of the week's, in folders beside --markdown-out"
+        ),
+    ] = False,
     markdown_out: Annotated[
         Path | None, Option(help="Write the report here, not to stdout")
     ] = None,
 ) -> None:
     """Each route's and track's peak load point, each interstation's peak load,
     and loads into and out of Manhattan, its core, and Midtown,
-    against guideline, AW2, and AW3 capacity."""
+    against guideline, AW2, and AW3 capacity,
+    on whichever of an average weekday, Saturday, or Sunday each is highest."""
     # Here, not at the top: `builds` imports `platforms`,
     # which imports this package.
     from mta_od_data.builds import report_dates, routed
 
+    if each_day and markdown_out is None:
+        raise BadParameter("needs --markdown-out", param_hint="--each-day")
     start, end = report_dates(month)
-    manifest = routed(start=start, end=end)
+    manifest = routed(start=start, end=end, weekends=True)
     evasion = None
     if fare_evasion:
         # Trains past midnight on the last date are on the next.
         evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
-    days = load_trip_stops(manifest, evasion).days
+    load_trip_stops(manifest, evasion)
+    load_hops()
     config = load_config(on=end)
     tracks = Tracks(lines, config)
-    got = loads(train_rows(days), tracks, config, days)
-    by_route, by_line = averages(hop_rows(days), tracks, config)
-    layout = Layout(load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES))
-    averaged = {
-        "Average Load by Route": average_table("Route", by_route),
-        "Average Load by Line": average_table("Line", by_line),
-    }
-    peaks = tables(got, layout)
-
-    dates = sorted(row["date"] for row in read_manifest(manifest))
-    evaders = " with fare evaders" if fare_evasion else ""
-    subtitle = f"Average weekday{evaders}, {dates[0]} to {dates[-1]}"
-    charts = {
-        section: average_charts(markdown_out, section, table, subtitle)
-        for section, table in averaged.items()
-    } | {
-        section: section_charts(
-            markdown_out, section, table, subtitle, layout.peak_label
-        )
-        for section, table in peaks.items()
-    }
-    # The averages are between the whole system's peaks and the areas'.
-    system = ("By Route", "By Track", "By Interstation")
-    sections = {s: peaks[s] for s in system} | averaged | peaks
-    # Open, unlike the others, as it's short and has no chart.
-    per_car = [
-        details(opened=True),
-        "<summary>What Each Car Holds</summary>",
-        "",
-        table_row("Car", "Seats", "AW2", "AW3"),
-        table_rule("lrrr"),
+    dates = [
+        (row["date"], row["day_of_week"], int(row["days"]))
+        for row in read_manifest(manifest)
     ]
-    for kind, car in config.cars.items():
-        c = car.capacity(None)
-        per_car.append(table_row(kind, f"{car.seats}", f"{c.aw2:.0f}", f"{c.aw3:.0f}"))
-    per_car += ["", "</details>"]
-    report = [
-        "# Peak Loads",
-        "",
-        f"Average weekday riders{evaders}, over {days} weekdays "
-        f"from {dates[0]} to {dates[-1]} (as `raptor assign-range` routes them).",
-        *(INTRO % "\n".join(per_car)).splitlines(),
-        "",
-        f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
-        f"{got.trips:,.0f} runs between two stops a day "
-        "are on no track in `lines.json5`, as on some reroutes, so on none here.",
-        "",
-        f"Produced by `{produced_by(ctx)}`.",
-        *(
-            line
-            for title, table in sections.items()
-            for line in (
-                "",
-                *collapsible_section(
-                    title,
-                    "\n".join(
-                        [
-                            *table,
-                            *(
-                                x
-                                for summary, chart, file in charts[title]
-                                for x in ("", *collapsible_chart(chart, file, summary))
-                            ),
-                        ]
-                    ),
-                    # Closed, as there are many, to find one by its heading.
-                    opened=not markdown_out,
-                ),
-            )
-        ),
-    ]
-    text = "\n".join(report) + "\n"
-    write(text, markdown_out)
+    found: dict[DayType, Found] = {}
+    for day in DAY_TYPES if each_day else HIGHEST_OF:
+        on = [(i, n) for i, (_, name, n) in enumerate(dates) if name in day.days]
+        over = Dates(tuple(i for i, _ in on), sum(n for _, n in on))
+        found[day] = found_on(day, over, tracks, config)
+    pages = Pages(
+        load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
+        config,
+        dates,
+        fare_evasion,
+        str(produced_by(ctx)),
+        each_day,
+    )
+    compared = {day: found[day] for day in HIGHEST_OF}
+    pages.write(highest(compared), None, compared, markdown_out)
+    if each_day:
+        for day, each in found.items():
+            pages.write(each, day, compared, markdown_out)

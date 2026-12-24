@@ -15,12 +15,22 @@ from mta_od_data.ridership.charts import (
     stacked,
     table_charts,
 )
-from mta_od_data.ridership.peak_loads import hourly, matched, short_hour, short_line
+from mta_od_data.ridership.day_types import DAY_TYPES, SATURDAY, WEEKDAY, listed
+from mta_od_data.ridership.peak_loads import (
+    day_hour,
+    day_links,
+    hourly,
+    matched,
+    short_hour,
+    short_line,
+)
 from mta_od_data.ridership.peak_loads_compute import (
     Config,
+    PeakLoads,
     Track,
     Tracks,
     TrainRow,
+    highest_loads,
     load_config,
     loads,
 )
@@ -296,3 +306,47 @@ def test_a_charts_columns_share_their_space() -> None:
     assert left == PAD
     assert right - left == label_width(long) + COLUMN_GAP + label_width(short)
     assert end == right + COLUMN_GAP
+
+
+def test_the_highest_load_is_on_its_own_day(tracks: Tracks, config: Config) -> None:
+    # More riders on a weekday to 1 Av, and on a Saturday on to 3 Av.
+    def on(first: float, second: float) -> PeakLoads:
+        rows: list[TrainRow] = [
+            ("L", "N", "L06", "L05", 32, second, 2.0),
+            ("L", "N", "L08", "L06", 32, first, 2.0),
+        ]
+        return loads(rows, tracks, config, 1)
+
+    got = highest_loads({WEEKDAY: on(300, 100), SATURDAY: on(50, 200)})
+    assert {(x.a, x.b): (x.peak.day, x.peak.riders) for x in got.interstations} == {
+        (("L08",), ("L06",)): (WEEKDAY, 300),
+        (("L06",), ("L05",)): (SATURDAY, 200),
+    }
+    # A route and a track have one highest each way.
+    assert [(x.a, x.peak.day) for x in got.routes] == [(("L08",), WEEKDAY)]
+    assert [(x.a, x.peak.day) for x in got.tracks] == [(("L08",), WEEKDAY)]
+    into = next(x for x in got.areas if x.name == "Manhattan" and x.entering)
+    assert (into.total.day, into.total.riders) == (WEEKDAY, 300)
+
+
+def test_a_charts_hour_has_its_day_only_on_a_weekend() -> None:
+    hour = {"Peak Hour": "8:00 AM to 9:00 AM"}
+    assert day_hour(hour) == day_hour(hour | {"Day": "Weekday"}) == "8:00 to 9:00 AM"
+    assert one_line(day_hour(hour | {"Day": "Sunday"})) == "8:00 to 9:00 AM Sunday"
+
+
+def test_every_kind_of_day_links_to_the_others() -> None:
+    assert [d.slug for d in DAY_TYPES] == [
+        *("weekday", "monday", "tuesday", "wednesday", "thursday", "friday"),
+        *("weekend", "saturday", "sunday"),
+    ]
+    assert day_links(None, "x.md").startswith(
+        "**Highest** | [Weekday](weekday/x.md) | [Monday](monday/x.md)"
+    )
+    saturday = day_links(SATURDAY, "x.md")
+    assert "[Highest](../x.md)" in saturday
+    assert "**Saturday** | [Sunday](../sunday/x.md)" in saturday
+
+
+def test_a_list_in_words() -> None:
+    assert [listed("abc"[:n]) for n in (1, 2, 3)] == ["a", "a and b", "a, b, and c"]

@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load Point, Each Way</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2026-10-15 to 2026-10-21</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2026-10-15 to 2026-10-21</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -475,53 +475,53 @@ text {
 <text x="530.6" y="1836.0">10,440 (50%)</text>
 <path class="s1" d="M432.6,1840.0h74.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.1z"><title>Roosevelt Island 9 [M] Lexington Av/63 St 8:15 to 9:15 AM, Guideline capacity (% full): 8,680 (60%)</title></path>
 <text x="514.7" y="1850.0">8,680 (60%)</text>
-<text x="128.8" y="1876.0" class="label" text-anchor="end">Grand Central-</text>
-<text x="128.8" y="1892.0" class="label" text-anchor="end">42 St</text>
-<circle cx="168.4" cy="1880.0" r="7.5" fill="#7c858c"/><text x="168.4" y="1883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<text x="156.4" y="1884.0" class="label" text-anchor="end">19</text>
-<text x="188.4" y="1884.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="414.6" y="1884.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M432.6,1860.0h38.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-38.5z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, Riders per hour: 4,723</title></path>
-<text x="479.1" y="1870.0">4,723</text>
-<path class="s2" d="M432.6,1874.0h108.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.9z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, AW2 capacity (% full): 12,540 (38%)</title></path>
-<text x="549.5" y="1884.0">12,540 (38%)</text>
-<path class="s1" d="M432.6,1888.0h108.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.9z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, Guideline capacity (% full): 12,540 (38%)</title></path>
-<text x="549.5" y="1898.0">12,540 (38%)</text>
-<text x="128.8" y="1924.0" class="label" text-anchor="end">Hoyt-</text>
-<text x="128.8" y="1940.0" class="label" text-anchor="end">Schermerhorn Sts</text>
-<circle cx="168.4" cy="1928.0" r="7.5" fill="#0062cf"/><text x="168.4" y="1931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="156.4" y="1932.0" class="label" text-anchor="end">7</text>
-<text x="188.4" y="1932.0" class="label" text-anchor="start">Jay St-MetroTech</text>
-<text x="414.6" y="1932.0" class="label" text-anchor="end">9:15 to 10:15 AM</text>
-<path class="s0" d="M432.6,1908.0h34.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.3z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, Riders per hour: 4,258</title></path>
-<text x="474.9" y="1918.0">4,258</text>
-<path class="s2" d="M432.6,1922.0h78.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.7z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, AW2 capacity (% full): 9,188 (46%)</title></path>
-<text x="519.3" y="1932.0">9,188 (46%)</text>
-<path class="s1" d="M432.6,1936.0h27.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-27.4z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, Guideline capacity (% full): 3,485 (122%)</title></path>
-<text x="468.0" y="1946.0">3,485 (122%)</text>
-<text x="128.8" y="1980.0" class="label" text-anchor="end">21 St</text>
-<circle cx="168.4" cy="1976.0" r="7.5" fill="#799534"/><text x="168.4" y="1979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="156.4" y="1980.0" class="label" text-anchor="end">8</text>
-<text x="188.4" y="1980.0" class="label" text-anchor="start">Greenpoint Av</text>
-<text x="414.6" y="1980.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s0" d="M432.6,1956.0h33.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.8z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Riders per hour: 4,204</title></path>
-<text x="474.4" y="1966.0">4,204</text>
-<path class="s2" d="M432.6,1970.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (72%)</title></path>
-<text x="488.8" y="1980.0">5,800 (72%)</text>
-<path class="s1" d="M432.6,1984.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (91%)</title></path>
-<text x="478.0" y="1994.0">4,600 (91%)</text>
-<text x="128.8" y="2028.0" class="label" text-anchor="end">Jay St-MetroTech</text>
-<circle cx="168.4" cy="2024.0" r="7.5" fill="#0062cf"/><text x="168.4" y="2027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="156.4" y="2028.0" class="label" text-anchor="end">7</text>
-<text x="188.4" y="2020.0" class="label" text-anchor="start">Hoyt-</text>
-<text x="188.4" y="2036.0" class="label" text-anchor="start">Schermerhorn Sts</text>
-<text x="414.6" y="2028.0" class="label" text-anchor="end">6:00 to 7:00 PM</text>
-<path class="s0" d="M432.6,2004.0h33.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.7z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, Riders per hour: 4,186</title></path>
-<text x="474.3" y="2014.0">4,186</text>
-<path class="s2" d="M432.6,2018.0h78.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.7z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, AW2 capacity (% full): 9,188 (46%)</title></path>
-<text x="519.3" y="2028.0">9,188 (46%)</text>
-<path class="s1" d="M432.6,2032.0h61.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.6z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, Guideline capacity (% full): 7,287 (57%)</title></path>
-<text x="502.2" y="2042.0">7,287 (57%)</text>
+<text x="128.8" y="1884.0" class="label" text-anchor="end">50 St</text>
+<circle cx="168.4" cy="1880.0" r="7.5" fill="#0062cf"/><text x="168.4" y="1883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="156.4" y="1884.0" class="label" text-anchor="end">5</text>
+<text x="188.4" y="1884.0" class="label" text-anchor="start">42 St-PABT</text>
+<text x="414.6" y="1876.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<text x="414.6" y="1892.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M432.6,1860.0h39.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.1z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, Riders per hour: 4,787</title></path>
+<text x="479.7" y="1870.0">4,787</text>
+<path class="s2" d="M432.6,1874.0h55.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-55.1z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, AW2 capacity (% full): 6,563 (73%)</title></path>
+<text x="495.7" y="1884.0">6,563 (73%)</text>
+<path class="s1" d="M432.6,1888.0h18.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-18.4z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, Guideline capacity (% full): 2,489 (192%)</title></path>
+<text x="459.0" y="1898.0">2,489 (192%)</text>
+<text x="128.8" y="1924.0" class="label" text-anchor="end">Grand Central-</text>
+<text x="128.8" y="1940.0" class="label" text-anchor="end">42 St</text>
+<circle cx="168.4" cy="1928.0" r="7.5" fill="#7c858c"/><text x="168.4" y="1931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<text x="156.4" y="1932.0" class="label" text-anchor="end">19</text>
+<text x="188.4" y="1932.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="414.6" y="1932.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M432.6,1908.0h38.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-38.5z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, Riders per hour: 4,723</title></path>
+<text x="479.1" y="1918.0">4,723</text>
+<path class="s2" d="M432.6,1922.0h108.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.9z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, AW2 capacity (% full): 12,540 (38%)</title></path>
+<text x="549.5" y="1932.0">12,540 (38%)</text>
+<path class="s1" d="M432.6,1936.0h108.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.9z"><title>Grand Central-42 St 19 [GS] Times Sq-42 St 5:15 to 6:15 PM, Guideline capacity (% full): 12,540 (38%)</title></path>
+<text x="549.5" y="1946.0">12,540 (38%)</text>
+<text x="128.8" y="1972.0" class="label" text-anchor="end">Hoyt-</text>
+<text x="128.8" y="1988.0" class="label" text-anchor="end">Schermerhorn Sts</text>
+<circle cx="168.4" cy="1976.0" r="7.5" fill="#0062cf"/><text x="168.4" y="1979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="156.4" y="1980.0" class="label" text-anchor="end">7</text>
+<text x="188.4" y="1980.0" class="label" text-anchor="start">Jay St-MetroTech</text>
+<text x="414.6" y="1980.0" class="label" text-anchor="end">9:15 to 10:15 AM</text>
+<path class="s0" d="M432.6,1956.0h34.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.3z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, Riders per hour: 4,258</title></path>
+<text x="474.9" y="1966.0">4,258</text>
+<path class="s2" d="M432.6,1970.0h78.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.7z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, AW2 capacity (% full): 9,188 (46%)</title></path>
+<text x="519.3" y="1980.0">9,188 (46%)</text>
+<path class="s1" d="M432.6,1984.0h27.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-27.4z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, Guideline capacity (% full): 3,485 (122%)</title></path>
+<text x="468.0" y="1994.0">3,485 (122%)</text>
+<text x="128.8" y="2028.0" class="label" text-anchor="end">21 St</text>
+<circle cx="168.4" cy="2024.0" r="7.5" fill="#799534"/><text x="168.4" y="2027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="156.4" y="2028.0" class="label" text-anchor="end">8</text>
+<text x="188.4" y="2028.0" class="label" text-anchor="start">Greenpoint Av</text>
+<text x="414.6" y="2028.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M432.6,2004.0h33.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.8z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Riders per hour: 4,204</title></path>
+<text x="474.4" y="2014.0">4,204</text>
+<path class="s2" d="M432.6,2018.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (72%)</title></path>
+<text x="488.8" y="2028.0">5,800 (72%)</text>
+<path class="s1" d="M432.6,2032.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (91%)</title></path>
+<text x="478.0" y="2042.0">4,600 (91%)</text>
 <text x="128.8" y="2068.0" class="label" text-anchor="end">Clinton-</text>
 <text x="128.8" y="2084.0" class="label" text-anchor="end">Washington Avs</text>
 <circle cx="168.4" cy="2072.0" r="7.5" fill="#799534"/><text x="168.4" y="2075.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>

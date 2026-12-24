@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Each Track&#x27;s Peak Load Point, Each Way, by Capacity</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-08-19 to 2025-12-22</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-08-19 to 2025-12-22</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">AW2 capacity (% full)</text>
 <rect class="s1" x="188.39999999999998" y="64" width="12" height="12" rx="2"/>
@@ -2662,94 +2662,95 @@ text {
 <text x="634.0" y="9082.0">10,005 (2%)</text>
 <text x="16.0" y="9116.0" class="label" text-anchor="start">Broadway</text>
 <text x="244.0" y="9116.0" class="label" text-anchor="end">Prince St</text>
-<circle cx="295.6" cy="9112.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="9115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<circle cx="295.6" cy="9112.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="9115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
 <text x="283.6" y="9116.0" class="label" text-anchor="end">5</text>
 <text x="315.6" y="9116.0" class="label" text-anchor="start">Canal St</text>
-<text x="540.0" y="9108.0" class="label" text-anchor="end">11:45 PM to</text>
-<text x="540.0" y="9124.0" class="label" text-anchor="end">12:45 AM</text>
-<path class="s2" d="M558.0,9092.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, AW2 capacity (% full): 7,000 (24%)</title></path>
-<text x="612.4" y="9102.0">7,000 (24%)</text>
-<path class="s1" d="M558.0,9106.0h21.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.9z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, Guideline capacity (% full): 3,600 (47%)</title></path>
-<text x="587.9" y="9116.0">3,600 (47%)</text>
-<path class="s3" d="M558.0,9120.0h61.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.2z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, AW3 capacity, a crush load (% full): 9,060 (19%)</title></path>
-<text x="627.2" y="9130.0">9,060 (19%)</text>
-<text x="16.0" y="9164.0" class="label" text-anchor="start">Rockaway</text>
-<text x="244.0" y="9164.0" class="label" text-anchor="end">Beach 90 St</text>
-<circle cx="295.6" cy="9152.0" r="7.5" fill="#7c858c"/><text x="293.8" y="9155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="299.2" y="9152.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<text x="283.6" y="9156.0" class="label" text-anchor="end">3.6</text>
-<circle cx="295.6" cy="9168.0" r="7.5" fill="#0062cf"/><text x="295.6" y="9171.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="283.6" y="9172.0" class="label" text-anchor="end">3</text>
-<text x="315.6" y="9164.0" class="label" text-anchor="start">Broad Channel</text>
-<text x="540.0" y="9164.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s2" d="M558.0,9140.0h46.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.0z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, AW2 capacity (% full): 6,947 (3%)</title></path>
-<text x="612.0" y="9150.0">6,947 (3%)</text>
-<path class="s1" d="M558.0,9154.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, Guideline capacity (% full): 5,510 (4%)</title></path>
-<text x="601.7" y="9164.0">5,510 (4%)</text>
-<path class="s3" d="M558.0,9168.0h65.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-65.1z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 9,595 (2%)</title></path>
-<text x="631.1" y="9178.0">9,595 (2%)</text>
-<text x="16.0" y="9212.0" class="label" text-anchor="start">Culver</text>
-<text x="244.0" y="9204.0" class="label" text-anchor="end">Hoyt-</text>
-<text x="244.0" y="9220.0" class="label" text-anchor="end">Schermerhorn Sts</text>
-<circle cx="295.6" cy="9208.0" r="7.5" fill="#799534"/><text x="295.6" y="9211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="283.6" y="9212.0" class="label" text-anchor="end">9</text>
-<text x="315.6" y="9212.0" class="label" text-anchor="start">Bergen St</text>
-<text x="540.0" y="9212.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s2" d="M558.0,9188.0h43.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-43.0z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW2 capacity (% full): 6,525 (31%)</title></path>
-<text x="609.0" y="9198.0">6,525 (31%)</text>
-<path class="s1" d="M558.0,9202.0h35.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.1z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Guideline capacity (% full): 5,425 (37%)</title></path>
-<text x="601.1" y="9212.0">5,425 (37%)</text>
-<path class="s3" d="M558.0,9216.0h61.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.6z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW3 capacity, a crush load (% full): 9,112 (22%)</title></path>
-<text x="627.6" y="9226.0">9,112 (22%)</text>
-<text x="16.0" y="9260.0" class="label" text-anchor="start">Crosstown</text>
-<text x="244.0" y="9260.0" class="label" text-anchor="end">21 St</text>
+<text x="540.0" y="9108.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<text x="540.0" y="9124.0" class="label" text-anchor="end">Saturday</text>
+<path class="s2" d="M558.0,9092.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, AW2 capacity (% full): 7,000 (34%)</title></path>
+<text x="612.4" y="9102.0">7,000 (34%)</text>
+<path class="s1" d="M558.0,9106.0h21.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.9z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, Guideline capacity (% full): 3,600 (67%)</title></path>
+<text x="587.9" y="9116.0">3,600 (67%)</text>
+<path class="s3" d="M558.0,9120.0h61.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.2z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, AW3 capacity, a crush load (% full): 9,060 (27%)</title></path>
+<text x="627.2" y="9130.0">9,060 (27%)</text>
+<text x="16.0" y="9164.0" class="label" text-anchor="start">Broadway</text>
+<text x="244.0" y="9164.0" class="label" text-anchor="end">Canal St</text>
+<circle cx="295.6" cy="9160.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="9163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="283.6" y="9164.0" class="label" text-anchor="end">5</text>
+<text x="315.6" y="9164.0" class="label" text-anchor="start">Prince St</text>
+<text x="540.0" y="9156.0" class="label" text-anchor="end">1:45 to 2:45 PM</text>
+<text x="540.0" y="9172.0" class="label" text-anchor="end">Saturday</text>
+<path class="s2" d="M558.0,9140.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, AW2 capacity (% full): 7,000 (32%)</title></path>
+<text x="612.4" y="9150.0">7,000 (32%)</text>
+<path class="s1" d="M558.0,9154.0h21.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.9z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, Guideline capacity (% full): 3,600 (62%)</title></path>
+<text x="587.9" y="9164.0">3,600 (62%)</text>
+<path class="s3" d="M558.0,9168.0h61.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.2z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, AW3 capacity, a crush load (% full): 9,060 (25%)</title></path>
+<text x="627.2" y="9178.0">9,060 (25%)</text>
+<text x="16.0" y="9212.0" class="label" text-anchor="start">Rockaway</text>
+<text x="244.0" y="9212.0" class="label" text-anchor="end">Beach 90 St</text>
+<circle cx="295.6" cy="9200.0" r="7.5" fill="#7c858c"/><text x="293.8" y="9203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="299.2" y="9200.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<text x="283.6" y="9204.0" class="label" text-anchor="end">3.6</text>
+<circle cx="295.6" cy="9216.0" r="7.5" fill="#0062cf"/><text x="295.6" y="9219.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="283.6" y="9220.0" class="label" text-anchor="end">3</text>
+<text x="315.6" y="9212.0" class="label" text-anchor="start">Broad Channel</text>
+<text x="540.0" y="9212.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
+<path class="s2" d="M558.0,9188.0h46.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.0z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, AW2 capacity (% full): 6,947 (3%)</title></path>
+<text x="612.0" y="9198.0">6,947 (3%)</text>
+<path class="s1" d="M558.0,9202.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, Guideline capacity (% full): 5,510 (4%)</title></path>
+<text x="601.7" y="9212.0">5,510 (4%)</text>
+<path class="s3" d="M558.0,9216.0h65.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-65.1z"><title>Rockaway Beach 90 St 3.6 [H] / 3 [A] Broad Channel 7:15 to 8:15 AM, AW3 capacity, a crush load (% full): 9,595 (2%)</title></path>
+<text x="631.1" y="9226.0">9,595 (2%)</text>
+<text x="16.0" y="9260.0" class="label" text-anchor="start">Culver</text>
+<text x="244.0" y="9252.0" class="label" text-anchor="end">Hoyt-</text>
+<text x="244.0" y="9268.0" class="label" text-anchor="end">Schermerhorn Sts</text>
 <circle cx="295.6" cy="9256.0" r="7.5" fill="#799534"/><text x="295.6" y="9259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="283.6" y="9260.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="9260.0" class="label" text-anchor="start">Greenpoint Av</text>
-<text x="540.0" y="9260.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s2" d="M558.0,9236.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (61%)</title></path>
-<text x="603.8" y="9246.0">5,800 (61%)</text>
-<path class="s1" d="M558.0,9250.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (77%)</title></path>
-<text x="595.1" y="9260.0">4,600 (77%)</text>
-<path class="s3" d="M558.0,9264.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW3 capacity, a crush load (% full): 8,100 (44%)</title></path>
-<text x="620.3" y="9274.0">8,100 (44%)</text>
+<text x="283.6" y="9260.0" class="label" text-anchor="end">9</text>
+<text x="315.6" y="9260.0" class="label" text-anchor="start">Bergen St</text>
+<text x="540.0" y="9260.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s2" d="M558.0,9236.0h43.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-43.0z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW2 capacity (% full): 6,525 (31%)</title></path>
+<text x="609.0" y="9246.0">6,525 (31%)</text>
+<path class="s1" d="M558.0,9250.0h35.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.1z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Guideline capacity (% full): 5,425 (37%)</title></path>
+<text x="601.1" y="9260.0">5,425 (37%)</text>
+<path class="s3" d="M558.0,9264.0h61.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.6z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW3 capacity, a crush load (% full): 9,112 (22%)</title></path>
+<text x="627.6" y="9274.0">9,112 (22%)</text>
 <text x="16.0" y="9308.0" class="label" text-anchor="start">Crosstown</text>
-<text x="244.0" y="9300.0" class="label" text-anchor="end">Clinton-</text>
-<text x="244.0" y="9316.0" class="label" text-anchor="end">Washington Avs</text>
+<text x="244.0" y="9308.0" class="label" text-anchor="end">21 St</text>
 <circle cx="295.6" cy="9304.0" r="7.5" fill="#799534"/><text x="295.6" y="9307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
 <text x="283.6" y="9308.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="9308.0" class="label" text-anchor="start">Classon Av</text>
-<text x="540.0" y="9308.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M558.0,9284.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, AW2 capacity (% full): 5,800 (57%)</title></path>
-<text x="603.8" y="9294.0">5,800 (57%)</text>
-<path class="s1" d="M558.0,9298.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, Guideline capacity (% full): 4,600 (71%)</title></path>
-<text x="595.1" y="9308.0">4,600 (71%)</text>
-<path class="s3" d="M558.0,9312.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 8,100 (41%)</title></path>
-<text x="620.3" y="9322.0">8,100 (41%)</text>
-<text x="16.0" y="9356.0" class="label" text-anchor="start">Culver</text>
-<text x="244.0" y="9356.0" class="label" text-anchor="end">Bergen St</text>
+<text x="315.6" y="9308.0" class="label" text-anchor="start">Greenpoint Av</text>
+<text x="540.0" y="9308.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s2" d="M558.0,9284.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (61%)</title></path>
+<text x="603.8" y="9294.0">5,800 (61%)</text>
+<path class="s1" d="M558.0,9298.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (77%)</title></path>
+<text x="595.1" y="9308.0">4,600 (77%)</text>
+<path class="s3" d="M558.0,9312.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Crosstown 21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW3 capacity, a crush load (% full): 8,100 (44%)</title></path>
+<text x="620.3" y="9322.0">8,100 (44%)</text>
+<text x="16.0" y="9356.0" class="label" text-anchor="start">Crosstown</text>
+<text x="244.0" y="9348.0" class="label" text-anchor="end">Clinton-</text>
+<text x="244.0" y="9364.0" class="label" text-anchor="end">Washington Avs</text>
 <circle cx="295.6" cy="9352.0" r="7.5" fill="#799534"/><text x="295.6" y="9355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
 <text x="283.6" y="9356.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="9348.0" class="label" text-anchor="start">Hoyt-</text>
-<text x="315.6" y="9364.0" class="label" text-anchor="start">Schermerhorn Sts</text>
-<text x="540.0" y="9356.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s2" d="M558.0,9332.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW2 capacity (% full): 5,800 (30%)</title></path>
-<text x="603.8" y="9342.0">5,800 (30%)</text>
-<path class="s1" d="M558.0,9346.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Guideline capacity (% full): 4,600 (38%)</title></path>
-<text x="595.1" y="9356.0">4,600 (38%)</text>
-<path class="s3" d="M558.0,9360.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW3 capacity, a crush load (% full): 8,100 (22%)</title></path>
-<text x="620.3" y="9370.0">8,100 (22%)</text>
-<text x="16.0" y="9404.0" class="label" text-anchor="start">Broadway</text>
-<text x="244.0" y="9404.0" class="label" text-anchor="end">Canal St</text>
-<circle cx="295.6" cy="9400.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="9403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="283.6" y="9404.0" class="label" text-anchor="end">4</text>
-<text x="315.6" y="9404.0" class="label" text-anchor="start">Prince St</text>
-<text x="540.0" y="9404.0" class="label" text-anchor="end">5:00 to 6:00 AM</text>
-<path class="s2" d="M558.0,9380.0h36.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.3z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, AW2 capacity (% full): 5,600 (24%)</title></path>
-<text x="602.3" y="9390.0">5,600 (24%)</text>
-<path class="s1" d="M558.0,9394.0h16.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.7z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, Guideline capacity (% full): 2,880 (47%)</title></path>
-<text x="582.7" y="9404.0">2,880 (47%)</text>
-<path class="s3" d="M558.0,9408.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, AW3 capacity, a crush load (% full): 7,248 (19%)</title></path>
-<text x="614.2" y="9418.0">7,248 (19%)</text>
+<text x="315.6" y="9356.0" class="label" text-anchor="start">Classon Av</text>
+<text x="540.0" y="9356.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s2" d="M558.0,9332.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, AW2 capacity (% full): 5,800 (57%)</title></path>
+<text x="603.8" y="9342.0">5,800 (57%)</text>
+<path class="s1" d="M558.0,9346.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, Guideline capacity (% full): 4,600 (71%)</title></path>
+<text x="595.1" y="9356.0">4,600 (71%)</text>
+<path class="s3" d="M558.0,9360.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Crosstown Clinton-Washington Avs 8 [G] Classon Av 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 8,100 (41%)</title></path>
+<text x="620.3" y="9370.0">8,100 (41%)</text>
+<text x="16.0" y="9404.0" class="label" text-anchor="start">Culver</text>
+<text x="244.0" y="9404.0" class="label" text-anchor="end">Bergen St</text>
+<circle cx="295.6" cy="9400.0" r="7.5" fill="#799534"/><text x="295.6" y="9403.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="283.6" y="9404.0" class="label" text-anchor="end">8</text>
+<text x="315.6" y="9396.0" class="label" text-anchor="start">Hoyt-</text>
+<text x="315.6" y="9412.0" class="label" text-anchor="start">Schermerhorn Sts</text>
+<text x="540.0" y="9404.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s2" d="M558.0,9380.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW2 capacity (% full): 5,800 (30%)</title></path>
+<text x="603.8" y="9390.0">5,800 (30%)</text>
+<path class="s1" d="M558.0,9394.0h29.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.1z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Guideline capacity (% full): 4,600 (38%)</title></path>
+<text x="595.1" y="9404.0">4,600 (38%)</text>
+<path class="s3" d="M558.0,9408.0h54.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.3z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW3 capacity, a crush load (% full): 8,100 (22%)</title></path>
+<text x="620.3" y="9418.0">8,100 (22%)</text>
 <text x="16.0" y="9444.0" class="label" text-anchor="start">Jerome Av</text>
 <text x="16.0" y="9460.0" class="label" text-anchor="start">express</text>
 <text x="244.0" y="9452.0" class="label" text-anchor="end">167 St</text>

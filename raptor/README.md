@@ -49,6 +49,7 @@ an ordinary date in that month with that weekday,
 with no holiday on it or the next date, and no clock change
 (see "representative-date rule" in [`raptor_design.md`](raptor_design.md)).
 August to December 2025 is 25 dates, Monday to Friday.
+`mta-od-data peak-loads` routes its Saturdays and Sundays too, 10 more.
 
 - **`manifest.csv`**: one row per routed date.
   - `date`, and the `year`, `month`, and `day_of_week` of the OD data it stands for.
@@ -118,7 +119,7 @@ Each also has its charts beside it, `<report>-<chart>.svg`, linked at its end:
 its rows ranked by each of its measures, every row,
 each bar labelled with its number in the table.
 
-Every number is an average weekday over the routed range (Aug-Dec 2025),
+Every number but `peak_loads.md`'s is an average weekday over the routed range (Aug-Dec 2025),
 with fare evaders added, since the OD data leaves them out
 (each date's riders over 1 less that quarter's evasion rate).
 Most reports have two columns of riders:
@@ -248,6 +249,12 @@ from [`mta-od-data peak-loads`](../src/mta_od_data/ridership/peak_loads.py).
   from NYCT's loading guidelines and car specifications
   ([`peak_loads.json5`](../src/mta_od_data/ridership/peak_loads.json5)).
   The guideline is less than AW2 where a route's trains come more than 4 minutes apart.
+
+`peak_loads.md` has each on whichever of an average weekday, Saturday, or Sunday it's highest on.
+[October 2026's](../src/mta_od_data/ridership/2026-10/peak_loads.md) also has a report for each kind of day,
+in folders beside it and linked from it: weekdays, weekends, and each day of the week,
+all from one run (`--each-day`).
+On a weekend, every hour is against the off-peak guideline.
 
 It also has how full trains are over the whole of each route and line in its peak hour,
 for the average train and the average rider, by the minutes they ride

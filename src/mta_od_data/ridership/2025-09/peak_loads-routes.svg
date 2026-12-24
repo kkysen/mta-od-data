@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load Point, Each Way</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -460,66 +460,67 @@ text {
 <text x="564.7" y="1788.0">14,500 (33%)</text>
 <path class="s1" d="M430.2,1792.0h108.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.5z"><title>Jay St-MetroTech 10 [R] DeKalb Av 5:15 to 6:15 PM, Guideline capacity (% full): 12,500 (38%)</title></path>
 <text x="546.7" y="1802.0">12,500 (38%)</text>
-<text x="128.8" y="1828.0" class="label" text-anchor="end">Delancey St-</text>
-<text x="128.8" y="1844.0" class="label" text-anchor="end">Essex St</text>
-<circle cx="168.4" cy="1832.0" r="7.5" fill="#eb6800"/><text x="168.4" y="1835.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="156.4" y="1836.0" class="label" text-anchor="end">9</text>
-<text x="188.4" y="1828.0" class="label" text-anchor="start">Broadway-</text>
-<text x="188.4" y="1844.0" class="label" text-anchor="start">Lafayette St</text>
-<text x="412.2" y="1836.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
-<path class="s0" d="M430.2,1812.0h36.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.3z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, Riders per hour: 4,476</title></path>
-<text x="474.5" y="1822.0">4,476</text>
-<path class="s2" d="M430.2,1826.0h90.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.0z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, AW2 capacity (% full): 10,440 (43%)</title></path>
-<text x="528.2" y="1836.0">10,440 (43%)</text>
-<path class="s1" d="M430.2,1840.0h74.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.1z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, Guideline capacity (% full): 8,680 (52%)</title></path>
-<text x="512.3" y="1850.0">8,680 (52%)</text>
-<text x="128.8" y="1876.0" class="label" text-anchor="end">Lexington Av/</text>
-<text x="128.8" y="1892.0" class="label" text-anchor="end">59 St</text>
-<circle cx="168.4" cy="1880.0" r="7.5" fill="#f6bc26"/><text x="168.4" y="1883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<text x="156.4" y="1884.0" class="label" text-anchor="end">7</text>
-<text x="188.4" y="1876.0" class="label" text-anchor="start">Queensboro</text>
-<text x="188.4" y="1892.0" class="label" text-anchor="start">Plaza</text>
-<text x="412.2" y="1884.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M430.2,1860.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, Riders per hour: 4,406</title></path>
-<text x="473.9" y="1870.0">4,406</text>
-<path class="s2" d="M430.2,1874.0h84.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.2z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, AW2 capacity (% full): 9,800 (45%)</title></path>
-<text x="522.4" y="1884.0">9,800 (45%)</text>
-<path class="s1" d="M430.2,1888.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, Guideline capacity (% full): 8,000 (55%)</title></path>
-<text x="506.2" y="1898.0">8,000 (55%)</text>
-<text x="128.8" y="1924.0" class="label" text-anchor="end">Grand Central-</text>
-<text x="128.8" y="1940.0" class="label" text-anchor="end">42 St</text>
-<circle cx="168.4" cy="1928.0" r="7.5" fill="#7c858c"/><text x="168.4" y="1931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<text x="156.4" y="1932.0" class="label" text-anchor="end">18</text>
-<text x="188.4" y="1932.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="412.2" y="1932.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M430.2,1908.0h33.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.7z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, Riders per hour: 4,186</title></path>
-<text x="471.9" y="1918.0">4,186</text>
-<path class="s2" d="M430.2,1922.0h102.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.9z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, AW2 capacity (% full): 11,880 (35%)</title></path>
-<text x="541.1" y="1932.0">11,880 (35%)</text>
-<path class="s1" d="M430.2,1936.0h102.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.9z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, Guideline capacity (% full): 11,880 (35%)</title></path>
-<text x="541.1" y="1946.0">11,880 (35%)</text>
-<text x="128.8" y="1980.0" class="label" text-anchor="end">21 St</text>
-<circle cx="168.4" cy="1976.0" r="7.5" fill="#799534"/><text x="168.4" y="1979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="156.4" y="1980.0" class="label" text-anchor="end">8</text>
-<text x="188.4" y="1980.0" class="label" text-anchor="start">Greenpoint Av</text>
-<text x="412.2" y="1980.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s0" d="M430.2,1956.0h29.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.9z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Riders per hour: 3,769</title></path>
-<text x="468.1" y="1966.0">3,769</text>
-<path class="s2" d="M430.2,1970.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (65%)</title></path>
-<text x="486.4" y="1980.0">5,800 (65%)</text>
-<path class="s1" d="M430.2,1984.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (82%)</title></path>
-<text x="475.6" y="1994.0">4,600 (82%)</text>
-<text x="128.8" y="2028.0" class="label" text-anchor="end">High St</text>
-<circle cx="168.4" cy="2024.0" r="7.5" fill="#0062cf"/><text x="168.4" y="2027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="156.4" y="2028.0" class="label" text-anchor="end">7</text>
-<text x="188.4" y="2028.0" class="label" text-anchor="start">Jay St-MetroTech</text>
-<text x="412.2" y="2028.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
-<path class="s0" d="M430.2,2004.0h29.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.8z"><title>High St 7 [C] Jay St-MetroTech 4:45 to 5:45 PM, Riders per hour: 3,757</title></path>
-<text x="468.0" y="2014.0">3,757</text>
-<path class="s2" d="M430.2,2018.0h78.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.7z"><title>High St 7 [C] Jay St-MetroTech 4:45 to 5:45 PM, AW2 capacity (% full): 9,188 (41%)</title></path>
-<text x="516.9" y="2028.0">9,188 (41%)</text>
-<path class="s1" d="M430.2,2032.0h61.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.6z"><title>High St 7 [C] Jay St-MetroTech 4:45 to 5:45 PM, Guideline capacity (% full): 7,287 (52%)</title></path>
-<text x="499.8" y="2042.0">7,287 (52%)</text>
+<text x="128.8" y="1836.0" class="label" text-anchor="end">50 St</text>
+<circle cx="168.4" cy="1832.0" r="7.5" fill="#0062cf"/><text x="168.4" y="1835.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="156.4" y="1836.0" class="label" text-anchor="end">5</text>
+<text x="188.4" y="1836.0" class="label" text-anchor="start">42 St-PABT</text>
+<text x="412.2" y="1828.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<text x="412.2" y="1844.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M430.2,1812.0h38.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-38.2z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, Riders per hour: 4,687</title></path>
+<text x="476.4" y="1822.0">4,687</text>
+<path class="s2" d="M430.2,1826.0h55.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-55.1z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, AW2 capacity (% full): 6,563 (71%)</title></path>
+<text x="493.3" y="1836.0">6,563 (71%)</text>
+<path class="s1" d="M430.2,1840.0h18.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-18.4z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, Guideline capacity (% full): 2,489 (188%)</title></path>
+<text x="456.6" y="1850.0">2,489 (188%)</text>
+<text x="128.8" y="1876.0" class="label" text-anchor="end">Delancey St-</text>
+<text x="128.8" y="1892.0" class="label" text-anchor="end">Essex St</text>
+<circle cx="168.4" cy="1880.0" r="7.5" fill="#eb6800"/><text x="168.4" y="1883.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="156.4" y="1884.0" class="label" text-anchor="end">9</text>
+<text x="188.4" y="1876.0" class="label" text-anchor="start">Broadway-</text>
+<text x="188.4" y="1892.0" class="label" text-anchor="start">Lafayette St</text>
+<text x="412.2" y="1884.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
+<path class="s0" d="M430.2,1860.0h36.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.3z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, Riders per hour: 4,476</title></path>
+<text x="474.5" y="1870.0">4,476</text>
+<path class="s2" d="M430.2,1874.0h90.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.0z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, AW2 capacity (% full): 10,440 (43%)</title></path>
+<text x="528.2" y="1884.0">10,440 (43%)</text>
+<path class="s1" d="M430.2,1888.0h74.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.1z"><title>Delancey St-Essex St 9 [M] Broadway-Lafayette St 8:15 to 9:15 AM, Guideline capacity (% full): 8,680 (52%)</title></path>
+<text x="512.3" y="1898.0">8,680 (52%)</text>
+<text x="128.8" y="1924.0" class="label" text-anchor="end">Lexington Av/</text>
+<text x="128.8" y="1940.0" class="label" text-anchor="end">59 St</text>
+<circle cx="168.4" cy="1928.0" r="7.5" fill="#f6bc26"/><text x="168.4" y="1931.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<text x="156.4" y="1932.0" class="label" text-anchor="end">7</text>
+<text x="188.4" y="1924.0" class="label" text-anchor="start">Queensboro</text>
+<text x="188.4" y="1940.0" class="label" text-anchor="start">Plaza</text>
+<text x="412.2" y="1932.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M430.2,1908.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, Riders per hour: 4,406</title></path>
+<text x="473.9" y="1918.0">4,406</text>
+<path class="s2" d="M430.2,1922.0h84.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.2z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, AW2 capacity (% full): 9,800 (45%)</title></path>
+<text x="522.4" y="1932.0">9,800 (45%)</text>
+<path class="s1" d="M430.2,1936.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Lexington Av/59 St 7 [W] Queensboro Plaza 5:15 to 6:15 PM, Guideline capacity (% full): 8,000 (55%)</title></path>
+<text x="506.2" y="1946.0">8,000 (55%)</text>
+<text x="128.8" y="1972.0" class="label" text-anchor="end">Grand Central-</text>
+<text x="128.8" y="1988.0" class="label" text-anchor="end">42 St</text>
+<circle cx="168.4" cy="1976.0" r="7.5" fill="#7c858c"/><text x="168.4" y="1979.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<text x="156.4" y="1980.0" class="label" text-anchor="end">18</text>
+<text x="188.4" y="1980.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="412.2" y="1980.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M430.2,1956.0h33.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.7z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, Riders per hour: 4,186</title></path>
+<text x="471.9" y="1966.0">4,186</text>
+<path class="s2" d="M430.2,1970.0h102.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.9z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, AW2 capacity (% full): 11,880 (35%)</title></path>
+<text x="541.1" y="1980.0">11,880 (35%)</text>
+<path class="s1" d="M430.2,1984.0h102.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.9z"><title>Grand Central-42 St 18 [GS] Times Sq-42 St 5:00 to 6:00 PM, Guideline capacity (% full): 11,880 (35%)</title></path>
+<text x="541.1" y="1994.0">11,880 (35%)</text>
+<text x="128.8" y="2028.0" class="label" text-anchor="end">21 St</text>
+<circle cx="168.4" cy="2024.0" r="7.5" fill="#799534"/><text x="168.4" y="2027.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="156.4" y="2028.0" class="label" text-anchor="end">8</text>
+<text x="188.4" y="2028.0" class="label" text-anchor="start">Greenpoint Av</text>
+<text x="412.2" y="2028.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M430.2,2004.0h29.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.9z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Riders per hour: 3,769</title></path>
+<text x="468.1" y="2014.0">3,769</text>
+<path class="s2" d="M430.2,2018.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, AW2 capacity (% full): 5,800 (65%)</title></path>
+<text x="486.4" y="2028.0">5,800 (65%)</text>
+<path class="s1" d="M430.2,2032.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>21 St 8 [G] Greenpoint Av 5:30 to 6:30 PM, Guideline capacity (% full): 4,600 (82%)</title></path>
+<text x="475.6" y="2042.0">4,600 (82%)</text>
 <text x="128.8" y="2076.0" class="label" text-anchor="end">Myrtle Av</text>
 <circle cx="168.4" cy="2072.0" r="7.5" fill="#8e5c33"/><text x="168.4" y="2075.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
 <text x="156.4" y="2076.0" class="label" text-anchor="end">8</text>
@@ -613,26 +614,28 @@ text {
 <text x="453.1" y="2412.0">2,100 (21%)</text>
 <path class="s1" d="M430.2,2416.0h11.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.1z"><title>Botanic Garden 6 [FS] Park Pl 5:15 to 6:15 PM, Guideline capacity (% full): 1,680 (27%)</title></path>
 <text x="449.3" y="2426.0">1,680 (27%)</text>
-<text x="128.8" y="2460.0" class="label" text-anchor="end">Broad Channel</text>
+<text x="128.8" y="2460.0" class="label" text-anchor="end">Beach 90 St</text>
 <circle cx="168.4" cy="2456.0" r="7.5" fill="#7c858c"/><text x="166.6" y="2459.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="172.0" y="2456.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<text x="156.4" y="2460.0" class="label" text-anchor="end">4</text>
-<text x="188.4" y="2460.0" class="label" text-anchor="start">Beach 90 St</text>
-<text x="412.2" y="2460.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
-<path class="s0" d="M430.2,2436.0h0.0a1.422,1.422 0 0 1 1.422,1.422v9.2a1.422,1.422 0 0 1 -1.422,1.422h-0.0z"><title>Broad Channel 4 [H] Beach 90 St 4:15 to 5:15 PM, Riders per hour: 158</title></path>
-<text x="435.6" y="2446.0">158</text>
-<path class="s2" d="M430.2,2450.0h22.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-22.1z"><title>Broad Channel 4 [H] Beach 90 St 4:15 to 5:15 PM, AW2 capacity (% full): 2,900 (5%)</title></path>
-<text x="460.3" y="2460.0">2,900 (5%)</text>
-<path class="s1" d="M430.2,2464.0h16.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.7z"><title>Broad Channel 4 [H] Beach 90 St 4:15 to 5:15 PM, Guideline capacity (% full): 2,300 (7%)</title></path>
-<text x="454.9" y="2474.0">2,300 (7%)</text>
-<text x="128.8" y="2508.0" class="label" text-anchor="end">Beach 90 St</text>
+<text x="156.4" y="2460.0" class="label" text-anchor="end">3</text>
+<text x="188.4" y="2460.0" class="label" text-anchor="start">Broad Channel</text>
+<text x="412.2" y="2452.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<text x="412.2" y="2468.0" class="label" text-anchor="end">Sunday</text>
+<path class="s0" d="M430.2,2436.0h0.0a1.791,1.791 0 0 1 1.791,1.791v8.4a1.791,1.791 0 0 1 -1.791,1.791h-0.0z"><title>Beach 90 St 3 [H] Broad Channel 5:15 to 6:15 PM Sunday, Riders per hour: 199</title></path>
+<text x="436.0" y="2446.0">199</text>
+<path class="s2" d="M430.2,2450.0h15.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.6z"><title>Beach 90 St 3 [H] Broad Channel 5:15 to 6:15 PM Sunday, AW2 capacity (% full): 2,175 (9%)</title></path>
+<text x="453.8" y="2460.0">2,175 (9%)</text>
+<path class="s1" d="M430.2,2464.0h3.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.4z"><title>Beach 90 St 3 [H] Broad Channel 5:15 to 6:15 PM Sunday, Guideline capacity (% full): 825 (24%)</title></path>
+<text x="441.6" y="2474.0">825 (24%)</text>
+<text x="128.8" y="2508.0" class="label" text-anchor="end">Broad Channel</text>
 <circle cx="168.4" cy="2504.0" r="7.5" fill="#7c858c"/><text x="166.6" y="2507.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="172.0" y="2504.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<text x="156.4" y="2508.0" class="label" text-anchor="end">5</text>
-<text x="188.4" y="2508.0" class="label" text-anchor="start">Broad Channel</text>
-<text x="412.2" y="2508.0" class="label" text-anchor="end">4:00 to 5:00 PM</text>
-<path class="s0" d="M430.2,2484.0h0.0a1.404,1.404 0 0 1 1.404,1.404v9.2a1.404,1.404 0 0 1 -1.404,1.404h-0.0z"><title>Beach 90 St 5 [H] Broad Channel 4:00 to 5:00 PM, Riders per hour: 156</title></path>
-<text x="435.6" y="2494.0">156</text>
-<path class="s2" d="M430.2,2498.0h28.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.6z"><title>Beach 90 St 5 [H] Broad Channel 4:00 to 5:00 PM, AW2 capacity (% full): 3,625 (4%)</title></path>
-<text x="466.8" y="2508.0">3,625 (4%)</text>
-<path class="s1" d="M430.2,2512.0h21.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.9z"><title>Beach 90 St 5 [H] Broad Channel 4:00 to 5:00 PM, Guideline capacity (% full): 2,875 (5%)</title></path>
-<text x="460.1" y="2522.0">2,875 (5%)</text>
+<text x="156.4" y="2508.0" class="label" text-anchor="end">3</text>
+<text x="188.4" y="2508.0" class="label" text-anchor="start">Beach 90 St</text>
+<text x="412.2" y="2500.0" class="label" text-anchor="end">12:15 to 1:15 PM</text>
+<text x="412.2" y="2516.0" class="label" text-anchor="end">Sunday</text>
+<path class="s0" d="M430.2,2484.0h0.0a1.422,1.422 0 0 1 1.422,1.422v9.2a1.422,1.422 0 0 1 -1.422,1.422h-0.0z"><title>Broad Channel 3 [H] Beach 90 St 12:15 to 1:15 PM Sunday, Riders per hour: 158</title></path>
+<text x="435.6" y="2494.0">158</text>
+<path class="s2" d="M430.2,2498.0h15.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.6z"><title>Broad Channel 3 [H] Beach 90 St 12:15 to 1:15 PM Sunday, AW2 capacity (% full): 2,175 (7%)</title></path>
+<text x="453.8" y="2508.0">2,175 (7%)</text>
+<path class="s1" d="M430.2,2512.0h3.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.4z"><title>Broad Channel 3 [H] Beach 90 St 12:15 to 1:15 PM Sunday, Guideline capacity (% full): 825 (19%)</title></path>
+<text x="441.6" y="2522.0">825 (19%)</text>
 </svg>

@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1386" viewBox="0 0 760 1386" role="img" aria-label="Each Route&#x27;s Peak Load by Day">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.head { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load by Day</text>
+<text x="16.0" y="51.0">Average weekday, Saturday, and Sunday with fare evaders, 2026-10-15 to 2026-10-21</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Weekday</text>
+<rect class="s1" x="111.6" y="64" width="12" height="12" rx="2"/>
+<text x="129.6" y="74.0">Saturday</text>
+<rect class="s2" x="206.0" y="64" width="12" height="12" rx="2"/>
+<text x="224.0" y="74.0">Sunday</text>
+<text x="58.1" y="118.0" class="head" text-anchor="end">Route</text>
+<text x="395.5" y="102.0" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="395.5" y="1362.0" class="head" text-anchor="middle">Riders per Hour</text>
+<line class="grid" x1="76.1" x2="76.1" y1="124" y2="1328"/>
+<text x="76.1" y="118.0" text-anchor="middle">0</text>
+<text x="76.1" y="1344.0" text-anchor="middle">0</text>
+<line class="grid" x1="235.8" x2="235.8" y1="124" y2="1328"/>
+<text x="235.8" y="118.0" text-anchor="middle">5,000</text>
+<text x="235.8" y="1344.0" text-anchor="middle">5,000</text>
+<line class="grid" x1="395.5" x2="395.5" y1="124" y2="1328"/>
+<text x="395.5" y="118.0" text-anchor="middle">10,000</text>
+<text x="395.5" y="1344.0" text-anchor="middle">10,000</text>
+<line class="grid" x1="555.2" x2="555.2" y1="124" y2="1328"/>
+<text x="555.2" y="118.0" text-anchor="middle">15,000</text>
+<text x="555.2" y="1344.0" text-anchor="middle">15,000</text>
+<line class="grid" x1="714.9" x2="714.9" y1="124" y2="1328"/>
+<text x="714.9" y="118.0" text-anchor="middle">20,000</text>
+<text x="714.9" y="1344.0" text-anchor="middle">20,000</text>
+<circle cx="50.1" cy="152.0" r="7.5" fill="#7c858c"/><text x="50.1" y="155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M76.1,132.0h602.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-602.7z"><title>L, Weekday: 18,996</title></path>
+<text x="686.8" y="142.0">18,996</text>
+<path class="s1" d="M76.1,146.0h268.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-268.3z"><title>L, Saturday: 8,527</title></path>
+<text x="352.4" y="156.0">8,527</text>
+<path class="s2" d="M76.1,160.0h200.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-200.0z"><title>L, Sunday: 6,386</title></path>
+<text x="284.1" y="170.0">6,386</text>
+<circle cx="50.1" cy="200.0" r="7.5" fill="#eb6800"/><text x="50.1" y="203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M76.1,180.0h573.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-573.6z"><title>F, Weekday: 18,084</title></path>
+<text x="657.7" y="190.0">18,084</text>
+<path class="s1" d="M76.1,194.0h214.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-214.7z"><title>F, Saturday: 6,847</title></path>
+<text x="298.8" y="204.0">6,847</text>
+<path class="s2" d="M76.1,208.0h170.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-170.5z"><title>F, Sunday: 5,462</title></path>
+<text x="254.5" y="218.0">5,462</text>
+<circle cx="50.1" cy="248.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<path class="s0" d="M76.1,228.0h479.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-479.1z"><title>7, Weekday: 15,127</title></path>
+<text x="563.2" y="238.0">15,127</text>
+<path class="s1" d="M76.1,242.0h254.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-254.2z"><title>7, Saturday: 8,085</title></path>
+<text x="338.3" y="252.0">8,085</text>
+<path class="s2" d="M76.1,256.0h175.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.1z"><title>7, Sunday: 5,606</title></path>
+<text x="259.1" y="266.0">5,606</text>
+<circle cx="50.1" cy="296.0" r="7.5" fill="#0062cf"/><text x="50.1" y="299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<path class="s0" d="M76.1,276.0h472.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-472.5z"><title>E, Weekday: 14,919</title></path>
+<text x="556.6" y="286.0">14,919</text>
+<path class="s1" d="M76.1,290.0h154.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.9z"><title>E, Saturday: 4,975</title></path>
+<text x="239.0" y="300.0">4,975</text>
+<path class="s2" d="M76.1,304.0h140.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.6z"><title>E, Sunday: 4,526</title></path>
+<text x="224.6" y="314.0">4,526</text>
+<circle cx="50.1" cy="344.0" r="7.5" fill="#0062cf"/><text x="50.1" y="347.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<path class="s0" d="M76.1,324.0h391.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-391.6z"><title>A, Weekday: 12,387</title></path>
+<text x="475.7" y="334.0">12,387</text>
+<path class="s1" d="M76.1,338.0h127.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-127.7z"><title>A, Saturday: 4,124</title></path>
+<text x="211.8" y="348.0">4,124</text>
+<path class="s2" d="M76.1,352.0h99.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.4z"><title>A, Sunday: 3,236</title></path>
+<text x="183.4" y="362.0">3,236</text>
+<circle cx="50.1" cy="392.0" r="7.5" fill="#009952"/><text x="50.1" y="395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<path class="s0" d="M76.1,372.0h355.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-355.5z"><title>6, Weekday: 11,257</title></path>
+<text x="439.6" y="382.0">11,257</text>
+<path class="s1" d="M76.1,386.0h185.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-185.2z"><title>6, Saturday: 5,923</title></path>
+<text x="269.3" y="396.0">5,923</text>
+<path class="s2" d="M76.1,400.0h144.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.0z"><title>6, Sunday: 4,633</title></path>
+<text x="228.1" y="410.0">4,633</text>
+<circle cx="50.1" cy="440.0" r="7.5" fill="#009952"/><text x="50.1" y="443.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<path class="s0" d="M76.1,420.0h314.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-314.7z"><title>5, Weekday: 9,978</title></path>
+<text x="398.8" y="430.0">9,978</text>
+<path class="s1" d="M76.1,434.0h101.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.7z"><title>5, Saturday: 3,309</title></path>
+<text x="185.8" y="444.0">3,309</text>
+<path class="s2" d="M76.1,448.0h60.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.5z"><title>5, Sunday: 2,019</title></path>
+<text x="144.6" y="458.0">2,019</text>
+<circle cx="50.1" cy="488.0" r="7.5" fill="#009952"/><text x="50.1" y="491.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<path class="s0" d="M76.1,468.0h289.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.8z"><title>4, Weekday: 9,199</title></path>
+<text x="373.9" y="478.0">9,199</text>
+<path class="s1" d="M76.1,482.0h163.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.7z"><title>4, Saturday: 5,252</title></path>
+<text x="247.8" y="492.0">5,252</text>
+<path class="s2" d="M76.1,496.0h102.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.1z"><title>4, Sunday: 3,321</title></path>
+<text x="186.2" y="506.0">3,321</text>
+<circle cx="50.1" cy="536.0" r="7.5" fill="#d82233"/><text x="50.1" y="539.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<path class="s0" d="M76.1,516.0h286.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-286.3z"><title>2, Weekday: 9,089</title></path>
+<text x="370.4" y="526.0">9,089</text>
+<path class="s1" d="M76.1,530.0h167.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.0z"><title>2, Saturday: 5,355</title></path>
+<text x="251.1" y="540.0">5,355</text>
+<path class="s2" d="M76.1,544.0h126.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.7z"><title>2, Sunday: 4,093</title></path>
+<text x="210.8" y="554.0">4,093</text>
+<circle cx="50.1" cy="584.0" r="7.5" fill="#d82233"/><text x="50.1" y="587.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<path class="s0" d="M76.1,564.0h285.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.8z"><title>1, Weekday: 9,074</title></path>
+<text x="369.9" y="574.0">9,074</text>
+<path class="s1" d="M76.1,578.0h210.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-210.2z"><title>1, Saturday: 6,706</title></path>
+<text x="294.3" y="588.0">6,706</text>
+<path class="s2" d="M76.1,592.0h157.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-157.5z"><title>1, Sunday: 5,058</title></path>
+<text x="241.6" y="602.0">5,058</text>
+<circle cx="50.1" cy="632.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="635.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<path class="s0" d="M76.1,612.0h281.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-281.4z"><title>Q, Weekday: 8,935</title></path>
+<text x="365.5" y="622.0">8,935</text>
+<path class="s1" d="M76.1,626.0h187.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-187.7z"><title>Q, Saturday: 6,003</title></path>
+<text x="271.8" y="636.0">6,003</text>
+<path class="s2" d="M76.1,640.0h177.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-177.8z"><title>Q, Sunday: 5,693</title></path>
+<text x="261.9" y="650.0">5,693</text>
+<circle cx="50.1" cy="680.0" r="7.5" fill="#d82233"/><text x="50.1" y="683.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<path class="s0" d="M76.1,660.0h248.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-248.6z"><title>3, Weekday: 7,908</title></path>
+<text x="332.7" y="670.0">7,908</text>
+<path class="s1" d="M76.1,674.0h129.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.3z"><title>3, Saturday: 4,175</title></path>
+<text x="213.4" y="684.0">4,175</text>
+<path class="s2" d="M76.1,688.0h83.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.7z"><title>3, Sunday: 2,745</title></path>
+<text x="167.8" y="698.0">2,745</text>
+<circle cx="50.1" cy="728.0" r="7.5" fill="#eb6800"/><text x="50.1" y="731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<path class="s0" d="M76.1,708.0h245.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-245.0z"><title>B, Weekday: 7,797</title></path>
+<text x="329.1" y="718.0">7,797</text>
+<circle cx="50.1" cy="776.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<path class="s0" d="M76.1,756.0h236.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-236.3z"><title>N, Weekday: 7,523</title></path>
+<text x="320.4" y="766.0">7,523</text>
+<path class="s1" d="M76.1,770.0h152.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-152.2z"><title>N, Saturday: 4,890</title></path>
+<text x="236.3" y="780.0">4,890</text>
+<path class="s2" d="M76.1,784.0h103.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-103.9z"><title>N, Sunday: 3,377</title></path>
+<text x="187.9" y="794.0">3,377</text>
+<circle cx="50.1" cy="824.0" r="7.5" fill="#eb6800"/><text x="50.1" y="827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<path class="s0" d="M76.1,804.0h211.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-211.1z"><title>D, Weekday: 6,735</title></path>
+<text x="295.2" y="814.0">6,735</text>
+<path class="s1" d="M76.1,818.0h139.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.0z"><title>D, Saturday: 4,476</title></path>
+<text x="223.0" y="828.0">4,476</text>
+<path class="s2" d="M76.1,832.0h106.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.2z"><title>D, Sunday: 3,449</title></path>
+<text x="190.2" y="842.0">3,449</text>
+<circle cx="50.1" cy="872.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<path class="s0" d="M76.1,852.0h209.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-209.7z"><title>R, Weekday: 6,692</title></path>
+<text x="293.8" y="862.0">6,692</text>
+<path class="s1" d="M76.1,866.0h131.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-131.7z"><title>R, Saturday: 4,248</title></path>
+<text x="215.8" y="876.0">4,248</text>
+<path class="s2" d="M76.1,880.0h88.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-88.4z"><title>R, Sunday: 2,893</title></path>
+<text x="172.5" y="890.0">2,893</text>
+<circle cx="50.1" cy="920.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="923.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<path class="s0" d="M76.1,900.0h181.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-181.9z"><title>W, Weekday: 5,820</title></path>
+<text x="266.0" y="910.0">5,820</text>
+<circle cx="50.1" cy="968.0" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<path class="s0" d="M76.1,948.0h171.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-171.9z"><title>M, Weekday: 5,507</title></path>
+<text x="256.0" y="958.0">5,507</text>
+<path class="s1" d="M76.1,962.0h30.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-30.3z"><title>M, Saturday: 1,073</title></path>
+<text x="114.4" y="972.0">1,073</text>
+<path class="s2" d="M76.1,976.0h24.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.1z"><title>M, Sunday: 879</title></path>
+<text x="108.2" y="986.0">879</text>
+<circle cx="50.1" cy="1016.0" r="7.5" fill="#7c858c"/><text x="50.1" y="1019.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<path class="s0" d="M76.1,996.0h146.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.8z"><title>GS, Weekday: 4,723</title></path>
+<text x="230.9" y="1006.0">4,723</text>
+<path class="s1" d="M76.1,1010.0h54.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.1z"><title>GS, Saturday: 1,818</title></path>
+<text x="138.2" y="1020.0">1,818</text>
+<path class="s2" d="M76.1,1024.0h55.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-55.2z"><title>GS, Sunday: 1,853</title></path>
+<text x="139.3" y="1034.0">1,853</text>
+<circle cx="50.1" cy="1064.0" r="7.5" fill="#0062cf"/><text x="50.1" y="1067.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<path class="s0" d="M76.1,1044.0h132.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.0z"><title>C, Weekday: 4,258</title></path>
+<text x="216.1" y="1054.0">4,258</text>
+<path class="s1" d="M76.1,1058.0h148.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-148.9z"><title>C, Saturday: 4,787</title></path>
+<text x="233.0" y="1068.0">4,787</text>
+<path class="s2" d="M76.1,1072.0h107.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.0z"><title>C, Sunday: 3,476</title></path>
+<text x="191.1" y="1082.0">3,476</text>
+<circle cx="50.1" cy="1112.0" r="7.5" fill="#799534"/><text x="50.1" y="1115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<path class="s0" d="M76.1,1092.0h130.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-130.3z"><title>G, Weekday: 4,204</title></path>
+<text x="214.4" y="1102.0">4,204</text>
+<path class="s1" d="M76.1,1106.0h62.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.6z"><title>G, Saturday: 2,086</title></path>
+<text x="146.7" y="1116.0">2,086</text>
+<path class="s2" d="M76.1,1120.0h45.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-45.2z"><title>G, Sunday: 1,540</title></path>
+<text x="129.3" y="1130.0">1,540</text>
+<circle cx="50.1" cy="1160.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<path class="s0" d="M76.1,1140.0h104.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.4z"><title>J, Weekday: 3,394</title></path>
+<text x="188.5" y="1150.0">3,394</text>
+<path class="s1" d="M76.1,1154.0h79.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.8z"><title>J, Saturday: 2,625</title></path>
+<text x="163.9" y="1164.0">2,625</text>
+<path class="s2" d="M76.1,1168.0h58.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.8z"><title>J, Sunday: 1,966</title></path>
+<text x="142.9" y="1178.0">1,966</text>
+<circle cx="50.1" cy="1208.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<path class="s0" d="M76.1,1188.0h76.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-76.3z"><title>Z, Weekday: 2,513</title></path>
+<text x="160.4" y="1198.0">2,513</text>
+<circle cx="50.1" cy="1256.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1256.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M76.1,1236.0h13.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.2z"><title>FS, Weekday: 537</title></path>
+<text x="97.2" y="1246.0">537</text>
+<path class="s1" d="M76.1,1250.0h9.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.9z"><title>FS, Saturday: 434</title></path>
+<text x="94.0" y="1260.0">434</text>
+<path class="s2" d="M76.1,1264.0h7.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.4z"><title>FS, Sunday: 357</title></path>
+<text x="91.5" y="1274.0">357</text>
+<circle cx="50.1" cy="1304.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1304.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<path class="s0" d="M76.1,1284.0h0.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-0.9z"><title>H, Weekday: 154</title></path>
+<text x="85.0" y="1294.0">154</text>
+<path class="s1" d="M76.1,1298.0h0.0a3.6410573999999998,3.6410573999999998 0 0 1 3.6410573999999998,3.6410573999999998v4.7a3.6410573999999998,3.6410573999999998 0 0 1 -3.6410573999999998,3.6410573999999998h-0.0z"><title>H, Saturday: 114</title></path>
+<text x="83.7" y="1308.0">114</text>
+<path class="s2" d="M76.1,1312.0h0.0a2.9703362999999996,2.9703362999999996 0 0 1 2.9703362999999996,2.9703362999999996v6.1a2.9703362999999996,2.9703362999999996 0 0 1 -2.9703362999999996,2.9703362999999996h-0.0z"><title>H, Sunday: 93</title></path>
+<text x="83.1" y="1322.0">93</text>
+</svg>

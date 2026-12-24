@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load Point, Each Way, by Capacity</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2026-10-15 to 2026-10-21</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2026-10-15 to 2026-10-21</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">AW2 capacity (% full)</text>
 <rect class="s1" x="188.39999999999998" y="64" width="12" height="12" rx="2"/>
@@ -537,42 +537,42 @@ text {
 <text x="461.7" y="2076.0">3,485 (122%)</text>
 <path class="s3" d="M432.6,2080.0h87.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.2z"><title>Hoyt-Schermerhorn Sts 7 [C] Jay St-MetroTech 9:15 to 10:15 AM, AW3 capacity, a crush load (% full): 12,673 (34%)</title></path>
 <text x="527.8" y="2090.0">12,673 (34%)</text>
-<text x="128.8" y="2124.0" class="label" text-anchor="end">Jay St-MetroTech</text>
-<circle cx="168.4" cy="2120.0" r="7.5" fill="#0062cf"/><text x="168.4" y="2123.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="156.4" y="2124.0" class="label" text-anchor="end">7</text>
-<text x="188.4" y="2116.0" class="label" text-anchor="start">Hoyt-</text>
-<text x="188.4" y="2132.0" class="label" text-anchor="start">Schermerhorn Sts</text>
-<text x="414.6" y="2124.0" class="label" text-anchor="end">6:00 to 7:00 PM</text>
-<path class="s2" d="M432.6,2100.0h62.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.2z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, AW2 capacity (% full): 9,188 (46%)</title></path>
-<text x="502.8" y="2110.0">9,188 (46%)</text>
-<path class="s1" d="M432.6,2114.0h48.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.5z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, Guideline capacity (% full): 7,287 (57%)</title></path>
-<text x="489.1" y="2124.0">7,287 (57%)</text>
-<path class="s3" d="M432.6,2128.0h87.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.2z"><title>Jay St-MetroTech 7 [C] Hoyt-Schermerhorn Sts 6:00 to 7:00 PM, AW3 capacity, a crush load (% full): 12,673 (33%)</title></path>
-<text x="527.8" y="2138.0">12,673 (33%)</text>
-<text x="128.8" y="2172.0" class="label" text-anchor="end">Marcy Av</text>
+<text x="128.8" y="2124.0" class="label" text-anchor="end">Marcy Av</text>
+<circle cx="168.4" cy="2120.0" r="7.5" fill="#8e5c33"/><text x="168.4" y="2123.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<text x="156.4" y="2124.0" class="label" text-anchor="end">6</text>
+<text x="188.4" y="2116.0" class="label" text-anchor="start">Delancey St-</text>
+<text x="188.4" y="2132.0" class="label" text-anchor="start">Essex St</text>
+<text x="414.6" y="2124.0" class="label" text-anchor="end">7:45 to 8:45 AM</text>
+<path class="s2" d="M432.6,2100.0h46.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.1z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, AW2 capacity (% full): 6,960 (36%)</title></path>
+<text x="486.7" y="2110.0">6,960 (36%)</text>
+<path class="s1" d="M432.6,2114.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, Guideline capacity (% full): 5,520 (46%)</title></path>
+<text x="476.3" y="2124.0">5,520 (46%)</text>
+<path class="s3" d="M432.6,2128.0h63.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.9z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, AW3 capacity, a crush load (% full): 9,432 (27%)</title></path>
+<text x="504.5" y="2138.0">9,432 (27%)</text>
+<text x="128.8" y="2164.0" class="label" text-anchor="end">Broadway</text>
+<text x="128.8" y="2180.0" class="label" text-anchor="end">Junction</text>
 <circle cx="168.4" cy="2168.0" r="7.5" fill="#8e5c33"/><text x="168.4" y="2171.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
 <text x="156.4" y="2172.0" class="label" text-anchor="end">6</text>
-<text x="188.4" y="2164.0" class="label" text-anchor="start">Delancey St-</text>
-<text x="188.4" y="2180.0" class="label" text-anchor="start">Essex St</text>
-<text x="414.6" y="2172.0" class="label" text-anchor="end">7:45 to 8:45 AM</text>
-<path class="s2" d="M432.6,2148.0h46.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.1z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, AW2 capacity (% full): 6,960 (36%)</title></path>
-<text x="486.7" y="2158.0">6,960 (36%)</text>
-<path class="s1" d="M432.6,2162.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, Guideline capacity (% full): 5,520 (46%)</title></path>
-<text x="476.3" y="2172.0">5,520 (46%)</text>
-<path class="s3" d="M432.6,2176.0h63.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.9z"><title>Marcy Av 6 [Z] Delancey St-Essex St 7:45 to 8:45 AM, AW3 capacity, a crush load (% full): 9,432 (27%)</title></path>
-<text x="504.5" y="2186.0">9,432 (27%)</text>
-<text x="128.8" y="2212.0" class="label" text-anchor="end">Broadway</text>
-<text x="128.8" y="2228.0" class="label" text-anchor="end">Junction</text>
-<circle cx="168.4" cy="2216.0" r="7.5" fill="#8e5c33"/><text x="168.4" y="2219.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<text x="156.4" y="2220.0" class="label" text-anchor="end">6</text>
-<text x="188.4" y="2220.0" class="label" text-anchor="start">Alabama Av</text>
-<text x="414.6" y="2220.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s2" d="M432.6,2196.0h46.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.1z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, AW2 capacity (% full): 6,960 (30%)</title></path>
-<text x="486.7" y="2206.0">6,960 (30%)</text>
-<path class="s1" d="M432.6,2210.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, Guideline capacity (% full): 5,520 (37%)</title></path>
-<text x="476.3" y="2220.0">5,520 (37%)</text>
-<path class="s3" d="M432.6,2224.0h63.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.9z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 9,432 (22%)</title></path>
-<text x="504.5" y="2234.0">9,432 (22%)</text>
+<text x="188.4" y="2172.0" class="label" text-anchor="start">Alabama Av</text>
+<text x="414.6" y="2172.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s2" d="M432.6,2148.0h46.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.1z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, AW2 capacity (% full): 6,960 (30%)</title></path>
+<text x="486.7" y="2158.0">6,960 (30%)</text>
+<path class="s1" d="M432.6,2162.0h35.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.7z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, Guideline capacity (% full): 5,520 (37%)</title></path>
+<text x="476.3" y="2172.0">5,520 (37%)</text>
+<path class="s3" d="M432.6,2176.0h63.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.9z"><title>Broadway Junction 6 [Z] Alabama Av 5:15 to 6:15 PM, AW3 capacity, a crush load (% full): 9,432 (22%)</title></path>
+<text x="504.5" y="2186.0">9,432 (22%)</text>
+<text x="128.8" y="2220.0" class="label" text-anchor="end">50 St</text>
+<circle cx="168.4" cy="2216.0" r="7.5" fill="#0062cf"/><text x="168.4" y="2219.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="156.4" y="2220.0" class="label" text-anchor="end">5</text>
+<text x="188.4" y="2220.0" class="label" text-anchor="start">42 St-PABT</text>
+<text x="414.6" y="2212.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<text x="414.6" y="2228.0" class="label" text-anchor="end">Saturday</text>
+<path class="s2" d="M432.6,2196.0h43.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-43.3z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, AW2 capacity (% full): 6,563 (73%)</title></path>
+<text x="483.9" y="2206.0">6,563 (73%)</text>
+<path class="s1" d="M432.6,2210.0h13.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.9z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, Guideline capacity (% full): 2,489 (192%)</title></path>
+<text x="454.5" y="2220.0">2,489 (192%)</text>
+<path class="s3" d="M432.6,2224.0h61.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.2z"><title>50 St 5 [C] 42 St-PABT 5:15 to 6:15 PM Saturday, AW3 capacity, a crush load (% full): 9,052 (53%)</title></path>
+<text x="501.8" y="2234.0">9,052 (53%)</text>
 <text x="128.8" y="2268.0" class="label" text-anchor="end">21 St</text>
 <circle cx="168.4" cy="2264.0" r="7.5" fill="#799534"/><text x="168.4" y="2267.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
 <text x="156.4" y="2268.0" class="label" text-anchor="end">8</text>

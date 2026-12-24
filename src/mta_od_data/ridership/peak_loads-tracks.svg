@@ -20,7 +20,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16.0" y="31.0" class="title">Each Track&#x27;s Peak Load Point, Each Way</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-08-19 to 2025-12-22</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-08-19 to 2025-12-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -2354,243 +2354,244 @@ text {
 <text x="653.6" y="8012.0">10,181 (24%)</text>
 <path class="s1" d="M558.0,8016.0h71.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.5z"><title>Myrtle Av Central Av 8.8 [M] Myrtle Av 8:00 to 9:00 AM, Guideline capacity (% full): 8,385 (29%)</title></path>
 <text x="637.5" y="8026.0">8,385 (29%)</text>
-<text x="16.0" y="8060.0" class="label" text-anchor="start">Dyre Av</text>
-<text x="244.0" y="8060.0" class="label" text-anchor="end">Morris Park</text>
-<circle cx="295.6" cy="8056.0" r="7.5" fill="#009952"/><text x="295.6" y="8059.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="283.6" y="8060.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="8060.0" class="label" text-anchor="start">E 180 St</text>
-<text x="540.0" y="8060.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s0" d="M558.0,8036.0h17.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.2z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, Riders per hour: 2,356</title></path>
-<text x="583.2" y="8046.0">2,356</text>
-<path class="s2" d="M558.0,8050.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, AW2 capacity (% full): 8,800 (27%)</title></path>
-<text x="641.2" y="8060.0">8,800 (27%)</text>
-<path class="s1" d="M558.0,8064.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, Guideline capacity (% full): 7,600 (31%)</title></path>
-<text x="630.4" y="8074.0">7,600 (31%)</text>
-<text x="16.0" y="8108.0" class="label" text-anchor="start">Eastern Pkwy</text>
-<text x="244.0" y="8100.0" class="label" text-anchor="end">Crown Hts-</text>
-<text x="244.0" y="8116.0" class="label" text-anchor="end">Utica Av</text>
-<circle cx="295.6" cy="8096.0" r="7.5" fill="#d82233"/><text x="295.6" y="8099.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="283.6" y="8100.0" class="label" text-anchor="end">7</text>
-<circle cx="295.6" cy="8112.0" r="7.5" fill="#009952"/><text x="295.6" y="8115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="283.6" y="8116.0" class="label" text-anchor="end">1</text>
-<text x="315.6" y="8100.0" class="label" text-anchor="start">Sutter Av-</text>
-<text x="315.6" y="8116.0" class="label" text-anchor="start">Rutland Rd</text>
-<text x="540.0" y="8108.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M558.0,8084.0h17.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.1z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, Riders per hour: 2,350</title></path>
-<text x="583.1" y="8094.0">2,350</text>
-<path class="s2" d="M558.0,8098.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, AW2 capacity (% full): 8,800 (27%)</title></path>
+<text x="16.0" y="8060.0" class="label" text-anchor="start">Broadway</text>
+<text x="244.0" y="8060.0" class="label" text-anchor="end">Prince St</text>
+<circle cx="295.6" cy="8056.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8059.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="283.6" y="8060.0" class="label" text-anchor="end">5</text>
+<text x="315.6" y="8060.0" class="label" text-anchor="start">Canal St</text>
+<text x="540.0" y="8052.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<text x="540.0" y="8068.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M558.0,8036.0h17.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.6z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, Riders per hour: 2,403</title></path>
+<text x="583.6" y="8046.0">2,403</text>
+<path class="s2" d="M558.0,8050.0h59.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.0z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, AW2 capacity (% full): 7,000 (34%)</title></path>
+<text x="625.0" y="8060.0">7,000 (34%)</text>
+<path class="s1" d="M558.0,8064.0h28.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.4z"><title>Broadway Prince St 5 [N] Canal St 4:30 to 5:30 PM Saturday, Guideline capacity (% full): 3,600 (67%)</title></path>
+<text x="594.4" y="8074.0">3,600 (67%)</text>
+<text x="16.0" y="8108.0" class="label" text-anchor="start">Dyre Av</text>
+<text x="244.0" y="8108.0" class="label" text-anchor="end">Morris Park</text>
+<circle cx="295.6" cy="8104.0" r="7.5" fill="#009952"/><text x="295.6" y="8107.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="283.6" y="8108.0" class="label" text-anchor="end">8</text>
+<text x="315.6" y="8108.0" class="label" text-anchor="start">E 180 St</text>
+<text x="540.0" y="8108.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
+<path class="s0" d="M558.0,8084.0h17.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.2z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, Riders per hour: 2,356</title></path>
+<text x="583.2" y="8094.0">2,356</text>
+<path class="s2" d="M558.0,8098.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, AW2 capacity (% full): 8,800 (27%)</title></path>
 <text x="641.2" y="8108.0">8,800 (27%)</text>
-<path class="s1" d="M558.0,8112.0h62.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.6z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, Guideline capacity (% full): 7,400 (32%)</title></path>
-<text x="628.6" y="8122.0">7,400 (32%)</text>
-<text x="16.0" y="8156.0" class="label" text-anchor="start">Myrtle Av</text>
-<text x="244.0" y="8156.0" class="label" text-anchor="end">Myrtle Av</text>
-<circle cx="295.6" cy="8152.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="283.6" y="8156.0" class="label" text-anchor="end">7.2</text>
-<text x="315.6" y="8156.0" class="label" text-anchor="start">Central Av</text>
-<text x="540.0" y="8156.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s0" d="M558.0,8132.0h15.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.2z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, Riders per hour: 2,134</title></path>
-<text x="581.2" y="8142.0">2,134</text>
-<path class="s2" d="M558.0,8146.0h71.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.4z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, AW2 capacity (% full): 8,379 (25%)</title></path>
-<text x="637.4" y="8156.0">8,379 (25%)</text>
-<path class="s1" d="M558.0,8160.0h55.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-55.8z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, Guideline capacity (% full): 6,645 (32%)</title></path>
-<text x="621.8" y="8170.0">6,645 (32%)</text>
-<text x="16.0" y="8204.0" class="label" text-anchor="start">Pelham</text>
-<text x="244.0" y="8204.0" class="label" text-anchor="end">Parkchester</text>
-<polygon points="295.6,8192.5 303.1,8200.0 295.6,8207.5 288.1,8200.0" fill="#009952"/><text x="295.6" y="8203.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="283.6" y="8204.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="8204.0" class="label" text-anchor="start">Castle Hill Av</text>
-<text x="540.0" y="8204.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
-<path class="s0" d="M558.0,8180.0h15.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.1z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, Riders per hour: 2,120</title></path>
-<text x="581.1" y="8190.0">2,120</text>
-<path class="s2" d="M558.0,8194.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, AW2 capacity (% full): 8,800 (24%)</title></path>
-<text x="641.2" y="8204.0">8,800 (24%)</text>
-<path class="s1" d="M558.0,8208.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, Guideline capacity (% full): 7,600 (28%)</title></path>
-<text x="630.4" y="8218.0">7,600 (28%)</text>
-<text x="16.0" y="8252.0" class="label" text-anchor="start">Brighton</text>
-<text x="244.0" y="8252.0" class="label" text-anchor="end">Brighton Beach</text>
-<circle cx="295.6" cy="8240.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8243.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="283.6" y="8244.0" class="label" text-anchor="end">10</text>
-<circle cx="295.6" cy="8256.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="283.6" y="8260.0" class="label" text-anchor="end">9</text>
-<text x="315.6" y="8252.0" class="label" text-anchor="start">Sheepshead Bay</text>
-<text x="540.0" y="8252.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s0" d="M558.0,8228.0h14.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.5z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, Riders per hour: 2,059</title></path>
-<text x="580.5" y="8238.0">2,059</text>
-<path class="s2" d="M558.0,8242.0h239.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.4z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, AW2 capacity (% full): 27,050 (8%)</title></path>
-<text x="805.5" y="8252.0">27,050 (8%)</text>
-<path class="s1" d="M558.0,8256.0h205.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.2z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, Guideline capacity (% full): 23,250 (9%)</title></path>
-<text x="771.2" y="8266.0">23,250 (9%)</text>
-<text x="16.0" y="8300.0" class="label" text-anchor="start">Culver</text>
-<text x="244.0" y="8292.0" class="label" text-anchor="end">Hoyt-</text>
-<text x="244.0" y="8308.0" class="label" text-anchor="end">Schermerhorn Sts</text>
-<circle cx="295.6" cy="8296.0" r="7.5" fill="#799534"/><text x="295.6" y="8299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="283.6" y="8300.0" class="label" text-anchor="end">9</text>
-<text x="315.6" y="8300.0" class="label" text-anchor="start">Bergen St</text>
-<text x="540.0" y="8300.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s0" d="M558.0,8276.0h14.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.2z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Riders per hour: 2,027</title></path>
-<text x="580.2" y="8286.0">2,027</text>
-<path class="s2" d="M558.0,8290.0h54.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.7z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW2 capacity (% full): 6,525 (31%)</title></path>
-<text x="620.7" y="8300.0">6,525 (31%)</text>
-<path class="s1" d="M558.0,8304.0h44.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-44.8z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Guideline capacity (% full): 5,425 (37%)</title></path>
-<text x="610.8" y="8314.0">5,425 (37%)</text>
-<text x="16.0" y="8348.0" class="label" text-anchor="start">Jamaica</text>
-<text x="244.0" y="8348.0" class="label" text-anchor="end">121 St</text>
-<circle cx="295.6" cy="8336.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8339.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<text x="283.6" y="8340.0" class="label" text-anchor="end">7.8</text>
-<circle cx="295.6" cy="8352.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<text x="283.6" y="8356.0" class="label" text-anchor="end">4</text>
-<text x="315.6" y="8340.0" class="label" text-anchor="start">Sutphin Blvd-</text>
-<text x="315.6" y="8356.0" class="label" text-anchor="start">Archer Av-JFK</text>
-<text x="540.0" y="8348.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M558.0,8324.0h13.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.6z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, Riders per hour: 1,953</title></path>
-<text x="579.6" y="8334.0">1,953</text>
-<path class="s2" d="M558.0,8338.0h118.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.9z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, AW2 capacity (% full): 13,661 (14%)</title></path>
-<text x="684.9" y="8348.0">13,661 (14%)</text>
-<path class="s1" d="M558.0,8352.0h109.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.7z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, Guideline capacity (% full): 12,630 (15%)</title></path>
-<text x="675.7" y="8362.0">12,630 (15%)</text>
-<text x="16.0" y="8396.0" class="label" text-anchor="start">Jamaica</text>
-<text x="244.0" y="8388.0" class="label" text-anchor="end">Sutphin Blvd-</text>
-<text x="244.0" y="8404.0" class="label" text-anchor="end">Archer Av-JFK</text>
-<circle cx="295.6" cy="8392.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<text x="283.6" y="8396.0" class="label" text-anchor="end">8.8</text>
-<text x="315.6" y="8396.0" class="label" text-anchor="start">121 St</text>
-<text x="540.0" y="8396.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
-<path class="s0" d="M558.0,8372.0h13.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.4z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, Riders per hour: 1,935</title></path>
-<text x="579.4" y="8382.0">1,935</text>
-<path class="s2" d="M558.0,8386.0h87.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, AW2 capacity (% full): 10,181 (19%)</title></path>
-<text x="653.6" y="8396.0">10,181 (19%)</text>
-<path class="s1" d="M558.0,8400.0h71.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.5z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, Guideline capacity (% full): 8,385 (23%)</title></path>
-<text x="637.5" y="8410.0">8,385 (23%)</text>
-<text x="16.0" y="8444.0" class="label" text-anchor="start">Brighton</text>
-<text x="244.0" y="8444.0" class="label" text-anchor="end">Sheepshead Bay</text>
-<circle cx="295.6" cy="8432.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8435.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="283.6" y="8436.0" class="label" text-anchor="end">9</text>
-<circle cx="295.6" cy="8448.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="283.6" y="8452.0" class="label" text-anchor="end">8.6</text>
-<text x="315.6" y="8444.0" class="label" text-anchor="start">Brighton Beach</text>
-<text x="540.0" y="8444.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
-<path class="s0" d="M558.0,8420.0h12.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.3z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, Riders per hour: 1,816</title></path>
-<text x="578.3" y="8430.0">1,816</text>
-<path class="s2" d="M558.0,8434.0h221.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.4z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, AW2 capacity (% full): 25,045 (7%)</title></path>
-<text x="787.4" y="8444.0">25,045 (7%)</text>
-<path class="s1" d="M558.0,8448.0h185.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-185.0z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, Guideline capacity (% full): 21,001 (9%)</title></path>
-<text x="751.0" y="8458.0">21,001 (9%)</text>
-<text x="16.0" y="8492.0" class="label" text-anchor="start">Rockaway</text>
-<text x="244.0" y="8484.0" class="label" text-anchor="end">Aqueduct</text>
-<text x="244.0" y="8500.0" class="label" text-anchor="end">Racetrack</text>
-<circle cx="295.6" cy="8488.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8491.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="283.6" y="8492.0" class="label" text-anchor="end">9.4</text>
-<text x="315.6" y="8492.0" class="label" text-anchor="start">Rockaway Blvd</text>
-<text x="540.0" y="8492.0" class="label" text-anchor="end">7:00 to 8:00 AM</text>
-<path class="s0" d="M558.0,8468.0h11.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, Riders per hour: 1,763</title></path>
-<text x="577.9" y="8478.0">1,763</text>
-<path class="s2" d="M558.0,8482.0h118.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, AW2 capacity (% full): 13,655 (13%)</title></path>
-<text x="684.9" y="8492.0">13,655 (13%)</text>
-<path class="s1" d="M558.0,8496.0h99.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, Guideline capacity (% full): 11,539 (15%)</title></path>
-<text x="665.9" y="8506.0">11,539 (15%)</text>
-<text x="16.0" y="8540.0" class="label" text-anchor="start">Culver</text>
-<text x="244.0" y="8540.0" class="label" text-anchor="end">Bergen St</text>
-<circle cx="295.6" cy="8536.0" r="7.5" fill="#799534"/><text x="295.6" y="8539.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="283.6" y="8540.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="8532.0" class="label" text-anchor="start">Hoyt-</text>
-<text x="315.6" y="8548.0" class="label" text-anchor="start">Schermerhorn Sts</text>
-<text x="540.0" y="8540.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
-<path class="s0" d="M558.0,8516.0h11.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.7z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Riders per hour: 1,743</title></path>
-<text x="577.7" y="8526.0">1,743</text>
-<path class="s2" d="M558.0,8530.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW2 capacity (% full): 5,800 (30%)</title></path>
-<text x="614.2" y="8540.0">5,800 (30%)</text>
-<path class="s1" d="M558.0,8544.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Guideline capacity (% full): 4,600 (38%)</title></path>
-<text x="603.4" y="8554.0">4,600 (38%)</text>
-<text x="16.0" y="8588.0" class="label" text-anchor="start">White Plains Rd</text>
-<text x="244.0" y="8588.0" class="label" text-anchor="end">219 St</text>
-<circle cx="295.6" cy="8576.0" r="7.5" fill="#d82233"/><text x="295.6" y="8579.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="283.6" y="8580.0" class="label" text-anchor="end">11</text>
-<circle cx="295.6" cy="8592.0" r="7.5" fill="#009952"/><text x="295.6" y="8595.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="283.6" y="8596.0" class="label" text-anchor="end">6</text>
-<text x="315.6" y="8588.0" class="label" text-anchor="start">Gun Hill Rd</text>
+<path class="s1" d="M558.0,8112.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Dyre Av Morris Park 8 [5] E 180 St 7:15 to 8:15 AM, Guideline capacity (% full): 7,600 (31%)</title></path>
+<text x="630.4" y="8122.0">7,600 (31%)</text>
+<text x="16.0" y="8156.0" class="label" text-anchor="start">Eastern Pkwy</text>
+<text x="244.0" y="8148.0" class="label" text-anchor="end">Crown Hts-</text>
+<text x="244.0" y="8164.0" class="label" text-anchor="end">Utica Av</text>
+<circle cx="295.6" cy="8144.0" r="7.5" fill="#d82233"/><text x="295.6" y="8147.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="283.6" y="8148.0" class="label" text-anchor="end">7</text>
+<circle cx="295.6" cy="8160.0" r="7.5" fill="#009952"/><text x="295.6" y="8163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="283.6" y="8164.0" class="label" text-anchor="end">1</text>
+<text x="315.6" y="8148.0" class="label" text-anchor="start">Sutter Av-</text>
+<text x="315.6" y="8164.0" class="label" text-anchor="start">Rutland Rd</text>
+<text x="540.0" y="8156.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M558.0,8132.0h17.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.1z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, Riders per hour: 2,350</title></path>
+<text x="583.1" y="8142.0">2,350</text>
+<path class="s2" d="M558.0,8146.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, AW2 capacity (% full): 8,800 (27%)</title></path>
+<text x="641.2" y="8156.0">8,800 (27%)</text>
+<path class="s1" d="M558.0,8160.0h62.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.6z"><title>Eastern Pkwy Crown Hts-Utica Av 7 [3] / 1 [4] Sutter Av-Rutland Rd 5:00 to 6:00 PM, Guideline capacity (% full): 7,400 (32%)</title></path>
+<text x="628.6" y="8170.0">7,400 (32%)</text>
+<text x="16.0" y="8204.0" class="label" text-anchor="start">Broadway</text>
+<text x="244.0" y="8204.0" class="label" text-anchor="end">Canal St</text>
+<circle cx="295.6" cy="8200.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="283.6" y="8204.0" class="label" text-anchor="end">5</text>
+<text x="315.6" y="8204.0" class="label" text-anchor="start">Prince St</text>
+<text x="540.0" y="8196.0" class="label" text-anchor="end">1:45 to 2:45 PM</text>
+<text x="540.0" y="8212.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M558.0,8180.0h16.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.0z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, Riders per hour: 2,224</title></path>
+<text x="582.0" y="8190.0">2,224</text>
+<path class="s2" d="M558.0,8194.0h59.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.0z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, AW2 capacity (% full): 7,000 (32%)</title></path>
+<text x="625.0" y="8204.0">7,000 (32%)</text>
+<path class="s1" d="M558.0,8208.0h28.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.4z"><title>Broadway Canal St 5 [N] Prince St 1:45 to 2:45 PM Saturday, Guideline capacity (% full): 3,600 (62%)</title></path>
+<text x="594.4" y="8218.0">3,600 (62%)</text>
+<text x="16.0" y="8252.0" class="label" text-anchor="start">Myrtle Av</text>
+<text x="244.0" y="8252.0" class="label" text-anchor="end">Myrtle Av</text>
+<circle cx="295.6" cy="8248.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="283.6" y="8252.0" class="label" text-anchor="end">7.2</text>
+<text x="315.6" y="8252.0" class="label" text-anchor="start">Central Av</text>
+<text x="540.0" y="8252.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M558.0,8228.0h15.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.2z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, Riders per hour: 2,134</title></path>
+<text x="581.2" y="8238.0">2,134</text>
+<path class="s2" d="M558.0,8242.0h71.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.4z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, AW2 capacity (% full): 8,379 (25%)</title></path>
+<text x="637.4" y="8252.0">8,379 (25%)</text>
+<path class="s1" d="M558.0,8256.0h55.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-55.8z"><title>Myrtle Av Myrtle Av 7.2 [M] Central Av 5:30 to 6:30 PM, Guideline capacity (% full): 6,645 (32%)</title></path>
+<text x="621.8" y="8266.0">6,645 (32%)</text>
+<text x="16.0" y="8300.0" class="label" text-anchor="start">Pelham</text>
+<text x="244.0" y="8300.0" class="label" text-anchor="end">Parkchester</text>
+<polygon points="295.6,8288.5 303.1,8296.0 295.6,8303.5 288.1,8296.0" fill="#009952"/><text x="295.6" y="8299.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="283.6" y="8300.0" class="label" text-anchor="end">8</text>
+<text x="315.6" y="8300.0" class="label" text-anchor="start">Castle Hill Av</text>
+<text x="540.0" y="8300.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M558.0,8276.0h15.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.1z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, Riders per hour: 2,120</title></path>
+<text x="581.1" y="8286.0">2,120</text>
+<path class="s2" d="M558.0,8290.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, AW2 capacity (% full): 8,800 (24%)</title></path>
+<text x="641.2" y="8300.0">8,800 (24%)</text>
+<path class="s1" d="M558.0,8304.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Pelham Parkchester 8 [6X] Castle Hill Av 4:30 to 5:30 PM, Guideline capacity (% full): 7,600 (28%)</title></path>
+<text x="630.4" y="8314.0">7,600 (28%)</text>
+<text x="16.0" y="8348.0" class="label" text-anchor="start">Brighton</text>
+<text x="244.0" y="8348.0" class="label" text-anchor="end">Brighton Beach</text>
+<circle cx="295.6" cy="8336.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8339.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="283.6" y="8340.0" class="label" text-anchor="end">10</text>
+<circle cx="295.6" cy="8352.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8355.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<text x="283.6" y="8356.0" class="label" text-anchor="end">9</text>
+<text x="315.6" y="8348.0" class="label" text-anchor="start">Sheepshead Bay</text>
+<text x="540.0" y="8348.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s0" d="M558.0,8324.0h14.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.5z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, Riders per hour: 2,059</title></path>
+<text x="580.5" y="8334.0">2,059</text>
+<path class="s2" d="M558.0,8338.0h239.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-239.4z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, AW2 capacity (% full): 27,050 (8%)</title></path>
+<text x="805.5" y="8348.0">27,050 (8%)</text>
+<path class="s1" d="M558.0,8352.0h205.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.2z"><title>Brighton Brighton Beach 10 [Q] / 9 [B] Sheepshead Bay 7:30 to 8:30 AM, Guideline capacity (% full): 23,250 (9%)</title></path>
+<text x="771.2" y="8362.0">23,250 (9%)</text>
+<text x="16.0" y="8396.0" class="label" text-anchor="start">Culver</text>
+<text x="244.0" y="8388.0" class="label" text-anchor="end">Hoyt-</text>
+<text x="244.0" y="8404.0" class="label" text-anchor="end">Schermerhorn Sts</text>
+<circle cx="295.6" cy="8392.0" r="7.5" fill="#799534"/><text x="295.6" y="8395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="283.6" y="8396.0" class="label" text-anchor="end">9</text>
+<text x="315.6" y="8396.0" class="label" text-anchor="start">Bergen St</text>
+<text x="540.0" y="8396.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s0" d="M558.0,8372.0h14.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.2z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Riders per hour: 2,027</title></path>
+<text x="580.2" y="8382.0">2,027</text>
+<path class="s2" d="M558.0,8386.0h54.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.7z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, AW2 capacity (% full): 6,525 (31%)</title></path>
+<text x="620.7" y="8396.0">6,525 (31%)</text>
+<path class="s1" d="M558.0,8400.0h44.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-44.8z"><title>Culver Hoyt-Schermerhorn Sts 9 [G] Bergen St 7:30 to 8:30 AM, Guideline capacity (% full): 5,425 (37%)</title></path>
+<text x="610.8" y="8410.0">5,425 (37%)</text>
+<text x="16.0" y="8444.0" class="label" text-anchor="start">Jamaica</text>
+<text x="244.0" y="8444.0" class="label" text-anchor="end">121 St</text>
+<circle cx="295.6" cy="8432.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8435.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="283.6" y="8436.0" class="label" text-anchor="end">7.8</text>
+<circle cx="295.6" cy="8448.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8451.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<text x="283.6" y="8452.0" class="label" text-anchor="end">4</text>
+<text x="315.6" y="8436.0" class="label" text-anchor="start">Sutphin Blvd-</text>
+<text x="315.6" y="8452.0" class="label" text-anchor="start">Archer Av-JFK</text>
+<text x="540.0" y="8444.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M558.0,8420.0h13.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.6z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, Riders per hour: 1,953</title></path>
+<text x="579.6" y="8430.0">1,953</text>
+<path class="s2" d="M558.0,8434.0h118.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.9z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, AW2 capacity (% full): 13,661 (14%)</title></path>
+<text x="684.9" y="8444.0">13,661 (14%)</text>
+<path class="s1" d="M558.0,8448.0h109.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-109.7z"><title>Jamaica 121 St 7.8 [J] / 4 [Z] Sutphin Blvd-Archer Av-JFK 5:15 to 6:15 PM, Guideline capacity (% full): 12,630 (15%)</title></path>
+<text x="675.7" y="8458.0">12,630 (15%)</text>
+<text x="16.0" y="8492.0" class="label" text-anchor="start">Jamaica</text>
+<text x="244.0" y="8484.0" class="label" text-anchor="end">Sutphin Blvd-</text>
+<text x="244.0" y="8500.0" class="label" text-anchor="end">Archer Av-JFK</text>
+<circle cx="295.6" cy="8488.0" r="7.5" fill="#8e5c33"/><text x="295.6" y="8491.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="283.6" y="8492.0" class="label" text-anchor="end">8.8</text>
+<text x="315.6" y="8492.0" class="label" text-anchor="start">121 St</text>
+<text x="540.0" y="8492.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M558.0,8468.0h13.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.4z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, Riders per hour: 1,935</title></path>
+<text x="579.4" y="8478.0">1,935</text>
+<path class="s2" d="M558.0,8482.0h87.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-87.6z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, AW2 capacity (% full): 10,181 (19%)</title></path>
+<text x="653.6" y="8492.0">10,181 (19%)</text>
+<path class="s1" d="M558.0,8496.0h71.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.5z"><title>Jamaica Sutphin Blvd-Archer Av-JFK 8.8 [J] 121 St 4:15 to 5:15 PM, Guideline capacity (% full): 8,385 (23%)</title></path>
+<text x="637.5" y="8506.0">8,385 (23%)</text>
+<text x="16.0" y="8540.0" class="label" text-anchor="start">Brighton</text>
+<text x="244.0" y="8540.0" class="label" text-anchor="end">Sheepshead Bay</text>
+<circle cx="295.6" cy="8528.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8531.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="283.6" y="8532.0" class="label" text-anchor="end">9</text>
+<circle cx="295.6" cy="8544.0" r="7.5" fill="#eb6800"/><text x="295.6" y="8547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<text x="283.6" y="8548.0" class="label" text-anchor="end">8.6</text>
+<text x="315.6" y="8540.0" class="label" text-anchor="start">Brighton Beach</text>
+<text x="540.0" y="8540.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M558.0,8516.0h12.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.3z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, Riders per hour: 1,816</title></path>
+<text x="578.3" y="8526.0">1,816</text>
+<path class="s2" d="M558.0,8530.0h221.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-221.4z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, AW2 capacity (% full): 25,045 (7%)</title></path>
+<text x="787.4" y="8540.0">25,045 (7%)</text>
+<path class="s1" d="M558.0,8544.0h185.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-185.0z"><title>Brighton Sheepshead Bay 9 [Q] / 8.6 [B] Brighton Beach 5:30 to 6:30 PM, Guideline capacity (% full): 21,001 (9%)</title></path>
+<text x="751.0" y="8554.0">21,001 (9%)</text>
+<text x="16.0" y="8588.0" class="label" text-anchor="start">Rockaway</text>
+<text x="244.0" y="8580.0" class="label" text-anchor="end">Aqueduct</text>
+<text x="244.0" y="8596.0" class="label" text-anchor="end">Racetrack</text>
+<circle cx="295.6" cy="8584.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8587.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="283.6" y="8588.0" class="label" text-anchor="end">9.4</text>
+<text x="315.6" y="8588.0" class="label" text-anchor="start">Rockaway Blvd</text>
 <text x="540.0" y="8588.0" class="label" text-anchor="end">7:00 to 8:00 AM</text>
-<path class="s0" d="M558.0,8564.0h11.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, Riders per hour: 1,704</title></path>
-<text x="577.3" y="8574.0">1,704</text>
-<path class="s2" d="M558.0,8578.0h164.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, AW2 capacity (% full): 18,700 (9%)</title></path>
-<text x="730.3" y="8588.0">18,700 (9%)</text>
-<path class="s1" d="M558.0,8592.0h146.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, Guideline capacity (% full): 16,700 (10%)</title></path>
-<text x="712.3" y="8602.0">16,700 (10%)</text>
-<text x="16.0" y="8636.0" class="label" text-anchor="start">Broadway</text>
-<text x="244.0" y="8636.0" class="label" text-anchor="end">Prince St</text>
-<circle cx="295.6" cy="8632.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8635.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="283.6" y="8636.0" class="label" text-anchor="end">5</text>
-<text x="315.6" y="8636.0" class="label" text-anchor="start">Canal St</text>
-<text x="540.0" y="8628.0" class="label" text-anchor="end">11:45 PM to</text>
-<text x="540.0" y="8644.0" class="label" text-anchor="end">12:45 AM</text>
-<path class="s0" d="M558.0,8612.0h11.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.2z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, Riders per hour: 1,686</title></path>
-<text x="577.2" y="8622.0">1,686</text>
-<path class="s2" d="M558.0,8626.0h59.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.0z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, AW2 capacity (% full): 7,000 (24%)</title></path>
-<text x="625.0" y="8636.0">7,000 (24%)</text>
-<path class="s1" d="M558.0,8640.0h28.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.4z"><title>Broadway Prince St 5 [Q] Canal St 11:45 PM to 12:45 AM, Guideline capacity (% full): 3,600 (47%)</title></path>
-<text x="594.4" y="8650.0">3,600 (47%)</text>
-<text x="16.0" y="8684.0" class="label" text-anchor="start">Dyre Av</text>
-<text x="244.0" y="8684.0" class="label" text-anchor="end">E 180 St</text>
-<circle cx="295.6" cy="8680.0" r="7.5" fill="#009952"/><text x="295.6" y="8683.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="283.6" y="8684.0" class="label" text-anchor="end">8</text>
-<text x="315.6" y="8684.0" class="label" text-anchor="start">Morris Park</text>
-<text x="540.0" y="8684.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
-<path class="s0" d="M558.0,8660.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, Riders per hour: 1,603</title></path>
-<text x="576.4" y="8670.0">1,603</text>
-<path class="s2" d="M558.0,8674.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, AW2 capacity (% full): 8,800 (18%)</title></path>
-<text x="641.2" y="8684.0">8,800 (18%)</text>
-<path class="s1" d="M558.0,8688.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, Guideline capacity (% full): 7,600 (21%)</title></path>
-<text x="630.4" y="8698.0">7,600 (21%)</text>
-<text x="16.0" y="8732.0" class="label" text-anchor="start">8 Av</text>
-<text x="244.0" y="8724.0" class="label" text-anchor="end">World Trade</text>
-<text x="244.0" y="8740.0" class="label" text-anchor="end">Center</text>
-<circle cx="295.6" cy="8728.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="283.6" y="8732.0" class="label" text-anchor="end">14</text>
-<text x="315.6" y="8732.0" class="label" text-anchor="start">Canal St</text>
-<text x="540.0" y="8732.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
-<path class="s0" d="M558.0,8708.0h10.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.1z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, Riders per hour: 1,571</title></path>
-<text x="576.1" y="8718.0">1,571</text>
-<path class="s2" d="M558.0,8722.0h178.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-178.7z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, AW2 capacity (% full): 20,300 (8%)</title></path>
-<text x="744.7" y="8732.0">20,300 (8%)</text>
-<path class="s1" d="M558.0,8736.0h175.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.1z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, Guideline capacity (% full): 19,900 (8%)</title></path>
-<text x="741.1" y="8746.0">19,900 (8%)</text>
-<text x="16.0" y="8780.0" class="label" text-anchor="start">Rockaway</text>
-<text x="244.0" y="8780.0" class="label" text-anchor="end">Rockaway Blvd</text>
-<circle cx="295.6" cy="8776.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="283.6" y="8780.0" class="label" text-anchor="end">9</text>
-<text x="315.6" y="8772.0" class="label" text-anchor="start">Aqueduct</text>
-<text x="315.6" y="8788.0" class="label" text-anchor="start">Racetrack</text>
-<text x="540.0" y="8780.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
-<path class="s0" d="M558.0,8756.0h9.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.3z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, Riders per hour: 1,476</title></path>
-<text x="575.3" y="8766.0">1,476</text>
-<path class="s2" d="M558.0,8770.0h113.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-113.4z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, AW2 capacity (% full): 13,050 (11%)</title></path>
-<text x="679.5" y="8780.0">13,050 (11%)</text>
-<path class="s1" d="M558.0,8784.0h93.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.6z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, Guideline capacity (% full): 10,850 (14%)</title></path>
-<text x="659.6" y="8794.0">10,850 (14%)</text>
-<text x="16.0" y="8828.0" class="label" text-anchor="start">8 Av</text>
-<text x="244.0" y="8828.0" class="label" text-anchor="end">Canal St</text>
-<circle cx="295.6" cy="8824.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="283.6" y="8828.0" class="label" text-anchor="end">14.4</text>
-<text x="315.6" y="8820.0" class="label" text-anchor="start">World Trade</text>
-<text x="315.6" y="8836.0" class="label" text-anchor="start">Center</text>
-<text x="540.0" y="8828.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
-<path class="s0" d="M558.0,8804.0h9.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.2z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, Riders per hour: 1,470</title></path>
-<text x="575.2" y="8814.0">1,470</text>
-<path class="s2" d="M558.0,8818.0h184.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-184.1z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, AW2 capacity (% full): 20,905 (7%)</title></path>
-<text x="750.1" y="8828.0">20,905 (7%)</text>
-<path class="s1" d="M558.0,8832.0h182.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.0z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, Guideline capacity (% full): 20,672 (7%)</title></path>
-<text x="748.0" y="8842.0">20,672 (7%)</text>
-<text x="16.0" y="8876.0" class="label" text-anchor="start">Broadway</text>
+<path class="s0" d="M558.0,8564.0h11.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, Riders per hour: 1,763</title></path>
+<text x="577.9" y="8574.0">1,763</text>
+<path class="s2" d="M558.0,8578.0h118.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, AW2 capacity (% full): 13,655 (13%)</title></path>
+<text x="684.9" y="8588.0">13,655 (13%)</text>
+<path class="s1" d="M558.0,8592.0h99.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.9z"><title>Rockaway Aqueduct Racetrack 9.4 [A] Rockaway Blvd 7:00 to 8:00 AM, Guideline capacity (% full): 11,539 (15%)</title></path>
+<text x="665.9" y="8602.0">11,539 (15%)</text>
+<text x="16.0" y="8636.0" class="label" text-anchor="start">Culver</text>
+<text x="244.0" y="8636.0" class="label" text-anchor="end">Bergen St</text>
+<circle cx="295.6" cy="8632.0" r="7.5" fill="#799534"/><text x="295.6" y="8635.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="283.6" y="8636.0" class="label" text-anchor="end">8</text>
+<text x="315.6" y="8628.0" class="label" text-anchor="start">Hoyt-</text>
+<text x="315.6" y="8644.0" class="label" text-anchor="start">Schermerhorn Sts</text>
+<text x="540.0" y="8636.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s0" d="M558.0,8612.0h11.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.7z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Riders per hour: 1,743</title></path>
+<text x="577.7" y="8622.0">1,743</text>
+<path class="s2" d="M558.0,8626.0h48.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.2z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, AW2 capacity (% full): 5,800 (30%)</title></path>
+<text x="614.2" y="8636.0">5,800 (30%)</text>
+<path class="s1" d="M558.0,8640.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>Culver Bergen St 8 [G] Hoyt-Schermerhorn Sts 7:30 to 8:30 AM, Guideline capacity (% full): 4,600 (38%)</title></path>
+<text x="603.4" y="8650.0">4,600 (38%)</text>
+<text x="16.0" y="8684.0" class="label" text-anchor="start">White Plains Rd</text>
+<text x="244.0" y="8684.0" class="label" text-anchor="end">219 St</text>
+<circle cx="295.6" cy="8672.0" r="7.5" fill="#d82233"/><text x="295.6" y="8675.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="283.6" y="8676.0" class="label" text-anchor="end">11</text>
+<circle cx="295.6" cy="8688.0" r="7.5" fill="#009952"/><text x="295.6" y="8691.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="283.6" y="8692.0" class="label" text-anchor="end">6</text>
+<text x="315.6" y="8684.0" class="label" text-anchor="start">Gun Hill Rd</text>
+<text x="540.0" y="8684.0" class="label" text-anchor="end">7:00 to 8:00 AM</text>
+<path class="s0" d="M558.0,8660.0h11.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, Riders per hour: 1,704</title></path>
+<text x="577.3" y="8670.0">1,704</text>
+<path class="s2" d="M558.0,8674.0h164.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, AW2 capacity (% full): 18,700 (9%)</title></path>
+<text x="730.3" y="8684.0">18,700 (9%)</text>
+<path class="s1" d="M558.0,8688.0h146.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.3z"><title>White Plains Rd 219 St 11 [2] / 6 [5] Gun Hill Rd 7:00 to 8:00 AM, Guideline capacity (% full): 16,700 (10%)</title></path>
+<text x="712.3" y="8698.0">16,700 (10%)</text>
+<text x="16.0" y="8732.0" class="label" text-anchor="start">Dyre Av</text>
+<text x="244.0" y="8732.0" class="label" text-anchor="end">E 180 St</text>
+<circle cx="295.6" cy="8728.0" r="7.5" fill="#009952"/><text x="295.6" y="8731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="283.6" y="8732.0" class="label" text-anchor="end">8</text>
+<text x="315.6" y="8732.0" class="label" text-anchor="start">Morris Park</text>
+<text x="540.0" y="8732.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M558.0,8708.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, Riders per hour: 1,603</title></path>
+<text x="576.4" y="8718.0">1,603</text>
+<path class="s2" d="M558.0,8722.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, AW2 capacity (% full): 8,800 (18%)</title></path>
+<text x="641.2" y="8732.0">8,800 (18%)</text>
+<path class="s1" d="M558.0,8736.0h64.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.4z"><title>Dyre Av E 180 St 8 [5] Morris Park 4:30 to 5:30 PM, Guideline capacity (% full): 7,600 (21%)</title></path>
+<text x="630.4" y="8746.0">7,600 (21%)</text>
+<text x="16.0" y="8780.0" class="label" text-anchor="start">8 Av</text>
+<text x="244.0" y="8772.0" class="label" text-anchor="end">World Trade</text>
+<text x="244.0" y="8788.0" class="label" text-anchor="end">Center</text>
+<circle cx="295.6" cy="8776.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="283.6" y="8780.0" class="label" text-anchor="end">14</text>
+<text x="315.6" y="8780.0" class="label" text-anchor="start">Canal St</text>
+<text x="540.0" y="8780.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M558.0,8756.0h10.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.1z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, Riders per hour: 1,571</title></path>
+<text x="576.1" y="8766.0">1,571</text>
+<path class="s2" d="M558.0,8770.0h178.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-178.7z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, AW2 capacity (% full): 20,300 (8%)</title></path>
+<text x="744.7" y="8780.0">20,300 (8%)</text>
+<path class="s1" d="M558.0,8784.0h175.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.1z"><title>8 Av World Trade Center 14 [E] Canal St 5:00 to 6:00 PM, Guideline capacity (% full): 19,900 (8%)</title></path>
+<text x="741.1" y="8794.0">19,900 (8%)</text>
+<text x="16.0" y="8828.0" class="label" text-anchor="start">Rockaway</text>
+<text x="244.0" y="8828.0" class="label" text-anchor="end">Rockaway Blvd</text>
+<circle cx="295.6" cy="8824.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="283.6" y="8828.0" class="label" text-anchor="end">9</text>
+<text x="315.6" y="8820.0" class="label" text-anchor="start">Aqueduct</text>
+<text x="315.6" y="8836.0" class="label" text-anchor="start">Racetrack</text>
+<text x="540.0" y="8828.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M558.0,8804.0h9.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.3z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, Riders per hour: 1,476</title></path>
+<text x="575.3" y="8814.0">1,476</text>
+<path class="s2" d="M558.0,8818.0h113.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-113.4z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, AW2 capacity (% full): 13,050 (11%)</title></path>
+<text x="679.5" y="8828.0">13,050 (11%)</text>
+<path class="s1" d="M558.0,8832.0h93.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.6z"><title>Rockaway Rockaway Blvd 9 [A] Aqueduct Racetrack 5:15 to 6:15 PM, Guideline capacity (% full): 10,850 (14%)</title></path>
+<text x="659.6" y="8842.0">10,850 (14%)</text>
+<text x="16.0" y="8876.0" class="label" text-anchor="start">8 Av</text>
 <text x="244.0" y="8876.0" class="label" text-anchor="end">Canal St</text>
-<circle cx="295.6" cy="8872.0" r="7.5" fill="#f6bc26"/><text x="295.6" y="8875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="283.6" y="8876.0" class="label" text-anchor="end">4</text>
-<text x="315.6" y="8876.0" class="label" text-anchor="start">Prince St</text>
-<text x="540.0" y="8876.0" class="label" text-anchor="end">5:00 to 6:00 AM</text>
-<path class="s0" d="M558.0,8852.0h8.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.2z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, Riders per hour: 1,351</title></path>
-<text x="574.2" y="8862.0">1,351</text>
-<path class="s2" d="M558.0,8866.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, AW2 capacity (% full): 5,600 (24%)</title></path>
-<text x="612.4" y="8876.0">5,600 (24%)</text>
-<path class="s1" d="M558.0,8880.0h21.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.9z"><title>Broadway Canal St 4 [Q] Prince St 5:00 to 6:00 AM, Guideline capacity (% full): 2,880 (47%)</title></path>
-<text x="587.9" y="8890.0">2,880 (47%)</text>
+<circle cx="295.6" cy="8872.0" r="7.5" fill="#0062cf"/><text x="295.6" y="8875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="283.6" y="8876.0" class="label" text-anchor="end">14.4</text>
+<text x="315.6" y="8868.0" class="label" text-anchor="start">World Trade</text>
+<text x="315.6" y="8884.0" class="label" text-anchor="start">Center</text>
+<text x="540.0" y="8876.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
+<path class="s0" d="M558.0,8852.0h9.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.2z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, Riders per hour: 1,470</title></path>
+<text x="575.2" y="8862.0">1,470</text>
+<path class="s2" d="M558.0,8866.0h184.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-184.1z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, AW2 capacity (% full): 20,905 (7%)</title></path>
+<text x="750.1" y="8876.0">20,905 (7%)</text>
+<path class="s1" d="M558.0,8880.0h182.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.0z"><title>8 Av Canal St 14.4 [E] World Trade Center 8:15 to 9:15 AM, Guideline capacity (% full): 20,672 (7%)</title></path>
+<text x="748.0" y="8890.0">20,672 (7%)</text>
 <text x="16.0" y="8916.0" class="label" text-anchor="start">Culver</text>
 <text x="16.0" y="8932.0" class="label" text-anchor="start">express</text>
 <text x="244.0" y="8924.0" class="label" text-anchor="end">7 Av</text>

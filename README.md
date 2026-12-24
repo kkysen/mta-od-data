@@ -36,7 +36,7 @@ Each also has a version over September 2025 alone, which the commit hooks check 
 | [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |
 | [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
 | [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
-| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, each route's and line's average in its peak hour, between each two stations, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md) |
+| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, each route's and line's average in its peak hour, between each two stations, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md), and [each kind of day's](src/mta_od_data/ridership/2026-10/weekday/peak_loads.md) |
 
 </details>
 
@@ -127,7 +127,9 @@ uv run mta-od-data ridership --by line
 each route's and track's peak load point,
 the peak load between each two stations next to each other on a track,
 and the loads into and out of Manhattan, its core, and Midtown,
-against the trains' guideline, AW2, and AW3 capacity.
+against the trains' guideline, AW2, and AW3 capacity,
+of an average weekday, Saturday, or Sunday, whichever is highest.
+With `--each-day`, it writes each kind of day's too: weekdays, weekends, and each day of the week.
 
 ```sh
 uv run mta-od-data peak-loads

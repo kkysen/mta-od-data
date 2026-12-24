@@ -6,8 +6,19 @@ import pytest
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership import DEFAULT_LINES
-from mta_od_data.ridership.average_loads import averages, hop_rows
-from mta_od_data.ridership.peak_loads_compute import Tracks, load_config
+from mta_od_data.ridership.average_loads import (
+    Average,
+    averages,
+    highest_averages,
+    hop_rows,
+)
+from mta_od_data.ridership.day_types import SUNDAY, WEEKDAY
+from mta_od_data.ridership.peak_loads_compute import (
+    Dates,
+    Tracks,
+    load_config,
+    load_hops,
+)
 
 # An L's capacity: 8 cars of 145.
 L = 8 * 145
@@ -67,12 +78,27 @@ def test_trains_count_in_the_quarter_hour_they_leave() -> None:
         """
     )
     try:
+        load_hops()
         # Over 2 days, a train a day from Bedford Av before 7 AM and one after,
         # and both from 1 Av after.
-        assert hop_rows(2) == [
+        assert hop_rows(Dates((0,), 2)) == [
             ("L", "N", "L06", "L05", 28, 2.0, 2.0, 100.0, 5000.0),
             ("L", "N", "L08", "L06", 27, 1.0, 4.0, 400.0, 40000.0),
             ("L", "N", "L08", "L06", 28, 1.0, 4.0, 400.0, 40000.0),
         ]
+        # None on another date.
+        assert hop_rows(Dates((1,), 2)) == []
     finally:
         connection().execute("DROP TABLE trip_stops")
+
+
+def test_the_highest_average_is_the_day_with_the_most_riders_time() -> None:
+    config = load_config(on=date(2025, 9, 30))
+    tracks = Tracks(DEFAULT_LINES, config)
+
+    def on(riders: float) -> list[Average]:
+        row = ("L", "N", "L08", "L06", 33, 1.0, 4.0, 4 * riders, 4 * riders**2)
+        return averages([row], tracks, config)[0]
+
+    [got] = highest_averages({WEEKDAY: on(100), SUNDAY: on(200)})
+    assert (got.day, got.peak_direction.rider_minutes) == (SUNDAY, 800)

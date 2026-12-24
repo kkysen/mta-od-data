@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="797" height="2198" viewBox="0 0 797 2198" role="img" aria-label="Average Load by Line in Its Peak Hour, Peak Direction">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.head { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Average Load by Line in Its Peak Hour, Peak Direction</text>
+<text x="16.0" y="51.0">Average Saturday with fare evaders, 2026-10-17; all, 37% and 26%</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Average rider&#x27;s train</text>
+<rect class="s1" x="184.2" y="64" width="12" height="12" rx="2"/>
+<text x="202.2" y="74.0">Average train</text>
+<text x="198.4" y="118.0" class="head" text-anchor="end">Line</text>
+<text x="210.4" y="118.0" class="head" text-anchor="start">Routes</text>
+<text x="385.0" y="118.0" class="head" text-anchor="end">Peak Hour</text>
+<text x="583.0" y="102.0" class="head" text-anchor="middle">% of AW2</text>
+<text x="583.0" y="2174.0" class="head" text-anchor="middle">% of AW2</text>
+<line class="grid" x1="403.0" x2="403.0" y1="124" y2="2140"/>
+<text x="403.0" y="118.0" text-anchor="middle">0%</text>
+<text x="403.0" y="2156.0" text-anchor="middle">0%</text>
+<line class="grid" x1="475.0" x2="475.0" y1="124" y2="2140"/>
+<text x="475.0" y="118.0" text-anchor="middle">20%</text>
+<text x="475.0" y="2156.0" text-anchor="middle">20%</text>
+<line class="grid" x1="547.0" x2="547.0" y1="124" y2="2140"/>
+<text x="547.0" y="118.0" text-anchor="middle">40%</text>
+<text x="547.0" y="2156.0" text-anchor="middle">40%</text>
+<line class="grid" x1="619.0" x2="619.0" y1="124" y2="2140"/>
+<text x="619.0" y="118.0" text-anchor="middle">60%</text>
+<text x="619.0" y="2156.0" text-anchor="middle">60%</text>
+<line class="grid" x1="691.0" x2="691.0" y1="124" y2="2140"/>
+<text x="691.0" y="118.0" text-anchor="middle">80%</text>
+<text x="691.0" y="2156.0" text-anchor="middle">80%</text>
+<line class="grid" x1="763.0" x2="763.0" y1="124" y2="2140"/>
+<text x="763.0" y="118.0" text-anchor="middle">100%</text>
+<text x="763.0" y="2156.0" text-anchor="middle">100%</text>
+<text x="198.4" y="149.0" class="label" text-anchor="end">6 Av local</text>
+<circle cx="218.4" cy="145.0" r="7.5" fill="#eb6800"/><text x="218.4" y="148.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="149.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,132.0h305.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-305.6z"><title>6 Av local F 5:15 to 6:15 PM, Average rider&#x27;s train: 86%</title></path>
+<text x="716.6" y="142.0">86%</text>
+<path class="s1" d="M403.0,146.0h302.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-302.0z"><title>6 Av local F 5:15 to 6:15 PM, Average train: 85%</title></path>
+<text x="713.0" y="156.0">85%</text>
+<text x="198.4" y="183.0" class="label" text-anchor="end">63 St</text>
+<circle cx="234.4" cy="179.0" r="7.5" fill="#f6bc26"/><text x="234.4" y="182.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<circle cx="218.4" cy="179.0" r="7.5" fill="#eb6800"/><text x="218.4" y="182.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="183.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,166.0h230.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-230.0z"><title>63 St F,Q 5:15 to 6:15 PM, Average rider&#x27;s train: 65%</title></path>
+<text x="641.0" y="176.0">65%</text>
+<path class="s1" d="M403.0,180.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>63 St F,Q 5:15 to 6:15 PM, Average train: 58%</title></path>
+<text x="615.8" y="190.0">58%</text>
+<text x="198.4" y="217.0" class="label" text-anchor="end">6 Av, other tracks</text>
+<circle cx="234.4" cy="213.0" r="7.5" fill="#eb6800"/><text x="234.4" y="216.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<circle cx="218.4" cy="213.0" r="7.5" fill="#eb6800"/><text x="218.4" y="216.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="217.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M403.0,200.0h219.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-219.2z"><title>6 Av, other tracks F,D 4:15 to 5:15 PM, Average rider&#x27;s train: 62%</title></path>
+<text x="630.2" y="210.0">62%</text>
+<path class="s1" d="M403.0,214.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>6 Av, other tracks F,D 4:15 to 5:15 PM, Average train: 58%</title></path>
+<text x="615.8" y="224.0">58%</text>
+<text x="198.4" y="251.0" class="label" text-anchor="end">53 St</text>
+<circle cx="218.4" cy="247.0" r="7.5" fill="#0062cf"/><text x="218.4" y="250.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="385.0" y="251.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,234.0h212.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-212.0z"><title>53 St E 5:15 to 6:15 PM, Average rider&#x27;s train: 60%</title></path>
+<text x="623.0" y="244.0">60%</text>
+<path class="s1" d="M403.0,248.0h212.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-212.0z"><title>53 St E 5:15 to 6:15 PM, Average train: 60%</title></path>
+<text x="623.0" y="258.0">60%</text>
+<text x="198.4" y="285.0" class="label" text-anchor="end">Queens Blvd, other tracks</text>
+<circle cx="234.4" cy="281.0" r="7.5" fill="#0062cf"/><text x="234.4" y="284.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<circle cx="218.4" cy="281.0" r="7.5" fill="#eb6800"/><text x="218.4" y="284.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="285.0" class="label" text-anchor="end">9:00 to 10:00 AM</text>
+<path class="s0" d="M403.0,268.0h204.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.8z"><title>Queens Blvd, other tracks F,E 9:00 to 10:00 AM, Average rider&#x27;s train: 58%</title></path>
+<text x="615.8" y="278.0">58%</text>
+<path class="s1" d="M403.0,282.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Queens Blvd, other tracks F,E 9:00 to 10:00 AM, Average train: 44%</title></path>
+<text x="565.4" y="292.0">44%</text>
+<text x="198.4" y="319.0" class="label" text-anchor="end">6 Av express</text>
+<circle cx="218.4" cy="315.0" r="7.5" fill="#eb6800"/><text x="218.4" y="318.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="385.0" y="319.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,302.0h194.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-194.0z"><title>6 Av express D 4:30 to 5:30 PM, Average rider&#x27;s train: 55%</title></path>
+<text x="605.0" y="312.0">55%</text>
+<path class="s1" d="M403.0,316.0h190.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-190.4z"><title>6 Av express D 4:30 to 5:30 PM, Average train: 54%</title></path>
+<text x="601.4" y="326.0">54%</text>
+<text x="198.4" y="353.0" class="label" text-anchor="end">Broadway express</text>
+<circle cx="218.4" cy="349.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="352.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="385.0" y="353.0" class="label" text-anchor="end">5:45 to 6:45 PM</text>
+<path class="s0" d="M403.0,336.0h186.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-186.8z"><title>Broadway express Q 5:45 to 6:45 PM, Average rider&#x27;s train: 53%</title></path>
+<text x="597.8" y="346.0">53%</text>
+<path class="s1" d="M403.0,350.0h176.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-176.0z"><title>Broadway express Q 5:45 to 6:45 PM, Average train: 50%</title></path>
+<text x="587.0" y="360.0">50%</text>
+<text x="198.4" y="387.0" class="label" text-anchor="end">Broadway-7 Av express</text>
+<circle cx="234.4" cy="383.0" r="7.5" fill="#d82233"/><text x="234.4" y="386.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<circle cx="218.4" cy="383.0" r="7.5" fill="#d82233"/><text x="218.4" y="386.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="385.0" y="387.0" class="label" text-anchor="end">3:30 to 4:30 PM</text>
+<path class="s0" d="M403.0,370.0h165.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-165.2z"><title>Broadway-7 Av express 2,3 3:30 to 4:30 PM, Average rider&#x27;s train: 47%</title></path>
+<text x="576.2" y="380.0">47%</text>
+<path class="s1" d="M403.0,384.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av express 2,3 3:30 to 4:30 PM, Average train: 44%</title></path>
+<text x="565.4" y="394.0">44%</text>
+<text x="198.4" y="421.0" class="label" text-anchor="end">Broadway-7 Av local</text>
+<circle cx="218.4" cy="417.0" r="7.5" fill="#d82233"/><text x="218.4" y="420.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="385.0" y="421.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,404.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>Broadway-7 Av local 1 4:30 to 5:30 PM, Average rider&#x27;s train: 44%</title></path>
+<text x="565.4" y="414.0">44%</text>
+<path class="s1" d="M403.0,418.0h143.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.6z"><title>Broadway-7 Av local 1 4:30 to 5:30 PM, Average train: 41%</title></path>
+<text x="554.6" y="428.0">41%</text>
+<text x="198.4" y="455.0" class="label" text-anchor="end">Queens Blvd express</text>
+<circle cx="234.4" cy="451.0" r="7.5" fill="#eb6800"/><text x="234.4" y="454.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<circle cx="218.4" cy="451.0" r="7.5" fill="#0062cf"/><text x="218.4" y="454.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="385.0" y="455.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,438.0h147.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.2z"><title>Queens Blvd express E,F 5:30 to 6:30 PM, Average rider&#x27;s train: 42%</title></path>
+<text x="558.2" y="448.0">42%</text>
+<path class="s1" d="M403.0,452.0h143.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.6z"><title>Queens Blvd express E,F 5:30 to 6:30 PM, Average train: 41%</title></path>
+<text x="554.6" y="462.0">41%</text>
+<text x="198.4" y="489.0" class="label" text-anchor="end">Lexington Av express</text>
+<circle cx="234.4" cy="485.0" r="7.5" fill="#009952"/><text x="234.4" y="488.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<circle cx="218.4" cy="485.0" r="7.5" fill="#009952"/><text x="218.4" y="488.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="385.0" y="489.0" class="label" text-anchor="end">3:45 to 4:45 PM</text>
+<path class="s0" d="M403.0,472.0h147.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.2z"><title>Lexington Av express 4,5 3:45 to 4:45 PM, Average rider&#x27;s train: 42%</title></path>
+<text x="558.2" y="482.0">42%</text>
+<path class="s1" d="M403.0,486.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Lexington Av express 4,5 3:45 to 4:45 PM, Average train: 37%</title></path>
+<text x="540.2" y="496.0">37%</text>
+<text x="198.4" y="523.0" class="label" text-anchor="end">Broadway local</text>
+<circle cx="234.4" cy="519.0" r="7.5" fill="#f6bc26"/><text x="234.4" y="522.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<circle cx="218.4" cy="519.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="522.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="385.0" y="523.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,506.0h143.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.6z"><title>Broadway local R,N 5:30 to 6:30 PM, Average rider&#x27;s train: 41%</title></path>
+<text x="554.6" y="516.0">41%</text>
+<path class="s1" d="M403.0,520.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Broadway local R,N 5:30 to 6:30 PM, Average train: 37%</title></path>
+<text x="540.2" y="530.0">37%</text>
+<text x="198.4" y="557.0" class="label" text-anchor="end">8 Av local</text>
+<circle cx="234.4" cy="553.0" r="7.5" fill="#0062cf"/><text x="234.4" y="556.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<circle cx="218.4" cy="553.0" r="7.5" fill="#0062cf"/><text x="218.4" y="556.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="385.0" y="557.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M403.0,540.0h140.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.0z"><title>8 Av local C,E 4:15 to 5:15 PM, Average rider&#x27;s train: 40%</title></path>
+<text x="551.0" y="550.0">40%</text>
+<path class="s1" d="M403.0,554.0h104.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.0z"><title>8 Av local C,E 4:15 to 5:15 PM, Average train: 30%</title></path>
+<text x="515.0" y="564.0">30%</text>
+<text x="198.4" y="591.0" class="label" text-anchor="end">Lexington Av local</text>
+<circle cx="218.4" cy="587.0" r="7.5" fill="#009952"/><text x="218.4" y="590.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="385.0" y="591.0" class="label" text-anchor="end">3:30 to 4:30 PM</text>
+<path class="s0" d="M403.0,574.0h136.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-136.4z"><title>Lexington Av local 6 3:30 to 4:30 PM, Average rider&#x27;s train: 39%</title></path>
+<text x="547.4" y="584.0">39%</text>
+<path class="s1" d="M403.0,588.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Lexington Av local 6 3:30 to 4:30 PM, Average train: 32%</title></path>
+<text x="522.2" y="598.0">32%</text>
+<text x="198.4" y="625.0" class="label" text-anchor="end">Manhattan Bridge</text>
+<circle cx="250.4" cy="621.0" r="7.5" fill="#f6bc26"/><text x="250.4" y="624.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<circle cx="234.4" cy="621.0" r="7.5" fill="#eb6800"/><text x="234.4" y="624.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<circle cx="218.4" cy="621.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="624.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="385.0" y="625.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,608.0h136.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-136.4z"><title>Manhattan Bridge Q,D,N 5:00 to 6:00 PM, Average rider&#x27;s train: 39%</title></path>
+<text x="547.4" y="618.0">39%</text>
+<path class="s1" d="M403.0,622.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Manhattan Bridge Q,D,N 5:00 to 6:00 PM, Average train: 37%</title></path>
+<text x="540.2" y="632.0">37%</text>
+<text x="198.4" y="659.0" class="label" text-anchor="end">Flushing, other tracks</text>
+<circle cx="218.4" cy="655.0" r="7.5" fill="#9a38a1"/><text x="218.4" y="658.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="385.0" y="659.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,642.0h132.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.8z"><title>Flushing, other tracks 7 4:45 to 5:45 PM, Average rider&#x27;s train: 38%</title></path>
+<text x="543.8" y="652.0">38%</text>
+<path class="s1" d="M403.0,656.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Flushing, other tracks 7 4:45 to 5:45 PM, Average train: 32%</title></path>
+<text x="522.2" y="666.0">32%</text>
+<text x="198.4" y="693.0" class="label" text-anchor="end">8 Av, other tracks</text>
+<circle cx="250.4" cy="689.0" r="7.5" fill="#0062cf"/><text x="250.4" y="692.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<circle cx="234.4" cy="689.0" r="7.5" fill="#0062cf"/><text x="234.4" y="692.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<circle cx="218.4" cy="689.0" r="7.5" fill="#0062cf"/><text x="218.4" y="692.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="693.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M403.0,676.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>8 Av, other tracks A,C,E 4:15 to 5:15 PM, Average rider&#x27;s train: 37%</title></path>
+<text x="540.2" y="686.0">37%</text>
+<path class="s1" d="M403.0,690.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>8 Av, other tracks A,C,E 4:15 to 5:15 PM, Average train: 28%</title></path>
+<text x="507.8" y="700.0">28%</text>
+<text x="198.4" y="727.0" class="label" text-anchor="end">Flushing local</text>
+<circle cx="218.4" cy="723.0" r="7.5" fill="#9a38a1"/><text x="218.4" y="726.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="385.0" y="727.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,710.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Flushing local 7 5:00 to 6:00 PM, Average rider&#x27;s train: 37%</title></path>
+<text x="540.2" y="720.0">37%</text>
+<path class="s1" d="M403.0,724.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Flushing local 7 5:00 to 6:00 PM, Average train: 32%</title></path>
+<text x="522.2" y="734.0">32%</text>
+<text x="198.4" y="761.0" class="label" text-anchor="end">Brighton, other tracks</text>
+<circle cx="218.4" cy="757.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="760.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="385.0" y="761.0" class="label" text-anchor="end">6:15 to 7:15 PM</text>
+<path class="s0" d="M403.0,744.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Brighton, other tracks Q 6:15 to 7:15 PM, Average rider&#x27;s train: 37%</title></path>
+<text x="540.2" y="754.0">37%</text>
+<path class="s1" d="M403.0,758.0h82.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.4z"><title>Brighton, other tracks Q 6:15 to 7:15 PM, Average train: 24%</title></path>
+<text x="493.4" y="768.0">24%</text>
+<text x="198.4" y="795.0" class="label" text-anchor="end">Broadway, other tracks</text>
+<circle cx="234.4" cy="791.0" r="7.5" fill="#f6bc26"/><text x="234.4" y="794.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<circle cx="218.4" cy="791.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="794.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="385.0" y="795.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,778.0h129.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.2z"><title>Broadway, other tracks R,N 4:45 to 5:45 PM, Average rider&#x27;s train: 37%</title></path>
+<text x="540.2" y="788.0">37%</text>
+<path class="s1" d="M403.0,792.0h107.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.6z"><title>Broadway, other tracks R,N 4:45 to 5:45 PM, Average train: 31%</title></path>
+<text x="518.6" y="802.0">31%</text>
+<text x="198.4" y="829.0" class="label" text-anchor="end">Canarsie</text>
+<circle cx="218.4" cy="825.0" r="7.5" fill="#7c858c"/><text x="218.4" y="828.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<text x="385.0" y="829.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,812.0h125.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.6z"><title>Canarsie L 5:15 to 6:15 PM, Average rider&#x27;s train: 36%</title></path>
+<text x="536.6" y="822.0">36%</text>
+<path class="s1" d="M403.0,826.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Canarsie L 5:15 to 6:15 PM, Average train: 22%</title></path>
+<text x="486.2" y="836.0">22%</text>
+<text x="198.4" y="863.0" class="label" text-anchor="end">8 Av express</text>
+<circle cx="234.4" cy="859.0" r="7.5" fill="#eb6800"/><text x="234.4" y="862.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<circle cx="218.4" cy="859.0" r="7.5" fill="#0062cf"/><text x="218.4" y="862.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="863.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,846.0h122.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.0z"><title>8 Av express A,D 5:00 to 6:00 PM, Average rider&#x27;s train: 35%</title></path>
+<text x="533.0" y="856.0">35%</text>
+<path class="s1" d="M403.0,860.0h122.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.0z"><title>8 Av express A,D 5:00 to 6:00 PM, Average train: 35%</title></path>
+<text x="533.0" y="870.0">35%</text>
+<text x="198.4" y="897.0" class="label" text-anchor="end">Astoria</text>
+<circle cx="218.4" cy="893.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="896.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="385.0" y="897.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,880.0h122.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.0z"><title>Astoria N 5:15 to 6:15 PM, Average rider&#x27;s train: 35%</title></path>
+<text x="533.0" y="890.0">35%</text>
+<path class="s1" d="M403.0,894.0h104.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.0z"><title>Astoria N 5:15 to 6:15 PM, Average train: 30%</title></path>
+<text x="515.0" y="904.0">30%</text>
+<text x="198.4" y="931.0" class="label" text-anchor="end">4 Av express</text>
+<circle cx="234.4" cy="927.0" r="7.5" fill="#eb6800"/><text x="234.4" y="930.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<circle cx="218.4" cy="927.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="930.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="385.0" y="931.0" class="label" text-anchor="end">9:45 to 10:45 AM</text>
+<path class="s0" d="M403.0,914.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>4 Av express N,D 9:45 to 10:45 AM, Average rider&#x27;s train: 34%</title></path>
+<text x="529.4" y="924.0">34%</text>
+<path class="s1" d="M403.0,928.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>4 Av express N,D 9:45 to 10:45 AM, Average train: 34%</title></path>
+<text x="529.4" y="938.0">34%</text>
+<text x="198.4" y="965.0" class="label" text-anchor="end">4 Av local</text>
+<circle cx="218.4" cy="961.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="964.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="385.0" y="965.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,948.0h118.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-118.4z"><title>4 Av local R 4:45 to 5:45 PM, Average rider&#x27;s train: 34%</title></path>
+<text x="529.4" y="958.0">34%</text>
+<path class="s1" d="M403.0,962.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>4 Av local R 4:45 to 5:45 PM, Average train: 32%</title></path>
+<text x="522.2" y="972.0">32%</text>
+<text x="198.4" y="999.0" class="label" text-anchor="end">Crosstown</text>
+<circle cx="218.4" cy="995.0" r="7.5" fill="#799534"/><text x="218.4" y="998.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="385.0" y="999.0" class="label" text-anchor="end">5:45 to 6:45 PM</text>
+<path class="s0" d="M403.0,982.0h114.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-114.8z"><title>Crosstown G 5:45 to 6:45 PM, Average rider&#x27;s train: 33%</title></path>
+<text x="525.8" y="992.0">33%</text>
+<path class="s1" d="M403.0,996.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Crosstown G 5:45 to 6:45 PM, Average train: 32%</title></path>
+<text x="522.2" y="1006.0">32%</text>
+<text x="198.4" y="1036.0" class="label" text-anchor="end">Fulton St local</text>
+<circle cx="218.4" cy="1032.0" r="7.5" fill="#0062cf"/><text x="218.4" y="1035.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="1028.0" class="label" text-anchor="end">11:15 PM to</text>
+<text x="385.0" y="1044.0" class="label" text-anchor="end">12:15 AM</text>
+<path class="s0" d="M403.0,1019.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>Fulton St local A 11:15 PM to 12:15 AM, Average rider&#x27;s train: 32%</title></path>
+<text x="522.2" y="1029.0">32%</text>
+<path class="s1" d="M403.0,1033.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Fulton St local A 11:15 PM to 12:15 AM, Average train: 27%</title></path>
+<text x="504.2" y="1043.0">27%</text>
+<text x="198.4" y="1073.0" class="label" text-anchor="end">Fulton St express</text>
+<circle cx="218.4" cy="1069.0" r="7.5" fill="#0062cf"/><text x="218.4" y="1072.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="1073.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,1056.0h107.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.6z"><title>Fulton St express A 5:00 to 6:00 PM, Average rider&#x27;s train: 31%</title></path>
+<text x="518.6" y="1066.0">31%</text>
+<path class="s1" d="M403.0,1070.0h104.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.0z"><title>Fulton St express A 5:00 to 6:00 PM, Average train: 30%</title></path>
+<text x="515.0" y="1080.0">30%</text>
+<text x="198.4" y="1107.0" class="label" text-anchor="end">SAS Phase 1</text>
+<circle cx="218.4" cy="1103.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="1106.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="385.0" y="1107.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,1090.0h107.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.6z"><title>SAS Phase 1 Q 5:30 to 6:30 PM, Average rider&#x27;s train: 31%</title></path>
+<text x="518.6" y="1100.0">31%</text>
+<path class="s1" d="M403.0,1104.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>SAS Phase 1 Q 5:30 to 6:30 PM, Average train: 25%</title></path>
+<text x="497.0" y="1114.0">25%</text>
+<text x="198.4" y="1141.0" class="label" text-anchor="end">Queens Blvd local</text>
+<circle cx="250.4" cy="1137.0" r="7.5" fill="#f6bc26"/><text x="250.4" y="1140.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<circle cx="234.4" cy="1137.0" r="7.5" fill="#0062cf"/><text x="234.4" y="1140.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<circle cx="218.4" cy="1137.0" r="7.5" fill="#eb6800"/><text x="218.4" y="1140.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="1141.0" class="label" text-anchor="end">10:15 to 11:15 PM</text>
+<path class="s0" d="M403.0,1124.0h107.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.6z"><title>Queens Blvd local F,E,R 10:15 to 11:15 PM, Average rider&#x27;s train: 31%</title></path>
+<text x="518.6" y="1134.0">31%</text>
+<path class="s1" d="M403.0,1138.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>Queens Blvd local F,E,R 10:15 to 11:15 PM, Average train: 26%</title></path>
+<text x="500.6" y="1148.0">26%</text>
+<text x="198.4" y="1175.0" class="label" text-anchor="end">Lenox Av</text>
+<circle cx="234.4" cy="1171.0" r="7.5" fill="#d82233"/><text x="234.4" y="1174.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<circle cx="218.4" cy="1171.0" r="7.5" fill="#d82233"/><text x="218.4" y="1174.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="385.0" y="1175.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,1158.0h104.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.0z"><title>Lenox Av 2,3 4:45 to 5:45 PM, Average rider&#x27;s train: 30%</title></path>
+<text x="515.0" y="1168.0">30%</text>
+<path class="s1" d="M403.0,1172.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Lenox Av 2,3 4:45 to 5:45 PM, Average train: 22%</title></path>
+<text x="486.2" y="1182.0">22%</text>
+<text x="198.4" y="1209.0" class="label" text-anchor="end">Lexington Av, other tracks</text>
+<circle cx="234.4" cy="1205.0" r="7.5" fill="#009952"/><text x="234.4" y="1208.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<circle cx="218.4" cy="1205.0" r="7.5" fill="#009952"/><text x="218.4" y="1208.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="385.0" y="1209.0" class="label" text-anchor="end">3:15 to 4:15 PM</text>
+<path class="s0" d="M403.0,1192.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Lexington Av, other tracks 4,5 3:15 to 4:15 PM, Average rider&#x27;s train: 29%</title></path>
+<text x="511.4" y="1202.0">29%</text>
+<path class="s1" d="M403.0,1206.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Lexington Av, other tracks 4,5 3:15 to 4:15 PM, Average train: 25%</title></path>
+<text x="497.0" y="1216.0">25%</text>
+<text x="198.4" y="1243.0" class="label" text-anchor="end">Broadway-7 Av, other tracks</text>
+<circle cx="250.4" cy="1239.0" r="7.5" fill="#d82233"/><text x="250.4" y="1242.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<circle cx="234.4" cy="1239.0" r="7.5" fill="#d82233"/><text x="234.4" y="1242.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<circle cx="218.4" cy="1239.0" r="7.5" fill="#d82233"/><text x="218.4" y="1242.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="385.0" y="1243.0" class="label" text-anchor="end">5:15 to 6:15 PM</text>
+<path class="s0" d="M403.0,1226.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Broadway-7 Av, other tracks 1,2,3 5:15 to 6:15 PM, Average rider&#x27;s train: 28%</title></path>
+<text x="507.8" y="1236.0">28%</text>
+<path class="s1" d="M403.0,1240.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>Broadway-7 Av, other tracks 1,2,3 5:15 to 6:15 PM, Average train: 22%</title></path>
+<text x="486.2" y="1250.0">22%</text>
+<text x="198.4" y="1277.0" class="label" text-anchor="end">Fulton St, other tracks</text>
+<circle cx="234.4" cy="1273.0" r="7.5" fill="#0062cf"/><text x="234.4" y="1276.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<circle cx="218.4" cy="1273.0" r="7.5" fill="#0062cf"/><text x="218.4" y="1276.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="1277.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,1260.0h96.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.8z"><title>Fulton St, other tracks A,C 5:00 to 6:00 PM, Average rider&#x27;s train: 28%</title></path>
+<text x="507.8" y="1270.0">28%</text>
+<path class="s1" d="M403.0,1274.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Fulton St, other tracks A,C 5:00 to 6:00 PM, Average train: 20%</title></path>
+<text x="479.0" y="1284.0">20%</text>
+<text x="198.4" y="1311.0" class="label" text-anchor="end">Concourse local</text>
+<circle cx="218.4" cy="1307.0" r="7.5" fill="#eb6800"/><text x="218.4" y="1310.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="385.0" y="1311.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,1294.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Concourse local D 5:00 to 6:00 PM, Average rider&#x27;s train: 27%</title></path>
+<text x="504.2" y="1304.0">27%</text>
+<path class="s1" d="M403.0,1308.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Concourse local D 5:00 to 6:00 PM, Average train: 23%</title></path>
+<text x="489.8" y="1318.0">23%</text>
+<text x="198.4" y="1345.0" class="label" text-anchor="end">Jerome Av local</text>
+<circle cx="218.4" cy="1341.0" r="7.5" fill="#009952"/><text x="218.4" y="1344.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="385.0" y="1345.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,1328.0h93.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.2z"><title>Jerome Av local 4 4:30 to 5:30 PM, Average rider&#x27;s train: 27%</title></path>
+<text x="504.2" y="1338.0">27%</text>
+<path class="s1" d="M403.0,1342.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Jerome Av local 4 4:30 to 5:30 PM, Average train: 20%</title></path>
+<text x="479.0" y="1352.0">20%</text>
+<text x="198.4" y="1379.0" class="label" text-anchor="end">42 St Shuttle</text>
+<circle cx="218.4" cy="1375.0" r="7.5" fill="#7c858c"/><text x="218.4" y="1378.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<text x="385.0" y="1379.0" class="label" text-anchor="end">12:00 to 1:00 PM</text>
+<path class="s0" d="M403.0,1362.0h89.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-89.6z"><title>42 St Shuttle GS 12:00 to 1:00 PM, Average rider&#x27;s train: 26%</title></path>
+<text x="500.6" y="1372.0">26%</text>
+<path class="s1" d="M403.0,1376.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>42 St Shuttle GS 12:00 to 1:00 PM, Average train: 23%</title></path>
+<text x="489.8" y="1386.0">23%</text>
+<text x="198.4" y="1413.0" class="label" text-anchor="end">Eastern Pkwy local</text>
+<circle cx="234.4" cy="1409.0" r="7.5" fill="#d82233"/><text x="234.4" y="1412.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<circle cx="218.4" cy="1409.0" r="7.5" fill="#d82233"/><text x="218.4" y="1412.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="385.0" y="1413.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,1396.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Eastern Pkwy local 3,2 4:30 to 5:30 PM, Average rider&#x27;s train: 25%</title></path>
+<text x="497.0" y="1406.0">25%</text>
+<path class="s1" d="M403.0,1410.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Eastern Pkwy local 3,2 4:30 to 5:30 PM, Average train: 23%</title></path>
+<text x="489.8" y="1420.0">23%</text>
+<text x="198.4" y="1447.0" class="label" text-anchor="end">Nassau St</text>
+<circle cx="218.4" cy="1443.0" r="7.5" fill="#8e5c33"/><text x="218.4" y="1446.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="385.0" y="1447.0" class="label" text-anchor="end">5:45 to 6:45 PM</text>
+<path class="s0" d="M403.0,1430.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Nassau St J 5:45 to 6:45 PM, Average rider&#x27;s train: 25%</title></path>
+<text x="497.0" y="1440.0">25%</text>
+<path class="s1" d="M403.0,1444.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Nassau St J 5:45 to 6:45 PM, Average train: 20%</title></path>
+<text x="479.0" y="1454.0">20%</text>
+<text x="198.4" y="1481.0" class="label" text-anchor="end">Eastern Pkwy, other tracks</text>
+<circle cx="234.4" cy="1477.0" r="7.5" fill="#d82233"/><text x="234.4" y="1480.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<circle cx="218.4" cy="1477.0" r="7.5" fill="#d82233"/><text x="218.4" y="1480.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="385.0" y="1481.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,1464.0h86.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.0z"><title>Eastern Pkwy, other tracks 3,2 5:30 to 6:30 PM, Average rider&#x27;s train: 25%</title></path>
+<text x="497.0" y="1474.0">25%</text>
+<path class="s1" d="M403.0,1478.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Eastern Pkwy, other tracks 3,2 5:30 to 6:30 PM, Average train: 20%</title></path>
+<text x="479.0" y="1488.0">20%</text>
+<text x="198.4" y="1515.0" class="label" text-anchor="end">Sea Beach</text>
+<circle cx="218.4" cy="1511.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="1514.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="385.0" y="1515.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,1498.0h82.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.4z"><title>Sea Beach N 5:30 to 6:30 PM, Average rider&#x27;s train: 24%</title></path>
+<text x="493.4" y="1508.0">24%</text>
+<path class="s1" d="M403.0,1512.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>Sea Beach N 5:30 to 6:30 PM, Average train: 18%</title></path>
+<text x="471.8" y="1522.0">18%</text>
+<text x="198.4" y="1549.0" class="label" text-anchor="end">West End</text>
+<circle cx="218.4" cy="1545.0" r="7.5" fill="#eb6800"/><text x="218.4" y="1548.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="385.0" y="1549.0" class="label" text-anchor="end">5:30 to 6:30 PM</text>
+<path class="s0" d="M403.0,1532.0h82.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.4z"><title>West End D 5:30 to 6:30 PM, Average rider&#x27;s train: 24%</title></path>
+<text x="493.4" y="1542.0">24%</text>
+<path class="s1" d="M403.0,1546.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>West End D 5:30 to 6:30 PM, Average train: 18%</title></path>
+<text x="471.8" y="1556.0">18%</text>
+<text x="198.4" y="1583.0" class="label" text-anchor="end">Brighton local</text>
+<circle cx="218.4" cy="1579.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="1582.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="385.0" y="1583.0" class="label" text-anchor="end">6:15 to 7:15 PM</text>
+<path class="s0" d="M403.0,1566.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Brighton local Q 6:15 to 7:15 PM, Average rider&#x27;s train: 23%</title></path>
+<text x="489.8" y="1576.0">23%</text>
+<path class="s1" d="M403.0,1580.0h68.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-68.0z"><title>Brighton local Q 6:15 to 7:15 PM, Average train: 20%</title></path>
+<text x="479.0" y="1590.0">20%</text>
+<text x="198.4" y="1617.0" class="label" text-anchor="end">Eastern Pkwy express</text>
+<circle cx="218.4" cy="1613.0" r="7.5" fill="#009952"/><text x="218.4" y="1616.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="385.0" y="1617.0" class="label" text-anchor="end">1:00 to 2:00 PM</text>
+<path class="s0" d="M403.0,1600.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Eastern Pkwy express 4 1:00 to 2:00 PM, Average rider&#x27;s train: 23%</title></path>
+<text x="489.8" y="1610.0">23%</text>
+<path class="s1" d="M403.0,1614.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>Eastern Pkwy express 4 1:00 to 2:00 PM, Average train: 21%</title></path>
+<text x="482.6" y="1624.0">21%</text>
+<text x="198.4" y="1651.0" class="label" text-anchor="end">Culver local</text>
+<circle cx="234.4" cy="1647.0" r="7.5" fill="#799534"/><text x="234.4" y="1650.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<circle cx="218.4" cy="1647.0" r="7.5" fill="#eb6800"/><text x="218.4" y="1650.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="1651.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,1634.0h78.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.8z"><title>Culver local F,G 4:30 to 5:30 PM, Average rider&#x27;s train: 23%</title></path>
+<text x="489.8" y="1644.0">23%</text>
+<path class="s1" d="M403.0,1648.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>Culver local F,G 4:30 to 5:30 PM, Average train: 16%</title></path>
+<text x="464.6" y="1658.0">16%</text>
+<text x="198.4" y="1685.0" class="label" text-anchor="end">4 Av, other tracks</text>
+<circle cx="218.4" cy="1681.0" r="7.5" fill="#f6bc26"/><text x="218.4" y="1684.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="385.0" y="1685.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,1668.0h75.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.2z"><title>4 Av, other tracks R 4:45 to 5:45 PM, Average rider&#x27;s train: 22%</title></path>
+<text x="486.2" y="1678.0">22%</text>
+<path class="s1" d="M403.0,1682.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>4 Av, other tracks R 4:45 to 5:45 PM, Average train: 16%</title></path>
+<text x="464.6" y="1692.0">16%</text>
+<text x="198.4" y="1719.0" class="label" text-anchor="end">White Plains Rd, other tracks</text>
+<circle cx="234.4" cy="1715.0" r="7.5" fill="#009952"/><text x="234.4" y="1718.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<circle cx="218.4" cy="1715.0" r="7.5" fill="#d82233"/><text x="218.4" y="1718.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="385.0" y="1719.0" class="label" text-anchor="end">7:30 to 8:30 AM</text>
+<path class="s0" d="M403.0,1702.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>White Plains Rd, other tracks 2,5 7:30 to 8:30 AM, Average rider&#x27;s train: 21%</title></path>
+<text x="482.6" y="1712.0">21%</text>
+<path class="s1" d="M403.0,1716.0h42.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-42.8z"><title>White Plains Rd, other tracks 2,5 7:30 to 8:30 AM, Average train: 13%</title></path>
+<text x="453.8" y="1726.0">13%</text>
+<text x="198.4" y="1753.0" class="label" text-anchor="end">Franklin Av Shuttle</text>
+<circle cx="218.4" cy="1749.0" r="7.5" fill="#7c858c"/><text x="216.6" y="1752.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="222.0" y="1749.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="1753.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,1736.0h71.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.6z"><title>Franklin Av Shuttle FS 4:30 to 5:30 PM, Average rider&#x27;s train: 21%</title></path>
+<text x="482.6" y="1746.0">21%</text>
+<path class="s1" d="M403.0,1750.0h57.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.2z"><title>Franklin Av Shuttle FS 4:30 to 5:30 PM, Average train: 17%</title></path>
+<text x="468.2" y="1760.0">17%</text>
+<text x="198.4" y="1787.0" class="label" text-anchor="end">Jamaica, other tracks</text>
+<circle cx="234.4" cy="1783.0" r="7.5" fill="#eb6800"/><text x="234.4" y="1786.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<circle cx="218.4" cy="1783.0" r="7.5" fill="#8e5c33"/><text x="218.4" y="1786.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="385.0" y="1787.0" class="label" text-anchor="end">5:45 to 6:45 PM</text>
+<path class="s0" d="M403.0,1770.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>Jamaica, other tracks J,M 5:45 to 6:45 PM, Average rider&#x27;s train: 18%</title></path>
+<text x="471.8" y="1780.0">18%</text>
+<path class="s1" d="M403.0,1784.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Jamaica, other tracks J,M 5:45 to 6:45 PM, Average train: 14%</title></path>
+<text x="457.4" y="1794.0">14%</text>
+<text x="198.4" y="1821.0" class="label" text-anchor="end">Nostrand Av</text>
+<circle cx="218.4" cy="1817.0" r="7.5" fill="#d82233"/><text x="218.4" y="1820.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="385.0" y="1821.0" class="label" text-anchor="end">6:00 to 7:00 PM</text>
+<path class="s0" d="M403.0,1804.0h57.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.2z"><title>Nostrand Av 2 6:00 to 7:00 PM, Average rider&#x27;s train: 17%</title></path>
+<text x="468.2" y="1814.0">17%</text>
+<path class="s1" d="M403.0,1818.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>Nostrand Av 2 6:00 to 7:00 PM, Average train: 15%</title></path>
+<text x="461.0" y="1828.0">15%</text>
+<text x="198.4" y="1855.0" class="label" text-anchor="end">White Plains Rd local</text>
+<circle cx="234.4" cy="1851.0" r="7.5" fill="#009952"/><text x="234.4" y="1854.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<circle cx="218.4" cy="1851.0" r="7.5" fill="#d82233"/><text x="218.4" y="1854.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="385.0" y="1855.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
+<path class="s0" d="M403.0,1838.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>White Plains Rd local 2,5 8:15 to 9:15 AM, Average rider&#x27;s train: 16%</title></path>
+<text x="464.6" y="1848.0">16%</text>
+<path class="s1" d="M403.0,1852.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>White Plains Rd local 2,5 8:15 to 9:15 AM, Average train: 15%</title></path>
+<text x="461.0" y="1862.0">15%</text>
+<text x="198.4" y="1889.0" class="label" text-anchor="end">Culver, other tracks</text>
+<circle cx="234.4" cy="1885.0" r="7.5" fill="#799534"/><text x="234.4" y="1888.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<circle cx="218.4" cy="1885.0" r="7.5" fill="#eb6800"/><text x="218.4" y="1888.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="385.0" y="1889.0" class="label" text-anchor="end">5:00 to 6:00 PM</text>
+<path class="s0" d="M403.0,1872.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>Culver, other tracks F,G 5:00 to 6:00 PM, Average rider&#x27;s train: 16%</title></path>
+<text x="464.6" y="1882.0">16%</text>
+<path class="s1" d="M403.0,1886.0h39.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.2z"><title>Culver, other tracks F,G 5:00 to 6:00 PM, Average train: 12%</title></path>
+<text x="450.2" y="1896.0">12%</text>
+<text x="198.4" y="1923.0" class="label" text-anchor="end">Jamaica local</text>
+<circle cx="234.4" cy="1919.0" r="7.5" fill="#eb6800"/><text x="234.4" y="1922.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<circle cx="218.4" cy="1919.0" r="7.5" fill="#8e5c33"/><text x="218.4" y="1922.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="385.0" y="1923.0" class="label" text-anchor="end">6:15 to 7:15 PM</text>
+<path class="s0" d="M403.0,1906.0h53.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.6z"><title>Jamaica local J,M 6:15 to 7:15 PM, Average rider&#x27;s train: 16%</title></path>
+<text x="464.6" y="1916.0">16%</text>
+<path class="s1" d="M403.0,1920.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Jamaica local J,M 6:15 to 7:15 PM, Average train: 14%</title></path>
+<text x="457.4" y="1930.0">14%</text>
+<text x="198.4" y="1957.0" class="label" text-anchor="end">Pelham local</text>
+<circle cx="218.4" cy="1953.0" r="7.5" fill="#009952"/><text x="218.4" y="1956.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="385.0" y="1957.0" class="label" text-anchor="end">4:30 to 5:30 PM</text>
+<path class="s0" d="M403.0,1940.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>Pelham local 6 4:30 to 5:30 PM, Average rider&#x27;s train: 15%</title></path>
+<text x="461.0" y="1950.0">15%</text>
+<path class="s1" d="M403.0,1954.0h46.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.4z"><title>Pelham local 6 4:30 to 5:30 PM, Average train: 14%</title></path>
+<text x="457.4" y="1964.0">14%</text>
+<text x="198.4" y="1991.0" class="label" text-anchor="end">Pelham, other tracks</text>
+<circle cx="218.4" cy="1987.0" r="7.5" fill="#009952"/><text x="218.4" y="1990.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="385.0" y="1991.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,1974.0h50.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.0z"><title>Pelham, other tracks 6 4:45 to 5:45 PM, Average rider&#x27;s train: 15%</title></path>
+<text x="461.0" y="1984.0">15%</text>
+<path class="s1" d="M403.0,1988.0h21.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.2z"><title>Pelham, other tracks 6 4:45 to 5:45 PM, Average train: 7%</title></path>
+<text x="432.2" y="1998.0">7%</text>
+<text x="198.4" y="2025.0" class="label" text-anchor="end">Rockaway</text>
+<circle cx="234.4" cy="2021.0" r="7.5" fill="#7c858c"/><text x="232.6" y="2024.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="238.0" y="2021.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<circle cx="218.4" cy="2021.0" r="7.5" fill="#0062cf"/><text x="218.4" y="2024.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="385.0" y="2025.0" class="label" text-anchor="end">3:15 to 4:15 PM</text>
+<path class="s0" d="M403.0,2008.0h32.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-32.0z"><title>Rockaway A,H 3:15 to 4:15 PM, Average rider&#x27;s train: 10%</title></path>
+<text x="443.0" y="2018.0">10%</text>
+<path class="s1" d="M403.0,2022.0h17.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.6z"><title>Rockaway A,H 3:15 to 4:15 PM, Average train: 6%</title></path>
+<text x="428.6" y="2032.0">6%</text>
+<text x="198.4" y="2059.0" class="label" text-anchor="end">Myrtle Av</text>
+<circle cx="218.4" cy="2055.0" r="7.5" fill="#eb6800"/><text x="218.4" y="2058.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="385.0" y="2059.0" class="label" text-anchor="end">6:15 to 7:15 PM</text>
+<path class="s0" d="M403.0,2042.0h24.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.8z"><title>Myrtle Av M 6:15 to 7:15 PM, Average rider&#x27;s train: 8%</title></path>
+<text x="435.8" y="2052.0">8%</text>
+<path class="s1" d="M403.0,2056.0h21.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.2z"><title>Myrtle Av M 6:15 to 7:15 PM, Average train: 7%</title></path>
+<text x="432.2" y="2066.0">7%</text>
+<text x="198.4" y="2093.0" class="label" text-anchor="end">Dyre Av</text>
+<circle cx="218.4" cy="2089.0" r="7.5" fill="#009952"/><text x="218.4" y="2092.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="385.0" y="2093.0" class="label" text-anchor="end">4:15 to 5:15 PM</text>
+<path class="s0" d="M403.0,2076.0h17.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.6z"><title>Dyre Av 5 4:15 to 5:15 PM, Average rider&#x27;s train: 6%</title></path>
+<text x="428.6" y="2086.0">6%</text>
+<path class="s1" d="M403.0,2090.0h14.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.0z"><title>Dyre Av 5 4:15 to 5:15 PM, Average train: 5%</title></path>
+<text x="425.0" y="2100.0">5%</text>
+<text x="198.4" y="2127.0" class="label" text-anchor="end">Concourse, other tracks</text>
+<circle cx="218.4" cy="2123.0" r="7.5" fill="#eb6800"/><text x="218.4" y="2126.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="385.0" y="2127.0" class="label" text-anchor="end">4:45 to 5:45 PM</text>
+<path class="s0" d="M403.0,2110.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>Concourse, other tracks D 4:45 to 5:45 PM, Average rider&#x27;s train: 4%</title></path>
+<text x="421.4" y="2120.0">4%</text>
+<path class="s1" d="M403.0,2124.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>Concourse, other tracks D 4:45 to 5:45 PM, Average train: 4%</title></path>
+<text x="421.4" y="2134.0">4%</text>
+</svg>

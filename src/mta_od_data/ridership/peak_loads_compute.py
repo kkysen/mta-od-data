@@ -15,17 +15,18 @@ counts between each two stations of its tracks that it goes past.
 """
 
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from datetime import date
-from itertools import pairwise
+from itertools import groupby, pairwise
 from pathlib import Path
-from typing import TypedDict
+from typing import Any, TypedDict
 
 import json5
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership.compute import base_route, pairs, track_hops
+from mta_od_data.ridership.day_types import DayType
 
 HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
@@ -380,6 +381,15 @@ class Flow:
 
 
 @dataclass(frozen=True, slots=True)
+class Dates:
+    """Some of a run's dates, by their rows in its manifest, to average over."""
+
+    dates: tuple[int, ...]
+    # How many days they stand for.
+    days: int
+
+
+@dataclass(frozen=True, slots=True)
 class Peak:
     """The hour with the most riders past one place in one direction."""
 
@@ -390,12 +400,16 @@ class Peak:
     capacity: Capacity
     # Its trains by route, those with the most first.
     routes: tuple[tuple[str, float], ...]
+    # The kind of day it's on, if it's the highest of several's.
+    day: DayType | None = None
 
 
 def peak(flow: Flow, config: Config) -> Peak:
-    start = max(
-        sorted({q - k for q in flow.riders for k in range(QUARTERS)}),
-        key=lambda q: sum(flow.riders.get(q + k, 0.0) for k in range(QUARTERS)),
+    first, last = min(flow.riders) - QUARTERS + 1, max(flow.riders)
+    by_quarter = [flow.riders.get(q, 0.0) for q in range(first, last + QUARTERS)]
+    start = first + max(
+        range(last - first + 1),
+        key=lambda i: sum(by_quarter[i : i + QUARTERS]),
     )
     hour = range(start, start + QUARTERS)
     trains: defaultdict[str, float] = defaultdict(float)
@@ -429,6 +443,8 @@ class Load:
     # Which of them each of `peak.routes`' trains go between, or most of its do,
     # or `None` if they pass one, or only go between others.
     hops: tuple[Hop | None, ...]
+    # Where it is: the direction of a route's, or the track between two stations.
+    at: str | Segment
 
 
 @dataclass(frozen=True, slots=True)
@@ -458,24 +474,62 @@ type TrainRow = tuple[str, str, str, str, int, float, float]
 """A route, direction, stop, next stop, quarter hour, riders, and trains."""
 
 
-def train_rows(days: int) -> list[TrainRow]:
-    """An average weekday's riders and trains between each two stops,
-    from `trip_stops`, by the quarter hour they leave in."""
+def load_hops() -> None:
+    """`trip_stops` as a temp table `hops`: each date `d`'s trains
+    between each two stops they make in a row, by the quarter hour they leave in,
+    and their riders, minutes, and so on, summed over its `days`.
+    Once for all of a run's dates, for any of them to be averaged from."""
+    connection().execute(
+        f"""
+        CREATE OR REPLACE TEMP TABLE hops AS
+        WITH each AS (
+            SELECT d, route_id::VARCHAR AS route, dir::VARCHAR AS dir,
+                stop_id::VARCHAR AS a, next_stop::VARCHAR AS b, departure, days,
+                load * w AS riders,
+                (lead(arrival) OVER (
+                    PARTITION BY d, trip_id, day ORDER BY stop_sequence
+                ) - departure) / 60 AS minutes
+            FROM trip_stops
+            WHERE route_id != 'SI'
+        )
+        SELECT d, route, dir, a, b, departure // 900 AS quarter,
+            sum(riders)::DOUBLE AS riders,
+            sum(days)::DOUBLE AS trains,
+            sum(days * minutes)::DOUBLE AS minutes,
+            sum(minutes * riders)::DOUBLE AS rider_minutes,
+            -- By the riders on each of its days' trains, with evaders.
+            sum(minutes * riders * riders / days)::DOUBLE AS squares
+        FROM each
+        -- Not the next date's trains, which can be another kind of day's.
+        WHERE b IS NOT NULL AND quarter < {SERVICE_DAY.stop}
+        GROUP BY ALL
+        """
+    )
+
+
+def hop_sums(columns: Sequence[str], over: Dates) -> list[tuple[Any, ...]]:
+    """`hops`' `columns` on an average one of `over`'s days,
+    by route, direction, stop, next stop, and quarter hour."""
+    sums = ", ".join(f"sum({c}) / {over.days}" for c in columns)
     return (
         connection()
         .execute(
             f"""
-            SELECT route_id::VARCHAR, dir, stop_id::VARCHAR, next_stop::VARCHAR,
-                departure // 900 AS quarter,
-                sum(load * w)::DOUBLE / {days}, sum(days)::DOUBLE / {days}
-            FROM trip_stops
-            WHERE next_stop IS NOT NULL AND route_id != 'SI'
+            SELECT route, dir, a, b, quarter, {sums}
+            FROM hops
+            WHERE list_contains(?, d)
             GROUP BY ALL
             ORDER BY ALL
-            """
+            """,
+            [list(over.dates)],
         )
         .fetchall()
     )
+
+
+def train_rows(over: Dates) -> list[TrainRow]:
+    """The riders and trains between each two stops, from `hops`."""
+    return hop_sums(["riders", "trains"], over)
 
 
 def crossing(
@@ -513,22 +567,26 @@ def loads(
     route_ends: defaultdict[tuple[Segment, str], defaultdict[Hop, float]]
     route_ends = defaultdict(lambda: defaultdict(float))
     off = trips = 0.0
-    for route, direction, a, b, quarter, riders, trains in rows:
-        in_day = trains if quarter in SERVICE_DAY else 0.0
-        trips += in_day
-        routes[base_route(route), direction][a, b].add(quarter, route, riders, trains)
+    # Rows are in order of these, then of quarter hours,
+    # so what they count towards is found once for all of a hop's.
+    for (route, direction, a, b), quarters in groupby(rows, key=lambda r: r[:4]):
         over = tracks.segments(route, (a, b))
-        if not over:
-            off += in_day
-        for s in over:
-            segments[s].add(quarter, route, riders, trains)
-            if len(over) == 1:
-                ends[s][a, b] += trains
-                route_ends[s, route][a, b] += trains
+        flows = [routes[base_route(route), direction][a, b]]
+        flows += [segments[s] for s in over]
         for name, stops in config.areas.items():
             for entering in (True, False):
                 if s := crossing(over, (a, b), stops, entering):
-                    across[name, entering][s].add(quarter, route, riders, trains)
+                    flows.append(across[name, entering][s])
+        for *_, quarter, riders, trains in quarters:
+            in_day = trains if quarter in SERVICE_DAY else 0.0
+            trips += in_day
+            if not over:
+                off += in_day
+            for flow in flows:
+                flow.add(quarter, route, riders, trains)
+            if len(over) == 1:
+                ends[over[0]][a, b] += trains
+                route_ends[over[0], route][a, b] += trains
 
     def load(s: Segment, p: Peak) -> Load:
         # Those rare enough to be a reroute's aren't named.
@@ -549,15 +607,18 @@ def loads(
                 )
                 for route, _ in p.routes
             ),
+            s,
         )
 
     def highest[K: (Hop, Segment)](peaks: Iterable[tuple[K, Peak]]) -> tuple[K, Peak]:
         return max(peaks, key=lambda x: x[1].riders)
 
     route_loads = []
-    for (route, _), flows in routes.items():
+    for (route, direction), flows in routes.items():
         (a, b), p = highest((h, peak(f, config)) for h, f in flows.items())
-        route_loads.append(Load(route, (a,), (b,), p, ((a, b),) * len(p.routes)))
+        route_loads.append(
+            Load(route, (a,), (b,), p, ((a, b),) * len(p.routes), direction)
+        )
 
     by_track: defaultdict[tuple[Track, bool], list[tuple[Segment, Peak]]]
     by_track = defaultdict(list)
@@ -591,4 +652,52 @@ def loads(
         areas,
         off,
         trips,
+    )
+
+
+def highest_loads(by_day: Mapping[DayType, PeakLoads]) -> PeakLoads:
+    """Each load of `by_day`'s on the kind of day it's the highest on."""
+
+    def on(p: Peak, day: DayType) -> Peak:
+        return replace(p, day=day)
+
+    def highest(
+        of: Mapping[DayType, Sequence[Load]], key: Callable[[Load], Hashable]
+    ) -> list[Load]:
+        most: dict[Hashable, Load] = {}
+        for day, found in of.items():
+            for x in found:
+                k = key(x)
+                if k not in most or x.peak.riders > most[k].peak.riders:
+                    most[k] = replace(x, peak=on(x.peak, day))
+        return list(most.values())
+
+    def track(x: Load) -> Hashable:
+        return x.of, isinstance(x.at, Segment) and x.at.forward
+
+    def place(x: Load) -> Hashable:
+        return x.of, x.at
+
+    areas: defaultdict[tuple[str, bool], dict[DayType, AreaLoads]] = defaultdict(dict)
+    for day, got in by_day.items():
+        for area in got.areas:
+            areas[area.name, area.entering][day] = area
+    days = sum(got.days for got in by_day.values())
+    return PeakLoads(
+        days,
+        highest({d: got.routes for d, got in by_day.items()}, place),
+        highest({d: got.tracks for d, got in by_day.items()}, track),
+        highest({d: got.interstations for d, got in by_day.items()}, place),
+        [
+            AreaLoads(
+                name,
+                entering,
+                highest({d: x.tracks for d, x in found.items()}, place),
+                max((on(x.total, d) for d, x in found.items()), key=lambda p: p.riders),
+            )
+            for (name, entering), found in areas.items()
+        ],
+        # A day's, on average over them all.
+        sum(got.off_lines * got.days for got in by_day.values()) / days,
+        sum(got.trips * got.days for got in by_day.values()) / days,
     )
