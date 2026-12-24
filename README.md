@@ -15,7 +15,7 @@ These count riders from August to December 2025, with fare evaders added back
 <details open>
 <summary>Table</summary>
 
-| Report | Riders by | September 2025 only |
+| Report | Riders By | Other Dates |
 | --- | --- | --- |
 | [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | load against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md), and [each kind of day](src/mta_od_data/ridership/2026-10/weekday/peak_loads.md) |
 | [`by_platform.md`](src/mta_od_data/ridership/by_platform.md) | platform, also per m² of platform | [Sep 2025](src/mta_od_data/ridership/2025-09/by_platform.md) |
@@ -38,7 +38,7 @@ Two analyses count those riders under each scenario, compared with today:
 - **Deinterlining** covers the whole system:
   every trip, in both directions, that starts or ends at a station on the scenario's routes.
   It shows who gains and who loses a one-seat ride, and at which stations.
-- **One-seat rides** covers only trips from the Brooklyn side of one junction to the other side,
+- **One-Seat Rides** covers only trips from the Brooklyn side of one junction to the other side,
   wherever they end.
   It shows which destinations riders could still reach on one train,
   or on one train and a short walk.
@@ -46,7 +46,7 @@ Two analyses count those riders under each scenario, compared with today:
 <details open>
 <summary>Table</summary>
 
-| Category | Scenarios | Deinterlining | One-seat rides |
+| Category | Scenarios | Deinterlining | One-Seat Rides |
 | --- | --- | --- | --- |
 | DeKalb | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) 4 Av Express; ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) 4 Av Express | [2025](src/mta_od_data/analyze/dekalb_deinterlining.md), [2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md) | [2025](src/mta_od_data/analyze/dekalb_one_seat_rides.md) |
 | Nostrand | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand; ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand | [2025](src/mta_od_data/analyze/nostrand_deinterlining.md) | [2025](src/mta_od_data/analyze/nostrand_one_seat_rides.md) |
@@ -61,9 +61,9 @@ Two analyses count those riders under each scenario, compared with today:
 
 | Analysis | Question | Reports |
 | --- | --- | --- |
-| Regional flow | What share of riders enter, leave, or stay within the Congestion Relief Zone? | [2025](src/mta_od_data/analyze/regional_flow.md) |
-| Free transfers | Which transfers that require leaving the system would save riders the most time if they were free? | [Aug-Dec 2025](src/mta_od_data/analyze/free_transfers.md), [Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md) |
-| Wait times | How long do riders wait for trains? | [Aug-Dec 2025](src/mta_od_data/analyze/wait_times.md), [Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md) |
+| Regional Flow | What share of riders enter, leave, or stay within the Congestion Relief Zone? | [2025](src/mta_od_data/analyze/regional_flow.md) |
+| Free Transfers | Which transfers that require leaving the system would save riders the most time if they were free? | [Aug-Dec 2025](src/mta_od_data/analyze/free_transfers.md), [Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md) |
+| Wait Times | How long do riders wait for trains? | [Aug-Dec 2025](src/mta_od_data/analyze/wait_times.md), [Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md) |
 | Junctions | How many riders go through 36 St in Queens, DeKalb Av, and Nostrand Av? | [Jan-Nov 2026](src/mta_od_data/analyze/junctions.md), [Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md) |
 
 </details>
@@ -90,7 +90,7 @@ Commands download or build their inputs when they need them.
 <details open>
 <summary>Table</summary>
 
-| Command | What it does | Details |
+| Command | What It Does | Details |
 | --- | --- | --- |
 | `ridership` | counts riders where they travel | [reports](raptor/README.md#ridership) |
 | `peak-loads` | compares train loads with capacity | [reports](raptor/README.md#peak-loads) |
