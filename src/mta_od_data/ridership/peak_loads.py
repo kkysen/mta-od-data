@@ -71,6 +71,8 @@ HEADS = [
 ALL = "**All, in its busiest hour**"
 # And of an average's every route or line together.
 ALL_AVERAGE = "**All**"
+# When its trains leave: `peak_loads.json5`'s `peak_periods`.
+AVERAGE_HOURS = "7 to 9:30 AM and 4 to 6:30 PM"
 RULE = "llrl" + "r" * 8
 
 
@@ -296,10 +298,10 @@ def average_charts(
         charts.append(
             Chart(
                 f"{slug}{suffix}",
-                f"{section} in {which}",
+                f"{section} in {which}, {AVERAGE_HOURS}",
                 columns,
                 ["Average rider's train, % of AW2", "Average train, % of AW2"],
-                f"7 to 9:30 AM and 4 to 6:30 PM; all, {rider} and {train}",
+                f"all, {rider} and {train}",
                 label=line_label if lined else None,
                 align="rl" if lined else "r",
             )
@@ -478,6 +480,11 @@ def peak_loads(
                     title,
                     "\n".join(
                         [
+                            *(
+                                [f"Weekdays, {AVERAGE_HOURS} together.", ""]
+                                if title in averaged
+                                else []
+                            ),
                             *table,
                             *(
                                 x

@@ -74,6 +74,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <details>
 <summary><h2>Average Load by Route</h2></summary>
 
+Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
+
 <details>
 <summary>Table</summary>
 
@@ -111,14 +113,14 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <details open>
 <summary>Chart in the Peak Direction</summary>
 
-![Average Load by Route in the Peak Direction](peak_loads-average-load-by-route.svg)
+![Average Load by Route in the Peak Direction, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-route.svg)
 
 </details>
 
 <details open>
 <summary>Chart in Both Directions</summary>
 
-![Average Load by Route in Both Directions](peak_loads-average-load-by-route-both.svg)
+![Average Load by Route in Both Directions, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-route-both.svg)
 
 </details>
 
@@ -126,6 +128,8 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 <details>
 <summary><h2>Average Load by Line</h2></summary>
+
+Weekdays, 7 to 9:30 AM and 4 to 6:30 PM together.
 
 <details>
 <summary>Table</summary>
@@ -206,14 +210,14 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <details open>
 <summary>Chart in the Peak Direction</summary>
 
-![Average Load by Line in the Peak Direction](peak_loads-average-load-by-line.svg)
+![Average Load by Line in the Peak Direction, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-line.svg)
 
 </details>
 
 <details open>
 <summary>Chart in Both Directions</summary>
 
-![Average Load by Line in Both Directions](peak_loads-average-load-by-line-both.svg)
+![Average Load by Line in Both Directions, 7 to 9:30 AM and 4 to 6:30 PM](peak_loads-average-load-by-line-both.svg)
 
 </details>
 
