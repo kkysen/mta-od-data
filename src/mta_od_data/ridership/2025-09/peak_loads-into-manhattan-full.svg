@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1130" viewBox="0 0 1120 1130" role="img" aria-label="Into Manhattan, by Track, by % of Capacity">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1178" viewBox="0 0 1120 1178" role="img" aria-label="Into Manhattan, by Track, by % of Capacity">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -33,22 +33,22 @@ text {
 <text x="277.8" y="118.0" class="head" text-anchor="start">To</text>
 <text x="490.8" y="118.0" class="head" text-anchor="end">Peak Hour</text>
 <text x="789.6" y="102.0" class="head" text-anchor="middle">% of Capacity</text>
-<text x="789.6" y="1106.0" class="head" text-anchor="middle">% of Capacity</text>
-<line class="grid" x1="508.8" x2="508.8" y1="124" y2="1072"/>
+<text x="789.6" y="1154.0" class="head" text-anchor="middle">% of Capacity</text>
+<line class="grid" x1="508.8" x2="508.8" y1="124" y2="1120"/>
 <text x="508.8" y="118.0" text-anchor="middle">0%</text>
-<text x="508.8" y="1088.0" text-anchor="middle">0%</text>
-<line class="grid" x1="649.2" x2="649.2" y1="124" y2="1072"/>
+<text x="508.8" y="1136.0" text-anchor="middle">0%</text>
+<line class="grid" x1="649.2" x2="649.2" y1="124" y2="1120"/>
 <text x="649.2" y="118.0" text-anchor="middle">50%</text>
-<text x="649.2" y="1088.0" text-anchor="middle">50%</text>
-<line class="grid" x1="789.6" x2="789.6" y1="124" y2="1072"/>
+<text x="649.2" y="1136.0" text-anchor="middle">50%</text>
+<line class="grid" x1="789.6" x2="789.6" y1="124" y2="1120"/>
 <text x="789.6" y="118.0" text-anchor="middle">100%</text>
-<text x="789.6" y="1088.0" text-anchor="middle">100%</text>
-<line class="grid" x1="930.0" x2="930.0" y1="124" y2="1072"/>
+<text x="789.6" y="1136.0" text-anchor="middle">100%</text>
+<line class="grid" x1="930.0" x2="930.0" y1="124" y2="1120"/>
 <text x="930.0" y="118.0" text-anchor="middle">150%</text>
-<text x="930.0" y="1088.0" text-anchor="middle">150%</text>
-<line class="grid" x1="1070.4" x2="1070.4" y1="124" y2="1072"/>
+<text x="930.0" y="1136.0" text-anchor="middle">150%</text>
+<line class="grid" x1="1070.4" x2="1070.4" y1="124" y2="1120"/>
 <text x="1070.4" y="118.0" text-anchor="middle">200%</text>
-<text x="1070.4" y="1088.0" text-anchor="middle">200%</text>
+<text x="1070.4" y="1136.0" text-anchor="middle">200%</text>
 <text x="16.0" y="156.0" class="label" text-anchor="start">Canarsie</text>
 <text x="218.2" y="156.0" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="257.8" cy="152.0" r="7.5" fill="#7c858c"/><text x="257.8" y="155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
@@ -280,44 +280,57 @@ text {
 <text x="720.6" y="908.0">74%</text>
 <path class="s3" d="M508.8,912.0h80.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.2z"><title>Concourse express Tremont Av 1 [D] 145 St 5:30 to 6:30 AM, % of AW3 (crush load): 30%</title></path>
 <text x="597.0" y="922.0">30%</text>
-<text x="16.0" y="956.0" class="label" text-anchor="start">Lexington Av</text>
-<text x="218.2" y="956.0" class="label" text-anchor="end">Borough Hall</text>
-<circle cx="257.8" cy="944.0" r="7.5" fill="#009952"/><text x="257.8" y="947.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="245.8" y="948.0" class="label" text-anchor="end">8</text>
-<circle cx="257.8" cy="960.0" r="7.5" fill="#009952"/><text x="257.8" y="963.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="245.8" y="964.0" class="label" text-anchor="end">6</text>
-<text x="277.8" y="956.0" class="label" text-anchor="start">Bowling Green</text>
-<text x="490.8" y="956.0" class="label" text-anchor="end">6:30 to 7:30 AM</text>
-<path class="s2" d="M508.8,932.0h99.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.9z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of AW2: 37%</title></path>
-<text x="616.7" y="942.0">37%</text>
-<path class="s1" d="M508.8,946.0h119.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.6z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of guideline: 44%</title></path>
-<text x="636.4" y="956.0">44%</text>
-<path class="s3" d="M508.8,960.0h74.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.6z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of AW3 (crush load): 28%</title></path>
-<text x="591.4" y="970.0">28%</text>
-<text x="16.0" y="1004.0" class="label" text-anchor="start">Broadway</text>
-<text x="218.2" y="1004.0" class="label" text-anchor="end">Court St</text>
-<circle cx="257.8" cy="1000.0" r="7.5" fill="#f6bc26"/><text x="257.8" y="1003.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="245.8" y="1004.0" class="label" text-anchor="end">10</text>
-<text x="277.8" y="996.0" class="label" text-anchor="start">Whitehall St-</text>
-<text x="277.8" y="1012.0" class="label" text-anchor="start">South Ferry</text>
-<text x="490.8" y="1004.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
-<path class="s2" d="M508.8,980.0h66.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-66.2z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of AW2: 25%</title></path>
-<text x="583.0" y="990.0">25%</text>
-<path class="s1" d="M508.8,994.0h77.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.4z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of guideline: 29%</title></path>
-<text x="594.2" y="1004.0">29%</text>
-<path class="s3" d="M508.8,1008.0h49.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.4z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of AW3 (crush load): 19%</title></path>
-<text x="566.2" y="1018.0">19%</text>
-<text x="16.0" y="1052.0" class="label" text-anchor="start">Broadway-7 Av</text>
-<text x="218.2" y="1044.0" class="label" text-anchor="end">Marble Hill-</text>
-<text x="218.2" y="1060.0" class="label" text-anchor="end">225 St</text>
-<circle cx="257.8" cy="1048.0" r="7.5" fill="#d82233"/><text x="257.8" y="1051.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="16.0" y="948.0" class="label" text-anchor="start">Concourse</text>
+<text x="16.0" y="964.0" class="label" text-anchor="start">express</text>
+<text x="218.2" y="956.0" class="label" text-anchor="end">Tremont Av</text>
+<circle cx="257.8" cy="952.0" r="7.5" fill="#eb6800"/><text x="257.8" y="955.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="245.8" y="956.0" class="label" text-anchor="end">7</text>
+<text x="277.8" y="956.0" class="label" text-anchor="start">145 St</text>
+<text x="490.8" y="956.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
+<path class="s2" d="M508.8,932.0h102.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.7z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of AW2: 38%</title></path>
+<text x="619.5" y="942.0">38%</text>
+<path class="s1" d="M508.8,946.0h125.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.2z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of guideline: 46%</title></path>
+<text x="642.0" y="956.0">46%</text>
+<path class="s3" d="M508.8,960.0h77.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.4z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of AW3 (crush load): 29%</title></path>
+<text x="594.2" y="970.0">29%</text>
+<text x="16.0" y="1004.0" class="label" text-anchor="start">Lexington Av</text>
+<text x="218.2" y="1004.0" class="label" text-anchor="end">Borough Hall</text>
+<circle cx="257.8" cy="992.0" r="7.5" fill="#009952"/><text x="257.8" y="995.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="245.8" y="996.0" class="label" text-anchor="end">8</text>
+<circle cx="257.8" cy="1008.0" r="7.5" fill="#009952"/><text x="257.8" y="1011.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="245.8" y="1012.0" class="label" text-anchor="end">6</text>
+<text x="277.8" y="1004.0" class="label" text-anchor="start">Bowling Green</text>
+<text x="490.8" y="1004.0" class="label" text-anchor="end">6:30 to 7:30 AM</text>
+<path class="s2" d="M508.8,980.0h99.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.9z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of AW2: 37%</title></path>
+<text x="616.7" y="990.0">37%</text>
+<path class="s1" d="M508.8,994.0h119.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.6z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of guideline: 44%</title></path>
+<text x="636.4" y="1004.0">44%</text>
+<path class="s3" d="M508.8,1008.0h74.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.6z"><title>Lexington Av Borough Hall 8 [4] / 6 [5] Bowling Green 6:30 to 7:30 AM, % of AW3 (crush load): 28%</title></path>
+<text x="591.4" y="1018.0">28%</text>
+<text x="16.0" y="1052.0" class="label" text-anchor="start">Broadway</text>
+<text x="218.2" y="1052.0" class="label" text-anchor="end">Court St</text>
+<circle cx="257.8" cy="1048.0" r="7.5" fill="#f6bc26"/><text x="257.8" y="1051.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
 <text x="245.8" y="1052.0" class="label" text-anchor="end">10</text>
-<text x="277.8" y="1052.0" class="label" text-anchor="start">215 St</text>
+<text x="277.8" y="1044.0" class="label" text-anchor="start">Whitehall St-</text>
+<text x="277.8" y="1060.0" class="label" text-anchor="start">South Ferry</text>
 <text x="490.8" y="1052.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
-<path class="s2" d="M508.8,1028.0h57.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.8z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of AW2: 22%</title></path>
-<text x="574.6" y="1038.0">22%</text>
-<path class="s1" d="M508.8,1042.0h63.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.4z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of guideline: 24%</title></path>
-<text x="580.2" y="1052.0">24%</text>
-<path class="s3" d="M508.8,1056.0h40.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-40.9z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of AW3 (crush load): 16%</title></path>
-<text x="557.7" y="1066.0">16%</text>
+<path class="s2" d="M508.8,1028.0h66.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-66.2z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of AW2: 25%</title></path>
+<text x="583.0" y="1038.0">25%</text>
+<path class="s1" d="M508.8,1042.0h77.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.4z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of guideline: 29%</title></path>
+<text x="594.2" y="1052.0">29%</text>
+<path class="s3" d="M508.8,1056.0h49.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.4z"><title>Broadway Court St 10 [R] Whitehall St-South Ferry 8:15 to 9:15 AM, % of AW3 (crush load): 19%</title></path>
+<text x="566.2" y="1066.0">19%</text>
+<text x="16.0" y="1100.0" class="label" text-anchor="start">Broadway-7 Av</text>
+<text x="218.2" y="1092.0" class="label" text-anchor="end">Marble Hill-</text>
+<text x="218.2" y="1108.0" class="label" text-anchor="end">225 St</text>
+<circle cx="257.8" cy="1096.0" r="7.5" fill="#d82233"/><text x="257.8" y="1099.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="245.8" y="1100.0" class="label" text-anchor="end">10</text>
+<text x="277.8" y="1100.0" class="label" text-anchor="start">215 St</text>
+<text x="490.8" y="1100.0" class="label" text-anchor="end">8:15 to 9:15 AM</text>
+<path class="s2" d="M508.8,1076.0h57.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.8z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of AW2: 22%</title></path>
+<text x="574.6" y="1086.0">22%</text>
+<path class="s1" d="M508.8,1090.0h63.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.4z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of guideline: 24%</title></path>
+<text x="580.2" y="1100.0">24%</text>
+<path class="s3" d="M508.8,1104.0h40.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-40.9z"><title>Broadway-7 Av Marble Hill-225 St 10 [1] 215 St 8:15 to 9:15 AM, % of AW3 (crush load): 16%</title></path>
+<text x="557.7" y="1114.0">16%</text>
 </svg>

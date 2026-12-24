@@ -65,6 +65,7 @@ from mta_od_data.ridership.peak_loads_compute import (
     load_hops,
     loads,
     train_rows,
+    with_few,
 )
 from mta_od_data.ridership.trips import load_trip_stops
 
@@ -246,11 +247,11 @@ def pairs(
     top: dict[str, tuple[bool, float]] = {}
     for r in rows:
         name = of(r.of)
-        top[name] = max(top.get(name, (False, 0.0)), measure(r.peak))
+        top[name] = max(top.get(name, (False, 0.0)), measure.rank(r.peak))
     names = sorted(top)
     names.sort(key=top.__getitem__, reverse=True)
     place = {name: i for i, name in enumerate(names)}
-    most_first = sorted(rows, key=lambda r: measure(r.peak), reverse=True)
+    most_first = sorted(rows, key=lambda r: measure.rank(r.peak), reverse=True)
     return sorted(most_first, key=lambda r: place[of(r.of)])
 
 
@@ -263,7 +264,11 @@ def section_tables(
 ) -> dict[str, Tables]:
     """Each section's."""
     out: dict[str, Tables] = {}
-    for measure, got in found.items():
+    by = {
+        Measure.RIDERS: found[Measure.RIDERS],
+        Measure.SHARE: with_few(found[Measure.SHARE], found[Measure.FEW]),
+    }
+    for measure, got in by.items():
         for section, table in tables_by(measure, got, layout).items():
             out.setdefault(section, {})[measure] = table
     return out
@@ -271,7 +276,7 @@ def section_tables(
 
 def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
     def ranked(rows: Sequence[Load]) -> list[Load]:
-        return sorted(rows, key=lambda r: measure(r.peak), reverse=True)
+        return sorted(rows, key=lambda r: measure.rank(r.peak), reverse=True)
 
     out = {
         "By Route": layout.table("Route", pairs(got.routes, layout.of, measure)),
@@ -341,8 +346,9 @@ so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
 By %% of capacity, each is instead where and when its trains are the fullest of AW2,
 which can be another hour, or day, with fewer riders on fewer trains.
-That can be only one train, as the first express of the morning,
-but not one that only runs on some of the days, unless there are no others.
+That's of the hours with at least 3 trains, if there are any.
+If one with fewer is fuller, as the first express of the morning can be,
+it has a row too, but not if it's a train that only runs on some of the days.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the days, so not always whole.
@@ -642,7 +648,7 @@ def by_day_table(by_day: Mapping[DayType, Found], measure: Measure) -> list[str]
     heads = ["Route", *(f"{day.title}: {h}" for day in by_day for h in BY_DAY_HEADS)]
     ranked = sorted(
         sorted(peaks.items()),
-        key=lambda x: max(map(measure, x[1].values())),
+        key=lambda x: max(map(measure.rank, x[1].values())),
         reverse=True,
     )
     return [
@@ -740,7 +746,7 @@ class Pages:
         system = ("By Route", "By Track", "By Interstation")
         sections = {s: peaks[s] for s in system} | averaged
         if day is None:
-            sections[BY_DAY] = {m: by_day_table(by_day, m) for m in Measure}
+            sections[BY_DAY] = {m: by_day_table(by_day, m) for m in TABLE_SUMMARIES}
             charts[BY_DAY] = by_day_charts(
                 out,
                 sections[BY_DAY],

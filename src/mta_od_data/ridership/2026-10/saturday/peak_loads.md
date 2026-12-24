@@ -13,8 +13,9 @@ so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
 By % of capacity, each is instead where and when its trains are the fullest of AW2,
 which can be another hour, or day, with fewer riders on fewer trains.
-That can be only one train, as the first express of the morning,
-but not one that only runs on some of the days, unless there are no others.
+That's of the hours with at least 3 trains, if there are any.
+If one with fewer is fuller, as the first express of the morning can be,
+it has a row too, but not if it's a train that only runs on some of the days.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the days, so not always whole.
@@ -158,6 +159,7 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 | ![C](/src/mta_od_data/bullets/C.svg) | 50 St | 42 St-PABT | 5:15 PM to 6:15 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 4,787 | 192% | 2,489 | 73% | 6,563 | 53% | 9,052 |
 | ![C](/src/mta_od_data/bullets/C.svg) | 50 St | 59 St-Columbus Circle | 2:30 PM to 3:30 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 3,609 | 145% | 2,489 | 55% | 6,563 | 40% | 9,052 |
 | ![2](/src/mta_od_data/bullets/2.svg) | Times Sq-42 St | 72 St | 12:15 AM to 1:15 AM | 1 ![2](/src/mta_od_data/bullets/2.svg) | 1.0 | 753 | 151% | 500 | 68% | 1,100 | 52% | 1,450 |
+| ![2](/src/mta_od_data/bullets/2.svg) | Times Sq-42 St | 72 St | 11:00 PM to 12:00 AM | 5 ![2](/src/mta_od_data/bullets/2.svg) | 5.0 | 3,663 | 147% | 2,500 | 67% | 5,500 | 51% | 7,250 |
 | ![2](/src/mta_od_data/bullets/2.svg) | 72 St | Times Sq-42 St | 6:30 PM to 7:30 PM | 6 ![2](/src/mta_od_data/bullets/2.svg) | 6.0 | 3,733 | 124% | 3,000 | 57% | 6,600 | 43% | 8,700 |
 | ![E](/src/mta_od_data/bullets/E.svg) | Lexington Av/53 St | Court Sq-23 St | 5:15 PM to 6:15 PM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,725 | 172% | 2,750 | 65% | 7,250 | 48% | 9,825 |
 | ![E](/src/mta_od_data/bullets/E.svg) | Queens Plaza | Court Sq-23 St | 9:30 AM to 10:30 AM | 5 ![E](/src/mta_od_data/bullets/E.svg) | 5.0 | 4,038 | 147% | 2,750 | 56% | 7,250 | 41% | 9,825 |
@@ -2081,6 +2083,7 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 | Crosstown | Bedford-Nostrand Avs | Classon Av | 5:00 PM to 6:00 PM | 7 ![G](/src/mta_od_data/bullets/G.svg) | 7.0 | 1,472 | 76% | 1,925 | 29% | 5,075 | 21% | 7,088 |
 | Jerome Av local | 161 St-Yankee Stadium | 167 St | 4:00 PM to 5:00 PM | 8 ![4](/src/mta_od_data/bullets/4.svg) | 8.0 | 2,547 | 64% | 4,000 | 29% | 8,800 | 22% | 11,600 |
 | Fulton St local | Nostrand Av | Franklin Av | 1:30 PM to 2:30 PM | 5 ![C](/src/mta_od_data/bullets/C.svg) | 5.0 | 1,897 | 76% | 2,489 | 29% | 6,563 | 21% | 9,052 |
+| Lexington Av express | 125 St | 86 St | 5:15 AM to 6:15 AM | 2 ![4](/src/mta_od_data/bullets/4.svg) 1 ![5](/src/mta_od_data/bullets/5.svg) | 3.0 | 953 | 64% | 1,500 | 29% | 3,300 | 22% | 4,350 |
 | Culver local | Carroll St | Bergen St | 6:15 PM to 7:15 PM | 6 ![G](/src/mta_od_data/bullets/G.svg) 5 ![F](/src/mta_od_data/bullets/F.svg) | 11.0 | 3,348 | 76% | 4,400 | 29% | 11,600 | 21% | 15,900 |
 | Eastern Pkwy local | Borough Hall | Hoyt St | 7:15 PM to 8:15 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) 5 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 3,486 | 63% | 5,500 | 29% | 12,100 | 22% | 15,950 |
 | Eastern Pkwy: Wall St to Borough Hall | Clark St | Borough Hall | 7:15 PM to 8:15 PM | 6 ![3](/src/mta_od_data/bullets/3.svg) 5 ![2](/src/mta_od_data/bullets/2.svg) | 11.0 | 3,483 | 63% | 5,500 | 29% | 12,100 | 22% | 15,950 |
@@ -2324,6 +2327,7 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 | Eastern Pkwy local | Kingston Av | Nostrand Av | 5:15 AM to 6:15 AM | 4 ![4](/src/mta_od_data/bullets/4.svg) | 4.0 | 792 | 40% | 2,000 | 18% | 4,400 | 14% | 5,800 |
 | Jamaica: 121 St to Broadway Junction | Alabama Av | Broadway Junction | 7:15 AM to 8:15 AM | 6 ![J](/src/mta_od_data/bullets/J.svg) | 6.0 | 1,249 | 47% | 2,640 | 18% | 6,960 | 13% | 9,432 |
 | Nostrand Av | Church Av | Winthrop St | 1:00 PM to 2:00 PM | 8 ![2](/src/mta_od_data/bullets/2.svg) | 8.0 | 1,574 | 39% | 4,000 | 18% | 8,800 | 14% | 11,600 |
+| Fulton St local | Broadway Junction | Rockaway Av | 4:45 AM to 5:45 AM | 3 ![A](/src/mta_od_data/bullets/A.svg) | 3.0 | 775 | 47% | 1,650 | 18% | 4,350 | 13% | 6,075 |
 | Flushing: Flushing-Main St to Mets-Willets Point | Flushing-Main St | Mets-Willets Point | 9:30 AM to 10:30 AM | 10 ![7](/src/mta_od_data/bullets/7.svg) | 10.0 | 2,155 | 39% | 5,500 | 18% | 12,100 | 14% | 15,950 |
 | Lexington Av local | Spring St | Canal St | 3:45 PM to 4:45 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 1,958 | 39% | 5,000 | 18% | 11,000 | 14% | 14,500 |
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Jay St-MetroTech | 4:15 PM to 5:15 PM | 5 ![R](/src/mta_od_data/bullets/R.svg) | 5.0 | 1,289 | 47% | 2,750 | 18% | 7,250 | 13% | 9,825 |
@@ -2354,6 +2358,7 @@ Produced by `mta-od-data peak-loads --month 2026-10 --each-day --markdown-out sr
 | Pelham local | Cypress Av | Brook Av | 7:15 AM to 8:15 AM | 8 ![6](/src/mta_od_data/bullets/6.svg) | 8.0 | 1,467 | 37% | 4,000 | 17% | 8,800 | 13% | 11,600 |
 | Pelham local | Brook Av | Cypress Av | 4:30 PM to 5:30 PM | 10 ![6](/src/mta_od_data/bullets/6.svg) | 10.0 | 1,832 | 37% | 5,000 | 17% | 11,000 | 13% | 14,500 |
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 181 St | 191 St | 4:45 PM to 5:45 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 1,828 | 37% | 5,000 | 17% | 11,000 | 13% | 14,500 |
+| Eastern Pkwy express | Crown Hts-Utica Av | Franklin Av | 6:00 AM to 7:00 AM | 3 ![4](/src/mta_od_data/bullets/4.svg) | 3.0 | 548 | 37% | 1,500 | 17% | 3,300 | 13% | 4,350 |
 | Brighton local | Kings Hwy | Avenue M | 8:15 AM to 9:15 AM | 6 ![Q](/src/mta_od_data/bullets/Q.svg) | 6.0 | 1,395 | 32% | 4,320 | 17% | 8,400 | 13% | 10,872 |
 | Broadway-7 Av: Chambers St to South Ferry | Rector St | WTC Cortlandt | 4:30 PM to 5:30 PM | 10 ![1](/src/mta_od_data/bullets/1.svg) | 10.0 | 1,825 | 36% | 5,000 | 17% | 11,000 | 13% | 14,500 |
 | Eastern Pkwy express | Atlantic Av | Franklin Av | 8:15 PM to 9:15 PM | 5 ![4](/src/mta_od_data/bullets/4.svg) | 5.0 | 910 | 36% | 2,500 | 17% | 5,500 | 13% | 7,250 |

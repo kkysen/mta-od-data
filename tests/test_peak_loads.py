@@ -40,6 +40,7 @@ from mta_od_data.ridership.peak_loads_compute import (
     highest_loads,
     load_config,
     loads,
+    with_few,
 )
 
 
@@ -382,7 +383,9 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
         # 8 AM has the most riders, noon fuller trains,
         ("L", "N", "L08", "L06", 32, 9 * l_train, 18.0),
         ("L", "N", "L08", "L06", 48, 4 * l_train, 5.0),
-        # and midnight one still fuller, but only on some days, so it doesn't count.
+        # 5 AM one train that's still fuller, so it's only added,
+        ("L", "N", "L08", "L06", 20, 0.9 * l_train, 1.0),
+        # and midnight one fuller than that, but only on some days, so it doesn't count.
         ("L", "N", "L08", "L06", 96, 0.2 * l_train, 0.2),
         # Not unless there's nothing else.
         ("H", "S", "H04", "H12", 40, 20.0, 0.2),
@@ -395,3 +398,8 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
     assert quarters[Measure.RIDERS]["L"] <= 32 < quarters[Measure.RIDERS]["L"] + 4
     assert quarters[Measure.SHARE]["L"] <= 48 < quarters[Measure.SHARE]["L"] + 4
     assert quarters[Measure.SHARE]["H"] <= 40 < quarters[Measure.SHARE]["H"] + 4
+
+    both = with_few(got[Measure.SHARE], got[Measure.FEW])
+    # The H's, the L's at 5 AM, and the L's at noon.
+    for shown in (both.routes, both.tracks, both.interstations):
+        assert sorted(round(x.peak.trains, 1) for x in shown) == [0.2, 1.0, 5.0]

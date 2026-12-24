@@ -38,9 +38,11 @@ CONFIG = HERE / "peak_loads.json5"
 SERVICE_DAY = range(4 * 4, 28 * 4)
 # The quarter hours in the hour loads are counted over.
 QUARTERS = 4
-# The fewest trains in an hour for it to be a place's fullest, on average:
-# one can be, as the first express of the morning is, but not one only on some days.
-ENOUGH = 1
+# The fewest trains in an hour, on average, for it to be a place's fullest.
+ENOUGH = 3
+# With fewer, as with the first express of the morning, it's only shown beside that one,
+# and only with this many, so not if it's a train on some of the days.
+FEWEST = 1
 
 # Standing room a rider, in square feet: as the guideline for frequent trains has,
 # "roughly the same" as a seated rider takes, and in NYCT's cars' specifications,
@@ -418,16 +420,27 @@ class Measure(Enum):
     RIDERS = auto()
     # How full trains are of AW2.
     SHARE = auto()
+    # The same, in the hours with too few trains for `SHARE`.
+    FEW = auto()
 
-    def of(self, riders: float, trains: float, aw2: float) -> tuple[bool, float]:
-        """An hour's, to compare with another's."""
+    def of(self, riders: float, trains: float, aw2: float) -> tuple[int, float]:
+        """An hour's, to compare with another's of the same place."""
         if self is Measure.RIDERS:
-            return True, riders
+            return 0, riders
+        trains = round(trains, 1)
+        share = riders / aw2 if aw2 else 0.0
+        if self is Measure.FEW:
+            return int(FEWEST <= trains < ENOUGH), share
         # One with fewer trains is only the fullest if none have as many.
-        return round(trains, 1) >= ENOUGH, riders / aw2 if aw2 else 0.0
+        return (trains >= FEWEST) + (trains >= ENOUGH), share
 
-    def __call__(self, p: Peak) -> tuple[bool, float]:
+    def __call__(self, p: Peak) -> tuple[int, float]:
         return self.of(p.riders, p.trains, p.capacity.aw2)
+
+    def rank(self, p: Peak) -> tuple[bool, float]:
+        """To compare it with other places': last if only on some of the days."""
+        tier, amount = self(p)
+        return self is Measure.RIDERS or tier > 0, amount
 
 
 def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
@@ -443,7 +456,7 @@ def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
     riders = by_hour([flow.riders.get(q, 0.0) for q in quarters])
     trains = aw2 = riders
     # Only what it's measured by, as there are thousands of places.
-    if measure is Measure.SHARE:
+    if measure is not Measure.RIDERS:
         by_route: list[Mapping[str, float]]
         by_route = [flow.trains.get(q, {}) for q in quarters]
         trains = by_hour([sum(x.values()) for x in by_route])
@@ -699,6 +712,44 @@ def loads(
     return {measure: by(measure) for measure in Measure}
 
 
+def track(x: Load) -> Hashable:
+    """What a track has one load of: each way on it."""
+    return x.of, isinstance(x.at, Segment) and x.at.forward
+
+
+def place(x: Load) -> Hashable:
+    """What a route or an interstation has one load of: each way."""
+    return x.of, x.at
+
+
+def with_few(share: PeakLoads, few: PeakLoads) -> PeakLoads:
+    """`Measure.SHARE`'s loads, and `Measure.FEW`'s that are fuller."""
+
+    def both(
+        main: Sequence[Load], extra: Sequence[Load], key: Callable[[Load], Hashable]
+    ) -> list[Load]:
+        fullest = {key(x): x.peak for x in main}
+
+        def fuller(x: Load) -> bool:
+            enough, most = Measure.SHARE(fullest[key(x)])
+            fewer, amount = Measure.FEW(x.peak)
+            # If the fullest has too few trains too, they're the same.
+            return enough == 2 and fewer == 1 and amount > most
+
+        return [*main, *(x for x in extra if fuller(x))]
+
+    return replace(
+        share,
+        routes=both(share.routes, few.routes, place),
+        tracks=both(share.tracks, few.tracks, track),
+        interstations=both(share.interstations, few.interstations, place),
+        areas=[
+            replace(a, tracks=both(a.tracks, b.tracks, place))
+            for a, b in zip(share.areas, few.areas, strict=True)
+        ],
+    )
+
+
 def highest_loads(by_day: Mapping[DayType, PeakLoads], measure: Measure) -> PeakLoads:
     """Each load of `by_day`'s on the kind of day it's the highest on by `measure`."""
 
@@ -715,12 +766,6 @@ def highest_loads(by_day: Mapping[DayType, PeakLoads], measure: Measure) -> Peak
                 if k not in most or measure(x.peak) > measure(most[k].peak):
                     most[k] = replace(x, peak=on(x.peak, day))
         return list(most.values())
-
-    def track(x: Load) -> Hashable:
-        return x.of, isinstance(x.at, Segment) and x.at.forward
-
-    def place(x: Load) -> Hashable:
-        return x.of, x.at
 
     areas: defaultdict[tuple[str, bool], dict[DayType, AreaLoads]] = defaultdict(dict)
     for day, got in by_day.items():
