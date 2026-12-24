@@ -698,8 +698,9 @@ def line_rows(riders: PathRiders) -> list[tuple[Any, ...]]:
 def platform_routes() -> list[tuple[Any, ...]]:
     """Each platform's stop, direction, and routes (from `trip_stops`):
     those with a tenth of their trains at the station by day, from 6 AM to 9 PM,
-    there, or all its routes if none are there by day:
-    `(platform, stop, dir, routes)` rows."""
+    there, or all its routes if none are there by day,
+    and each one's share of the platform's trains by day:
+    `(platform, stop, dir, routes, shares)` rows."""
     return (
         connection()
         .execute(
@@ -725,12 +726,18 @@ def platform_routes() -> list[tuple[Any, ...]]:
                 SELECT *,
                     by_day > 0
                     AND by_day >= 0.1 * sum(by_day) OVER (PARTITION BY stop, route)
-                        AS kept
+                        AS kept,
+                    coalesce(
+                        by_day / nullif(sum(by_day) OVER (PARTITION BY platform), 0),
+                        0
+                    )::DOUBLE AS share
                 FROM s
             )
             SELECT platform, stop, dir,
                 if(bool_or(kept), list(route ORDER BY route) FILTER (kept),
-                    list(route ORDER BY route))
+                    list(route ORDER BY route)),
+                if(bool_or(kept), list(share ORDER BY route) FILTER (kept),
+                    list(share ORDER BY route))
             FROM r
             WHERE platform != ''
             GROUP BY ALL

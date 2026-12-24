@@ -710,6 +710,8 @@ class Names:
     direction: dict[tuple[str, str], str] = field(default_factory=dict)
     # Each station's name alone, without its routes.
     stop: dict[str, str] = field(default_factory=dict)
+    # Its daytime routes, as the MTA lists them: every shuttle is `S`.
+    routes: dict[str, frozenset[str]] = field(default_factory=dict)
     # Each complex's virtual complexes it's also part of, and their names.
     combined_of: dict[str, list[str]] = field(default_factory=dict)
 
@@ -770,6 +772,9 @@ def load_names(stations: Path, complexes: Path) -> Names:
         },
         complex_of={r["gtfs_stop_id"]: r["complex_id"] for r in rows},
         stop={r["gtfs_stop_id"]: abbreviate_name(r["stop_name"]) for r in rows},
+        routes={
+            r["gtfs_stop_id"]: frozenset(r["daytime_routes"].split()) for r in rows
+        },
         complex=complex_names,
         combined_of=dict(combined_of),
         direction={

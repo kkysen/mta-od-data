@@ -24,8 +24,8 @@ all with fare evaders unless `--no-fare-evasion`.
   as `raptor` paths list every stop a ride stops at.
 """
 
-from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from csv import DictReader
 from pathlib import Path
 from typing import Annotated, Any
@@ -143,90 +143,85 @@ COMPASS = {
 }
 
 
+# A route the MTA doesn't list at a station by day, but with this share
+# of a platform's trains, is still one of the platform's:
+# like the M at 53 St, listed there only until December 2025.
+# Strays, and trains local only early and late, are at most 10%,
+# and real service is at least 21%.
+UNLISTED = 0.15
+SHUTTLES = frozenset({"GS", "FS", "H"})
+
+
 def platform_labels(names: Names, rows: list[tuple[Any, ...]]) -> dict[str, str]:
     """Each platform's station, from `platform_routes`' `rows`,
-    and only as much more as tells it from the station's other platforms:
-    the directions it serves,
-    e.g. `96 St (1,2,3), Uptown`, or its routes, e.g. `Jamaica Center (E,J,Z), E`,
-    then its routes each way, e.g. `Uptown 2,3`,
-    then their express variants, e.g. `Uptown 7X`."""
+    then the platform's own routes, not the station's:
+    `1 Av (L)` if it's the station's only one,
+    or else with the directions they go,
+    e.g. `34 St-Penn Station, Uptown & Downtown [A]`,
+    or `Queensboro Plaza, Outbound [7] & Astoria N,W`.
+    Only a route's own bracketed, for it to be a bullet,
+    and with its express variant, e.g. `7X`, if that's what tells platforms apart."""
     overrides = json5.loads(DIRECTION_LABELS.read_text(), allow_duplicate_keys=False)
 
     station: dict[str, str] = {}
     # Each way a platform serves, by its label: its routes that way.
-    ways: defaultdict[str, defaultdict[str, list[str]]] = defaultdict(
-        lambda: defaultdict(list)
+    ways: defaultdict[str, defaultdict[str, set[str]]] = defaultdict(
+        lambda: defaultdict(set)
     )
-    # Each station's own labels, which a route's own label is shown without.
-    own_labels: defaultdict[str, set[str]] = defaultdict(set)
-    for platform, stop, d, rs in rows:
-        station.setdefault(platform, names.station.get(stop, stop))
+    for platform, stop, d, routes, shares in rows:
+        station.setdefault(platform, stop)
         override = overrides.get(stop, {})
         where = override.get(d, names.direction.get((stop, d), d))
-        own_labels[platform].add(where)
-        for r in rs:
-            ways[platform][override[r][d] if r in override else where].append(r)
-    # Each direction a platform serves: its label, its routes that way,
-    # and whether the label is the routes' own, not the station's.
-    served = {
-        p: [
-            (COMPASS.get(where, where), sorted(set(rs)), where not in own_labels[p])
-            for where, rs in w.items()
+        listed = names.routes.get(stop, frozenset())
+        # A few rerouted trains' aren't what a platform is for.
+        usual = [
+            r
+            for r, share in zip(routes, shares, strict=True)
+            if share >= UNLISTED
+            or base_route(r) in listed
+            or (r in SHUTTLES and "S" in listed)
         ]
-        for p, w in ways.items()
-    }
+        for r in usual or routes:
+            ways[platform][override[r][d] if r in override else where].add(r)
 
-    def way(where: str, routes: Iterable[str]) -> str:
-        return f"{where} {','.join(routes)}"
+    def listing(routes: Iterable[str]) -> str:
+        found = sorted(set(routes))
+        return f"[{found[0]}]" if len(found) == 1 else ",".join(found)
 
-    def with_directions(p: str) -> str:
+    def alone(p: str, of: Callable[[str], str]) -> str:
+        routes = sorted({of(r) for rs in ways[p].values() for r in rs})
+        return f"{names.stop.get(station[p], station[p])} ({','.join(routes)})"
+
+    def with_ways(p: str, of: Callable[[str], str]) -> str:
+        # The directions of the same routes together.
+        wheres: defaultdict[str, list[str]] = defaultdict(list)
         # A train's last stop doesn't tell its platform: it's where it's going.
-        wheres = dict.fromkeys(
-            way(where, rs) if ours else where
-            for where, rs, ours in served[p]
-            if where != "Last Stop"
-        )
-        return f"{station[p]}, {' & '.join(wheres)}" if wheres else station[p]
+        going = {w: rs for w, rs in ways[p].items() if w != "Last Stop"}
+        if not going:
+            return alone(p, of)
+        for where, rs in going.items():
+            wheres[listing(map(of, rs))].append(COMPASS.get(where, where))
+        each = (f"{' & '.join(ws)} {rs}" for rs, ws in wheres.items())
+        return f"{names.stop.get(station[p], station[p])}, {' & '.join(each)}"
 
-    def routes_alone(p: str) -> str:
-        routes = sorted({base_route(r) for _, rs, _ in served[p] for r in rs})
-        return f"{station[p]}, {','.join(routes)}"
-
-    def variants_alone(p: str) -> str:
-        routes = sorted({r for _, rs, _ in served[p] for r in rs})
-        return f"{station[p]}, {','.join(routes)}"
-
-    def with_routes(p: str) -> str:
-        ways = (
-            way(where, sorted({base_route(r) for r in rs}))
-            for where, rs, _ in served[p]
-        )
-        return f"{station[p]}, {' & '.join(ways)}"
-
-    def with_variants(p: str) -> str:
-        ways = (way(where, rs) for where, rs, _ in served[p])
-        return f"{station[p]}, {' & '.join(ways)}"
-
-    # Each station's platforms by the first of these that tells them all apart.
     platforms: defaultdict[str, list[str]] = defaultdict(list)
-    for p, name in station.items():
-        platforms[name].append(p)
+    for p, stop in station.items():
+        platforms[names.station.get(stop, stop)].append(p)
     labels: dict[str, str] = {}
     for ps in platforms.values():
-        for more in [
-            station.__getitem__,
-            with_directions,
-            routes_alone,
-            variants_alone,
-            with_routes,
-        ]:
-            tried = {p: more(p) for p in ps}
-            if len(set(tried.values())) == len(ps):
-                break
-        else:
-            tried = {p: with_variants(p) for p in ps}
+        label = alone if len(ps) == 1 else with_ways
+        tried = {p: label(p, base_route) for p in ps}
+        if len(set(tried.values())) < len(ps):
+            tried = {p: label(p, str) for p in ps}
         labels |= tried
-    return labels
+    # Still the same as another's, so with its station's routes too.
+    count = Counter(labels.values())
+    return {
+        p: f"{label}, of {names.station.get(station[p], station[p])}"
+        if count[label] > 1
+        else label
+        for p, label in labels.items()
+    }
 
 
 def place_table(
@@ -442,7 +437,7 @@ def fix_platform_areas(
     """Gives each platform of `areas` under `PART_MAPPED` of its stop's biggest
     the biggest's area, as its OpenStreetMap outline is likely only part of it,
     like Newkirk Plaza's southbound, 20 m of a 150 m platform.
-    `platforms` are `platform_routes`' `(platform, stop, dir, routes)` rows.
+    `platforms` are `platform_routes`' `(platform, stop, dir, routes, shares)` rows.
     Each fixed platform's own area and the platform it now has the area of."""
     at: defaultdict[str, set[str]] = defaultdict(set)
     for platform, stop, *_ in platforms:

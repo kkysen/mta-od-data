@@ -144,13 +144,14 @@ From the whole complex (Times Sq-42 St/PABT) down to one platform.
   These are GTFS's `N` and `S`, with MTA's own label for each.
 - A **platform** is a physical platform, from OpenStreetMap,
   so an island counts both of its directions together.
-  A platform is named by its station,
-  plus only as much as it takes to tell it from the station's other platforms:
-  its directions (`Grand Central-42 St (4,5,6), Uptown`),
-  its routes (`Jamaica Center-Parsons/Archer (E,J,Z), E`),
-  or its routes each way (`59 St (4,5,6), Downtown 4,5`).
+  A platform is named by its station and its own routes, not all of the station's,
+  and, if the station has several, the directions its trains go:
+  the center one at 34 St-Penn Station is `Uptown & Downtown` ![A](/src/mta_od_data/bullets/A.svg),
+  and one at Queensboro Plaza is `Outbound` ![7](/src/mta_od_data/bullets/7.svg) `& Astoria` ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg).
   A route counts at a platform only if a tenth of its daytime trains there stop at it,
-  so a route that's local only overnight isn't listed.
+  so a route that's local only overnight isn't listed,
+  nor is one the MTA doesn't list at the station by day,
+  unless it's at least 15% of the platform's trains.
   [`direction_labels.json5`](../src/mta_od_data/ridership/direction_labels.json5) fixes MTA's labels
   where they don't fit a route, like the ![G](/src/mta_od_data/bullets/G.svg) at Hoyt-Schermerhorn Sts.
 

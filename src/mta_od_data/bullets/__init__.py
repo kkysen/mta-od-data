@@ -111,8 +111,6 @@ ROUTES = re.compile(
             rf"(?<![\w.:-]){SEVERAL}(?![\w%-]|[.:]\d)",
             # `(L)`, or a change, `(Q→B,D)`,
             rf"(?<=\(){ROUTE}(?=\)|→)|(?<=→){ROUTE}(?=\))",
-            # a platform's own, `14 St (E,J,Z), E` or `36 St (N,R), Uptown R`,
-            rf"(?<=\), ){ROUTE}(?= \||$)|(?<=town ){ROUTE}(?= \||$)",
             # a line's, `4 Av: R`, in a chart,
             rf"(?<=: ){ROUTE}$",
             # the scenario, as no station is on an `F 63 St`,
