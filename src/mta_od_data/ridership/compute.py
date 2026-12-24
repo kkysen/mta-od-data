@@ -43,11 +43,11 @@ from mta_od_data.ridership.trips import (
     Train,
     crowded_trains,
     hop_on,
-    line_hours,
+    line_minutes,
     load_trip_stops,
-    place_hours,
+    place_minutes,
     platform_loads,
-    route_hours,
+    route_minutes,
 )
 
 HERE = Path(__file__).parent
@@ -794,8 +794,9 @@ class Computed:
     # Riders by place, route, or line,
     # as `place_rows`, `route_rows`, or `line_rows` total them.
     rows: list[tuple[Any, ...]] = field(default_factory=list)
-    # The same riders by hour, from `place_hours`, `route_hours`, or `line_hours`.
-    hours: list[tuple[Any, ...]] = field(default_factory=list)
+    # The same riders by minute,
+    # from `place_minutes`, `route_minutes`, or `line_minutes`.
+    minutes: list[tuple[Any, ...]] = field(default_factory=list)
     # `--by platform`: `platform_routes`, and `platform_loads`.
     platforms: list[tuple[Any, ...]] = field(default_factory=list)
     loads: list[tuple[Any, ...]] = field(default_factory=list)
@@ -862,7 +863,7 @@ def compute(
             days,
             cols,
             place_rows(with_route, names),
-            place_hours(with_route, days),
+            place_minutes(with_route, days),
             platform_routes() if place is By.PLATFORM else [],
             loads=platform_loads(manifest, evasion, days)
             if place is By.PLATFORM and not with_route
@@ -876,13 +877,13 @@ def compute(
                 days,
                 cols,
                 route_rows(riders, with_line=True),
-                line_hours(True, days),
+                line_minutes(True, days),
             )
-        return Computed(days, cols, line_rows(riders), line_hours(False, days))
+        return Computed(days, cols, line_rows(riders), line_minutes(False, days))
     return Computed(
         days,
         cols,
         route_rows(riders, with_line=False),
-        route_hours(days),
+        route_minutes(days),
         service=route_service(manifest, groups),
     )

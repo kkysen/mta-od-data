@@ -3,8 +3,8 @@ and the loads into and out of areas,
 compared with the trains' capacity there (`peak_loads.json5`).
 
 A load is every rider on every train leaving one stop for the next,
-in one direction, over the 60 minutes with the most riders,
-starting on any quarter hour, so it's in riders per hour in one direction.
+in one direction, over the 60 minutes with the most riders, so it's in riders per hour.
+The 60 minutes can start at any minute (`peak_hours.py`).
 Its capacity is the capacity of those same trains, which depends on each route's cars,
 and for the guideline, also on how often the trains run there.
 
@@ -26,20 +26,24 @@ from pathlib import Path
 from typing import Any, TypedDict
 
 import json5
+import numpy as np
+from numpy.typing import NDArray
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.ridership.compute import base_route, pairs, track_hops
 from mta_od_data.ridership.day_types import Dates, DayType
+from mta_od_data.ridership.peak_hours import (
+    HOUR,
+    SERVICE_DAY,
+    Minutes,
+    by_hour,
+    last_highest,
+    no_minutes,
+)
 
 HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
 
-# The quarter hours that start in a service day, 4 AM to 4 AM.
-# Routing a date continues past the end of its service day
-# so its last riders can arrive, on trains that belong to the next date.
-SERVICE_DAY = range(4 * 4, 28 * 4)
-# The number of quarter hours in the hour that loads are counted over.
-QUARTERS = 4
 # The fewest trains, on average, for an hour to count as a place's fullest.
 ENOUGH = 3
 # An hour with fewer, such as the one with the first express of the morning,
@@ -162,10 +166,10 @@ class Config:
     # The AW2 capacity of one train of each route.
     aw2: dict[str, float]
 
-    def capacity(self, trains: Mapping[str, float], quarter: int) -> Capacity:
+    def capacity(self, trains: Mapping[str, float], start: int) -> Capacity:
         """The total capacity of `trains`,
-        each route's number of trains in the hour starting at `quarter`."""
-        at_peak = self.at_peak(quarter)
+        each route's number of trains in the hour from minute `start`."""
+        at_peak = self.at_peak(start)
         by_schedule: defaultdict[str, float] = defaultdict(float)
         for route, n in trains.items():
             by_schedule[self.schedule(route)] += n
@@ -175,10 +179,10 @@ class Config:
             out += self.train(route, headway) * n
         return out
 
-    def at_peak(self, quarter: int) -> bool:
-        """Whether the hour starting at `quarter` is mostly in a peak period."""
-        middle = quarter / QUARTERS + 0.5
-        return any(start <= middle <= end for start, end in self.peak_periods)
+    def at_peak(self, start: int) -> bool:
+        """Whether the hour from minute `start` is mostly in a peak period."""
+        middle = (start + HOUR / 2) / 60
+        return any(a <= middle <= b for a, b in self.peak_periods)
 
     def train(self, route: str, headway: float | None) -> Capacity:
         """The average capacity of one of `route`'s trains,
@@ -387,24 +391,26 @@ class Tracks:
 
 @dataclass(slots=True)
 class Flow:
-    """Riders and trains passing one place in one direction, by quarter hour."""
+    """Riders and trains passing one place in one direction,
+    in each minute since midnight."""
 
-    riders: defaultdict[int, float] = field(default_factory=lambda: defaultdict(float))
-    # By quarter hour, then route.
-    trains: defaultdict[int, defaultdict[str, float]] = field(
-        default_factory=lambda: defaultdict(lambda: defaultdict(float))
+    riders: Minutes = field(default_factory=no_minutes)
+    # Each route's trains.
+    trains: defaultdict[str, Minutes] = field(
+        default_factory=lambda: defaultdict(no_minutes)
     )
 
-    def add(self, quarter: int, route: str, riders: float, trains: float) -> None:
-        self.riders[quarter] += riders
-        self.trains[quarter][route] += trains
+    def add(
+        self, minutes: Sequence[int], route: str, riders: Minutes, trains: Minutes
+    ) -> None:
+        """Adds a route's riders and trains in each of `minutes`, which are distinct."""
+        self.riders[minutes] += riders
+        self.trains[route][minutes] += trains
 
     def update(self, other: Flow) -> None:
-        for q, riders in other.riders.items():
-            self.riders[q] += riders
-        for q, trains in other.trains.items():
-            for route, n in trains.items():
-                self.trains[q][route] += n
+        self.riders += other.riders
+        for route, trains in other.trains.items():
+            self.trains[route] += trains
 
 
 @dataclass(frozen=True, slots=True)
@@ -412,8 +418,8 @@ class Peak:
     """The hour with the most riders passing one place in one direction,
     or with the fullest trains, depending on the `Measure`."""
 
-    # The quarter hour it starts in, counted from midnight.
-    quarter: int
+    # The minute it starts, counted from midnight.
+    start: int
     riders: float
     trains: float
     capacity: Capacity
@@ -437,19 +443,27 @@ class Measure(Enum):
     # The same, but only in hours with too few trains for `SHARE`.
     FEW = auto()
 
-    def of(self, riders: float, trains: float, aw2: float) -> tuple[int, float]:
-        """A sort key to compare an hour with other hours at the same place."""
+    def of(
+        self, riders: Minutes, trains: Minutes, aw2: Minutes
+    ) -> tuple[NDArray[np.int64], Minutes]:
+        """Two sort keys, a tier and then an amount,
+        to compare each hour with other hours at the same place."""
         if self is Measure.RIDERS:
-            return 0, riders
-        trains = round(trains, 1)
-        share = riders / aw2 if aw2 else 0.0
+            return np.zeros(len(riders), np.int64), riders
+        trains = np.round(trains, 1)
+        share = np.divide(riders, aw2, out=np.zeros(len(riders)), where=trains > 0)
         if self is Measure.FEW:
-            return int(FEWEST <= trains < ENOUGH), share
+            few = (trains >= FEWEST) & (trains < ENOUGH)
+            return few.astype(np.int64), share
         # An hour with fewer trains is only the fullest if no hour has enough.
-        return (trains >= FEWEST) + (trains >= ENOUGH), share
+        return np.add(trains >= FEWEST, trains >= ENOUGH, dtype=np.int64), share
 
     def __call__(self, p: Peak) -> tuple[int, float]:
-        return self.of(p.riders, p.trains, p.capacity.aw2)
+        """A sort key to compare a place's peak with its others."""
+        (tier,), (amount,) = self.of(
+            *(np.array([x]) for x in (p.riders, p.trains, p.capacity.aw2))
+        )
+        return int(tier), float(amount)
 
     def rank(self, p: Peak) -> tuple[bool, float]:
         """A sort key to compare peaks of different places.
@@ -459,36 +473,21 @@ class Measure(Enum):
 
 
 def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
-    first, last = min(flow.riders) - QUARTERS + 1, max(flow.riders)
-    quarters = range(first, last + QUARTERS)
-
-    def by_hour(by_quarter: Sequence[float]) -> list[float]:
-        return [
-            sum(by_quarter[i : i + QUARTERS])
-            for i in range(len(by_quarter) - QUARTERS + 1)
-        ]
-
-    riders = by_hour([flow.riders.get(q, 0.0) for q in quarters])
-    trains = aw2 = riders
-    # Only compute what the measure needs, since there are thousands of places.
-    if measure is not Measure.RIDERS:
-        by_route: list[Mapping[str, float]]
-        by_route = [flow.trains.get(q, {}) for q in quarters]
-        trains = by_hour([sum(x.values()) for x in by_route])
-        aw2 = by_hour([sum(n * config.aw2[r] for r, n in x.items()) for x in by_route])
-    start = first + max(
-        range(len(riders)), key=lambda i: measure.of(riders[i], trains[i], aw2[i])
+    trains = by_hour(sum(flow.trains.values(), no_minutes()))
+    aw2 = by_hour(
+        sum((n * config.aw2[r] for r, n in flow.trains.items()), no_minutes())
     )
-    hour = range(start, start + QUARTERS)
-    on: defaultdict[str, float] = defaultdict(float)
-    for q in hour:
-        if q not in flow.trains:
-            continue
-        for route, n in flow.trains[q].items():
-            on[route] += n
+    tiers, amounts = measure.of(by_hour(flow.riders), trains, aw2)
+    # Only hours with trains count, even if no hour has riders.
+    # Rounded because sums of no trains can be slightly off from 0.
+    running = np.round(trains, 6) > 0
+    best = running & (tiers == tiers[running].max())
+    start = last_highest(np.where(best, amounts, -np.inf))
+    hour = slice(start, start + HOUR)
+    on = {route: float(n[hour].sum()) for route, n in flow.trains.items()}
     return Peak(
         start,
-        sum(flow.riders.get(q, 0.0) for q in hour),
+        float(flow.riders[hour].sum()),
         sum(on.values()),
         config.capacity(on, start),
         tuple(
@@ -538,12 +537,12 @@ class PeakLoads:
 
 
 type TrainRow = tuple[str, str, str, str, int, float, float]
-"""A route, direction, stop, next stop, quarter hour, riders, and trains."""
+"""A route, direction, stop, next stop, minute, riders, and trains."""
 
 
 def load_hops() -> None:
     """Makes a temp table `hops` from `trip_stops`: for each date `d`,
-    the trains between each two consecutive stops, by the quarter hour they leave in,
+    the trains between each two consecutive stops, by the minute they leave in,
     with their riders, minutes, and so on, summed over the date's `days`.
     It's made once for all of a run's dates, so any of them can be averaged from it."""
     connection().execute(
@@ -559,7 +558,7 @@ def load_hops() -> None:
             FROM trip_stops
             WHERE route_id != 'SI'
         )
-        SELECT d, route, dir, a, b, departure // 900 AS quarter,
+        SELECT d, route, dir, a, b, departure // 60 AS minute,
             sum(riders)::DOUBLE AS riders,
             sum(days)::DOUBLE AS trains,
             sum(days * minutes)::DOUBLE AS minutes,
@@ -568,7 +567,7 @@ def load_hops() -> None:
             sum(minutes * riders * riders / days)::DOUBLE AS squares
         FROM each
         -- Exclude the next date's trains, which can be another kind of day.
-        WHERE b IS NOT NULL AND quarter < {SERVICE_DAY.stop}
+        WHERE b IS NOT NULL AND minute < {SERVICE_DAY.stop}
         GROUP BY ALL
         """
     )
@@ -576,13 +575,13 @@ def load_hops() -> None:
 
 def hop_sums(columns: Sequence[str], over: Dates) -> list[tuple[Any, ...]]:
     """The `columns` of `hops` for an average day of `over`,
-    by route, direction, stop, next stop, and quarter hour."""
+    by route, direction, stop, next stop, and minute."""
     sums = ", ".join(f"sum({c}) / {over.days}" for c in columns)
     return (
         connection()
         .execute(
             f"""
-            SELECT route, dir, a, b, quarter, {sums}
+            SELECT route, dir, a, b, minute, {sums}
             FROM hops
             WHERE list_contains(?, d)
             GROUP BY ALL
@@ -636,9 +635,9 @@ def loads(
     route_ends: defaultdict[tuple[Segment, str], defaultdict[Hop, float]]
     route_ends = defaultdict(lambda: defaultdict(float))
     off = trips = 0.0
-    # Rows are sorted by route, direction, and stops, then quarter hour,
-    # so each hop's flows are found once for all of its quarter hours.
-    for (route, direction, a, b), quarters in groupby(rows, key=lambda r: r[:4]):
+    # Rows are sorted by route, direction, and stops, then minute,
+    # so each hop's flows are found once for all of its minutes.
+    for (route, direction, a, b), by_minute in groupby(rows, key=lambda r: r[:4]):
         over = tracks.segments(route, (a, b))
         flows = [routes[base_route(route), direction][a, b]]
         flows += [segments[s] for s in over]
@@ -646,16 +645,19 @@ def loads(
             for entering in (True, False):
                 if s := crossing(over, (a, b), stops, entering):
                     flows.append(across[name, entering][s])
-        for *_, quarter, riders, trains in quarters:
-            in_day = trains if quarter in SERVICE_DAY else 0.0
-            trips += in_day
-            if not over:
-                off += in_day
-            for flow in flows:
-                flow.add(quarter, route, riders, trains)
-            if len(over) == 1:
-                ends[over[0]][a, b] += trains
-                route_ends[over[0], route][a, b] += trains
+        found = [(minute, riders, trains) for *_, minute, riders, trains in by_minute]
+        minutes = [minute for minute, _, _ in found]
+        riders = np.array([riders for _, riders, _ in found])
+        trains = np.array([trains for _, _, trains in found])
+        in_day = sum(n for minute, _, n in found if minute in SERVICE_DAY)
+        trips += in_day
+        if not over:
+            off += in_day
+        for flow in flows:
+            flow.add(minutes, route, riders, trains)
+        if len(over) == 1:
+            ends[over[0]][a, b] += float(trains.sum())
+            route_ends[over[0], route][a, b] += float(trains.sum())
 
     def load(s: Segment, p: Peak) -> Load:
         # Stop pairs too rare to be more than reroutes aren't named.

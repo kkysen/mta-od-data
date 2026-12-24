@@ -76,6 +76,7 @@ from mta_od_data.ridership.day_types import (
     day_under,
     described,
 )
+from mta_od_data.ridership.peak_hours import busiest
 from mta_od_data.ridership.trips import Train, highest_trains
 
 app = Typer()
@@ -109,24 +110,6 @@ METHOD_LINK = (
 )
 
 
-def busiest(
-    rows: Iterable[tuple[Any, ...]],
-) -> dict[tuple[Any, ...], tuple[int, float]]:
-    """Each key's busiest hour and that hour's riders,
-    from `(*key, hour, riders)` rows.
-    If hours tie, the earliest one."""
-    by_key: defaultdict[tuple[Any, ...], dict[int, float]] = defaultdict(dict)
-    for *key, hour, riders in sorted(rows, key=as_text):
-        hours = by_key[tuple(key)]
-        hours[hour] = hours.get(hour, 0.0) + riders
-
-    def most(hour_riders: tuple[int, float]) -> tuple[int, int]:
-        hour, riders = hour_riders
-        return (round(riders), -hour)
-
-    return {k: max(hours.items(), key=most) for k, hours in by_key.items()}
-
-
 def peak_heads(cols: Sequence[Column]) -> list[str]:
     return ["Peak Hour", f"Riders in Peak Hour, {cols[0].label}"]
 
@@ -136,13 +119,8 @@ def peak_cells(
 ) -> list[str]:
     if key not in peaks:
         return ["", ""]
-    hour, riders = peaks[key]
-    return [clock(hour), fmt(riders)]
-
-
-def clock(hour: int) -> str:
-    """The clock time at which a service day's hour (4 to 27) starts."""
-    return clock_time(hour * 3600)
+    start, riders = peaks[key]
+    return [clock_time(start * 60), fmt(riders)]
 
 
 def as_text(row: tuple[Any, ...]) -> tuple[str, ...]:
@@ -260,7 +238,7 @@ def place_table(
     by: By,
     with_route: bool,
     rows: list[tuple[Any, ...]],
-    hours: list[tuple[Any, ...]],
+    minutes: list[tuple[Any, ...]],
     platforms: list[tuple[Any, ...]],
     loads: list[tuple[Any, ...]],
     changes: list[tuple[Any, ...]],
@@ -268,8 +246,8 @@ def place_table(
     names_: Names,
 ) -> list[str]:
     """`place_rows`' rows as a table.
-    Each place's busiest hour comes from `hours`,
-    `(stop, dir, platform, [route,] hour, riders on + off)` rows,
+    Each place's peak hour comes from `minutes`,
+    `(stop, dir, platform, [route,] riders on + off by minute)` rows,
     and its riders changing trains from `change_rows`' `changes`.
     A platform also gets its area, its riders on and off per m²,
     and the most riders on it at once,
@@ -357,7 +335,9 @@ def place_table(
         for key in touched.values():
             merged[key][changing] += riders
     peaks = busiest(
-        (*name, *rest) for stop, d, p, *rest in hours for name, _ in places(stop, d, p)
+        (*name, *rest)
+        for stop, d, p, *rest in minutes
+        for name, _ in places(stop, d, p)
     )
     most = {label(stop, d, p): (m, r) for stop, d, p, m, r in loads}
     head = [
@@ -416,8 +396,8 @@ def place_table(
         return (-round(vs[0]), key)
 
     for key, vs in sorted(merged.items(), key=by_riders_shown):
-        hour, riders = peaks.get(key, (None, 0.0))
-        peak = (clock(hour), fmt(riders)) if hour is not None else ("", "")
+        _, riders = peaks.get(key, (0, 0.0))
+        peak = peak_cells(peaks, key)
         crowding: list[str] = []
         if areas:
             area = areas.get(named[key][0])
@@ -645,7 +625,7 @@ def ridership(
             place,
             with_route,
             got.rows,
-            got.hours,
+            got.minutes,
             got.platforms,
             got.loads,
             got.changes,
@@ -703,7 +683,7 @@ def ridership(
             ]
     elif By.LINE in dims:
         if with_route:
-            peaks = busiest(got.hours)
+            peaks = busiest(got.minutes)
             table = [
                 table_row("Line", "Route", *(c.label for c in cols), *peak_heads(cols)),
                 table_rule("ll" + "r" * len(cols) + "lr"),
@@ -721,7 +701,7 @@ def ridership(
             keys = 2
             specs = [riders_chart("Riders by Line and Route", cols)]
         else:
-            peaks = busiest(got.hours)
+            peaks = busiest(got.minutes)
             table = [
                 table_row("Line", *(c.label for c in cols), *peak_heads(cols)),
                 table_rule("l" + "r" * len(cols) + "lr"),
@@ -736,7 +716,7 @@ def ridership(
         riders = {grp: vs for grp, *vs in got.rows}
         if route:
             riders = {g: vs for g, vs in riders.items() if g in route}
-        peaks = busiest(got.hours)
+        peaks = busiest(got.minutes)
         first = cols[0].label
         table = [
             table_row(
@@ -1126,10 +1106,10 @@ def counting_rules(dims: set[By]) -> list[str]:
 def column_notes(dims: set[By], first: str) -> list[str]:
     """What the columns that need explaining mean, as a Markdown list.
     `first` is the first riders column's label."""
-    peak = f"in the {first} figures, named by when it starts."
+    peak = f"in the {first} figures, shown by when it starts, which can be any minute."
     if By.LINE in dims:
         return [
-            f"- Peak Hour: the hour when the most riders join the line, {peak}",
+            f"- Peak Hour: the 60 minutes when the most riders join the line, {peak}",
             "- Riders in Peak Hour: the riders who join then, "
             "by getting on or by riding onto the line's track.",
         ]
@@ -1142,7 +1122,7 @@ def column_notes(dims: set[By], first: str) -> list[str]:
             "- Train-km: the distance all those trips cover, rare ones included.",
             f"- Per Route-km, Train-km, and Car\\*-km: {first} riders divided by each. "
             "Car-km is Train-km times the cars per train.",
-            f"- Peak Hour: the hour when the most riders get on, {peak}",
+            f"- Peak Hour: the 60 minutes when the most riders get on, {peak}",
             "- Riders in Peak Hour: the riders getting on then.",
         ]
     notes = [
@@ -1152,7 +1132,7 @@ def column_notes(dims: set[By], first: str) -> list[str]:
         "- Riders Transferring: each change of trains, counted once. "
         "If the rider walks between the two trains, it counts in both places.",
         "- Staying On: riders who stay on a train that stops there.",
-        f"- Peak Hour: the hour with the most On + Off {peak}",
+        f"- Peak Hour: the 60 minutes with the most On + Off {peak}",
     ]
     if By.PLATFORM in dims:
         notes += [
