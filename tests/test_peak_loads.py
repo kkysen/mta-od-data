@@ -4,6 +4,7 @@ from itertools import pairwise
 
 import pytest
 
+from mta_od_data.analyze.common import Names
 from mta_od_data.ridership import DEFAULT_LINES
 from mta_od_data.ridership.charts import (
     COLUMN_GAP,
@@ -24,7 +25,9 @@ from mta_od_data.ridership.day_types import (
     listed,
 )
 from mta_od_data.ridership.peak_loads import (
+    Layout,
     day_hour,
+    highlights,
     hourly,
     matched,
     short_hour,
@@ -414,3 +417,23 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
     # Shown: the H's hour, and the L's 5 AM and noon hours.
     for shown in (both.routes, both.tracks, both.interstations):
         assert sorted(round(x.peak.trains, 1) for x in shown) == [0.2, 1.0, 5.0]
+
+
+def test_the_highlights_are_the_busiest_and_fullest_tracks_and_the_core(
+    tracks: Tracks, config: Config
+) -> None:
+    # The L into Manhattan at 8 AM has more riders,
+    # and the 7 at noon has fewer but fuller trains.
+    rows: list[TrainRow] = [
+        ("L", "N", "L08", "L06", 32, 9000.0, 18.0),
+        ("7", "S", "701", "702", 48, 4000.0, 3.0),
+    ]
+    names = Names({}, {}, {}, stop={"L08": "Bedford Av", "L06": "1 Av"})
+    got = highlights(loads(rows, tracks, config, 1), Layout(names))
+    most, full, core = got
+    assert most.startswith("- **Most riders:** ")
+    assert "Bedford Av to 1 Av, 7:15 to 8:15 AM" in most
+    assert most.endswith("9,000 per hour.")
+    assert "701 to 702" in full
+    assert full.endswith("% of capacity (AW2), on 3.0 trains.")
+    assert "7:15 to 8:15 AM: 9,000 riders" in core
