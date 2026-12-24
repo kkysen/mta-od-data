@@ -341,8 +341,8 @@ so an express one passes the local stations between them,
 and each has a row in each direction, in its own busiest hour.
 By %% of capacity, each is instead where and when its trains are the fullest of AW2,
 which can be another hour, or day, with fewer riders on fewer trains.
-That's of the hours with at least 3 trains, if it has any,
-so not one of the first or last few trains of the day.
+That can be only one train, as the first express of the morning,
+but not one that only runs on some of the days, unless there are no others.
 A track's trains are every route's that go over it.
 Each of its routes has how many of its trains there are in that hour beside it,
 an average over the days, so not always whole.

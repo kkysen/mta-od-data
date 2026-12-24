@@ -261,7 +261,7 @@ all from one run (`--each-day`).
 On a weekend, every hour is against the off-peak guideline.
 
 Each section has two tables: **by Ridership**, of the hour with the most riders,
-and **by % of Capacity**, of the hour with the fullest trains of AW2, of those with at least 3.
+and **by % of Capacity**, of the hour with the fullest trains of AW2, even if there's only one.
 They can be different hours, or days: the ![F](/src/mta_od_data/bullets/F.svg) has the most riders on a weekday,
 but in October 2026 is fullest on a Saturday, with a third of the trains.
 

@@ -271,15 +271,15 @@ text {
 <text x="16.0" y="916.0" class="label" text-anchor="start">express</text>
 <text x="218.2" y="908.0" class="label" text-anchor="end">Tremont Av</text>
 <circle cx="257.8" cy="904.0" r="7.5" fill="#eb6800"/><text x="257.8" y="907.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="245.8" y="908.0" class="label" text-anchor="end">7</text>
+<text x="245.8" y="908.0" class="label" text-anchor="end">1</text>
 <text x="277.8" y="908.0" class="label" text-anchor="start">145 St</text>
-<text x="490.8" y="908.0" class="label" text-anchor="end">7:15 to 8:15 AM</text>
-<path class="s2" d="M508.8,884.0h102.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.7z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of AW2: 38%</title></path>
+<text x="490.8" y="908.0" class="label" text-anchor="end">5:30 to 6:30 AM</text>
+<path class="s2" d="M508.8,884.0h102.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.7z"><title>Concourse express Tremont Av 1 [D] 145 St 5:30 to 6:30 AM, % of AW2: 38%</title></path>
 <text x="619.5" y="894.0">38%</text>
-<path class="s1" d="M508.8,898.0h125.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.2z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of guideline: 46%</title></path>
-<text x="642.0" y="908.0">46%</text>
-<path class="s3" d="M508.8,912.0h77.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.4z"><title>Concourse express Tremont Av 7 [D] 145 St 7:15 to 8:15 AM, % of AW3 (crush load): 29%</title></path>
-<text x="594.2" y="922.0">29%</text>
+<path class="s1" d="M508.8,898.0h203.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-203.8z"><title>Concourse express Tremont Av 1 [D] 145 St 5:30 to 6:30 AM, % of guideline: 74%</title></path>
+<text x="720.6" y="908.0">74%</text>
+<path class="s3" d="M508.8,912.0h80.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.2z"><title>Concourse express Tremont Av 1 [D] 145 St 5:30 to 6:30 AM, % of AW3 (crush load): 30%</title></path>
+<text x="597.0" y="922.0">30%</text>
 <text x="16.0" y="956.0" class="label" text-anchor="start">Lexington Av</text>
 <text x="218.2" y="956.0" class="label" text-anchor="end">Borough Hall</text>
 <circle cx="257.8" cy="944.0" r="7.5" fill="#009952"/><text x="257.8" y="947.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>

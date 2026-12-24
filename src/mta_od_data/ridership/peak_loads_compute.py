@@ -38,9 +38,9 @@ CONFIG = HERE / "peak_loads.json5"
 SERVICE_DAY = range(4 * 4, 28 * 4)
 # The quarter hours in the hour loads are counted over.
 QUARTERS = 4
-# The fewest trains in an hour for it to be a place's fullest, a train every 20 minutes,
-# as all night: with fewer, it's the first or last few of the day, or a reroute's.
-ENOUGH = 3
+# The fewest trains in an hour for it to be a place's fullest, on average:
+# one can be, as the first express of the morning is, but not one only on some days.
+ENOUGH = 1
 
 # Standing room a rider, in square feet: as the guideline for frequent trains has,
 # "roughly the same" as a seated rider takes, and in NYCT's cars' specifications,
@@ -423,7 +423,7 @@ class Measure(Enum):
         """An hour's, to compare with another's."""
         if self is Measure.RIDERS:
             return True, riders
-        # One with few trains is only the fullest if none have more.
+        # One with fewer trains is only the fullest if none have as many.
         return round(trains, 1) >= ENOUGH, riders / aw2 if aw2 else 0.0
 
     def __call__(self, p: Peak) -> tuple[bool, float]:

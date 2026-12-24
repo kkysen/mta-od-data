@@ -382,10 +382,10 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
         # 8 AM has the most riders, noon fuller trains,
         ("L", "N", "L08", "L06", 32, 9 * l_train, 18.0),
         ("L", "N", "L08", "L06", 48, 4 * l_train, 5.0),
-        # and midnight one still fuller, but with only one, it doesn't count.
-        ("L", "N", "L08", "L06", 96, 1.0 * l_train, 1.0),
+        # and midnight one still fuller, but only on some days, so it doesn't count.
+        ("L", "N", "L08", "L06", 96, 0.2 * l_train, 0.2),
         # Not unless there's nothing else.
-        ("H", "S", "H04", "H12", 40, 100.0, 1.0),
+        ("H", "S", "H04", "H12", 40, 20.0, 0.2),
     ]
     got = loads(rows, tracks, config, 1)
     quarters = {
