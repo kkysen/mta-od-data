@@ -14,15 +14,23 @@ Two cuts of the same classification. Neither is the whole answer: the first says
 
 The 837,408 riders whose origin *and* destination are served by B,D,N,Q,R: the trips these routes could carry end to end, including the many that keep a one-seat ride whatever the scenario. Every table below is scoped to these.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 837,408 | 612,795 (73.2%) | | 86,527 (10.3%) | | 699,321 (83.5%) | |
 | B/D 4 Av Express | 837,408 | 590,180 (70.5%) | -22,615 (-2.7%) | 95,655 (11.4%) | +9,129 (+1.1%) | 685,835 (81.9%) | -13,486 (-1.6%) |
 | N/Q 4 Av Express | 837,408 | 579,146 (69.2%) | -33,649 (-4.0%) | 96,421 (11.5%) | +9,895 (+1.2%) | 675,567 (80.7%) | -23,754 (-2.8%) |
 
+</details>
+
 ### Through DeKalb Av
 
 The 203,925 riders of those above with one end at DeKalb Av or beyond it in Brooklyn and the other not, whose trips go through the junction. `Kept` is each scenario's effective one-seat riders over Current's: net, so riders gaining a one-seat ride make up for ones losing it.
+
+<details open>
+<summary>The table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ | Kept |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,17 +38,24 @@ The 203,925 riders of those above with one end at DeKalb Av or beyond it in Broo
 | B/D 4 Av Express | 203,925 | 127,427 (62.5%) | -22,615 (-11.1%) | 18,202 (8.9%) | +9,129 (+4.5%) | 145,629 (71.4%) | -13,486 (-6.6%) | 91.5% |
 | N/Q 4 Av Express | 203,925 | 116,393 (57.1%) | -33,649 (-16.5%) | 18,968 (9.3%) | +9,895 (+4.9%) | 135,361 (66.4%) | -23,754 (-11.6%) | 85.1% |
 
+</details>
+
 The OD data is of paid riders. Counting fare evaders too, at the 10.2% the MTA's rates average over these months, the effective one-seat changes are: B/D 4 Av Express, -15,018; N/Q 4 Av Express, -26,452.
 
 ### Either End on the Comparison's Routes
 
 The wider 2,332,194 riders with *either* end served by B,D,N,Q,R, the above among them. The difference is transfer trips with one end off these routes entirely, which no scenario here can change: they can only dilute the rate, which is why a junction's effect washes out against this total.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 2,332,194 | 612,795 (26.3%) | | 205,453 (8.8%) | | 818,248 (35.1%) | |
 | B/D 4 Av Express | 2,332,194 | 590,180 (25.3%) | -22,615 (-1.0%) | 213,129 (9.1%) | +7,676 (+0.3%) | 803,309 (34.4%) | -14,938 (-0.6%) |
 | N/Q 4 Av Express | 2,332,194 | 579,146 (24.8%) | -33,649 (-1.4%) | 214,339 (9.2%) | +8,886 (+0.4%) | 793,485 (34.0%) | -24,763 (-1.1%) |
+
+</details>
 
 ---
 
@@ -165,11 +180,16 @@ Both ends on the comparison's routes, per that section of the comparison above.
 
 Every both-ends rider, and their share of the 837,408 of them: **was** is what Current gives them, **now** what B/D 4 Av Express would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
+<details open>
+<summary>The table</summary>
+
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
 | **was direct** | 582,843 (69.6%) | 11,390 (1.4%) | 18,562 (2.2%) |
 | **was close** | 2,130 (0.3%) | 84,124 (10.0%) | 272 (0.0%) |
 | **was far** | 5,207 (0.6%) | 142 (0.0%) | 132,738 (15.9%) |
+
+</details>
 
 - Gained: 5,349 (0.6%)
 - Lost: 18,835 (2.2%)
@@ -178,6 +198,9 @@ Every both-ends rider, and their share of the 837,408 of them: **was** is what C
 ### Biggest Changes, against Current
 
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→B/D 4 Av Express` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under B/D 4 Av Express, as in the pairs table below.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -207,9 +230,14 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 24 | 314 | direct | far | 872m | origin: 59 St (B,R) | 8 Av (N→B) ↔ 14 St-Union Sq (N,Q,R) |
 | 25 | 312 | direct | close | 274m | dest: 49 St (N,R) | Church Av (B→N,Q) ↔ 47-50 Sts-Rockefeller Ctr (B,D) |
 
+</details>
+
 ### Biggest Changes by Station, against Current
 
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -238,6 +266,8 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 23 | 1,373 | -328 | 313 | 633 | 92 | 14 | 308 | 12 | 18 Av (N→B) |
 | 24 | 1,021 | -290 | 233 | 497 | 64 | 10 | 210 | 7 | Avenue U (N→B) |
 | 25 | 438 | -236 | | 337 | | | 101 | | Queensboro Plaza (N) |
+
+</details>
 
 ### Top 25 Origin/Destination Pairs
 
@@ -358,11 +388,16 @@ Both ends on the comparison's routes, per that section of the comparison above.
 
 Every both-ends rider, and their share of the 837,408 of them: **was** is what Current gives them, **now** what N/Q 4 Av Express would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
+<details open>
+<summary>The table</summary>
+
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
 | **was direct** | 570,266 (68.1%) | 11,968 (1.4%) | 30,561 (3.6%) |
 | **was close** | 1,848 (0.2%) | 83,675 (10.0%) | 1,004 (0.1%) |
 | **was far** | 7,032 (0.8%) | 778 (0.1%) | 130,277 (15.6%) |
+
+</details>
 
 - Gained: 7,810 (0.9%)
 - Lost: 31,564 (3.8%)
@@ -371,6 +406,9 @@ Every both-ends rider, and their share of the 837,408 of them: **was** is what C
 ### Biggest Changes, against Current
 
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→N/Q 4 Av Express` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under N/Q 4 Av Express, as in the pairs table below.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -400,9 +438,14 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 24 | 391 | direct | close | 191m | dest: 42 St-Bryant Pk (B,D) | Newkirk Plaza (Q→B,D) ↔ Times Sq-42 St (N,Q,R) |
 | 25 | 389 | direct | far | 565m | origin: Canal St (N,Q,R) | Grand St (B,D) ↔ 20 Av (D→Q) |
 
+</details>
+
 ### Biggest Changes by Station, against Current
 
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -431,6 +474,8 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 23 | 1,188 | -813 | 368 | 770 | | 46 | 4 | | Brighton Beach (Q→B,D) |
 | 24 | 1,768 | -811 | 228 | 1,094 | 107 | 28 | 275 | 36 | 71 St (D→Q) |
 | 25 | 1,595 | -756 | | 1,176 | | | 420 | | 59 St-Columbus Circle (B,D) |
+
+</details>
 
 ### Top 25 Origin/Destination Pairs
 

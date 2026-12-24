@@ -12,7 +12,12 @@ from typing import Annotated
 from typer import Context, Option, Typer
 
 from mta_od_data.analyze.common import Names, load_names
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import (
+    collapsible_chart,
+    collapsible_tables,
+    table_row,
+    table_rule,
+)
 from mta_od_data.analyze.path_riders import filled, load_fare_evasion, read_manifest
 from mta_od_data.invocation import produced_by
 from mta_od_data.ridership import (
@@ -264,9 +269,10 @@ def peak_loads(
                 *(
                     x
                     for chart, file in charts.get(title, [])
-                    for x in ("", f"![{chart}]({file})")
+                    for x in ("", *collapsible_chart(chart, file))
                 ),
             )
         ),
     ]
-    write("\n".join(report) + "\n", markdown_out)
+    text = collapsible_tables("\n".join(report) + "\n", opened=not markdown_out)
+    write(text, markdown_out)

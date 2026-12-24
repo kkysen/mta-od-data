@@ -20,7 +20,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
 from mta_od_data.downloads import complexes_csv, od_parquet, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -1326,5 +1326,6 @@ def one_seat_rides(
             ),
             render_notes(close_threshold_m=close_threshold_m),
         ]
-        markdown_out.write_text("\n---\n\n".join(sections))
+        report = "\n---\n\n".join(sections)
+        markdown_out.write_text(collapsible_tables(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

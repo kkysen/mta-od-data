@@ -43,7 +43,12 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import collapsed, table_row, table_rule
+from mta_od_data.analyze.markdown import (
+    collapsed,
+    collapsible_tables,
+    table_row,
+    table_rule,
+)
 from mta_od_data.analyze.path_riders import average_evasion, load_fare_evasion
 from mta_od_data.analyze.scenarios import (
     CURRENT,
@@ -1800,15 +1805,14 @@ def deinterlining(
                 "",
             ]
         )
-        markdown_out.write_text(
-            result.render_markdown(
-                preamble=preamble,
-                close_threshold_m=close_threshold_m,
-                evasion=average_evasion(
-                    load_fare_evasion(None), coverage.first_month, coverage.last_month
-                ),
-                top_n=top_n,
-                csv_out=csv_out,
-            )
+        report = result.render_markdown(
+            preamble=preamble,
+            close_threshold_m=close_threshold_m,
+            evasion=average_evasion(
+                load_fare_evasion(None), coverage.first_month, coverage.last_month
+            ),
+            top_n=top_n,
+            csv_out=csv_out,
         )
+        markdown_out.write_text(collapsible_tables(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

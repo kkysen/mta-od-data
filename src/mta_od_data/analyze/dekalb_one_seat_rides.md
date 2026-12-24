@@ -10,17 +10,25 @@ Produced by `mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-rou
 
 Average weekday ridership is the same 163,203/weekday across every scenario below; only how many of those riders get a one-seat ride changes.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Close 1-Seat | Effective 1-Seat |
 | --- | --- | --- | --- | --- |
 | D,N on 4 Av express, B,Q on Brighton | 163,203 | 67,134 (41.1%) | 16,718 (17.4%) | 83,852 (51.4%) |
 | B,D on 4 Av express, N,Q on Brighton | 163,203 | 57,173 (35.0%) | 22,836 (21.5%) | 80,009 (49.0%) |
 | N,Q on 4 Av express, B,D on Brighton | 163,203 | 53,002 (32.5%) | 22,415 (20.3%) | 75,417 (46.2%) |
 
+</details>
+
 ---
 
 ## D,N on 4 Av express, B,Q on Brighton
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,9 +58,14 @@ Average weekday ridership is the same 163,203/weekday across every scenario belo
 | 24 | 320 | 0.20% | 0.48% | 1-seat | close | 0m | Parkside Av (Q)→14 St-Union Sq (Q) | |
 | 25 | 309 | 0.19% | 0.46% | 1-seat | close | 0m | Sheepshead Bay (B,Q)→DeKalb Av (B,Q) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 67,134/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -82,6 +95,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 67,134/we
 | 1,201 | 43.3% | 0.77% | 0% | 663m | 23 St (R) |
 | 1,509 | 34.1% | 0.77% | 83% | 301m | Lexington Av/59 St (N) |
 
+</details>
+
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/dekalb_weekday_pairs_actual.csv`._
 
 ---
@@ -91,6 +106,9 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 Deinterlining scenario: 4 Av express served by B,D; Brighton served by N,Q (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. R, which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,9 +138,14 @@ Deinterlining scenario: 4 Av express served by B,D; Brighton served by N,Q (each
 | 24 | 320 | 0.20% | 0.56% | 1-seat | close | 0m | Parkside Av (N,Q)→14 St-Union Sq (N,Q) | |
 | 25 | 309 | 0.19% | 0.54% | 1-seat | close | 0m | Sheepshead Bay (Q)→DeKalb Av (Q) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 57,173/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -152,6 +175,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 57,173/we
 | 1,576 | 30.5% | 0.84% | 100% | 120m | 49 St (N) |
 | 1,509 | 30.9% | 0.82% | 51% | 559m | Lexington Av/59 St (N) |
 
+</details>
+
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/dekalb_weekday_pairs_a.csv`._
 
 ---
@@ -161,6 +186,9 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 Deinterlining scenario: 4 Av express served by N,Q; Brighton served by B,D (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. R, which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -190,9 +218,14 @@ Deinterlining scenario: 4 Av express served by N,Q; Brighton served by B,D (each
 | 24 | 320 | 0.20% | | xfer | far | 867m | Parkside Av (B,D)→14 St-Union Sq (N,Q) | W 4 St-Wash Sq (B,D) |
 | 25 | 309 | 0.19% | 0.58% | 1-seat | close | 0m | Sheepshead Bay (B)→DeKalb Av (B) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 53,002/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -221,6 +254,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 53,002/we
 | 927 | 46.8% | 0.82% | 100% | 217m | 7 Av (B,D) |
 | 821 | 52.4% | 0.81% | 0% | 631m | 8 St-NYU (R) |
 | 1,235 | 30.0% | 0.70% | 0% | 1793m | 86 St (Q) |
+
+</details>
 
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/dekalb_weekday_pairs_b.csv`._
 

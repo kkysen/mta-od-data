@@ -8,7 +8,7 @@ Produced by `mta-od-data ridership --by line --by route --month 2025-09 --markdo
 
 ## Table
 
-<details open>
+<details>
 <summary>The table</summary>
 
 | Line | Route | Sep 2025 | 2019 | Peak Hour | Riders in Peak Hour, Sep 2025 |
@@ -246,7 +246,7 @@ Produced by `mta-od-data ridership --by line --by route --month 2025-09 --markdo
 
 ### Riders by line and route
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders by line and route](by_line_and_route-riders.svg)

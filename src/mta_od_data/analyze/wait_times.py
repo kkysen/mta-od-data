@@ -28,7 +28,7 @@ from typing import Annotated
 from typer import Context, Option, Typer
 
 from mta_od_data.analyze.common import connection
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
 from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.invocation import produced_by
 
@@ -251,5 +251,6 @@ def wait_times(
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        markdown_out.write_text("\n".join([*preamble, ""]) + report)
+        report = "\n".join([*preamble, ""]) + report
+        markdown_out.write_text(collapsible_tables(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

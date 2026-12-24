@@ -10,7 +10,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ## Table
 
-<details open>
+<details>
 <summary>The table</summary>
 
 | Platform | On + Off, Aug-Dec 2025 | On + Off, 2019 | On, Aug-Dec 2025 | Off, Aug-Dec 2025 | Transfers On + Off, Aug-Dec 2025 | Riders Transferring, Aug-Dec 2025 | Staying On, Aug-Dec 2025 | Peak Hour | On + Off in Peak Hour, Aug-Dec 2025 | Area (m²) | On + Off per m², Aug-Dec 2025 | On + Off in Peak Hour per m², Aug-Dec 2025 | Most On Platform At | Most On Platform, Aug-Dec 2025 | Most On Platform per m², Aug-Dec 2025 |
@@ -912,7 +912,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ### Riders on and off by platform
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders on and off by platform](by_platform-riders.svg)
@@ -921,7 +921,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ### Riders on and off per m² of platform
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders on and off per m² of platform](by_platform-per-m2.svg)
@@ -930,7 +930,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ### Riders on and off in the peak hour per m² of platform
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders on and off in the peak hour per m² of platform](by_platform-peak-per-m2.svg)
@@ -939,7 +939,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ### Most riders on the platform at once
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Most riders on the platform at once](by_platform-most-on-platform.svg)
@@ -948,7 +948,7 @@ Produced by `mta-od-data ridership --by platform --markdown-out src/mta_od_data/
 
 ### Most riders on the platform at once per m²
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Most riders on the platform at once per m²](by_platform-most-on-platform-per-m2.svg)

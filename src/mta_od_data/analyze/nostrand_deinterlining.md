@@ -14,21 +14,31 @@ Two cuts of the same classification. Neither is the whole answer: the first says
 
 The 503,188 riders whose origin *and* destination are served by 2,3,4,5: the trips these routes could carry end to end, including the many that keep a one-seat ride whatever the scenario. Every table below is scoped to these.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 503,188 | 420,896 (83.6%) | | 4,236 (0.8%) | | 425,131 (84.5%) | |
 | 2/3 Nostrand | 503,188 | 404,300 (80.3%) | -16,596 (-3.3%) | 6,165 (1.2%) | +1,929 (+0.4%) | 410,464 (81.6%) | -14,667 (-2.9%) |
 | 4/5 Nostrand | 503,188 | 401,727 (79.8%) | -19,169 (-3.8%) | 5,984 (1.2%) | +1,748 (+0.3%) | 407,710 (81.0%) | -17,421 (-3.5%) |
 
+</details>
+
 ### Either End on the Comparison's Routes
 
 The wider 1,765,300 riders with *either* end served by 2,3,4,5, the above among them. The difference is transfer trips with one end off these routes entirely, which no scenario here can change: they can only dilute the rate, which is why a junction's effect washes out against this total.
+
+<details open>
+<summary>The table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 1,765,300 | 420,896 (23.8%) | | 89,865 (5.1%) | | 510,761 (28.9%) | |
 | 2/3 Nostrand | 1,765,300 | 404,300 (22.9%) | -16,596 (-0.9%) | 89,623 (5.1%) | -242 (-0.0%) | 493,923 (28.0%) | -16,838 (-1.0%) |
 | 4/5 Nostrand | 1,765,300 | 401,727 (22.8%) | -19,169 (-1.1%) | 89,478 (5.1%) | -387 (-0.0%) | 491,205 (27.8%) | -19,556 (-1.1%) |
+
+</details>
 
 ---
 
@@ -153,11 +163,16 @@ Both ends on the comparison's routes, per that section of the comparison above.
 
 Every both-ends rider, and their share of the 503,188 of them: **was** is what Current gives them, **now** what 2/3 Nostrand would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
+<details open>
+<summary>The table</summary>
+
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
 | **was direct** | 398,449 (79.2%) | 2,587 (0.5%) | 19,859 (3.9%) |
 | **was close** | 658 (0.1%) | 3,577 (0.7%) | 0 (0.0%) |
 | **was far** | 5,193 (1.0%) | 0 (0.0%) | 72,864 (14.5%) |
+
+</details>
 
 - Gained: 5,193 (1.0%)
 - Lost: 19,859 (3.9%)
@@ -166,6 +181,9 @@ Every both-ends rider, and their share of the 503,188 of them: **was** is what C
 ### Biggest Changes, against Current
 
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→2/3 Nostrand` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under 2/3 Nostrand, as in the pairs table below.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -195,9 +213,14 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 24 | 228 | direct | far | 474m | dest: Wall St (2,3) | Church Av (5→2,3) ↔ Bowling Green (4,5) |
 | 25 | 219 | direct | far | 932m | dest: 14 St-Union Sq (4,5) | Crown Hts-Utica Av (3→4,5) ↔ 14 St (2,3) |
 
+</details>
+
 ### Biggest Changes by Station, against Current
 
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -226,6 +249,8 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 23 | 2,368 | -427 | 44 | 1,354 | 43 | | 927 | | Sutter Av-Rutland Rd (3→5) |
 | 24 | 468 | -419 | 48 | 419 | | | | | Bergen St (2,3) |
 | 25 | 441 | -413 | 28 | 413 | | | | | Eastern Pkwy-Brooklyn Museum (2,3) |
+
+</details>
 
 ### Top 25 Origin/Destination Pairs
 
@@ -346,11 +371,16 @@ Both ends on the comparison's routes, per that section of the comparison above.
 
 Every both-ends rider, and their share of the 503,188 of them: **was** is what Current gives them, **now** what 4/5 Nostrand would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
+<details open>
+<summary>The table</summary>
+
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
 | **was direct** | 400,585 (79.6%) | 1,710 (0.3%) | 18,601 (3.7%) |
 | **was close** | 0 (0.0%) | 4,235 (0.8%) | 1 (0.0%) |
 | **was far** | 1,142 (0.2%) | 39 (0.0%) | 76,876 (15.3%) |
+
+</details>
 
 - Gained: 1,181 (0.2%)
 - Lost: 18,602 (3.7%)
@@ -359,6 +389,9 @@ Every both-ends rider, and their share of the 503,188 of them: **was** is what C
 ### Biggest Changes, against Current
 
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→4/5 Nostrand` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under 4/5 Nostrand, as in the pairs table below.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -388,9 +421,14 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 24 | 244 | direct | far | 509m | dest: Brooklyn Bridge-City Hall (4,5) | Flatbush Av-Brooklyn College (2→4,5) ↔ Chambers St (2,3) |
 | 25 | 244 | direct | far | 978m | dest: Grand Central-42 St (4,5) | Beverly Rd (2→4,5) ↔ Times Sq-42 St (2,3) |
 
+</details>
+
 ### Biggest Changes by Station, against Current
 
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -419,6 +457,8 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 23 | 423 | -423 | | 423 | | | | | Brooklyn Bridge-City Hall (4,5) |
 | 24 | 428 | -403 | 25 | 403 | | | | | Clark St (2,3) |
 | 25 | 387 | -365 | 22 | 365 | | | | | Eastern Pkwy-Brooklyn Museum (2,3) |
+
+</details>
 
 ### Top 25 Origin/Destination Pairs
 

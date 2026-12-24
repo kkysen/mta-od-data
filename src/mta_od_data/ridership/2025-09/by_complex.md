@@ -8,7 +8,7 @@ Produced by `mta-od-data ridership --by complex --month 2025-09 --markdown-out s
 
 ## Table
 
-<details open>
+<details>
 <summary>The table</summary>
 
 | Complex | On + Off, Sep 2025 | On + Off, 2019 | On, Sep 2025 | Off, Sep 2025 | Transfers On + Off, Sep 2025 | Riders Transferring, Sep 2025 | Staying On, Sep 2025 | Peak Hour | On + Off in Peak Hour, Sep 2025 |
@@ -447,7 +447,7 @@ Also as one complex, as riders walk between them without a fare: Times Sq-42 St/
 
 ### Riders on and off by complex
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders on and off by complex](by_complex-riders.svg)

@@ -32,6 +32,49 @@ def table_row(*cells: str) -> str:
     return "|" + "|".join(f" {cell} " if cell else " " for cell in cells) + "|"
 
 
+def collapsible_tables(report: str, *, opened: bool) -> str:
+    """`report` with each table not already in a `<details>` in one of its own,
+    `opened` or not to begin with.
+
+    Over the whole report just before it's written, not at each table,
+    so no table can be left out.
+    A report with charts has its tables closed, as the charts are easier to read;
+    one without has them open, as they're all it has to show.
+    """
+    out: list[str] = []
+    depth = 0
+    in_table = False
+    # And a last line that's no table's, to end one at the report's end.
+    for line in [*report.split("\n"), None]:
+        row = line is not None and line.startswith("|") and depth == 0
+        if row and not in_table:
+            out += [details(opened=opened), "<summary>The table</summary>", ""]
+        elif in_table and not row:
+            out += ["", "</details>"]
+        in_table = row
+        if line is None:
+            break
+        depth += line.startswith("<details") - line.startswith("</details")
+        out.append(line)
+    return "\n".join(out)
+
+
+def collapsible_chart(title: str, file: str) -> list[str]:
+    """A chart, open to begin with."""
+    return [
+        details(opened=True),
+        "<summary>The chart</summary>",
+        "",
+        f"![{title}]({file})",
+        "",
+        "</details>",
+    ]
+
+
+def details(*, opened: bool) -> str:
+    return "<details open>" if opened else "<details>"
+
+
 def collapsed(summary: str, body: list[str]) -> list[str]:
     """A section a reader opens by clicking its `summary`.
 

@@ -32,6 +32,9 @@ A track's trains are every route's that go over it.
 - Each route's trains are as in NYCT's November 2025 car assignments,
   with what's changed by these dates (`peak_loads.json5`). A car holds:
 
+<details>
+<summary>The table</summary>
+
 | Car | Seats | AW2 | AW3 |
 | --- | ---: | ---: | ---: |
 | A Division | 40 | 110 | 145 |
@@ -39,11 +42,16 @@ A track's trains are every route's that go over it.
 | R211 | 30 | 145 | 202 |
 | R46, R68, or R68A | 72 | 175 | 226 |
 
+</details>
+
 (0.0%) 0 of the trains' 251,123 runs between two stops a day are between ones no line in `lines.json5` has, on a reroute, so on no track here.
 
 Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/peak_loads.md`.
 
 ## By route
+
+<details>
+<summary>The table</summary>
 
 | Route | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -98,9 +106,19 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | H | Beach 90 St | Broad Channel | 5:30 AM to 6:30 AM | H | 4.0 | 136 | 12% | 1,100 | 5% | 2,900 | 3% | 3,930 |
 | H | Broad Channel | Beach 90 St | 4:15 PM to 5:15 PM | H | 4.0 | 135 | 6% | 2,300 | 5% | 2,900 | 3% | 3,930 |
 
+</details>
+
+<details open>
+<summary>The chart</summary>
+
 ![Each route's peak load point, each way](peak_loads-routes.svg)
 
+</details>
+
 ## By track
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -300,9 +318,19 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Broad Channel | Beach 90 St | 5:00 PM to 6:00 PM | H, A | 7.0 | 201 | 3% | 5,750 | 3% | 7,250 | 2% | 10,005 |
 | Jerome Av express | 167 St | Burnside Av | 10:00 AM to 11:00 AM | 4 | 5.0 | 142 | 6% | 2,500 | 3% | 5,500 | 2% | 7,250 |
 
+</details>
+
+<details open>
+<summary>The chart</summary>
+
 ![Each track's peak load point, each way](peak_loads-tracks.svg)
 
+</details>
+
 ## Into Manhattan
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -327,7 +355,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | Marble Hill-225 St | 215 St | 7:15 AM to 8:15 AM | 1 | 16.0 | 2,789 | 16% | 17,600 | 16% | 17,600 | 12% | 23,200 |
 | **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 334.8 | 167,929 | 40% | 416,784 | 40% | 423,607 | 30% | 566,314 |
 
+</details>
+
 ## Out of Manhattan
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -352,7 +385,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | 5:15 PM to 6:15 PM | 1 | 14.0 | 2,363 | 16% | 15,200 | 15% | 15,400 | 12% | 20,300 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 315.7 | 153,127 | 39% | 392,023 | 38% | 399,016 | 29% | 533,062 |
 
+</details>
+
 ## Into the core (Manhattan below 60 St)
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -378,7 +416,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Court St | Whitehall St-South Ferry | 8:15 AM to 9:15 AM | R | 10.0 | 3,329 | 27% | 12,500 | 23% | 14,500 | 17% | 19,650 |
 | **All, in its busiest hour** | | | 8:00 AM to 9:00 AM | | 376.6 | 198,773 | 42% | 474,307 | 42% | 476,922 | 31% | 637,701 |
 
+</details>
+
 ## Out of the core (Manhattan below 60 St)
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -404,7 +447,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | 5:00 PM to 6:00 PM | R | 10.0 | 2,893 | 23% | 12,500 | 20% | 14,500 | 15% | 19,650 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 354.0 | 183,642 | 41% | 446,446 | 41% | 448,909 | 31% | 600,113 |
 
+</details>
+
 ## Into Midtown (34 St to 60 St)
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -431,7 +479,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | 8 Av local | 72 St | 59 St-Columbus Circle | 4:30 PM to 5:30 PM | B, C | 15.6 | 5,337 | 30% | 17,703 | 25% | 21,690 | 18% | 30,142 |
 | **All, in its busiest hour** | | | 8:15 AM to 9:15 AM | | 392.9 | 185,463 | 37% | 497,488 | 37% | 498,272 | 28% | 664,935 |
 
+</details>
+
 ## Out of Midtown (34 St to 60 St)
+
+<details>
+<summary>The table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -457,3 +510,5 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 5,381 | 38% | 14,296 | 30% | 18,026 | 21% | 25,038 |
 | Broadway local | 34 St-Herald Sq | 28 St | 8:45 AM to 9:45 AM | R, W | 16.0 | 4,590 | 25% | 18,480 | 20% | 22,800 | 15% | 30,216 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 368.6 | 188,996 | 41% | 466,562 | 40% | 468,108 | 30% | 624,569 |
+
+</details>

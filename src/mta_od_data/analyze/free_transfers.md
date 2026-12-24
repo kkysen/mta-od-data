@@ -8,6 +8,9 @@ Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/a
 
 ## Summary
 
+<details open>
+<summary>The table</summary>
+
 | Measure | Value |
 | --- | ---: |
 | Riders on an average weekday | 4,054,989 |
@@ -17,9 +20,14 @@ Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/a
 | By the rest, splitting differently (not attributed) | 3,462:48 |
 | Time saved per rider making one | 1:41 |
 
+</details>
+
 ## The 50 transfers saving the most
 
 Each way's riders are in the order the transfer names its complexes.
+
+<details open>
+<summary>The table</summary>
 
 | # | Transfer | Walk | Riders a day | Each way | Rider time saved a day (h:mm) | Time saved per rider |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,9 +82,14 @@ Each way's riders are in the order the transfer names its complexes.
 | 49 | 23 St (C,E) ↔ 23 St (1) | 4:27 | 1,686 | 733 / 953 | 38:32 | 1:22 |
 | 50 | 103 St (B,C) ↔ 103 St (1) | 10:25 | 604 | 235 / 369 | 37:21 | 3:43 |
 
+</details>
+
 ## The 50 complexes whose transfers change the most
 
 Riders changing trains at each complex, today and with free walks: each change from one ride to the next counted once at each complex it gets off or on at (once if both), as `mta-od-data ridership`'s Riders Transferring counts them, but of the riders above, as routed, without fare evaders, and by the MTA's complexes alone, not combined ones like Times Sq's.
+
+<details open>
+<summary>The table</summary>
 
 | # | Complex | Riders transferring today | With free walks | Change |
 | ---: | --- | ---: | ---: | ---: |
@@ -130,3 +143,5 @@ Riders changing trains at each complex, today and with free walks: each change f
 | 48 | Fulton St (2,3,4,5,A,C,J,Z) | 57,327 | 53,847 | -3,480 |
 | 49 | Delancey St-Essex St (F,J,M,Z) | 17,340 | 13,880 | -3,460 |
 | 50 | Court Sq-23 St (7,E,F,G) | 51,488 | 54,913 | +3,425 |
+
+</details>

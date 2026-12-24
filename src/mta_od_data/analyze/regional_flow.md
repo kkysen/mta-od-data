@@ -10,6 +10,9 @@ Produced by `mta-od-data analyze regional-flow --markdown-out src/mta_od_data/an
 
 Total: 3,962,101 riders/weekday
 
+<details open>
+<summary>The table</summary>
+
 | Flow | Riders | % Total |
 | --- | --- | --- |
 | Outside→Inside | 947,666 | 23.9% |
@@ -19,7 +22,12 @@ Total: 3,962,101 riders/weekday
 | **Inter** | 1,851,757 | 46.7% |
 | **Intra** | 2,110,344 | 53.3% |
 
+</details>
+
 ## Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | Flow | Origin→Destination |
 | --- | --- | --- | --- | --- |
@@ -48,3 +56,5 @@ Total: 3,962,101 riders/weekday
 | 23 | 2,500 | 0.06% | in→in | Fulton St→Times Sq-42 St/PABT |
 | 24 | 2,496 | 0.06% | in→in | Grand Central-42 St→34 St-Penn Station |
 | 25 | 2,464 | 0.06% | in→in | Times Sq-42 St/PABT→Lexington Av/51-53 Sts |
+
+</details>

@@ -8,13 +8,21 @@ Produced by `mta-od-data analyze junctions --markdown-out src/mta_od_data/analyz
 
 ## Through each junction
 
+<details open>
+<summary>The table</summary>
+
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
 | 36 St, Queens (E,F,M,R) | 360,929 | 403,631 |
 | DeKalb Av (B,D,N,Q) | 270,219 | 302,194 |
 | Nostrand Av (2,3,4,5) | 145,781 | 163,030 |
 
+</details>
+
 By month, without evaders:
+
+<details open>
+<summary>The table</summary>
 
 | Month | Weekdays | 36 St, Queens (E,F,M,R) | DeKalb Av (B,D,N,Q) | Nostrand Av (2,3,4,5) |
 | --- | ---: | ---: | ---: | ---: |
@@ -30,9 +38,14 @@ By month, without evaders:
 | 2026-10 | 22 | 385,854 | 293,856 | 158,546 |
 | 2026-11 | 21 | 358,558 | 273,549 | 145,281 |
 
+</details>
+
 ## On the routes through DeKalb Av
 
 Anywhere on them, not only through the junction. Riders on more than one of them count once in the first row.
+
+<details open>
+<summary>The table</summary>
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |
@@ -42,7 +55,12 @@ Anywhere on them, not only through the junction. Riders on more than one of them
 | N | 262,441 | 293,488 |
 | Q | 327,960 | 366,757 |
 
+</details>
+
 By month, without evaders:
+
+<details open>
+<summary>The table</summary>
 
 | Month | Weekdays | B, D, N, or Q | B | D | N | Q |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -57,3 +75,5 @@ By month, without evaders:
 | 2026-09 | 22 | 1,050,225 | 231,482 | 293,216 | 262,641 | 331,278 |
 | 2026-10 | 22 | 1,122,144 | 249,636 | 309,482 | 281,799 | 353,857 |
 | 2026-11 | 21 | 1,044,175 | 230,940 | 289,546 | 261,939 | 328,898 |
+
+</details>

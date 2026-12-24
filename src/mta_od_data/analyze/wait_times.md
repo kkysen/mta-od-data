@@ -8,6 +8,9 @@ Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analy
 
 ## Total wait (first platform and transfers)
 
+<details open>
+<summary>The table</summary>
+
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | All day | 4,054,991 | 4:07 | 3:25 | 5:37 | 8:11 | 10:08 |
@@ -15,7 +18,12 @@ Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analy
 | PM peak (4 to 7 pm) | 1,029,401 | 3:30 | 2:58 | 4:50 | 7:01 | 8:30 |
 | Overnight (midnight to 5 am) | 82,474 | 10:38 | 9:43 | 15:06 | 19:41 | 23:06 |
 
+</details>
+
 ## Wait on the first platform
+
+<details open>
+<summary>The table</summary>
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,3 +31,5 @@ Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analy
 | AM peak (7 to 10 am) | 893,836 | 2:49 | 2:18 | 3:58 | 5:55 | 7:10 |
 | PM peak (4 to 7 pm) | 1,029,401 | 2:44 | 2:14 | 3:49 | 5:46 | 7:03 |
 | Overnight (midnight to 5 am) | 82,474 | 8:15 | 7:29 | 12:14 | 16:30 | 18:21 |
+
+</details>

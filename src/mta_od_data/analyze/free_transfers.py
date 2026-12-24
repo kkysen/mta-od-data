@@ -18,7 +18,7 @@ from mta_od_data.analyze.free_transfers_compute import (
     Transferring,
     cached_compare,
 )
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import collapsible_tables, table_row, table_rule
 from mta_od_data.downloads import complexes_csv, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -207,5 +207,6 @@ def free_transfers(
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        markdown_out.write_text("\n".join([*preamble, ""]) + report)
+        report = "\n".join([*preamble, ""]) + report
+        markdown_out.write_text(collapsible_tables(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

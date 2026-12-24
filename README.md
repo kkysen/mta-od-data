@@ -23,6 +23,9 @@ from [`ridership`](#ridership), with how to read them in
 [`raptor/README.md`](raptor/README.md#the-reports-in-srcmta_od_dataridership).
 Each also has a version over September 2025 alone, which the commit hooks check on every commit.
 
+<details open>
+<summary>The table</summary>
+
 | Report | Riders by | September 2025 only |
 | --- | --- | --- |
 | [`by_complex.md`](src/mta_od_data/ridership/by_complex.md) | station complex | [Sep 2025](src/mta_od_data/ridership/2025-09/by_complex.md) |
@@ -35,10 +38,15 @@ Each also has a version over September 2025 alone, which the commit hooks check 
 | [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
 | [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md) |
 
+</details>
+
 ### Analyses
 
 From [`analyze`](#analyze), detailed in [`analyze/README.md`](src/mta_od_data/analyze/README.md).
 The last two route, and have a version over September 2025 alone too.
+
+<details open>
+<summary>The table</summary>
 
 | Report | Question |
 | --- | --- |
@@ -51,6 +59,8 @@ The last two route, and have a version over September 2025 alone too.
 | [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md)) | Which transfers out of the system would save the most time if free? |
 | [`wait_times.md`](src/mta_od_data/analyze/wait_times.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md)) | How long do riders wait for trains? |
 | [`junctions.md`](src/mta_od_data/analyze/junctions.md) ([Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md)) | How many riders go through the junctions deinterlining is about? |
+
+</details>
 
 ## Setup
 

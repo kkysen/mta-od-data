@@ -8,6 +8,9 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 
 ## Summary
 
+<details open>
+<summary>The table</summary>
+
 | Measure | Value |
 | --- | ---: |
 | Riders on an average weekday | 4,181,290 |
@@ -17,9 +20,14 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 | By the rest, splitting differently (not attributed) | 3,492:56 |
 | Time saved per rider making one | 1:42 |
 
+</details>
+
 ## The 50 transfers saving the most
 
 Each way's riders are in the order the transfer names its complexes.
+
+<details open>
+<summary>The table</summary>
 
 | # | Transfer | Walk | Riders a day | Each way | Rider time saved a day (h:mm) | Time saved per rider |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,9 +82,14 @@ Each way's riders are in the order the transfer names its complexes.
 | 49 | City Hall (R,W) ↔ Chambers St/WTC/Park Pl/Cortlandt St (2,3,A,C,E,R,W) | 3:11 | 2,269 | 1,453 / 816 | 42:17 | 1:07 |
 | 50 | 103 St (B,C) ↔ 103 St (1) | 10:25 | 633 | 246 / 387 | 37:38 | 3:34 |
 
+</details>
+
 ## The 50 complexes whose transfers change the most
 
 Riders changing trains at each complex, today and with free walks: each change from one ride to the next counted once at each complex it gets off or on at (once if both), as `mta-od-data ridership`'s Riders Transferring counts them, but of the riders above, as routed, without fare evaders, and by the MTA's complexes alone, not combined ones like Times Sq's.
+
+<details open>
+<summary>The table</summary>
 
 | # | Complex | Riders transferring today | With free walks | Change |
 | ---: | --- | ---: | ---: | ---: |
@@ -130,3 +143,5 @@ Riders changing trains at each complex, today and with free walks: each change f
 | 48 | Broadway Junction (A,C,J,L,Z) | 64,157 | 60,568 | -3,588 |
 | 49 | Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R) | 141,816 | 138,262 | -3,555 |
 | 50 | Court Sq-23 St (7,E,F,G) | 54,498 | 57,973 | +3,475 |
+
+</details>

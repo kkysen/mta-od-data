@@ -10,17 +10,25 @@ Produced by `mta-od-data analyze one-seat-rides --boundary-complex-id 626 --orig
 
 Average weekday ridership is the same 66,992/weekday across every scenario below; only how many of those riders get a one-seat ride changes.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Close 1-Seat | Effective 1-Seat |
 | --- | --- | --- | --- | --- |
 | 2,5 on Nostrand Av Line, 3,4 on Eastern Pkwy/New Lots Line | 66,992 | 36,532 (54.5%) | 4,023 (13.2%) | 40,555 (60.5%) |
 | 2,3 on Nostrand Av Line, 4,5 on Eastern Pkwy/New Lots Line | 66,992 | 28,332 (42.3%) | 3,648 (9.4%) | 31,980 (47.7%) |
 | 4,5 on Nostrand Av Line, 2,3 on Eastern Pkwy/New Lots Line | 66,992 | 27,108 (40.5%) | 3,718 (9.3%) | 30,826 (46.0%) |
 
+</details>
+
 ---
 
 ## 2,5 on Nostrand Av Line, 3,4 on Eastern Pkwy/New Lots Line
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,9 +58,14 @@ Average weekday ridership is the same 66,992/weekday across every scenario below
 | 24 | 251 | 0.38% | 0.69% | 1-seat | close | 0m | Winthrop St (2,5)→Fulton St (2,5) | |
 | 25 | 250 | 0.37% | 0.69% | 1-seat | close | 0m | Flatbush Av-Brooklyn College (2,5)→Franklin Av-Medgar Evers College/Botanic Garden (2,5) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 36,532/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -82,6 +95,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 36,532/we
 | 449 | 100.0% | 1.23% | | | Eastern Pkwy-Brooklyn Museum (2,3) |
 | 523 | 72.4% | 1.04% | 0% | 777m | 125 St (4,5) |
 
+</details>
+
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/nostrand_weekday_pairs_actual.csv`._
 
 ---
@@ -91,6 +106,9 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 Deinterlining scenario: Nostrand Av Line served by 2,3; Eastern Pkwy/New Lots Line served by 4,5 (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. R, which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,9 +138,14 @@ Deinterlining scenario: Nostrand Av Line served by 2,3; Eastern Pkwy/New Lots Li
 | 24 | 251 | 0.38% | 0.89% | 1-seat | close | 0m | Winthrop St (2,3)→Fulton St (2,3) | |
 | 25 | 250 | 0.37% | 0.88% | 1-seat | close | 0m | Flatbush Av-Brooklyn College (2,3)→Franklin Av-Medgar Evers College/Botanic Garden (2,3) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 28,332/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -152,6 +175,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 28,332/we
 | 495 | 51.4% | 0.90% | 0% | 2135m | 96 St (2,3) |
 | 480 | 50.3% | 0.85% | 0% | 448m | Bergen St (2,3) |
 
+</details>
+
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/nostrand_weekday_pairs_a.csv`._
 
 ---
@@ -161,6 +186,9 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 Deinterlining scenario: Nostrand Av Line served by 4,5; Eastern Pkwy/New Lots Line served by 2,3 (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. R, which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -190,9 +218,14 @@ Deinterlining scenario: Nostrand Av Line served by 4,5; Eastern Pkwy/New Lots Li
 | 24 | 251 | 0.38% | 0.93% | 1-seat | close | 0m | Winthrop St (4,5)→Fulton St (4,5) | |
 | 25 | 250 | 0.37% | 0.92% | 1-seat | close | 0m | Flatbush Av-Brooklyn College (4,5)→Franklin Av-Medgar Evers College/Botanic Garden (4,5) | |
 
+</details>
+
 ### Top 25 Destination Stations, Summed across All Origins
 
 Sorted by each destination's one-seat ridership (i.e. its share of the 27,108/weekday one-seat total).
+
+<details open>
+<summary>The table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -221,6 +254,8 @@ Sorted by each destination's one-seat ridership (i.e. its share of the 27,108/we
 | 449 | 55.6% | 0.92% | 0% | 546m | Eastern Pkwy-Brooklyn Museum (2,3) |
 | 495 | 48.6% | 0.89% | 0% | 2135m | 96 St (2,3) |
 | 480 | 49.7% | 0.88% | 0% | 448m | Bergen St (2,3) |
+
+</details>
 
 _Full row-level detail (every origin/destination pair, not just the top 25): `data/nostrand_weekday_pairs_b.csv`._
 

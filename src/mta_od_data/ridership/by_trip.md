@@ -7,7 +7,7 @@ Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ride
 
 ## Table
 
-<details open>
+<details>
 <summary>The table</summary>
 
 | Route | Train | Peak Load, Aug-Dec 2025 | Train Length (ft) | Peak per Car\* | Peak Between | Leaving At | Weekdays Run |
@@ -49,7 +49,7 @@ Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ride
 
 ### Each route's most crowded train
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Each route's most crowded train](by_trip-peak-load.svg)
@@ -58,7 +58,7 @@ Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ride
 
 ### Each route's most crowded train, per car\*
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Each route's most crowded train, per car\*](by_trip-peak-per-car.svg)

@@ -14,19 +14,29 @@ Two cuts of the same classification. Neither is the whole answer: the first says
 
 The 872,173 riders whose origin *and* destination are served by E,F,M,R: the trips these routes could carry end to end, including the many that keep a one-seat ride whatever the scenario. Every table below is scoped to these.
 
+<details open>
+<summary>The table</summary>
+
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 872,173 | 636,938 (73.0%) | | 58,282 (6.7%) | | 695,220 (79.7%) | |
 | F 63 St | 872,173 | 647,889 (74.3%) | +10,951 (+1.3%) | 61,698 (7.1%) | +3,416 (+0.4%) | 709,587 (81.4%) | +14,367 (+1.6%) |
 
+</details>
+
 ### Either End on the Comparison's Routes
 
 The wider 2,487,892 riders with *either* end served by E,F,M,R, the above among them. The difference is transfer trips with one end off these routes entirely, which no scenario here can change: they can only dilute the rate, which is why a junction's effect washes out against this total.
+
+<details open>
+<summary>The table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 2,487,892 | 636,938 (25.6%) | | 185,886 (7.5%) | | 822,824 (33.1%) | |
 | F 63 St | 2,487,892 | 647,889 (26.0%) | +10,951 (+0.4%) | 189,658 (7.6%) | +3,772 (+0.2%) | 837,547 (33.7%) | +14,723 (+0.6%) |
+
+</details>
 
 ---
 
@@ -151,11 +161,16 @@ Both ends on the comparison's routes, per that section of the comparison above.
 
 Every both-ends rider, and their share of the 872,173 of them: **was** is what Current gives them, **now** what F 63 St would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
+<details open>
+<summary>The table</summary>
+
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
 | **was direct** | 627,081 (71.9%) | 2,446 (0.3%) | 7,411 (0.8%) |
 | **was close** | 402 (0.0%) | 56,772 (6.5%) | 1,108 (0.1%) |
 | **was far** | 20,406 (2.3%) | 2,480 (0.3%) | 154,067 (17.7%) |
+
+</details>
 
 - Gained: 22,886 (2.6%)
 - Lost: 8,519 (1.0%)
@@ -164,6 +179,9 @@ Every both-ends rider, and their share of the 872,173 of them: **was** is what C
 ### Biggest Changes, against Current
 
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→F 63 St` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under F 63 St, as in the pairs table below.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -193,9 +211,14 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 | 24 | 274 | far | direct | | | Myrtle-Wyckoff Avs (M) ↔ Lexington Av/53 St (F→E,M) |
 | 25 | 272 | close | far | 588m | dest: Lexington Av/53 St (E,M) | Myrtle-Wyckoff Avs (M) ↔ Lexington Av/59 St (R) |
 
+</details>
+
 ### Biggest Changes by Station, against Current
 
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
+
+<details open>
+<summary>The table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -224,6 +247,8 @@ The same changed pairs as above, added up at the stations they run between: the 
 | 23 | 394 | +394 | | | | | 345 | 49 | 75 Av (E,F) |
 | 24 | 757 | +377 | | 190 | | | 500 | 67 | Sutphin Blvd (F) |
 | 25 | 1,099 | +365 | | 367 | | | 522 | 210 | York St (F) |
+
+</details>
 
 ### Top 25 Origin/Destination Pairs
 

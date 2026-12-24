@@ -8,7 +8,7 @@ Produced by `mta-od-data ridership --by route --month 2025-09 --markdown-out src
 
 ## Table
 
-<details open>
+<details>
 <summary>The table</summary>
 
 | Route | Sep 2025 | 2019 | Route-km | Per Route-km, Sep 2025 | Trips | Train-km | Per Train-km, Sep 2025 | Per Car\*-km, Sep 2025 | Peak Hour | Riders in Peak Hour, Sep 2025 |
@@ -53,7 +53,7 @@ Produced by `mta-od-data ridership --by route --month 2025-09 --markdown-out src
 
 ### Riders by route
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders by route](by_route-riders.svg)
@@ -62,7 +62,7 @@ Produced by `mta-od-data ridership --by route --month 2025-09 --markdown-out src
 
 ### Riders per route-km
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders per route-km](by_route-per-route-km.svg)
@@ -71,7 +71,7 @@ Produced by `mta-od-data ridership --by route --month 2025-09 --markdown-out src
 
 ### Riders per train-km
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders per train-km](by_route-per-train-km.svg)
@@ -80,7 +80,7 @@ Produced by `mta-od-data ridership --by route --month 2025-09 --markdown-out src
 
 ### Riders per car\*-km
 
-<details>
+<details open>
 <summary>The chart</summary>
 
 ![Riders per car\*-km](by_route-per-car-km.svg)

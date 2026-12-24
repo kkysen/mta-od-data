@@ -35,7 +35,12 @@ from typer import BadParameter, Context, Option, Typer
 
 from mta_od_data import DATA
 from mta_od_data.analyze.common import COMBINED_COMPLEXES, Names, load_names
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import (
+    collapsible_chart,
+    details,
+    table_row,
+    table_rule,
+)
 from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.invocation import produced_by
 from mta_od_data.ridership.cache import cached_compute
@@ -905,7 +910,8 @@ def render(
         # GitHub keeps `<details>`, but not the styles a scrolling box would take.
         "## Table",
         "",
-        "<details open>",
+        # Closed if there are charts, which are easier to read.
+        details(opened=not charts),
         "<summary>The table</summary>",
         "",
         *table,
@@ -919,12 +925,7 @@ def render(
                 "",
                 f"### {escaped(title)}",
                 "",
-                "<details>",
-                "<summary>The chart</summary>",
-                "",
-                f"![{escaped(title)}]({file})",
-                "",
-                "</details>",
+                *collapsible_chart(escaped(title), file),
             )
         ),
     ]
