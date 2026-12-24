@@ -103,6 +103,10 @@ CAR_NOTE = (
     "This lets routes with different train lengths be compared. "
     "Train lengths are in `train_lengths.json5`."
 )
+# The rest of each report's explanations.
+METHOD_LINK = (
+    "[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership)."
+)
 
 
 def busiest(
@@ -821,12 +825,9 @@ def trip_page(
     table = trip_table(trains, load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES), label)
     table += ["", CAR_NOTE]
     evaders = " with fare evaders" if fare_evasion else ""
-    subtitle, riders = described(
-        [day] if day else HIGHEST_OF,
-        read_manifest(manifest),
-        evaders,
-        "each route",
-    )
+    of = [day] if day else HIGHEST_OF
+    rows = read_manifest(manifest)
+    subtitle, riders = described(of, rows, evaders, "each route")
     charts = save_charts(
         out,
         table,
@@ -856,36 +857,37 @@ def trip_page(
     )
     scope = f" on {', '.join(route)}" if route else ""
     on = f" on {title_case(day.several)}" if day else ""
-    lines = [
+    dates = sorted(rows[i]["date"] for d in of for i in d.of(rows).dates)
+    span = dates[0] if dates[0] == dates[-1] else f"{dates[0]} to {dates[-1]}"
+    average = (
+        f"an average {day.name}"
+        if day
+        else "an average weekday, Saturday, or Sunday (whichever is highest)"
+    )
+    evaders = ", including fare evaders" if fare_evasion else ""
+    head = [
         f"# Ridership by Trip{scope}{on}",
         "",
         *([day_links(day, out.name), ""] if each_day and out else []),
-        "This report lists the most crowded trains of each route: "
-        "those with the most riders on board at once.",
-        riders,
-        "A train's load is the number of riders on board between two stops, "
-        "averaged over the days the train runs. "
-        "It's counted as the same train on different dates "
-        "if it has the same route, direction, first stop, "
-        "departure time from that stop, and list of stops.",
-        "A train is only listed if it is fullest on its route's usual track, "
-        "between two stops that at least a tenth of the route's trains stop at. "
-        "For example, an R to 96 St that is fullest on Second Av is left out, "
-        "but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.",
-        "",
-        "- Train: when the train leaves its first stop, and its first and last stops.",
-        "- Peak Load: the riders on board where the train is fullest.",
-        "- Peak Between: the two stops the train is between when it is fullest.",
-        "- Leaving At: when it leaves the first of those two stops.",
-        *([] if day else ["- Day: the kind of day with that highest average."]),
-        "- Days Run: the number of days the train ran, "
-        "among the days that are averaged.",
-        "",
-        f"Produced by `{produced_by(ctx)}`.",
-        "",
-        *table_and_charts(table, charts),
     ]
-    write("\n".join(lines) + "\n", out)
+    reading = [
+        "- Peak Load: the riders on board where the train is fullest, "
+        "averaged over the days it runs.",
+        "- Leaving At: when it leaves the first of the Peak Between stops.",
+        *([] if day else ["- Day: the kind of day with the highest average."]),
+        "- Days Run: how many of the averaged days it ran.",
+        "",
+        "Trains on different dates count as the same train "
+        "if their route, direction, stops, and first departure match.",
+        "A train is only listed if it's fullest between two stops "
+        "that at least a tenth of its route's trains stop at.",
+        "",
+        "The source is the MTA's origin-destination (OD) data.",
+        riders,
+        METHOD_LINK,
+    ]
+    opening = f"The most crowded trains of each route on {average}, {span}{evaders}."
+    write(report_page(ctx, head, opening, table, charts, reading), out)
 
 
 def peak_label(row: Mapping[str, str]) -> dict[str, str]:
@@ -1010,33 +1012,28 @@ def render(
     charts: Sequence[tuple[str, str]] = (),
 ) -> str:
     dates = sorted(row["date"] for row in read_manifest(manifest))
+    dims = set(by)
     bys = " and ".join(b.value.replace("-", " ") for b in by)
     scope = f" on {', '.join(route)}" if route else ""
     evaders = ", including fare evaders" if fare_evasion else ""
-    lines = [
-        f"# Ridership by {title_case(bys)}{scope}",
-        "",
-        *counted(by),
-        "",
-        f"The figures are averages per weekday{evaders}, "
-        f"over {days} weekdays from {dates[0]} to {dates[-1]}.",
-        "The MTA's origin-destination (OD) data estimates "
-        "how many riders travel between each pair of stations, "
-        f"and {routing}.",
+    what, passing = counted(dims)
+    opening = f"{what} on an average weekday from {dates[0]} to {dates[-1]}{evaders}."
+    reading = [
         *(
-            f"The {c.label} column shows the riders in the OD data for these dates, "
-            "without scaling."
-            for c in cols
+            f"- {c.label}: riders as in the OD data for these dates, unscaled."
             if c.scaled_to is None
-        ),
-        *(
-            f"The {c.label} column scales the OD data for these dates "
-            f"to match the station entries counted in {c.scaled_to}."
+            else f"- {c.label}: the OD data for these dates, "
+            f"scaled to the station entries counted in {c.scaled_to}."
             for c in cols
-            if c.scaled_to is not None
         ),
+        *column_notes(dims, cols[0].label),
         "",
-        *column_notes(set(by), cols[0].label),
+        *counting_rules(dims),
+        f"Averages are over {days} weekdays.",
+        "",
+        "The MTA's origin-destination (OD) data estimates trips "
+        f"between stations, and {routing}.",
+        METHOD_LINK,
         *(
             [
                 "",
@@ -1044,154 +1041,143 @@ def render(
                 "(© OpenStreetMap contributors, ODbL), "
                 "by `mta-od-data build platforms`.",
             ]
-            if By.PLATFORM in by
+            if By.PLATFORM in dims
             else []
         ),
+    ]
+    head = [f"# Ridership by {title_case(bys)}{scope}", ""]
+    if passing:
+        opening += f" {passing}"
+    return report_page(ctx, head, opening, table, charts, reading)
+
+
+def report_page(
+    ctx: Context,
+    head: Sequence[str],
+    opening: str,
+    table: Sequence[str],
+    charts: Sequence[tuple[str, str]],
+    reading: Sequence[str],
+) -> str:
+    """A report: its title, a short `opening`, the results,
+    then `reading`, which explains them."""
+    lines = [
+        *head,
+        f"{opening} [How to read this](#how-to-read-this).",
+        "",
+        *charts_and_table(table, charts),
+        "",
+        "## How to Read This",
+        "",
+        *reading,
         "",
         f"Produced by `{produced_by(ctx)}`.",
-        "",
-        *table_and_charts(table, charts),
     ]
     return "\n".join(lines) + "\n"
 
 
-def counted(by: Iterable[By]) -> list[str]:
-    """The sentences saying what a report counts."""
-    dims = set(by)
+def counted(dims: set[By]) -> tuple[str, str]:
+    """The start of a report's opening sentence, saying what it counts,
+    and a sentence to follow it if the numbers would be misread without one."""
+    crossed = By.ROUTE in dims and len(dims) > 1
+    if By.LINE in dims:
+        split = ", split by route," if crossed else ", a stretch of track,"
+        return (
+            f"Riders on each line{split}",
+            "A line's riders include those just passing through.",
+        )
+    if dims == {By.ROUTE}:
+        return "Riders on each subway route", ""
+    (place,) = dims & PLACES
+    where = {
+        By.COMPLEX: "station complex (stations joined by free transfers)",
+        By.STATION: "station",
+        By.STATION_DIRECTION: "station in each direction",
+        By.PLATFORM: "platform",
+    }[place]
+    each_route = ", split by route," if crossed else ""
+    return f"Riders getting on and off trains at each {where}{each_route}", ""
+
+
+def counting_rules(dims: set[By]) -> list[str]:
+    """How a report that counts whole routes or lines counts them."""
     crossed = By.ROUTE in dims and len(dims) > 1
     variants = (
         "A route with an express variant (5, 6, 7, or F) has three rows: "
-        "for example, `5` counts all its riders, "
-        "`5L` those on local trains, and `5X` those on express trains."
-    )
-    line = (
-        "Line ridership is everyone on a train over any part of the line's track, "
-        "including riders just passing through."
-    )
-    tracks = (
-        "A line with express tracks also has separate rows "
-        "for its `local` and `express` tracks."
+        "`5` is all its riders, `5L` local, and `5X` express."
     )
     if By.LINE in dims:
-        if crossed:
-            return [
-                "This report splits each line's ridership by route.",
-                line,
-                "A rider's trip counts once for each line and route, "
-                "even if it rides them more than once.",
-                tracks,
-                variants,
-            ]
+        each = "line and route" if crossed else "line"
         return [
-            "This report counts the ridership of each line, a stretch of track.",
-            line,
-            "A rider's trip counts once for each line, even if it rides it twice.",
-            tracks,
+            f"A rider's trip counts once for each {each}, even if it rides it twice.",
+            "A line with express tracks also has separate rows "
+            "for its `local` and `express` tracks.",
+            *([variants] if crossed else []),
         ]
     if dims == {By.ROUTE}:
         return [
-            "This report counts the riders on each route.",
             "A rider's trip counts once for each route, even if it rides it twice.",
             variants,
-            "The Staten Island Railway isn't included, "
-            "as the OD data only covers the subway.",
+            "The OD data doesn't cover the Staten Island Railway.",
         ]
-    (place,) = dims & PLACES
-    where = {
-        By.COMPLEX: "at each station complex, "
-        "a group of stations joined by free transfers",
-        By.STATION: "at each station",
-        By.STATION_DIRECTION: "at each station, separately for each direction",
-        By.PLATFORM: "at each platform",
-    }[place]
-    each_route = ", split by route" if crossed else ""
-    return [
-        f"This report counts the riders getting on and off trains {where}{each_route}.",
-        "It also counts riders changing trains there, "
-        "and riders staying on trains that stop there.",
-    ]
+    return []
 
 
 def column_notes(dims: set[By], first: str) -> list[str]:
     """What the columns that need explaining mean, as a Markdown list.
     `first` is the first riders column's label."""
-    peak = f"by the {first} figures. It is labeled with the time it starts."
+    peak = f"in the {first} figures, named by when it starts."
     if By.LINE in dims:
         return [
-            f"- Peak Hour: the hour with the most riders joining the line, {peak} "
-            "Riders join a line by getting on a train there, "
-            "or by already being on board when the train enters the line's track.",
-            "- Riders in Peak Hour: the riders who join in that hour.",
+            f"- Peak Hour: the hour when the most riders join the line, {peak}",
+            "- Riders in Peak Hour: the riders who join then, "
+            "by getting on or by riding onto the line's track.",
         ]
     if dims == {By.ROUTE}:
         return [
-            "- Route-km: the length of track the route normally runs on weekdays. "
-            "Track used by fewer than 10% of its weekday trips doesn't count, "
-            "and track that local and express trains share counts once.",
-            "- Trips: the trains run per weekday, counting both directions.",
+            "- Route-km: track the route normally runs on weekdays, "
+            "counting shared local and express track once. "
+            "Track used by under 10% of weekday trips is left out.",
+            "- Trips: trains run per weekday, in both directions.",
             "- Train-km: the distance all those trips cover, rare ones included.",
-            f"- Per Route-km, Per Train-km, and Per Car\\*-km: the {first} riders "
-            "divided by Route-km, by Train-km, and by car-km. "
-            "Car-km is Train-km times the number of cars in the train.",
-            "- Peak Hour: the hour with the most riders getting on "
-            f"the route's trains, {peak}",
-            "- Riders in Peak Hour: the riders getting on in that hour.",
+            f"- Per Route-km, Train-km, and Car\\*-km: {first} riders divided by each. "
+            "Car-km is Train-km times the cars per train.",
+            f"- Peak Hour: the hour when the most riders get on, {peak}",
+            "- Riders in Peak Hour: the riders getting on then.",
         ]
     notes = [
-        "- On + Off: riders getting on or off trains. "
-        "A rider changing trains counts both getting off and getting on.",
-        "- Only On + Off is shown for every way of counting riders. "
-        f"The other columns use the {first} riders.",
-        "- Transfers On + Off: the part of On + Off that is transfers, "
-        "meaning every time getting on except the first of a rider's trip, "
-        "and every time getting off except the last.",
-        "- Riders Transferring: riders changing from one train to another. "
-        "Each change counts once, though it is both an off and an on. "
-        "If a rider gets off in one place and walks to get on in another, "
-        "the change counts in both.",
+        "- On + Off: riders getting on or off. Changing trains counts as both.",
+        f"- Columns other than On + Off use only the {first} riders.",
+        "- Transfers On + Off: the part of On + Off made to change trains.",
+        "- Riders Transferring: each change of trains, counted once. "
+        "If the rider walks between the two trains, it counts in both places.",
         "- Staying On: riders who stay on a train that stops there.",
-        f"- Peak Hour: the hour with the most riders getting on or off, {peak}",
-        "- On + Off in Peak Hour: the riders getting on or off in that hour.",
+        f"- Peak Hour: the hour with the most On + Off {peak}",
     ]
     if By.PLATFORM in dims:
         notes += [
-            "- Area (m²): the area of the platform's outline in OpenStreetMap.",
-            "- On + Off per m² and On + Off in Peak Hour per m²: "
-            "riders getting on or off over the day, or in the peak hour, "
-            "divided by the area. "
-            "They show how busy a platform is for its size, "
+            "- On + Off per m² and in Peak Hour per m²: "
+            "how busy a platform is for its size, "
             "not how many people stand on it at once.",
         ]
         if By.ROUTE not in dims:
             notes += [
-                "- Most On Platform: the most riders on the platform at once "
-                "on an average weekday. "
-                "It counts those waiting to board, "
+                "- Most On Platform: the most riders on it at once: "
+                "those waiting to board, "
                 "plus those who got off in the minute before.",
-                "- Most On Platform At: the time when that happens.",
-                "- Most On Platform per m²: Most On Platform divided by the area.",
             ]
     return notes
 
 
-def table_and_charts(
+def charts_and_table(
     table: Sequence[str], charts: Sequence[tuple[str, str]]
 ) -> list[str]:
+    # The table and each chart get their own heading, to link to,
+    # and are collapsible because they're long.
+    # A scrolling box wouldn't work,
+    # as GitHub keeps `<details>` but removes the styles a box would need.
     return [
-        # The table and each chart get their own heading, to link to,
-        # and are collapsible because they're long.
-        # A scrolling box wouldn't work,
-        # as GitHub keeps `<details>` but removes the styles a box would need.
-        "## Table",
-        "",
-        # Closed if there are charts, since those are easier to read.
-        details(opened=not charts),
-        "<summary>Table</summary>",
-        "",
-        *table,
-        "",
-        "</details>",
-        *(["", "## Charts"] if charts else []),
+        *(["## Charts"] if charts else []),
         *(
             line
             for title, file in charts
@@ -1202,6 +1188,16 @@ def table_and_charts(
                 *collapsible_chart(escaped(title), file),
             )
         ),
+        *([""] if charts else []),
+        "## Table",
+        "",
+        # Closed if there are charts, since those are easier to read.
+        details(opened=not charts),
+        "<summary>Table</summary>",
+        "",
+        *table,
+        "",
+        "</details>",
     ]
 
 

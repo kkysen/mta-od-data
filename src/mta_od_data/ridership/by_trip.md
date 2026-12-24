@@ -1,18 +1,26 @@
 # Ridership by Trip
 
-This report lists the most crowded trains of each route: those with the most riders on board at once.
-Riders, including fare evaders, are averaged over 103 weekdays, 20 Saturdays, and 20 Sundays from 2025-08-19 to 2025-12-22, as `raptor assign-range` routes them. For each route, the highest of its weekday, Saturday, and Sunday averages is shown.
-A train's load is the number of riders on board between two stops, averaged over the days the train runs. It's counted as the same train on different dates if it has the same route, direction, first stop, departure time from that stop, and list of stops.
-A train is only listed if it is fullest on its route's usual track, between two stops that at least a tenth of the route's trains stop at. For example, an R to 96 St that is fullest on Second Av is left out, but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.
+The most crowded trains of each route on an average weekday, Saturday, or Sunday (whichever is highest), 2025-08-19 to 2025-12-22, including fare evaders. [How to read this](#how-to-read-this).
 
-- Train: when the train leaves its first stop, and its first and last stops.
-- Peak Load: the riders on board where the train is fullest.
-- Peak Between: the two stops the train is between when it is fullest.
-- Leaving At: when it leaves the first of those two stops.
-- Day: the kind of day with that highest average.
-- Days Run: the number of days the train ran, among the days that are averaged.
+## Charts
 
-Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ridership/by_trip.md`.
+### Each Route's Most Crowded Train
+
+<details open>
+<summary>Chart</summary>
+
+![Each Route's Most Crowded Train](by_trip-peak-load.svg)
+
+</details>
+
+### Each Route's Most Crowded Train, per Car\*
+
+<details open>
+<summary>Chart</summary>
+
+![Each Route's Most Crowded Train, per Car\*](by_trip-peak-per-car.svg)
+
+</details>
 
 ## Table
 
@@ -54,22 +62,18 @@ Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ride
 
 </details>
 
-## Charts
+## How to Read This
 
-### Each Route's Most Crowded Train
+- Peak Load: the riders on board where the train is fullest, averaged over the days it runs.
+- Leaving At: when it leaves the first of the Peak Between stops.
+- Day: the kind of day with the highest average.
+- Days Run: how many of the averaged days it ran.
 
-<details open>
-<summary>Chart</summary>
+Trains on different dates count as the same train if their route, direction, stops, and first departure match.
+A train is only listed if it's fullest between two stops that at least a tenth of its route's trains stop at.
 
-![Each Route's Most Crowded Train](by_trip-peak-load.svg)
+The source is the MTA's origin-destination (OD) data.
+Riders, including fare evaders, are averaged over 103 weekdays, 20 Saturdays, and 20 Sundays from 2025-08-19 to 2025-12-22, as `raptor assign-range` routes them. For each route, the highest of its weekday, Saturday, and Sunday averages is shown.
+[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership).
 
-</details>
-
-### Each Route's Most Crowded Train, per Car\*
-
-<details open>
-<summary>Chart</summary>
-
-![Each Route's Most Crowded Train, per Car\*](by_trip-peak-per-car.svg)
-
-</details>
+Produced by `mta-od-data ridership --by trip --markdown-out src/mta_od_data/ridership/by_trip.md`.

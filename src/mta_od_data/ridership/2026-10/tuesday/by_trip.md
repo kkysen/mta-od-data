@@ -2,18 +2,27 @@
 
 [Highest](../by_trip.md) | [Weekday](../weekday/by_trip.md) | [Monday](../monday/by_trip.md) | **Tuesday** | [Wednesday](../wednesday/by_trip.md) | [Thursday](../thursday/by_trip.md) | [Friday](../friday/by_trip.md) | [Weekend](../weekend/by_trip.md) | [Saturday](../saturday/by_trip.md) | [Sunday](../sunday/by_trip.md)
 
-This report lists the most crowded trains of each route: those with the most riders on board at once.
-Riders, including fare evaders, are for an average Tuesday, based on 4 Tuesdays, all counted as 2026-10-20, as `raptor assign-range` routes them.
-A train's load is the number of riders on board between two stops, averaged over the days the train runs. It's counted as the same train on different dates if it has the same route, direction, first stop, departure time from that stop, and list of stops.
-A train is only listed if it is fullest on its route's usual track, between two stops that at least a tenth of the route's trains stop at. For example, an R to 96 St that is fullest on Second Av is left out, but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.
+The most crowded trains of each route on an average Tuesday, 2026-10-20, including fare evaders. [How to read this](#how-to-read-this).
 
-- Train: when the train leaves its first stop, and its first and last stops.
-- Peak Load: the riders on board where the train is fullest.
-- Peak Between: the two stops the train is between when it is fullest.
-- Leaving At: when it leaves the first of those two stops.
-- Days Run: the number of days the train ran, among the days that are averaged.
+## Charts
 
-Produced by `mta-od-data ridership --by trip --month 2026-10 --each-day --markdown-out src/mta_od_data/ridership/2026-10/by_trip.md`.
+### Each Route's Most Crowded Train
+
+<details open>
+<summary>Chart</summary>
+
+![Each Route's Most Crowded Train](by_trip-peak-load.svg)
+
+</details>
+
+### Each Route's Most Crowded Train, per Car\*
+
+<details open>
+<summary>Chart</summary>
+
+![Each Route's Most Crowded Train, per Car\*](by_trip-peak-per-car.svg)
+
+</details>
 
 ## Table
 
@@ -55,22 +64,17 @@ Produced by `mta-od-data ridership --by trip --month 2026-10 --each-day --markdo
 
 </details>
 
-## Charts
+## How to Read This
 
-### Each Route's Most Crowded Train
+- Peak Load: the riders on board where the train is fullest, averaged over the days it runs.
+- Leaving At: when it leaves the first of the Peak Between stops.
+- Days Run: how many of the averaged days it ran.
 
-<details open>
-<summary>Chart</summary>
+Trains on different dates count as the same train if their route, direction, stops, and first departure match.
+A train is only listed if it's fullest between two stops that at least a tenth of its route's trains stop at.
 
-![Each Route's Most Crowded Train](by_trip-peak-load.svg)
+The source is the MTA's origin-destination (OD) data.
+Riders, including fare evaders, are for an average Tuesday, based on 4 Tuesdays, all counted as 2026-10-20, as `raptor assign-range` routes them.
+[Method and details](/raptor/README.md#the-reports-in-srcmta_od_dataridership).
 
-</details>
-
-### Each Route's Most Crowded Train, per Car\*
-
-<details open>
-<summary>Chart</summary>
-
-![Each Route's Most Crowded Train, per Car\*](by_trip-peak-per-car.svg)
-
-</details>
+Produced by `mta-od-data ridership --by trip --month 2026-10 --each-day --markdown-out src/mta_od_data/ridership/2026-10/by_trip.md`.
