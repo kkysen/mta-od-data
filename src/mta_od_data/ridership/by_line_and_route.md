@@ -1,8 +1,18 @@
 # Ridership by Line and Route
 
-Average weekday riders with fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22 (as `raptor assign-range` routes them).
-The 2019 column scales the OD data on these dates to 2019's counted station entries.
-The peak hour is the hour, by when it starts, with the most riders in the Aug-Dec 2025 column on its trains there (getting on or off at a place, boarding a route, or joining a line), and those riders.
+This report splits each line's ridership by route.
+Line ridership is everyone on a train over any part of the line's track, including riders just passing through.
+A rider's trip counts once for each line and route, even if it rides them more than once.
+A line with express tracks also has separate rows for its `local` and `express` tracks.
+A route with an express variant (![5](/src/mta_od_data/bullets/5.svg) ![6](/src/mta_od_data/bullets/6.svg) ![7](/src/mta_od_data/bullets/7.svg) ![F](/src/mta_od_data/bullets/F.svg)) has three rows: for example, `5` counts all its riders, `5L` those on local trains, and `5X` those on express trains.
+
+The figures are averages per weekday, including fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22.
+The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
+The Aug-Dec 2025 column shows the riders in the OD data for these dates, without scaling.
+The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+
+- Peak Hour: the hour with the most riders joining the line, by the Aug-Dec 2025 figures. It is labeled with the time it starts. Riders join a line by getting on a train there, or by already being on board when the train enters the line's track.
+- Riders in Peak Hour: the riders who join in that hour.
 
 Produced by `mta-od-data ridership --by line --by route --markdown-out src/mta_od_data/ridership/by_line_and_route.md`.
 

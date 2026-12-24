@@ -59,8 +59,8 @@ def over(tracks: Tracks, route: str, a: str, b: str) -> list[tuple[str, str, str
 
 
 def test_a_cars_loads(config: Config) -> None:
-    # The fleet plan's guideline loads, which are AW2's 3 square feet a standee,
-    # and AW3's 2.
+    # The fleet plan's guideline loads are the AW2 loads,
+    # which allow 3 square feet per standee. AW3 allows 2.
     a = config.cars["A Division"].capacity(4)
     assert (a.guideline, a.aw2, a.aw3) == (110, 110, 40 + 70 * 1.5)
     # Fewer seats leave more room to stand, but the same guideline.
@@ -77,19 +77,20 @@ def test_the_guideline_falls_with_trains_less_often(config: Config) -> None:
 
 
 def test_routes_on_one_schedule_share_its_headway(config: Config) -> None:
-    # 8 AM: 8 of each is a train every 3.75 minutes, not 7.5.
+    # At 8 AM, 8 N and 8 W trains an hour make a train every 3.75 minutes,
+    # not every 7.5.
     both = config.capacity({"N": 8, "W": 8}, 8 * 4)
     assert both.guideline == both.aw2 == 16 * 8 * 175
     alone = config.capacity({"N": 8}, 8 * 4)
     assert alone.guideline == 8 * 8 * 145
-    # Express trains are their route's.
+    # Express trains count as their route's trains.
     assert config.capacity({"7": 8, "7X": 8}, 8 * 4).guideline == 16 * 11 * 110
-    # Noon is off-peak however often they come.
+    # Noon is off-peak however often trains come.
     assert config.capacity({"N": 16}, 12 * 4).guideline == 16 * 8 * 90
 
 
 def test_a_routes_trains_by_how_many_there_are(config: Config) -> None:
-    # The C's 9 trains of 8 R179s and 10 of 10 R211s.
+    # The C's 19 trains: 9 with 8 R179 cars, and 10 with 10 R211 cars.
     c = config.capacity({"C": 19}, 8 * 4)
     assert c.aw2 == pytest.approx((9 * 8 + 10 * 10) * 145)
 
@@ -106,7 +107,7 @@ def test_express_and_local_trains_are_on_their_own_tracks(tracks: Tracks) -> Non
     assert over(tracks, "2", "127", "128") == [("Broadway-7 Av express", "127", "128")]
     assert over(tracks, "1", "127", "128") == [("Broadway-7 Av local", "127", "128")]
     assert over(tracks, "1", "128", "127") == [("Broadway-7 Av local", "128", "127")]
-    # Past 161 St-Yankee Stadium, which has no express platform.
+    # Express trains pass 161 St-Yankee Stadium, which has no express platform.
     assert over(tracks, "D", "D07", "D13") == [("Concourse express", "D07", "D13")]
 
 
@@ -115,7 +116,7 @@ def test_skipping_a_station_goes_over_both_sides_of_it(tracks: Tracks) -> None:
         ("Jamaica local", "J27", "J28"),
         ("Jamaica local", "J28", "J29"),
     ]
-    # And where the station is another line's.
+    # The same when the skipped station is on another line.
     assert over(tracks, "4", "621", "415") == [
         ("Lexington Av", "621", "416"),
         ("Jerome Av local", "416", "415"),
@@ -153,12 +154,13 @@ def test_areas_are_inside_each_other(config: Config) -> None:
 def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     tracks: Tracks, config: Config
 ) -> None:
-    # The L into Manhattan, 7:30 to 9:15 AM, a train and a load each 15 minutes.
+    # The L into Manhattan, 7:30 to 9:15 AM,
+    # with 5 trains and a load every 15 minutes.
     riders = [100.0, 900.0, 1000.0, 1000.0, 1100.0, 800.0, 100.0]
     rows: list[TrainRow] = [
         ("L", "N", "L08", "L06", 30 + i, r, 5.0) for i, r in enumerate(riders)
     ]
-    # Fewer farther on, and the other way.
+    # Fewer riders farther on, and in the other direction.
     rows += [("L", "N", "L06", "L05", q, r / 2, n) for *_, q, r, n in rows]
     rows += [("L", "S", "L06", "L08", 32, 50.0, 1.0)]
     got = loads(rows, tracks, config, 1)[Measure.RIDERS]
@@ -168,7 +170,8 @@ def test_the_peak_hour_is_the_60_minutes_with_the_most_riders(
     assert (north.peak.riders, north.peak.trains) == (4000, 20)
     assert north.peak.routes == (("L", 20),)
     assert north.peak.capacity.aw2 == 20 * 8 * 145
-    # The same trains' track, and into Manhattan, but not Midtown.
+    # The same load is its track's, and counts as entering Manhattan,
+    # but not Midtown.
     assert north.peak in [x.peak for x in got.tracks]
     # Every interstation has a load, not only each track's highest.
     assert {(x.a, x.b): x.peak.riders for x in got.interstations} == {
@@ -188,7 +191,7 @@ def test_a_hop_on_no_line_is_counted_as_off_them(
 ) -> None:
     rows: list[TrainRow] = [
         ("7", "N", "726", "701", 32, 10.0, 2.0),
-        # The next morning's, counted on its own date.
+        # The next morning's train, which is counted on its own date.
         ("7", "N", "726", "701", 32 + 96, 0.0, 2.0),
     ]
     got = loads(rows, tracks, config, 1)[Measure.RIDERS]
@@ -231,10 +234,10 @@ def test_a_charts_labels_and_axis_have_headings() -> None:
     svg = table_charts(table, 2, "", [chart])["x"]
     assert ">Line</text>" in svg
     assert ">Route</text>" in svg
-    # Above and below the bars, with its numbers.
+    # The heading and the axis numbers appear both above and below the bars.
     assert svg.count(">Riders per Weekday</text>") == 2
     assert svg.count(">1,000</text>") == 2
-    # Headed as they're given, if not as the table's columns.
+    # A `label` function's headings are used instead of the table's column names.
     named = replace(chart, label=lambda row: {"Where": row["Line"]})
     svg = table_charts(table, 2, "", [named])["x"]
     assert ">Where</text>" in svg
@@ -247,7 +250,8 @@ def test_a_charts_stations_are_stacked() -> None:
     # A long name is split in two, and a short one isn't.
     long = "Sutphin Blvd-Archer Av-JFK"
     assert stacked(long) == "Sutphin Blvd-\nArcher Av-JFK"
-    # At a hyphen or slash before a space, even if that's less even.
+    # It splits at a hyphen or slash rather than a space,
+    # even if the two lines come out less even.
     assert stacked("Lexington Av/53 St") == "Lexington Av/\n53 St"
     assert stacked("138 St-Grand Concourse") == "138 St-\nGrand Concourse"
     assert stacked("Court Sq-23 St") == "Court Sq-23 St"
@@ -270,13 +274,14 @@ def test_a_charts_routes_are_beside_their_own_stations() -> None:
             (atlantic, "1 [W]", canal),
         ]
     ) == ("Atlantic Av\n\nDeKalb Av", "10 [N]\n1 [W]\n9 [Q]", canal)
-    # The same ones once, in the middle, though its name is on two lines.
+    # With one route, its trains are listed once, centered,
+    # even if a station's name takes two lines.
     assert matched([("1 Av", "9 [L]", "Jackson Hts-Roosevelt Av")]) == (
         "1 Av",
         "9 [L]",
         "Jackson Hts-\nRoosevelt Av",
     )
-    # A name on two lines leaves room for both.
+    # A name on two lines leaves room for both lines in the other columns.
     assert matched(
         [("Jackson Hts-Roosevelt Av", "8 [F]", "21 St"), ("36 St", "7 [M]", "21 St")]
     ) == ("Jackson Hts-\nRoosevelt Av\n36 St", "8 [F]\n\n7 [M]", "21 St")
@@ -285,7 +290,7 @@ def test_a_charts_routes_are_beside_their_own_stations() -> None:
 def test_a_tracks_routes_have_the_stations_they_stop_at(
     tracks: Tracks, config: Config
 ) -> None:
-    # Over the Manhattan Bridge, the N to Atlantic Av, and the Q to DeKalb Av.
+    # Over the Manhattan Bridge: the N runs to Atlantic Av, and the Q to DeKalb Av.
     rows: list[TrainRow] = [
         ("N", "S", "Q01", "R31", 32, 100.0, 5.0),
         ("Q", "S", "Q01", "R30", 32, 50.0, 4.0),
@@ -310,14 +315,16 @@ def test_a_charts_columns_share_their_space() -> None:
     long, short = "White Plains Rd", "8 Av"
     rows = [[long, short], [short, long]]
     ((left, _), (right, _)), end = label_columns(["", ""], rows, "lr")
-    # Each row has a long one and a short one, so there's no need for two long ones.
+    # Each row has one long name and one short name,
+    # so the columns don't need room for two long names.
     assert left == PAD
     assert right - left == label_width(long) + COLUMN_GAP + label_width(short)
     assert end == right + COLUMN_GAP
 
 
 def test_the_highest_load_is_on_its_own_day(tracks: Tracks, config: Config) -> None:
-    # More riders on a weekday to 1 Av, and on a Saturday on to 3 Av.
+    # A weekday has more riders from Bedford Av to 1 Av,
+    # and a Saturday has more from 1 Av on to 3 Av.
     def on(first: float, second: float) -> PeakLoads:
         rows: list[TrainRow] = [
             ("L", "N", "L06", "L05", 32, second, 2.0),
@@ -330,7 +337,7 @@ def test_the_highest_load_is_on_its_own_day(tracks: Tracks, config: Config) -> N
         (("L08",), ("L06",)): (WEEKDAY, 300),
         (("L06",), ("L05",)): (SATURDAY, 200),
     }
-    # A route and a track have one highest each way.
+    # A route and a track have one highest load in each direction.
     assert [(x.a, x.peak.day) for x in got.routes] == [(("L08",), WEEKDAY)]
     assert [(x.a, x.peak.day) for x in got.tracks] == [(("L08",), WEEKDAY)]
     into = next(x for x in got.areas if x.name == "Manhattan" and x.entering)
@@ -368,11 +375,14 @@ def test_a_report_says_which_days_its_of() -> None:
     assert [d.of(manifest).dates for d in (WEEKDAY, SATURDAY)] == [(0,), (1,)]
     subtitle, riders = described([SATURDAY], manifest, "", "each load")
     assert subtitle == "Average Saturday, 2026-10-17"
-    assert "Average Saturday riders, over 4 Saturdays as on 2026-10-17 (" in riders
+    assert "an average Saturday, based on 4 Saturdays, all counted as" in riders
     subtitle, riders = described([WEEKDAY, SATURDAY], manifest, "", "each load")
     highest = "the highest of an average weekday's and Saturday's"
     assert subtitle == f"T{highest[1:]}, 2026-10-16 to 2026-10-17"
-    assert riders.startswith(f"Riders, each load {highest}, over 5 weekdays and 4 ")
+    assert riders.startswith("Riders are averaged over 5 weekdays and 4 ")
+    assert riders.endswith(
+        "For each load, the highest of its weekday and Saturday averages is shown."
+    )
 
 
 def test_the_fullest_hour_can_be_one_with_fewer_riders(
@@ -380,14 +390,15 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
 ) -> None:
     l_train = 8 * 145
     rows: list[TrainRow] = [
-        # 8 AM has the most riders, noon fuller trains,
+        # 8 AM has the most riders, but noon has fuller trains.
         ("L", "N", "L08", "L06", 32, 9 * l_train, 18.0),
         ("L", "N", "L08", "L06", 48, 4 * l_train, 5.0),
-        # 5 AM one train that's still fuller, so it's only added,
+        # 5 AM has a single train that's fuller still, so that hour is only added.
         ("L", "N", "L08", "L06", 20, 0.9 * l_train, 1.0),
-        # and midnight one fuller than that, but only on some days, so it doesn't count.
+        # Midnight's train is even fuller,
+        # but it runs only on some days, so it doesn't count.
         ("L", "N", "L08", "L06", 96, 0.2 * l_train, 0.2),
-        # Not unless there's nothing else.
+        # Such a train counts only if there's nothing else, as for the H.
         ("H", "S", "H04", "H12", 40, 20.0, 0.2),
     ]
     got = loads(rows, tracks, config, 1)
@@ -400,6 +411,6 @@ def test_the_fullest_hour_can_be_one_with_fewer_riders(
     assert quarters[Measure.SHARE]["H"] <= 40 < quarters[Measure.SHARE]["H"] + 4
 
     both = with_few(got[Measure.SHARE], got[Measure.FEW])
-    # The H's, the L's at 5 AM, and the L's at noon.
+    # Shown: the H's hour, and the L's 5 AM and noon hours.
     for shown in (both.routes, both.tracks, both.interstations):
         assert sorted(round(x.peak.trains, 1) for x in shown) == [0.2, 1.0, 5.0]

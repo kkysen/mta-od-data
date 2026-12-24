@@ -1,8 +1,20 @@
 # Ridership by Complex
 
-Average weekday riders with fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22 (as `raptor assign-range` routes them).
-The 2019 column scales the OD data on these dates to 2019's counted station entries.
-The peak hour is the hour, by when it starts, with the most riders in the Sep 2025 column on its trains there (getting on or off at a place, boarding a route, or joining a line), and those riders.
+This report counts the riders getting on and off trains at each station complex, a group of stations joined by free transfers.
+It also counts riders changing trains there, and riders staying on trains that stop there.
+
+The figures are averages per weekday, including fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22.
+The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
+The Sep 2025 column shows the riders in the OD data for these dates, without scaling.
+The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+
+- On + Off: riders getting on or off trains. A rider changing trains counts both getting off and getting on.
+- Only On + Off is shown for every way of counting riders. The other columns use the Sep 2025 riders.
+- Transfers On + Off: the part of On + Off that is transfers, meaning every time getting on except the first of a rider's trip, and every time getting off except the last.
+- Riders Transferring: riders changing from one train to another. Each change counts once, though it is both an off and an on. If a rider gets off in one place and walks to get on in another, the change counts in both.
+- Staying On: riders who stay on a train that stops there.
+- Peak Hour: the hour with the most riders getting on or off, by the Sep 2025 figures. It is labeled with the time it starts.
+- On + Off in Peak Hour: the riders getting on or off in that hour.
 
 Produced by `mta-od-data ridership --by complex --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/by_complex.md`.
 
@@ -439,7 +451,7 @@ Produced by `mta-od-data ridership --by complex --month 2025-09 --markdown-out s
 | Beach 98 St (![A](/src/mta_od_data/bullets/A.svg) ![S](/src/mta_od_data/bullets/S.svg)) | 726 | 1,539 | 368 | 358 | 0 | 0 | 1,634 | 7:00 AM | 67 |
 | Beach 105 St (![A](/src/mta_od_data/bullets/A.svg) ![S](/src/mta_od_data/bullets/S.svg)) | 491 | 747 | 248 | 243 | 0 | 0 | 1,170 | 7:00 AM | 54 |
 
-Also as one complex, as riders walk between them without a fare: Times Sq-42 St/PABT/Bryant Pk/5 Av (![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![7](/src/mta_od_data/bullets/7.svg) ![A](/src/mta_od_data/bullets/A.svg) ![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg) ![D](/src/mta_od_data/bullets/D.svg) ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) ![S](/src/mta_od_data/bullets/S.svg) ![W](/src/mta_od_data/bullets/W.svg)), of Times Sq-42 St/PABT (![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![7](/src/mta_od_data/bullets/7.svg) ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) ![S](/src/mta_od_data/bullets/S.svg) ![W](/src/mta_od_data/bullets/W.svg)) and 42 St-Bryant Pk/5 Av (![7](/src/mta_od_data/bullets/7.svg) ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)). Riders staying on a train stopping at more than one of them count at each.
+Some rows combine complexes that riders can walk between without paying another fare: Times Sq-42 St/PABT/Bryant Pk/5 Av (![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![7](/src/mta_od_data/bullets/7.svg) ![A](/src/mta_od_data/bullets/A.svg) ![B](/src/mta_od_data/bullets/B.svg) ![C](/src/mta_od_data/bullets/C.svg) ![D](/src/mta_od_data/bullets/D.svg) ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) ![S](/src/mta_od_data/bullets/S.svg) ![W](/src/mta_od_data/bullets/W.svg)) combines Times Sq-42 St/PABT (![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![7](/src/mta_od_data/bullets/7.svg) ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) ![S](/src/mta_od_data/bullets/S.svg) ![W](/src/mta_od_data/bullets/W.svg)) and 42 St-Bryant Pk/5 Av (![7](/src/mta_od_data/bullets/7.svg) ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg)). Each of those complexes also has its own row. In a combined row, a rider who stays on a train that stops at more than one of its complexes counts once at each.
 
 </details>
 

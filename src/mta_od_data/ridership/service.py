@@ -1,13 +1,15 @@
 """Each route's track and trips on a date, from its GTFS feed:
 route km, trips, and train-km for `mta-od-data ridership --by route`,
-and each route's platforms' directions.
+and the platform directions of each route's stops.
 
-A route's route km is the track its regular weekday service runs:
-stop-to-stop segments at least `REGULAR_SHARE` of a route's weekday trips run,
-so a few trips a day to a far terminal don't double a line's length.
-Segments one of its trips skips past (express over local) don't add to it.
-Train-km is every trip on the date, at its own length, rare ones included.
-Lengths are along the feed's shapes.
+A route's route km is the length of track its regular weekday service runs on.
+A segment between two stops counts
+if at least `REGULAR_SHARE` of the route's weekday trips run it,
+so that a few trips a day to a far terminal don't double a line's length.
+A segment that skips past a stop of another of the trips
+(express track alongside local) isn't added again.
+Train-km is the length of every trip on the date, including rare ones.
+Lengths are measured along the feed's shapes.
 """
 
 from collections import Counter, defaultdict
@@ -26,7 +28,8 @@ from mta_od_data.analyze.common import Coord, haversine
 from mta_od_data.artifacts import CACHE, cached_value, modules
 from mta_od_data.artifacts import key as artifact_key
 
-# The share of a route's weekday trips a segment needs to count towards its route km.
+# The share of a route's weekday trips that must run a segment
+# for it to count towards the route km.
 REGULAR_SHARE = 0.10
 
 type Segment = frozenset[str]
@@ -34,7 +37,7 @@ type Segment = frozenset[str]
 
 @dataclass(frozen=True, slots=True)
 class Pattern:
-    """Trips of one route stopping at the same parent stops along the same shape."""
+    """Trips of one route that stop at the same parent stops along the same shape."""
 
     route: str
     service: str
@@ -48,9 +51,10 @@ class Pattern:
 
 
 def along_shape(shape: list[Coord], stops: list[Coord]) -> list[float]:
-    """Metres along `shape` between consecutive `stops`,
-    each stop at the nearest shape point at or after the previous stop's.
-    Straight lines if there's no shape."""
+    """Metres along `shape` between consecutive `stops`.
+    Each stop is placed at the nearest shape point
+    at or after the previous stop's point.
+    If there's no shape, distances are straight lines."""
     if not shape:
         return [haversine(a, b) for a, b in pairwise(stops)]
     cumulative = [0.0]
@@ -67,13 +71,14 @@ def along_shape(shape: list[Coord], stops: list[Coord]) -> list[float]:
 
 @dataclass(frozen=True, slots=True)
 class Feed:
-    # Pattern and its trip count, across all services.
+    # Each pattern and its number of trips, across all services.
     patterns: dict[Pattern, int]
     # `calendar.txt` rows: service, weekdays it runs (Monday is 0), first and last date.
     calendar: list[tuple[str, frozenset[int], date, date]]
     # `calendar_dates.txt`: (service, date) to whether it's added (or removed).
     exceptions: dict[tuple[str, date], bool]
-    # Each route's consecutive parent stops to their platforms' directions,
+    # Maps each route's pairs of consecutive parent stops
+    # to the directions of their platforms,
     # e.g. ("1", "120", "121"): ("N", "N") for `120N` then `121N`.
     directions: dict[tuple[str, str, str], tuple[str, str]]
 
@@ -100,7 +105,7 @@ def parse_date(s: str) -> date:
     return date(int(s[:4]), int(s[4:6]), int(s[6:]))
 
 
-# A feed's trips' route, service, shape, and the platforms they stop at, in order.
+# A trip's route, service, shape, and the platforms it stops at, in order.
 type TripStops = tuple[str, str, str, tuple[str, ...]]
 
 
@@ -111,8 +116,8 @@ def rows(z: ZipFile, name: str) -> Iterable[dict[str, str]]:
 
 
 def trip_stops(z: ZipFile) -> Counter[TripStops]:
-    """The feed's trips, counted by route, service, shape,
-    and the platforms they stop at, e.g. `101N`, `103N`."""
+    """The number of the feed's trips with each route, service, shape,
+    and list of platforms they stop at, e.g. `101N`, `103N`."""
     trips = {
         r["trip_id"]: (r["route_id"], r["service_id"], r["shape_id"])
         for r in rows(z, "trips.txt")
@@ -130,8 +135,8 @@ def trip_stops(z: ZipFile) -> Counter[TripStops]:
 def stop_directions(
     keys: Iterable[TripStops],
 ) -> dict[tuple[str, str, str], tuple[str, str]]:
-    """Each route's consecutive parent stops to their platforms' directions,
-    as in `Feed.directions`."""
+    """Maps each route's pairs of consecutive parent stops
+    to the directions of their platforms, as in `Feed.directions`."""
     directions: dict[tuple[str, str, str], tuple[str, str]] = {}
     for route, _, _, stops in keys:
         for a, b in pairwise(stops):
@@ -141,9 +146,10 @@ def stop_directions(
 
 @cache
 def load_feed(path: Path) -> Feed:
-    """The feed, parsed once and kept in the cache,
-    keyed on the feed by content and on this module's code,
-    and read once more in each process."""
+    """The parsed feed.
+    It's parsed once and cached on disk,
+    keyed on the feed's content and this module's code,
+    and each process reads the cache only once."""
     entry = artifact_key([*modules(__name__), path.resolve()], [], ())
     return cached_value(CACHE / "feeds" / f"{entry}.pickle", lambda: parse_feed(path))
 
@@ -198,7 +204,7 @@ def parse_feed(path: Path) -> Feed:
 
 
 def segment_lengths(patterns: Iterable[Pattern]) -> dict[Segment, float]:
-    """Each segment's median measured length, across patterns and directions."""
+    """The median measured length of each segment, across patterns and directions."""
     measured: defaultdict[Segment, list[float]] = defaultdict(list)
     for p in patterns:
         for segment, length in zip(p.segments, p.lengths, strict=True):
@@ -207,7 +213,7 @@ def segment_lengths(patterns: Iterable[Pattern]) -> dict[Segment, float]:
 
 
 def regular_segments(patterns: Mapping[Pattern, int]) -> set[Segment]:
-    """Segments at least `REGULAR_SHARE` of these trips run."""
+    """The segments that at least `REGULAR_SHARE` of these trips run."""
     trips: Counter[Segment] = Counter()
     for p, n in patterns.items():
         for segment in set(p.segments):
@@ -219,7 +225,8 @@ def regular_segments(patterns: Mapping[Pattern, int]) -> set[Segment]:
 def route_length(
     patterns: Mapping[Pattern, int], lengths: Mapping[Segment, float]
 ) -> float:
-    """Metres of track the routes of `patterns` regularly run, each segment once."""
+    """Metres of track that the routes of `patterns` regularly run,
+    counting each segment once."""
     by_route: defaultdict[str, dict[Pattern, int]] = defaultdict(dict)
     for p, n in patterns.items():
         by_route[p.route][p] = n

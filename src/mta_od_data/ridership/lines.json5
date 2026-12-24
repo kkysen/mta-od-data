@@ -1,20 +1,22 @@
 // Named lines for `mta-od-data ridership --by line`:
-// a path rides a line if one of its rides goes between two stops
-// one after the other in one of the line's lists (GTFS parent stop IDs), either way,
-// whatever its route.
+// a path rides a line if one of its rides goes, in either direction,
+// between two stops that are next to each other in one of the line's lists
+// (of GTFS parent stop IDs), whatever its route.
 //
 // A trunk with express tracks lists its stops in order on each:
 // `local` (every station the local tracks pass),
 // and `express` (the stations express trains stop at),
 // and is three lines: the trunk, `<trunk> local`, and `<trunk> express`.
-// A hop in both, between express stations with no station between,
-// is on the express tracks on `express_routes`' trains and on the local tracks on others'.
-// `tracks` are a trunk's other stops in order, with no express tracks,
-// counted only as the trunk.
-// A list in `tracks` can be `{routes, stops}`: track only `routes`' trains ride,
-// where another line's stations, on another level, share its stop IDs.
-// A short list joins a trunk to the next one where their trains cross over,
-// so a ride through the junction is on the trunk.
+// A hop can be in both lists, between express stations with no station in between.
+// `express_routes`' trains then ride it on the express tracks,
+// and other routes' trains ride it on the local tracks.
+// `tracks` are lists of a trunk's other stops in order, without express tracks,
+// which only count as the trunk.
+// A list in `tracks` can be `{routes, stops}`,
+// for track that only `routes`' trains ride,
+// where another line's stations on another level have the same stop IDs.
+// A short list connects a trunk to the next one where trains cross between them,
+// so that a ride through the junction counts for the trunk.
 {
   // IRT
 
@@ -22,8 +24,9 @@
     tracks: [
       // Van Cortlandt Park-242 St to 103 St.
       ["101", "103", "104", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120"],
-      // Chambers St to South Ferry, and the 2 and 3's Clark St tunnel's
-      // Park Place, Fulton St, and Wall St.
+      // Chambers St to South Ferry,
+      // and the 2 and 3's Park Place, Fulton St, and Wall St,
+      // towards the Clark St tunnel.
       ["137", "138", "139", "142"],
       ["137", "228", "229", "230"],
     ],
@@ -195,7 +198,7 @@
     local: [["F01", "F02", "F03", "F04", "F05", "F06", "F07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G18", "G19", "G20", "G21"]],
     express: [["F01", "F03", "F06", "G08", "G14", "G21"]],
   },
-  // Queens Blvd's stretches, each only its own hops.
+  // Sections of Queens Blvd, each with only its own hops.
   "Hillside Av": {
     // Jamaica-179 St to Briarwood, and the E's rush-hour express past Briarwood.
     local: [["F01", "F02", "F03", "F04", "F05"]],
@@ -261,7 +264,7 @@
     local: [["A41", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F29", "F30", "F31", "F32", "F33", "F34", "F35"]],
     express: [["A41", "F24", "F27", "F35"]],
   },
-  // Culver's stretches either side of Church Av.
+  // Sections of the Culver line on either side of Church Av.
   "Upper Culver": {
     // Jay St-MetroTech to Church Av.
     local: [["A41", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27"]],

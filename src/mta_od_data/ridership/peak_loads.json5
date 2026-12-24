@@ -1,11 +1,12 @@
-// What `mta-od-data peak-loads` counts loads against, and across what lines.
+// The capacities that `mta-od-data peak-loads` compares loads with,
+// and the tracks and areas it counts loads on.
 {
-  // NYCT's loading guidelines, riders a car, from the tables in
-  // "Subway Guideline Revisions" (July 2025), https://www.mta.info/document/179601,
-  // the same peak loads as Table 7 of the "Rail Fleet Asset Management Plan"
+  // NYCT's loading guidelines, in riders per car, from the tables in
+  // "Subway Guideline Revisions" (July 2025), https://www.mta.info/document/179601.
+  // These are the same peak loads as in Table 7 of the "Rail Fleet Asset Management Plan"
   // (version 5.0, November 2023),
   // https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management.
-  // `peak` is by minutes between trains, `off_peak` whatever they are.
+  // `peak` depends on the minutes between trains; `off_peak` doesn't.
   guidelines: {
     "51 ft": {
       peak: {"4": 110, "5": 105, "6": 100, "7.5": 95, "10": 90},
@@ -20,14 +21,16 @@
       off_peak: 90,
     },
   },
-  // When `peak` applies, in hours. No guideline is given for the hours between
-  // these and the off-peak ones, from 10:30 AM to 3:00 PM and from 8:00 PM,
-  // so they count as off-peak.
+  // When `peak` applies, in hours.
+  // The off-peak hours are 10:30 AM to 3:00 PM, and from 8:00 PM.
+  // No guideline is given for the hours between those and the peak,
+  // so they count as off-peak too.
   peak_periods: [[7, 9.5], [16, 18.5]],
-  // Each kind of car: its guidelines, and its seats.
+  // Each kind of car's guideline and seats.
   // The same document has 42 seats a car on the R143, R160, and R179,
-  // and 30 on the R211, held to the same loads.
-  // Of the others it has only 125% of a seated load, 50 and 90 riders, so 40 and 72.
+  // and 30 on the R211, with the same guideline loads.
+  // For the other cars, it only gives 125% of a seated load, 50 and 90 riders,
+  // which means 40 and 72 seats.
   // The R142's and R142A's specifications have 34 seats in a car with a cab and 40 in one without.
   // (Wikipedia has 42 to 44 on the R62s, 42 to 44 on the R160, and 70 to 76 on the R46.)
   cars: {
@@ -37,11 +40,11 @@
     "R211": {guideline: "60 ft", seats: 30},
     "R46, R68, or R68A": {guideline: "75 ft", seats: 72},
   },
-  // Each route's trains, `[cars, kind]`,
-  // with how many trains there are of each, if more than one.
+  // Each route's trains, as `[cars, kind]`,
+  // plus the number of trains of each, if the route has more than one kind.
   // From NYCT's car assignments effective November 2, 2025
   // (Electric Railroaders' Association Bulletin, November 2025),
-  // but the A and B, which run mostly R211s.
+  // except the A and B, which run mostly R211s.
   trains: {
     "1": [[10, "A Division"]],
     "2": [[10, "A Division"]],
@@ -75,43 +78,45 @@
     "FS": [[2, "R46, R68, or R68A"]],
     "H": [[5, "R143, R160, or R179"]],
   },
-  // Routes' trains since, by when they changed.
+  // Changes to routes' trains, keyed by the date they changed.
   // The D has had some R211s since July 1, 2026, but how many isn't published,
-  // so it's still all R68s here: 10 R211s hold 1,450 at AW2, against 8 R68s' 1,400.
+  // so it's still all R68s here.
+  // At AW2, 10 R211s hold 1,450 riders, and 8 R68s hold 1,400.
   trains_since: {
     // https://railway-news.com/new-york-mta-introduces-r211-train-cars-on-rockaway-park-shuttle/
     "2026-06-22": {
       "H": [[5, "R211"]],
     },
   },
-  // Routes on one schedule, whose trains count as one route's for the guidelines,
-  // as the same document says, besides each route and its own express.
+  // Routes that share a schedule. For the guidelines, their trains count as one route's,
+  // as the same document says, as do each route and its own express.
   one_schedule: [["N", "W"], ["J", "Z"]],
-  // Trains going past a station with no stop on the same tracks as those stopping,
-  // where `lines.json5` has no one list with all three: counted between each two.
+  // Trains that pass a station without stopping, on the same tracks as trains that stop there,
+  // where no single list in `lines.json5` has all three stops.
+  // They're counted between each pair of stops.
   passes: [
     // Some 4s in rush hours go past 138 St-Grand Concourse.
     ["415", "416", "621"],
     // The Z goes past 121 St.
     ["G06", "J12", "J13"],
   ],
-  // Tracks between different pairs of stops that are the same where they meet,
-  // as in a tunnel or on a bridge: counted together.
+  // Pairs of stops whose tracks are shared for part of the way,
+  // such as in a tunnel or on a bridge. Their trains are counted together.
   same: [
-    // The 60 St tunnel, from Astoria and from Queens Blvd.
+    // The 60 St tunnel, used from Astoria and from Queens Blvd.
     [["R09", "R11"], ["G21", "R11"]],
     // The Manhattan Bridge's south tracks, stopping at DeKalb Av or not.
     [["Q01", "R30"], ["Q01", "R31"]],
-    // And its north tracks.
+    // And the Manhattan Bridge's north tracks.
     [["D22", "R30"], ["D22", "R31"]],
-    // The 63 St tunnel, from the express tracks or the local.
+    // The 63 St tunnel, used from the express or the local tracks.
     [["G14", "B04"], ["G20", "B04"]],
   ],
-  // Areas to count the loads into and out of, by the stops in them.
-  // A stop is in it if its station is, on the MTA's list of them.
+  // The areas to count loads into and out of, listed by their stops.
+  // A stop is in an area if the MTA's station list puts its station there.
   areas: {
-    // The island: not Marble Hill, nor Roosevelt Island,
-    // so the loads are the ones over or under the rivers beside it.
+    // Manhattan Island, without Marble Hill or Roosevelt Island,
+    // so the loads are those over or under the rivers around it.
     "Manhattan": [
       "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118",
       "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130",
@@ -138,7 +143,7 @@
       "M18", "M19", "M20", "M21", "M22", "M23", "Q01", "R11", "R13", "R14", "R15", "R16",
       "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27",
     ],
-    // Every station named for 34 St to 60 St, with 33 St on Lexington Av.
+    // Every station named for a street from 34 St to 60 St, plus 33 St on Lexington Av.
     "Midtown (34 St to 60 St)": [
       "125", "126", "127", "128", "629", "630", "631", "632", "723", "724", "725", "726",
       "901", "902", "A24", "A25", "A27", "A28", "B10", "D14", "D15", "D16", "D17", "F11",

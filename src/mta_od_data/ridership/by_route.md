@@ -1,8 +1,21 @@
 # Ridership by Route
 
-Average weekday riders with fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22 (as `raptor assign-range` routes them).
-The 2019 column scales the OD data on these dates to 2019's counted station entries.
-The peak hour is the hour, by when it starts, with the most riders in the Aug-Dec 2025 column on its trains there (getting on or off at a place, boarding a route, or joining a line), and those riders.
+This report counts the riders on each route.
+A rider's trip counts once for each route, even if it rides it twice.
+A route with an express variant (![5](/src/mta_od_data/bullets/5.svg) ![6](/src/mta_od_data/bullets/6.svg) ![7](/src/mta_od_data/bullets/7.svg) ![F](/src/mta_od_data/bullets/F.svg)) has three rows: for example, `5` counts all its riders, `5L` those on local trains, and `5X` those on express trains.
+The Staten Island Railway isn't included, as the OD data only covers the subway.
+
+The figures are averages per weekday, including fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22.
+The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
+The Aug-Dec 2025 column shows the riders in the OD data for these dates, without scaling.
+The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+
+- Route-km: the length of track the route normally runs on weekdays. Track used by fewer than 10% of its weekday trips doesn't count, and track that local and express trains share counts once.
+- Trips: the trains run per weekday, counting both directions.
+- Train-km: the distance all those trips cover, rare ones included.
+- Per Route-km, Per Train-km, and Per Car\*-km: the Aug-Dec 2025 riders divided by Route-km, by Train-km, and by car-km. Car-km is Train-km times the number of cars in the train.
+- Peak Hour: the hour with the most riders getting on the route's trains, by the Aug-Dec 2025 figures. It is labeled with the time it starts.
+- Riders in Peak Hour: the riders getting on in that hour.
 
 Produced by `mta-od-data ridership --by route --markdown-out src/mta_od_data/ridership/by_route.md`.
 
@@ -45,7 +58,7 @@ Produced by `mta-od-data ridership --by route --markdown-out src/mta_od_data/rid
 | ![Z](/src/mta_od_data/bullets/Z.svg) | 10,425 | 14,190 | 21.4 | 487 | 12 | 257 | 40.6 | 5.07 | 5:00 PM | 4,160 |
 | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 2,777 | 5,432 | 4.5 | 612 | 168 | 763 | 3.6 | 0.73 | 4:00 PM | 242 |
 
-\* A car is 60 ft of train, about one B Division car's length, so routes with different train lengths compare (`train_lengths.json5`).
+\* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`.
 
 </details>
 

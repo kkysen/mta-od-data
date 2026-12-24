@@ -2,26 +2,36 @@
 or line,
 from `mta-od-data raptor assign-range`'s paths.
 
-Each measure is a sum of paths' riders, so it's taken over
-each path's average over the manifest's dates (`load_path_riders`),
-once per way of counting riders (a column each):
-as in the OD data, and scaled to 2019's counted entries (`scale-od`'s factors),
-all with fare evaders unless `--no-fare-evasion`.
+Every measure is a sum of the riders on paths.
+So each path's riders are first averaged over the manifest's dates
+(`load_path_riders`),
+and the sums are taken over those averages.
+There is one column for each way of counting riders:
+as in the OD data, and scaled to 2019's counted entries (`scale-od`'s factors).
+Both include fare evaders unless `--no-fare-evasion` is given.
 
-- A place (complex, station, station direction)
-  counts each ride's boarding and alighting there,
-  which of those are transfers (not the journey's first boarding or last alighting),
-  riders transferring there, each change from one ride to the next once
-  at each place it gets off or on at (once if both),
-  and riders staying on a train stopping there.
-  With `--route` but not `--by route`, consecutive rides on `--route`'s routes
-  changing at the same stop are one ride: an N to R change at 59 St is neither.
-- A route counts each journey riding it once, however many of its rides are on it.
-  Routes with express variants (5X 6X 7X FX) count as the route, `5`,
-  and again as their local, `5L`, or express, `5X`, alone.
-- A line counts each journey with a ride on its track once:
-  between two stops one after the other on it (`lines.json5`),
-  as `raptor` paths list every stop a ride stops at.
+- A place (complex, station, station direction, or platform) counts:
+  - each ride that boards or alights there,
+  - which of those boardings and alightings are transfers
+    (all but the journey's first boarding and last alighting),
+  - riders transferring there: each change from one ride to the next counts
+    at the place where the rider gets off and the place where they get on,
+    or only once if those are the same place,
+  - and riders staying on a train that stops there.
+
+  With `--route` but not `--by route`,
+  two consecutive rides on `--route`'s routes that change at the same stop
+  count as one ride.
+  For example, an N to R change at 59 St is then neither a boarding nor an alighting.
+- A route counts each journey that rides it once,
+  however many of the journey's rides are on the route.
+  Riders on a route with an express variant (5X, 6X, 7X, FX)
+  count in the route's row, `5`,
+  and again in the local row, `5L`, or the express row, `5X`.
+- A line counts each journey that rides its track once.
+  A ride is on a line's track
+  if it goes between two stops that are next to each other on the line (`lines.json5`).
+  `raptor` paths list every stop a ride stops at.
 """
 
 from collections import Counter, defaultdict
@@ -71,10 +81,12 @@ from mta_od_data.ridership.trips import Train, highest_trains
 app = Typer()
 
 HERE = Path(__file__).parent
-# By default, scaled to 2019's counted entries (`scale-od --to-counts`),
-# before the pandemic.
-# Not also to the OD data's own year's: its trips are within ~1% of 2025's counts
-# systemwide, and 2% at 80% of stations, so that column barely differed.
+# By default, riders are also scaled to the entries counted in 2019
+# (`scale-od --to-counts`), before the pandemic.
+# There is no column scaled to the counts of the OD data's own year,
+# because it barely differed from the unscaled one:
+# the OD data's trips are within ~1% of 2025's counts systemwide,
+# and within 2% at 80% of stations.
 DEFAULT_SCALED_TO = 2019
 DEFAULT_LINES = HERE / "lines.json5"
 DIRECTION_LABELS = HERE / "direction_labels.json5"
@@ -82,19 +94,23 @@ DIRECTION_LABELS = HERE / "direction_labels.json5"
 PLATFORM_AREAS = HERE / "platform_areas.csv"
 DEFAULT_STATIONS = DATA / "stations.csv"
 DEFAULT_COMPLEXES = DATA / "complexes.csv"
-# A car is a length of train, so routes with different train lengths compare.
+# A "car" here is a fixed length of train,
+# so that routes with different train lengths can be compared.
 CAR_CHART_NOTE = f"*a car is {CAR_FT} ft of train"
 CAR_NOTE = (
-    f"\\* A car is {CAR_FT} ft of train, about one B Division car's length, "
-    "so routes with different train lengths compare (`train_lengths.json5`)."
+    f"\\* A car here means {CAR_FT} ft of train, "
+    "about the length of one B Division car. "
+    "This lets routes with different train lengths be compared. "
+    "Train lengths are in `train_lengths.json5`."
 )
 
 
 def busiest(
     rows: Iterable[tuple[Any, ...]],
 ) -> dict[tuple[Any, ...], tuple[int, float]]:
-    """Each key's busiest hour and its riders, from `(*key, hour, riders)` rows:
-    the earliest of any tied."""
+    """Each key's busiest hour and that hour's riders,
+    from `(*key, hour, riders)` rows.
+    If hours tie, the earliest one."""
     by_key: defaultdict[tuple[Any, ...], dict[int, float]] = defaultdict(dict)
     for *key, hour, riders in sorted(rows, key=as_text):
         hours = by_key[tuple(key)]
@@ -121,7 +137,7 @@ def peak_cells(
 
 
 def clock(hour: int) -> str:
-    """A service day's hour, from 4 to 27, as the hour of the day it starts."""
+    """The clock time at which a service day's hour (4 to 27) starts."""
     return clock_time(hour * 3600)
 
 
@@ -130,12 +146,13 @@ def as_text(row: tuple[Any, ...]) -> tuple[str, ...]:
 
 
 def by_riders(row: tuple[Any, ...]) -> tuple[int, str]:
-    """A `(name, riders, ...)` row's order: busiest first, as shown."""
+    """The sort key of a `(name, riders, ...)` row:
+    busiest first, by the riders as shown (rounded)."""
     return (-round(row[1]), row[0])
 
 
 def by_line_then_riders(row: tuple[Any, ...]) -> tuple[str, int, str]:
-    """A `(route, line, riders, ...)` row's order."""
+    """The sort key of a `(route, line, riders, ...)` row."""
     return (row[1], -round(row[2]), row[0])
 
 
@@ -143,7 +160,8 @@ def fmt(x: float | None, digits: int = 0) -> str:
     return f"{x or 0:,.{digits}f}"
 
 
-# Station directions' labels, as short as `Uptown` or `Manhattan`.
+# Short forms of compass directions,
+# to be about as short as labels like `Uptown` or `Manhattan`.
 COMPASS = {
     "Northbound": "NB",
     "Southbound": "SB",
@@ -152,28 +170,29 @@ COMPASS = {
 }
 
 
-# A route the MTA doesn't list at a station by day, but with this share
-# of a platform's trains, is still one of the platform's:
-# like the M at 53 St, listed there only until December 2025.
-# Strays, and trains local only early and late, are at most 10%,
-# and real service is at least 21%.
+# A platform's routes include any route with at least this share of its trains,
+# even if the MTA doesn't list the route at the station for daytime,
+# like the M at 53 St, which is listed there only until December 2025.
+# Occasional stray trains, and trains that run local only early and late,
+# make up at most 10% of a platform's trains, and real service at least 21%.
 UNLISTED = 0.15
 SHUTTLES = frozenset({"GS", "FS", "H"})
 
 
 def platform_labels(names: Names, rows: list[tuple[Any, ...]]) -> dict[str, str]:
-    """Each platform's station, from `platform_routes`' `rows`,
-    then the platform's own routes, not the station's:
-    `1 Av (L)` if it's the station's only one,
-    or else with the directions they go,
+    """A label for each platform, from `platform_routes`' `rows`:
+    the station's name, then the routes at this platform (not the whole station).
+    If it's the station's only platform, that's all, e.g. `1 Av (L)`.
+    Otherwise the label also has the directions the routes go,
     e.g. `34 St-Penn Station, Uptown & Downtown [A]`,
     or `Queensboro Plaza, Outbound [7] & Astoria N,W`.
-    Only a route's own bracketed, for it to be a bullet,
-    and with its express variant, e.g. `7X`, if that's what tells platforms apart."""
+    In the latter form, a route alone is bracketed so it's drawn as a bullet.
+    Express variants, e.g. `7X`, are only shown
+    if they're needed to tell the station's platforms apart."""
     overrides = json5.loads(DIRECTION_LABELS.read_text(), allow_duplicate_keys=False)
 
     station: dict[str, str] = {}
-    # Each way a platform serves, by its label: its routes that way.
+    # For each platform, its routes in each direction, by the direction's label.
     ways: defaultdict[str, defaultdict[str, set[str]]] = defaultdict(
         lambda: defaultdict(set)
     )
@@ -182,7 +201,7 @@ def platform_labels(names: Names, rows: list[tuple[Any, ...]]) -> dict[str, str]
         override = overrides.get(stop, {})
         where = override.get(d, names.direction.get((stop, d), d))
         listed = names.routes.get(stop, frozenset())
-        # A few rerouted trains' aren't what a platform is for.
+        # Leave out routes that only a few rerouted trains run here.
         usual = [
             r
             for r, share in zip(routes, shares, strict=True)
@@ -202,9 +221,9 @@ def platform_labels(names: Names, rows: list[tuple[Any, ...]]) -> dict[str, str]
         return f"{names.stop.get(station[p], station[p])} ({','.join(routes)})"
 
     def with_ways(p: str, of: Callable[[str], str]) -> str:
-        # The directions of the same routes together.
+        # Group together the directions that have the same routes.
         wheres: defaultdict[str, list[str]] = defaultdict(list)
-        # A train's last stop doesn't tell its platform: it's where it's going.
+        # "Last Stop" isn't a direction that helps tell which platform this is.
         going = {w: rs for w, rs in ways[p].items() if w != "Last Stop"}
         if not going:
             return alone(p, of)
@@ -223,7 +242,7 @@ def platform_labels(names: Names, rows: list[tuple[Any, ...]]) -> dict[str, str]
         if len(set(tried.values())) < len(ps):
             tried = {p: label(p, str) for p in ps}
         labels |= tried
-    # Still the same as another's, so with its station's routes too.
+    # If two platforms still have the same label, add the station's routes.
     count = Counter(labels.values())
     return {
         p: f"{label}, of {names.station.get(station[p], station[p])}"
@@ -244,12 +263,13 @@ def place_table(
     cols: list[Column],
     names_: Names,
 ) -> list[str]:
-    """`place_rows`' rows as a table, with each place's busiest hour
-    from `hours`, `(stop, dir, platform, [route,] hour, riders on + off)` rows,
-    its riders changing trains there from `change_rows`' `changes`,
-    and for a platform, its area and its riders on and off per m² of it,
-    and its most riders on it at once,
-    from `loads`, `(stop, dir, platform, minute, riders)` rows."""
+    """`place_rows`' rows as a table.
+    Each place's busiest hour comes from `hours`,
+    `(stop, dir, platform, [route,] hour, riders on + off)` rows,
+    and its riders changing trains from `change_rows`' `changes`.
+    A platform also gets its area, its riders on and off per m²,
+    and the most riders on it at once,
+    which comes from `loads`, `(stop, dir, platform, minute, riders)` rows."""
     platform_names = platform_labels(names_, platforms) if by is By.PLATFORM else {}
     areas: dict[str, float] = load_platform_areas() if by is By.PLATFORM else {}
     fixed = fix_platform_areas(areas, platforms)
@@ -267,7 +287,8 @@ def place_table(
             case By.PLATFORM:
                 if platform:
                     return (platform_names.get(platform, platform),)
-                # A stop OSM's routes don't say the platform of: its direction.
+                # OSM's routes don't say which platform this stop uses,
+                # so label it by its direction.
                 where = names_.direction.get((stop, d), d)
                 name = names_.station.get(stop, stop)
                 return (f"{name}, {where}, platform unknown",)
@@ -278,11 +299,13 @@ def place_table(
     merged: defaultdict[tuple[str, ...], list[float]] = defaultdict(
         lambda: [0.0] * (k + 5)
     )
-    # Where in `merged` riders changing trains go: after transfers on and off.
+    # The index in `merged` of riders changing trains,
+    # just after transfers on and off.
     changing = k + 3
 
     def identity(stop: str, d: str, platform: str) -> tuple[str, ...]:
-        """The place a row is at, which its name must be unique to."""
+        """The ID of the place a row is at.
+        No two places may have the same name."""
         match by:
             case By.COMPLEX:
                 return (names_.complex_of.get(stop, ""),)
@@ -295,7 +318,7 @@ def place_table(
         raise AssertionError(by)
 
     def places(stop: str, d: str, platform: str) -> list[tuple[tuple[str, ...], ...]]:
-        """Each `(label, identity)` a row counts toward:
+        """Each `(label, identity)` that a row counts toward:
         its own place, and for a complex, any virtual complex it's part of."""
         own = (label(stop, d, platform), identity(stop, d, platform))
         if by is not By.COMPLEX:
@@ -304,7 +327,8 @@ def place_table(
         return [own, *(((names_.complex[c],), (c,)) for c in also)]
 
     named: dict[tuple[str, ...], tuple[str, ...]] = {}
-    # In a set order, so a complex's floating-point sum of its stations is too.
+    # Sort the rows so that floating-point sums over a complex's stations
+    # are added in the same order every run.
     for row in sorted(rows, key=as_text):
         stop, d, platform, *rest = row
         grp = (rest.pop(0),) if with_route else ()
@@ -314,9 +338,10 @@ def place_table(
                 raise ValueError(f"{named[key]} and {place} are both named {key}")
             for j, v in enumerate(rest):
                 merged[key][j + (j >= changing)] += v or 0.0
-    # Each change once at each place it gets off or on at, by the place's identity:
-    # once where it's off and on at the same place, or at a virtual complex
-    # that both its places are part of.
+    # Count each change once at each place (by identity)
+    # where the rider gets off or gets on.
+    # It counts only once if both are the same place,
+    # or for a virtual complex that both places are part of.
     for *ends, riders in sorted(changes, key=as_text):
         touched: dict[tuple[str, ...], tuple[str, ...]] = {}
         for stop, d, platform, groups in (ends[:4], ends[4:]):
@@ -378,7 +403,8 @@ def place_table(
         ),
     ]
 
-    # By the riders as shown, so rows that show the same come out in a set order.
+    # Sort by the rounded riders, as shown,
+    # so that rows showing the same number always come out in the same order.
     def by_riders_shown(
         item: tuple[tuple[str, ...], list[float]],
     ) -> tuple[int, tuple[str, ...]]:
@@ -411,43 +437,50 @@ def place_table(
         )
     if fixed:
         outlines = ", ".join(
-            f"`{p}`, {fmt(own)} m², has `{big}`'s"
+            f"`{p}` (mapped as {fmt(own)} m²) uses the area of `{big}`"
             for p, (own, big) in sorted(fixed.items())
         )
         lines += [
             "",
-            f"† Its OpenStreetMap outline is under {PART_MAPPED:.0%} "
-            "of another platform's at its station, so likely mapped only in part, "
-            f"and it has that platform's area instead: {outlines}.",
+            "† This platform's outline in OpenStreetMap is "
+            f"under {PART_MAPPED:.0%} of the area of another platform at its station, "
+            "so probably only part of it is mapped. "
+            "The table uses the other platform's area instead: "
+            f"{outlines}.",
         ]
     if by is By.COMPLEX:
         combined = "; ".join(
-            f"{names_.complex['+'.join(ids)]}, of "
+            f"{names_.complex['+'.join(ids)]} combines "
             + " and ".join(names_.complex[i] for i in ids)
             for ids in COMBINED_COMPLEXES
         )
         lines += [
             "",
-            "Also as one complex, as riders walk between them without a fare: "
-            f"{combined}. "
-            "Riders staying on a train stopping at more than one of them "
-            "count at each.",
+            "Some rows combine complexes that riders can walk between "
+            f"without paying another fare: {combined}. "
+            "Each of those complexes also has its own row. "
+            "In a combined row, a rider who stays on a train "
+            "that stops at more than one of its complexes counts once at each.",
         ]
     return lines
 
 
-# A platform under this share of its station's biggest is taken to be mapped in part.
+# A platform with less than this share of its station's biggest platform's area
+# is assumed to be only partly mapped.
 PART_MAPPED = 0.25
 
 
 def fix_platform_areas(
     areas: dict[str, float], platforms: list[tuple[Any, ...]]
 ) -> dict[str, tuple[float, str]]:
-    """Gives each platform of `areas` under `PART_MAPPED` of its stop's biggest
-    the biggest's area, as its OpenStreetMap outline is likely only part of it,
-    like Newkirk Plaza's southbound, 20 m of a 150 m platform.
+    """Fixes platforms in `areas` whose area is under `PART_MAPPED`
+    of the biggest platform's at the same stop.
+    Such an OpenStreetMap outline likely covers only part of the platform
+    (Newkirk Plaza's southbound one covers 20 m of a 150 m platform),
+    so it gets the biggest platform's area.
     `platforms` are `platform_routes`' `(platform, stop, dir, routes, shares)` rows.
-    Each fixed platform's own area and the platform it now has the area of."""
+    Returns, for each fixed platform,
+    its original area and the platform whose area it now has."""
     at: defaultdict[str, set[str]] = defaultdict(set)
     for platform, stop, *_ in platforms:
         if platform in areas:
@@ -464,13 +497,13 @@ def fix_platform_areas(
 
 
 def load_platform_areas() -> dict[str, float]:
-    """Each platform's area in m², by its OSM element, e.g. `w426103243`."""
+    """Each platform's area in m², by its OSM element ID, e.g. `w426103243`."""
     with PLATFORM_AREAS.open() as f:
         return {r["platform"]: float(r["area_m2"]) for r in DictReader(f)}
 
 
 def route_order(riders: dict[str, float]) -> list[str]:
-    """Busiest first, each route's variants right after it."""
+    """Routes busiest first, with each route's variants right after it."""
 
     def order(g: str) -> tuple[int, str, bool, str]:
         base = base_route(g)
@@ -486,8 +519,8 @@ def ridership(
         list[By],
         Option(
             help=(
-                "What to total riders by; repeat to cross one of "
-                "complex, station, station-direction, or line with route"
+                "What to total riders by. Repeat to combine route with one of "
+                "complex, station, station-direction, or line"
             )
         ),
     ],
@@ -495,47 +528,61 @@ def ridership(
         list[str] | None,
         Option(
             help=(
-                "Only rides on these `--by route` rows (repeatable), "
-                "e.g. --route 1, or --route N --route R --route W as one group"
+                "Only count rides on these routes, named as in the `--by route` rows "
+                "(repeatable), "
+                "e.g. --route 1, or --route N --route R --route W for one group"
             )
         ),
     ] = None,
     unscaled: Annotated[
-        bool, Option(help="Count riders as in the OD data, unscaled, first")
+        bool,
+        Option(help="Show unscaled riders, as in the OD data, in the first column"),
     ] = True,
     fare_evasion: Annotated[
         bool,
         Option(
             help=(
-                "Count fare evaders too: riders over 1 less the evasion rate "
+                "Also count fare evaders, dividing riders by 1 minus the evasion rate "
                 "in each date's quarter, or in the year scaled to"
             )
         ),
     ] = True,
-    lines: Annotated[Path, Option(help="Named lines for --by line")] = DEFAULT_LINES,
+    lines: Annotated[
+        Path, Option(help="File of named lines for --by line")
+    ] = DEFAULT_LINES,
     top: Annotated[
-        int, Option(help="--by trip: each route's this many most crowded trains")
+        int,
+        Option(
+            help="With --by trip, how many of each route's most crowded trains to list"
+        ),
     ] = 1,
     month: Annotated[
         str | None,
-        Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
+        Option(
+            help=(
+                "Only route the dates in this month, YYYY-MM, "
+                "instead of all the reports' dates"
+            )
+        ),
     ] = None,
     each_day: Annotated[
         bool,
         Option(
-            help="--by trip: write each kind of day's too, weekdays', weekends', "
-            "and each day of the week's, in folders beside --markdown-out"
+            help="With --by trip, also write a report for each kind of day "
+            "(weekdays, weekends, and each day of the week) "
+            "in folders next to --markdown-out"
         ),
     ] = False,
     markdown_out: Annotated[
-        Path | None, Option(help="Write the report here, not to stdout")
+        Path | None, Option(help="Write the report to this file instead of stdout")
     ] = None,
 ) -> None:
-    """Average weekday ridership by station complex, station, station direction,
-    route, or line,
-    over `mta-od-data raptor assign-range`'s dates.
+    """Report average weekday ridership
+    by station complex, station, station direction, platform, route, line, or trip,
+    for the dates of `mta-od-data raptor assign-range`.
     """
-    # Here, not at the top: `builds` imports `platforms`, which imports this package.
+    # Imported here, not at the top,
+    # because `builds` imports `platforms`, which imports this package.
     from mta_od_data.builds import od_factors as fit_od_factors
     from mta_od_data.builds import report_dates, routed
 
@@ -543,7 +590,7 @@ def ridership(
     route = route or []
     dims = set(by)
     if By.TRIP in dims and len(dims) > 1:
-        raise BadParameter("trip goes alone", param_hint="--by")
+        raise BadParameter("trip can't be combined", param_hint="--by")
     places = dims & PLACES
     if By.TRIP not in dims and (
         len(dims) != len(by)
@@ -552,17 +599,17 @@ def ridership(
         or (len(dims) > 1 and By.ROUTE not in dims)
     ):
         raise BadParameter(
-            "one of complex, station, station-direction, route, or line, "
-            "optionally crossed with route",
+            "give one of complex, station, station-direction, platform, route, "
+            "or line, optionally combined with route",
             param_hint="--by",
         )
     if each_day and (By.TRIP not in dims or markdown_out is None):
         raise BadParameter(
             "needs --by trip and --markdown-out", param_hint="--each-day"
         )
-    # Only once the arguments are good, as these can route for minutes.
+    # Only after checking the arguments, as these can take minutes routing.
     od_factors = [fit_od_factors(DEFAULT_SCALED_TO, to_counts=True)]
-    routing = "as `raptor assign-range` routes them"
+    routing = "`mta-od-data raptor assign-range` works out which trains they take"
     manifest = routed(start=start, end=end, weekends=By.TRIP in dims)
     got = cached_compute(
         by,
@@ -765,8 +812,8 @@ def trip_page(
     each_day: bool,
     markdown_out: Path | None,
 ) -> None:
-    """The `--by trip` report of a kind of day, or without one,
-    that of the highest of `HIGHEST_OF`'s."""
+    """Writes the `--by trip` report for one kind of day,
+    or if `day` is `None`, the one showing the highest of `HIGHEST_OF`'s days."""
     out = markdown_out and day_out(markdown_out, day)
     if out:
         out.parent.mkdir(exist_ok=True)
@@ -778,7 +825,7 @@ def trip_page(
         [day] if day else HIGHEST_OF,
         read_manifest(manifest),
         evaders,
-        "each route's most crowded train",
+        "each route",
     )
     charts = save_charts(
         out,
@@ -813,11 +860,26 @@ def trip_page(
         f"# Ridership by Trip{scope}{on}",
         "",
         *([day_links(day, out.name), ""] if each_day and out else []),
+        "This report lists the most crowded trains of each route: "
+        "those with the most riders on board at once.",
         riders,
-        "A train's load is its riders on board between two stops, "
-        "averaged over the days it runs: "
-        "a train is the same on any date with the same route, direction, "
-        "first stop, and departure from it.",
+        "A train's load is the number of riders on board between two stops, "
+        "averaged over the days the train runs. "
+        "It's counted as the same train on different dates "
+        "if it has the same route, direction, first stop, "
+        "departure time from that stop, and list of stops.",
+        "A train is only listed if it is fullest on its route's usual track, "
+        "between two stops that at least a tenth of the route's trains stop at. "
+        "For example, an R to 96 St that is fullest on Second Av is left out, "
+        "but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.",
+        "",
+        "- Train: when the train leaves its first stop, and its first and last stops.",
+        "- Peak Load: the riders on board where the train is fullest.",
+        "- Peak Between: the two stops the train is between when it is fullest.",
+        "- Leaving At: when it leaves the first of those two stops.",
+        *([] if day else ["- Day: the kind of day with that highest average."]),
+        "- Days Run: the number of days the train ran, "
+        "among the days that are averaged.",
         "",
         f"Produced by `{produced_by(ctx)}`.",
         "",
@@ -827,8 +889,8 @@ def trip_page(
 
 
 def peak_label(row: Mapping[str, str]) -> dict[str, str]:
-    """Where and when a `trip_table` row's train is fullest,
-    its route between the two stations: `Court Sq-23 St`, `F`, ...."""
+    """A chart label for a `trip_table` row: where and when its train is fullest,
+    with the route between the two stations, like `Court Sq-23 St`, `F`, ...."""
     a, b = row["Peak Between"].split(" to ")
     return {
         "From": a,
@@ -839,12 +901,13 @@ def peak_label(row: Mapping[str, str]) -> dict[str, str]:
 
 
 def peak_hour_label(row: Mapping[str, str]) -> dict[str, str]:
-    """A `place_table` row's place, and its peak hour."""
+    """A chart label for a `place_table` row: its platform and peak hour."""
     return {h: row[h] for h in ("Platform", "Peak Hour")}
 
 
 def most_on_label(row: Mapping[str, str]) -> dict[str, str]:
-    """A `place_table` row's platform, and when it's fullest."""
+    """A chart label for a `place_table` row:
+    its platform and when the platform is fullest."""
     return {"Platform": row["Platform"], "Most At": row["Most On Platform At"]}
 
 
@@ -866,8 +929,9 @@ def save_charts(
     subtitle: str,
     specs: Sequence[Chart],
 ) -> list[tuple[str, str]]:
-    """`specs`' charts of `table`, beside `markdown_out` as `<its name>-<slug>.svg`:
-    each one's title and file name, for the report to show them."""
+    """Writes the `specs` charts of `table`
+    next to `markdown_out`, as `<its name>-<slug>.svg`.
+    Returns each chart's title and file name, for the report to show."""
     if markdown_out is None:
         return []
     shown = []
@@ -889,7 +953,7 @@ def write(report: str, markdown_out: Path | None) -> None:
 
 
 def clock_time(secs: int) -> str:
-    """Seconds on the service day's clock as a time of day, `H:MM AM`."""
+    """Converts seconds on the service day's clock to a time of day, `H:MM AM`."""
     hour = secs // 3600 % 24
     return f"{(hour - 1) % 12 + 1}:{secs % 3600 // 60:02} {'AM' if hour < 12 else 'PM'}"
 
@@ -948,37 +1012,37 @@ def render(
     dates = sorted(row["date"] for row in read_manifest(manifest))
     bys = " and ".join(b.value.replace("-", " ") for b in by)
     scope = f" on {', '.join(route)}" if route else ""
-    evaders = " with fare evaders" if fare_evasion else ""
+    evaders = ", including fare evaders" if fare_evasion else ""
     lines = [
         f"# Ridership by {title_case(bys)}{scope}",
         "",
-        f"Average weekday riders{evaders}, "
-        f"over {days} weekdays from {dates[0]} to {dates[-1]} "
-        f"({routing}).",
+        *counted(by),
+        "",
+        f"The figures are averages per weekday{evaders}, "
+        f"over {days} weekdays from {dates[0]} to {dates[-1]}.",
+        "The MTA's origin-destination (OD) data estimates "
+        "how many riders travel between each pair of stations, "
+        f"and {routing}.",
         *(
-            f"The {c.label} column scales the OD data on these dates "
-            f"to {c.scaled_to}'s counted station entries."
+            f"The {c.label} column shows the riders in the OD data for these dates, "
+            "without scaling."
+            for c in cols
+            if c.scaled_to is None
+        ),
+        *(
+            f"The {c.label} column scales the OD data for these dates "
+            f"to match the station entries counted in {c.scaled_to}."
             for c in cols
             if c.scaled_to is not None
         ),
+        "",
+        *column_notes(set(by), cols[0].label),
         *(
             [
-                "The peak hour is the hour, by when it starts, "
-                f"with the most riders in the {cols[0].label} column "
-                "on its trains there "
-                "(getting on or off at a place, boarding a route, or joining a line), "
-                "and those riders."
-            ]
-        ),
-        *(
-            [
+                "",
                 "Platforms are from OpenStreetMap's subway routes "
                 "(© OpenStreetMap contributors, ODbL), "
                 "by `mta-od-data build platforms`.",
-                "A platform's area is its OpenStreetMap outline's, "
-                "and its On + Off per m² is its riders getting on or off "
-                "over the day, or the peak hour, per m² of it: "
-                "how busy it is for its size, not how many stand on it at once.",
             ]
             if By.PLATFORM in by
             else []
@@ -991,15 +1055,136 @@ def render(
     return "\n".join(lines) + "\n"
 
 
+def counted(by: Iterable[By]) -> list[str]:
+    """The sentences saying what a report counts."""
+    dims = set(by)
+    crossed = By.ROUTE in dims and len(dims) > 1
+    variants = (
+        "A route with an express variant (5, 6, 7, or F) has three rows: "
+        "for example, `5` counts all its riders, "
+        "`5L` those on local trains, and `5X` those on express trains."
+    )
+    line = (
+        "Line ridership is everyone on a train over any part of the line's track, "
+        "including riders just passing through."
+    )
+    tracks = (
+        "A line with express tracks also has separate rows "
+        "for its `local` and `express` tracks."
+    )
+    if By.LINE in dims:
+        if crossed:
+            return [
+                "This report splits each line's ridership by route.",
+                line,
+                "A rider's trip counts once for each line and route, "
+                "even if it rides them more than once.",
+                tracks,
+                variants,
+            ]
+        return [
+            "This report counts the ridership of each line, a stretch of track.",
+            line,
+            "A rider's trip counts once for each line, even if it rides it twice.",
+            tracks,
+        ]
+    if dims == {By.ROUTE}:
+        return [
+            "This report counts the riders on each route.",
+            "A rider's trip counts once for each route, even if it rides it twice.",
+            variants,
+            "The Staten Island Railway isn't included, "
+            "as the OD data only covers the subway.",
+        ]
+    (place,) = dims & PLACES
+    where = {
+        By.COMPLEX: "at each station complex, "
+        "a group of stations joined by free transfers",
+        By.STATION: "at each station",
+        By.STATION_DIRECTION: "at each station, separately for each direction",
+        By.PLATFORM: "at each platform",
+    }[place]
+    each_route = ", split by route" if crossed else ""
+    return [
+        f"This report counts the riders getting on and off trains {where}{each_route}.",
+        "It also counts riders changing trains there, "
+        "and riders staying on trains that stop there.",
+    ]
+
+
+def column_notes(dims: set[By], first: str) -> list[str]:
+    """What the columns that need explaining mean, as a Markdown list.
+    `first` is the first riders column's label."""
+    peak = f"by the {first} figures. It is labeled with the time it starts."
+    if By.LINE in dims:
+        return [
+            f"- Peak Hour: the hour with the most riders joining the line, {peak} "
+            "Riders join a line by getting on a train there, "
+            "or by already being on board when the train enters the line's track.",
+            "- Riders in Peak Hour: the riders who join in that hour.",
+        ]
+    if dims == {By.ROUTE}:
+        return [
+            "- Route-km: the length of track the route normally runs on weekdays. "
+            "Track used by fewer than 10% of its weekday trips doesn't count, "
+            "and track that local and express trains share counts once.",
+            "- Trips: the trains run per weekday, counting both directions.",
+            "- Train-km: the distance all those trips cover, rare ones included.",
+            f"- Per Route-km, Per Train-km, and Per Car\\*-km: the {first} riders "
+            "divided by Route-km, by Train-km, and by car-km. "
+            "Car-km is Train-km times the number of cars in the train.",
+            "- Peak Hour: the hour with the most riders getting on "
+            f"the route's trains, {peak}",
+            "- Riders in Peak Hour: the riders getting on in that hour.",
+        ]
+    notes = [
+        "- On + Off: riders getting on or off trains. "
+        "A rider changing trains counts both getting off and getting on.",
+        "- Only On + Off is shown for every way of counting riders. "
+        f"The other columns use the {first} riders.",
+        "- Transfers On + Off: the part of On + Off that is transfers, "
+        "meaning every time getting on except the first of a rider's trip, "
+        "and every time getting off except the last.",
+        "- Riders Transferring: riders changing from one train to another. "
+        "Each change counts once, though it is both an off and an on. "
+        "If a rider gets off in one place and walks to get on in another, "
+        "the change counts in both.",
+        "- Staying On: riders who stay on a train that stops there.",
+        f"- Peak Hour: the hour with the most riders getting on or off, {peak}",
+        "- On + Off in Peak Hour: the riders getting on or off in that hour.",
+    ]
+    if By.PLATFORM in dims:
+        notes += [
+            "- Area (m²): the area of the platform's outline in OpenStreetMap.",
+            "- On + Off per m² and On + Off in Peak Hour per m²: "
+            "riders getting on or off over the day, or in the peak hour, "
+            "divided by the area. "
+            "They show how busy a platform is for its size, "
+            "not how many people stand on it at once.",
+        ]
+        if By.ROUTE not in dims:
+            notes += [
+                "- Most On Platform: the most riders on the platform at once "
+                "on an average weekday. "
+                "It counts those waiting to board, "
+                "plus those who got off in the minute before.",
+                "- Most On Platform At: the time when that happens.",
+                "- Most On Platform per m²: Most On Platform divided by the area.",
+            ]
+    return notes
+
+
 def table_and_charts(
     table: Sequence[str], charts: Sequence[tuple[str, str]]
 ) -> list[str]:
     return [
-        # Each under its own heading, to link to, and collapsible, as they're long:
-        # GitHub keeps `<details>`, but not the styles a scrolling box would take.
+        # The table and each chart get their own heading, to link to,
+        # and are collapsible because they're long.
+        # A scrolling box wouldn't work,
+        # as GitHub keeps `<details>` but removes the styles a box would need.
         "## Table",
         "",
-        # Closed if there are charts, which are easier to read.
+        # Closed if there are charts, since those are easier to read.
         details(opened=not charts),
         "<summary>Table</summary>",
         "",
@@ -1021,5 +1206,6 @@ def table_and_charts(
 
 
 def escaped(title: str) -> str:
-    """A chart's title as Markdown text: its `*`s, the car note's, kept literal."""
+    """A chart's title as Markdown text,
+    with `*`s (from the car footnote) escaped."""
     return title.replace("*", r"\*")

@@ -1,9 +1,10 @@
-// Each route's train length in feet, for loads per length of train.
-// By length, not cars: a route can run both 8 75-ft cars and 10 60-ft cars (600 ft),
+// Each route's train length in feet, used to compute loads per length of train.
+// Lengths are used instead of car counts,
+// because a route can run both 8 75-ft cars and 10 60-ft cars (both 600 ft),
 // and cars of different lengths hold different numbers of riders.
 // Car models and lengths from Wikipedia's "New York City Subway rolling stock"
 // and its `NYCS const` template, citing NYCT's car assignments of November 2, 2025;
-// trains as long as their routes' platforms allow.
+// trains are as long as their routes' platforms allow.
 {
   // A Division: 51-ft cars, 10 a train.
   "1": 510,
