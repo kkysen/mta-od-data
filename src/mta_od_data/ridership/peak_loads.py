@@ -19,6 +19,7 @@ from mta_od_data.analyze.markdown import (
     details,
     table_row,
     table_rule,
+    title_case,
 )
 from mta_od_data.analyze.path_riders import filled, load_fare_evasion, read_manifest
 from mta_od_data.invocation import produced_by
@@ -138,9 +139,9 @@ def pairs_by_riders(
 def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
     """Each section's table."""
     out = {
-        "By route": layout.table("Route", pairs_by_riders(got.routes, layout.of)),
-        "By track": layout.table("Track", pairs_by_riders(got.tracks, layout.of)),
-        "By interstation": layout.table(
+        "By Route": layout.table("Route", pairs_by_riders(got.routes, layout.of)),
+        "By Track": layout.table("Track", pairs_by_riders(got.tracks, layout.of)),
+        "By Interstation": layout.table(
             "Track", sorted(got.interstations, key=by_riders)
         ),
     }
@@ -148,7 +149,7 @@ def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
         way = "Into" if area.entering else "Out of"
         name = area.name[0].lower() + area.name[1:]
         name = area.name if not area.name.startswith("The ") else name
-        out[f"{way} {name}"] = [
+        out[title_case(f"{way} {name}")] = [
             *layout.table("Track", sorted(area.tracks, key=by_riders)),
             # Every route's, so not naming them.
             table_row(
@@ -203,7 +204,7 @@ an average over the weekdays, so not always whole.
 
 
 # What each of `section_charts`' is under, to tell them apart when closed.
-CHART_SUMMARIES = ("The chart by riders", "The chart by % of capacity")
+CHART_SUMMARIES = ("Chart by Ridership", "Chart by % of Capacity")
 
 
 def section_charts(
@@ -212,13 +213,13 @@ def section_charts(
     """A section's charts, saved beside the report, by `save_charts`:
     by riders, and by how full of its capacity each is."""
     slug, title = {
-        "By route": ("routes", "Each route's peak load point, each way"),
-        "By track": ("tracks", "Each track's peak load point, each way"),
-        "By interstation": (
+        "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
+        "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
+        "By Interstation": (
             "interstations",
-            "Each interstation's peak load, each way",
+            "Each Interstation's Peak Load, Each Way",
         ),
-    }.get(section, (slugged(section), f"{section}, by track"))
+    }.get(section, (slugged(section), f"{section}, by Track"))
     # An area's total is many times any of its tracks, so it's not a bar with them.
     rows = [row for row in table if not row.startswith(f"| {ALL} |")]
     note = "trains per hour beside each route"
@@ -242,7 +243,7 @@ def section_charts(
     )
     full = Chart(
         f"{slug}-full",
-        f"{title}, by % of capacity",
+        f"{title}, by % of Capacity",
         ["% of AW2", "% of Guideline", "% of AW3"],
         ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
         note,
@@ -303,7 +304,7 @@ def peak_loads(
     # Open, unlike the others, as it's short and has no chart.
     per_car = [
         details(opened=True),
-        "<summary>What each car holds</summary>",
+        "<summary>What Each Car Holds</summary>",
         "",
         table_row("Car", "Seats", "AW2", "AW3"),
         table_rule("lrrr"),

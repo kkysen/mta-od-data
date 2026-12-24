@@ -9,7 +9,7 @@ Produced by `mta-od-data ridership --by route --markdown-out src/mta_od_data/rid
 ## Table
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Route | Aug-Dec 2025 | 2019 | Route-km | Per Route-km, Aug-Dec 2025 | Trips | Train-km | Per Train-km, Aug-Dec 2025 | Per Car\*-km, Aug-Dec 2025 | Peak Hour | Riders in Peak Hour, Aug-Dec 2025 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
@@ -51,38 +51,38 @@ Produced by `mta-od-data ridership --by route --markdown-out src/mta_od_data/rid
 
 ## Charts
 
-### Riders by route
+### Riders by Route
 
 <details open>
-<summary>The chart</summary>
+<summary>Chart</summary>
 
-![Riders by route](by_route-riders.svg)
+![Riders by Route](by_route-riders.svg)
 
 </details>
 
-### Riders per route-km
+### Riders per Route-km
 
 <details open>
-<summary>The chart</summary>
+<summary>Chart</summary>
 
-![Riders per route-km](by_route-per-route-km.svg)
+![Riders per Route-km](by_route-per-route-km.svg)
 
 </details>
 
-### Riders per train-km
+### Riders per Train-km
 
 <details open>
-<summary>The chart</summary>
+<summary>Chart</summary>
 
-![Riders per train-km](by_route-per-train-km.svg)
+![Riders per Train-km](by_route-per-train-km.svg)
 
 </details>
 
-### Riders per car\*-km
+### Riders per Car\*-km
 
 <details open>
-<summary>The chart</summary>
+<summary>Chart</summary>
 
-![Riders per car\*-km](by_route-per-car-km.svg)
+![Riders per Car\*-km](by_route-per-car-km.svg)
 
 </details>

@@ -9,7 +9,7 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 ## Table
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Station | Direction | On + Off, Aug-Dec 2025 | On + Off, 2019 | On, Aug-Dec 2025 | Off, Aug-Dec 2025 | Transfers On + Off, Aug-Dec 2025 | Riders Transferring, Aug-Dec 2025 | Staying On, Aug-Dec 2025 | Peak Hour | On + Off in Peak Hour, Aug-Dec 2025 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
@@ -965,11 +965,11 @@ Produced by `mta-od-data ridership --by station-direction --markdown-out src/mta
 
 ## Charts
 
-### Riders on and off by station direction
+### Riders On and Off by Station Direction
 
 <details open>
-<summary>The chart</summary>
+<summary>Chart</summary>
 
-![Riders on and off by station direction](by_station_direction-riders.svg)
+![Riders On and Off by Station Direction](by_station_direction-riders.svg)
 
 </details>

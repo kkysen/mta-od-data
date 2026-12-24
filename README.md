@@ -24,7 +24,7 @@ from [`ridership`](#ridership), with how to read them in
 Each also has a version over September 2025 alone, which the commit hooks check on every commit.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Report | Riders by | September 2025 only |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ From [`analyze`](#analyze), detailed in [`analyze/README.md`](src/mta_od_data/an
 The last two route, and have a version over September 2025 alone too.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Report | Question |
 | --- | --- |

@@ -11,7 +11,7 @@ Produced by `mta-od-data analyze one-seat-rides --routes B,D,N,Q,R --primary-rou
 Average weekday ridership is the same 163,203/weekday across every scenario below; only how many of those riders get a one-seat ride changes.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Close 1-Seat | Effective 1-Seat |
 | --- | --- | --- | --- | --- |
@@ -23,12 +23,12 @@ Average weekday ridership is the same 163,203/weekday across every scenario belo
 
 ---
 
-## ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) on 4 Av express, ![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton
+## ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) on 4 Av Express, ![B](/src/mta_od_data/bullets/B.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton
 
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Average weekday ridership is the same 163,203/weekday across every scenario belo
 Sorted by each destination's one-seat ridership (i.e. its share of the 67,134/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -101,14 +101,14 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ---
 
-## ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av express, ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton
+## ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on 4 Av Express, ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on Brighton
 
 Deinterlining scenario: 4 Av express served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg); Brighton served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. ![R](/src/mta_od_data/bullets/R.svg), which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Deinterlining scenario: 4 Av express served by ![B](/src/mta_od_data/bullets/B.s
 Sorted by each destination's one-seat ridership (i.e. its share of the 57,173/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -181,14 +181,14 @@ _Full row-level detail (every origin/destination pair, not just the top 25): `da
 
 ---
 
-## ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on 4 Av express, ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on Brighton
+## ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) on 4 Av Express, ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) on Brighton
 
 Deinterlining scenario: 4 Av express served by ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg); Brighton served by ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) (each origin's one-seat eligibility swaps in these assigned primary routes in place of its real current primary routes; any non-primary route it already has (e.g. ![R](/src/mta_od_data/bullets/R.svg), which never crosses the junction) is unaffected, and a station touching both corridors keeps access to both).
 
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Deinterlining scenario: 4 Av express served by ![N](/src/mta_od_data/bullets/N.s
 Sorted by each destination's one-seat ridership (i.e. its share of the 53,002/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |

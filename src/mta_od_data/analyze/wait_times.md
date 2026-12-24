@@ -6,10 +6,10 @@ Riders are taken to enter evenly over their hour, not timing their arrival for a
 
 Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analyze/wait_times.md`.
 
-## Total wait (first platform and transfers)
+## Total Wait (First Platform and Transfers)
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -20,10 +20,10 @@ Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analy
 
 </details>
 
-## Wait on the first platform
+## Wait on the First Platform
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

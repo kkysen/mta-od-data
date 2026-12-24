@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1182" viewBox="0 0 760 1182" role="img" aria-label="Riders by route">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1182" viewBox="0 0 760 1182" role="img" aria-label="Riders by Route">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -18,7 +18,7 @@ text {
 .s3 { fill: var(--s3); }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Riders by route</text>
+<text x="16.0" y="31.0" class="title">Riders by Route</text>
 <text x="16.0" y="51.0">Average weekday with fare evaders, 2025-08-19 to 2025-12-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Aug-Dec 2025</text>

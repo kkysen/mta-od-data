@@ -38,7 +38,7 @@ an average over the weekdays, so not always whole.
   with what's changed by these dates (`peak_loads.json5`). A car holds:
 
 <details open>
-<summary>What each car holds</summary>
+<summary>What Each Car Holds</summary>
 
 | Car | Seats | AW2 | AW3 |
 | --- | ---: | ---: | ---: |
@@ -53,10 +53,10 @@ an average over the weekdays, so not always whole.
 
 Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/peak_loads.md`.
 
-## By route
+## By Route
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Route | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -114,23 +114,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Each route's peak load point, each way](peak_loads-routes.svg)
+![Each Route's Peak Load Point, Each Way](peak_loads-routes.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each route's peak load point, each way, by % of capacity](peak_loads-routes-full.svg)
+![Each Route's Peak Load Point, Each Way, by % of Capacity](peak_loads-routes-full.svg)
 
 </details>
 
-## By track
+## By Track
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -333,23 +333,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Each track's peak load point, each way](peak_loads-tracks.svg)
+![Each Track's Peak Load Point, Each Way](peak_loads-tracks.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each track's peak load point, each way, by % of capacity](peak_loads-tracks-full.svg)
+![Each Track's Peak Load Point, Each Way, by % of Capacity](peak_loads-tracks-full.svg)
 
 </details>
 
-## By interstation
+## By Interstation
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1441,23 +1441,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Each interstation's peak load, each way](peak_loads-interstations.svg)
+![Each Interstation's Peak Load, Each Way](peak_loads-interstations.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Each interstation's peak load, each way, by % of capacity](peak_loads-interstations-full.svg)
+![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
 
 </details>
 
 ## Into Manhattan
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1485,23 +1485,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Into Manhattan, by track](peak_loads-into-manhattan.svg)
+![Into Manhattan, by Track](peak_loads-into-manhattan.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into Manhattan, by track, by % of capacity](peak_loads-into-manhattan-full.svg)
+![Into Manhattan, by Track, by % of Capacity](peak_loads-into-manhattan-full.svg)
 
 </details>
 
 ## Out of Manhattan
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1529,23 +1529,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Out of Manhattan, by track](peak_loads-out-of-manhattan.svg)
+![Out of Manhattan, by Track](peak_loads-out-of-manhattan.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of Manhattan, by track, by % of capacity](peak_loads-out-of-manhattan-full.svg)
+![Out of Manhattan, by Track, by % of Capacity](peak_loads-out-of-manhattan-full.svg)
 
 </details>
 
-## Into the core (Manhattan below 60 St)
+## Into the Core (Manhattan Below 60 St)
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1574,23 +1574,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Into the core (Manhattan below 60 St), by track](peak_loads-into-the-core.svg)
+![Into the Core (Manhattan Below 60 St), by Track](peak_loads-into-the-core.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-into-the-core-full.svg)
+![Into the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-into-the-core-full.svg)
 
 </details>
 
-## Out of the core (Manhattan below 60 St)
+## Out of the Core (Manhattan Below 60 St)
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1619,23 +1619,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Out of the core (Manhattan below 60 St), by track](peak_loads-out-of-the-core.svg)
+![Out of the Core (Manhattan Below 60 St), by Track](peak_loads-out-of-the-core.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of the core (Manhattan below 60 St), by track, by % of capacity](peak_loads-out-of-the-core-full.svg)
+![Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity](peak_loads-out-of-the-core-full.svg)
 
 </details>
 
 ## Into Midtown (34 St to 60 St)
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1665,23 +1665,23 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Into Midtown (34 St to 60 St), by track](peak_loads-into-midtown.svg)
+![Into Midtown (34 St to 60 St), by Track](peak_loads-into-midtown.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Into Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-into-midtown-full.svg)
+![Into Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-into-midtown-full.svg)
 
 </details>
 
 ## Out of Midtown (34 St to 60 St)
 
 <details>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Track | From | To | Peak Hour | Routes | Trains | Riders per Hour | % of Guideline | Guideline | % of AW2 | AW2 | % of AW3 | AW3 |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1711,15 +1711,15 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 </details>
 
 <details open>
-<summary>The chart by riders</summary>
+<summary>Chart by Ridership</summary>
 
-![Out of Midtown (34 St to 60 St), by track](peak_loads-out-of-midtown.svg)
+![Out of Midtown (34 St to 60 St), by Track](peak_loads-out-of-midtown.svg)
 
 </details>
 
 <details open>
-<summary>The chart by % of capacity</summary>
+<summary>Chart by % of Capacity</summary>
 
-![Out of Midtown (34 St to 60 St), by track, by % of capacity](peak_loads-out-of-midtown-full.svg)
+![Out of Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-out-of-midtown-full.svg)
 
 </details>

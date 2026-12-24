@@ -903,7 +903,7 @@ class ScenarioResult:
         # than something a reader passes through on the way down.
         # The heading stays out, so that the report's outline still says
         # what is here; everything under it is what unfolds.
-        lines += collapsed(f"Show {top_n} rows", pairs)
+        lines += collapsed(f"Show {top_n} Rows", pairs)
 
         # Origins and destinations both, and not one table standing in for
         # the other: a station's one-seat share is not symmetric, since
@@ -937,7 +937,7 @@ class ScenarioResult:
                     )
                 )
             section.append("")
-            lines += collapsed(f"Show {top_n} rows", section)
+            lines += collapsed(f"Show {top_n} Rows", section)
 
         if csv_out:
             lines.append(

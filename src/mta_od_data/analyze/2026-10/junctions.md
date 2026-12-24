@@ -6,10 +6,10 @@ The OD data is of paid riders. `With evaders` divides them by 1 less the MTA's f
 
 Produced by `mta-od-data analyze junctions --month 2026-10 --markdown-out src/mta_od_data/analyze/2026-10/junctions.md`.
 
-## Through each junction
+## Through Each Junction
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
@@ -19,12 +19,12 @@ Produced by `mta-od-data analyze junctions --month 2026-10 --markdown-out src/mt
 
 </details>
 
-## On the routes through DeKalb Av
+## On the Routes Through DeKalb Av
 
 Anywhere on them, not only through the junction. Riders on more than one of them count once in the first row.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |

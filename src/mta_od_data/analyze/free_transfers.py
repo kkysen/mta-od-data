@@ -68,7 +68,7 @@ def render_markdown(
             _duration(totals.saved_with / totals.with_transfers),
         ),
         "",
-        f"## The {min(top_n, len(pairs))} transfers saving the most",
+        f"## {min(top_n, len(pairs))} Transfers Saving the Most",
         "",
         "Each way's riders are in the order the transfer names its complexes.",
         "",
@@ -91,8 +91,7 @@ def render_markdown(
         )
     lines += [
         "",
-        f"## The {min(top_n, len(transferring))} complexes "
-        "whose transfers change the most",
+        f"## {min(top_n, len(transferring))} Complexes Whose Transfers Change the Most",
         "",
         "Riders changing trains at each complex, today and with free walks: "
         "each change from one ride to the next counted once "

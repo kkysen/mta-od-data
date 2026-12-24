@@ -124,7 +124,7 @@ origin on the routes and south of Atlantic Av, destination anywhere north:
 Both-ends here is 837,408, and decomposes by side of that same boundary as:
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Bucket | Riders/weekday | Share |
 | --- | --- | --- |

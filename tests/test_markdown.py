@@ -13,7 +13,7 @@ TABLE = "| A |\n| --- |\n| 1 |"
 
 
 def wrapped(opening: str) -> str:
-    return f"{opening}\n<summary>The table</summary>\n\n{TABLE}\n\n</details>"
+    return f"{opening}\n<summary>Table</summary>\n\n{TABLE}\n\n</details>"
 
 
 @pytest.mark.parametrize(

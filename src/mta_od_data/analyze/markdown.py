@@ -90,7 +90,7 @@ def collapsible_tables(report: str, *, opened: bool) -> str:
     for line in [*report.split("\n"), None]:
         row = line is not None and line.startswith("|") and depth == 0
         if row and not in_table:
-            out += [details(opened=opened), "<summary>The table</summary>", ""]
+            out += [details(opened=opened), "<summary>Table</summary>", ""]
         elif in_table and not row:
             out += ["", "</details>"]
         in_table = row
@@ -101,7 +101,7 @@ def collapsible_tables(report: str, *, opened: bool) -> str:
     return "\n".join(out)
 
 
-def collapsible_chart(title: str, file: str, summary: str = "The chart") -> list[str]:
+def collapsible_chart(title: str, file: str, summary: str = "Chart") -> list[str]:
     """A chart, open to begin with, under its `summary`:
     one of its own if another chart is under the same heading."""
     return [

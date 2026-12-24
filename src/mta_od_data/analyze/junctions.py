@@ -85,10 +85,10 @@ def _tables(by_month: dict[str, Counted], first: str, names: list[str]) -> list[
 def render_markdown(by_month: dict[str, Counted]) -> str:
     return "\n".join(
         [
-            "## Through each junction",
+            "## Through Each Junction",
             "",
             *_tables(by_month, "Junction", [j.name for j in JUNCTIONS]),
-            f"## On the routes through {ROUTES_THROUGH}",
+            f"## On the Routes Through {ROUTES_THROUGH}",
             "",
             "Anywhere on them, not only through the junction. "
             "Riders on more than one of them count once in the first row.",

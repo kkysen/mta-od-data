@@ -15,7 +15,7 @@ Two cuts of the same classification. Neither is the whole answer: the first says
 The 503,188 riders whose origin *and* destination are served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg): the trips these routes could carry end to end, including the many that keep a one-seat ride whatever the scenario. Every table below is scoped to these.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ The 503,188 riders whose origin *and* destination are served by ![2](/src/mta_od
 The wider 1,765,300 riders with *either* end served by ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg), the above among them. The difference is transfer trips with one end off these routes entirely, which no scenario here can change: they can only dilute the rate, which is why a junction's effect washes out against this total.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Δ | Close 1-Seat | Δ | Effective 1-Seat | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ The wider 1,765,300 riders with *either* end served by ![2](/src/mta_od_data/bul
 ### Top 25 Origin/Destination Pairs
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above. Each row is both directions of one station pair, their riders summed, oriented so the arrow points the way more of them travel. Every column but the riders is symmetric, so one value covers both directions; `Walk` names the station the shorter walk reaches, and the end it is at.
 
@@ -84,7 +84,7 @@ Both ends on the comparison's routes, per that section of the comparison above. 
 ### Top 25 Origin Stations, Summed across All Destinations
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 
@@ -121,7 +121,7 @@ Both ends on the comparison's routes, per that section of the comparison above.
 ### Top 25 Destination Stations, Summed across All Origins
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 
@@ -164,7 +164,7 @@ Both ends on the comparison's routes, per that section of the comparison above.
 Every both-ends rider, and their share of the 503,188 of them: **was** is what Current gives them, **now** what ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
@@ -183,7 +183,7 @@ Every both-ends rider, and their share of the 503,188 of them: **was** is what C
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→2/3 Nostrand` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) Nostrand, as in the pairs table below.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -220,7 +220,7 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -255,7 +255,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 ### Top 25 Origin/Destination Pairs
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above. Each row is both directions of one station pair, their riders summed, oriented so the arrow points the way more of them travel. Every column but the riders is symmetric, so one value covers both directions; `Walk` names the station the shorter walk reaches, and the end it is at.
 
@@ -292,7 +292,7 @@ Both ends on the comparison's routes, per that section of the comparison above. 
 ### Top 25 Origin Stations, Summed across All Destinations
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 
@@ -329,7 +329,7 @@ Both ends on the comparison's routes, per that section of the comparison above.
 ### Top 25 Destination Stations, Summed across All Origins
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 
@@ -372,7 +372,7 @@ Both ends on the comparison's routes, per that section of the comparison above.
 Every both-ends rider, and their share of the 503,188 of them: **was** is what Current gives them, **now** what ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand would. Off-diagonal cells are the whole effect of the swap; the diagonal is everyone it leaves alone. `direct` is a one-seat ride, `close` a one-seat ride after a walk of 300m or less, `far` neither.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | now direct | now close | now far |
 | --- | ---: | ---: | ---: |
@@ -391,7 +391,7 @@ Every both-ends rider, and their share of the 503,188 of them: **was** is what C
 The top 25 station pairs by riders whose outcome moved, both directions combined as above. An end reads `today→4/5 Nostrand` where its routes change, and today's alone where they don't; `Dist` and `Walk` are the walk under ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) Nostrand, as in the pairs table below.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | Was | Now | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -428,7 +428,7 @@ The top 25 station pairs by riders whose outcome moved, both directions combined
 The same changed pairs as above, added up at the stations they run between: the top 25 by `Net`, which is riders gaining an effective one-seat ride here less those losing one, taken either way round. A station whose riders only move between `direct` and `close` keeps them all effective and nets nothing, however many moved. A pair is a change at both of its ends and counts at each, so `Riders` runs to twice what the matrix counts.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | Net | direct→close | direct→far | close→direct | close→far | far→direct | far→close | Station |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -463,7 +463,7 @@ The same changed pairs as above, added up at the stations they run between: the 
 ### Top 25 Origin/Destination Pairs
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above. Each row is both directions of one station pair, their riders summed, oriented so the arrow points the way more of them travel. Every column but the riders is symmetric, so one value covers both directions; `Walk` names the station the shorter walk reaches, and the end it is at.
 
@@ -500,7 +500,7 @@ Both ends on the comparison's routes, per that section of the comparison above. 
 ### Top 25 Origin Stations, Summed across All Destinations
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 
@@ -537,7 +537,7 @@ Both ends on the comparison's routes, per that section of the comparison above.
 ### Top 25 Destination Stations, Summed across All Origins
 
 <details>
-<summary>Show 25 rows</summary>
+<summary>Show 25 Rows</summary>
 
 Both ends on the comparison's routes, per that section of the comparison above.
 

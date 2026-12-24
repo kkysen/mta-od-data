@@ -41,8 +41,8 @@ WAIT_SECS = 3 * 60 * 60
 
 # The histograms' kinds, and what the report calls them.
 KINDS = {
-    "total": "Total wait (first platform and transfers)",
-    "first_platform": "Wait on the first platform",
+    "total": "Total Wait (First Platform and Transfers)",
+    "first_platform": "Wait on the First Platform",
 }
 
 

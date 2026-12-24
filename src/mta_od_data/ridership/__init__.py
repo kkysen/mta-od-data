@@ -563,7 +563,7 @@ def ridership(
             [
                 Chart(
                     "peak-load",
-                    "Each route's most crowded train",
+                    "Each Route's Most Crowded Train",
                     [f"Peak Load, {label}"],
                     ["Peak load"],
                     label=peak_label,
@@ -571,7 +571,7 @@ def ridership(
                 ),
                 Chart(
                     "peak-per-car",
-                    "Each route's most crowded train, per car*",
+                    "Each Route's Most Crowded Train, per Car*",
                     ["Peak per Car\\*"],
                     ["Peak per car"],
                     CAR_CHART_NOTE,
@@ -606,7 +606,7 @@ def ridership(
         specs = [
             Chart(
                 "riders",
-                f"Riders on and off by {what}",
+                f"Riders On and Off by {title_case(what)}",
                 [f"On + Off, {c.label}" for c in cols],
                 [c.label for c in cols],
             )
@@ -615,13 +615,13 @@ def ridership(
             specs += [
                 Chart(
                     "per-m2",
-                    "Riders on and off per m² of platform",
+                    "Riders On and Off per m² of Platform",
                     [f"On + Off per m², {first}"],
                     [first],
                 ),
                 Chart(
                     "peak-per-m2",
-                    "Riders on and off in the peak hour per m² of platform",
+                    "Riders On and Off in the Peak Hour per m² of Platform",
                     [f"On + Off in Peak Hour per m², {first}"],
                     [first],
                     label=peak_hour_label,
@@ -629,7 +629,7 @@ def ridership(
                 ),
                 Chart(
                     "most-on-platform",
-                    "Most riders on the platform at once",
+                    "Most Riders on the Platform at Once",
                     [f"Most On Platform, {first}"],
                     [first],
                     label=most_on_label,
@@ -637,7 +637,7 @@ def ridership(
                 ),
                 Chart(
                     "most-on-platform-per-m2",
-                    "Most riders on the platform at once per m²",
+                    "Most Riders on the Platform at Once per m²",
                     [f"Most On Platform per m², {first}"],
                     [first],
                     label=most_on_label,
@@ -662,7 +662,7 @@ def ridership(
                         )
                     )
             keys = 2
-            specs = [riders_chart("Riders by line and route", cols)]
+            specs = [riders_chart("Riders by Line and Route", cols)]
         else:
             peaks = busiest(got.hours)
             table = [
@@ -674,7 +674,7 @@ def ridership(
                     table_row(name, *(fmt(v) for v in vs), *peak_cells(peaks, (name,)))
                 )
             keys = 1
-            specs = [riders_chart("Riders by line", cols)]
+            specs = [riders_chart("Riders by Line", cols)]
     else:
         riders = {grp: vs for grp, *vs in got.rows}
         if route:
@@ -715,22 +715,22 @@ def ridership(
         table += ["", CAR_NOTE]
         keys = 1
         specs = [
-            riders_chart("Riders by route", cols),
+            riders_chart("Riders by Route", cols),
             Chart(
                 "per-route-km",
-                "Riders per route-km",
+                "Riders per Route-km",
                 [f"Per Route-km, {first}"],
                 [first],
             ),
             Chart(
                 "per-train-km",
-                "Riders per train-km",
+                "Riders per Train-km",
                 [f"Per Train-km, {first}"],
                 [first],
             ),
             Chart(
                 "per-car-km",
-                "Riders per car*-km",
+                "Riders per Car*-km",
                 [f"Per Car\\*-km, {first}"],
                 [first],
                 CAR_CHART_NOTE,
@@ -910,7 +910,7 @@ def render(
         "",
         # Closed if there are charts, which are easier to read.
         details(opened=not charts),
-        "<summary>The table</summary>",
+        "<summary>Table</summary>",
         "",
         *table,
         "",

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1353" height="9488" viewBox="0 0 1353 9488" role="img" aria-label="Each track&#x27;s peak load point, each way">
+<svg xmlns="http://www.w3.org/2000/svg" width="1353" height="9488" viewBox="0 0 1353 9488" role="img" aria-label="Each Track&#x27;s Peak Load Point, Each Way">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -18,7 +18,7 @@ text {
 .s3 { fill: var(--s3); }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Each track&#x27;s peak load point, each way</text>
+<text x="16.0" y="31.0" class="title">Each Track&#x27;s Peak Load Point, Each Way</text>
 <text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22; trains per hour beside each route</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Riders per hour</text>

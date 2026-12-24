@@ -11,7 +11,7 @@ Produced by `mta-od-data analyze one-seat-rides --boundary-complex-id 626 --orig
 Average weekday ridership is the same 66,992/weekday across every scenario below; only how many of those riders get a one-seat ride changes.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Scenario | Total Riders | Direct 1-Seat | Close 1-Seat | Effective 1-Seat |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Average weekday ridership is the same 66,992/weekday across every scenario below
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Average weekday ridership is the same 66,992/weekday across every scenario below
 Sorted by each destination's one-seat ridership (i.e. its share of the 36,532/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Deinterlining scenario: Nostrand Av Line served by ![2](/src/mta_od_data/bullets
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Deinterlining scenario: Nostrand Av Line served by ![2](/src/mta_od_data/bullets
 Sorted by each destination's one-seat ridership (i.e. its share of the 28,332/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ Deinterlining scenario: Nostrand Av Line served by ![4](/src/mta_od_data/bullets
 ### Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | % 1-Seat | Type | Close? | Dist | Origin→Destination | 1-Seat Destination |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Deinterlining scenario: Nostrand Av Line served by ![4](/src/mta_od_data/bullets
 Sorted by each destination's one-seat ridership (i.e. its share of the 27,108/weekday one-seat total).
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Riders | 1-Seat % | % All 1-Seat | Close? | Dist | Destination |
 | --- | --- | --- | --- | --- | --- |

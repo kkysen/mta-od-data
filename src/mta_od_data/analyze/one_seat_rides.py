@@ -201,7 +201,7 @@ class ScenarioResult:
         h2 = "###" if show_label else "##"
         lines: list[str] = []
         if show_label:
-            lines.append(f"## {self.label}")
+            lines.append(f"## {title_case(self.label)}")
             lines.append("")
         if self.corridor_scenario_note:
             lines.append(self.corridor_scenario_note)

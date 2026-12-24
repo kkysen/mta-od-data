@@ -11,7 +11,7 @@ Produced by `mta-od-data analyze regional-flow --markdown-out src/mta_od_data/an
 Total: 3,962,101 riders/weekday
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Flow | Riders | % Total |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Total: 3,962,101 riders/weekday
 ## Top 25 Origin/Destination Pairs
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Riders | % Total | Flow | Origin→Destination |
 | --- | --- | --- | --- | --- |

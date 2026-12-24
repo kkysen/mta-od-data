@@ -9,7 +9,7 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 ## Summary
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | Measure | Value |
 | --- | ---: |
@@ -22,12 +22,12 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 
 </details>
 
-## The 50 transfers saving the most
+## 50 Transfers Saving the Most
 
 Each way's riders are in the order the transfer names its complexes.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Transfer | Walk | Riders a day | Each way | Rider time saved a day (h:mm) | Time saved per rider |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -84,12 +84,12 @@ Each way's riders are in the order the transfer names its complexes.
 
 </details>
 
-## The 50 complexes whose transfers change the most
+## 50 Complexes Whose Transfers Change the Most
 
 Riders changing trains at each complex, today and with free walks: each change from one ride to the next counted once at each complex it gets off or on at (once if both), as `mta-od-data ridership`'s Riders Transferring counts them, but of the riders above, as routed, without fare evaders, and by the MTA's complexes alone, not combined ones like Times Sq's.
 
 <details open>
-<summary>The table</summary>
+<summary>Table</summary>
 
 | # | Complex | Riders transferring today | With free walks | Change |
 | ---: | --- | ---: | ---: | ---: |
