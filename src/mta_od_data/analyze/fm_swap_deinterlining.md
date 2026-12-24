@@ -1,20 +1,14 @@
 # Deinterlining Scenario Comparison: ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) Swap
 
-Average weekday ridership (60 distinct days in the data, 2025-01 to 2025-12), for every origin/destination pair with both ends served by ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg) under any scenario compared here. The comparison also gives totals that include pairs with only one end on those routes.
-
-A one-seat ride is a trip without a transfer: here, at least one of ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg) serves both the origin and the destination station. A close one-seat ride is a trip that needs a transfer, but would not with a walk of 300m or less (in a straight line) at one end. The walk can be at the origin, to a station with a train to the destination, or at the destination, from a station that a train from the origin reaches. An effective one-seat ride is either a one-seat ride or a close one.
-
-Produced by `mta-od-data analyze deinterlining --category 'F/M Swap' --markdown-out src/mta_od_data/analyze/fm_swap_deinterlining.md`.
+One-seat rides for riders on ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg) under each scenario, on an average weekday (2025-01 to 2025-12). An effective one-seat ride needs no transfer, or none if you walk up to 300m. [How to read this](#how-to-read-this).
 
 ---
 
 ## Scenario Comparison
 
-`Both Ends on the Comparison's Routes` shows what each scenario does for the riders it could give a one-seat ride. `Either End on the Comparison's Routes` adds riders with only one end on those routes, to show the effect against every trip that uses them at either end. In each table, the total number of riders is the same under every scenario. `Direct 1-Seat` counts one-seat rides, `Close 1-Seat` counts close one-seat rides (a walk of 300m or less), and `Effective 1-Seat` counts both. Each `Δ` is the change from Current.
-
 ### Both Ends on the Comparison's Routes
 
-This table covers the 872,173 riders whose origin *and* destination are served by ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg). These are the trips these routes could carry from start to finish, including the many that keep a one-seat ride under every scenario. Apart from the `Either End` table, every table in this report covers only these riders, or some of them.
+These 872,173 riders start *and* end at stations on ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg). Apart from the `Either End` table, every table here covers only them, or some of them.
 
 <details open>
 <summary>Table</summary>
@@ -28,7 +22,7 @@ This table covers the 872,173 riders whose origin *and* destination are served b
 
 ### Either End on the Comparison's Routes
 
-This table covers the 2,487,892 riders with *either* end served by ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg), including everyone in the `Both Ends` table. The added riders need a transfer under every scenario, because one end of their trip has none of these routes. Some of them have a close one-seat ride, and that can differ between scenarios. These riders lower every percentage, so a junction's effect looks much smaller against this total.
+These 2,487,892 riders have at least one end on ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg). Those added here need a transfer in every scenario, so the percentages are much lower.
 
 <details open>
 <summary>Table</summary>
@@ -49,7 +43,7 @@ This table covers the 2,487,892 riders with *either* end served by ![E](/src/mta
 <details>
 <summary>Show 25 Rows</summary>
 
-These pairs have both ends on the comparison's routes. Each row adds up the riders in both directions between two stations, and is written in the busier direction. The other columns are the same in both directions. `% Total` is the pair's share of all riders with both ends on these routes. `Type` is `1-seat` for a one-seat ride and `xfer` for a trip that needs a transfer. For a transfer, `Close?` says whether it is a close one-seat ride (`close`) or not (`far`), `Dist` is the length of the shorter walk, and `Walk` says whether that walk is at the origin or the destination and names the station at the other end of the walk.
+The 25 pairs with the most riders among those with both ends on the comparison's routes. Each adds up both directions and is written in the busier one.
 
 | # | Riders | % Total | Type | Close? | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -86,8 +80,6 @@ These pairs have both ends on the comparison's routes. Each row adds up the ride
 <details>
 <summary>Show 25 Rows</summary>
 
-These are riders with both ends on the comparison's routes. `1-Seat %` is the share of them with a one-seat ride, and `Effective %` the share with an effective one-seat ride.
-
 | Riders | 1-Seat % | Effective % | Origin |
 | ---: | ---: | ---: | --- |
 | 53,938 | 82.7% | 100.0% | Times Sq-42 St/PABT (![E](/src/mta_od_data/bullets/E.svg) ![R](/src/mta_od_data/bullets/R.svg)) |
@@ -122,8 +114,6 @@ These are riders with both ends on the comparison's routes. `1-Seat %` is the sh
 
 <details>
 <summary>Show 25 Rows</summary>
-
-These are riders with both ends on the comparison's routes. `1-Seat %` is the share of them with a one-seat ride, and `Effective %` the share with an effective one-seat ride.
 
 | Riders | 1-Seat % | Effective % | Destination |
 | ---: | ---: | ---: | --- |
@@ -161,7 +151,7 @@ These are riders with both ends on the comparison's routes. `1-Seat %` is the sh
 
 ### What Changed, against Current
 
-This table covers all 872,173 riders with both ends on the comparison's routes. Rows (**was**) are what Current gives them, and columns (**now**) what ![F](/src/mta_od_data/bullets/F.svg) 63 St would. Each cell is a number of riders and its share of that total. Riders on the diagonal keep the same outcome, and the other cells are the whole effect of the swap. `direct` is a one-seat ride, `close` is a close one-seat ride (a walk of 300m or less), and `far` is neither. Below the table, `Gained` counts riders who go from `far` to `direct` or `close`, `Lost` counts those who go the other way, and `Net` is the difference.
+These are the 872,173 riders with both ends on the comparison's routes. Rows (**was**) are their outcomes under Current, and columns (**now**) under ![F](/src/mta_od_data/bullets/F.svg) 63 St.
 
 <details open>
 <summary>Table</summary>
@@ -180,7 +170,7 @@ This table covers all 872,173 riders with both ends on the comparison's routes. 
 
 ### Biggest Changes, against Current
 
-These are the 25 station pairs with the most riders among those whose outcome changes, with both directions added together. Where a station's routes change, it shows the routes it loses (or all its routes, if it loses none), an arrow, and its routes under ![F](/src/mta_od_data/bullets/F.svg) 63 St. Otherwise it shows its routes today. `Dist` and `Walk` describe the walk under ![F](/src/mta_od_data/bullets/F.svg) 63 St, as in the pairs table below.
+The 25 station pairs with the most riders among those whose outcome changes, with both directions added together.
 
 <details open>
 <summary>Table</summary>
@@ -217,7 +207,7 @@ These are the 25 station pairs with the most riders among those whose outcome ch
 
 ### Biggest Changes by Station, against Current
 
-This table adds up all the changed pairs by station. A pair counts at both of its ends, so across all stations `Riders` comes to twice the riders who change outcome in the matrix. `Net` is the riders here who gain an effective one-seat ride minus those who lose one, counting both directions. The top 25 stations are ranked by the size of `Net`, whether it is a gain or a loss. Riders who only move between `direct` and `close` still have an effective one-seat ride, so they don't count toward `Net`.
+The changed pairs added up by station. The top 25 are ranked by the size of `Net`, whether a gain or a loss.
 
 <details open>
 <summary>Table</summary>
@@ -257,7 +247,7 @@ This table adds up all the changed pairs by station. A pair counts at both of it
 <details>
 <summary>Show 25 Rows</summary>
 
-These pairs have both ends on the comparison's routes. Each row adds up the riders in both directions between two stations, and is written in the busier direction. The other columns are the same in both directions. `% Total` is the pair's share of all riders with both ends on these routes. `Type` is `1-seat` for a one-seat ride and `xfer` for a trip that needs a transfer. For a transfer, `Close?` says whether it is a close one-seat ride (`close`) or not (`far`), `Dist` is the length of the shorter walk, and `Walk` says whether that walk is at the origin or the destination and names the station at the other end of the walk.
+The 25 pairs with the most riders among those with both ends on the comparison's routes. Each adds up both directions and is written in the busier one.
 
 | # | Riders | % Total | Type | Close? | Dist | Walk | Origin ↔ Destination |
 | ---: | ---: | ---: | --- | --- | ---: | --- | --- |
@@ -294,8 +284,6 @@ These pairs have both ends on the comparison's routes. Each row adds up the ride
 <details>
 <summary>Show 25 Rows</summary>
 
-These are riders with both ends on the comparison's routes. `1-Seat %` is the share of them with a one-seat ride, and `Effective %` the share with an effective one-seat ride.
-
 | Riders | 1-Seat % | Effective % | Origin |
 | ---: | ---: | ---: | --- |
 | 53,938 | 82.7% | 100.0% | Times Sq-42 St/PABT (![E](/src/mta_od_data/bullets/E.svg) ![R](/src/mta_od_data/bullets/R.svg)) |
@@ -331,8 +319,6 @@ These are riders with both ends on the comparison's routes. `1-Seat %` is the sh
 <details>
 <summary>Show 25 Rows</summary>
 
-These are riders with both ends on the comparison's routes. `1-Seat %` is the share of them with a one-seat ride, and `Effective %` the share with an effective one-seat ride.
-
 | Riders | 1-Seat % | Effective % | Destination |
 | ---: | ---: | ---: | --- |
 | 53,466 | 82.5% | 100.0% | Times Sq-42 St/PABT (![E](/src/mta_od_data/bullets/E.svg) ![R](/src/mta_od_data/bullets/R.svg)) |
@@ -362,3 +348,22 @@ These are riders with both ends on the comparison's routes. `1-Seat %` is the sh
 | 10,633 | 73.2% | 91.0% | 49 St (![R](/src/mta_od_data/bullets/R.svg)) |
 
 </details>
+
+---
+
+## How to Read This
+
+- **One-seat ride** (`1-seat`, `direct`): no transfer, because one of ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg) serves both stations.
+- **Close one-seat ride** (`close`): needs a transfer, but not with a straight-line walk of 300m or less at one end: to a station with a train to the destination, or from a station that a train from the origin reaches.
+- **`xfer`**: needs a transfer. **`far`**: `xfer`, but not close.
+- **`Dist`**, **`Walk`**: the shorter walk's length, then whether it is at the origin or destination, and the station it links to.
+- **`% Total`**: share of all riders with both ends on these routes.
+- **`1-Seat %`**, **`Effective %`**: share of a station's riders with that kind of ride.
+- **`Δ`**: change from Current.
+- **Gained**, **Lost**: riders going from `far` to `direct` or `close`, or the reverse. **Net** is gained minus lost. Moves between `direct` and `close` don't count.
+- **`8 Av (N->B)`**: a changed station's lost routes (all its routes if it loses none), then its new ones. `Dist` and `Walk` are under the new scenario.
+
+Ridership is the average weekday over 60 days of OD (origin-destination) data. Pairs count if any compared scenario puts their ends on these routes.
+Totals don't change between scenarios. `Either End`'s added riders can have close one-seat rides, which vary by scenario. By station, a changed pair counts at both ends, so `Riders` adds up to twice those who change.
+
+Produced by `mta-od-data analyze deinterlining --category 'F/M Swap' --markdown-out src/mta_od_data/analyze/fm_swap_deinterlining.md`.

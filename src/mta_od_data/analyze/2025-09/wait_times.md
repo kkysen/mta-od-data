@@ -1,10 +1,6 @@
 # Wait Times
 
-This report shows how long riders wait for trains on an average weekday (22 weekdays, routed by `assign-range`). The total wait is the time from entering until leaving the train at the destination, minus riding and walking. The wait on the first platform is the time from entering until the first train leaves, minus the walk to the platform. Both use every rider's own wait, not each path's average, so the percentiles reflect how waits vary between departures. Hours are the hours when riders enter.
-
-Riders are assumed to enter evenly over their hour, without timing their arrival to catch a train. This overstates waits where trains are infrequent (overnight and on lines with long headways), since riders there do time their arrival to the schedule.
-
-Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/mta_od_data/analyze/2025-09/wait_times.md`.
+How long riders wait for trains on an average weekday (2025-09-01 to 2025-09-30). Riders are assumed not to time their arrival, which overstates waits where trains are infrequent. [How to read this](#how-to-read-this).
 
 ## Total Wait (First Platform and Transfers)
 
@@ -33,3 +29,16 @@ Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/m
 | Overnight (midnight to 5 am) | 83,263 | 8:16 | 7:30 | 12:16 | 16:31 | 18:21 |
 
 </details>
+
+## How to Read This
+
+- **Total wait**: time from entering until leaving the train at the destination, minus riding and walking.
+- **Wait on the first platform**: time from entering until the first train leaves, minus the walk to the platform.
+- **`Period`**: the hours when riders enter.
+- **`P75`**, **`P90`**, **`P95`**: the wait that 75%, 90%, or 95% of riders don't exceed.
+
+Routed by `assign-range` over 22 weekdays. Percentiles use every rider's own wait, not each path's average, so they reflect how waits vary between departures.
+
+Riders are assumed to enter evenly over their hour. Where trains are infrequent (overnight and on lines with long headways), riders do time their arrival to the schedule.
+
+Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/mta_od_data/analyze/2025-09/wait_times.md`.

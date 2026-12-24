@@ -238,23 +238,34 @@ def wait_times(
         preamble = [
             "# Wait Times",
             "",
-            "This report shows how long riders wait for trains on an average "
-            f"weekday ({days} weekdays, routed by `assign-range`). The total "
-            "wait is the time from entering until leaving the train at the "
-            "destination, minus riding and walking. The wait on the first "
-            "platform is the time from entering until the first train leaves, "
-            "minus the walk to the platform. Both use every rider's own wait, "
-            "not each path's average, so the percentiles reflect how waits vary "
-            "between departures. Hours are the hours when riders enter.",
+            "How long riders wait for trains on an average weekday "
+            f"({start} to {end}). Riders are assumed not to time their arrival, "
+            "which overstates waits where trains are infrequent. "
+            "[How to read this](#how-to-read-this).",
             "",
-            "Riders are assumed to enter evenly over their hour, without timing "
-            "their arrival to catch a train. This overstates waits where trains "
-            "are infrequent (overnight and on lines with long headways), since "
-            "riders there do time their arrival to the schedule.",
+        ]
+        how_to_read = [
+            "## How to Read This",
+            "",
+            "- **Total wait**: time from entering until leaving the train at the "
+            "destination, minus riding and walking.",
+            "- **Wait on the first platform**: time from entering until the first "
+            "train leaves, minus the walk to the platform.",
+            "- **`Period`**: the hours when riders enter.",
+            "- **`P75`**, **`P90`**, **`P95`**: the wait that 75%, 90%, or 95% of "
+            "riders don't exceed.",
+            "",
+            f"Routed by `assign-range` over {days} weekdays. Percentiles use every "
+            "rider's own wait, not each path's average, so they reflect how waits "
+            "vary between departures.",
+            "",
+            "Riders are assumed to enter evenly over their hour. Where trains are "
+            "infrequent (overnight and on lines with long headways), riders do "
+            "time their arrival to the schedule.",
             "",
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        report = "\n".join([*preamble, ""]) + report
+        report = "\n".join([*preamble, report, *how_to_read])
         markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

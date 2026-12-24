@@ -102,11 +102,6 @@ class RegionalFlowResult:
         lines.append("")
         lines.append(f"Total: {self.total_riders:,.0f} riders/{day_type}")
         lines.append("")
-        lines.append(
-            "Inter is trips that cross the region's boundary, in either direction. "
-            "Intra is trips that start and end on the same side of it."
-        )
-        lines.append("")
         lines.append(table_row("Flow", "Riders", "% Total"))
         lines.append(table_rule("lll"))
         for label, riders in (
@@ -402,11 +397,21 @@ def regional_flow(
         preamble_lines = [
             f"# Regional Flow: {title_case(result.region_name)}",
             "",
-            f"Scenario: average {day_type} ridership ({n_distinct_days} distinct "
-            f"days in the data, {coverage.first_month} to "
-            f"{coverage.last_month}). Every origin-destination (OD) pair is "
-            f"classified by whether its origin and its destination are inside "
-            f"{result.region_name}.",
+            f"Trips into, out of, within, and outside {result.region_name}, on "
+            f"an average {day_type} ({coverage.first_month} to "
+            f"{coverage.last_month}). [How to read this](#how-to-read-this).",
+            "",
+        ]
+        how_to_read = [
+            "## How to Read This",
+            "",
+            "- **Inside**, **outside**: whether a trip's origin, then its "
+            f"destination, is in {result.region_name}.",
+            "- **Inter**: trips that cross the region's boundary, in either direction.",
+            "- **Intra**: trips that start and end on the same side of it.",
+            "",
+            f"Ridership is the average {day_type} over {n_distinct_days} days of "
+            "OD (origin-destination) data. Every OD pair is counted.",
             "",
             f"Produced by `{invocation}`.",
             "",
@@ -414,6 +419,7 @@ def regional_flow(
         sections = [
             "\n".join(preamble_lines),
             result.render_markdown(day_type=day_type, top_n=top_n, csv_out=csv_out),
+            "\n".join(how_to_read),
         ]
         report = "\n---\n\n".join(sections)
         markdown_out.write_text(published(report, opened=True))

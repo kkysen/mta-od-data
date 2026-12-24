@@ -1,30 +1,8 @@
 # Free Transfers That Require Leaving the System
 
-This report shows which transfers that require leaving the system would save riders the most time if they were free, on an average weekday (103 weekdays, routed by `assign-range`). It compares two routings. One is today's, where the only free transfers that require leaving the system are between Lexington Av/59 St and 63 St, and between Junius St and Livonia Av. The other makes every walk between station complexes on the streets free (out one entrance and in another), all at once.
-
-A path is one way of making a trip between an origin and a destination. The time a path saves is today's average journey time for that origin-destination (OD) row minus the path's own journey time, both from entering the system to leaving the train. That saving is split evenly between the transfers that require leaving the system that the path makes. Two transfers that serve the same riders split those riders, so either one alone would save more than its share here. Transfers between stations within a complex take the fixed times in `transfers.txt`, mostly 3:00, until the MTA publishes pathways. See `free_transfers_compute.py` for details.
-
-Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/analyze/free_transfers.md`.
-
-## Summary
-
-<details open>
-<summary>Table</summary>
-
-| Measure | Value |
-| --- | ---: |
-| Riders on an average weekday | 4,054,989 |
-| Riders making a free transfer that requires leaving the system | (6.4%) 260,420 |
-| Rider time saved a day (h:mm) | 10,762:28 |
-| By riders making a free transfer | 7,299:40 |
-| By other riders, who change paths (not attributed to a transfer) | 3,462:48 |
-| Time saved per rider making a free transfer | 1:41 |
-
-</details>
+Which transfers that require leaving the system would save riders the most time if free, on an average weekday (2025-08-11 to 2025-12-31). [How to read this](#how-to-read-this).
 
 ## 50 Transfers Saving the Most
-
-`Each way` counts riders in each direction: first from the complex named first under `Transfer` to the other, then the reverse.
 
 <details open>
 <summary>Table</summary>
@@ -84,9 +62,25 @@ Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/a
 
 </details>
 
+## Summary
+
+<details open>
+<summary>Table</summary>
+
+| Measure | Value |
+| --- | ---: |
+| Riders on an average weekday | 4,054,989 |
+| Riders making a free transfer that requires leaving the system | (6.4%) 260,420 |
+| Rider time saved a day (h:mm) | 10,762:28 |
+| By riders making a free transfer | 7,299:40 |
+| By other riders, who change paths (not attributed to a transfer) | 3,462:48 |
+| Time saved per rider making a free transfer | 1:41 |
+
+</details>
+
 ## 50 Complexes Where Transfers Change the Most
 
-How many riders change trains at each complex, today and with free walks. Each change from one train to the next counts once at the complex where the rider gets off and once at the complex where they get on, or only once if those are the same. Riders Transferring in `mta-od-data ridership` counts changes the same way. Unlike it, this table covers only the riders above, as routed, without fare evaders, and it uses only the MTA's station complexes, not combined ones like Times Sq's.
+How many riders change trains at each complex, today and with free walks.
 
 <details open>
 <summary>Table</summary>
@@ -145,3 +139,14 @@ How many riders change trains at each complex, today and with free walks. Each c
 | 50 | Court Sq-23 St (![7](/src/mta_od_data/bullets/7.svg) ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg)) | 51,488 | 54,913 | +3,425 |
 
 </details>
+
+## How to Read This
+
+- **Free walks**: walking between any two station complexes, out one entrance and in another, is free, all at once. Today, the only free ones are between Lexington Av/59 St and 63 St, and between Junius St and Livonia Av.
+- **`Each way`**: riders from the complex named first to the other, then the reverse.
+- **Time saved**: today's average journey time for an origin-destination pair, minus a path's (one way of making the trip), split between its transfers that require leaving the system.
+- **Riders transferring**: counted as `mta-od-data ridership` does, but only these riders, without fare evaders, and only in the MTA's complexes, not combined ones like Times Sq's.
+
+Routed by `assign-range` over 103 weekdays. Two transfers that serve the same riders split them, so either alone would save more than shown. Transfers within a complex take `transfers.txt`'s times, mostly 3:00, until the MTA publishes pathways. Details: [`free_transfers_compute.py`](free_transfers_compute.py).
+
+Produced by `mta-od-data analyze free-transfers --markdown-out src/mta_od_data/analyze/free_transfers.md`.

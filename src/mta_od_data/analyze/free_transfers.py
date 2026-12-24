@@ -48,31 +48,7 @@ def render_markdown(
 ) -> str:
     saved = totals.saved_with + totals.saved_without
     lines = [
-        "## Summary",
-        "",
-        table_row("Measure", "Value"),
-        table_rule("lr"),
-        table_row("Riders on an average weekday", f"{totals.riders:,.0f}"),
-        table_row(
-            "Riders making a free transfer that requires leaving the system",
-            f"({totals.with_transfers / totals.riders:.1%}) "
-            f"{totals.with_transfers:,.0f}",
-        ),
-        table_row("Rider time saved a day (h:mm)", _hours(saved)),
-        table_row("By riders making a free transfer", _hours(totals.saved_with)),
-        table_row(
-            "By other riders, who change paths (not attributed to a transfer)",
-            _hours(totals.saved_without),
-        ),
-        table_row(
-            "Time saved per rider making a free transfer",
-            _duration(totals.saved_with / totals.with_transfers),
-        ),
-        "",
         f"## {min(top_n, len(pairs))} Transfers Saving the Most",
-        "",
-        "`Each way` counts riders in each direction: first from the complex "
-        "named first under `Transfer` to the other, then the reverse.",
         "",
         "| # | Transfer | Walk | Riders a day | Each way "
         "| Rider time saved a day (h:mm) | Time saved per rider |",
@@ -93,16 +69,32 @@ def render_markdown(
         )
     lines += [
         "",
+        "## Summary",
+        "",
+        table_row("Measure", "Value"),
+        table_rule("lr"),
+        table_row("Riders on an average weekday", f"{totals.riders:,.0f}"),
+        table_row(
+            "Riders making a free transfer that requires leaving the system",
+            f"({totals.with_transfers / totals.riders:.1%}) "
+            f"{totals.with_transfers:,.0f}",
+        ),
+        table_row("Rider time saved a day (h:mm)", _hours(saved)),
+        table_row("By riders making a free transfer", _hours(totals.saved_with)),
+        table_row(
+            "By other riders, who change paths (not attributed to a transfer)",
+            _hours(totals.saved_without),
+        ),
+        table_row(
+            "Time saved per rider making a free transfer",
+            _duration(totals.saved_with / totals.with_transfers),
+        ),
+    ]
+    lines += [
+        "",
         f"## {min(top_n, len(transferring))} Complexes Where Transfers Change the Most",
         "",
-        "How many riders change trains at each complex, today and with free "
-        "walks. Each change from one train to the next counts once at the "
-        "complex where the rider gets off and once at the complex where they "
-        "get on, or only once if those are the same. Riders Transferring in "
-        "`mta-od-data ridership` counts changes the same way. Unlike it, this "
-        "table covers only the riders above, as routed, without fare evaders, "
-        "and it uses only the MTA's station complexes, not combined ones like "
-        "Times Sq's.",
+        "How many riders change trains at each complex, today and with free walks.",
         "",
         "| # | Complex | Riders transferring today | With free walks | Change |",
         table_rule("rlrrr"),
@@ -190,29 +182,37 @@ def free_transfers(
         preamble = [
             "# Free Transfers That Require Leaving the System",
             "",
-            "This report shows which transfers that require leaving the system "
-            "would save riders the most time if they were free, on an average "
-            f"weekday ({compared.days} weekdays, routed by `assign-range`). "
-            "It compares two routings. One is today's, where the only free "
-            "transfers that require leaving the system are between Lexington "
-            "Av/59 St and 63 St, and between Junius St and Livonia Av. The other "
-            "makes every walk between station complexes on the streets free "
-            "(out one entrance and in another), all at once.",
+            "Which transfers that require leaving the system would save riders "
+            "the most time if free, on an average weekday "
+            f"({start} to {end}). [How to read this](#how-to-read-this).",
             "",
-            "A path is one way of making a trip between an origin and a "
-            "destination. The time a path saves is today's average journey time "
-            "for that origin-destination (OD) row minus the path's own journey "
-            "time, both from entering the system to leaving the train. That "
-            "saving is split evenly between the transfers that require leaving "
-            "the system that the path makes. Two transfers that serve the same "
-            "riders split those riders, so either one alone would save more than "
-            "its share here. Transfers between stations within a complex take "
-            "the fixed times in `transfers.txt`, mostly 3:00, until the MTA "
-            "publishes pathways. See `free_transfers_compute.py` for details.",
+        ]
+        how_to_read = [
+            "## How to Read This",
+            "",
+            "- **Free walks**: walking between any two station complexes, out one "
+            "entrance and in another, is free, all at once. Today, the only free "
+            "ones are between Lexington Av/59 St and 63 St, and between Junius St "
+            "and Livonia Av.",
+            "- **`Each way`**: riders from the complex named first to the other, "
+            "then the reverse.",
+            "- **Time saved**: today's average journey time for an "
+            "origin-destination pair, minus a path's (one way of making the "
+            "trip), split between its transfers that require leaving the system.",
+            "- **Riders transferring**: counted as `mta-od-data ridership` does, "
+            "but only these riders, without fare evaders, and only in the MTA's "
+            "complexes, not combined ones like Times Sq's.",
+            "",
+            f"Routed by `assign-range` over {compared.days} weekdays. Two "
+            "transfers that serve the same riders split them, so either alone "
+            "would save more than shown. Transfers within a complex take "
+            "`transfers.txt`'s times, mostly 3:00, until the MTA publishes "
+            "pathways. Details: "
+            "[`free_transfers_compute.py`](free_transfers_compute.py).",
             "",
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        report = "\n".join([*preamble, ""]) + report
+        report = "\n".join([*preamble, report, *how_to_read])
         markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

@@ -639,12 +639,7 @@ def run_scenario(
             f"Deinterlining scenario: {origin_corridor_a_label} served by "
             f"{','.join(sorted(corridor_a_assigned_primary))}; "
             f"{origin_corridor_b_label} served by "
-            f"{','.join(sorted(corridor_b_assigned_primary))}. To decide which "
-            f"trips are one-seat rides, each origin's current primary routes "
-            f"(the ones that cross the junction) are replaced by these assigned "
-            f"routes. Any non-primary routes it has, which never cross the "
-            f"junction, are unaffected, and a station on both corridors keeps "
-            f"access to both."
+            f"{','.join(sorted(corridor_b_assigned_primary))}."
         )
 
     return ScenarioResult(
@@ -683,12 +678,8 @@ def render_scenario_comparison(
     lines.append("## Scenario Comparison")
     lines.append("")
     lines.append(
-        f"Every scenario below has the same average {day_type_label} ridership, "
-        f"{results[0].total_riders:,.0f}/{day_type_label}. "
-        "Only the number of those riders who get a one-seat ride changes. "
-        "A close one-seat ride needs no train change, only a short walk at the "
-        'end. The "Close 1-Seat" percentage is of the riders without a direct '
-        "one-seat ride. The other percentages are of all riders."
+        '"Close 1-Seat" percentages are of the riders without a direct one-seat '
+        "ride. The other percentages are of all riders."
     )
     lines.append("")
     lines.append(
@@ -715,36 +706,37 @@ def render_scenario_comparison(
     return "\n".join(lines)
 
 
-def render_notes(*, close_threshold_m: float) -> str:
-    return "\n".join(
-        [
-            "## Notes on Reading These Tables",
-            "",
-            '- For `xfer` rows (riders without a direct one-seat ride), "Dist" '
-            "is the distance from the destination to the nearest station on the "
-            "origin's own effective corridor. The effective corridor uses the "
-            "real routes in the baseline and the scenario's assigned routes "
-            'otherwise. "Close?" says whether that distance is within '
-            f"{close_threshold_m:.0f}m. A close `xfer` row is a *close one-seat "
-            "ride*: no train change, only a short walk to the actual "
-            "destination. `1-seat` rows are always `close` and `0m`. The source "
-            "data records each destination as a station complex (a Complex ID), "
-            "not a specific platform, so there's no way to tell which platform "
-            "a rider used. The effective route already stops somewhere in that "
-            "complex, which is where the rider really went.",
-            '- In the per-pair table (and CSV), "1-Seat Destination" names '
-            "the station that `dist_m` was measured to for an `xfer` row. "
-            "This is the nearest station on the origin's own effective "
-            "corridor, where the rider would have to be going for the trip to "
-            "be a `1-seat` ride. It's empty for `1-seat` rows, since their "
-            "actual destination already qualifies. The per-destination table "
-            "leaves it out, because each of its rows averages many pairs.",
-            '- In the per-destination table, "Close?" is the percentage of the '
-            'destination\'s `xfer` riders who are close, and "Dist" is their '
-            "average distance, weighted by ridership.",
-            "",
-        ]
-    )
+def render_how_to_read(
+    *, close_threshold_m: float, data: str, scenarios: bool, invocation: str
+) -> str:
+    """The last section. `data` says which riders the numbers count,
+    and `scenarios` whether any result reassigns routes."""
+    lines = [
+        "## How to Read This",
+        "",
+        "- **One-seat ride** (`1-seat`): a trip without a transfer.",
+        "- **Close one-seat ride** (`xfer` and `close`): the destination is "
+        f"within {close_threshold_m:.0f}m of a station on the origin's corridor, "
+        "so a short walk replaces the transfer.",
+        "- **Effective one-seat ride**: either.",
+        '- **"Dist"**: from the destination to that nearest station. `1-seat` '
+        "rows are always `close` and `0m`.",
+        '- **"1-Seat Destination"**: that nearest station.',
+        '- **"Close?" and "Dist" by destination**: the percentage of its `xfer` '
+        "riders who are close, and their average distance, weighted by ridership.",
+        "",
+        data,
+        "The data records destination complexes, not platforms, so a route that "
+        "stops anywhere in the complex reaches it.",
+    ]
+    if scenarios:
+        lines.append(
+            "In a scenario, each origin's routes through the junction are "
+            "replaced by its corridor's assigned routes. Its other routes stay, "
+            "and a station on both corridors keeps both."
+        )
+    lines += ["", f"Produced by `{invocation}`.", ""]
+    return "\n".join(lines)
 
 
 @app.command()
@@ -1299,15 +1291,11 @@ def one_seat_rides(
             "# One-Seat Ride Analysis for Deinterlining "
             f"{title_case(f'{trunk_a_label}/{trunk_b_label}')} at {boundary_name}",
             "",
-            f"Scenario: average {day_type_label} ridership ({n_distinct_days} "
-            f"distinct days in the data, {coverage.first_month} to "
-            f"{coverage.last_month}) on trains "
-            f"originating at stations served by {','.join(sorted(routes_set))}, "
-            f"{origin_side} of {boundary_name}, with destinations {dest_side} "
-            f"of it (that is, trips that cross the junction). A one-seat ride "
-            f"is a trip without a transfer.",
-            "",
-            f"Produced by `{invocation}`.",
+            f"Riders who board at {','.join(sorted(routes_set))} stations "
+            f"{origin_side} of {boundary_name} and travel {dest_side} of it, on "
+            f"an average {day_type_label} ({coverage.first_month} to "
+            f"{coverage.last_month}). A one-seat ride is a trip without a "
+            f"transfer. [How to read this](#how-to-read-this).",
             "",
         ]
         sections = [
@@ -1327,7 +1315,16 @@ def one_seat_rides(
                 )
                 for result, path in zip(results, csv_paths, strict=True)
             ),
-            render_notes(close_threshold_m=close_threshold_m),
+            render_how_to_read(
+                close_threshold_m=close_threshold_m,
+                data=(
+                    f"Ridership is the average {day_type_label} over "
+                    f"{n_distinct_days} days of OD (origin-destination) data. "
+                    f"These trips all cross the junction."
+                ),
+                scenarios=any(r.corridor_scenario_active for r in results),
+                invocation=str(invocation),
+            ),
         ]
         report = "\n---\n\n".join(sections)
         markdown_out.write_text(published(report, opened=True))
