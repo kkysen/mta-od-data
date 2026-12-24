@@ -114,6 +114,20 @@ def collapsible_chart(title: str, file: str, summary: str = "Chart") -> list[str
     ]
 
 
+def collapsible_section(title: str, body: str, *, opened: bool) -> list[str]:
+    """A section a reader opens by clicking its heading, its own tables collapsible.
+
+    The heading is HTML, as Markdown's isn't one inside a `<summary>`."""
+    return [
+        details(opened=opened),
+        f"<summary><h2>{title}</h2></summary>",
+        "",
+        collapsible_tables(body, opened=opened),
+        "",
+        "</details>",
+    ]
+
+
 def details(*, opened: bool) -> str:
     return "<details open>" if opened else "<details>"
 

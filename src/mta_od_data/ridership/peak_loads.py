@@ -15,7 +15,7 @@ from typer import Context, Option, Typer
 from mta_od_data.analyze.common import Names, load_names
 from mta_od_data.analyze.markdown import (
     collapsible_chart,
-    collapsible_tables,
+    collapsible_section,
     details,
     table_row,
     table_rule,
@@ -461,16 +461,23 @@ def peak_loads(
             for title, table in sections.items()
             for line in (
                 "",
-                f"## {title}",
-                "",
-                *table,
-                *(
-                    x
-                    for summary, chart, file in charts[title]
-                    for x in ("", *collapsible_chart(chart, file, summary))
+                *collapsible_section(
+                    title,
+                    "\n".join(
+                        [
+                            *table,
+                            *(
+                                x
+                                for summary, chart, file in charts[title]
+                                for x in ("", *collapsible_chart(chart, file, summary))
+                            ),
+                        ]
+                    ),
+                    # Closed, as there are many, to find one by its heading.
+                    opened=not markdown_out,
                 ),
             )
         ),
     ]
-    text = collapsible_tables("\n".join(report) + "\n", opened=not markdown_out)
+    text = "\n".join(report) + "\n"
     write(text, markdown_out)

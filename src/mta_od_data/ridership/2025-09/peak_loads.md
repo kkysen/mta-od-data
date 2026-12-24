@@ -69,7 +69,8 @@ The capacities:
 
 Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/peak_loads.md`.
 
-## Average Load by Route
+<details>
+<summary><h2>Average Load by Route</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -119,7 +120,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Average Load by Line
+</details>
+
+<details>
+<summary><h2>Average Load by Line</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -211,7 +215,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## By Route
+</details>
+
+<details>
+<summary><h2>By Route</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -292,7 +299,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## By Track
+</details>
+
+<details>
+<summary><h2>By Track</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -518,7 +528,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## By Interstation
+</details>
+
+<details>
+<summary><h2>By Interstation</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1633,7 +1646,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Into Manhattan
+</details>
+
+<details>
+<summary><h2>Into Manhattan</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1684,7 +1700,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Out of Manhattan
+</details>
+
+<details>
+<summary><h2>Out of Manhattan</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1735,7 +1754,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Into the Core (Manhattan Below 60 St)
+</details>
+
+<details>
+<summary><h2>Into the Core (Manhattan Below 60 St)</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1787,7 +1809,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Out of the Core (Manhattan Below 60 St)
+</details>
+
+<details>
+<summary><h2>Out of the Core (Manhattan Below 60 St)</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1839,7 +1864,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Into Midtown (34 St to 60 St)
+</details>
+
+<details>
+<summary><h2>Into Midtown (34 St to 60 St)</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1892,7 +1920,10 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 
 </details>
 
-## Out of Midtown (34 St to 60 St)
+</details>
+
+<details>
+<summary><h2>Out of Midtown (34 St to 60 St)</h2></summary>
 
 <details>
 <summary>Table</summary>
@@ -1942,5 +1973,7 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary>Chart by % of Capacity</summary>
 
 ![Out of Midtown (34 St to 60 St), by Track, by % of Capacity](peak_loads-out-of-midtown-full.svg)
+
+</details>
 
 </details>

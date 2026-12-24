@@ -5,7 +5,11 @@ import re
 import pytest
 
 from mta_od_data import ROOT
-from mta_od_data.analyze.markdown import collapsible_tables, title_case
+from mta_od_data.analyze.markdown import (
+    collapsible_section,
+    collapsible_tables,
+    title_case,
+)
 from mta_od_data.bullets import BULLETS, HERE, URL, pieces, with_bullets
 from mta_od_data.bullets.__main__ import svg
 
@@ -102,3 +106,12 @@ def test_a_titles_major_words_are_capitalized() -> None:
     )
     assert title_case("Zone (below 60th St)") == "Zone (Below 60th St)"
     assert title_case("the 7 at 61 St-Woodside") == "The 7 at 61 St-Woodside"
+
+
+def test_a_section_opens_from_its_heading() -> None:
+    lines = collapsible_section("By Route", TABLE, opened=False)
+    text = "\n".join(lines)
+    assert text.startswith("<details>\n<summary><h2>By Route</h2></summary>\n\n")
+    # Its table is still one of its own inside it.
+    assert collapsible_tables(TABLE, opened=False) in text
+    assert text.count("<details>") == text.count("</details>") == 2
