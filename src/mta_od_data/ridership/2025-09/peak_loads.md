@@ -73,154 +73,6 @@ The capacities:
 Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/peak_loads.md`.
 
 <details>
-<summary><h2>Average Load by Route</h2></summary>
-
-<details>
-<summary>Table</summary>
-
-| Route | Peak Hour | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ![L](/src/mta_od_data/bullets/L.svg) | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
-| ![G](/src/mta_od_data/bullets/G.svg) | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 53% | 40% | 67% | 51% | 38% | 29% | 51% | 39% |
-| ![E](/src/mta_od_data/bullets/E.svg) | 7:45 AM to 8:45 AM | ![E](/src/mta_od_data/bullets/E.svg) | 51% | 37% | 52% | 37% | 38% | 27% | 43% | 26% |
-| ![Q](/src/mta_od_data/bullets/Q.svg) | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 49% | 36% | 56% | 42% | 38% | 28% | 43% | 30% |
-| ![3](/src/mta_od_data/bullets/3.svg) | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) | 44% | 21% | 47% | 23% | 34% | 16% | 42% | 24% |
-| ![4](/src/mta_od_data/bullets/4.svg) | 7:30 AM to 8:30 AM | ![4](/src/mta_od_data/bullets/4.svg) | 42% | 31% | 43% | 32% | 32% | 24% | 42% | 31% |
-| ![2](/src/mta_od_data/bullets/2.svg) | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) | 42% | 26% | 45% | 28% | 32% | 19% | 38% | 24% |
-| ![5](/src/mta_od_data/bullets/5.svg) | 7:30 AM to 8:30 AM | ![5](/src/mta_od_data/bullets/5.svg) | 42% | 30% | 44% | 31% | 32% | 22% | 43% | 31% |
-| ![7](/src/mta_od_data/bullets/7.svg) | 5:15 PM to 6:15 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 41% | 34% | 42% | 35% | 31% | 26% | 35% | 25% |
-| ![W](/src/mta_od_data/bullets/W.svg) | 8:15 AM to 9:15 AM | ![W](/src/mta_od_data/bullets/W.svg) | 41% | 26% | 42% | 27% | 32% | 20% | 35% | 18% |
-| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 5:00 PM to 6:00 PM | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 41% | 35% | 41% | 35% | 31% | 27% | 34% | 24% |
-| ![N](/src/mta_od_data/bullets/N.svg) | 5:15 PM to 6:15 PM | ![N](/src/mta_od_data/bullets/N.svg) | 41% | 30% | 47% | 35% | 31% | 23% | 35% | 25% |
-| ![F](/src/mta_od_data/bullets/F.svg) | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) | 39% | 25% | 39% | 25% | 29% | 18% | 37% | 24% |
-| ![1](/src/mta_od_data/bullets/1.svg) | 5:15 PM to 6:15 PM | ![1](/src/mta_od_data/bullets/1.svg) | 38% | 31% | 38% | 31% | 29% | 23% | 34% | 25% |
-| ![B](/src/mta_od_data/bullets/B.svg) | 7:45 AM to 8:45 AM | ![B](/src/mta_od_data/bullets/B.svg) | 37% | 25% | 44% | 30% | 27% | 18% | 33% | 21% |
-| ![6](/src/mta_od_data/bullets/6.svg) | 7:45 AM to 8:45 AM | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 36% | 29% | 37% | 30% | 27% | 22% | 33% | 23% |
-| ![C](/src/mta_od_data/bullets/C.svg) | 8:15 AM to 9:15 AM | ![C](/src/mta_od_data/bullets/C.svg) | 35% | 21% | 45% | 27% | 26% | 15% | 30% | 18% |
-| ![M](/src/mta_od_data/bullets/M.svg) | 8:15 AM to 9:15 AM | ![M](/src/mta_od_data/bullets/M.svg) | 34% | 21% | 42% | 26% | 25% | 16% | 33% | 19% |
-| ![A](/src/mta_od_data/bullets/A.svg) | 5:00 PM to 6:00 PM | ![A](/src/mta_od_data/bullets/A.svg) | 34% | 25% | 35% | 26% | 24% | 18% | 34% | 26% |
-| ![J](/src/mta_od_data/bullets/J.svg) | 8:45 AM to 9:45 AM | ![J](/src/mta_od_data/bullets/J.svg) | 33% | 25% | 42% | 32% | 25% | 19% | 27% | 15% |
-| ![D](/src/mta_od_data/bullets/D.svg) | 7:45 AM to 8:45 AM | ![D](/src/mta_od_data/bullets/D.svg) | 33% | 23% | 39% | 27% | 26% | 18% | 34% | 23% |
-| ![Z](/src/mta_od_data/bullets/Z.svg) | 7:45 AM to 8:45 AM | ![Z](/src/mta_od_data/bullets/Z.svg) | 32% | 28% | 37% | 33% | 24% | 21% | 32% | 28% |
-| ![R](/src/mta_od_data/bullets/R.svg) | 7:45 AM to 8:45 AM | ![R](/src/mta_od_data/bullets/R.svg) | 29% | 18% | 34% | 21% | 22% | 13% | 24% | 16% |
-| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
-| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4:00 PM to 5:00 PM | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4% | 3% | 5% | 4% | 3% | 2% | 4% | 3% |
-| **All, each in its peak hour** | | | 41% | 28% | 44% | 30% | 31% | 21% | 37% | 24% |
-
-</details>
-
-<details open>
-<summary>Chart in the Peak Direction</summary>
-
-![Average Load by Route in Its Peak Hour, Peak Direction](peak_loads-average-load-by-route.svg)
-
-</details>
-
-<details open>
-<summary>Chart in Both Directions</summary>
-
-![Average Load by Route in Its Peak Hour, Both Directions](peak_loads-average-load-by-route-both.svg)
-
-</details>
-
-</details>
-
-<details>
-<summary><h2>Average Load by Line</h2></summary>
-
-<details>
-<summary>Table</summary>
-
-| Line | Peak Hour | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Flushing local | 3:45 PM to 4:45 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 66% | 56% | 74% | 62% | 50% | 42% | 50% | 34% |
-| 63 St | 8:15 AM to 9:15 AM | ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 63% | 57% | 66% | 60% | 47% | 43% | 55% | 38% |
-| 53 St | 8:00 AM to 9:00 AM | ![E](/src/mta_od_data/bullets/E.svg) ![M](/src/mta_od_data/bullets/M.svg) | 60% | 52% | 63% | 55% | 44% | 38% | 52% | 35% |
-| Crosstown | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 60% | 58% | 75% | 73% | 43% | 42% | 58% | 56% |
-| Broadway-7 Av express | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 59% | 53% | 63% | 56% | 45% | 40% | 53% | 46% |
-| Canarsie | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
-| Flushing express | 5:15 PM to 6:15 PM | ![7X](/src/mta_od_data/bullets/7X.svg) | 56% | 53% | 58% | 55% | 42% | 40% | 56% | 53% |
-| Queens Blvd express | 7:15 AM to 8:15 AM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 52% | 43% | 52% | 44% | 38% | 32% | 46% | 33% |
-| Queens Blvd, other tracks | 5:15 PM to 6:15 PM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 51% | 38% | 52% | 39% | 38% | 28% | 43% | 28% |
-| Manhattan Bridge | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 51% | 44% | 59% | 51% | 39% | 34% | 45% | 31% |
-| Lexington Av express | 7:45 AM to 8:45 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 51% | 47% | 52% | 48% | 39% | 36% | 52% | 46% |
-| Broadway express | 8:15 AM to 9:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 51% | 45% | 59% | 52% | 39% | 35% | 45% | 38% |
-| Culver express | 7:00 AM to 8:00 AM | ![FX](/src/mta_od_data/bullets/FX.svg) | 49% | 48% | 62% | 60% | 36% | 35% | 49% | 48% |
-| 4 Av express | 7:15 AM to 8:15 AM | ![N](/src/mta_od_data/bullets/N.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 46% | 54% | 52% | 37% | 35% | 43% | 35% |
-| 8 Av express | 8:00 AM to 9:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 45% | 57% | 53% | 35% | 33% | 38% | 28% |
-| 8 Av, other tracks | 8:15 AM to 9:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) | 47% | 25% | 51% | 28% | 34% | 18% | 38% | 21% |
-| Fulton St express | 7:30 AM to 8:30 AM | ![A](/src/mta_od_data/bullets/A.svg) | 47% | 40% | 47% | 40% | 33% | 28% | 42% | 32% |
-| SAS Phase 1 | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 47% | 36% | 54% | 41% | 36% | 28% | 42% | 30% |
-| 6 Av express | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 46% | 42% | 54% | 50% | 34% | 31% | 41% | 35% |
-| 6 Av local | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 45% | 42% | 52% | 49% | 33% | 31% | 38% | 33% |
-| 6 Av, other tracks | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) ![M](/src/mta_od_data/bullets/M.svg) | 44% | 38% | 50% | 44% | 32% | 28% | 39% | 34% |
-| Brighton, other tracks | 7:30 AM to 8:30 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 43% | 32% | 50% | 37% | 32% | 24% | 37% | 23% |
-| Broadway, other tracks | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 43% | 27% | 45% | 29% | 33% | 20% | 37% | 21% |
-| Pelham express | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) | 43% | 41% | 46% | 43% | 32% | 31% | 43% | 41% |
-| Broadway-7 Av local | 5:00 PM to 6:00 PM | ![1](/src/mta_od_data/bullets/1.svg) | 42% | 37% | 42% | 38% | 32% | 28% | 38% | 32% |
-| Lexington Av local | 8:15 AM to 9:15 AM | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 42% | 31% | 42% | 31% | 32% | 24% | 37% | 26% |
-| Eastern Pkwy express | 8:00 AM to 9:00 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 41% | 34% | 44% | 36% | 31% | 26% | 36% | 21% |
-| 42 St Shuttle | 5:00 PM to 6:00 PM | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 41% | 35% | 41% | 35% | 31% | 27% | 34% | 24% |
-| Lexington Av, other tracks | 8:00 AM to 9:00 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 40% | 34% | 43% | 36% | 31% | 25% | 36% | 28% |
-| Astoria | 8:00 AM to 9:00 AM | ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 40% | 31% | 40% | 32% | 31% | 24% | 35% | 18% |
-| Eastern Pkwy, other tracks | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 39% | 31% | 45% | 35% | 30% | 24% | 33% | 18% |
-| Lenox Av | 8:00 AM to 9:00 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 39% | 27% | 42% | 29% | 30% | 21% | 34% | 22% |
-| Jerome Av local | 7:15 AM to 8:15 AM | ![4](/src/mta_od_data/bullets/4.svg) | 39% | 31% | 39% | 32% | 29% | 24% | 37% | 29% |
-| 4 Av local | 7:30 AM to 8:30 AM | ![R](/src/mta_od_data/bullets/R.svg) | 39% | 37% | 46% | 43% | 29% | 27% | 33% | 26% |
-| Flushing, other tracks | 8:00 AM to 9:00 AM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 38% | 33% | 38% | 33% | 29% | 25% | 33% | 22% |
-| Pelham, other tracks | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) ![6](/src/mta_od_data/bullets/6.svg) | 38% | 28% | 39% | 29% | 29% | 22% | 34% | 21% |
-| Jamaica express | 7:30 AM to 8:30 AM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 37% | 36% | 42% | 40% | 28% | 26% | 37% | 36% |
-| White Plains Rd express | 7:00 AM to 8:00 AM | ![5](/src/mta_od_data/bullets/5.svg) | 37% | 33% | 37% | 33% | 28% | 25% | 37% | 33% |
-| Concourse express | 7:15 AM to 8:15 AM | ![D](/src/mta_od_data/bullets/D.svg) | 37% | 36% | 45% | 44% | 29% | 28% | 37% | 36% |
-| Eastern Pkwy local | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) | 37% | 31% | 43% | 36% | 28% | 23% | 31% | 17% |
-| 4 Av, other tracks | 7:45 AM to 8:45 AM | ![R](/src/mta_od_data/bullets/R.svg) | 36% | 25% | 42% | 29% | 27% | 18% | 31% | 17% |
-| White Plains Rd, other tracks | 7:15 AM to 8:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 36% | 22% | 37% | 23% | 27% | 16% | 33% | 21% |
-| Brighton express | 7:30 AM to 8:30 AM | ![B](/src/mta_od_data/bullets/B.svg) | 36% | 32% | 43% | 39% | 26% | 23% | 32% | 24% |
-| Fulton St, other tracks | 7:15 AM to 8:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) | 35% | 26% | 37% | 28% | 25% | 19% | 32% | 20% |
-| Jamaica local | 8:00 AM to 9:00 AM | ![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 35% | 32% | 43% | 40% | 26% | 24% | 29% | 17% |
-| West End | 7:15 AM to 8:15 AM | ![D](/src/mta_od_data/bullets/D.svg) | 34% | 27% | 39% | 30% | 27% | 20% | 30% | 19% |
-| Pelham local | 5:15 AM to 6:15 AM | ![6](/src/mta_od_data/bullets/6.svg) | 34% | 31% | 74% | 68% | 25% | 24% | 30% | 24% |
-| Broadway-7 Av, other tracks | 7:30 AM to 8:30 AM | ![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 32% | 26% | 33% | 26% | 25% | 19% | 31% | 24% |
-| Jamaica, other tracks | 7:15 AM to 8:15 AM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) ![M](/src/mta_od_data/bullets/M.svg) | 32% | 28% | 39% | 34% | 24% | 20% | 29% | 23% |
-| White Plains Rd local | 3:30 PM to 4:30 PM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 32% | 30% | 38% | 36% | 25% | 23% | 26% | 19% |
-| Culver local | 8:00 AM to 9:00 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 32% | 23% | 36% | 26% | 23% | 17% | 26% | 14% |
-| Nostrand Av | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) ![2](/src/mta_od_data/bullets/2.svg) | 31% | 23% | 36% | 27% | 24% | 18% | 27% | 15% |
-| Fulton St local | 8:00 AM to 9:00 AM | ![C](/src/mta_od_data/bullets/C.svg) | 30% | 20% | 37% | 25% | 21% | 14% | 25% | 14% |
-| 8 Av local | 5:30 PM to 6:30 PM | ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![B](/src/mta_od_data/bullets/B.svg) | 29% | 23% | 35% | 27% | 21% | 17% | 27% | 20% |
-| Sea Beach | 7:30 AM to 8:30 AM | ![N](/src/mta_od_data/bullets/N.svg) | 28% | 20% | 32% | 23% | 22% | 16% | 25% | 16% |
-| Brighton local | 7:15 AM to 8:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 28% | 23% | 33% | 26% | 22% | 18% | 24% | 19% |
-| Dyre Av | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) | 25% | 19% | 29% | 23% | 19% | 15% | 22% | 15% |
-| Myrtle Av | 7:30 AM to 8:30 AM | ![M](/src/mta_od_data/bullets/M.svg) | 24% | 19% | 30% | 24% | 18% | 14% | 21% | 13% |
-| Concourse local | 3:15 PM to 4:15 PM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 24% | 17% | 50% | 36% | 18% | 13% | 20% | 14% |
-| Broadway local | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg) ![N](/src/mta_od_data/bullets/N.svg) | 23% | 16% | 25% | 18% | 18% | 12% | 20% | 13% |
-| Franklin Av Shuttle | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
-| Queens Blvd local | 7:15 AM to 8:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 22% | 18% | 25% | 20% | 16% | 13% | 19% | 14% |
-| Nassau St | 5:00 PM to 6:00 PM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 22% | 18% | 24% | 20% | 16% | 14% | 19% | 15% |
-| Culver, other tracks | 7:30 AM to 8:30 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 18% | 11% | 22% | 14% | 13% | 8% | 18% | 10% |
-| Rockaway | 7:00 AM to 8:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 13% | 9% | 15% | 11% | 9% | 6% | 11% | 8% |
-| Concourse, other tracks | 7:00 AM to 8:00 AM | ![D](/src/mta_od_data/bullets/D.svg) | 9% | 9% | 11% | 10% | 7% | 7% | 8% | 6% |
-| Jerome Av express | 10:00 AM to 11:00 AM | ![4](/src/mta_od_data/bullets/4.svg) | 3% | 3% | 7% | 6% | 2% | 2% | 3% | 3% |
-| **All, each in its peak hour** | | | 43% | 32% | 47% | 36% | 32% | 24% | 38% | 25% |
-
-</details>
-
-<details open>
-<summary>Chart in the Peak Direction</summary>
-
-![Average Load by Line in Its Peak Hour, Peak Direction](peak_loads-average-load-by-line.svg)
-
-</details>
-
-<details open>
-<summary>Chart in Both Directions</summary>
-
-![Average Load by Line in Its Peak Hour, Both Directions](peak_loads-average-load-by-line-both.svg)
-
-</details>
-
-</details>
-
-<details>
 <summary><h2>By Route</h2></summary>
 
 <details>
@@ -1646,6 +1498,154 @@ Produced by `mta-od-data peak-loads --month 2025-09 --markdown-out src/mta_od_da
 <summary>Chart by % of Capacity</summary>
 
 ![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
+
+</details>
+
+</details>
+
+<details>
+<summary><h2>Average Load by Route</h2></summary>
+
+<details>
+<summary>Table</summary>
+
+| Route | Peak Hour | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ![L](/src/mta_od_data/bullets/L.svg) | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
+| ![G](/src/mta_od_data/bullets/G.svg) | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 53% | 40% | 67% | 51% | 38% | 29% | 51% | 39% |
+| ![E](/src/mta_od_data/bullets/E.svg) | 7:45 AM to 8:45 AM | ![E](/src/mta_od_data/bullets/E.svg) | 51% | 37% | 52% | 37% | 38% | 27% | 43% | 26% |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 49% | 36% | 56% | 42% | 38% | 28% | 43% | 30% |
+| ![3](/src/mta_od_data/bullets/3.svg) | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) | 44% | 21% | 47% | 23% | 34% | 16% | 42% | 24% |
+| ![4](/src/mta_od_data/bullets/4.svg) | 7:30 AM to 8:30 AM | ![4](/src/mta_od_data/bullets/4.svg) | 42% | 31% | 43% | 32% | 32% | 24% | 42% | 31% |
+| ![2](/src/mta_od_data/bullets/2.svg) | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) | 42% | 26% | 45% | 28% | 32% | 19% | 38% | 24% |
+| ![5](/src/mta_od_data/bullets/5.svg) | 7:30 AM to 8:30 AM | ![5](/src/mta_od_data/bullets/5.svg) | 42% | 30% | 44% | 31% | 32% | 22% | 43% | 31% |
+| ![7](/src/mta_od_data/bullets/7.svg) | 5:15 PM to 6:15 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 41% | 34% | 42% | 35% | 31% | 26% | 35% | 25% |
+| ![W](/src/mta_od_data/bullets/W.svg) | 8:15 AM to 9:15 AM | ![W](/src/mta_od_data/bullets/W.svg) | 41% | 26% | 42% | 27% | 32% | 20% | 35% | 18% |
+| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 5:00 PM to 6:00 PM | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 41% | 35% | 41% | 35% | 31% | 27% | 34% | 24% |
+| ![N](/src/mta_od_data/bullets/N.svg) | 5:15 PM to 6:15 PM | ![N](/src/mta_od_data/bullets/N.svg) | 41% | 30% | 47% | 35% | 31% | 23% | 35% | 25% |
+| ![F](/src/mta_od_data/bullets/F.svg) | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) | 39% | 25% | 39% | 25% | 29% | 18% | 37% | 24% |
+| ![1](/src/mta_od_data/bullets/1.svg) | 5:15 PM to 6:15 PM | ![1](/src/mta_od_data/bullets/1.svg) | 38% | 31% | 38% | 31% | 29% | 23% | 34% | 25% |
+| ![B](/src/mta_od_data/bullets/B.svg) | 7:45 AM to 8:45 AM | ![B](/src/mta_od_data/bullets/B.svg) | 37% | 25% | 44% | 30% | 27% | 18% | 33% | 21% |
+| ![6](/src/mta_od_data/bullets/6.svg) | 7:45 AM to 8:45 AM | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 36% | 29% | 37% | 30% | 27% | 22% | 33% | 23% |
+| ![C](/src/mta_od_data/bullets/C.svg) | 8:15 AM to 9:15 AM | ![C](/src/mta_od_data/bullets/C.svg) | 35% | 21% | 45% | 27% | 26% | 15% | 30% | 18% |
+| ![M](/src/mta_od_data/bullets/M.svg) | 8:15 AM to 9:15 AM | ![M](/src/mta_od_data/bullets/M.svg) | 34% | 21% | 42% | 26% | 25% | 16% | 33% | 19% |
+| ![A](/src/mta_od_data/bullets/A.svg) | 5:00 PM to 6:00 PM | ![A](/src/mta_od_data/bullets/A.svg) | 34% | 25% | 35% | 26% | 24% | 18% | 34% | 26% |
+| ![J](/src/mta_od_data/bullets/J.svg) | 8:45 AM to 9:45 AM | ![J](/src/mta_od_data/bullets/J.svg) | 33% | 25% | 42% | 32% | 25% | 19% | 27% | 15% |
+| ![D](/src/mta_od_data/bullets/D.svg) | 7:45 AM to 8:45 AM | ![D](/src/mta_od_data/bullets/D.svg) | 33% | 23% | 39% | 27% | 26% | 18% | 34% | 23% |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | 7:45 AM to 8:45 AM | ![Z](/src/mta_od_data/bullets/Z.svg) | 32% | 28% | 37% | 33% | 24% | 21% | 32% | 28% |
+| ![R](/src/mta_od_data/bullets/R.svg) | 7:45 AM to 8:45 AM | ![R](/src/mta_od_data/bullets/R.svg) | 29% | 18% | 34% | 21% | 22% | 13% | 24% | 16% |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4:00 PM to 5:00 PM | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 4% | 3% | 5% | 4% | 3% | 2% | 4% | 3% |
+| **All, each in its peak hour** | | | 41% | 28% | 44% | 30% | 31% | 21% | 37% | 24% |
+
+</details>
+
+<details open>
+<summary>Chart in the Peak Direction</summary>
+
+![Average Load by Route in Its Peak Hour, Peak Direction](peak_loads-average-load-by-route.svg)
+
+</details>
+
+<details open>
+<summary>Chart in Both Directions</summary>
+
+![Average Load by Route in Its Peak Hour, Both Directions](peak_loads-average-load-by-route-both.svg)
+
+</details>
+
+</details>
+
+<details>
+<summary><h2>Average Load by Line</h2></summary>
+
+<details>
+<summary>Table</summary>
+
+| Line | Peak Hour | Routes | Average Rider, % of AW2 | Average Train, % of AW2 | Average Rider, % of Guideline | Average Train, % of Guideline | Average Rider, % of AW3 | Average Train, % of AW3 | Both Ways: Average Rider, % of AW2 | Both Ways: Average Train, % of AW2 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Flushing local | 3:45 PM to 4:45 PM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 66% | 56% | 74% | 62% | 50% | 42% | 50% | 34% |
+| 63 St | 8:15 AM to 9:15 AM | ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 63% | 57% | 66% | 60% | 47% | 43% | 55% | 38% |
+| 53 St | 8:00 AM to 9:00 AM | ![E](/src/mta_od_data/bullets/E.svg) ![M](/src/mta_od_data/bullets/M.svg) | 60% | 52% | 63% | 55% | 44% | 38% | 52% | 35% |
+| Crosstown | 5:30 PM to 6:30 PM | ![G](/src/mta_od_data/bullets/G.svg) | 60% | 58% | 75% | 73% | 43% | 42% | 58% | 56% |
+| Broadway-7 Av express | 8:15 AM to 9:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 59% | 53% | 63% | 56% | 45% | 40% | 53% | 46% |
+| Canarsie | 8:00 AM to 9:00 AM | ![L](/src/mta_od_data/bullets/L.svg) | 56% | 41% | 57% | 41% | 42% | 30% | 49% | 26% |
+| Flushing express | 5:15 PM to 6:15 PM | ![7X](/src/mta_od_data/bullets/7X.svg) | 56% | 53% | 58% | 55% | 42% | 40% | 56% | 53% |
+| Queens Blvd express | 7:15 AM to 8:15 AM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 52% | 43% | 52% | 44% | 38% | 32% | 46% | 33% |
+| Queens Blvd, other tracks | 5:15 PM to 6:15 PM | ![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) | 51% | 38% | 52% | 39% | 38% | 28% | 43% | 28% |
+| Manhattan Bridge | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 51% | 44% | 59% | 51% | 39% | 34% | 45% | 31% |
+| Lexington Av express | 7:45 AM to 8:45 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 51% | 47% | 52% | 48% | 39% | 36% | 52% | 46% |
+| Broadway express | 8:15 AM to 9:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 51% | 45% | 59% | 52% | 39% | 35% | 45% | 38% |
+| Culver express | 7:00 AM to 8:00 AM | ![FX](/src/mta_od_data/bullets/FX.svg) | 49% | 48% | 62% | 60% | 36% | 35% | 49% | 48% |
+| 4 Av express | 7:15 AM to 8:15 AM | ![N](/src/mta_od_data/bullets/N.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 46% | 54% | 52% | 37% | 35% | 43% | 35% |
+| 8 Av express | 8:00 AM to 9:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![D](/src/mta_od_data/bullets/D.svg) | 48% | 45% | 57% | 53% | 35% | 33% | 38% | 28% |
+| 8 Av, other tracks | 8:15 AM to 9:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) | 47% | 25% | 51% | 28% | 34% | 18% | 38% | 21% |
+| Fulton St express | 7:30 AM to 8:30 AM | ![A](/src/mta_od_data/bullets/A.svg) | 47% | 40% | 47% | 40% | 33% | 28% | 42% | 32% |
+| SAS Phase 1 | 8:00 AM to 9:00 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![N](/src/mta_od_data/bullets/N.svg) | 47% | 36% | 54% | 41% | 36% | 28% | 42% | 30% |
+| 6 Av express | 8:00 AM to 9:00 AM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 46% | 42% | 54% | 50% | 34% | 31% | 41% | 35% |
+| 6 Av local | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 45% | 42% | 52% | 49% | 33% | 31% | 38% | 33% |
+| 6 Av, other tracks | 5:15 PM to 6:15 PM | ![F](/src/mta_od_data/bullets/F.svg) ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) ![M](/src/mta_od_data/bullets/M.svg) | 44% | 38% | 50% | 44% | 32% | 28% | 39% | 34% |
+| Brighton, other tracks | 7:30 AM to 8:30 AM | ![Q](/src/mta_od_data/bullets/Q.svg) ![B](/src/mta_od_data/bullets/B.svg) | 43% | 32% | 50% | 37% | 32% | 24% | 37% | 23% |
+| Broadway, other tracks | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 43% | 27% | 45% | 29% | 33% | 20% | 37% | 21% |
+| Pelham express | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) | 43% | 41% | 46% | 43% | 32% | 31% | 43% | 41% |
+| Broadway-7 Av local | 5:00 PM to 6:00 PM | ![1](/src/mta_od_data/bullets/1.svg) | 42% | 37% | 42% | 38% | 32% | 28% | 38% | 32% |
+| Lexington Av local | 8:15 AM to 9:15 AM | ![6](/src/mta_od_data/bullets/6.svg) ![6X](/src/mta_od_data/bullets/6X.svg) | 42% | 31% | 42% | 31% | 32% | 24% | 37% | 26% |
+| Eastern Pkwy express | 8:00 AM to 9:00 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 41% | 34% | 44% | 36% | 31% | 26% | 36% | 21% |
+| 42 St Shuttle | 5:00 PM to 6:00 PM | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 41% | 35% | 41% | 35% | 31% | 27% | 34% | 24% |
+| Lexington Av, other tracks | 8:00 AM to 9:00 AM | ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) | 40% | 34% | 43% | 36% | 31% | 25% | 36% | 28% |
+| Astoria | 8:00 AM to 9:00 AM | ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg) | 40% | 31% | 40% | 32% | 31% | 24% | 35% | 18% |
+| Eastern Pkwy, other tracks | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 39% | 31% | 45% | 35% | 30% | 24% | 33% | 18% |
+| Lenox Av | 8:00 AM to 9:00 AM | ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 39% | 27% | 42% | 29% | 30% | 21% | 34% | 22% |
+| Jerome Av local | 7:15 AM to 8:15 AM | ![4](/src/mta_od_data/bullets/4.svg) | 39% | 31% | 39% | 32% | 29% | 24% | 37% | 29% |
+| 4 Av local | 7:30 AM to 8:30 AM | ![R](/src/mta_od_data/bullets/R.svg) | 39% | 37% | 46% | 43% | 29% | 27% | 33% | 26% |
+| Flushing, other tracks | 8:00 AM to 9:00 AM | ![7](/src/mta_od_data/bullets/7.svg) ![7X](/src/mta_od_data/bullets/7X.svg) | 38% | 33% | 38% | 33% | 29% | 25% | 33% | 22% |
+| Pelham, other tracks | 7:15 AM to 8:15 AM | ![6X](/src/mta_od_data/bullets/6X.svg) ![6](/src/mta_od_data/bullets/6.svg) | 38% | 28% | 39% | 29% | 29% | 22% | 34% | 21% |
+| Jamaica express | 7:30 AM to 8:30 AM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 37% | 36% | 42% | 40% | 28% | 26% | 37% | 36% |
+| White Plains Rd express | 7:00 AM to 8:00 AM | ![5](/src/mta_od_data/bullets/5.svg) | 37% | 33% | 37% | 33% | 28% | 25% | 37% | 33% |
+| Concourse express | 7:15 AM to 8:15 AM | ![D](/src/mta_od_data/bullets/D.svg) | 37% | 36% | 45% | 44% | 29% | 28% | 37% | 36% |
+| Eastern Pkwy local | 8:00 AM to 9:00 AM | ![3](/src/mta_od_data/bullets/3.svg) ![2](/src/mta_od_data/bullets/2.svg) | 37% | 31% | 43% | 36% | 28% | 23% | 31% | 17% |
+| 4 Av, other tracks | 7:45 AM to 8:45 AM | ![R](/src/mta_od_data/bullets/R.svg) | 36% | 25% | 42% | 29% | 27% | 18% | 31% | 17% |
+| White Plains Rd, other tracks | 7:15 AM to 8:15 AM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 36% | 22% | 37% | 23% | 27% | 16% | 33% | 21% |
+| Brighton express | 7:30 AM to 8:30 AM | ![B](/src/mta_od_data/bullets/B.svg) | 36% | 32% | 43% | 39% | 26% | 23% | 32% | 24% |
+| Fulton St, other tracks | 7:15 AM to 8:15 AM | ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg) | 35% | 26% | 37% | 28% | 25% | 19% | 32% | 20% |
+| Jamaica local | 8:00 AM to 9:00 AM | ![J](/src/mta_od_data/bullets/J.svg) ![M](/src/mta_od_data/bullets/M.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 35% | 32% | 43% | 40% | 26% | 24% | 29% | 17% |
+| West End | 7:15 AM to 8:15 AM | ![D](/src/mta_od_data/bullets/D.svg) | 34% | 27% | 39% | 30% | 27% | 20% | 30% | 19% |
+| Pelham local | 5:15 AM to 6:15 AM | ![6](/src/mta_od_data/bullets/6.svg) | 34% | 31% | 74% | 68% | 25% | 24% | 30% | 24% |
+| Broadway-7 Av, other tracks | 7:30 AM to 8:30 AM | ![1](/src/mta_od_data/bullets/1.svg) ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) | 32% | 26% | 33% | 26% | 25% | 19% | 31% | 24% |
+| Jamaica, other tracks | 7:15 AM to 8:15 AM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) ![M](/src/mta_od_data/bullets/M.svg) | 32% | 28% | 39% | 34% | 24% | 20% | 29% | 23% |
+| White Plains Rd local | 3:30 PM to 4:30 PM | ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) | 32% | 30% | 38% | 36% | 25% | 23% | 26% | 19% |
+| Culver local | 8:00 AM to 9:00 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 32% | 23% | 36% | 26% | 23% | 17% | 26% | 14% |
+| Nostrand Av | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) ![2](/src/mta_od_data/bullets/2.svg) | 31% | 23% | 36% | 27% | 24% | 18% | 27% | 15% |
+| Fulton St local | 8:00 AM to 9:00 AM | ![C](/src/mta_od_data/bullets/C.svg) | 30% | 20% | 37% | 25% | 21% | 14% | 25% | 14% |
+| 8 Av local | 5:30 PM to 6:30 PM | ![C](/src/mta_od_data/bullets/C.svg) ![E](/src/mta_od_data/bullets/E.svg) ![B](/src/mta_od_data/bullets/B.svg) | 29% | 23% | 35% | 27% | 21% | 17% | 27% | 20% |
+| Sea Beach | 7:30 AM to 8:30 AM | ![N](/src/mta_od_data/bullets/N.svg) | 28% | 20% | 32% | 23% | 22% | 16% | 25% | 16% |
+| Brighton local | 7:15 AM to 8:15 AM | ![Q](/src/mta_od_data/bullets/Q.svg) | 28% | 23% | 33% | 26% | 22% | 18% | 24% | 19% |
+| Dyre Av | 7:15 AM to 8:15 AM | ![5](/src/mta_od_data/bullets/5.svg) | 25% | 19% | 29% | 23% | 19% | 15% | 22% | 15% |
+| Myrtle Av | 7:30 AM to 8:30 AM | ![M](/src/mta_od_data/bullets/M.svg) | 24% | 19% | 30% | 24% | 18% | 14% | 21% | 13% |
+| Concourse local | 3:15 PM to 4:15 PM | ![D](/src/mta_od_data/bullets/D.svg) ![B](/src/mta_od_data/bullets/B.svg) | 24% | 17% | 50% | 36% | 18% | 13% | 20% | 14% |
+| Broadway local | 8:15 AM to 9:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![W](/src/mta_od_data/bullets/W.svg) ![N](/src/mta_od_data/bullets/N.svg) | 23% | 16% | 25% | 18% | 18% | 12% | 20% | 13% |
+| Franklin Av Shuttle | 3:30 PM to 4:30 PM | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 23% | 22% | 29% | 28% | 18% | 17% | 20% | 18% |
+| Queens Blvd local | 7:15 AM to 8:15 AM | ![R](/src/mta_od_data/bullets/R.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) | 22% | 18% | 25% | 20% | 16% | 13% | 19% | 14% |
+| Nassau St | 5:00 PM to 6:00 PM | ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg) | 22% | 18% | 24% | 20% | 16% | 14% | 19% | 15% |
+| Culver, other tracks | 7:30 AM to 8:30 AM | ![F](/src/mta_od_data/bullets/F.svg) ![G](/src/mta_od_data/bullets/G.svg) | 18% | 11% | 22% | 14% | 13% | 8% | 18% | 10% |
+| Rockaway | 7:00 AM to 8:00 AM | ![A](/src/mta_od_data/bullets/A.svg) ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 13% | 9% | 15% | 11% | 9% | 6% | 11% | 8% |
+| Concourse, other tracks | 7:00 AM to 8:00 AM | ![D](/src/mta_od_data/bullets/D.svg) | 9% | 9% | 11% | 10% | 7% | 7% | 8% | 6% |
+| Jerome Av express | 10:00 AM to 11:00 AM | ![4](/src/mta_od_data/bullets/4.svg) | 3% | 3% | 7% | 6% | 2% | 2% | 3% | 3% |
+| **All, each in its peak hour** | | | 43% | 32% | 47% | 36% | 32% | 24% | 38% | 25% |
+
+</details>
+
+<details open>
+<summary>Chart in the Peak Direction</summary>
+
+![Average Load by Line in Its Peak Hour, Peak Direction](peak_loads-average-load-by-line.svg)
+
+</details>
+
+<details open>
+<summary>Chart in Both Directions</summary>
+
+![Average Load by Line in Its Peak Hour, Both Directions](peak_loads-average-load-by-line-both.svg)
 
 </details>
 

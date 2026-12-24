@@ -447,7 +447,9 @@ def peak_loads(
         section: section_charts(markdown_out, section, table, subtitle)
         for section, table in peaks.items()
     }
-    sections = averaged | peaks
+    # The averages are between the whole system's peaks and the areas'.
+    system = ("By Route", "By Track", "By Interstation")
+    sections = {s: peaks[s] for s in system} | averaged | peaks
     # Open, unlike the others, as it's short and has no chart.
     per_car = [
         details(opened=True),
