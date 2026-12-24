@@ -1,35 +1,36 @@
 # `mta-od-data analyze`: OD Analyses
 
-These read the OD Parquet (`data/mta_od_2025.parquet`),
-built by `mta-od-data fetch od` or downloaded when it's missing.
-Most read only that, so they run without any routing;
-`free-transfers`, `wait-times`, and `junctions` read the routed paths too,
-and route first if they haven't been on what routing reads now.
+These commands read the OD Parquet (`data/mta_od_2025.parquet`).
+`mta-od-data fetch od` builds it, and it's downloaded if it's missing.
+Most commands read only that file, so they run without any routing.
+`free-transfers`, `wait-times`, and `junctions` also read the routed journeys,
+and route first if that hasn't been done with the current inputs yet.
 Each takes `--csv-out` for row-level detail and `--markdown-out` for a report,
-and every committed report here has its own `Produced by` line with its exact invocation.
+and every committed report here has a `Produced by` line with the exact command that made it.
 Run any subcommand's `--help` for every option.
 
-MTA has floated "deinterlining" several subway junctions:
-no longer letting two route pairs cross between trunks,
+The MTA has floated "deinterlining" several subway junctions:
+no longer letting two pairs of routes cross between trunks there,
 in exchange for more reliable service.
-`one-seat-rides` and `deinterlining` quantify what that means for riders.
-Two junctions are tracked by both:
+(A trunk is a line that several routes share.)
+`one-seat-rides` and `deinterlining` measure what that would mean for riders.
+Both cover two junctions:
 
-- **DeKalb Av**: no longer letting ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) (6 Av express trunk)
-  and ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) (Broadway express trunk) trains cross between trunks in Manhattan,
-  for weekday trips on ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)
-  originating south of Atlantic Av-Barclays Ctr in Brooklyn.
-- **Nostrand/Rogers Junction**: MTA's planned reroute of ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) to the Nostrand Av Line
-  and ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) to Eastern Pkwy/New Lots
-  (today's actual routing interlines ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg)),
-  for weekday trips on ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) originating south of Franklin Av.
+- **DeKalb Av**: ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) trains (6 Av express trunk)
+  and ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) trains (Broadway express trunk) would no longer cross between trunks in Manhattan.
+  This covers weekday trips on the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)
+  that start in Brooklyn, south of Atlantic Av-Barclays Ctr.
+- **Nostrand/Rogers Junction**: the MTA plans to send the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) to the Nostrand Av Line
+  and the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) to Eastern Pkwy/New Lots.
+  Today, the ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) interline.
+  This covers weekday trips on the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) that start south of Franklin Av.
 
 ## `one-seat-rides`
 
-For weekday trips crossing one junction,
-what share are one-seat rides,
-and of riders who'd lose one under a deinterlining scenario,
-what share end a short walk from the *other* trunk anyway?
+This answers two questions about weekday trips through one junction.
+What share are one-seat rides (trips without a transfer), today and under each deinterlining scenario?
+And of the riders without one,
+what share are going somewhere a short walk from a station their own trains do reach?
 
 ```sh
 uv run mta-od-data analyze one-seat-rides --routes B,D,N,Q,R \
@@ -38,12 +39,12 @@ uv run mta-od-data analyze one-seat-rides --routes B,D,N,Q,R \
     --markdown-out src/mta_od_data/analyze/dekalb_one_seat_rides.md
 ```
 
-It resolves the origin station set,
-queries the Parquet for average-weekday ridership by (origin, destination) pair,
-and prints a summary plus per-origin and per-destination breakdowns.
-Everything is parameterized via CLI flags,
-so the same command covers other day types, other station criteria, other data extracts,
-and other deinterlining scenarios entirely (different junction, different trunk pairs).
+It works out the set of origin stations,
+queries the Parquet for average weekday ridership between each origin and destination,
+and prints a summary and breakdowns by origin and by destination.
+All of this is set by command-line flags,
+so the same command also handles other day types, other rules for picking stations, other data files,
+and entirely different deinterlining scenarios (a different junction and different trunks).
 See the module docstring for worked examples.
 
 Reports:
@@ -55,37 +56,35 @@ How it classifies:
 - **Origin set**: stations served by at least one route in `--routes`,
   on the `--origin-side` (default south) of `--boundary-complex-id`'s latitude
   (default Atlantic Av-Barclays Ctr).
-  This is a latitude-based proxy, not real route topology,
+  Latitude is only a stand-in for how the routes are actually laid out,
   but it cleanly separates the Brooklyn ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) branches from everything else
   without needing a GTFS feed.
-- **Destination scope**: destinations on `--dest-side` (default north) of the same latitude,
-  i.e. trips that actually cross the junction;
-  intra-Brooklyn trips that never reach it are excluded.
-  The boundary complex itself counts as a valid destination by default.
+- **Destination scope**: only destinations on the `--dest-side` (default north) of the same latitude,
+  so only trips that actually cross the junction.
+  Trips within Brooklyn that never reach it are excluded.
+  By default, the boundary complex itself counts as a destination.
 - **One-seat ride**: true if some route in `--routes` serves both origin and destination.
   `--primary-routes` (a subset of `--routes`) marks which routes actually cross the junction.
   A route in `--routes` but not `--primary-routes`
   (e.g. ![R](/src/mta_od_data/bullets/R.svg), which reaches Manhattan via the Montague St Tunnel)
-  only makes a trip one-seat if no primary route serves the destination either;
-  otherwise a real transfer at the junction is assumed,
-  matching actual rider behavior even though the OD data has no transfer field.
-- **Close to the other trunk**: for one-seat trips,
-  `--trunk-a`/`--trunk-b` (default ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) / ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) define the two trunks.
-  A trip whose one-seat connection doesn't use any primary route at all is trivially close
-  (deinterlining can't affect a trip that never crosses the junction).
-  Otherwise, a destination already served by both trunks
-  (e.g. Herald Sq, Atlantic Av-Barclays Ctr) is trivially close (0m).
-  A single-trunk destination is compared by haversine distance,
-  using per-physical-station coordinates,
-  against every station on the other trunk systemwide,
-  and flagged close within `--close-threshold-m`
-  (default 300m, roughly one long Manhattan avenue block).
+  only makes a trip one-seat if the destination has no primary route
+  that the origin could also reach without a transfer.
+  If it does have one, riders are assumed to transfer to that faster route,
+  since the OD data doesn't say who transfers.
+- **Close one-seat ride**: a trip without a one-seat ride
+  whose destination is within `--close-threshold-m`
+  (default 300m, roughly one long Manhattan avenue block)
+  of a station that the origin's own routes serve.
+  The rider could stay on one train, get off there, and walk the rest.
+  Under a scenario, the origin's own routes are the ones the scenario assigns it.
+  The distance is a straight line between individual stations,
+  not between the centers of station complexes.
 
 ## `regional-flow`
 
-For any region, systemwide (every OD pair, no route filter):
-what share of riders enter it from outside, leave it for outside,
-stay entirely within it, or never touch it at all?
+For any region, over every OD pair with no route filter,
+what share of riders enter it from outside, leave it,
+stay entirely within it, or never touch it?
 
 ```sh
 uv run mta-od-data analyze regional-flow --region cbd
@@ -93,53 +92,55 @@ uv run mta-od-data analyze regional-flow --region cbd
 
 Report: [`regional_flow.md`](regional_flow.md).
 
-A `Region` ([`regions.py`](regions.py)) is a name plus a predicate over a station,
-so its containment test can be backed by whatever's available. Currently:
+A `Region` ([`regions.py`](regions.py)) is a name plus a test of whether a station is in it,
+so the test can use whatever data is available. The current options are:
 
-- **`--region cbd`** (the default): the station data's own curated `cbd` flag,
-  i.e. Manhattan's real Congestion Relief Zone boundary, not a latitude cut.
-  Manhattan's grid is rotated relative to true north,
-  so no single latitude cleanly separates "below 60th St,"
-  and a latitude cut would also wrongly include Roosevelt Island
-  (south of 60th St by latitude, but not part of the zone),
-  which `cbd` correctly excludes.
+- **`--region cbd`** (the default): the station data's own `cbd` flag,
+  which follows the actual boundary of Manhattan's Congestion Relief Zone.
+  A latitude cutoff wouldn't work.
+  Manhattan's grid is rotated from true north,
+  so no single latitude cleanly separates "below 60th St."
+  It would also wrongly include Roosevelt Island,
+  which is south of 60th St by latitude but not in the zone.
+  `cbd` correctly excludes it.
 - **`--region manhattan`/`brooklyn`/`queens`/`bronx`/`staten-island`**:
   the station data's `borough` column.
 - **`--region-borough M,Bk`**: a custom combination of boroughs (overrides `--region`).
 - **`--region-bbox MIN_LAT,MIN_LON,MAX_LAT,MAX_LON`**: a lat/lon bounding box
   (overrides `--region`), for an ad hoc region like a rough Midtown.
 
-Neighborhood-level regions aren't built in yet:
-there's no authoritative boundary data bundled here.
-A geojson-polygon backend
+Neighborhoods aren't supported yet,
+because no authoritative boundary data is included here.
+Support for GeoJSON polygons
 (e.g. NYC's Neighborhood Tabulation Areas)
-would slot into the same `Region` abstraction without changing the CLI.
+could be added as another kind of `Region` without changing the CLI.
 
 ## `deinterlining`
 
-Classifies every OD pair with either end on the selected scenarios' routes
-as one-seat or transfer,
-under today's routing and any number of route-override scenarios,
-in one pass over the same OD pairs,
-for junctions `one-seat-rides`' single-boundary shape can't express.
-A scenario overrides which routes serve individual stations,
-so it covers express/local swaps at a single trunk (Columbus Circle)
-as well as corridor swaps.
-Scenarios live in [`scenarios.json5`](scenarios.json5),
-grouped into categories that `--category` selects by,
-each declaring the routes it covers.
-Today's real routing is always compared against,
-and selecting two categories runs every combination of them.
+Labels every OD pair with an origin or destination on the selected scenarios' routes
+as a one-seat ride or a transfer,
+under today's routing and under any number of scenarios that change which routes run where,
+all in one pass over the same OD pairs.
+It handles junctions that `one-seat-rides`, with its single boundary, can't describe.
+A scenario changes which routes serve individual stations,
+so it can describe express/local swaps within one trunk (Columbus Circle)
+as well as swaps between whole lines.
+Scenarios are in [`scenarios.json5`](scenarios.json5),
+grouped into categories, each listing the routes it covers.
+`--category` selects a category.
+Every scenario is compared with today's actual routing,
+and selecting two categories runs every combination of their scenarios.
 
 ```sh
 uv run mta-od-data analyze deinterlining --category Nostrand
 ```
 
-`--year` picks which year's OD data to compare them on, 2025's by default.
+`--year` picks which year's OD data to use (default 2025).
 
-DeKalb's report also has the trips through the junction alone:
-those with one end at DeKalb Av or beyond it in Brooklyn, and the other not.
-It gives how many effective one-seat rides are kept, net,
+DeKalb's report also has a section on just the trips through the junction:
+those with one end at DeKalb Av or beyond it in Brooklyn, and the other end not.
+It gives the net number of effective one-seat rides kept
+(one-seat rides, plus trips that end a short walk away),
 and the change with fare evaders counted too.
 
 Design: [`deinterlining_design.md`](deinterlining_design.md).
@@ -151,67 +152,74 @@ Reports:
 
 ## `free-transfers`
 
-Which transfers out of the system would save riders the most time if they were free,
-and how much:
-the OD data routed as today, where the only free ones are what `transfers.txt` has,
-against routed with every walk between complexes on the streets free
+This finds which transfers that require leaving the system would save riders the most time if they were free,
+and how much time.
+It compares two routings of the OD data.
+One is as things are today, where the only free transfers between complexes are those in `transfers.txt`.
+In the other, every walk between complexes on the streets is free
 (`mta-od-data raptor assign-range --street-walks`).
-Both are routed first if they haven't been on what routing reads now.
+If either hasn't been done with the current inputs yet, it's routed first.
 
 ```sh
 uv run mta-od-data analyze free-transfers
 ```
 
-Each OD row's time saved is its mean journey as today less each of its paths' with free transfers,
-split evenly between the transfers out of the system a path makes,
-and grouped by the two complexes each joins, either way.
-Every transfer is free at once, so two serving the same riders split them.
-It also lists the complexes whose riders changing trains there change the most,
-counted as `mta-od-data ridership`'s Riders Transferring counts them.
+For each OD row, the time saved is its mean journey time today
+minus the time of each of its journeys with free transfers.
+The saving for each journey is split evenly between the transfers out of the system that it uses,
+and totaled for each pair of complexes, in both directions together.
+All the transfers are free at once, so two that serve the same riders split the savings.
+The report also lists the complexes where the number of riders changing trains changes the most,
+counted the same way as Riders Transferring in `mta-od-data ridership`.
 
 Report: [`free_transfers.md`](free_transfers.md).
 
 ## `wait-times`
 
-How long riders wait for trains:
-in all, from entering until leaving the train at the destination, less riding and walking
-(the paths' `wait_s`),
-and on the first platform alone, from entering, less the walk to it, until the first train.
-Mean, median, P75, P90, and P95, all day, at the AM and PM peaks, and overnight,
-on an average weekday.
-The routing is built first if it hasn't been on what routing reads now.
+This measures how long riders wait for trains, in two ways:
+
+- The total wait: the time from entering the system to leaving the train at the destination,
+  minus the time spent riding and walking (the journeys' `wait_s`).
+- The wait on the first platform: the time from entering until the first train arrives,
+  minus the walk to the platform.
+
+It reports the mean, median, P75, P90, and P95 for an average weekday,
+all day, at the AM and PM peaks, and overnight.
+If the routing hasn't been done with the current inputs yet, it's done first.
 
 ```sh
 uv run mta-od-data analyze wait-times
 ```
 
-Read from each date's `wait-histogram-<date>.parquet`,
-which `mta-od-data raptor assign-range` writes beside its paths:
-riders by how long they wait, in 10 s bins, by the hour they enter.
-Riders enter evenly over their hour, so a journey's riders entering between two departures
-wait evenly over a range, and the histogram counts every rider's wait,
-where the paths' per-path means would understate the tail.
-That uniform arrival overstates waits where trains are infrequent,
+The numbers are read from each date's `wait-histogram-<date>.parquet`,
+which `mta-od-data raptor assign-range` writes next to the journeys.
+It counts riders by how long they wait, in 10 s bins, and by the hour they enter.
+Riders are assumed to enter evenly throughout the hour,
+so the waits of a journey's riders who enter between two departures are spread evenly over a range.
+The histogram counts every one of those waits.
+Using only each journey's mean wait would understate the longest waits.
+Assuming riders enter evenly overstates waits where trains are infrequent,
 since riders there time their arrival to the schedule.
 
 Report: [`wait_times.md`](wait_times.md).
 
 ## `junctions`
 
-How many riders are on trains through each junction deinterlining is about,
-36 St in Queens (the ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap's), DeKalb Av, and Nostrand Av,
-and on the routes through DeKalb Av, on an average weekday of 2026,
-with and without fare evaders.
-It's routed first if it hasn't been on what routing reads now.
+This counts how many riders are on trains through each junction that could be deinterlined:
+36 St in Queens (for the ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap), DeKalb Av, and Nostrand Av.
+It also counts riders on the routes through DeKalb Av.
+The counts are for an average weekday of 2026, with and without fare evaders.
+If the routing hasn't been done with the current inputs yet, it's done first.
 
 ```sh
 uv run mta-od-data analyze junctions
 ```
 
 A rider goes through a junction if a train they're on runs over one of its tracks,
-from the last stop before it to the first after it, whether or not it stops at either.
-Each counts once per junction, and once for all the routes together.
-Fare evaders are counted by the MTA's rate in each date's quarter,
-or the latest published in those after it.
+from the last stop before the junction to the first stop after it,
+whether or not the train stops at either.
+Each rider is counted once per junction, and once for the DeKalb Av routes as a group.
+Fare evaders are estimated using the MTA's evasion rate for each date's quarter.
+For quarters with no published rate yet, the latest published rate is used.
 
 Report: [`junctions.md`](junctions.md).

@@ -28,7 +28,8 @@ manifest-path = "raptor/Cargo.toml"
 python-source = "src"
 module-name = "mta_od_data._raptor"
 bindings = "pyo3"
-# Routing a date takes minutes unoptimized, even for an editable install.
+# Routing a date takes minutes without optimization,
+# so even an editable install is a release build.
 profile = "release"
 
 # Rebuild the extension when the crate changes, not just `pyproject.toml`.
@@ -63,7 +64,8 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyrefly]
 preset = "strict"
-# The tests' helpers are imported from beside them, as `pytest` does.
+# Tests import their helper modules from their own directory, as `pytest` allows,
+# so `tests` is searched too.
 search-path = ["src", "tests"]
 
 [tool.ty.rules]

@@ -2,8 +2,16 @@
 
 [Highest](../by_trip.md) | [Weekday](../weekday/by_trip.md) | [Monday](../monday/by_trip.md) | [Tuesday](../tuesday/by_trip.md) | [Wednesday](../wednesday/by_trip.md) | [Thursday](../thursday/by_trip.md) | [Friday](../friday/by_trip.md) | **Weekend** | [Saturday](../saturday/by_trip.md) | [Sunday](../sunday/by_trip.md)
 
-Average weekend day riders with fare evaders, over 9 weekend days from 2026-10-17 to 2026-10-18 (as `raptor assign-range` routes them).
-A train's load is its riders on board between two stops, averaged over the days it runs: a train is the same on any date with the same route, direction, first stop, and departure from it.
+This report lists the most crowded trains of each route: those with the most riders on board at once.
+Riders, including fare evaders, are for an average weekend day, based on 9 weekend days from 2026-10-17 to 2026-10-18, as `raptor assign-range` routes them.
+A train's load is the number of riders on board between two stops, averaged over the days the train runs. It's counted as the same train on different dates if it has the same route, direction, first stop, departure time from that stop, and list of stops.
+A train is only listed if it is fullest on its route's usual track, between two stops that at least a tenth of the route's trains stop at. For example, an R to 96 St that is fullest on Second Av is left out, but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.
+
+- Train: when the train leaves its first stop, and its first and last stops.
+- Peak Load: the riders on board where the train is fullest.
+- Peak Between: the two stops the train is between when it is fullest.
+- Leaving At: when it leaves the first of those two stops.
+- Days Run: the number of days the train ran, among the days that are averaged.
 
 Produced by `mta-od-data ridership --by trip --month 2026-10 --each-day --markdown-out src/mta_od_data/ridership/2026-10/by_trip.md`.
 
@@ -37,7 +45,7 @@ Produced by `mta-od-data ridership --by trip --month 2026-10 --each-day --markdo
 | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 4:41 PM Prospect Park to Franklin Av | 99 | 150 | 39 | Botanic Garden to Park Pl | 4:44 PM | 9 |
 | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3:30 PM Rockaway Park-Beach 116 St to Broad Channel | 38 | 300 | 8 | Beach 90 St to Broad Channel | 3:35 PM | 5 |
 
-\* A car is 60 ft of train, about one B Division car's length, so routes with different train lengths compare (`train_lengths.json5`).
+\* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`.
 
 </details>
 

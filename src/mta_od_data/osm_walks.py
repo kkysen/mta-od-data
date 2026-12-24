@@ -1,44 +1,67 @@
 """Walks between a station's platforms along OSM's indoor ways
 (© OpenStreetMap contributors, under the ODbL: https://www.openstreetmap.org/copyright),
-for `raptor`'s transfers where no LiDAR map covers a station (`raptor/osm_walks.csv`),
-where OSM joins two platforms, over `raptor`'s guesses.
+These walks are written to `raptor/osm_walks.csv`.
+`raptor` uses them for transfers at stations that no LiDAR map covers,
+wherever OSM connects two platforms, in place of its own guesses.
 
-OSM maps many stations' insides: footways and corridors on each level,
-`highway=steps` between levels (`level=-2;-1`), escalators as steps with `conveying`,
-and elevators, which are left out, as riders who can take stairs do.
-Platforms and indoor areas (`indoor=area` or `corridor`)
-are walked across in straight lines
-between their outlines' nodes and the ways' ends OSM draws in or by them.
-A walk is the quickest path over them
-from any node on one platform's level, on or in it,
-to any on or in another's, timed at `raptor`'s default speeds
-to pick it, the same as LiDAR walks (`lidar.Walk`).
-It's searched from each 20 m stretch of the first platform in turn,
-for every way off it, each from its last node on the platform,
-and how far along the platform that is, for `raptor` to spread riders along the train;
-a way never the quickest from any spot is left out (`lidar.useful`).
+OSM maps the insides of many stations:
+footways and corridors on each level,
+`highway=steps` between levels (`level=-2;-1`),
+escalators as steps tagged `conveying`,
+and elevators.
+Elevators are left out, since riders who can take stairs do.
+Riders walk across platforms and indoor areas (`indoor=area` or `corridor`)
+in straight lines between the nodes of their outlines
+and the ends of ways that OSM draws in or next to them.
 
-It stays inside the fare gates: never through a turnstile, gate, or entrance node.
-A flight climbs as many levels as its `level` spans, each `lidar.DEFAULT_RISE`,
-at the 30 degrees stairs are built at, whatever length OSM draws it:
-what it's drawn longer than that is walked on the level,
-as OSM draws a flight's landings and the floor to it as part of it,
-and one drawn shorter still climbs all of it;
-which end is up is from its `incline`, or else the levels of the ways at each end,
-or else of the areas each end is in or by, on one of its levels and not the other,
-as a flight drawn from a mezzanine's floor, its top end in it only,
-down to its bottom end, in both it and the platform under it;
-and each end joins only what's on its own level,
-so a flight drawn wholly inside a platform still climbs from it.
-An escalator runs the way its `conveying` says; where that's only `yes`,
-a lone one between two levels nearby runs up, and of two or more,
-either way, as one runs each way.
+A walk is the quickest path from any node on one platform
+(on its level, and on or inside it)
+to any node on or inside another platform.
+Paths are compared by their time at `raptor`'s default speeds,
+the same as LiDAR walks (`lidar.Walk`).
+The search starts from each 20 m stretch of the first platform in turn,
+to find every way off it.
+Each way records the last node on the platform and how far along the platform it is,
+which `raptor` uses to spread riders along the train.
+A way that is never the quickest from any spot is left out (`lidar.useful`).
+
+A walk stays inside the fare gates:
+it never goes through a turnstile, gate, or entrance node.
+
+A flight of stairs climbs as many levels as its `level` spans,
+each `lidar.DEFAULT_RISE` high, at the 30 degrees stairs are built at,
+however long OSM draws it.
+If OSM draws it longer than the climb needs, the extra length is walked level,
+because OSM includes a flight's landings and the floor leading to it in the flight.
+If OSM draws it shorter, the flight still climbs the full height.
+Which end is the top comes from the first of these:
+
+1. Its `incline` tag.
+2. The levels of the ways at each end.
+3. The areas each end is in or next to,
+   when they are on one of the flight's levels and not the other.
+   For example, a flight drawn from a mezzanine floor to the platform below
+   has its top end only in the mezzanine,
+   and its bottom end in both the mezzanine and the platform.
+
+Each end of a flight connects only to things on its own level,
+so a flight drawn entirely inside a platform still climbs from it.
+
+An escalator runs in the direction its `conveying` tag gives.
+If the tag is just `yes`, a lone escalator between two levels runs up.
+Where two or more are close together, one runs each way,
+so they can be used in either direction.
+
 Two indoor floors a level apart that share a side and don't overlap
-join along it, as OSM draws a passage sloping down from one level to the next,
-as the one from 42 St-Port Authority to Times Sq:
-crossing it climbs a level straight up, its run walked across the floors.
-A way with no `level` joins nothing on one, as one with only a `layer`
-is often the street's, as the sidewalks over Jay St-MetroTech's platforms.
+are connected along that side,
+because this is how OSM draws a passage sloping down from one level to the next,
+such as the one from 42 St-Port Authority to Times Sq.
+Crossing the side climbs one level straight up,
+and the horizontal distance is walked across the floors.
+
+A way with no `level` doesn't connect to anything that has one.
+A way with only a `layer` tag is often on the street,
+like the sidewalks above the platforms at Jay St-MetroTech.
 """
 
 import csv
@@ -73,23 +96,25 @@ app = Typer()
 
 DEFAULT_OUT = Path(__file__).parents[2] / "raptor" / "osm_walks.csv"
 
-# How far from a platform OSM's ways are read, in metres.
+# OSM ways within this distance of a platform are read, in metres.
 NEAR_M = 400
-# Platforms farther apart than this aren't one station's.
+# Platforms farther apart than this aren't part of the same station, in metres.
 PAIR_M = 400
-# The longest walk kept, in metres on the level.
+# The longest walk kept, by its level distance in metres.
 MAX_WALK_M = 600
-# Each stretch of a platform this long is searched from on its own,
-# for every way off it, not just the quickest from anywhere on it.
+# Each stretch of a platform of this length, in metres, is searched from separately,
+# to find every way off the platform and not only the quickest overall.
 STRETCH_M = 20
-# How near an escalator runs another between the same levels to be its pair.
+# Two escalators between the same levels within this distance, in metres, are a pair.
 ESCALATOR_PAIR_M = 30
-# Nodes a walk never passes, leaving the fare-controlled area.
+# `barrier` values at which a walk would leave the fare-controlled area,
+# so it never passes them.
 BARRIERS = {"turnstile", "full-height_turnstile", "gate", "swing_gate", "lift_gate"}
 WALKED = {"footway", "corridor", "pedestrian", "path", "steps", "platform"}
-# How near an area a flight's end or a footway on its level is, to join it.
+# A flight's end or a footway joins an area on its level
+# within this distance, in metres.
 SNAP_M = 3.0
-# Indoor areas walked across: a mezzanine's floor, a passage.
+# The `indoor` values for areas walked across, like a mezzanine floor or a passage.
 AREAS = {"area", "corridor"}
 K_LON = 111_320 * cos(radians(40.7))
 K_LAT = 111_320
@@ -173,19 +198,20 @@ class Edge:
     a: int
     b: int
     metres: float
-    # Levels climbed going from `a` to `b`, or `None` if on the level;
-    # `nan` where which end is up is unknown.
+    # The number of levels climbed going from `a` to `b`, or `None` for level walking.
+    # It's `nan` when it's unknown which end is up.
     climb: float | None = None
     escalator: bool = False
-    # Whether its climb is a slope across floors, their run walked apart from it,
-    # not a flight of stairs.
+    # Whether the climb is the slope between floors, not a flight of stairs.
+    # Its horizontal distance is walked separately, across the floors.
     slope: bool = False
-    # Whether it can be walked from `b` to `a` too.
+    # Whether it can also be walked from `b` to `a`.
     both: bool = True
 
 
 def is_area(t: dict[str, str]) -> bool:
-    """An area walked across in any straight line: a platform, or an indoor floor."""
+    """Whether this is an area that riders walk across in straight lines:
+    a platform or an indoor floor."""
     return (
         t.get("railway") == "platform"
         or t.get("public_transport") == "platform"
@@ -196,16 +222,21 @@ def is_area(t: dict[str, str]) -> bool:
 
 
 def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
-    """Every way's edges, and edges across each area,
-    between any two nodes on its outline or attached to it:
-    the end of a flight on its level, or a footway on its level, within `SNAP_M`,
-    as OSM often draws them inside a platform without sharing a node.
-    An area's outline nodes are copies on its level, joined to the node itself
-    only where a way on that level runs through it,
-    as a platform and the mezzanine over it may share a node.
-    Two indoor floors a level apart sharing a side, and not overlapping,
-    are joined at that side's nodes, a level's climb (`level_changes`).
-    Returns the edges, and the level of each node on one."""
+    """The edges of every way, plus edges across each area,
+    and the level of each node that has one.
+
+    Each area connects every pair of nodes on its outline or attached to it.
+    A flight's end or a footway on the area's level attaches within `SNAP_M`,
+    because OSM often draws them inside a platform without sharing a node.
+
+    An area's outline nodes are copies placed on its level.
+    A copy is joined to the original node
+    only if a way on that level runs through it,
+    because a platform and the mezzanine above it may share a node.
+
+    Two indoor floors a level apart that share a side and don't overlap
+    are joined at that side's nodes, with a climb of one level (`level_changes`).
+    """
     areas = [
         (t, nodes[:-1], Polygon([ways.at[n] for n in nodes]).buffer(0))
         for _, t, nodes in ways.ways
@@ -214,7 +245,7 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
     tree = STRtree([poly for _, _, poly in areas])
 
     def within(n: int, level: float) -> list[int]:
-        """The areas on `level` node `n` is in or by."""
+        """The areas on `level` that node `n` is in or next to."""
         pt = Point(ways.at[n])
         return [
             i
@@ -254,7 +285,8 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
         pts = [ways.at[n] for n in nodes]
         lengths = [hypot(p[0] - q[0], p[1] - q[1]) for p, q in pairwise(pts)]
         lv = levels(t.get("level"))
-        # A footway between levels is a ramp or a flight drawn as one, climbed as steps.
+        # A footway between levels is a ramp,
+        # or a flight drawn as a footway, so it's climbed like steps.
         if t.get("highway") != "steps" and len(lv) < 2:
             out.extend(
                 Edge(a, b, m)
@@ -266,14 +298,14 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
                         attached[i].add(n)
             continue
         if len(lv) < 2:
-            # Steps on one level, or none given: walked as a footway.
+            # Steps with one level or none are walked like a footway.
             out.extend(
                 Edge(a, b, m)
                 for (a, b), m in zip(pairwise(nodes), lengths, strict=True)
             )
             continue
         low, high = min(lv), max(lv)
-        # Up from its first node to its last, or down, or unknown.
+        # 1 if it goes up from its first node to its last, -1 if down, 0 if unknown.
         sign = {"up": 1.0, "down": -1.0}.get(t.get("incline", ""), 0.0)
         if not sign:
             first, last = node_levels[nodes[0]], node_levels[nodes[-1]]
@@ -283,9 +315,10 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
                 sign = -1.0
         if not sign:
             sign = way_of_areas(within, nodes[0], nodes[-1], low, high)
-        # Its bottom and top, apart from its end nodes, which OSM often draws
-        # both inside the platform below and the floor above:
-        # each joins the ways and areas on its own level by its end.
+        # Make separate nodes for its bottom and top,
+        # because OSM often draws both of its end nodes
+        # inside both the platform below and the floor above.
+        # Each new node joins only the ways and areas on its own level at its end.
         ends = (nodes[0], nodes[-1]) if sign >= 0 else (nodes[-1], nodes[0])
         bottom, top = -2 * wid, -2 * wid - 1
         ways.at[bottom], ways.at[top] = ways.at[ends[0]], ways.at[ends[1]]
@@ -316,7 +349,7 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
                 if t2.get("level") == t.get("level")
             )
             if paired < 2:
-                # A lone escalator runs up.
+                # A lone escalator is taken to run up.
                 out.append(Edge(bottom, top, total, span, True, both=False))
                 continue
         out.append(Edge(bottom, top, total, span, escalator))
@@ -341,9 +374,9 @@ def edges(ways: Ways) -> tuple[list[Edge], dict[int, float]]:
 def level_changes(
     areas: list[tuple[dict[str, str], list[int], Polygon]],
 ) -> list[tuple[int, float, float]]:
-    """Each node of a side two indoor floors a level apart share,
-    not overlapping, with the lower floor's level and the upper's,
-    as OSM draws a passage sloping down from one level to the next."""
+    """The nodes on each side shared by two indoor floors a level apart
+    that don't overlap, each with the lower floor's level and the upper floor's.
+    This is how OSM draws a passage sloping down from one level to the next."""
     sides: dict[frozenset[int], list[int]] = defaultdict(list)
     level: dict[int, float] = {}
     for i, (t, ring, _) in enumerate(areas):
@@ -373,11 +406,14 @@ def way_of_areas(
     low: float,
     high: float,
 ) -> float:
-    """Up from a flight's `first` node to its `last`, `1.0`, or down, `-1.0`,
-    by the areas each end is in or by, on one of its levels and not the other,
-    as OSM draws a flight from a mezzanine down to the floor below it
-    with its top end in the mezzanine only and its bottom in both;
-    `0.0` if they don't say, or disagree."""
+    """Which way a flight climbs from its `first` node to its `last`:
+    `1.0` for up, `-1.0` for down,
+    and `0.0` if the areas don't say or disagree.
+
+    It looks for an end that is in or next to an area on one of the flight's levels
+    and not on the other.
+    OSM draws a flight from a mezzanine down to the floor below
+    with its top end in the mezzanine only and its bottom end in both."""
     on = [(bool(within(n, low)), bool(within(n, high))) for n in (first, last)]
     up = on[0] == (True, False) or on[1] == (False, True)
     down = on[0] == (False, True) or on[1] == (True, False)
@@ -395,7 +431,7 @@ def walk_of(e: Edge, forward: bool) -> Walk:
         level = max(0.0, e.metres - rise_levels * DEFAULT_RUN)
     kind = "escalator" if e.escalator else "stairs"
     if e.climb != e.climb:
-        # Which end is up is unknown: half each.
+        # Which end is up is unknown, so count half the climb up and half down.
         w = Walk(level)
         half = slope / 2
         return w.climb(kind, 1, _f(half)).climb(kind, -1, _f(half))
@@ -422,9 +458,9 @@ def add(a: Walk, b: Walk) -> Walk:
 def platform_walks(
     outlines: dict[str, Polygon], platform_levels: dict[str, list[float]], ways: Ways
 ) -> list[tuple[str, str, WayOff]]:
-    """Every way between each two platforms near each other,
-    each from where it leaves the first,
-    found from each stretch of it in turn."""
+    """Every useful way between each pair of nearby platforms,
+    with where each one leaves the first platform.
+    They are found by searching from each stretch of the first platform in turn."""
     all_edges, level_of = edges(ways)
     es = [e for e in all_edges if e.a not in ways.blocked and e.b not in ways.blocked]
     ids = {n: i for i, n in enumerate(sorted({n for e in es for n in (e.a, e.b)}))}
@@ -450,8 +486,9 @@ def platform_walks(
     for way, poly in outlines.items():
         inside = contains_xy(poly.buffer(1.0), coords[:, 0], coords[:, 1])
         if (lv := platform_levels.get(way)) and len(lv) == 1:
-            # Its own level's nodes, or untagged ones if it has none.
-            # so a platform's nodes aren't those of another stacked over it.
+            # Keep only nodes on the platform's level,
+            # or untagged nodes if none are on its level,
+            # so a platform doesn't get the nodes of one stacked above it.
             on_level = np.array([level_of.get(n) == lv[0] for n in order])
             untagged = np.array([n not in level_of for n in order])
             inside &= on_level if (inside & on_level).any() else untagged
@@ -480,7 +517,7 @@ def platform_walks(
                 t = targets[np.argmin(dist[targets])]
                 if not np.isfinite(dist[t]):
                     continue
-                # Back to where it leaves the platform.
+                # Follow the path back to where it leaves the platform.
                 walk = Walk(0.0)
                 node = t
                 while not on_a[node] and pred[node] >= 0:
@@ -500,10 +537,10 @@ def platform_walks(
 @app.command()
 def osm_walks(
     out: Annotated[
-        Path, Option(help="Walks between platforms, for `raptor`")
+        Path, Option(help="Where to write the walks between platforms, for `raptor`")
     ] = DEFAULT_OUT,
 ) -> None:
-    """Walk between each station's platforms along OSM's indoor ways."""
+    """Find walks between each station's platforms along OSM's indoor ways."""
     extract = fetch_extract()
     with open(DEFAULT_AREAS_OUT) as f:
         wanted = {int(r["platform"][1:]) for r in csv.DictReader(f)}

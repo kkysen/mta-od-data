@@ -1,8 +1,8 @@
 # Riders Through Junctions
 
-Riders on trains through the junctions deinterlining is about, and on the routes through DeKalb Av, on an average weekday (22 weekdays, 2026-10 to 2026-10, as `assign-range` routes them). Everyone on a train over the junction's tracks counts, once each, whether or not they get on or off nearby.
+This report counts riders on trains through the junctions involved in deinterlining, and on the routes through DeKalb Av, on an average weekday (22 weekdays, 2026-10 to 2026-10, routed by `assign-range`). Everyone on a train that runs over a junction's tracks counts, once each, whether or not they get on or off nearby.
 
-The OD data is of paid riders. `With evaders` divides them by 1 less the MTA's fare evasion rate in each date's quarter, or 2026 Q3's, the latest published, in those after it.
+The OD data counts only paid riders. `With evaders` divides them by 1 minus the MTA's fare evasion rate for each date's quarter. Dates after 2026 Q3, the latest quarter published, use its rate.
 
 Produced by `mta-od-data analyze junctions --month 2026-10 --markdown-out src/mta_od_data/analyze/2026-10/junctions.md`.
 
@@ -21,7 +21,7 @@ Produced by `mta-od-data analyze junctions --month 2026-10 --markdown-out src/mt
 
 ## On the Routes Through DeKalb Av
 
-Anywhere on them, not only through the junction. Riders on more than one of them count once in the first row.
+These count riders anywhere on these routes, not only those going through the junction. A rider who uses more than one of the routes counts once in the first row.
 
 <details open>
 <summary>Table</summary>

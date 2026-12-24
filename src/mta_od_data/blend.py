@@ -1,11 +1,13 @@
 """A minimal reader for Blender's `.blend` files, enough for `lidar_model`.
 
-Blender's own Python module (`bpy`) has no wheels for every platform this runs on,
-so this reads the file format directly: a header,
-then blocks of structs, each tagged with its type in the file's own catalog (SDNA),
-which names every struct's fields, their types and array sizes.
-Only uncompressed files saved by 64-bit little-endian Blender are read,
-as Blender 4 saves by default.
+Blender's own Python module (`bpy`) doesn't have wheels
+for every platform this code runs on,
+so this reads the file format directly.
+A file is a header followed by blocks of structs.
+Each block is tagged with its struct type in the file's own catalog (SDNA),
+which names every struct's fields, with their types and array sizes.
+Only uncompressed files saved by 64-bit little-endian Blender can be read.
+Blender 4 saves files this way by default.
 """
 
 import re
@@ -35,7 +37,7 @@ POINTER = 8
 @dataclass(frozen=True, slots=True)
 class Field:
     type: str
-    # Its bare name, without `*`, `(*...)` or array sizes.
+    # The field's name alone, without `*`, `(*...)`, or array sizes.
     name: str
     pointer: bool
     dims: tuple[int, ...]
@@ -53,10 +55,10 @@ class Struct:
 @dataclass(frozen=True, slots=True)
 class Block:
     code: bytes
-    # Where its data starts in the file, and how long it is.
+    # Where the block's data starts in the file, and its length.
     start: int
     size: int
-    # Its address when saved, which pointers to it hold.
+    # The block's memory address when saved. Pointers to the block hold this address.
     address: int
     struct: Struct
     count: int
@@ -64,7 +66,7 @@ class Block:
 
 @dataclass(frozen=True, slots=True)
 class Value:
-    """A struct inside another, read further by `Blend.get`."""
+    """A struct nested inside another. Read its fields with `Blend.get`."""
 
     struct: Struct
     start: int
@@ -106,8 +108,8 @@ class Blend:
         self.by_name = {s.name: s for s in self.structs}
 
     def _catalog(self, start: int) -> list[Struct]:
-        """The file's structs, from its DNA1 block,
-        whose sections are aligned to 4 bytes from the block's start."""
+        """The file's structs, read from its DNA1 block.
+        The block's sections are aligned to 4 bytes from its start."""
         d = self.data
         at = start
 
@@ -164,9 +166,10 @@ class Blend:
     def get(
         self, where: Block | Value, path: str, index: int = 0
     ) -> int | float | str | tuple[float, ...] | Value:
-        """A field of the `index`th struct in a block, or of a struct inside one,
-        by a dotted path through structs inside it.
-        Pointers are addresses, for `Blend.at`; char arrays are strings."""
+        """A field of the `index`th struct in a block, or of a nested struct,
+        given by a dotted path through the nested structs.
+        Pointers are returned as addresses to look up in `Blend.at`,
+        and char arrays as strings."""
         if isinstance(where, Block):
             s, at = where.struct, where.start + index * where.struct.size
         else:
@@ -208,7 +211,7 @@ class Blend:
         return self.data[b.start : b.start + b.size]
 
     def chain(self, first: int, next_: str = "next") -> list[Block]:
-        """A linked list's blocks, from its first's address."""
+        """The blocks of a linked list, starting from the address of the first."""
         out = []
         while first:
             b = self.at[first]

@@ -10,8 +10,8 @@ from mta_od_data.retry import retrieve
 app = Typer()
 
 
-# The data.ny.gov dataset holding each year's OD extract.
-# 2026's is the one "Beginning 2026", which later years are appended to.
+# The data.ny.gov dataset that holds each year's OD extract.
+# 2026's is the one titled "Beginning 2026", which later years are appended to.
 OD_DATASETS = {
     2021: "rapa-97zv",
     2022: "nqnz-e9z9",
@@ -37,34 +37,35 @@ DEFAULT_STATIONS_CSV = DATA / "stations.csv"
 COMPLEXES_URL = "https://data.ny.gov/resource/5f5g-n3cz.csv?$limit=1000"
 # Per-station coordinates; see `Station.load_individual`.
 STATIONS_URL = "https://data.ny.gov/resource/39hk-dx4f.csv?$limit=1000"
-# Every subway entrance, and every elevator and escalator,
-# that `build station-access` reads.
+# Every subway entrance, elevator, and escalator,
+# all read by `build station-access`.
 DEFAULT_ENTRANCES_CSV = DATA / "entrances.csv"
 DEFAULT_LIFTS_CSV = DATA / "lifts.csv"
 ENTRANCES_URL = "https://data.ny.gov/resource/i9wp-a4ja.csv?$limit=10000"
-# In order of their unique codes: unordered, each fetch shuffles the rows,
-# hiding the few edited ones in the diff.
+# Sorted by their unique codes.
+# Unsorted, each fetch shuffles the rows, which hides the few edited ones in the diff.
 LIFTS_URL = (
     "https://data.ny.gov/resource/94fv-bak7.csv?$limit=10000&$order=equipment_code"
 )
 
-# Every one of these is functionally determined by the complex ID next to it
-# (verified over all 121M rows: one distinct value per ID), so they're the
-# station reference CSVs repeated once per row: half the file, and `analyze`
-# reads none of them, joining the station data by complex ID instead.
+# Each of these columns is determined by the complex ID next to it
+# (verified over all 121M rows: one distinct value per ID).
+# So they just repeat the station reference CSVs on every row,
+# and make up half the file.
+# `analyze` reads none of them, and joins the station data by complex ID instead.
 DERIVED_COLUMNS = """
     "Origin Station Complex Name", "Origin Latitude",
     "Origin Longitude", "Origin Point",
     "Destination Station Complex Name", "Destination Latitude",
     "Destination Longitude", "Destination Point",
-    -- One distinct value per (Year, Month, Day of Week, Hour of Day): the
-    -- extract has no real dates, just a label per averaged group, which is
-    -- what `DayCoverage` reconstructs from those four columns instead.
+    -- One distinct value per (Year, Month, Day of Week, Hour of Day).
+    -- The extract has no real dates, only a label for each averaged group,
+    -- and `DayCoverage` reconstructs that from those four columns instead.
     "Timestamp"
 """
 
-# Every ridership value is an exact multiple of 1e-4, so this is lossless,
-# and it packs as an integer rather than a `DOUBLE` that never compresses.
+# Every ridership value is an exact multiple of 1e-4, so this type is lossless.
+# It's also stored as an integer, which compresses, unlike a `DOUBLE`.
 RIDERSHIP_DECIMAL = "DECIMAL(9, 4)"
 
 
@@ -85,9 +86,9 @@ def fetch_od_csv(year: int) -> Path:
         return out
     dataset = OD_DATASETS[year]
     url = f"https://data.ny.gov/api/v3/views/{dataset}/export.csv?accessType=DOWNLOAD"
-    print(f"fetching {url} (large: up to ~16GB)")
-    # Written beside `out` and renamed, so an interrupted download is never
-    # mistaken for the finished file.
+    print(f"fetching {url} (large: 27GB for 2025)")
+    # Written next to `out` and then renamed,
+    # so an interrupted download is never mistaken for the finished file.
     partial = out.with_suffix(".csv.part")
     retrieve(url, partial)
     partial.rename(out)
@@ -104,8 +105,9 @@ def convert_od_to_parquet(
         print(f"skip: {out} already exists (use --force to reconvert)")
         return
     print(f"converting {csv} -> {out}")
-    # Two constant `SELECT`s chosen by a branch, with the precision bound as a
-    # parameter: nothing the caller controls is ever interpolated into the SQL.
+    # The branch picks one of two constant `SELECT`s,
+    # and the precision is passed as a parameter,
+    # so nothing the caller controls is ever interpolated into the SQL.
     if ridership_decimals is None:
         select = (
             f"* EXCLUDE ({DERIVED_COLUMNS}) "
@@ -129,20 +131,20 @@ def convert_od_to_parquet(
         COPY (
             SELECT {select}
             FROM read_csv($csv, union_by_name=true, thousands=',')
-            -- Sorted by day first so that row-group statistics can skip
-            -- all but the days read, rather than scan the whole file:
+            -- Sort by day first, so that row-group statistics let a reader
+            -- skip the days it doesn't need instead of scanning the whole file:
             -- `raptor` reads a few (month, day of week)s at a time,
             -- and `analyze` filters by them.
-            -- Then by OD pair, which runs the ID columns into long
-            -- constant stretches and puts similar ridership values next to
-            -- each other, worth ~190M on the 2025 extract.
+            -- Then sort by OD pair. This gives the ID columns long runs of one value
+            -- and puts similar ridership values next to each other,
+            -- which saves ~190M on the 2025 extract.
             ORDER BY Year, Month, "Day of Week",
                      "Origin Station Complex ID", "Destination Station Complex ID",
                      "Hour of Day"
-        -- v2 pages, for the delta encoding the ridership column packs into.
-        -- `zstd`'s highest level takes longer only to write, not to read.
-        -- No Bloom filters: 10M, mostly to look up exact ridership values,
-        -- which nothing does.
+        -- v2 pages allow the delta encoding that the ridership column packs into.
+        -- A high `zstd` level only slows down writing, not reading.
+        -- No Bloom filters: they take 10M,
+        -- mostly for looking up exact ridership values, which nothing does.
         ) TO $out (
             FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19,
             PARQUET_VERSION v2, WRITE_BLOOM_FILTER false
@@ -171,8 +173,9 @@ def fetch_od(
             min=min(OD_DATASETS),
             max=max(OD_DATASETS),
             help=(
-                "Which year's OD extract to convert, downloaded from data.ny.gov "
-                "to `data/mta_od_<year>.csv` when missing"
+                "Year of the OD extract to convert. "
+                "It's downloaded from data.ny.gov "
+                "to `data/mta_od_<year>.csv` if missing"
             ),
         ),
     ] = DEFAULT_YEAR,
@@ -203,7 +206,7 @@ def fetch_od(
             help=(
                 "Round `Estimated Average Ridership` to this many decimals "
                 "(default: keep every digit the extract has). The ridership "
-                "column is most of the Parquet; 2 decimals is ~35% smaller"
+                "column is most of the Parquet, and with 2 decimals it's ~35% smaller"
             )
         ),
     ] = None,
@@ -219,10 +222,10 @@ def fetch_od(
 ) -> None:
     """Fetch station reference data and convert a year's MTA OD CSV to Parquet.
 
-    The station reference data is the complexes and stations,
-    and the entrances and elevators and escalators `build station-access` reads.
-    Downloads the year's extract from data.ny.gov when `data/` lacks it.
-    To pick up months released since, delete `data/mta_od_<year>.csv`
+    The station reference data covers the complexes and stations,
+    plus the entrances, elevators, and escalators that `build station-access` reads.
+    Downloads the year's extract from data.ny.gov if `data/` doesn't have it.
+    To get months released since then, delete `data/mta_od_<year>.csv`
     and run again with --force.
 
     \b

@@ -2,7 +2,8 @@
 
 from mta_od_data.bullets import BULLETS, HERE, Bullet
 
-# As tall as a line of GitHub's text, which shows an image at its own size.
+# GitHub shows an image at its own size,
+# so this is the height of a line of its text.
 SIZE = 18
 
 

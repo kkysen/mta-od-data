@@ -1,18 +1,19 @@
-"""Scale the OD data's weekdays by each station's change in entries since another year.
+"""Scale the OD data's weekdays by each station's change in entries between two years.
 
-The OD data starts in 2023, but the MTA's annual station ridership spreadsheet
+The OD data starts in 2023,
+but the MTA's annual station ridership spreadsheet
 has each station complex's counted average weekday entries back to 2019.
-Each complex grows by its counted entries in the target year
-over those in the OD data's year, both from the spreadsheet,
-so the OD data only supplies the pattern of who goes where, not a level to compare.
-Both count swipes and taps, and so does the OD data
-(scaled to each origin's swipes, not for fare evasion),
-so none of them include fare evaders.
-Scaling an OD slice by iterative proportional fitting (Fratar)
-to its own trips from and to each complex, grown,
-keeps the slice's pattern, closures, and seasonality.
-A station's daily exits are taken to grow like its entries,
-the turnstile exit counts being incomplete (exits through emergency gates).
+Each complex grows by the ratio of its counted entries in the target year
+to those in the OD data's year, both from the spreadsheet.
+So the OD data only supplies the pattern of who goes where, not a level to compare.
+The spreadsheet and the OD data both count swipes and taps
+(the OD data is scaled to each origin's swipes, not for fare evasion),
+so neither includes fare evaders.
+An OD slice is scaled by iterative proportional fitting (Fratar)
+to its own trips from and to each complex, grown.
+This keeps the slice's pattern, closures, and seasonality.
+A station's daily exits are assumed to grow like its entries,
+as the turnstile exit counts are incomplete (exits through emergency gates).
 """
 
 import csv
@@ -35,26 +36,30 @@ app = Typer()
 # https://www.mta.info/agency/new-york-city-transit/ridership/2025:
 # average weekday, weekend, and annual entries per station complex, 2019 to 2025,
 # as https://www.mta.info/document/213556 had it on 2026-12-23.
-# Pinned, so that the MTA editing it doesn't change the reports.
+# It's pinned, so the reports don't change if the MTA edits it.
 SPREADSHEET = "mta_subway_ridership_2019_2025"
 SPREADSHEET_SHA256 = "bd0afde852cf7f26337ba53af1e702be8c64ebe10df8e7f3e0491b9566b42fed"
-# The release holding every pinned version, each by its name
-# and the first 8 hex of its sha256, never overwritten.
+# The release that holds every pinned version,
+# each named by the spreadsheet's name and the first 8 hex of its sha256,
+# and never overwritten.
 SPREADSHEET_RELEASE = "station-ridership"
 SPREADSHEET_ASSET = f"{SPREADSHEET}-{SPREADSHEET_SHA256[:8]}.xlsx"
 DEFAULT_SPREADSHEET = DATA / f"{SPREADSHEET}.xlsx"
 # The spreadsheet's station names, matched to complex IDs by hand.
 # The spreadsheet's Times Sq row also counts 42 St-Bryant Pk/5 Av,
-# a separate complex here, so that row maps to both, both growing as the row does.
+# which is a separate complex here.
+# So that row maps to both, and both grow as the row does.
 MAPPING = Path(__file__).parent / "station_ridership_complexes.csv"
-# Iterating until every complex's trips from and to it are within this of its target,
-# or for at most so many iterations, when a slice can't fit exactly.
+# Fitting stops once every complex's trips from and to it
+# are within `TOLERANCE` of its target,
+# or after `MAX_ITERATIONS` if a slice can't fit exactly.
 TOLERANCE = 1e-6
 MAX_ITERATIONS = 30
 
 
 def average_weekday_entries(spreadsheet: Path, year: int) -> dict[str, float]:
-    """Each station row's average weekday entries in `year`, by its name."""
+    """The average weekday entries in `year` of each station row of the spreadsheet,
+    by the row's name."""
     workbook = load_workbook(spreadsheet, read_only=True)
     rows = list(workbook["Avg Weekday"].iter_rows(values_only=True))
     header = rows[1]
@@ -69,7 +74,7 @@ def average_weekday_entries(spreadsheet: Path, year: int) -> dict[str, float]:
 
 
 def station_complexes() -> dict[str, list[int]]:
-    """Each spreadsheet station row's complexes."""
+    """The complexes that each station row of the spreadsheet covers."""
     complexes_of: dict[str, list[int]] = defaultdict(list)
     with MAPPING.open() as f:
         for row in csv.DictReader(f):
@@ -80,8 +85,9 @@ def station_complexes() -> dict[str, list[int]]:
 def complex_growth(
     to: dict[str, float], since: dict[str, float]
 ) -> tuple[dict[int, float], float]:
-    """Each complex's growth, `to` over `since` entries of its station row,
-    and the systemwide growth, for complexes the spreadsheet doesn't have."""
+    """Each complex's growth,
+    which is its station row's `to` entries divided by its `since` entries.
+    Also returns the systemwide growth, for complexes the spreadsheet doesn't have."""
     complexes_of = station_complexes()
     if missing := sorted(set(to) - set(complexes_of)):
         raise ValueError(f"{MAPPING}: no complex for {missing}")
@@ -90,8 +96,9 @@ def complex_growth(
 
 
 def od_entries(rows: Iterable[str]) -> dict[str, float]:
-    """Each station row's average weekday trips from it in the `daily` table:
-    the OD data's own count of its entries, averaged over the slices."""
+    """For each station row, the average weekday trips from its complexes
+    in the `daily` table, averaged over the slices.
+    This is the OD data's own count of the row's entries."""
     complexes_of = station_complexes()
     trips_from = dict(
         connection()
@@ -118,30 +125,31 @@ def scale_od(
             )
         ),
     ],
-    od_year: Annotated[int, Option(help="The OD data's year to scale")] = 2025,
+    od_year: Annotated[int, Option(help="The year of OD data to scale")] = 2025,
     to_counts: Annotated[
         bool,
         Option(
             help=(
-                "Grow each complex to its counted `--year` entries "
-                "from the OD data's own `--od-year` level, "
-                "not by its counted growth since `--od-year`: "
-                "the OD data runs about 1% under the counts, more in Manhattan"
+                "Scale each complex from the OD data's own `--od-year` level "
+                "to its counted `--year` entries, "
+                "instead of by its counted growth since `--od-year`. "
+                "The OD data runs about 1% under the counts, more in Manhattan"
             )
         ),
     ] = False,
 ) -> None:
-    """Fit factors scaling `--od-year`'s weekday OD slices to `--year`'s entries:
-    each OD row scales by its origin's and destination's factors in its slice,
-    to its complexes' station entries.
+    """Fit factors that scale the weekday OD slices of `--od-year`
+    to the station entries of `--year`.
+    Each OD row is scaled by the factors of its origin and destination in its slice.
 
-    Each complex grows by its counted `--year` over `--od-year` entries,
-    applied to each (month, weekday) slice's own trips from and to it,
-    so a slice's own closures and seasonality stay.
+    Each complex grows by the ratio of its counted `--year` entries
+    to its counted `--od-year` entries.
+    This is applied to the trips from and to it in each (month, weekday) slice,
+    so each slice keeps its own closures and seasonality.
 
-    With `--to-counts`, each complex grows to its counted `--year` entries
-    from the OD data's own `--od-year` level instead,
-    so `--year` can be `--od-year` itself, to level the OD data with the counts.
+    With `--to-counts`, each complex instead grows
+    from the OD data's own `--od-year` level to its counted `--year` entries.
+    So `--year` can be `--od-year` itself, to level the OD data with the counts.
 
     \b
     Examples:
@@ -170,7 +178,7 @@ def fetch_spreadsheet(spreadsheet: Path = DEFAULT_SPREADSHEET) -> Path:
 def fit_factors(
     year: int, out: Path, od: Path, od_year: int, spreadsheet: Path, to_counts: bool
 ) -> None:
-    """`scale-od`'s factors, written to `out`."""
+    """Writes the factors of `scale-od` to `out`."""
     con = connection()
     con.execute(
         """
@@ -190,8 +198,8 @@ def fit_factors(
     )
     growth, systemwide = complex_growth(to, since)
     # The subway spreadsheet has no Staten Island Railway,
-    # but the OD data has its two fare-controlled stations, St George and Tompkinsville:
-    # those grow systemwide.
+    # but the OD data has its two fare-controlled stations, St George and Tompkinsville,
+    # so those grow by the systemwide growth.
     complexes = [c for (c,) in con.execute("SELECT DISTINCT o FROM daily").fetchall()]
     if missing := sorted(set(complexes) - set(growth)):
         print(
@@ -202,9 +210,10 @@ def fit_factors(
             growth[c] = systemwide
     con.execute("CREATE OR REPLACE TEMP TABLE growth (c BIGINT, g DOUBLE)")
     con.executemany("INSERT INTO growth VALUES (?, ?)", list(growth.items()))
-    # Each slice's trips from and to a complex, grown:
-    # so a complex closed or busier in one slice stays so, scaled.
-    # Trips to are normalized to the same total as trips from, for a feasible fit.
+    # The targets are each slice's own trips from and to each complex, grown,
+    # so a complex that's closed or busier in one slice stays that way after scaling.
+    # Trips to are normalized to the same total as trips from,
+    # so that a fit is possible.
     con.execute(
         """
         CREATE OR REPLACE TEMP TABLE row_target AS
@@ -224,7 +233,7 @@ def fit_factors(
         """
     )
 
-    # Row factors `a` and column factors `b` per slice, alternately fitted.
+    # Fit each slice's row factors `a` and column factors `b`, alternating between them.
     con.execute(
         """
         CREATE OR REPLACE TEMP TABLE a AS
@@ -233,7 +242,8 @@ def fit_factors(
         SELECT DISTINCT month, dow, d, 1.0::DOUBLE AS f FROM daily;
         """
     )
-    # Columns fit exactly after `b`; how far rows are off, and by how many riders,
+    # After `b` is fitted, the columns fit exactly.
+    # This query measures how far off each row is, relatively and in riders,
     # over the trips in `{trips}`.
     row_errors = """
         SELECT s.month, s.dow, s.o, s.s, t.t, abs(s.s / t.t - 1) AS error
@@ -243,8 +253,8 @@ def fit_factors(
             GROUP BY ALL
         ) s JOIN row_target t ON t.month = s.month AND t.dow = s.dow AND t.c = s.o
     """
-    # Slices fit independently, so each stops once it fits,
-    # and later iterations refit only the slices still off, not every slice.
+    # Slices are fitted independently, so each one stops once it fits,
+    # and later iterations refit only the slices that are still off.
     con.execute("CREATE OR REPLACE TEMP TABLE fitting AS FROM daily")
     iterations = 0
     while iterations < MAX_ITERATIONS:
@@ -285,8 +295,9 @@ def fit_factors(
         if remaining[0] == 0:
             break
     row_errors = row_errors.format(trips="daily")
-    # Not always exact: a complex all but cut off in a slice
-    # (e.g. by a service suspension) can't always reach its target through what's left.
+    # The fit isn't always exact.
+    # A complex that's almost cut off in a slice (e.g. by a service suspension)
+    # can't always reach its target with the trips that are left.
     summary: tuple[float, float] | None = con.execute(
         f"SELECT sum(abs(s - t)) / sum(t), max(error) FROM ({row_errors})"
     ).fetchone()
@@ -301,9 +312,10 @@ def fit_factors(
         ).fetchall()
         print(f"worst (month, day, complex, trips from, target, error): {worst}")
 
-    # A scaled OD row is its row times its origin's and destination's factors,
-    # so these are all of the scaling, for scaling anything split from OD rows,
-    # as `analyze` does `raptor`'s paths.
+    # A scaled OD row is the row times its origin's and destination's factors.
+    # So these factors are all of the scaling,
+    # and can scale anything split from OD rows,
+    # as `analyze` does with `raptor`'s paths.
     con.execute(
         """
         COPY (
@@ -331,6 +343,6 @@ def fit_factors(
     ).fetchone()
     assert total is not None, "aggregate query always returns one row"
     print(
-        f"wrote {out}: {total[0]:,.0f} riders a weekday slice on average "
+        f"wrote {out}: {total[0]:,.0f} riders in an average weekday slice "
         f"(systemwide growth {systemwide:.3f})"
     )

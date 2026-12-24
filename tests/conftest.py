@@ -1,4 +1,4 @@
-"""Options of `pytest`'s for this project."""
+"""This project's `pytest` options."""
 
 import pytest
 
@@ -7,8 +7,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--regenerate",
         action="store_true",
-        help="write the reports out of date (`test_analyze_snapshots.py`), "
-        "rather than failing on them",
+        help="rewrite the out-of-date reports (`test_analyze_snapshots.py`) "
+        "instead of failing on them",
     )
 
 

@@ -1,9 +1,10 @@
 """The `ridership` reports' rows, from `mta-od-data raptor assign-range`'s paths
-and trips, before they're named and laid out as tables (`__init__.py`).
+and trips, before `__init__.py` names them and lays them out as tables.
 
-Everything here is what a report's numbers depend on, so `cache.py` keys its
-cached rows on this module's source, and `trips.py`'s and `service.py`'s:
-a report's wording, or its places' names, can change without recomputing them.
+A report's numbers depend on everything here,
+so `cache.py` keys its cached rows on the source of this module,
+`trips.py`, and `service.py`.
+A report's wording or place names can then change without recomputing the rows.
 """
 
 from collections import Counter, defaultdict
@@ -52,8 +53,9 @@ from mta_od_data.ridership.trips import (
 HERE = Path(__file__).parent
 
 TRAIN_LENGTHS = HERE / "train_lengths.json5"
-# Loads per this much train: a B Division car's length, most cars',
-# so a load per car compares across trains of different cars.
+# A load per car is per this much train
+# (the length of a B Division car, which most cars are),
+# so it can be compared between trains with cars of different lengths.
 CAR_FT = 60
 # Each route's stops' physical platforms, from OpenStreetMap (`platforms.py`).
 PLATFORMS = HERE / "platforms.csv"
@@ -77,16 +79,18 @@ class By(StrEnum):
 
 PLACES = frozenset({By.COMPLEX, By.STATION, By.STATION_DIRECTION, By.PLATFORM})
 
-# Express variants the feed lists as routes of their own, and their routes.
+# Express variants that the feed lists as separate routes,
+# mapped to the routes they're variants of.
 VARIANTS = {"5X": "5", "6X": "6", "7X": "7", "FX": "F"}
 
-# Routes in the feed but not the OD data, which is subway only.
+# Routes in the feed but not in the OD data, which only covers the subway.
 NOT_IN_OD = frozenset({"SI"})
 
 
 def route_groups(route: str, routes: Iterable[str]) -> list[str]:
-    """The `--by route` rows a GTFS route's rides count towards,
-    of all `routes`' (a route has a local row only beside its express variant's)."""
+    """The `--by route` rows that a GTFS route's rides count towards.
+    `routes` is every route with rides:
+    a route only gets a local row if its express variant is among them."""
     if route in NOT_IN_OD:
         return []
     if (base := VARIANTS.get(route)) is not None:
@@ -97,7 +101,8 @@ def route_groups(route: str, routes: Iterable[str]) -> list[str]:
 
 
 def base_route(group: str) -> str:
-    """The route a `--by route` row is a variant of, or itself."""
+    """The route that a `--by route` row is a variant of,
+    or the row's own route if it isn't a variant."""
     if group.endswith("L") and group[:-1] in VARIANTS.values():
         return group[:-1]
     return VARIANTS.get(group, group)
@@ -108,7 +113,7 @@ class Column:
     """One way of counting riders."""
 
     label: str
-    # The year its OD data is scaled to the counted entries of, if scaled.
+    # If the OD data is scaled, the year whose counted entries it's scaled to.
     scaled_to: int | None = None
 
 
@@ -136,18 +141,20 @@ def columns(
     return cols
 
 
-# What each temp table was last built from, so a process running several reports
-# (the snapshot tests) builds each once.
+# What each temp table was last built from,
+# so a process that runs several reports (like the snapshot tests)
+# builds each table only once.
 built: dict[str, object] = {}
-# The paths `load_paths` last read, and what from.
+# The paths that `load_paths` last read, keyed by what it read them from.
 _loaded: dict[object, PathRiders] = {}
 
 
 def load_paths(
     manifest: Path, od_factors: Sequence[Path], fare_evasion: bool, unscaled: bool
 ) -> tuple[list[Column], PathRiders]:
-    """The reports' columns, and each path's riders by them, read once a process:
-    every report but `--by trip` sums the same."""
+    """The reports' columns, and each path's riders in each column.
+    They're read once per process,
+    as every report but `--by trip` sums the same ones."""
     cols = columns(manifest, od_factors, fare_evasion, unscaled)
     key = (manifest, tuple(od_factors), fare_evasion, unscaled)
     if key not in _loaded:
@@ -157,21 +164,23 @@ def load_paths(
 
 
 def load_legs(riders: PathRiders) -> list[str]:
-    """`riders`' paths' legs and rides as temp tables,
-    a few hundred thousand rows from millions of paths:
-    - `leg_stops`: each different `leg`'s `route`, or `walk`,
+    """Loads the legs and rides of `riders`' paths into temp tables.
+    Millions of paths become a few hundred thousand rows:
+    - `leg_stops`: for each different `leg`, its `route` (or `walk`)
       and `stops`, its parent stops in order;
-    - `boards` and `alights`: riders by each ride and the legs around it,
-      as `PathRiders.write_rides` says, per column, as `r0`, `r1`, and so on;
-    returns those names."""
+    - `boards` and `alights`: riders for each ride and the legs around it,
+      as `PathRiders.write_rides` describes,
+      with one column each, `r0`, `r1`, and so on.
+
+    Returns those column names."""
     db = connection()
     names = [f"r{k}" for k in range(riders.columns)]
     if built.get("legs") is riders:
         return names
     built.pop("events", None)
-    # Routes and stops as `ENUM`s, 1 or 2 bytes each, not their text.
-    # Each lists its values in text order, so any order by them is the text's,
-    # and casting a value not listed fails.
+    # Store routes and stops as `ENUM`s of 1 or 2 bytes each, instead of as text.
+    # Each `ENUM` lists its values in text order, so sorting by it sorts like the text,
+    # and casting a value that isn't listed fails.
     for table in ["changes", "staying", "events", "leg_stops", "boards", "alights"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
     db.execute("DROP TYPE IF EXISTS route_id")
@@ -207,8 +216,9 @@ def load_legs(riders: PathRiders) -> list[str]:
 
 
 def ride_routes(routes: Sequence[str]) -> tuple[list[str], dict[str, list[str]]]:
-    """The GTFS routes of `leg_stops`' rides that `--route` keeps (all, if none),
-    and each one's `--by route` rows."""
+    """The GTFS routes of the rides in `leg_stops` that `--route` keeps
+    (all of them if there's no `--route`),
+    and the `--by route` rows of each."""
     every = [
         r
         for (r,) in connection()
@@ -238,19 +248,26 @@ def route_groups_table(groups: dict[str, list[str]]) -> None:
 
 
 def directions_table(manifest: Path) -> None:
-    """Each route's consecutive stops' platform directions, from every date's feed,
-    and their physical platforms (`platforms.csv`, `mta-od-data build platforms`'s),
-    as a temp table `directions`: `route`, `a`, `b`, `da`, `db`, `pa`, `pb`.
-    A ride's text lists no stop before its first or after its last,
-    so each of `pa` and `pb` is the known platform
-    most of the routed dates' trains stopping at `a` then `b` stop at,
-    like the M through trains, not the ones ending there, at Delancey St-Essex St
-    on a weekday."""
+    """Builds a temp table `directions`: `route`, `a`, `b`, `da`, `db`, `pa`, `pb`.
+    For each pair of consecutive stops on a route, it has
+    the platform directions (from every date's feed)
+    and the physical platforms
+    (from `platforms.csv`, built by `mta-od-data build platforms`).
+
+    A ride doesn't list the stop before its first or after its last,
+    so which platform a train uses can't depend on them.
+    `pa` and `pb` are each the known platform used by most of
+    the routed dates' trains that stop at `a` and then `b`.
+    For example, at Delancey St-Essex St on a weekday,
+    that's the platform of the M trains that run through,
+    not of those that end there."""
     if built.get("directions") == manifest:
         return
     directions: dict[tuple[str, str, str], tuple[str, str]] = {}
-    # Trains on the routed dates at each (route, previous stop, stop, next stop),
-    # each date's counted for the days it stands for, "" for no previous or next stop.
+    # The number of trains on the routed dates
+    # at each (route, previous stop, stop, next stop),
+    # with each date weighted by the days it stands for.
+    # "" means there's no previous or next stop.
     trains: Counter[tuple[str, str, str, str]] = Counter()
     feeds: dict[str, Feed] = {}
     for row in read_manifest(manifest):
@@ -318,24 +335,28 @@ def directions_table(manifest: Path) -> None:
 
 
 def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
-    """Rides' boardings and alightings on `routes` as a temp table `events`:
-    riders per column by stop, platform direction, route,
-    and whether it's a boarding and a transfer;
-    and the first column's riders staying on at each stop between, as `staying`,
-    by stop, platform direction, and route;
-    and the first column's riders changing from one ride to the next, as `changes`,
-    by where they get off and where they get on.
-    With `merge`, consecutive rides on `routes` changing at a stop are one ride,
-    staying on there.
+    """Builds three temp tables from the rides on `routes`:
+    - `events`: boardings and alightings, with riders per column,
+      by stop, platform direction, route,
+      and whether it's a boarding and whether it's a transfer;
+    - `staying`: the first column's riders staying on at each intermediate stop,
+      by stop, platform direction, and route;
+    - `changes`: the first column's riders changing from one ride to the next,
+      by where they get off and where they get on.
 
-    A ride lists only the stops its train stops at (an express skips the locals),
-    so riders staying on are those on a train stopping there."""
+    With `merge`, consecutive rides on `routes` that change at a stop
+    count as one ride, and the rider stays on there.
+
+    A ride lists only the stops its train stops at (an express skips local stops),
+    so riders staying on are on a train that stops there."""
     key = (built.get("legs"), tuple(routes), merge)
     if built.get("events") == key:
         return
     db = connection()
-    # Directions and platforms as `ENUM`s, as `load_legs` does routes and stops.
-    # Listed from `directions`, the only place they come from, and `''` for none.
+    # Store directions and platforms as `ENUM`s,
+    # as `load_legs` does for routes and stops.
+    # Their values come from `directions`, the only source of them,
+    # plus `''` for none.
     for table in ["changes", "staying", "events"]:
         db.execute(f"DROP TABLE IF EXISTS {table}")
     for name, a, b in [("dir_id", "da", "db"), ("platform_id", "pa", "pb")]:
@@ -345,9 +366,10 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
             f"SELECT v FROM (SELECT {a} FROM directions UNION SELECT {b} "
             "FROM directions UNION SELECT '') t(v) WHERE v IS NOT NULL ORDER BY v)"
         )
-    # Each ride's boardings and alightings, on `routes` or not (`f`),
-    # and whether it goes on from the one before (`cont_in`) or on to the next
-    # (`cont_out`) as one ride: only if there's no walk between.
+    # Each ride's boardings and alightings, whether it's on `routes` (`f`),
+    # and whether it's one ride with the one before (`cont_in`)
+    # or with the next (`cont_out`),
+    # which is only possible if there's no walk between them.
     db.execute(
         """
         CREATE OR REPLACE TEMP TABLE rides_on AS
@@ -421,10 +443,11 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
         GROUP BY ALL
         """
     )
-    # A change is getting off a ride, then on the journey's next ride,
-    # past any walk between; not where `merge` makes the two one ride (`cont_out`).
-    # Each side by stop, platform direction, platform, and route,
-    # or all `NULL` where its ride isn't on `routes`.
+    # A change is getting off a ride and then on the journey's next ride,
+    # even with a walk in between.
+    # It isn't a change if `merge` makes the two rides one (`cont_out`).
+    # Each side has a stop, platform direction, platform, and route,
+    # all of them `NULL` if that side's ride isn't on `routes`.
     db.execute(
         f"""
         CREATE OR REPLACE TEMP TABLE changes AS
@@ -461,7 +484,8 @@ def build_events(routes: Sequence[str], names: list[str], merge: bool) -> None:
 
 
 def place_rows(with_route: bool, names: list[str]) -> list[tuple[Any, ...]]:
-    """`events` by stop, direction, platform (and route): riders on and off per column,
+    """`events` summed by stop, direction, platform (and route).
+    Each row has riders on and off in each column,
     then the first column's boardings, alightings, transfers on and off,
     and riders staying on."""
     grp = ", grp" if with_route else ""
@@ -488,7 +512,7 @@ def place_rows(with_route: bool, names: list[str]) -> list[tuple[Any, ...]]:
                 FROM staying {join_route}
                 GROUP BY ALL
             )
-            -- Full, for stops riders only stay on at.
+            -- A full join, to keep stops where riders only stay on.
             SELECT stop, dir, platform{grp}, {values}, coalesce(staying, 0)
             FROM e FULL JOIN s USING (stop, dir, platform{grp})
             """
@@ -498,10 +522,11 @@ def place_rows(with_route: bool, names: list[str]) -> list[tuple[Any, ...]]:
 
 
 def change_rows(with_route: bool) -> list[tuple[Any, ...]]:
-    """`changes` by where riders get off and where they get on:
-    `(stop, dir, platform, groups)` for each, its stop `None` for a ride off `--route`,
-    `groups` its route's `--by route` rows if `with_route` (else empty),
-    then the first column's riders."""
+    """`changes` summed by where riders get off and where they get on.
+    Each row has `(stop, dir, platform, groups)` for getting off,
+    the same for getting on, and then the first column's riders.
+    A side's stop is `None` if its ride isn't on `--route`.
+    `groups` are its route's `--by route` rows if `with_route`, and otherwise empty."""
     groups = "list(grp ORDER BY grp)" if with_route else "[]::VARCHAR[]"
     return (
         connection()
@@ -523,8 +548,8 @@ def change_rows(with_route: bool) -> list[tuple[Any, ...]]:
 
 @dataclass(slots=True)
 class RouteService:
-    """A `--by route` row's average route km, trips, and train-km,
-    and car-km: train-km times its trains' lengths in 60-ft cars' worth."""
+    """A `--by route` row's average route km, trips, train-km, and car-km.
+    Car-km is train-km times the train's length in 60-ft cars."""
 
     route_km: float = 0.0
     trips: float = 0.0
@@ -535,8 +560,8 @@ class RouteService:
 def route_service(
     manifest: Path, groups: dict[str, list[str]]
 ) -> dict[str, RouteService]:
-    """Each `--by route` row's route km, trips, and train-km,
-    from each date's feed, averaged as its riders are."""
+    """Each `--by route` row's route km, trips, train-km, and car-km,
+    from each date's feed, averaged over the dates the same way as riders."""
     totals: defaultdict[str, RouteService] = defaultdict(RouteService)
     total_days = 0
     train_lengths = load_train_lengths()
@@ -575,9 +600,12 @@ def route_service(
 
 
 def by_label(riders: PathRiders, labels: str) -> list[tuple[Any, ...]]:
-    """Riders by label, each journey once for each label any of its legs has,
-    however many of them do: each label's columns, then its riders'.
-    `labels` is a query of each `leg`'s: its number, then the label's columns."""
+    """Sums riders by label.
+    A journey counts once for each label that any of its legs has,
+    however many of its legs have it.
+    `labels` is a query that returns each `leg`'s labels,
+    as the leg's number and then the label's columns.
+    Returns each label's columns followed by its riders in each column."""
     numbers: dict[tuple[Any, ...], int] = {}
     of_legs = [
         (row[0], numbers.setdefault(row[1:], len(numbers)))
@@ -600,8 +628,8 @@ def route_rows(riders: PathRiders, with_line: bool) -> list[tuple[Any, ...]]:
     )
 
 
-# The lines each ride rides, by its `leg`:
-# matched once for each different ride, however many paths take it.
+# The lines each ride is on, by its `leg`.
+# Each different ride is matched only once, however many paths take it.
 LEG_LINES = f"""
     leg_lines AS (
         SELECT DISTINCT leg, name
@@ -618,8 +646,10 @@ LEG_LINES = f"""
 
 @dataclass(frozen=True, slots=True)
 class Hop:
-    """A line's track between two stops a train stops at one after the other,
-    either way: on only `routes`' trains, if any, and never on `not_routes`'."""
+    """A line's track between two stops that a train stops at one after the other,
+    in either direction.
+    If `routes` isn't empty, only those routes' trains ride it.
+    `not_routes`' trains never do."""
 
     line: str
     a: str
@@ -633,8 +663,10 @@ def pairs(seqs: Iterable[Sequence[str]]) -> list[tuple[str, str]]:
 
 
 def track_hops(name: str, tracks: Iterable[Any]) -> list[Hop]:
-    """A trunk's `tracks`: each a list of stops, or `{routes, stops}`
-    for track only `routes`' trains ride, where another line's stops share its IDs."""
+    """The hops of a trunk's `tracks`.
+    Each track is a list of stops,
+    or `{routes, stops}` for track that only `routes`' trains ride,
+    where another line's stops have the same IDs."""
     hops: list[Hop] = []
     for t in tracks:
         stops, routes = (t["stops"], tuple(t["routes"])) if "stops" in t else (t, ())
@@ -643,8 +675,8 @@ def track_hops(name: str, tracks: Iterable[Any]) -> list[Hop]:
 
 
 def trunk_hops(name: str, trunk: dict[str, Any]) -> list[Hop]:
-    """A `lines.json5` trunk's hops, as the trunk and,
-    if it has `express` stops, its local and express tracks."""
+    """The hops of a trunk in `lines.json5`, as the trunk itself,
+    and also as its local and express tracks if it has `express` stops."""
     local = pairs(trunk.get("local", []))
     express = pairs(trunk.get("express", []))
     routes = tuple(trunk.get("express_routes", []))
@@ -676,7 +708,7 @@ def load_lines(path: Path) -> list[Hop]:
 
 
 def line_hops_table(hops: list[Hop]) -> None:
-    """`hops` as a temp table `line_hops`, each both ways."""
+    """Loads `hops` into a temp table `line_hops`, each in both directions."""
     both = [*hops, *(Hop(h.line, h.b, h.a, h.routes, h.not_routes) for h in hops)]
     connection().execute(
         "CREATE OR REPLACE TEMP TABLE line_hops AS "
@@ -698,11 +730,13 @@ def line_rows(riders: PathRiders) -> list[tuple[Any, ...]]:
 
 
 def platform_routes() -> list[tuple[Any, ...]]:
-    """Each platform's stop, direction, and routes (from `trip_stops`):
-    those with a tenth of their trains at the station by day, from 6 AM to 9 PM,
-    there, or all its routes if none are there by day,
-    and each one's share of the platform's trains by day:
-    `(platform, stop, dir, routes, shares)` rows."""
+    """Each platform's stop, direction, and routes (from `trip_stops`),
+    as `(platform, stop, dir, routes, shares)` rows.
+
+    A route is listed at a platform if at least a tenth of its daytime trains
+    (6:00 AM to 9:00 PM) at the station stop there.
+    If no route qualifies, all of the platform's routes are listed.
+    `shares` is each listed route's share of the platform's daytime trains."""
     return (
         connection()
         .execute(
@@ -723,7 +757,8 @@ def platform_routes() -> list[tuple[Any, ...]]:
                     AND arriving.b = t.stop_id
                 GROUP BY ALL
             ),
-            -- A route is by day at a platform with a tenth of its trains there.
+            -- Keep a route at a platform that has a tenth of the route's
+            -- daytime trains at the stop.
             r AS (
                 SELECT *,
                     by_day > 0
@@ -752,19 +787,19 @@ def platform_routes() -> list[tuple[Any, ...]]:
 
 @dataclass(frozen=True, slots=True)
 class Computed:
-    """A report's rows, as `compute` returns them, for `__init__.py` to lay out."""
+    """A report's rows, which `compute` returns and `__init__.py` lays out."""
 
     days: int
     cols: list[Column] = field(default_factory=list)
-    # A place's, route's, or line's riders, by what `place_rows`, `route_rows`,
-    # or `line_rows` total them by.
+    # Riders by place, route, or line,
+    # as `place_rows`, `route_rows`, or `line_rows` total them.
     rows: list[tuple[Any, ...]] = field(default_factory=list)
-    # Their riders by the hour, by `place_hours`, `route_hours`, or `line_hours`.
+    # The same riders by hour, from `place_hours`, `route_hours`, or `line_hours`.
     hours: list[tuple[Any, ...]] = field(default_factory=list)
     # `--by platform`: `platform_routes`, and `platform_loads`.
     platforms: list[tuple[Any, ...]] = field(default_factory=list)
     loads: list[tuple[Any, ...]] = field(default_factory=list)
-    # A place's riders changing trains, by `change_rows`.
+    # Riders changing trains at places, from `change_rows`.
     changes: list[tuple[Any, ...]] = field(default_factory=list)
     # `--by route`: each row's service.
     service: dict[str, RouteService] = field(default_factory=dict)
@@ -773,7 +808,8 @@ class Computed:
 
 
 def trip_routes(route: Sequence[str]) -> list[str]:
-    """The GTFS routes of `trip_stops`' trains that `--route` keeps (all, if none)."""
+    """The GTFS routes of the trains in `trip_stops` that `--route` keeps
+    (all of them if there's no `--route`)."""
     every = [
         r
         for (r,) in connection()
@@ -795,13 +831,13 @@ def compute(
     top: int,
     day_types: Sequence[DayType],
 ) -> Computed:
-    """A report's rows: `ridership`'s, once its `--by` is checked."""
+    """The rows of a `ridership` report, after its `--by` has been checked."""
     dims = set(by)
     evasion = load_fare_evasion(None) if fare_evasion else None
     if By.TRIP in dims:
         dates = read_manifest(manifest)
         if evasion is not None:
-            # Trains past midnight on the last date are on the next.
+            # Trains after midnight on the last date fall on the next date.
             last = max(date.fromisoformat(row["date"]) for row in dates)
             evasion = filled(evasion, last + timedelta(days=1))
         days = load_trip_stops(manifest, evasion).days

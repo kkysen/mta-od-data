@@ -8,7 +8,7 @@ from typing import final
 
 type StrPath = str | PathLike[str]
 
-# As `mta_od_data.analyze.path_riders`' own.
+# The same types as in `mta_od_data.analyze.path_riders`.
 type ScaleFactors = tuple[Mapping[int, float], Mapping[int, float]]
 type DayFactors = tuple[float, ScaleFactors | None]
 type Factors = tuple[DayFactors, DayFactors]
@@ -17,7 +17,7 @@ DEFAULT_MAX_RIDES: int
 
 @final
 class Version:
-    """A feed version zip, with its `calendar.txt` span."""
+    """A GTFS feed version's zip file, with the date range of its `calendar.txt`."""
 
     @staticmethod
     def open(path: StrPath) -> Version: ...
@@ -67,15 +67,16 @@ def assign_dates(
 
 @final
 class PathRiders:
-    """The average riders on each path of a routing run's dates,
-    counted in one way or more: a column each."""
+    """The average riders on each path, over the dates of a routing run.
+    The riders can be counted in several ways, with one column for each."""
 
     @staticmethod
     def load(
         dates: Sequence[tuple[StrPath, StrPath, int, Sequence[Factors]]],
     ) -> PathRiders:
-        """Each date's path riders Parquet, its texts', the days it stands for,
-        and what each column's riders are multiplied by."""
+        """For each date, takes the path riders Parquet, the path texts Parquet,
+        the number of days the date stands for,
+        and the factors that each column's riders are multiplied by."""
         ...
 
     @property
@@ -89,7 +90,8 @@ class PathRiders:
 
 @final
 class DateCompared:
-    """A date routed as today and with `--street-walks`, compared."""
+    """A comparison of one date routed as it is today
+    and routed with `--street-walks`."""
 
     riders: float
     saved: float

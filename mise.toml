@@ -1,5 +1,5 @@
-# `uv` and `pre-commit` are here so that `mise install` is the whole of setup.
-# Python and the Python tools are not: `uv` manages those through `uv.lock`.
+# `uv` and `pre-commit` are listed here so that `mise install` is all the setup needed.
+# Python and the Python tools aren't, as `uv` manages those through `uv.lock`.
 [tools]
 pre-commit = "4.7.0"
 uv = "0.14.0"

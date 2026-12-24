@@ -1,14 +1,16 @@
-"""Each path's riders in one date of `mta-od-data raptor assign-range`'s paths,
-as routed, as if the OD data had been scaled, or with fare evaders.
+"""The riders on each path of one date from `mta-od-data raptor assign-range`,
+counted as routed, as if the OD data had been scaled, or with fare evaders.
 
-Riders choose among journeys by the timetable and cost weights alone,
-not by how many others ride (there's no crowding),
-so routing scaled OD data would split each OD row's riders the same way.
-`mta-od-data scale-od` scales each OD row by its origin's and destination's factors
-in its (month, weekday) slice, so each path's riders scale by them too,
-and a scaled run needn't be routed at all.
-Likewise fare evaders, missing from the OD data (counted from swipes and taps):
-each path's riders over 1 less the evasion rate counts them too.
+Riders choose among journeys using only the timetable and cost weights,
+not how many other people are riding (there's no crowding).
+So routing scaled OD data would split each OD row's riders the same way.
+`mta-od-data scale-od` scales each OD row
+by its origin's and destination's factors in its (month, weekday) slice,
+so each path's riders can be scaled by the same factors,
+without routing the scaled data at all.
+Fare evaders work similarly.
+The OD data, which is counted from swipes and taps, leaves them out,
+so dividing each path's riders by 1 minus the evasion rate counts them too.
 """
 
 from collections.abc import Sequence
@@ -29,20 +31,21 @@ from mta_od_data.prepare import fetch_csv
 
 @dataclass(frozen=True, slots=True)
 class DatePaths:
-    """One manifest row's date and the files of its paths."""
+    """The date of one manifest row and its path files."""
 
     day: date
-    # By hour, if routed with them (`routing.route_range`'s `hourly`).
+    # Broken down by hour, if routed that way (`hourly` in `routing.route_range`).
     paths: Path
-    # Over the day, for sums of them.
+    # Totals over the whole day, for adding up riders.
     riders: Path
     texts: Path
 
 
 def date_paths(manifest: Path, row: dict[str, str]) -> DatePaths:
-    """A manifest row's date and files,
-    found beside the manifest, wherever it was written from
-    (older manifests' paths are relative to `raptor/`)."""
+    """A manifest row's date and files.
+    The files are looked up in the manifest's folder,
+    whatever folder the manifest was written from
+    (older manifests have paths relative to `raptor/`)."""
     return DatePaths(
         day=date.fromisoformat(row["date"]),
         paths=manifest.parent / f"paths-{row['date']}.parquet",
@@ -60,20 +63,20 @@ def slice_of(d: date) -> Slice:
 
 
 type ScaleFactors = tuple[dict[int, float], dict[int, float]]
-"""A slice's origin and destination factors, by complex:
-a complex with none in it had no trips from or to it there."""
+"""A slice's origin and destination factors, keyed by complex.
+A complex without a factor had no trips from it (or to it) in that slice."""
 
 type DayFactors = tuple[float, ScaleFactors | None]
-"""What a day's riders are multiplied by: for fare evaders, and to scale them."""
+"""The multipliers for a day's riders: one for fare evaders, one for scaling."""
 
 type Factors = tuple[DayFactors, DayFactors]
-"""A service day's, before midnight and after."""
+"""The multipliers for a service day, before and after midnight."""
 
 
 @dataclass(frozen=True, slots=True)
 class OdScale:
-    """`mta-od-data scale-od`'s factors:
-    the year scaled to, and each slice's scaled (weekdays only)."""
+    """The factors from `mta-od-data scale-od`:
+    the year scaled to, and the factors for each slice (weekdays only)."""
 
     year: int
     slices: dict[Slice, ScaleFactors]
@@ -83,8 +86,9 @@ OdFactors = Annotated[
     Path | None,
     Option(
         help=(
-            "Count riders as if routed with OD data scaled by these factors, "
-            "from `mta-od-data scale-od`, "
+            "Count riders as if the OD data had been scaled by these factors "
+            "before routing. Make the factors "
+            "with `mta-od-data scale-od`, "
             "e.g. data/mta_od_scaled_to_2019.factors.parquet"
         )
     ),
@@ -96,14 +100,14 @@ FareEvasionOption = Annotated[
     Option(
         "--fare-evasion",
         help=(
-            "Count fare evaders too: riders over 1 less the evasion rate "
-            "in each date's quarter, from data.ny.gov, "
-            "or with scaled OD data, the same quarter's in the year scaled to"
+            "Count fare evaders too, by dividing riders by 1 minus the evasion "
+            "rate (from data.ny.gov) for each date's quarter. With scaled OD data, "
+            "use the same quarter in the year scaled to."
         ),
     ),
 ]
 
-# "MTA NYCT Subway Fare Evasion: Beginning 2018": quarterly subway evasion rates,
+# "MTA NYCT Subway Fare Evasion: Beginning 2018" has quarterly subway evasion rates,
 # estimated from traffic checkers' surveys, as on https://metrics.mta.info.
 FARE_EVASION_URL = (
     "https://data.ny.gov/resource/6kj3-ijvb.csv?$limit=1000&$order=time_period"
@@ -113,8 +117,8 @@ DEFAULT_FARE_EVASION = DATA / "fare_evasion.csv"
 
 @dataclass(frozen=True, slots=True)
 class FareEvasion:
-    """Each (year, quarter)'s evasion rate, and the year to take them from,
-    if not each date's own."""
+    """The evasion rate for each (year, quarter).
+    `year`, if set, is the year to take rates from, instead of each date's own."""
 
     rates: dict[tuple[int, int], float]
     year: int | None
@@ -127,7 +131,7 @@ class FareEvasion:
 
 
 def fetch_fare_evasion(path: Path = DEFAULT_FARE_EVASION) -> Path:
-    """The quarterly evasion rates' CSV, downloaded to `path` when missing."""
+    """The CSV of quarterly evasion rates, downloaded to `path` if it's missing."""
     if not path.exists():
         fetch_csv(FARE_EVASION_URL, path, force=False)
     return path
@@ -148,8 +152,8 @@ def load_fare_evasion(
 
 
 def filled(evasion: FareEvasion, through: date) -> FareEvasion:
-    """`evasion` with its latest rate in each quarter after it up to `through`'s,
-    as the rates come out after the OD data does."""
+    """`evasion`, with its latest rate copied into each later quarter
+    through `through`'s, since rates are published after the OD data."""
     rates = dict(evasion.rates)
     year, quarter = latest = max(rates)
     end = (through.year, (through.month - 1) // 3 + 1)
@@ -160,8 +164,8 @@ def filled(evasion: FareEvasion, through: date) -> FareEvasion:
 
 
 def average_evasion(evasion: FareEvasion, first: str, last: str) -> float:
-    """The mean rate over the months from `first` to `last`, `YYYY-MM`,
-    each at its quarter's, or the latest published."""
+    """The mean rate over the months from `first` to `last` (`YYYY-MM`).
+    Each month uses its quarter's rate, or the latest published one."""
     start, end = (date.fromisoformat(f"{month}-01") for month in (first, last))
     rates = filled(evasion, end)
     months = range(start.year * 12 + start.month - 1, end.year * 12 + end.month)
@@ -170,7 +174,7 @@ def average_evasion(evasion: FareEvasion, first: str, last: str) -> float:
 
 @dataclass(frozen=True, slots=True)
 class Counting:
-    """How paths' riders are counted: OD data scaled or not, evaders or not."""
+    """How to count paths' riders: with or without OD scaling and fare evaders."""
 
     scale: OdScale | None = None
     evasion: FareEvasion | None = None
@@ -180,7 +184,7 @@ AS_ROUTED = Counting()
 
 
 def counting(od_factors: Path | None, fare_evasion: bool) -> Counting:
-    """The commands' options' `Counting`."""
+    """The `Counting` chosen by a command's options."""
     scale = None if od_factors is None else load_factors(od_factors)
     return Counting(
         scale=scale,
@@ -198,7 +202,7 @@ def read_manifest(manifest: Path) -> list[dict[str, str]]:
 
 
 def load_factors(path: Path) -> OdScale:
-    """`mta-od-data scale-od`'s factors."""
+    """Load the factors written by `mta-od-data scale-od`."""
     rows = (
         connection()
         .execute(
@@ -225,20 +229,20 @@ def load_factors(path: Path) -> OdScale:
 
 
 def factors(day: date, c: Counting) -> Factors:
-    """What `day`'s paths' riders are multiplied by, before and after midnight:
-    a service day's hours 24 to 27 are the next date's 0 to 3, in its own OD slice,
-    and with its own fare evasion."""
+    """The multipliers for `day`'s path riders, before and after midnight.
+    A service day's hours 24 to 27 are hours 0 to 3 of the next date,
+    so they use that date's OD slice and fare evasion rate."""
     next_day = day + timedelta(days=1)
     here, after = slice_of(day), slice_of(next_day)
     if c.scale is not None:
         if here not in c.scale.slices:
             raise ValueError(f"{day}: no OD factors for {here}")
-        # Scaling is weekdays only, so a Friday's late night,
-        # Saturday's early hours, scales as Friday does.
+        # Only weekdays are scaled, so Friday's late night
+        # (Saturday's early hours) is scaled like Friday.
         after = after if after in c.scale.slices else here
 
     def on(d: date, s: Slice) -> DayFactors:
-        # Riders and evaders, over the paid riders that are 1 less the evasion rate.
+        # Paid riders are (1 - evasion rate) of all riders, so divide by that.
         evasion = 1.0 if c.evasion is None else 1 / (1 - c.evasion.rate(d))
         return evasion, None if c.scale is None else c.scale.slices[s]
 
@@ -250,12 +254,13 @@ def load_path_riders(
     ways: Sequence[Counting],
     rows: Sequence[dict[str, str]] | None = None,
 ) -> PathRiders:
-    """Each path's average riders over `manifest`'s dates, each weighted by its `days`,
-    or over only those of `rows`, some of its rows,
-    counted in each of `ways`, a column each.
+    """Each path's average riders over `manifest`'s dates,
+    each weighted by its `days`.
+    If `rows` (a subset of the manifest's rows) is given, only those are used.
+    The result has one column for each of `ways` of counting.
 
-    Every ridership measure is a sum of paths' riders,
-    so one read of the dates' paths gives any number of measures."""
+    Every ridership measure is a sum of path riders,
+    so reading the dates' paths once is enough for any number of measures."""
     dates: list[tuple[Path, Path, int, list[Factors]]] = []
     for row in read_manifest(manifest) if rows is None else rows:
         d = date_paths(manifest, row)

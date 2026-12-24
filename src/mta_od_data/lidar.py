@@ -1,46 +1,55 @@
-"""Walks between a station's platforms, measured off Sabrina Mielke's LiDAR station maps
-(CC BY-SA 4.0, https://commons.wikimedia.org/wiki/User:Sjmielke),
-for `raptor`'s transfers, over any other source (`raptor/lidar_walks.csv`).
+"""Walks between a station's platforms,
+measured from Sabrina Mielke's LiDAR station maps
+(CC BY-SA 4.0, https://commons.wikimedia.org/wiki/User:Sjmielke).
+
+These walks are written to `raptor/lidar_walks.csv`,
+and `raptor` uses them for transfers in place of any other source.
 
 Each map's main view is a parallel projection of the station,
-traced from iPhone LiDAR scans:
-a point on the ground lands at `A @ (east, north) + b`,
-raised up the page by its depth, an offset a platform.
+traced from iPhone LiDAR scans.
+A point on the ground lands on the page at `A @ (east, north) + b`,
+moved up the page according to its depth, by one offset for each platform.
 `A` and the offsets are fitted to OSM's outlines of the platforms,
-matching each platform's full-width ends on the map to its outline's;
-the forked tips past them, back of house, are left out.
-A level ground plane viewed from above at an angle fits as well as any affine map,
-so the fit is the view, not a distortion of it.
+by matching each platform's full-width ends on the map to the ends of its outline.
+The forked tips beyond those ends are back of house, so they're left out.
+A level ground plane seen from above at an angle can produce any affine map,
+so the fit recovers the view itself without distorting it.
 
-Along each platform, the stairs and escalators touching it are found by color:
-gray steps, black escalators, wider than the map's dashed drop lines.
-Each meets the platform at its bottom, the end of it lowest on the page.
-Stairs off the N/Q/R/W rise to the upper mezzanine, and off the 7 to the lower;
-the 1/2/3's go both ways, so theirs were read one by one
+The stairs and escalators that touch each platform are found by color:
+gray steps and black escalators, both wider than the map's dashed drop lines.
+Each one meets the platform at its bottom, which is its end lowest on the page.
+Stairs from the N/Q/R/W rise to the upper mezzanine,
+and stairs from the 7 rise to the lower one.
+Stairs from the 1/2/3 go to either, so they were read one by one
 (`lidar_maps/times_sq_123_connectors.csv`).
 
-Each stair and escalator drawn whole is measured to scale (`Flights`):
-how far it rises, and runs on the level.
+Each stair and escalator that is drawn whole is measured to scale (`Flights`):
+how far it rises, and how far it runs horizontally.
 
-A walk between two platforms is the quickest over a connector off each
-reaching mezzanines: the straight line between where they meet the platforms,
-and how far up and down stairs and escalators along their slopes,
-which `raptor` times by its speeds (`raptor/src/lidar.rs`).
-Where corridors are long and bent, like Court Sq's,
-a walk instead follows the map's floors (`corridor_walks`).
-Each way off the first platform is kept, the quickest from each connector,
-with where along the platform it leaves,
-but those never the quickest from any spot along it (`useful`),
-for `raptor` to spread riders along the train (`raptor/src/cars.rs`).
+A walk between two platforms is the quickest route
+using a connector (stair or escalator) from each platform up to a mezzanine.
+It covers the straight line between where the connectors meet the platforms,
+plus the distance up and down stairs and escalators along their slopes,
+which `raptor` times at its own speeds (`raptor/src/lidar.rs`).
+Where corridors are long and bent, as at Court Sq,
+the walk follows the map's floors instead (`corridor_walks`).
 
-Where she published no map but shared the 3D Blender model she drew it from,
-as 14 St-Union Sq's, walks follow the model's floors (`model_walks`),
-from its extract (`lidar_model`), fitted to OSM's platforms by turning and moving it,
-as it's to scale in metres.
+For each way off the first platform, the quickest walk from each connector is kept,
+with where along the platform it leaves.
+Walks that are never the quickest from any spot on the platform are dropped (`useful`).
+`raptor` uses these positions to spread riders along the train (`raptor/src/cars.rs`).
+
+For some stations, such as 14 St-Union Sq,
+Mielke published no map but shared the 3D Blender model she drew it from.
+There, walks follow the model's floors (`model_walks`),
+read from its extract (`lidar_model`).
+The model is to scale in metres,
+so it is fitted to OSM's platforms just by rotating and moving it.
 A model also gives walks between each street entrance and each platform
 (`model_access`, `raptor/lidar_access.csv`),
-through the fare gates, on floors outside them too,
-for `raptor`'s walks on the streets between stations (`raptor/src/walks.rs`).
+going through the fare gates and across floors outside them too.
+`raptor` uses these for its walks on the streets between stations
+(`raptor/src/walks.rs`).
 """
 
 import csv
@@ -68,7 +77,7 @@ from mta_od_data.platforms import fetch_extract
 
 app = Typer()
 
-# The maps are huge, and trusted.
+# The maps are huge, and we trust them.
 Image.MAX_IMAGE_PIXELS = None
 
 MAPS_DIR = DATA / "station-maps-lidar"
@@ -78,78 +87,89 @@ DEFAULT_ACCESS_OUT = Path(__file__).parents[2] / "raptor" / "lidar_access.csv"
 CACHE = Path(__file__).parents[2] / "target" / "lidar"
 
 # `raptor`'s default speeds (`raptor/assign.json5`), in metres a second,
-# to pick the quickest pair of connectors; stairs and escalators along their slopes.
+# used to pick the quickest pair of connectors.
+# Stair and escalator speeds are along the slope.
 MPH = 0.44704
 WALK_M_PER_S = 3.0 * MPH
 STAIRS_UP_M_PER_S = 1.1 * MPH
 STAIRS_DOWN_M_PER_S = 1.6 * MPH
 ESCALATOR_UP_M_PER_S = 1.3 * MPH
 ESCALATOR_DOWN_M_PER_S = 1.6 * MPH
-# The maps are read at a quarter of their size: a pixel is still under 10 cm.
+# The maps are read at a quarter of their size, where a pixel is still under 10 cm.
 REDUCE = 4
-# Rows of a full-size map copied at a time into its memory-mapped copy.
+# How many rows of a full-size map are copied at a time into its memory-mapped copy.
 FULL_STRIP_ROWS = 1024
-# How far apart, across them, a color's platforms at one station are
-# on the reduced map, at most.
+# The farthest apart, measured across the platforms on the reduced map,
+# that platforms of one color at one station are drawn.
 MAX_ISLAND_SPREAD = 400
-# How near two platforms floor can be, on the reduced map, and still join them.
+# Floor within this distance of two platforms at once, on the reduced map,
+# is where they're drawn crossing, so it doesn't count as a way between them.
 CONTACT_PX = 6
-# A stair or escalator's whole drawing, on the reduced map, at most:
-# any bigger is joined to a floor.
+# The most pixels, on the reduced map, in a stair or escalator's whole drawing.
+# Anything bigger is joined to a floor.
 FLIGHT_MAX_PX = 20_000
-# Smaller is a mark on a floor, like a stair's tread.
+# Anything smaller is a mark on a floor, like a stair's tread.
 FLIGHT_MIN_PX = 1_000
-# How strongly a stair's brightness repeats at its steps' spacing, at least,
-# to count them.
+# How strongly a stair's brightness must repeat at the spacing of its steps,
+# at least, for them to be counted.
 STEP_SCORE_MIN = 30
-# Measured slopes believed, in degrees: stairs are about 30,
-# and escalators 30 but flatter overall for their landings.
+# The measured slopes we accept, in degrees.
+# Stairs are about 30 degrees.
+# Escalators are also 30, but flatter overall because of their landings.
 STAIR_SLOPE = (25, 38)
 ESCALATOR_SLOPE = (20, 34)
 ESCALATOR_RISE_MIN = 2.0
-# A flight's rise where none is measured at a station, in metres,
-# the median measured here, as `raptor`'s `LEVEL_RISE_M`, and its run, at 30 degrees.
+# The rise in metres assumed for a flight at a station where none is measured,
+# which is the median measured here and matches `raptor`'s `LEVEL_RISE_M`,
+# and its run at 30 degrees.
 DEFAULT_RISE = 3.3
 DEFAULT_RUN = DEFAULT_RISE * 3**0.5
-# How near, on the full-size map, a stair found by color is to a table's,
-# at most, to be the same.
+# The farthest apart, on the full-size map, that a stair found by color
+# and a stair in a table can be and still be the same one.
 MATCH_PX = 300
-# A way off a platform this little slower than another from anywhere isn't kept.
+# A way off a platform is dropped if, from every spot on the platform,
+# another way is at most this many seconds slower.
 USEFUL_SECS = 2.0
-# A walk this near a flight, on the reduced map, takes it, or the one beside it.
+# A walk that passes this close to a flight, on the reduced map,
+# takes it, or the one beside it,
 ALONGSIDE_PX = 12
-# ... along at least this share of its length.
+# if it stays that close for at least this share of the flight's length.
 TAKEN_SHARE = 0.25
-# Paid floors are gray darker than this; lighter gray is outside the gates.
+# Floors inside the fare gates are a gray darker than this,
+# and lighter gray is outside them.
 PAID_MAX = 200
-# A stair's lighter treads, on an exploded map.
+# The gray of a stair's lighter treads, on a map that draws levels apart.
 TREAD_MAX = 215
-# Dashed drop lines' gray, about 186, on maps drawing levels apart.
+# The gray of the dashed drop lines, about 186, on maps that draw levels apart.
 DASH_GRAY = (175, 200)
-# On the reduced map: the gap between one dash and the next, at most,
-# how many dashes a drop line has, at least,
-# and how near its ends are to the floors they join, at most.
+# On the reduced map: the largest gap between one dash and the next,
+# the fewest dashes in a drop line,
+# and the farthest its ends can be from the floors they join.
 DASH_GAP_PX = 40
 DASHES_MIN = 3
 DASH_REACH_PX = 25
-# A model's floors named with these are outside the fare gates.
+# Model floors whose names include these words are outside the fare gates.
 OUTSIDE = ("outside", "street")
-# On a 3D model, in metres: floors are walked over a grid of points this far apart,
-# each joined to those this near it and this little above or below it.
+# For 3D models, in metres: floors are walked on a grid of points this far apart.
+# Each point is joined to points within this distance of it
+# and within this height above or below it.
 GRID_M = 0.5
 NEIGHBOUR_M = 0.75
 LEVEL_DZ_M = 0.25
-# A stair or escalator's bottom and top join the nearest floor point this near them
-# on the level, and this near the height of its lowest or highest point.
+# A stair or escalator's bottom and top join the nearest floor point
+# that is within this distance of them horizontally,
+# and within this height of its lowest or highest point.
 FLIGHT_REACH_M = 2.5
 FLIGHT_DZ_M = 0.6
-# Through a fare gate or turnstile, a tap and a push, as `raptor` times them.
+# The time to go through a fare gate or turnstile (a tap and a push),
+# the same as `raptor` uses.
 GATE_S = 3.0
-# A model's meshes that are fare gates and turnstiles.
+# The collections of a model's meshes that are fare gates and turnstiles.
 GATE_COLLECTIONS = ("Ticket gates", "Spin gates")
-# How near the MTA's coordinates for an entrance its street stairs are, at most.
+# The farthest an entrance's street stairs can be from the MTA's coordinates for it.
 ENTRANCE_M = 8.0
-# How far apart outlines are sampled to fit a model to OSM: the model's and OSM's.
+# The spacing of the points sampled along the model's and OSM's outlines
+# to fit the model to OSM.
 MODEL_SAMPLE_M = 1.0
 OSM_SAMPLE_M = 0.5
 FIT_ITERATIONS = 50
@@ -157,17 +177,17 @@ FIT_ITERATIONS = 50
 
 @dataclass(frozen=True, slots=True)
 class MapPlatform:
-    """A platform on a map: its OSM way, its color on the map, and its group,
-    the platforms drawn at one depth together."""
+    """A platform on a map: its OSM way, its color on the map,
+    and its group of platforms drawn together at one depth."""
 
     way: str
     color: str
     group: str
     level: int
-    # The mezzanine level every connector off it reaches, if all reach one.
+    # The mezzanine level that every connector off it reaches, if they all reach one.
     reaches: int | None
-    # Whether to fit the projection to it: not where the map grays out part of it
-    # that OSM maps whole.
+    # Whether to fit the projection to this platform.
+    # False where the map grays out part of it that OSM maps whole.
     fit: bool = True
 
 
@@ -175,30 +195,34 @@ class MapPlatform:
 class StationMap:
     name: str
     file: str
-    # Rows of the full-size map holding the main view, not its insets.
+    # The rows of the full-size map that hold the main view, without its insets.
     main_rows: int
     platforms: tuple[MapPlatform, ...]
-    # Connectors read one by one, for platforms whose `reaches` is `None`.
+    # A table of connectors read one by one, for platforms whose `reaches` is `None`.
     table: str | None
-    # Whether walks follow the map's floors (`corridor_walks`),
-    # not a straight line between connectors, where corridors are long and bent.
+    # Whether walks follow the map's floors (`corridor_walks`)
+    # instead of a straight line between connectors,
+    # for stations with long, bent corridors.
     corridors: bool = False
-    # Whether the map draws levels apart, joined by dashed drop lines,
-    # which `corridor_walks` then follows up from each stair's top.
+    # Whether the map draws levels apart and joins them with dashed drop lines,
+    # which `corridor_walks` then follows up from the top of each stair.
     exploded: bool = False
-    # Fare-controlled areas apart from the station's main one, as `(name, x_min)`:
-    # a connector meeting its platform right of `x_min` on the full-size map reaches
-    # the first that it's right of.
-    # A walk only joins two connectors reaching one area.
+    # Fare-controlled areas separate from the station's main one, as `(name, x_min)`.
+    # A connector that meets its platform right of `x_min` on the full-size map
+    # reaches the first such area it is right of.
+    # A walk can only join two connectors that reach the same area.
     side_areas: tuple[tuple[str, float], ...] = ()
-    # Whether a color's platforms are drawn end to end, staggered along one line,
-    # as Port Authority's, so told apart along it, not across.
+    # Whether platforms of one color are drawn end to end, staggered along one line,
+    # as at Port Authority.
+    # They are then told apart by position along that line rather than across it.
     end_to_end: bool = False
-    # The drop lines' grays, darker where drawn behind something translucent.
+    # The grays of the drop lines,
+    # which are darker where they're drawn behind something translucent.
     dash_gray: tuple[int, int] = DASH_GRAY
-    # Whether floor drawn across a group's platforms is cut, as Bryant Pk's
-    # 42 St Connection, drawn over its B/D/F/M, is on another level;
-    # not where platforms drawn end to end have stairs between them.
+    # Whether to cut floor drawn across a group's platforms.
+    # For example, Bryant Pk's 42 St Connection is drawn over its B/D/F/M
+    # but is on another level.
+    # Not set where platforms drawn end to end have stairs between them.
     cut_across: bool = True
 
     def area(self, pxy: np.ndarray) -> str:
@@ -220,16 +244,17 @@ TIMES_SQ = StationMap(
         MapPlatform("w513706084", "magenta", "7", -4, -3),
     ),
     table="times_sq_123_connectors.csv",
-    # The N/Q/R/W's and 1/2/3's south ends each have stairs up to their own
-    # mezzanine at 40 St, not joined to the rest inside the gates.
+    # The south ends of the N/Q/R/W and 1/2/3 each have stairs up to their own
+    # mezzanine at 40 St, which isn't connected to the rest inside the gates.
     side_areas=(("40 St & Broadway", 13_000), ("40 St & 7 Av", 10_500)),
 )
 NEVINS_ST = StationMap(
     name="Nevins St",
     file="Nevins St (NYC subway station map).png",
     main_rows=3000,
-    # Two islands, each a direction's local and express, one level,
-    # joined by an underpass from openings in each.
+    # Two islands on one level,
+    # each serving the local and express in one direction,
+    # joined by an underpass that opens onto both.
     platforms=(
         MapPlatform("w907175962", "lightgrey", "all", -1, None),
         MapPlatform("w907175963", "lightgrey", "all", -1, None),
@@ -246,7 +271,7 @@ COURT_SQ = StationMap(
         MapPlatform("w426103110", "magenta", "7", 2, None),
         MapPlatform("w818637922", "striped", "ef", -2, None),
         MapPlatform("w721007405", "striped", "ef", -2, None),
-        # The map grays out the G platform's closed south end; OSM maps it whole.
+        # The map grays out the G platform's closed south end, but OSM maps it whole.
         MapPlatform("w510552245", "green", "g", -2, None, fit=False),
     ),
     table=None,
@@ -270,8 +295,8 @@ PORT_AUTHORITY = StationMap(
     name="42 St-Port Authority Bus Terminal",
     file="42nd Street–Port Authority Bus Terminal (NYC subway station map).png",
     main_rows=21666,
-    # Levels are OSM's: two islands under one long mezzanine.
-    # The passage to Times Sq runs off the map's edge, so isn't measured.
+    # Levels are OSM's. There are two islands under one long mezzanine.
+    # The passage to Times Sq runs off the edge of the map, so it isn't measured.
     platforms=(
         MapPlatform("w513706052", "blue", "ace", -2, None),
         MapPlatform("w719086603", "blue", "ace", -2, None),
@@ -280,7 +305,8 @@ PORT_AUTHORITY = StationMap(
     corridors=True,
     exploded=True,
     end_to_end=True,
-    # Darker behind the translucent bus terminal drawn over the mezzanine.
+    # The lines are darker behind the translucent bus terminal
+    # drawn over the mezzanine.
     dash_gray=(170, 200),
     cut_across=False,
 )
@@ -290,22 +316,23 @@ MAPS = (TIMES_SQ, NEVINS_ST, COURT_SQ, BRYANT_PK, PORT_AUTHORITY)
 @dataclass(frozen=True, slots=True)
 class StationModel:
     name: str
-    # Its extract, in `lidar_maps/`.
+    # The model's extract, in `lidar_maps/`.
     file: str
-    # Each platform's curve in the model, and its OSM way.
+    # Each platform's curve in the model, with its OSM way.
     platforms: tuple[tuple[str, str], ...]
-    # Each escalator's mesh, and whether it runs up; other flights are stairs,
-    # meshes named `stairs ...`,
+    # Each escalator's mesh and whether it runs up.
+    # The other flights are stairs: the meshes named `stairs ...`
     escalators: tuple[tuple[str, bool], ...]
     # and these.
     stairs: tuple[str, ...] = ()
-    # Each platform's GTFS station, by its OSM way, for its entrances' walks.
+    # Each platform's GTFS station, keyed by its OSM way,
+    # for the walks from the station's entrances.
     stations: tuple[tuple[str, str], ...] = ()
-    # Floors outside the fare gates, besides those named `outside` or `street`.
+    # Floors outside the fare gates, in addition to those named `outside` or `street`.
     unpaid: tuple[str, ...] = ()
-    # Curves with modifiers left unapplied that are floors as they are.
+    # Curves with unapplied modifiers that should still be treated as floors.
     drawn: tuple[str, ...] = ()
-    # Meshes standing in for fare gates the model leaves out.
+    # Meshes that stand in for fare gates the model leaves out.
     gates: tuple[str, ...] = ()
 
     def is_unpaid(self, floor: str) -> bool:
@@ -322,15 +349,17 @@ UNION_SQ = StationModel(
         ("Q downtown", "w509025036"),
         ("Q uptown", "w509025035"),
     ),
-    # Which way escalators side by side run is assumed, not checked:
-    # the right one, standing at the bottom facing up, runs up.
-    # The model's frame is right-handed, z up, and its fit to OSM doesn't mirror it,
-    # so facing up the L's, toward +x, the right one is toward -y: 2, at y -35.7 m.
-    # At the 14 St east exit's north side, of three side by side,
-    # the right one facing up toward the east-southeast, 1, runs up,
-    # and the left one, 3, down;
-    # the middle one is taken as stairs,
-    # as SubwayNut describes two escalators and a wide staircase there.
+    # The directions of side-by-side escalators are assumed, not checked:
+    # standing at the bottom facing up, the right one runs up.
+    # The model's frame is right-handed with z up, and fitting it to OSM
+    # doesn't mirror it.
+    # So facing up the L's escalators, toward +x, the right one is toward -y,
+    # which is escalator 2, at y -35.7 m.
+    # At the north side of the 14 St east exit, three run side by side.
+    # Facing up toward the east-southeast,
+    # the right one (1) runs up and the left one (3) runs down.
+    # The middle one is taken to be stairs,
+    # since SubwayNut describes two escalators and a wide staircase there.
     escalators=(
         ("L escalator 1", False),
         ("L escalator 2", True),
@@ -345,13 +374,13 @@ UNION_SQ = StationModel(
         ("w509025036", "R20"),
         ("w509025035", "R20"),
     ),
-    # Passages from the street stairs to the gates, at their own heights.
+    # Passages from the street stairs to the gates, each at its own height.
     unpaid=("L-skinny corr exit", "15St corridor exit plat"),
-    # Its street floor, its stairs' landings cut from it.
+    # The street floor, with its stairs' landings cut out of it.
     drawn=("SW pavilion street",),
-    # The 15 St entrance's high turnstiles, in and out
-    # (https://subwaynut.com/ct/union_sqn4/, and the MTA lets riders in there),
-    # where the model has only an emergency door, with a ticket machine outside it.
+    # The 15 St entrance has high turnstiles, for both entry and exit
+    # (https://subwaynut.com/ct/union_sqn4/, and the MTA lets riders in there).
+    # The model has only an emergency door there, with a ticket machine outside it.
     gates=("emergency door black.004",),
 )
 MODELS = (UNION_SQ,)
@@ -372,7 +401,7 @@ def colour_mask(img: np.ndarray, color: str) -> np.ndarray:
         case "lightgrey":
             return (abs(r - g) < 4) & (abs(g - b) < 4) & (r >= 218) & (r <= 226)
         case "striped":
-            # The E/F's blue and orange stripes, joined.
+            # Joins the E/F platform's blue and orange stripes.
             blue = (b - r > 80) & (b > 120) & (g < 120)
             orange = (r > 200) & (r - b > 120) & (g > 70) & (g < 160)
             return ndimage.binary_closing(blue | orange, iterations=6)
@@ -402,8 +431,8 @@ def load_map(m: StationMap) -> np.ndarray:
 
 def full_map(m: StationMap) -> np.ndarray:
     """The whole map at full size, RGB, memory-mapped from a copy in `target/lidar/`,
-    so cropping a flight reads only its part:
-    a PNG decodes only whole, 2.5 GB for Port Authority's in PIL,
+    so cropping out a flight only reads that part.
+    A PNG can only be decoded whole, which takes 2.5 GB in PIL for Port Authority's,
     so the copy is written once from one decode, a strip at a time."""
     cached = CACHE / f"{Path(m.file).stem}.full.npy"
     if not cached.exists():
@@ -421,8 +450,8 @@ def full_map(m: StationMap) -> np.ndarray:
 
 
 def crop(img: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
-    """`img`'s pixels in `box`, `(left, top, right, bottom)`, black past its edges,
-    as PIL crops."""
+    """The pixels of `img` inside `box`, `(left, top, right, bottom)`.
+    Anything past the image's edges is black, the same as PIL's crop."""
     x0, y0, x1, y1 = box
     out = np.zeros((y1 - y0, x1 - x0, img.shape[2]), img.dtype)
     h, w = img.shape[:2]
@@ -433,15 +462,15 @@ def crop(img: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
 
 
 def axis(pts: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Mean, principal axis (pointing right),
-    and cross axis (pointing down the page)."""
+    """The mean of the points, their principal axis (pointing right),
+    and their cross axis (pointing down the page)."""
     mean = pts.mean(0)
     _, _, vt = np.linalg.svd(pts - mean, full_matrices=False)
     return mean, vt[0] * np.sign(vt[0][0]), vt[1] * np.sign(vt[1][1])
 
 
 def full_width_ends(pts: np.ndarray, step: float) -> np.ndarray:
-    """The two ends of a platform's full-width part, on its centerline."""
+    """The two ends of the full-width part of a platform, on its centerline."""
     mean, ax, cr = axis(pts)
     s = (pts - mean) @ ax
     t = (pts - mean) @ cr
@@ -454,9 +483,9 @@ def full_width_ends(pts: np.ndarray, step: float) -> np.ndarray:
 
 
 def split_by_colour(img: np.ndarray, m: StationMap) -> dict[str, np.ndarray]:
-    """Each platform's pixels, in full-size map coordinates:
-    the largest pieces of its color, as many as it has platforms,
-    told apart across their shared axis by 2-means."""
+    """Each platform's pixels, in full-size map coordinates.
+    These are the largest pieces of its color, as many as there are platforms,
+    separated across their shared axis by 2-means."""
     out = {}
     for color in dict.fromkeys(p.color for p in m.platforms):
         ways = [p.way for p in m.platforms if p.color == color]
@@ -464,8 +493,9 @@ def split_by_colour(img: np.ndarray, m: StationMap) -> dict[str, np.ndarray]:
         lab, n = ndimage.label(ndimage.binary_closing(mask, iterations=3))
         sizes = ndimage.sum(mask, lab, range(1, n + 1))
         biggest = np.argsort(-sizes)[:10] + 1
-        # Pieces at least a fifth the biggest, along its line:
-        # one platform split by what's drawn over it,
+        # Keep pieces at least a fifth the size of the biggest
+        # that lie along its line.
+        # These are one platform split by something drawn over it,
         # not another line of the same color.
         ys, xs = np.nonzero(lab == biggest[0])
         mean, _, cr = axis(np.stack([xs, ys], 1).astype(float))
@@ -487,7 +517,7 @@ def split_by_colour(img: np.ndarray, m: StationMap) -> dict[str, np.ndarray]:
         for _ in range(30):
             cut = (lo + hi) / 2
             lo, hi = t[t < cut].mean(), t[t >= cut].mean()
-        # Matched to ways by the fit, which tries each order.
+        # The fit matches these to OSM ways by trying each order.
         out[f"{color}:0"] = pts[t < cut]
         out[f"{color}:1"] = pts[t >= cut]
     return out
@@ -507,7 +537,7 @@ class Outlines(osmium.SimpleHandler):
 def ground_outline(
     outline: list[tuple[float, float]], origin: tuple[float, float]
 ) -> Polygon:
-    """An outline in metres east and north of `origin`."""
+    """An outline converted to metres east and north of `origin`."""
     lon0, lat0 = origin
     p = np.array(outline)
     return Polygon(
@@ -539,7 +569,7 @@ class Projection:
     b: np.ndarray
     offsets: dict[str, float]
     rms_px: float
-    # Which map piece is which way.
+    # Which OSM way each map piece is.
     pieces: dict[str, str]
 
     def to_ground(self, pxy: np.ndarray, group: str) -> np.ndarray:
@@ -551,9 +581,9 @@ class Projection:
 def fit(
     m: StationMap, pieces: dict[str, np.ndarray], ground: dict[str, np.ndarray]
 ) -> Projection:
-    """The projection fitting the platforms' full-width ends best,
-    over each way to match the pieces of a color to its ways
-    and each piece's ends to its outline's."""
+    """The projection that best fits the platforms' full-width ends.
+    It tries every way of matching the pieces of one color to their OSM ways,
+    and every way of matching each piece's ends to its outline's ends."""
     fitted = [p for p in m.platforms if p.fit]
     by_way = {p.way: p for p in fitted}
     groups = list(dict.fromkeys(p.group for p in fitted))
@@ -611,8 +641,8 @@ def fit(
 def stairs_touching(
     img: np.ndarray, pts: np.ndarray, platform_mask: np.ndarray
 ) -> list[tuple[str, np.ndarray, np.ndarray]]:
-    """Each stair or escalator touching a platform, by kind,
-    where its bottom meets the platform, in full-size map coordinates,
+    """Each stair or escalator that touches a platform, given as its kind,
+    the point where its bottom meets the platform, in full-size map coordinates,
     and its pixels near the platform, on the reduced map, as `(x, y)` rows."""
     r, g, b = (img[..., i].astype(np.int16) for i in range(3))
     grey = (abs(r - g) < 16) & (abs(g - b) < 16)
@@ -636,7 +666,7 @@ def stairs_touching(
         0,
         img.shape[0] - 1,
     )
-    # Dashed drop lines are thin; stairs are wide.
+    # Dashed drop lines are thin, but stairs are wide.
     conn = ndimage.binary_opening((steps | black)[y, x], np.ones((4, 4)))
     lab, n = ndimage.label(conn)
     out = []
@@ -644,7 +674,7 @@ def stairs_touching(
         si, ti = np.nonzero(lab == i)
         if len(si) < 150 or si.max() - si.min() < 12 or ti.max() < above - 2:
             continue
-        # A translucent elevator shaft is lighter gray than stairs.
+        # A translucent elevator shaft is a lighter gray than stairs.
         on = (y[si, ti], x[si, ti])
         if r[on].mean() > 175:
             continue
@@ -659,31 +689,36 @@ def stairs_touching(
 
 @dataclass(frozen=True, slots=True)
 class Flight:
-    """A stair or escalator's climb, measured to scale off a map, in metres:
-    `run` on the level, along its platform, and `rise` straight up."""
+    """A stair or escalator's climb in metres, measured to scale from a map:
+    `run` is the horizontal distance along its platform,
+    and `rise` is the vertical height."""
 
     run: float
     rise: float
-    # Drawn from its bottom to its top, in px on the full-size map, where measured.
+    # The vector drawn from its bottom to its top, in full-size map pixels,
+    # where measured.
     page: tuple[float, float] = (0.0, 0.0)
 
 
 class Flights:
     """Measures each whole stair and escalator drawn in a map's main view.
 
-    The view is to scale: a step on the level along a platform lands at `A @ u`,
-    and a step straight up at `v` px a metre up the page,
-    `v` from `A`'s foreshortening, as a tilted orthographic view's.
-    So a vector drawn along a flight splits into its run and rise.
+    The view is to scale.
+    A horizontal step along a platform lands on the page at `A @ u`.
+    A step straight up moves `v` pixels per metre up the page,
+    where `v` comes from `A`'s foreshortening, as in a tilted orthographic view.
+    So a vector drawn along a flight can be split into its run and rise.
 
-    A stair's drawn steps are larger and fewer than real ones, about 9.5 in by 16.5 in,
-    but each flight is to scale as a whole.
-    Its riser faces are the lighter of its two grays (Otsu's split);
-    the count is the median of the faces each of 9 lines along its run crosses,
-    checked against its length along the run over the steps' spacing.
-    A step is the median vector between neighbouring faces' centroids.
-    An escalator has no steps to count, so its rise is from its two ends:
-    the flat landings at either end add only run, not rise."""
+    A stair's drawn steps are larger and fewer than real ones,
+    about 9.5 in by 16.5 in, but each flight as a whole is to scale.
+    Its riser faces are the lighter of its two grays (split by Otsu's method).
+    The step count is the median number of riser faces
+    crossed by each of 9 lines along its run,
+    checked against the flight's length along the run divided by the step spacing.
+    One step is the median vector between the centroids of neighbouring faces.
+
+    An escalator has no steps to count, so its rise comes from its two ends.
+    The flat landings at either end add only run, not rise."""
 
     def __init__(self, m: StationMap, img: np.ndarray, proj: Projection) -> None:
         self.full = full_map(m)
@@ -702,13 +737,13 @@ class Flights:
         )
 
     def crop(self, lab: np.ndarray, px: np.ndarray) -> np.ndarray | None:
-        """The whole component under `px`, on the reduced map, at full size."""
+        """The whole connected shape under `px` (a reduced-map point), at full size."""
         ids = np.bincount(lab[px[:, 1], px[:, 0]])
         ids[0] = 0
         if not ids.any():
             return None
         ys, xs = np.nonzero(lab == ids.argmax())
-        # Joined to a floor, not a flight on its own.
+        # This big, it's joined to a floor and isn't a flight by itself.
         if len(xs) > FLIGHT_MAX_PX:
             return None
         box = (
@@ -720,8 +755,8 @@ class Flights:
         return crop(self.full, box).astype(np.int16)
 
     def split(self, p: np.ndarray, axis_page: np.ndarray) -> Flight:
-        """A vector drawn along a flight, split into its run on the level
-        that's `axis_page` on the page, and its rise."""
+        """A vector drawn along a flight, split into its rise
+        and its horizontal run, which points along `axis_page` on the page."""
         u = np.linalg.solve(self.a, axis_page)
         u /= np.linalg.norm(u)
         run, rise = np.linalg.solve(np.column_stack([self.a @ u, [0, -self.v]]), p)
@@ -730,8 +765,9 @@ class Flights:
         return Flight(abs(float(run)), abs(float(rise)), (float(p[0]), float(p[1])))
 
     def run_across(self, edge: np.ndarray) -> np.ndarray:
-        """The run on the page of a stair whose risers' edges are drawn along `edge`:
-        a riser's edge is level, so the run is square to it on the ground."""
+        """The direction of the run on the page of a stair
+        whose riser edges are drawn along `edge`.
+        A riser's edge is level, so the run is at a right angle to it on the ground."""
         w = np.linalg.solve(self.a, edge)
         return self.a @ np.array([-w[1], w[0]])
 
@@ -743,8 +779,8 @@ class Flights:
         return self.stair(px, axis_page)
 
     def stair(self, px: np.ndarray, axis_page: np.ndarray | None) -> Flight | None:
-        """The stair under `px`, its run along `axis_page`,
-        or, if `None`, square to its risers on the ground."""
+        """The stair under `px`, with its run along `axis_page`,
+        or, if that's `None`, at a right angle to its risers on the ground."""
         a = self.crop(self.stairs, px)
         if a is None:
             return None
@@ -754,7 +790,7 @@ class Flights:
         pts = np.stack([xs, ys], 1).astype(float)
         c = pts.mean(0)
         lum = a.mean(2)
-        # The run is the direction brightness repeats along most strongly.
+        # The run is the direction along which the brightness repeats most strongly.
         best = None
         for ang in np.radians(np.arange(0, 180, 1.0)):
             d = np.array([np.cos(ang), np.sin(ang)])
@@ -792,7 +828,8 @@ class Flights:
         risers = int(np.median(counts))
         t = (pts - c) @ d
         span = (np.percentile(t, 99.5) - np.percentile(t, 0.5)) / period
-        # A flat floor drawn joined to its bottom or top makes it longer, never shorter.
+        # A flat floor drawn joined to its bottom or top only makes it look longer,
+        # never shorter.
         if risers < 3 or risers > span + 1.5:
             return None
         inner = faces & ndimage.binary_erosion(stair, iterations=12)
@@ -802,7 +839,8 @@ class Flights:
         cents = np.array(ndimage.center_of_mass(inner, lab, range(1, n + 1)))[:, ::-1]
         cents = cents[np.argsort((cents - c) @ d)]
         diffs = np.diff(cents, axis=0)
-        # Neighbouring faces a step apart, not broken pieces of one or two steps.
+        # Neighbouring faces must be one step apart,
+        # so broken pieces of one face, or faces two steps apart, don't count.
         diffs = diffs[abs(diffs @ d / period - 1) < 0.3]
         if len(diffs) < 3:
             return None
@@ -816,8 +854,9 @@ class Flights:
         return flight if STAIR_SLOPE[0] <= slope <= STAIR_SLOPE[1] else None
 
     def escalator(self, px: np.ndarray, axis_page: np.ndarray | None) -> Flight | None:
-        """The escalator under `px`, its run along `axis_page`,
-        or, if `None`, square on the ground to its ends' edges, which are level."""
+        """The escalator under `px`, with its run along `axis_page`,
+        or, if that's `None`, at a right angle on the ground to the edges of its ends,
+        which are level."""
         a = self.crop(self.escalators, px)
         if a is None:
             return None
@@ -842,21 +881,23 @@ class Flights:
             ends = abs(edges @ d) < 0.9 * lens
             if not ends.any():
                 return None
-            # Its ends' edges, pointed one way, weighted by length.
+            # Point the edges of its ends the same way and weight them by length.
             e = (
                 edges[ends]
                 * np.where(edges[ends] @ np.array([-d[1], d[0]]) < 0, -1, 1)[:, None]
             )
             axis_page = self.run_across(e.sum(0))
         flight = self.split(p, axis_page)
-        # Landings flatten it overall; a cut-off stub is too steep or too short.
+        # Landings make it flatter overall,
+        # and a cut-off stub is too steep or too short.
         slope = np.degrees(np.arctan2(flight.rise, flight.run))
         ok = ESCALATOR_SLOPE[0] <= slope <= ESCALATOR_SLOPE[1]
         return flight if ok and flight.rise >= ESCALATOR_RISE_MIN else None
 
 
 def otsu(hist: np.ndarray) -> int:
-    """The level splitting `hist` into two classes most apart (Otsu's method)."""
+    """The threshold that splits `hist` into the two most separated classes
+    (Otsu's method)."""
     levels = np.arange(len(hist))
 
     def between(th: int) -> float:
@@ -878,14 +919,14 @@ class Connector:
     reaches: int
     kind: str
     area: str
-    # Measured off the map, or `None` where its drawing is partly hidden.
+    # Measured from the map, or `None` where its drawing is partly hidden.
     flight: Flight | None = None
 
 
 def connectors(
     m: StationMap, extract: Path
 ) -> tuple[list[Connector], Projection, dict[str, PlatformAxis]]:
-    """Each platform's stairs and escalators, the map's fit to OSM,
+    """Each platform's stairs and escalators, the fit of the map to OSM,
     and each platform's length on the ground."""
     img = load_map(m)
     pieces = split_by_colour(img, m)
@@ -932,8 +973,8 @@ def connectors(
                     pxy = np.array([float(x), float(y)])
                     e, n = proj.to_ground(pxy, p.group)
                     reaches = p.level + (1 if row["goes"] == "up" else -1)
-                    # Two flights with a landing between, or two stairs side by side,
-                    # aren't one flight to measure.
+                    # Two flights with a landing between them,
+                    # or two stairs side by side, can't be measured as one flight.
                     flight = None
                     near = [
                         (np.linalg.norm(f - pxy), kind, px)
@@ -959,7 +1000,8 @@ def connectors(
 @dataclass(frozen=True, slots=True)
 class Walk:
     """A walk between two platforms, in metres:
-    on the level, and up and down stairs and escalators along their slopes."""
+    the level distance, and the distances up and down stairs and escalators
+    along their slopes."""
 
     metres: float
     stairs_up: float = 0.0
@@ -977,7 +1019,7 @@ class Walk:
         )
 
     def climb(self, kind: str, levels: int, flight: Flight) -> Walk:
-        """This walk, then `levels` flights like `flight`, up or down."""
+        """This walk followed by `levels` flights like `flight`, going up or down."""
         slope = abs(levels) * float(np.hypot(flight.run, flight.rise))
         up = levels > 0
         if "escalator" in kind:
@@ -1006,15 +1048,16 @@ class Walk:
 
 
 def as_polygon(shape: BaseGeometry) -> Polygon:
-    """`shape`, a hull or box, which is a line or point if its points are in one."""
+    """`shape`, a hull or box, checked to be a polygon.
+    It would be a line or point if all its points lay on one."""
     assert isinstance(shape, Polygon), shape.geom_type
     return shape
 
 
 @dataclass(frozen=True, slots=True)
 class PlatformAxis:
-    """A platform's length, along its outline's longest side, in metres,
-    from the end at `start`, in the direction `unit`."""
+    """A platform's length in metres, measured along the longest side of its outline,
+    from its end at `start` in the direction `unit`."""
 
     start: np.ndarray
     unit: np.ndarray
@@ -1031,14 +1074,14 @@ class PlatformAxis:
         return PlatformAxis(unit * t.min(), unit, float(t.max() - t.min()))
 
     def along(self, xy: np.ndarray) -> np.ndarray:
-        """How far along it points `xy` are, clipped to its ends."""
+        """How far along the platform the points `xy` are, clipped to its ends."""
         return np.clip((np.asarray(xy) - self.start) @ self.unit, 0, self.length)
 
 
 @dataclass(frozen=True, slots=True)
 class WayOff:
-    """One way from one platform to another,
-    leaving the first `along` its `length`, if known."""
+    """One way from one platform to another.
+    It leaves the first platform at `along` out of its `length`, if known."""
 
     walk: Walk
     along: float | None = None
@@ -1054,9 +1097,13 @@ class WayOff:
 
 
 def useful(paths: list[WayOff]) -> list[WayOff]:
-    """`paths` but those never the quickest from any spot along the platform,
-    within `USEFUL_SECS`: as quick to walk along to another and take it,
-    as from a floor drawn all along a platform, like Court Sq's G."""
+    """`paths` without those that are never the quickest
+    from any spot along the platform.
+
+    A path is dropped if walking along the platform to another path's exit
+    and taking that one is no more than `USEFUL_SECS` slower.
+    This happens, for example, with a floor drawn all along a platform,
+    like the G platform at Court Sq."""
     out = []
     for p in sorted(paths, key=lambda p: p.walk.secs()):
         if p.along is None or not any(
@@ -1070,8 +1117,8 @@ def useful(paths: list[WayOff]) -> list[WayOff]:
 
 
 def typical_flight(conns: list[Connector]) -> Flight:
-    """A station's median measured stair, for a connector not measured,
-    or `DEFAULT_RISE` where none is."""
+    """The station's median measured stair, used for connectors that weren't measured,
+    or a `DEFAULT_RISE` flight if none were."""
     measured = [c.flight for c in conns if c.flight and "escalator" not in c.kind]
     if not measured:
         return Flight(DEFAULT_RUN, DEFAULT_RISE)
@@ -1082,9 +1129,9 @@ def typical_flight(conns: list[Connector]) -> Flight:
 
 
 def levels_climbed(c: Connector, level: int, typical: Flight) -> int:
-    """How many levels a connector climbs from its platform at `level`:
-    to the level it reaches, or, for an escalator measured,
-    as many as its rise is typical flights."""
+    """How many levels a connector climbs from its platform at `level`
+    to the level it reaches.
+    For a measured escalator, it's the number of typical flights in its rise."""
     if "escalator" in c.kind and c.flight:
         n = max(1, round(c.flight.rise / typical.rise))
         return n if c.reaches > level else -n
@@ -1092,10 +1139,10 @@ def levels_climbed(c: Connector, level: int, typical: Flight) -> int:
 
 
 def rideable(c: Connector, up: int, conns: list[Connector]) -> bool:
-    """Whether `c` can be taken `up` levels, or down if negative.
-    A lone escalator between a platform and an area runs up;
-    of two or more, one runs each way, though which is unknown,
-    so either way is taken."""
+    """Whether `c` can be taken `up` levels (down if negative).
+    A lone escalator between a platform and an area is taken to run up.
+    With two or more, one runs each way, but which one is unknown,
+    so any of them can be taken either way."""
     if "escalator" not in c.kind or up > 0:
         return True
     return (
@@ -1111,12 +1158,15 @@ def rideable(c: Connector, up: int, conns: list[Connector]) -> bool:
 def walks(
     m: StationMap, conns: list[Connector], axes: dict[str, PlatformAxis]
 ) -> list[tuple[str, str, WayOff]]:
-    """Every way between every two platforms, each way round,
-    the quickest from each connector off the first to one off the second:
+    """The ways between every pair of platforms, in both directions.
+
+    For each connector off the first platform,
+    this takes the quickest route to a connector off the second:
     the straight line between where they meet the platforms,
-    and each connector's flight, as measured or the station's typical one,
-    with typical stairs between the levels they reach;
-    but those never the quickest from any spot along the first (`useful`)."""
+    plus each connector's flight (as measured, or the station's typical one),
+    plus typical stairs between the levels the two connectors reach.
+    Ways never the quickest from any spot along the first platform
+    are dropped (`useful`)."""
     level = {p.way: p.level for p in m.platforms}
     typical = typical_flight(conns)
     out = []
@@ -1153,34 +1203,42 @@ def corridor_walks(
     flights: Flights,
     typical: Flight,
 ) -> list[tuple[str, str, WayOff]]:
-    """The shortest walk between every two platforms along the map's floors:
-    gray floors, stairs, and black escalators, not the platforms themselves,
+    """The shortest walk between every pair of platforms along the map's floors.
+
+    The floors are the gray floors, stairs, and black escalators,
+    not the platforms themselves,
     so a path can't jump between platforms drawn crossing over one another,
-    nor along thin drop lines.
+    and not the thin drop lines, so it can't walk along them.
     Each step is measured on the ground through the projection,
-    which a level's offset up the page doesn't change.
-    It's searched from each stretch of floor touching the first platform in turn,
-    for every way off it, each from that stretch's spot along it,
+    which a level's offset up the page doesn't affect.
+
+    The search starts from each stretch of floor touching the first platform,
+    to find every way off it, each at that stretch's spot along the platform,
     and ends at any floor touching the second.
-    Each stair the walk climbs whole is measured (`Flights.stair`),
-    up or down by which way the walk takes it, and its drawn length is left off
-    the walk on the level; it's climbed as one level of `typical` stairs if unmeasured.
-    An escalator is one level of `typical` stairs, as its run's direction is unknown,
-    up or down by which way the walk takes it up the page.
+
+    Each stair the walk climbs fully is measured (`Flights.stair`)
+    and counted as up or down by the direction the walk takes it.
+    Its drawn length is left out of the level distance.
+    A stair that can't be measured counts as one level of `typical` stairs.
+    An escalator counts as one level of `typical` stairs,
+    since which way it runs is unknown,
+    going up or down by whether the walk goes up or down the page.
+
     A walk with no stairs found falls back on OSM's levels:
-    as many as the platforms are apart,
-    or one up and back down between platforms on one level."""
+    it climbs as many levels as the platforms are apart,
+    or one level up and back down if they are on the same level."""
     r, g, b = (img[..., i].astype(np.int16) for i in range(3))
     grey = (abs(r - g) < 16) & (abs(g - b) < 16)
-    # Paid floors are darker; light gray is outside the gates, or closed.
+    # Floors inside the gates are darker. Light gray is outside them, or closed.
     dashes = grey & (r >= m.dash_gray[0]) & (r < m.dash_gray[1])
     paid = grey & (r < PAID_MAX)
     if m.exploded:
         paid &= ~dashes
     walkable = ndimage.binary_opening(paid, np.ones((3, 3)))
     if m.exploded:
-        # A stair hanging down from a floor, across its lighter treads,
-        # so it isn't cut into stripes apart from the floor, as at Port Authority.
+        # Fill the lighter treads of stairs hanging down from a floor,
+        # so they aren't cut into stripes separate from the floor,
+        # as happens at Port Authority.
         walkable |= (
             ndimage.binary_closing(walkable, iterations=3)
             & grey
@@ -1199,10 +1257,11 @@ def corridor_walks(
     for mask in masks.values():
         walkable &= ~mask
         near += ndimage.binary_dilation(mask, iterations=CONTACT_PX)
-    # Floor right by two platforms is where they're drawn crossing, not a way between.
+    # Floor right next to two platforms is where they're drawn crossing,
+    # not a way between them.
     walkable &= near < 2
     # Floor drawn over a group's platforms and the gap between them,
-    # like Bryant Pk's 42 St Connection, is on another level, not a way across.
+    # like Bryant Pk's 42 St Connection, is on another level and isn't a way across.
     group_of = {p.way: p.group for p in m.platforms}
     for group in set(group_of.values()) if m.exploded and m.cut_across else ():
         ways = [w for w in masks if group_of[w] == group]
@@ -1235,8 +1294,9 @@ def corridor_walks(
         for way, mask in masks.items()
     }
     if m.exploded:
-        # Floor drawn touching a platform there may be a level up, like a passage
-        # drawn past its end: a walk starts up one of its own stairs.
+        # Floor drawn touching a platform there may be a level up,
+        # like a passage drawn past the platform's end.
+        # So a walk has to start up one of the platform's own stairs.
         steps, _ = ndimage.label(
             ndimage.binary_opening(grey & (r >= 60) & (r < 215), np.ones((3, 3)))
         )
@@ -1251,9 +1311,10 @@ def corridor_walks(
             for _, _, px in stairs_touching(img, pieces[piece], masks[way]):
                 ids = steps[px[:, 1], px[:, 0]]
                 own[way] |= set(ids[(ids > 0) & (sizes[ids] <= FLIGHT_MAX_PX)].tolist())
-        # One drawn touching two platforms, as where Port Authority's are
-        # drawn end to end, is the one's at its bottom, the end lowest on the page,
-        # not a way between them.
+        # A stair drawn touching two platforms,
+        # as where Port Authority's are drawn end to end,
+        # belongs to the platform at its bottom (the end lowest on the page)
+        # and isn't a way between the two.
         for sid in set.intersection(*own.values()) if len(own) > 1 else set():
             ys_s, xs_s = np.nonzero(steps == sid)
             bottom = ys_s >= ys_s.max() - 2
@@ -1274,9 +1335,9 @@ def corridor_walks(
     out = []
     for a_way in masks:
         ways_off = defaultdict(list)
-        # How far along the platform as drawn, as a share of its length:
-        # the same on the ground, in a parallel projection,
-        # even for a platform not fitted.
+        # How far along the platform, as a share of its drawn length.
+        # A parallel projection keeps this share the same on the ground,
+        # even for a platform that wasn't fitted.
         drawn = np.stack(np.nonzero(masks[a_way])[::-1], 1).astype(float)
         mean, ax, _ = axis(drawn)
         t = (drawn - mean) @ ax
@@ -1318,34 +1379,39 @@ def climbs(
     typical: Flight,
     levels: int,
 ) -> Walk:
-    """A walk along `path`, nodes at `pxy` on the reduced map, `dist` metres along,
-    up and down each stair and escalator it takes end to end, as measured,
-    then as many `typical` stairs as are left of `levels` up, OSM's,
-    or, with nothing measured on one level, one up and back down."""
+    """The walk along `path`, a list of nodes at `pxy` on the reduced map,
+    `dist` metres long.
+    It climbs or descends each stair and escalator it takes end to end, as measured,
+    then adds enough `typical` stairs to make up the rest of OSM's `levels` climbed.
+    If nothing was measured and both platforms are on one level,
+    it adds one level up and back down."""
     walk = Walk(float(dist[path[-1]]))
     risen = 0.0
     for kind, lab in (("stairs", flights.stairs), ("escalator", flights.escalators)):
         on = lab[pxy[path, 1], pxy[path, 0]]
         sizes = np.bincount(lab.ravel())
         for comp in np.unique(on[on > 0]):
-            # Joined to a floor, so the floor, or too small to be a flight.
+            # Skip shapes joined to a floor (they're the floor)
+            # or too small to be a flight.
             if not FLIGHT_MIN_PX <= sizes[comp] <= FLIGHT_MAX_PX:
                 continue
-            # Alongside it, as by the stairs drawn beside an escalator,
-            # joined to the floor, as at Court Sq, climbing as far.
+            # The walk runs alongside it.
+            # This happens with stairs drawn beside an escalator
+            # and joined to the floor, as at Court Sq, which climb as far.
             cy, cx = np.nonzero(lab == comp)
             near, _ = KDTree(np.stack([cx, cy], 1)).query(
                 pxy[path], distance_upper_bound=ALONGSIDE_PX
             )
             i = np.nonzero(np.isfinite(near))[0]
-            # On and off it, as one may be drawn passing over another.
+            # The walk got on and off it,
+            # which happens when one is drawn passing over another.
             first, last = i.min(), i.max()
             flight = flights.measure(kind, pxy[path[first : last + 1]], None)
             if flight is None:
                 continue
             page = np.array(flight.page)
             along = (pxy[path[last]] - pxy[path[first]]) * REDUCE @ page / (page @ page)
-            # Only clipped a corner of it.
+            # The walk only clipped a corner of it.
             if abs(along) < TAKEN_SHARE:
                 continue
             up = 1 if along > 0 else -1
@@ -1366,11 +1432,16 @@ def floor_graph(
     proj: Projection,
     drops: tuple[tuple[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]] | None,
 ) -> csr_matrix:
-    """The steps between a map's walkable pixels, numbered by `idx`, -1 elsewhere:
-    to each of their 8 neighbours, measured on the ground through the projection,
-    and up each drop line in `drops` (`drop_lines`), timed by levels, not distance.
-    Its own function so the steps' lists, a gigabyte or so at Port Authority,
-    are freed once joined."""
+    """The steps between a map's walkable pixels, which `idx` numbers (-1 elsewhere).
+
+    Each pixel connects to its 8 neighbours,
+    with distances measured on the ground through the projection,
+    and up each drop line in `drops` (`drop_lines`),
+    which is timed by levels rather than distance.
+
+    This is a separate function so that the lists of steps,
+    about a gigabyte at Port Authority,
+    are freed once they're joined."""
     rows: list[np.ndarray] = []
     cols: list[np.ndarray] = []
     costs: list[np.ndarray] = []
@@ -1399,12 +1470,14 @@ def floor_graph(
 def drop_lines(
     walkable: np.ndarray, dashes: np.ndarray, page: np.ndarray
 ) -> tuple[tuple[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
-    """Where a map drawing levels apart joins them: vertical dashed lines,
-    each from a stair or escalator's top on one level up the page to the floor above.
-    Each line's dashes are thin and upright, one under another a gap of `page` apart,
-    or passing behind whatever's drawn between, like another platform;
-    its ends join the walkable floor nearest them.
-    Returns the floor pixels at each line's bottom and top, as `(ys, xs)` each."""
+    """The floor pixels at the bottom and top of each drop line, each as `(ys, xs)`.
+
+    A map that draws levels apart joins them with vertical dashed lines,
+    each running up the page from the top of a stair or escalator on one level
+    to the floor above.
+    A line's dashes are thin and upright, one under another, with gaps between.
+    A line may pass behind something drawn in between, such as another platform.
+    Its ends join the nearest walkable floor."""
     lab, n = ndimage.label(dashes)
     boxes = ndimage.find_objects(lab)
     segs = []
@@ -1457,8 +1530,8 @@ def drop_lines(
 
 @dataclass(frozen=True, slots=True)
 class Floor:
-    """A model's floor: its outline, less any holes in it,
-    and its plane, `z = a x + b y + c`, tilted for a slope or ramp."""
+    """A model's floor: its outline minus any holes,
+    and its plane, `z = a x + b y + c`, which is tilted for a slope or ramp."""
 
     name: str
     shape: BaseGeometry
@@ -1471,9 +1544,13 @@ class Floor:
 def model_floors(
     model: dict[str, Any], unpaid: bool = False, drawn: tuple[str, ...] = ()
 ) -> dict[str, Floor]:
-    """A model's floors inside the fare gates, by name, or with `unpaid` all of them:
-    its curves but those outside them, named `outside` or `street`,
-    and things with modifiers left unapplied, like trash cans, but those `drawn`.
+    """A model's floors inside the fare gates, by name,
+    or all its floors if `unpaid` is set.
+
+    The floors are its curves, except those outside the gates
+    (named `outside` or `street`),
+    and except objects with unapplied modifiers, like trash cans,
+    unless they're listed in `drawn`.
     A curve's rings cut holes in one another, as Blender fills them,
     and its plane is the least-squares fit to their points."""
     floors = {}
@@ -1494,7 +1571,8 @@ def model_floors(
     return floors
 
 
-# A walk's parts, as `Walk`'s fields, and the speeds `raptor` times them by.
+# The parts of a walk, matching `Walk`'s fields,
+# and the speeds `raptor` times them at.
 PARTS = ("metres", "stairs_up", "stairs_down", "escalator_up", "escalator_down")
 PART_M_PER_S = np.array(
     [
@@ -1509,9 +1587,10 @@ PART_M_PER_S = np.array(
 
 @dataclass(frozen=True, slots=True)
 class ModelGraph:
-    """Points on a model's floors, `(x, y, z)`, the floor each is on,
-    and the one-way steps between them, sorted by `(src, dst)`:
-    `length` metres along one part of a walk, `part`, an index into `PARTS`."""
+    """Points `(x, y, z)` on a model's floors, the floor each point is on,
+    and the one-way steps between them, sorted by `(src, dst)`.
+    Each step is `length` metres of one kind of walking,
+    `part`, an index into `PARTS`."""
 
     points: np.ndarray
     floor: np.ndarray
@@ -1528,7 +1607,7 @@ class ModelGraph:
         return csr_matrix((self.secs(), (self.src, self.dst)), (n, n))
 
     def steps(self, path: np.ndarray) -> np.ndarray:
-        """The steps along `path`, a list of points."""
+        """The steps along `path`, which is a list of points."""
         n = len(self.points)
         return np.searchsorted(self.src * n + self.dst, path[:-1] * n + path[1:])
 
@@ -1542,8 +1621,8 @@ class ModelGraph:
 def nearest_at(
     points: np.ndarray, tree: KDTree, xyz: list[float], z: float
 ) -> int | None:
-    """The floor point nearest `xyz` on the level, within `FLIGHT_REACH_M`,
-    of those within `FLIGHT_DZ_M` of `z`."""
+    """The floor point horizontally nearest `xyz`, within `FLIGHT_REACH_M`,
+    among those within `FLIGHT_DZ_M` of height `z`."""
     near = np.array(tree.query_ball_point(xyz[:2], FLIGHT_REACH_M), int)
     near = near[abs(points[near, 2] - z) < FLIGHT_DZ_M]
     if not len(near):
@@ -1554,8 +1633,8 @@ def nearest_at(
 def highest_under(
     points: np.ndarray, tree: KDTree, xyz: list[float], z: float
 ) -> int | None:
-    """The highest floor point under `z`,
-    within `FLIGHT_REACH_M` of `xyz` on the level."""
+    """The highest floor point below height `z`
+    and within `FLIGHT_REACH_M` of `xyz` horizontally."""
     near = np.array(tree.query_ball_point(xyz[:2], FLIGHT_REACH_M), int)
     near = near[points[near, 2] < z]
     return int(near[np.argmax(points[near, 2])]) if len(near) else None
@@ -1567,16 +1646,22 @@ def model_graph(
     escalators: dict[str, bool],
     stairs: tuple[str, ...] = (),
 ) -> tuple[ModelGraph, list[str]]:
-    """A grid of points `GRID_M` apart on each floor, at its height,
-    each a step from those within `NEIGHBOUR_M`, on its floor or another
-    meeting it at about one height, as a ramp meets the floor at its bottom.
-    Each stair's bottom and top, a mesh named `stairs ...` or one of `stairs`,
-    join the floor nearest them at their heights,
-    one step each way, the straight line between those points;
-    an escalator's too, one way, but its top, which takes in its balustrade,
-    joins the highest floor under it.
-    Also returns the flights joined to no floor at an end,
-    as those outside the gates."""
+    """The walking graph of a model.
+
+    Each floor gets a grid of points `GRID_M` apart, at its height.
+    Each point steps to those within `NEIGHBOUR_M`, on its own floor
+    or on another floor that meets it at about the same height,
+    as a ramp meets the floor at its bottom.
+
+    A stair (a mesh named `stairs ...` or listed in `stairs`)
+    joins the floor nearest its bottom and top at their heights,
+    with a straight step in each direction between those points.
+    An escalator does the same in one direction only,
+    except that its top, which includes its balustrade,
+    joins the highest floor below it.
+
+    Also returns the flights with an end joined to no floor,
+    such as those outside the gates."""
     pts = []
     names: list[str] = []
     for f in floors.values():
@@ -1585,7 +1670,7 @@ def model_graph(
         inside = contains_xy(f.shape, gx, gy)
         xy = np.stack([gx[inside], gy[inside]], 1)
         if not len(xy):
-            # Narrower than the grid.
+            # The floor is narrower than the grid spacing.
             xy = np.array(f.shape.representative_point().coords)
         pts.append(np.c_[xy, f.z(xy)])
         names += [f.name] * len(xy)
@@ -1619,7 +1704,8 @@ def model_graph(
             part.append(np.array([PARTS.index(f"{kind}_{going}")]))
     s, d, p = np.concatenate(src), np.concatenate(dst), np.concatenate(part)
     length = np.linalg.norm(points[s] - points[d], axis=1)
-    # The quickest step between two points, as two flights may join the same ones.
+    # Keep the quickest step between two points,
+    # since two flights may join the same pair.
     n = len(points)
     order = np.lexsort((length / PART_M_PER_S[p], s * n + d))
     _, first = np.unique((s * n + d)[order], return_index=True)
@@ -1630,9 +1716,10 @@ def model_graph(
 
 @dataclass(frozen=True, slots=True)
 class Placement:
-    """A model's place on the ground, in metres east and north of an origin:
-    turned by `turn` and moved by `shift`,
-    and how far each platform's outline lands from OSM's, RMS, by way."""
+    """Where a model sits on the ground, in metres east and north of an origin:
+    rotated by `turn` and moved by `shift`.
+    It also records the RMS distance, by OSM way,
+    between each platform's outline there and OSM's."""
 
     turn: np.ndarray
     shift: np.ndarray
@@ -1646,8 +1733,8 @@ class Placement:
 
 
 def rigid(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """The turn and shift taking points `src` nearest `dst`, least squares
-    (Umeyama's method, without scaling)."""
+    """The rotation and shift that bring points `src` closest to `dst`
+    by least squares (Umeyama's method, without scaling)."""
     ms, md = src.mean(0), dst.mean(0)
     u, _, vt = np.linalg.svd((dst - md).T @ (src - ms))
     turn = u @ np.diag([1, np.sign(np.linalg.det(u @ vt))]) @ vt
@@ -1655,7 +1742,7 @@ def rigid(src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def samples(ring: np.ndarray, step: float) -> np.ndarray:
-    """Points `step` apart around a closed ring."""
+    """Points spaced `step` apart around a closed ring."""
     line = LineString(np.vstack([ring, ring[:1]]))
     along = np.arange(int(line.length / step)) * step
     return np.array([line.interpolate(t).coords[0] for t in along])
@@ -1666,12 +1753,14 @@ def place(
     centroids: dict[str, np.ndarray],
     ground: dict[str, Polygon],
 ) -> Placement:
-    """The turn and shift best fitting a model's platforms, by way,
-    their `rings` and `centroids`, to OSM's outlines on the `ground`:
-    from the fit of their centroids, each platform's outline is matched,
-    point by point, to the nearest of OSM's for it, and fitted again,
-    `FIT_ITERATIONS` times (iterative closest points).
-    The model is to scale, so isn't scaled."""
+    """The rotation and shift that best fit a model's platforms
+    (their `rings` and `centroids`, by OSM way) to OSM's outlines on the `ground`.
+
+    It starts by fitting the centroids.
+    Then each point of each platform's outline is matched
+    to the nearest point of OSM's outline for that platform, and it fits again,
+    `FIT_ITERATIONS` times (iterative closest point).
+    The model is already to scale, so it isn't scaled."""
     ways = list(rings)
     model = {w: np.vstack([samples(r, MODEL_SAMPLE_M) for r in rings[w]]) for w in ways}
     osm = {
@@ -1699,13 +1788,16 @@ def place(
 def model_walks(
     m: StationModel, outlines: dict[str, list[tuple[float, float]]]
 ) -> tuple[list[tuple[str, str, WayOff]], Placement, list[str]]:
-    """Every way between every two platforms, each way round,
-    along a model's floors, stairs and escalators (`model_graph`):
-    from each point on the first platform a step leaves it,
-    the quickest walk from there to anywhere on the second,
-    searched back from the second, from all its points at once,
-    with that point's spot along the first, through the model's fit to OSM (`place`);
-    but those never the quickest from any spot along the first (`useful`).
+    """The ways between every pair of platforms, in both directions,
+    along a model's floors, stairs, and escalators (`model_graph`).
+
+    For each point where a step leaves the first platform,
+    this takes the quickest walk from there to anywhere on the second,
+    found by searching back from all of the second's points at once.
+    Each way records that point's position along the first platform,
+    using the model's fit to OSM (`place`).
+    Ways never the quickest from any spot along the first platform
+    are dropped (`useful`).
     Also returns the fit and the flights joined to no floor."""
     model = json.loads((TABLES / m.file).read_text())
     floors = model_floors(model)
@@ -1751,8 +1843,10 @@ def model_walks(
 
 @dataclass(frozen=True, slots=True)
 class AccessGraph:
-    """`model_graph` over every floor of a model, outside the fare gates too,
-    crossing between them only through the gates: `gate` is which steps do."""
+    """`model_graph` over every floor of a model, including those outside
+    the fare gates.
+    The only way between inside and outside is through the gates.
+    `gate` marks the steps that go through one."""
 
     graph: ModelGraph
     gate: np.ndarray
@@ -1765,15 +1859,16 @@ class AccessGraph:
         return csr_matrix((self.secs(), (self.graph.src, self.graph.dst)), (n, n))
 
     def walk(self, steps: np.ndarray) -> tuple[Walk, int]:
-        """The walk along `steps`, and how many gates it goes through."""
+        """The walk along `steps`, and the number of gates it goes through."""
         return self.graph.walk(steps), int(self.gate[steps].sum())
 
 
 def access_graph(m: StationModel, model: dict[str, Any]) -> AccessGraph:
-    """Every floor's grid, stairs and escalators (`model_graph`),
-    but no step across the fare line, outside to inside or back,
-    but through a gate: a mesh of `GATE_COLLECTIONS`, or one of `m.gates`,
-    each a step each way between the nearest points either side of it."""
+    """The grid, stairs, and escalators of every floor (`model_graph`),
+    with no step between outside and inside the fare gates except through a gate.
+    A gate is a mesh in `GATE_COLLECTIONS` or one of `m.gates`,
+    and it adds a step in each direction
+    between the nearest points on either side of it."""
     floors = model_floors(model, unpaid=True, drawn=m.drawn)
     g, _ = model_graph(model, floors, dict(m.escalators), m.stairs)
     outside = np.array([m.is_unpaid(f) for f in g.floor])
@@ -1805,7 +1900,7 @@ def access_graph(m: StationModel, model: dict[str, Any]) -> AccessGraph:
         gates += 2
     s, d, p = np.concatenate(src), np.concatenate(dst), np.concatenate(part)
     gate = np.r_[np.zeros(len(s) - gates, bool), np.ones(gates, bool)]
-    # Sorted by `(src, dst)`, once each, as `ModelGraph` is.
+    # Sorted by `(src, dst)` with no duplicates, as `ModelGraph` requires.
     n = len(g.points)
     _, first = np.unique(s * n + d, return_index=True)
     s, d, p, gate = s[first], d[first], p[first], gate[first]
@@ -1815,10 +1910,12 @@ def access_graph(m: StationModel, model: dict[str, Any]) -> AccessGraph:
 
 @dataclass(frozen=True, slots=True)
 class AccessWalk:
-    """A walk between a street entrance, at the MTA's `lat` and `lon` for it,
-    and a platform, by its OSM way, of a GTFS station:
-    `into` it from the street, to wherever on it is quickest, where riders board,
-    or out of it from one way off it, `off` it, by `gates` fare gates."""
+    """A walk through `gates` fare gates between a street entrance,
+    at the MTA's `lat` and `lon` for it,
+    and a platform (by OSM way) of a GTFS station.
+    With `into`, it goes in from the street to the quickest spot on the platform,
+    where riders board.
+    Otherwise it goes out, from one way off the platform, `off`."""
 
     station: str
     platform: str
@@ -1844,9 +1941,10 @@ class AccessWalk:
 def entrances(
     m: StationModel, g: ModelGraph, placement: Placement, origin: tuple[float, float]
 ) -> dict[tuple[str, str], np.ndarray]:
-    """The points of each of the MTA's entrances to the station
-    (`access.TABLE`, by its `lat` and `lon`):
-    its street floors', those whose flights down land within `ENTRANCE_M` of it."""
+    """The points for each of the MTA's entrances to the station
+    (from `access.TABLE`, keyed by `lat` and `lon`).
+    They are all the points on the model's street floors
+    whose flights down start within `ENTRANCE_M` of the entrance."""
     lon0, lat0 = origin
     east_m = 111_320 * np.cos(np.radians(lat0))
     with access.TABLE.open(newline="") as f:
@@ -1876,13 +1974,16 @@ def entrances(
 def model_access(
     m: StationModel, outlines: dict[str, list[tuple[float, float]]]
 ) -> list[AccessWalk]:
-    """Every walk between each street entrance and each platform of a model,
-    along its floors, stairs, escalators and fare gates (`access_graph`),
-    fitted to OSM as for `model_walks`:
-    in, the quickest from the street to anywhere on the platform;
-    out, from each point on the platform a step leaves it,
-    the quickest from there to the street, with that point's spot along it,
-    but those never the quickest from any spot along it (`useful`)."""
+    """The walks between each street entrance and each platform of a model,
+    along its floors, stairs, escalators, and fare gates (`access_graph`),
+    fitted to OSM as in `model_walks`.
+
+    - In: the quickest walk from the street to anywhere on the platform.
+    - Out: for each point where a step leaves the platform,
+      the quickest walk from there to the street,
+      with that point's position along the platform.
+      Ways never the quickest from any spot along the platform
+      are dropped (`useful`)."""
     model = json.loads((TABLES / m.file).read_text())
     ag = access_graph(m, model)
     g = ag.graph
@@ -1943,11 +2044,12 @@ def model_access(
 @app.command()
 def lidar_access(
     out: Annotated[
-        Path, Option(help="Walks between entrances and platforms, for `raptor`")
+        Path,
+        Option(help="Where to write the entrance-to-platform walks, for `raptor`"),
     ] = DEFAULT_ACCESS_OUT,
 ) -> None:
     """Measure walks between each modeled station's street entrances and platforms
-    off Sabrina Mielke's 3D models."""
+    using Sabrina Mielke's 3D models."""
     extract = fetch_extract()
     rows = []
     for model in MODELS:
@@ -1988,11 +2090,11 @@ def lidar_access(
 @app.command()
 def lidar_walks(
     out: Annotated[
-        Path, Option(help="Walks between platforms, for `raptor`")
+        Path, Option(help="Where to write the walks between platforms, for `raptor`")
     ] = DEFAULT_OUT,
 ) -> None:
     """Measure walks between each mapped station's platforms
-    off Sabrina Mielke's LiDAR maps and 3D models."""
+    using Sabrina Mielke's LiDAR maps and 3D models."""
     extract = fetch_extract()
     rows = []
     for m in MAPS:
@@ -2020,7 +2122,8 @@ def lidar_walks(
             )
         else:
             ws = walks(m, conns, axes)
-        # Sorted, as sets order Court Sq's platforms differently each run.
+        # Sort them, because set ordering puts Court Sq's platforms
+        # in a different order each run.
         rows.extend(
             (a, b, *w.row(), m.name)
             for a, b, w in sorted(ws, key=lambda t: (*t[:2], t[2].along or 0))

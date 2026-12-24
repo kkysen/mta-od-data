@@ -1,6 +1,8 @@
 // Platform direction labels for `mta-od-data ridership --by platform`
-// where a station's own (`north_direction_label`, `south_direction_label`) don't fit,
-// by GTFS parent stop ID: a direction's label, or a route's own labels.
+// used where a station's own labels
+// (`north_direction_label`, `south_direction_label`) don't fit.
+// Keys are GTFS parent stop IDs.
+// Each entry gives a label for a direction, or labels for a particular route.
 // A route's label that isn't one of the station's is shown with the route.
 {
   // Hoyt-Schermerhorn Sts: the A and C north are towards Manhattan, not "Westbound",

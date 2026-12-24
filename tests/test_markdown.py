@@ -50,13 +50,13 @@ def test_every_committed_route_is_a_bullet() -> None:
     reports = [ROOT / "README.md", ROOT / "raptor" / "README.md"]
     reports += (ROOT / "src").rglob("*.md")
     for path in reports:
-        # A design doc has its routes as the code does.
+        # Design docs write routes the way the code does, so skip them.
         if not path.stem.endswith("_design"):
             assert with_bullets(path.read_text()) == path.read_text(), path
 
 
 def said(report: str) -> str:
-    """`report` as it's copied, in plain text, each bullet in `<>`."""
+    """`report` as it reads when copied as plain text, with each bullet in `<>`."""
     return re.sub(rf"!\[([^]]*)\]\({URL}/\w+\.svg\)", r"<\1>", with_bullets(report))
 
 
@@ -112,6 +112,6 @@ def test_a_section_opens_from_its_heading() -> None:
     lines = collapsible_section("By Route", TABLE, opened=False)
     text = "\n".join(lines)
     assert text.startswith("<details>\n<summary><h2>By Route</h2></summary>\n\n")
-    # Its table is still one of its own inside it.
+    # The table inside the section is still collapsible on its own.
     assert collapsible_tables(TABLE, opened=False) in text
     assert text.count("<details>") == text.count("</details>") == 2

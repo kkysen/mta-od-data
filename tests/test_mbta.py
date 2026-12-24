@@ -1,5 +1,5 @@
 """`fetch_feed` downloads the pinned MBTA GTFS from the `mbta-gtfs` release,
-checks its hash, and leaves a copy that's there alone."""
+checks its hash, and keeps a copy that already exists."""
 
 import hashlib
 from pathlib import Path

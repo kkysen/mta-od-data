@@ -17,11 +17,11 @@ def borough_region(name: str, boroughs: frozenset[str]) -> Region:
 
 def cbd_region() -> Region:
     """Manhattan's Congestion Relief Zone
-    (the congestion-pricing sense of "Lower Manhattan": below 60th St).
-    The source data's curated `cbd` flag, not a latitude cut:
+    (what congestion pricing means by "Lower Manhattan": below 60th St).
+    This uses the source data's hand-curated `cbd` flag instead of a latitude cutoff.
     Manhattan's grid is rotated,
     so no single latitude separates the zone cleanly,
-    and a cut would wrongly include Roosevelt Island."""
+    and a cutoff would wrongly include Roosevelt Island."""
     return Region(
         name="Lower Manhattan (below 60th St / Congestion Relief Zone)",
         contains=lambda s: s.cbd,

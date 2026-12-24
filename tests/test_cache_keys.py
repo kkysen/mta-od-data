@@ -1,7 +1,8 @@
 """`uv` rebuilds the `raptor` extension only when a file in `pyproject.toml`'s
 `tool.uv.cache-keys` changes, so every file compiled into it must be one:
-each crate's sources and build script, and what they embed with `include_str!`
-or `include_bytes!`, which a stale build otherwise keeps the old copy of.
+each crate's sources and build script,
+and the files they embed with `include_str!` or `include_bytes!`.
+Otherwise a stale build keeps the old copy of an embedded file.
 """
 
 import re
@@ -25,8 +26,8 @@ def cache_keys() -> set[Path]:
 
 
 def compiled() -> set[Path]:
-    """Every file the crates build from: their sources, build scripts,
-    and what the sources embed, relative to the file naming them."""
+    """Every file the crates build from: their sources, their build scripts,
+    and the files the sources embed, whose paths are relative to the source file."""
     found: set[Path] = set()
     for crate in CRATES:
         sources = [*(ROOT / crate / "src").rglob("*.rs"), ROOT / crate / "build.rs"]
@@ -45,6 +46,6 @@ def test_every_compiled_file_is_a_cache_key() -> None:
         str(p.relative_to(ROOT.resolve())) for p in compiled() - cache_keys()
     )
     assert not missing, (
-        "the extension builds from these, but `uv` wouldn't rebuild it "
-        f"when they change; add them to `tool.uv.cache-keys`: {missing}"
+        "the extension is built from these files, but `uv` wouldn't rebuild it "
+        f"when they change. Add them to `tool.uv.cache-keys`: {missing}"
     )

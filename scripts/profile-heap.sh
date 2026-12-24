@@ -22,7 +22,7 @@ while (($#)); do
     esac
 done
 
-# On disk, not in `/tmp` (tmpfs, RAM), in the repo's scratch folder.
+# Output goes in the repo's scratch folder, on disk, not in `/tmp` (tmpfs, RAM).
 out="$root/.scratch/dhat"
 mkdir -p "$out"
 
@@ -35,7 +35,7 @@ echo "assigning $date"
 # `dhat` writes to the working directory.
 (
     cd "$out"
-    # Through the Rust function itself, so `dhat` profiles nothing but the assignment.
+    # Call the Rust function directly, so that `dhat` profiles only the assignment.
     "$root/.venv/bin/python" - "$date" "$out/paths.parquet" 2>&1 <<'EOF' \
         | rg '^dhat:' || true
 import sys

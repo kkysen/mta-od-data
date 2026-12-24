@@ -1,6 +1,7 @@
-"""The checked-in `scenarios.schema.json` must match what the models
-that actually validate a scenario file generate, or it's silently
-documenting a shape `ScenarioFile.load` no longer accepts.
+"""The checked-in `scenarios.schema.json` must match
+what is generated from the models that validate a scenario file.
+Otherwise it silently documents a format
+that `ScenarioFile.load` no longer accepts.
 """
 
 from mta_od_data.analyze.scenario_schema import (

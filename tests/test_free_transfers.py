@@ -10,7 +10,8 @@ STATIONS = "gtfs_stop_id,complex_id\nA,1\nB,2\nC,3\nD,4\nE,4\n"
 def run(
     out: Path, rows: list[tuple[int, int, int, int, float, int]], texts: list[str]
 ) -> Path:
-    """A routing run of one date, standing for 2, and its manifest."""
+    """Write a routing run of one date, which stands for 2 days,
+    and return its manifest."""
     out.mkdir()
     write_paths(out / "paths-2025-09-16.parquet", rows)
     write_texts(out / "path-texts-2025-09-16.parquet", texts)
@@ -25,8 +26,9 @@ def run(
 def test_time_saved_by_each_transfer(tmp_path: Path) -> None:
     stations = tmp_path / "stations.csv"
     stations.write_text(STATIONS)
-    # From 1 to 4: 10 riders of 600 s and 30 of 1,000 s, 900 s on average.
-    # Within 4, which isn't a journey.
+    # From complex 1 to 4, 10 riders take 600 s and 30 take 1,000 s,
+    # 900 s on average.
+    # The last path stays within complex 4, so it isn't a journey.
     today = run(
         tmp_path / "today",
         [(8, 1, 4, 0, 10.0, 600), (8, 1, 4, 1, 30.0, 1000), (8, 4, 4, 2, 5.0, 60)],
@@ -36,9 +38,9 @@ def test_time_saved_by_each_transfer(tmp_path: Path) -> None:
         tmp_path / "free",
         [
             (8, 1, 4, 0, 10.0, 600),
-            # Walking from B to C, then a walk within a complex, not added.
+            # A walk from B to C, then a walk within a complex, which isn't added.
             (8, 1, 4, 1, 30.0, 500),
-            # An OD row not routed as today: nothing to compare to.
+            # This OD row isn't in today's run, so there's nothing to compare it to.
             (9, 1, 4, 0, 7.0, 600),
         ],
         ["1 A>D", "1 A>B | walk B>C | 3 C>E | walk E>D | 4 D>E"],
@@ -54,6 +56,7 @@ def test_time_saved_by_each_transfer(tmp_path: Path) -> None:
     totals = got.totals
     assert (totals.riders, totals.with_transfers) == (40.0, 30.0)
     assert (totals.saved_with, totals.saved_without) == (30 * 400.0, 10 * 300.0)
-    # By complex: once for each change at each it gets off or on at.
+    # By complex: a transfer counts once at each complex
+    # where its riders get off or on for it.
     changing = {c: (t.today, t.free) for c, t in got.transferring.items()}
     assert changing == {"2": (30.0, 30.0), "3": (0.0, 30.0), "4": (0.0, 30.0)}

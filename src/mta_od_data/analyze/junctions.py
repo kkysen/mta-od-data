@@ -1,18 +1,22 @@
-"""How many riders go through the junctions that deinterlining is about,
-and ride the routes through them, by `mta-od-data raptor assign-range`'s routing.
+"""How many riders go through the junctions involved in deinterlining,
+and ride the routes through them,
+as routed by `mta-od-data raptor assign-range`.
 
-A rider goes through a junction if a train they're on runs over one of its tracks:
-from the last stop before it to the first after it, whether or not it stops at either.
+A rider goes through a junction if a train they're on runs over one of its tracks,
+from the last stop before the junction to the first stop after it,
+whether or not the train stops at either.
 Each rider counts once per junction and once per group of routes,
 however many of its trains they ride.
-So these are riders on the trains there, not only ones getting on or off nearby.
+So these are all the riders on the trains there,
+not only those getting on or off nearby.
 
-Routes the latest year with a timetable for all its OD data (`YEAR`),
+This routes `YEAR`, the latest year with a timetable for all its OD data,
 through the last month released.
-Each date counts by its manifest's `days`, as an average weekday.
-The OD data leaves out fare evaders, so riders are also counted with them,
+Each date is weighted by its `days` in the manifest, to give an average weekday.
+The OD data leaves out fare evaders,
+so riders are also counted with them included,
 as `ridership --fare-evasion` counts them.
-`junctions_compute.py` has the sums.
+`junctions_compute.py` does the calculations.
 """
 
 import sys
@@ -90,8 +94,9 @@ def render_markdown(by_month: dict[str, Counted]) -> str:
             *_tables(by_month, "Junction", [j.name for j in JUNCTIONS]),
             f"## On the Routes Through {ROUTES_THROUGH}",
             "",
-            "Anywhere on them, not only through the junction. "
-            "Riders on more than one of them count once in the first row.",
+            "These count riders anywhere on these routes, not only those going "
+            "through the junction. A rider who uses more than one of the routes "
+            "counts once in the first row.",
             "",
             *_tables(by_month, "On", [group_name(routes) for routes in ROUTES]),
         ]
@@ -103,13 +108,13 @@ def junctions(
     ctx: Context,
     month: Annotated[
         str | None,
-        Option(help=f"Route only this month, YYYY-MM, not all of {YEAR}'s"),
+        Option(help=f"Route only this month (YYYY-MM), not all of {YEAR}"),
     ] = None,
     markdown_out: Annotated[Path | None, Option(help="The report")] = None,
 ) -> None:
-    """Riders through the junctions deinterlining is about,
+    """Riders through the junctions involved in deinterlining,
     and on the routes through DeKalb Av, on an average weekday."""
-    # Here, not at the top: `builds` imports `scale_od`,
+    # Imported here to avoid a cycle: `builds` imports `scale_od`,
     # which imports `analyze.common`, and so this package.
     from mta_od_data.builds import report_dates, routed
 
@@ -136,19 +141,19 @@ def junctions(
         preamble = [
             "# Riders Through Junctions",
             "",
-            "Riders on trains through the junctions deinterlining is about, "
-            "and on the routes through DeKalb Av, on an average weekday "
-            f"({total(by_month).days} weekdays, {min(by_month)} to {max(by_month)}, "
-            "as `assign-range` routes them). "
-            "Everyone on a train over the junction's tracks counts, once each, "
-            "whether or not they get on or off nearby.",
+            "This report counts riders on trains through the junctions involved "
+            "in deinterlining, and on the routes through DeKalb Av, on an average "
+            f"weekday ({total(by_month).days} weekdays, {min(by_month)} to "
+            f"{max(by_month)}, routed by `assign-range`). Everyone on a train "
+            "that runs over a junction's tracks counts, once each, whether or "
+            "not they get on or off nearby.",
             "",
-            "The OD data is of paid riders. "
-            "`With evaders` divides them by 1 less the MTA's fare evasion rate "
-            "in each date's quarter"
+            "The OD data counts only paid riders. "
+            "`With evaders` divides them by 1 minus the MTA's fare evasion rate "
+            "for each date's quarter"
             + (
-                f", or {latest_year} Q{latest_quarter}'s, the latest published, "
-                "in those after it."
+                f". Dates after {latest_year} Q{latest_quarter}, the latest "
+                "quarter published, use its rate."
                 if unpublished
                 else "."
             ),

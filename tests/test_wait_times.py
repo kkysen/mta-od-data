@@ -2,7 +2,8 @@ from mta_od_data.analyze.wait_times import WAIT_BIN, WAIT_SECS, Bin, stats
 
 
 def test_percentiles_spread_riders_evenly_over_each_bin() -> None:
-    # 1 rider a bin from 0 to 10 min: waits even over 0 to 600 s.
+    # 1 rider in each bin from 0 to 10 minutes,
+    # so waits are spread evenly from 0 to 600 s.
     bins = [Bin(s, 1.0, s + WAIT_BIN / 2) for s in range(0, 600, WAIT_BIN)]
     s = stats(bins)
     assert s.riders == 60.0

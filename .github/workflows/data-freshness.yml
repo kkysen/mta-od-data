@@ -1,12 +1,12 @@
 name: Data freshness
 
-# Each upstream source is pinned, so it goes stale silently when upstream moves on.
-# Check each on a schedule and open a PR moving its pin,
-# rather than failing every PR's CI on an unrelated upstream edit
-# (or on an upstream server being down).
-# One job per source, so one source's failure doesn't block the others,
-# each with a single reused branch, force-pushed:
-# successive weeks of drift belong in one open PR, not one PR per week.
+# Each upstream source is pinned, so it goes stale silently when upstream changes.
+# This checks each one on a schedule and opens a PR updating its pin,
+# instead of failing every PR's CI because of an unrelated upstream edit
+# (or an upstream server being down).
+# There's one job per source, so that one source failing doesn't block the others.
+# Each job reuses a single branch and force-pushes to it,
+# so that several weeks of drift collect in one open PR, not one PR per week.
 on:
   schedule:
     # Mondays at 12:00 UTC.
@@ -20,7 +20,7 @@ permissions:
 jobs:
   # The station reference CSVs are checked in.
   # They include the entrances and the elevators and escalators
-  # that `build station-access` reads, so that's rebuilt from them too.
+  # that `build station-access` reads, so its output is rebuilt from them too.
   stations:
     runs-on: ubuntu-latest
     steps:
@@ -47,12 +47,12 @@ jobs:
       - name: rebuild the station access
         if: steps.diff.outputs.stale == 'true'
         env:
-          # For `gh` to download the street map from its release.
+          # `gh` needs this to download the street map from its release.
           GH_TOKEN: ${{ github.token }}
         run: uv run mta-od-data build station-access
 
-      # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome:
-      # drift that breaks the analyses is exactly what needs a human.
+      # `continue-on-error`, so a failure still opens the PR, whose body reports the result.
+      # Drift that breaks the analyses is exactly what needs a human.
       - name: run the tests against the fresh data
         if: steps.diff.outputs.stale == 'true'
         id: tests
@@ -91,8 +91,8 @@ jobs:
               --title "Refresh the station reference data" --body "$body"
           fi
 
-  # The pinned MBTA GTFS, which the MBTA sometimes edits in place:
-  # a repin uploads the edited file as a new `mbta-gtfs` release asset
+  # The MBTA sometimes edits the pinned GTFS in place.
+  # A repin then uploads the edited file as a new `mbta-gtfs` release asset
   # (as soon as it's seen, since the PR's pin downloads it from there)
   # and rebuilds the fixture cut from it.
   # Newer MBTA feeds aren't tracked: the fixture's day and stations are chosen for this one.
@@ -124,7 +124,7 @@ jobs:
         run: uv run mta-od-data build mbta-fixture
 
       # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome.
-      # The pathways tests, on the fixture and on the whole feed, now in `data/`.
+      # This runs the pathways tests on the fixture and on the whole feed, now in `data/`.
       - name: run the MBTA tests against the edited feed
         if: steps.diff.outputs.stale == 'true'
         id: tests
@@ -163,12 +163,13 @@ jobs:
               --title "Repin the MBTA GTFS to its edited version" --body "$body"
           fi
 
-  # Geofabrik's New York extract, pinned to the 1st of a month:
-  # a repin uploads the new one to the `osm-extract` release
+  # Geofabrik's New York extract is pinned to one dated the 1st of a month.
+  # A repin uploads the new one to the `osm-extract` release
   # (as soon as it's seen, since the PR's pin downloads it from there).
-  # A repin rebuilds the `build` commands' checked-in files from it,
-  # which `tests/test_built_files.py` checks, but not what routes:
-  # the reports' snapshots, and the walks, are left for a local run.
+  # It also rebuilds the files that the `build` commands write and are checked in,
+  # which `tests/test_built_files.py` checks.
+  # It doesn't redo anything that routes:
+  # the reports' snapshots and the walks are left for a local run.
   osm:
     runs-on: ubuntu-latest
     steps:
@@ -199,7 +200,7 @@ jobs:
           uv run mta-od-data build station-access
 
       # `continue-on-error`, so a failure still opens the PR, whose body reports the outcome.
-      # Not the e2e tests, which route.
+      # This skips the e2e tests, which route.
       - name: run the tests that don't route against the new map
         if: steps.diff.outputs.stale == 'true'
         id: tests
@@ -217,7 +218,7 @@ jobs:
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          # The pin and what the `build` commands rewrote, all tracked files.
+          # The pin and the files the `build` commands rewrote, which are all tracked.
           git add --update
           git commit -m "repin the OSM extract to Geofabrik's newest monthly one"
           git push --force origin "$branch"

@@ -1,8 +1,20 @@
 # Ridership by Station Direction
 
-Average weekday riders with fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22 (as `raptor assign-range` routes them).
-The 2019 column scales the OD data on these dates to 2019's counted station entries.
-The peak hour is the hour, by when it starts, with the most riders in the Sep 2025 column on its trains there (getting on or off at a place, boarding a route, or joining a line), and those riders.
+This report counts the riders getting on and off trains at each station, separately for each direction.
+It also counts riders changing trains there, and riders staying on trains that stop there.
+
+The figures are averages per weekday, including fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22.
+The MTA's origin-destination (OD) data estimates how many riders travel between each pair of stations, and `mta-od-data raptor assign-range` works out which trains they take.
+The Sep 2025 column shows the riders in the OD data for these dates, without scaling.
+The 2019 column scales the OD data for these dates to match the station entries counted in 2019.
+
+- On + Off: riders getting on or off trains. A rider changing trains counts both getting off and getting on.
+- Only On + Off is shown for every way of counting riders. The other columns use the Sep 2025 riders.
+- Transfers On + Off: the part of On + Off that is transfers, meaning every time getting on except the first of a rider's trip, and every time getting off except the last.
+- Riders Transferring: riders changing from one train to another. Each change counts once, though it is both an off and an on. If a rider gets off in one place and walks to get on in another, the change counts in both.
+- Staying On: riders who stay on a train that stops there.
+- Peak Hour: the hour with the most riders getting on or off, by the Sep 2025 figures. It is labeled with the time it starts.
+- On + Off in Peak Hour: the riders getting on or off in that hour.
 
 Produced by `mta-od-data ridership --by station-direction --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/by_station_direction.md`.
 

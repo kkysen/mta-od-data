@@ -1,10 +1,11 @@
 """SVG bar charts of the `ridership` reports' tables:
-each a measure's rows ranked, as horizontal bars, one series per riders column.
+each chart ranks the rows by one measure, as horizontal bars,
+with one series per column it shows.
 
-Each chart is drawn from its report's own table,
-so every bar is labelled with exactly the numbers its row shows,
-and is a standalone SVG with its own light and dark colors,
-so it reads the same embedded in a Markdown report on GitHub or opened alone.
+Each chart is drawn from its report's table,
+so every bar is labelled with exactly the numbers in its row.
+Each is a standalone SVG with its own light and dark colors,
+so it looks the same in a Markdown report on GitHub as opened on its own.
 """
 
 import re
@@ -26,17 +27,18 @@ SERIES = [
 ]
 
 WIDTH = 760
-# The least a chart's bars get, however long its labels: it widens instead,
-# and GitHub shrinks a wide one to its page, and so its text.
+# The minimum width of a chart's bars.
+# Long labels make the chart wider instead of the bars narrower,
+# although GitHub then shrinks a wide chart, text and all, to fit its page.
 MIN_PLOT_W = 360
 FONT = 12
 TITLE_FONT = 15
-# Between a label's lines.
+# The height of each line in a label.
 LINE_H = 16
-# The widest station's name on one line, in `stacked`.
+# The widest a station's name can be on one line in `stacked`.
 LINE_W = 110
-# Characters' widths, by the font's size, each rounded up: DejaVu Sans's,
-# as it's the widest of those the charts may be shown in.
+# Character widths as a fraction of the font size, each rounded up.
+# They're DejaVu Sans's, the widest of the fonts the charts may be shown in.
 WIDTHS = {
     c: width
     for width, chars in {
@@ -59,24 +61,27 @@ WIDTHS = {
 }
 # How much wider bold is.
 BOLD = 1.15
-# Between a label's columns, and more before the plot,
-# for its first tick's number, centered on its edge.
+# `COLUMN_GAP` is between a label's columns.
+# `PLOT_GAP` is added before the plot,
+# for the first tick's number, which is centered on the plot's edge.
 COLUMN_GAP = 12
 PLOT_GAP = 6
 # Between text and a bullet.
 SPACE = 4
-# A route's bullet, and the space around each.
+# The size of a route bullet, and the space around each.
 BULLET = 15
 BULLET_GAP = 1
-# More before a train count between bullets, to go with the one after it.
+# Extra space before a train count between bullets,
+# so it's grouped with the bullet after it.
 COUNT_GAP = 7
 BAR_H = 12
 BAR_GAP = 2
 ROW_GAP = 8
 PAD = 16
 TITLE_H = 48
-# Above the bars, the axis's title and its ticks' numbers, and the labels' headings;
-# and the same below, without the headings.
+# `HEAD_H` is the space above the bars for the axis title, tick numbers,
+# and label headings.
+# `AXIS_H` is the space below for the axis title and tick numbers.
 HEAD_H = 40
 AXIS_H = 42
 LEGEND_H = 24
@@ -101,10 +106,10 @@ text {
 
 @dataclass(frozen=True, slots=True)
 class Bar:
-    """A row's bars: each series' value, and its text as the table shows it."""
+    """A row's bars: each series' value, and the value's text as the table shows it."""
 
-    # Its label's columns, laid out aligned with the other rows',
-    # each of one or more lines.
+    # The columns of its label, aligned with those of other rows.
+    # Each can have more than one line.
     label: Sequence[str]
     values: Sequence[float | None]
     texts: Sequence[str]
@@ -112,32 +117,39 @@ class Bar:
 
 @dataclass(frozen=True, slots=True)
 class Chart:
-    """A chart of a table's rows: `columns`' values, one series each,
-    named in its legend as `series`, ranked by the first."""
+    """A chart of a table's rows.
+    Each of `columns` is a series, named in the legend by `series`.
+    Rows are ranked by the first."""
 
     slug: str
     title: str
     columns: Sequence[str]
     series: Sequence[str]
-    # What its values are, along the x axis.
+    # The x axis title, saying what the values are.
     axis: str
     note: str = ""
-    # A row's label's columns by their headings, from its cells by theirs,
-    # if not its first `keys` cells;
-    # and each column's alignment: `l`eft, `m`iddle, or `r`ight, all if not given.
+    # Returns a row's label columns, keyed by their headings,
+    # given the row's cells keyed by the table's headings.
+    # If not set, the label is the row's first `keys` cells.
+    # `align` has each label column's alignment: `l`eft, `m`iddle, or `r`ight.
+    # If empty, they're all right-aligned.
     label: Callable[[Mapping[str, str]], Mapping[str, str]] | None = None
     align: str = ""
-    # By a series' column, the one with a share shown after its value.
+    # Maps a series' column to the column whose share is shown after its value.
     shares: Mapping[str, str] = field(default_factory=dict)
-    # Each series' color in `SERIES`, for one to be the same across charts.
+    # Each series' color in `SERIES`,
+    # so a series can have the same color across charts.
     colors: Sequence[int] = (0, 1)
 
 
 def stacked(stations: str) -> str:
-    """Stations, as `Queensboro Plaza / Queens Plaza`, a line each,
-    and a long one's name on two, where its longer one is shortest.
-    That's after a hyphen or slash, as `Lexington Av/` and `53 St`, if both then fit,
-    or else a space too, by which `one_line` tells them from two stations."""
+    """Splits stations, like `Queensboro Plaza / Queens Plaza`, onto a line each.
+    A name too long for one line is split onto two,
+    where that makes the longer half shortest.
+    It's split after a hyphen or slash if both halves then fit,
+    like `Lexington Av/` and `53 St`.
+    Otherwise it can also be split after a space.
+    `one_line` uses that trailing character to tell a split name from two stations."""
 
     def lines(name: str) -> list[str]:
         if text_width(name) <= LINE_W:
@@ -158,18 +170,18 @@ def stacked(stations: str) -> str:
 
 
 def one_line(part: str) -> str:
-    """A label's column as it was before it was split into lines."""
+    """A label column as it was before `stacked` split it into lines."""
     whole = re.sub(r"(?<=[-/ ])\n", "", part)
     return " / ".join(filter(None, whole.split("\n")))
 
 
 def cells(row: str) -> list[str]:
-    """A `table_row`'s cells."""
+    """The cells of a `table_row`."""
     return [c.strip() for c in row.strip()[1:-1].split("|")]
 
 
 def number(text: str) -> float | None:
-    """A cell's, `1,234` or `56%`."""
+    """The number in a cell like `1,234` or `56%`."""
     return float(text.replace(",", "").removesuffix("%")) if text else None
 
 
@@ -180,8 +192,9 @@ def first_value(bar: Bar) -> float:
 def table_charts(
     table: Sequence[str], keys: int, subtitle: str, charts: Sequence[Chart]
 ) -> dict[str, str]:
-    """Each of `charts` of a report's `table`, by its slug, as an SVG:
-    its rows labelled by their first `keys` cells, and ranked."""
+    """Draws each of `charts` from a report's `table`,
+    returning the SVGs by slug.
+    Rows are ranked, and by default labelled by their first `keys` cells."""
     head = cells(table[0])
     rows = [cells(r) for r in table[2:] if r.startswith("|")]
 
@@ -222,7 +235,7 @@ def table_charts(
 
 
 def nice_ticks(top: float) -> list[float]:
-    """Round ticks from 0 to past `top`, about 5 of them."""
+    """About 5 round-numbered ticks, from 0 to at least `top`."""
     if top <= 0:
         return [0.0, 1.0]
     raw = top / 5
@@ -244,7 +257,7 @@ def style() -> str:
 
 
 def bar_path(x: float, y: float, w: float, h: float, r: float = 4) -> str:
-    """A bar from the baseline at `x`, its data end rounded."""
+    """A bar starting at the baseline `x`, rounded at its far end."""
     r = min(r, w, h / 2)
     return (
         f"M{x:.1f},{y:.1f}h{w - r:.1f}a{r},{r} 0 0 1 {r},{r}"
@@ -274,7 +287,7 @@ def is_count(piece: str) -> bool:
 def piece_width(piece: str | Bullet) -> float:
     if isinstance(piece, Bullet):
         return BULLET + BULLET_GAP
-    # With a space on the side by its bullets.
+    # Plus a space on the side next to a bullet.
     return text_width(piece) + SPACE
 
 
@@ -290,14 +303,14 @@ def line_width(part: str) -> float:
 
 
 def label(x: float, y: float, part: str, anchor: str) -> list[str]:
-    """A line of a label's column with its middle at `y`,
-    its routes drawn as bullets."""
+    """A line of a label column, vertically centered at `y`,
+    with its routes drawn as bullets."""
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
         return [text(x, y + 4, part, f' class="label" text-anchor="{anchor}"')]
     widths = piece_widths(found)
     width = sum(widths)
-    # From its right end, which right-aligned columns are lined up by.
+    # Draw from the right end, which right-aligned columns are lined up by.
     x += {"start": width, "middle": width / 2, "end": 0}[anchor]
     right = x
     out = []
@@ -306,7 +319,7 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
             left = x - BULLET - BULLET_GAP / 2
             out.append(piece.shapes(left, y - BULLET / 2, BULLET))
         else:
-            # A space from the bullet it's before, or at the label's end.
+            # Leave a space before the bullet that follows, unless at the label's end.
             end = x if x == right else x - SPACE
             attrs = ' class="label" text-anchor="end"'
             out.append(text(end, y + 4, piece, attrs))
@@ -317,11 +330,13 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
 def label_columns(
     heads: Sequence[str], labels: Sequence[Sequence[str]], align: str
 ) -> tuple[list[tuple[float, str]], float]:
-    """Where each of the labels' columns is anchored, and how, and where the next is.
+    """Where and how each label column's text is anchored,
+    and the x where the next thing can start.
 
-    A left-aligned one and a right-aligned one after it share their space,
-    as wide as the row that fills it most, not as each's widest."""
-    # Each row's widths, the headings' first, which are bold.
+    A left-aligned column followed by a right-aligned one share their space.
+    It's as wide as the widest row's two cells together,
+    which can be less than the sum of each column's widest cell."""
+    # Each row's widths. The headings come first, and are bold.
     rows = [
         [text_width(h) * BOLD for h in heads],
         *([label_width(part) for part in row] for row in labels),
@@ -356,16 +371,18 @@ def bar_chart(
     align: str,
     colors: Sequence[int] = (0, 1),
 ) -> str:
-    """Horizontal bars, one row per `bars`, in its order, one bar per `series`,
-    each labelled with its text, under its labels' `heads`,
-    with the `axis` and its ticks above and below, as many are taller than a screen."""
+    """A chart of horizontal bars: a row for each of `bars`, in order,
+    with a bar for each of `series`, labelled with its text.
+    `heads` are the headings of the label columns.
+    The `axis` title and ticks are both above and below,
+    as many charts are taller than a screen."""
     n = len(series)
-    # Where each label column's text is anchored, and the columns' end.
+    # Where each label column's text is anchored, and where the columns end.
     anchors, x = label_columns(heads, [b.label for b in bars], align)
     plot_x = x + PLOT_GAP
     vmax = max((v for b in bars for v in b.values if v is not None), default=0)
     ticks = nice_ticks(vmax)
-    # How far bars' texts go past the last tick, or half its number does.
+    # How far past the last tick the bars' texts, or half its number, reach.
     past = max(
         text_width(f"{ticks[-1]:,g}%") / 2,
         *(
@@ -383,7 +400,7 @@ def bar_chart(
     )
     plot_w = width - plot_x - PAD - past
     bars_h = n * BAR_H + (n - 1) * BAR_GAP
-    # Each row's as tall as its bars, or its label if that's of more lines.
+    # Each row is as tall as its bars, or its label if it has several lines.
     lines = [max(part.count("\n") + 1 for part in b.label) for b in bars]
     row_hs = [max(bars_h, k * LINE_H if k > 1 else 0) for k in lines]
     top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0) + HEAD_H

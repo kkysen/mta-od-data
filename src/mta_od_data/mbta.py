@@ -1,9 +1,10 @@
-"""The MBTA's GTFS, which has `pathways.txt` as the MTA's doesn't yet,
-for testing RAPTOR's pathways transfers:
-a pinned version, and a small fixture cut from it for `cargo test`.
+"""The MBTA's GTFS, for testing RAPTOR's pathways transfers,
+as it has `pathways.txt` and the MTA's doesn't yet.
+This handles a pinned version of the feed,
+and a small fixture cut from it for `cargo test`.
 
-The pinned version is fetched from the `mbta-gtfs` release,
-not the MBTA's server, which `fetch_from_mbta` is for.
+The pinned version is fetched from the `mbta-gtfs` release.
+`fetch_from_mbta` downloads from the MBTA's server instead.
 """
 
 import csv
@@ -28,28 +29,31 @@ build_app = Typer()
 # from https://cdn.mbta.com/archive/archived_feeds.txt.
 URL = "https://cdn.mbtace.com/archive/20261020.zip"
 SHA256 = "ccebf640bb8980f14602127946cfac6f06631ac11c89f773669fb82f59b82f77"
-# The release holding every pinned version,
-# each as `<feed date>-<first 8 hex of its sha256>.zip`, never overwritten:
-# a repin uploads a new asset beside the old ones.
+# The release that holds every pinned version,
+# each named `<feed date>-<first 8 hex of its sha256>.zip`.
+# Assets are never overwritten: a repin uploads a new one alongside the old ones.
 RELEASE = "mbta-gtfs"
 ASSET = f"20261020-{SHA256[:8]}.zip"
 DEFAULT_FEED = DATA / "mbta-gtfs" / "20261020.zip"
 DEFAULT_FIXTURE = ROOT / "raptor" / "tests" / "data" / "mbta-downtown"
 
-# Park St, Downtown Crossing, Government Center, and North Station:
-# an island, Green Line berths, a concourse between two stations,
-# and commuter rail behind gates of its own.
+# Park St, Downtown Crossing, Government Center, and North Station.
+# Together they have an island platform, Green Line berths,
+# a concourse between two stations,
+# and commuter rail behind its own gates.
 STATIONS = {"place-pktrm", "place-dwnxg", "place-gover", "place-north"}
 DAY = date(2026, 10, 28)
-# Trips stopping in the fixture between these, on the service day's clock.
+# Only trips whose stops in the fixture are all between these times,
+# on the service day's clock.
 FROM, UNTIL = "07:00:00", "10:00:00"
 # Light rail and subway.
 ROUTE_TYPES = {"0", "1"}
 
 README = f"""\
-A subset of the MBTA's GTFS, for `cargo test`, cut by `mta-od-data build mbta-fixture`:
-its stations {", ".join(sorted(STATIONS))}, and their light rail and subway trips
-stopping there from {FROM} to {UNTIL} on {DAY}, only at those stations.
+A subset of the MBTA's GTFS for `cargo test`, cut by `mta-od-data build mbta-fixture`.
+It has the stations {", ".join(sorted(STATIONS))},
+and the light rail and subway trips that stop at them from {FROM} to {UNTIL} on {DAY}.
+Each trip includes only its stops at those stations.
 
 From {URL}
 (sha256 {SHA256}).
@@ -99,8 +103,9 @@ def check(feed: Path) -> Path:
 
 
 def fetch_from_mbta(feed: Path) -> Path:
-    """The version at `URL`, downloaded from the MBTA to `feed`, for what checks
-    the MBTA's feeds (the pinned copy is read from the release, not from here)."""
+    """Downloads the version at `URL` from the MBTA to `feed`,
+    for code that checks the MBTA's own copy.
+    The pinned copy is read from the release, not from here."""
     feed.parent.mkdir(parents=True, exist_ok=True)
     print(f"fetching {URL}")
     retrieve(URL, feed)
@@ -125,11 +130,11 @@ def fetch_mbta() -> None:
 @build_app.command("mbta-fixture")
 def build_mbta_fixture(
     fixture: Annotated[
-        Path, Option(help="Where the subset for `cargo test` goes")
+        Path, Option(help="Directory for the `cargo test` subset")
     ] = DEFAULT_FIXTURE,
 ) -> None:
-    """Cut from the pinned MBTA GTFS version, fetched if missing,
-    the fixture RAPTOR's pathways tests read."""
+    """Cut the fixture for RAPTOR's pathways tests
+    from the pinned MBTA GTFS version, fetching it if missing."""
     feed = fetch_feed()
     fixture.mkdir(parents=True, exist_ok=True)
 
@@ -155,7 +160,7 @@ def build_mbta_fixture(
         for r in rows(z, "stop_times.txt"):
             if r["trip_id"] in trips and r["stop_id"] in stop_ids:
                 stop_times.setdefault(r["trip_id"], []).append(r)
-        # Zero-padded `HH:MM:SS`, so compared as text.
+        # Times are zero-padded to `HH:MM:SS`, so they can be compared as text.
         kept = {
             t: sts
             for t, sts in stop_times.items()

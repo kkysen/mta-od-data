@@ -1,4 +1,4 @@
-"""Walks off hand-read station drawings, on a small made-up station."""
+"""Test walks derived from hand-read station drawings, on a small made-up station."""
 
 import csv
 
@@ -25,7 +25,7 @@ DRAWING: Drawing = {
             "way": "w1",
             "start": "west",
             "ft": 0,
-            # The page is 2 px a metre, its top north.
+            # The page is 2 px per metre, with north at the top.
             "page": [(0, 200), (200, 200)],
             "stairs": {"south_stairs": 0.25},
         },
@@ -59,10 +59,12 @@ def test_up_across_and_down() -> None:
     walks = {(a, b): w for a, b, w in drawn_walks(DRAWING, platforms())}
     assert set(walks) == {("w1", "w2"), ("w2", "w1")}
     way = walks["w1", "w2"]
-    # 11 ft is 3.35 m, 6.7 m along stairs at 30 degrees, and 20 m across.
+    # 11 ft is 3.35 m, which is 6.7 m along stairs at 30 degrees.
+    # The walk also goes 20 m across.
     assert round(way.walk.metres, 1) == 20.0
     assert round(way.walk.stairs_up, 1) == round(way.walk.stairs_down, 1) == 6.7
-    # A quarter of the way from the west end, whichever end it's given from.
+    # The stairs are a quarter of the way from the west end,
+    # whichever end the distance is given from.
     assert way.along is not None and walks["w2", "w1"].along is not None
     assert round(way.length or 0) == 100
     assert min(way.along, 100 - way.along) == 25
@@ -70,7 +72,7 @@ def test_up_across_and_down() -> None:
 
 def test_a_page_fits_the_ground() -> None:
     page = np.array([(0, 0), (10, 0), (10, 20)])
-    # Turned a quarter left, at half a metre a px, and moved.
+    # The page turned a quarter turn left, at half a metre per px, and shifted.
     ground = np.array([(5, 5), (5, 10), (15, 10)])
     fit = fit_page(page, ground)
     assert np.allclose(to_ground(fit, (10, 20)), (15, 10))
@@ -81,7 +83,8 @@ def test_every_table_is_in_the_walks() -> None:
         written = {(r["from_platform"], r["to_platform"]) for r in csv.DictReader(f)}
     for path in TABLES.glob("*.json5"):
         ways = {p["way"] for p in load(path)["platforms"].values()}
-        # Each to and from some other, not every other:
+        # Each platform has a walk to some other platform and one from some other,
+        # not necessarily every other:
         # 4 Av-9 St's R platforms are only joined by way of the F and G's.
         assert {a for a, b in written if b in ways} == ways
         assert {b for a, b in written if a in ways} == ways

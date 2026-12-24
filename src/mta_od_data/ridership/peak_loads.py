@@ -1,8 +1,8 @@
-"""`mta-od-data peak-loads`: each route's and track's peak load point,
+"""`mta-od-data peak-loads`: reports each route's and track's peak load point,
 each interstation's peak load,
-and the loads into and out of Manhattan, its core, and Midtown,
-in riders an hour in one direction, against the trains' capacity
-(`peak_loads_compute.py`)."""
+and the loads into and out of Manhattan, its core, and Midtown.
+Loads are riders per hour in one direction,
+compared with the trains' capacity (`peak_loads_compute.py`)."""
 
 import re
 from collections.abc import Callable, Mapping, Sequence
@@ -85,26 +85,27 @@ HEADS = [
     "% of AW3",
     "AW3",
 ]
-# The row of an area's every track together.
+# The row for all of an area's tracks together.
 ALL = "**All, in its busiest hour**"
-# And of an average's every route or line together.
+# The row for every route or line together in an average table.
 ALL_AVERAGE = "**All, each in its peak hour**"
 
 
 def with_day(heads: Sequence[str], day_column: bool) -> list[str]:
-    """`heads`, with a `Day` before the `Peak Hour`, if it has one."""
+    """`heads`, with `Day` inserted before `Peak Hour` if `day_column`."""
     hour = heads.index("Peak Hour")
     return [*heads[:hour], *(["Day"] if day_column else []), *heads[hour:]]
 
 
 def rule(heads: Sequence[str]) -> str:
-    """A table's under `heads`, whose text is on the left, and the rest numbers."""
+    """The rule under `heads`: text columns align left, and number columns right."""
     text = {"Route", "Track", "Line", "From", "To", "Day", "Routes"}
     return table_rule("".join("l" if h in text else "r" for h in heads))
 
 
 def hourly(trains: float) -> str:
-    """A route's trains an hour, `15` or `9.3`, as they're a weekday's average."""
+    """A route's trains per hour, such as `15` or `9.3`,
+    since an average over days needn't be whole."""
     if trains < 0.05:
         return "<0.1"
     return f"{trains:.1f}".removesuffix(".0")
@@ -115,25 +116,28 @@ def hour_from(quarter: int) -> str:
 
 
 def short_hour(hour: str) -> str:
-    """`8:00 AM to 9:00 AM` as `8:00 to 9:00 AM`, for a chart,
-    and one past noon, as `11:30 AM to 12:30 PM`, on two lines."""
+    """For a chart, shortens `8:00 AM to 9:00 AM` to `8:00 to 9:00 AM`,
+    and splits an hour that crosses noon, such as `11:30 AM to 12:30 PM`,
+    over two lines."""
     short = re.sub(r" ([AP]M) to (.*\1)$", r" to \2", hour)
     return short if short != hour else hour.replace(" to ", " to \n")
 
 
 def short_line(track: str) -> str:
-    """A track's line for a chart, with `express` or `local` on its own line,
-    and without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`."""
+    """A track's line name for a chart, with `express` or `local` on its own line,
+    and without a branch's ends
+    (`Flushing: 61 St-Woodside to 34 St-Hudson Yards` becomes `Flushing`)."""
     return re.sub(r" (express|local)$", r" \n\1", track.partition(": ")[0])
 
 
 def day_cells(day: DayType | None) -> list[str]:
-    """A row's kind of day, before its hour, if it's the highest of several's."""
+    """A row's `Day` cell, which goes before its hour,
+    if the row is the highest over several kinds of day."""
     return [day.title] if day else []
 
 
 def day_hour(row: Mapping[str, str]) -> str:
-    """A row's peak hour, for a chart, and its day."""
+    """A row's peak hour and day, for a chart."""
     return day_under(short_hour(row["Peak Hour"]), row)
 
 
@@ -150,15 +154,15 @@ def cells(p: Peak) -> list[str]:
 
 
 def matched(trains: Sequence[tuple[str, str, str]]) -> tuple[str, str, str]:
-    """A chart's label's `From`, `TPH`, and `To`, from each route's:
-    its trains an hour on a line of their own,
-    beside its own station where they go from or to different ones."""
-    # Those between the same two together, in the order they're in.
+    """A chart label's `From`, `TPH`, and `To`, built from each route's.
+    Each route's trains per hour get their own line,
+    next to its own station if routes go from or to different stations."""
+    # Group routes between the same two stations, keeping their order.
     groups: dict[tuple[str, str], list[str]] = {}
     for a, tph, b in trains:
         groups.setdefault((a, b), []).append(tph)
     ends = [[stacked(x).split("\n") for x in hop] for hop in groups]
-    # A long station's name can need more lines than its routes.
+    # A long station name can need more lines than its routes do.
     heights = [
         max(len(tphs), *map(len, hop)) if len(groups) > 1 else len(tphs)
         for tphs, hop in zip(groups.values(), ends, strict=True)
@@ -173,7 +177,7 @@ def matched(trains: Sequence[tuple[str, str, str]]) -> tuple[str, str, str]:
 
     def station(end: int) -> str:
         names = {hop[end] for hop in groups}
-        # In the middle, if it's every route's.
+        # If every route shares the station, one name is shown in the middle.
         return (
             stacked(names.pop()) if len(names) == 1 else column([h[end] for h in ends])
         )
@@ -182,13 +186,13 @@ def matched(trains: Sequence[tuple[str, str, str]]) -> tuple[str, str, str]:
 
 
 class Layout:
-    """Lays loads out as tables, naming their stops and tracks."""
+    """Lays out loads as tables, naming their stops and tracks."""
 
     def __init__(self, names: Names, day_column: bool = False) -> None:
         self.names = names
-        # With the kind of day each row is on.
+        # Includes the kind of day of each row, if `day_column`.
         self.heads = with_day(HEADS, day_column)
-        # A `table` row's `From`, `TPH`, and `To` in a chart, by its first cells.
+        # Each `table` row's chart `From`, `TPH`, and `To`, keyed by its first cells.
         self.labels: dict[tuple[str, ...], tuple[str, str, str]] = {}
 
     def stop(self, stops: Sequence[str]) -> str:
@@ -221,10 +225,10 @@ class Layout:
         return out
 
     def peak_label(self, row: Mapping[str, str]) -> dict[str, str]:
-        """Where and when a `table` row's load peaks, its routes
-        and their trains an hour between the two stations,
-        as `by_trip.md`'s charts have each route's train,
-        after its line if it's a track's."""
+        """A chart label for a `table` row: where and when its load peaks,
+        and each route's trains per hour between the two stations,
+        laid out like the trains in `by_trip.md`'s charts.
+        A track's row starts with its line."""
         line = {"Line": short_line(row["Track"])} if "Track" in row else {}
         of = row["Track"] if "Track" in row else row["Route"]
         day = [row["Day"]] if "Day" in row else []
@@ -243,7 +247,8 @@ class Layout:
 def pairs(
     rows: Sequence[Load], of: Callable[[str | Track], str], measure: Measure
 ) -> list[Load]:
-    """Each route's or track's directions together, those with the most first."""
+    """Keeps each route's or track's two directions together,
+    sorting the routes or tracks with the most first."""
     top: dict[str, tuple[bool, float]] = {}
     for r in rows:
         name = of(r.of)
@@ -255,14 +260,14 @@ def pairs(
     return sorted(most_first, key=lambda r: place[of(r.of)])
 
 
-# A section's tables, by what its rows are the most of.
+# A section's tables, by the measure each one's rows are ranked on.
 type Tables = dict[Measure, list[str]]
 
 
 def section_tables(
     found: Mapping[Measure, PeakLoads], layout: Layout
 ) -> dict[str, Tables]:
-    """Each section's."""
+    """Each section's tables."""
     out: dict[str, Tables] = {}
     by = {
         Measure.RIDERS: found[Measure.RIDERS],
@@ -289,7 +294,7 @@ def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, lis
         name = area.name if not area.name.startswith("The ") else name
         out[title_case(f"{way} {name}")] = [
             *layout.table("Track", ranked(area.tracks)),
-            # Every route's, so not naming them.
+            # The total is every route's, so it doesn't list them.
             table_row(
                 ALL,
                 "",
@@ -300,7 +305,7 @@ def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, lis
     return out
 
 
-# What each table of a section with one by each measure is under.
+# Each table's summary, for a section with a table for each measure.
 TABLE_SUMMARIES = {
     Measure.RIDERS: "Table by Ridership",
     Measure.SHARE: "Table by % of Capacity",
@@ -309,7 +314,7 @@ TABLE_SUMMARIES = {
 
 @dataclass(frozen=True, slots=True)
 class Shown:
-    """A chart, as it's shown under its table."""
+    """A chart shown under its table."""
 
     summary: str
     title: str
@@ -319,7 +324,7 @@ class Shown:
 def section_body(
     tables: Tables, charts: Mapping[Measure, Sequence[Shown]], *, opened: bool
 ) -> str:
-    """Each table, and its charts below it."""
+    """Each table, with its charts below it."""
     lines: list[str] = []
     for measure, table in tables.items():
         if len(tables) > 1:
@@ -336,72 +341,113 @@ def section_body(
 
 
 INTRO = """\
-Riders per hour are in one direction, on every train leaving one stop for the next,
-over the 60 minutes with the most, starting on any quarter hour,
-and the capacities are what those trains hold.
-A route's or track's row in each direction is its peak load point:
-where it has the most riders in an hour.
-An interstation is between two stations next to each other on a track,
-so an express one passes the local stations between them,
-and each has a row in each direction, in its own busiest hour.
-By %% of capacity, each is instead where and when its trains are the fullest of AW2,
-which can be another hour, or day, with fewer riders on fewer trains.
-That's of the hours with at least 3 trains, if there are any.
-If one with fewer is fuller, as the first express of the morning can be,
-it has a row too, but not if it's a train that only runs on some of the days.
-A track's trains are every route's that go over it.
-Each of its routes has how many of its trains there are in that hour beside it,
-an average over the days, so not always whole.
 
-The average loads are over the whole of each route or line,
-of every train leaving a stop in its **peak hour**, by the minutes to its next.
-That's the 60 minutes, starting on any quarter hour,
-that riders spend the most time on its trains in, in one direction:
+The main number here is a **load**:
+how many riders are on the trains leaving one stop for the next,
+in one direction, in one hour.
+The hour is the 60 minutes with the most riders,
+and it can start on any quarter hour.
+Each load is compared with **capacity**: how many riders those same trains hold.
 
-- The **average train**'s is how full trains are, each counted alike.
-- The **average rider**'s is how full riders' trains are, each rider counted alike,
+Each row of a load table is one place in one direction:
+
+- In the route and track tables, the place is the **peak load point**:
+  where that route or track has the most riders in an hour.
+- An **interstation** is the stretch between two neighboring stations on a track.
+  On an express track, it passes the local stations in between.
+  Each interstation has a row for each direction, in its own busiest hour.
+- In the tables of loads into and out of Manhattan, its core, and Midtown,
+  each track crossing the edge of the area has a row,
+  and the last row is all of them together.
+
+In each row:
+
+- **From** and **To** are the stops the trains go between.
+- **Day**, where there is one, is which day's average the row comes from.
+- **Peak Hour** is the hour counted.
+- **Routes** shows how many of each route's trains run there in that hour:
+  `15 [1]` is 15 trains of the 1.
+  A track's trains include every route's trains that go over it.
+- **Trains** is the total number of trains.
+  Train counts are averages over many days, so they aren't always whole numbers.
+- **Riders per Hour** is the load.
+- **Guideline**, **AW2**, and **AW3** are how many riders those trains hold,
+  by three measures of capacity (explained below).
+  **%% of** each one is how full the trains are by that measure.
+
+Some sections also have a **Table by %% of Capacity**.
+Its rows show where and when the trains are fullest compared with AW2,
+which can be another place, hour, or day, with fewer riders on fewer trains.
+It only considers hours with at least 3 trains, if there are any.
+Sometimes an hour with fewer than 3 trains is fuller,
+such as when the first express of the morning runs.
+That hour then gets its own row too,
+unless it averages less than 1 train, meaning the train only runs on some days.
+
+The **Average Load** tables show how full each whole route or line is,
+not just its fullest point.
+They count every train leaving a stop during that route's or line's **peak hour**,
+and each train counts for the minutes it takes to reach its next stop.
+The peak hour is the 60 minutes, starting on any quarter hour,
+in which riders spend the most time on its trains, in one direction.
+
+- **Average Train** is how full the trains are, with every train counted equally.
+- **Average Rider** is how full a rider's train is, with every rider counted equally,
   so a packed train counts for more than an empty one.
-- They're in the **peak direction**, the one with that hour,
-  and **both ways** together in the same hour.
-- A line's express and local tracks are apart, with every route's trains on them,
-  and its **other tracks** are where it doesn't have both.
-  Its routes are those with at least 5%% of its trains' minutes in the hour,
-  the most first.
-- Riders here are an average day's of each month and day of the week,
-  so days busier than others, and trains late or bunched, aren't in either average.
+- Both are for the **peak direction**, the direction of the peak hour.
+  The **Both Ways** columns count both directions in that same hour.
+- A line's express and local tracks are listed separately,
+  each with every route's trains on them.
+  Its **other tracks** are where it doesn't have both express and local tracks.
+  The routes listed for a line are those
+  with at least 5%% of its trains' minutes in the hour, the most first.
+- The ridership data only gives an average day
+  for each month and day of the week.
+  So neither average shows days that are busier than others,
+  or the crowding from trains that are late or bunched.
 
-The capacities:
+The three measures of capacity:
 
 - **Guideline** is NYCT's loading guideline,
   as in its [Rail Fleet Asset Management Plan](https://bqrail.substack.com/p/nyc-transit-rail-fleet-asset-management)
-  and [July 2025's tables](https://www.mta.info/document/179601):
-  at the peak, as many riders as AW2 if a route's trains come every 4 minutes or less,
-  and fewer the less often they come;
-  otherwise about 125%% of the seats.
-  The peak is 7:00 to 9:30 AM and 4:00 to 6:30 PM on weekdays,
-  so an hour mostly outside them, as from 3:15 PM, is against the off-peak guideline,
+  and [July 2025's tables](https://www.mta.info/document/179601).
+  At peak times, it's as many riders as AW2
+  if a route's trains come every 4 minutes or less,
+  and fewer the less often they come.
+  At other times, it's 50 riders in an A Division car, 55 in a 60-foot car,
+  and 90 in a 75-foot car.
+  That's about 125%% of the seats, except on the R211, which has fewer seats.
+  Peak times are 7:00 to 9:30 AM and 4:00 to 6:30 PM on weekdays.
+  An hour that is mostly outside them, such as one starting at 3:15 PM,
+  is compared with the off-peak guideline,
   and so is every hour on a weekend.
-- **AW2** is every seat taken and 3 square feet a standing rider,
-  and **AW3**, a crush load, 2 square feet,
-  as NYCT's newest cars' specifications have them, like the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%%20Tech%%20Spec.pdf).
-  AW2 is the most the guideline ever is, as that's its room for a standing rider too,
-  and what the fleet plan's own volume/capacity ratios are of.
-  AW3 is worked out from AW2 and the seats.
+- **AW2** is every seat taken, plus standing riders with 3 square feet each.
+  **AW3**, a crush load, gives each standing rider 2 square feet.
+  The specifications of NYCT's newest cars define them this way,
+  such as the [R211's](https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%%20Tech%%20Spec.pdf).
+  The guideline is never more than AW2,
+  because at its highest, for frequent trains,
+  it also allows 3 square feet per standing rider.
+  The fleet plan's own volume/capacity ratios are also relative to AW2.
+  AW3 is calculated from AW2 and the number of seats.
   The older [R142](https://web.archive.org/web/20200405195752/https://transitinnovation.org/wp-content/uploads/2019/12/R142%%20Contract%%20Specification.pdf)
   and [R142A](https://web.archive.org/web/20200208062944/https://transitinnovation.org/wp-content/uploads/2019/12/R142A-Contract-Specifications.pdf)
-  specifications mean something else by both:
-  AW2 is as many standing as sitting, 68 or 80 riders a car, and AW3 is 182,
-  about 1.5 square feet a standing rider.
-  Every car here is on the newer basis, so they compare,
-  but by the R142's, the A Division's %% of AW3 would be a fifth less.
-- Each route's trains are as in NYCT's November 2025 car assignments,
-  with what's changed by these dates (`peak_loads.json5`). A car holds:
+  specifications define both differently:
+  their AW2 has as many riders standing as sitting, 68 or 80 riders a car,
+  and their AW3 is 182, about 1.5 square feet per standing rider.
+  Every car here uses the newer definitions, so the cars can be compared.
+  With the R142's definition, the A Division's %% of AW3 would be a fifth lower.
+- Each route's trains are mostly from NYCT's November 2025 car assignments.
+  The A, B, and C are updated for the R211s they run,
+  and later changes are included
+  if they were made by the dates of this report (`peak_loads.json5`).
+  A car holds:
 
 %s
 """
 
 
-# An average's share of each kind of capacity, in its table's order of columns.
+# The kinds of capacity in an average table, in column order.
 KINDS = ["% of AW2", "% of Guideline", "% of AW3"]
 AVERAGE_HEADS = [
     *(f"Average {who}, {kind}" for kind in KINDS for who in ("Rider", "Train")),
@@ -410,7 +456,7 @@ AVERAGE_HEADS = [
 
 
 def shares(sums: Sums) -> list[tuple[float, float]]:
-    """The average rider's and train's of each of `KINDS`."""
+    """The average rider's and average train's share of each of `KINDS`."""
     return [
         (sums.average_rider(kind), sums.average_train(kind))
         for kind in (sums.aw2, sums.guideline, sums.aw3)
@@ -418,7 +464,8 @@ def shares(sums: Sums) -> list[tuple[float, float]]:
 
 
 def average_table(head: str, rows: Sequence[Average]) -> list[str]:
-    """Those whose average rider's train is fullest first, then all together."""
+    """Rows with the fullest average rider's train first,
+    then a row for all of them together."""
     peak, both = Sums(), Sums()
     for r in rows:
         peak.update(r.peak_direction)
@@ -448,7 +495,8 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
 
 
 def average_label(row: Mapping[str, str]) -> dict[str, str]:
-    """An `average_table` row's route, or line and its routes, and its peak hour."""
+    """A chart label for an `average_table` row:
+    its route, or its line and routes, and its peak hour."""
     of = ("Line", "Routes") if "Line" in row else ("Route",)
     return {h: row[h] for h in of} | {"Peak Hour": day_hour(row)}
 
@@ -456,7 +504,7 @@ def average_label(row: Mapping[str, str]) -> dict[str, str]:
 def average_charts(
     markdown_out: Path | None, section: str, table: list[str], subtitle: str
 ) -> list[Shown]:
-    """An average section's charts: in the peak direction, and both ways."""
+    """The charts for an average section: the peak direction, and both directions."""
     rows = [row for row in table if not row.startswith(f"| {ALL_AVERAGE} |")]
     total = dict(zip(chart_cells(table[0]), chart_cells(table[-1]), strict=True))
     slug = slugged(section)
@@ -481,7 +529,7 @@ def average_charts(
             )
         )
     saved = save_charts(markdown_out, rows, 1, subtitle, charts)
-    # There are none if the report isn't to a file.
+    # No charts are saved unless the report is written to a file.
     return [
         Shown(summary, title, file)
         for (summary, *_), (title, file) in zip(ways, saved, strict=False)
@@ -495,10 +543,10 @@ def section_charts(
     subtitle: str,
     label: Callable[[Mapping[str, str]], Mapping[str, str]],
 ) -> dict[Measure, list[Shown]]:
-    """A section's charts, each one's summary, title, and file,
-    saved beside the report by `save_charts`:
-    by riders and by capacity, in each's busiest hour,
-    and by how full of its capacity each is, in its fullest."""
+    """A section's charts, saved beside the report by `save_charts`,
+    with each chart's summary, title, and file.
+    The charts by ridership and by capacity show each place in its busiest hour.
+    The chart by % of capacity shows each place in its fullest hour."""
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
         "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
@@ -507,7 +555,8 @@ def section_charts(
             "Each Interstation's Peak Load, Each Way",
         ),
     }.get(section, (slugged(section), f"{section}, by Track"))
-    # An area's total is many times any of its tracks, so it's not a bar with them.
+    # An area's total is many times larger than any one track's,
+    # so it goes in the chart's note instead of being a bar.
     rows: Tables = {}
     notes: dict[Measure, str] = {}
     for measure, table in tables.items():
@@ -530,7 +579,7 @@ def section_charts(
         label=label,
         align=align,
         shares={"AW2": "% of AW2", "Guideline": "% of Guideline"},
-        # Each capacity's is as in the other chart.
+        # Each capacity has the same color as in the other chart.
         colors=(0, 2, 1),
     )
     capacity = Chart(
@@ -576,9 +625,10 @@ def shown(
     subtitle: str,
     charts: Mapping[str, Chart],
 ) -> list[Shown]:
-    """`charts` of `table`, by their summaries, saved beside the report."""
+    """Saves `charts` of `table` beside the report,
+    keyed by their summaries."""
     saved = save_charts(markdown_out, table, 1, subtitle, list(charts.values()))
-    # There are none if the report isn't to a file.
+    # No charts are saved unless the report is written to a file.
     return [
         Shown(summary, title, file)
         for summary, (title, file) in zip(charts, saved, strict=False)
@@ -592,7 +642,8 @@ def slugged(section: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Found:
-    """What a page is of: one kind of day's, or the highest of several's."""
+    """A report page's data: for one kind of day,
+    or the highest over several kinds."""
 
     peaks: Mapping[Measure, PeakLoads]
     routes: list[Average]
@@ -600,7 +651,7 @@ class Found:
 
 
 def found_on(day: DayType, over: Dates, tracks: Tracks, config: Config) -> Found:
-    # Every hour of a weekend is against the off-peak guideline.
+    # Every weekend hour is compared with the off-peak guideline.
     config = replace(config, peak_periods=[]) if day.weekend else config
     return Found(
         loads(train_rows(over), tracks, config, over.days),
@@ -621,13 +672,13 @@ def highest(by_day: Mapping[DayType, Found]) -> Found:
     )
 
 
-# The highest's section comparing the kinds of day it's of.
+# The section of the main report that compares the kinds of day.
 BY_DAY = "By Day"
 BY_DAY_HEADS = ["Peak Hour", "Riders per Hour", "% of AW2"]
 
 
 def by_day_table(by_day: Mapping[DayType, Found], measure: Measure) -> list[str]:
-    """Each route's peak load on each kind of day, those with the most first."""
+    """Each route's peak load on each kind of day, the largest first."""
     peaks: dict[str, dict[DayType, Peak]] = {}
     for day, found in by_day.items():
         for x in found.peaks[measure].routes:
@@ -696,7 +747,7 @@ def by_day_charts(
 
 @dataclass(frozen=True, slots=True)
 class Pages:
-    """What every kind of day's report shares."""
+    """What the reports for every kind of day share."""
 
     names: Names
     config: Config
@@ -704,7 +755,7 @@ class Pages:
     manifest: Sequence[Mapping[str, str]]
     fare_evasion: bool
     produced_by: str
-    # Whether there's a report for each kind of day, to link to.
+    # Whether there are reports for each kind of day to link to.
     each_day: bool
 
     def write(
@@ -714,14 +765,15 @@ class Pages:
         by_day: Mapping[DayType, Found],
         markdown_out: Path | None,
     ) -> None:
-        """`day`'s report, or without one, that of the highest of `by_day`'s."""
+        """Writes `day`'s report, or if `day` is `None`,
+        the report of the highest over `by_day`."""
         out = markdown_out and day_out(markdown_out, day)
         if out:
             out.parent.mkdir(exist_ok=True)
         of = [day] if day else list(by_day)
         evaders = " with fare evaders" if self.fare_evasion else ""
         subtitle, riders = described(of, self.manifest, evaders, "each load")
-        # The highest's comparison is of each day's own.
+        # The span of dates, for the by-day comparison's subtitle.
         span = subtitle.rpartition(", ")[2]
 
         layout = Layout(self.names, day_column=day is None)
@@ -742,7 +794,7 @@ class Pages:
             section: section_charts(out, section, table, subtitle, layout.peak_label)
             for section, table in peaks.items()
         }
-        # The averages are between the whole system's peaks and the areas'.
+        # The averages go between the system-wide peaks and the area sections.
         system = ("By Route", "By Track", "By Interstation")
         sections = {s: peaks[s] for s in system} | averaged
         if day is None:
@@ -754,7 +806,7 @@ class Pages:
                 of,
             )
         sections |= peaks
-        # The same by either.
+        # These counts are the same for either measure.
         got = found.peaks[Measure.RIDERS]
         report = [
             f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
@@ -767,9 +819,10 @@ class Pages:
             riders,
             *(INTRO % "\n".join(self.per_car())).splitlines(),
             "",
-            f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the trains' "
-            f"{got.trips:,.0f} runs between two stops a day "
-            "are on no track in `lines.json5`, as on some reroutes, so on none here.",
+            f"({got.off_lines / got.trips:.1%}) {got.off_lines:,.0f} of the "
+            f"{got.trips:,.0f} daily train runs between two stops "
+            "are on no track in `lines.json5`, for example because of reroutes. "
+            "The track, interstation, and line numbers leave them out.",
             "",
             f"Produced by `{self.produced_by}`.",
             *(
@@ -780,7 +833,7 @@ class Pages:
                     *collapsible_section(
                         title,
                         section_body(tables, charts[title], opened=not out),
-                        # Closed, as there are many, to find one by its heading.
+                        # Closed in a file: there are many, and headings help find one.
                         opened=not out,
                     ),
                 )
@@ -789,7 +842,7 @@ class Pages:
         write("\n".join(report) + "\n", out)
 
     def per_car(self) -> list[str]:
-        # Open, unlike the others, as it's short and has no chart.
+        # Open, unlike the other sections, since it's short and has no chart.
         lines = [
             details(opened=True),
             "<summary>What Each Car Holds</summary>",
@@ -810,29 +863,37 @@ def peak_loads(
     ctx: Context,
     fare_evasion: Annotated[
         bool,
-        Option(help="Count fare evaders too: riders over 1 less the evasion rate"),
+        Option(
+            help="Also count fare evaders, dividing riders by 1 minus the evasion rate"
+        ),
     ] = True,
-    lines: Annotated[Path, Option(help="The lines' tracks")] = DEFAULT_LINES,
+    lines: Annotated[
+        Path, Option(help="The file of each line's tracks")
+    ] = DEFAULT_LINES,
     month: Annotated[
         str | None,
-        Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
+        Option(
+            help="Route only the dates in this month (YYYY-MM), "
+            "instead of all the dates the reports use"
+        ),
     ] = None,
     each_day: Annotated[
         bool,
         Option(
-            help="Write each kind of day's too, weekdays', weekends', "
-            "and each day of the week's, in folders beside --markdown-out"
+            help="Also write reports for weekdays, weekends, "
+            "and each day of the week, in folders beside --markdown-out"
         ),
     ] = False,
     markdown_out: Annotated[
         Path | None, Option(help="Write the report here, not to stdout")
     ] = None,
 ) -> None:
-    """Each route's and track's peak load point, each interstation's peak load,
-    and loads into and out of Manhattan, its core, and Midtown,
-    against guideline, AW2, and AW3 capacity,
-    on whichever of an average weekday, Saturday, or Sunday each is highest."""
-    # Here, not at the top: `builds` imports `platforms`,
+    """Report each route's and track's peak load point,
+    each interstation's peak load,
+    and the loads into and out of Manhattan, its core, and Midtown,
+    compared with guideline, AW2, and AW3 capacity.
+    Each load is the highest of the weekday, Saturday, and Sunday averages."""
+    # Imported here, not at the top, because `builds` imports `platforms`,
     # which imports this package.
     from mta_od_data.builds import report_dates, routed
 
@@ -842,7 +903,7 @@ def peak_loads(
     manifest = routed(start=start, end=end, weekends=True)
     evasion = None
     if fare_evasion:
-        # Trains past midnight on the last date are on the next.
+        # Trains running past midnight on the last date count on the next date.
         evasion = filled(load_fare_evasion(None), end + timedelta(days=1))
     load_trip_stops(manifest, evasion)
     load_hops()

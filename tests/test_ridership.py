@@ -24,7 +24,7 @@ from mta_od_data.ridership.compute import (
     trunk_hops,
 )
 
-# `riders`' columns: one.
+# `riders` has a single column.
 NAMES = ["r0"]
 
 
@@ -40,7 +40,8 @@ def test_route_groups_split_variants_only_beside_them() -> None:
 
 @pytest.fixture
 def riders(tmp_path: Path) -> PathRiders:
-    """Paths' average riders, with their legs loaded, as `ridership` reads them."""
+    """The average riders of some paths, with their legs loaded,
+    as `ridership` reads them."""
     rows = [
         # A change between two routes at the same stop.
         ("N R01>R11 | R R11>R13", 1.0),
@@ -67,7 +68,8 @@ def riders(tmp_path: Path) -> PathRiders:
 
 
 def by_stop(rows: list[tuple[Any, ...]]) -> dict[tuple[Any, ...], tuple[Any, ...]]:
-    """`place_rows`' rows by (stop, direction), each one platform here."""
+    """`place_rows`' rows, keyed by (stop, direction).
+    Each key has one platform here."""
     return {tuple(r[:2]): tuple(r[-5:]) for r in rows}
 
 
@@ -78,13 +80,13 @@ def test_place_counts_boardings_alightings_and_transfers(riders: PathRiders) -> 
     got = by_stop(place_rows(False, NAMES))
     # (riders on + off, on, off, transfers on + off, staying on)
     assert got[("R11", "S")] == (2.0, 1.0, 1.0, 2.0, 0.0)
-    # The N alights and the R boards at R11 on one platform.
+    # At R11, riders get off the N and onto the R on the same platform.
     assert {r[2] for r in place_rows(False, NAMES) if r[0] == "R11"} == {"p2"}
     assert got[("R01", "S")] == (1.0, 1.0, 0.0, 0.0, 0.0)
     # No direction known for the walk's stations.
     assert got[("127", "")] == (2.0, 0.0, 2.0, 2.0, 0.0)
     assert got[("R16", "")] == (10.0, 2.0, 8.0, 2.0, 0.0)
-    # The Q stays on past 72 St and the rest, and only stops there.
+    # At 72 St, riders on the Q only stay on, as at the other stops on the way.
     assert got[("Q03", "")] == (0.0, 0.0, 0.0, 0.0, 8.0)
 
 
@@ -93,10 +95,11 @@ def test_route_filter_merges_same_stop_changes(riders: PathRiders) -> None:
     route_groups_table(groups)
     build_events(kept, NAMES, merge=True)
     got = by_stop(place_rows(False, NAMES))
-    # The N to R change at R11 is one ride: neither off nor on there, but staying on.
+    # The N to R change at R11 is merged into one ride,
+    # so riders there don't get off or on, but stay on.
     assert got[("R11", "S")] == (0.0, 0.0, 0.0, 0.0, 1.0)
     assert got[("R01", "S")] == (1.0, 1.0, 0.0, 0.0, 0.0)
-    # The W after a walk is still a transfer on.
+    # Boarding the W after a walk still counts as a transfer.
     assert got[("R16", "")] == (2.0, 2.0, 0.0, 2.0, 0.0)
 
 

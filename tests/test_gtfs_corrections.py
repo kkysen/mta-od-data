@@ -1,4 +1,5 @@
-"""Stops the MTA's timetables have by mistake are left out of a feed's copy."""
+"""A corrected copy of a feed leaves out stops
+that the MTA's timetables include by mistake."""
 
 from pathlib import Path
 from zipfile import ZipFile

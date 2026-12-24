@@ -90,7 +90,7 @@ class RegionalFlowResult:
             f"{self.inter:>12,.0f} ({self.pct(self.inter):5.1f}%)"
         )
         print(
-            f"  Intra (same side throughout, either side):      "
+            f"  Intra (starts and ends on the same side):       "
             f"{self.intra:>12,.0f} ({self.pct(self.intra):5.1f}%)"
         )
 
@@ -101,6 +101,11 @@ class RegionalFlowResult:
         lines.append("## Headline Numbers")
         lines.append("")
         lines.append(f"Total: {self.total_riders:,.0f} riders/{day_type}")
+        lines.append("")
+        lines.append(
+            "Inter is trips that cross the region's boundary, in either direction. "
+            "Intra is trips that start and end on the same side of it."
+        )
         lines.append("")
         lines.append(table_row("Flow", "Riders", "% Total"))
         lines.append(table_rule("lll"))
@@ -198,7 +203,7 @@ def regional_flow(
     day_type: Annotated[DayType, Option()] = DayType.WEEKDAY,
     days: Annotated[
         str | None,
-        Option(help="Comma-separated exact 'Day of Week' values, overrides --day-type"),
+        Option(help="Comma-separated exact 'Day of Week' values; overrides --day-type"),
     ] = None,
     region: Annotated[
         RegionPreset, Option(help="Named region preset")
@@ -232,24 +237,22 @@ def regional_flow(
     ] = None,
     csv_out: Annotated[
         Path | None,
-        Option(help="Optional: dump classified per-OD-pair rows here"),
+        Option(help="Optional: write every classified OD pair to this CSV file"),
     ] = None,
     markdown_out: Annotated[
         Path | None,
         Option(help="Optional: write a markdown report here"),
     ] = None,
-    top_n: Annotated[
-        int, Option(help="Row count for the markdown top-pairs table")
-    ] = 25,
+    top_n: Annotated[int, Option(help="Rows in the markdown top pairs table")] = 25,
 ) -> None:
     """Analyze how ridership flows across a region's boundary: what share of
-    riders go from outside the region into it, from inside out, stay inside
-    it, or never touch it at all.
+    riders travel into the region, travel out of it, stay inside it,
+    or stay outside it.
 
-    Unlike `one-seat-rides`, this is system-wide
-    (no route filter, no side of a single junction):
-    every origin/destination pair in the data
-    is classified by whether each end falls inside the given region.
+    Unlike `one-seat-rides`, this covers the whole system,
+    with no route filter and no junction.
+    Every origin/destination pair in the data
+    is classified by whether each end is inside the region.
 
     \b
     Examples:
@@ -313,8 +316,8 @@ def regional_flow(
         raise SystemExit(1) from e
     n_distinct_days = coverage.n_days
 
-    # No origin filter, unlike `one-seat-rides`: every trip has some
-    # relationship to the region.
+    # Unlike `one-seat-rides`, there's no origin filter,
+    # since every trip is classified relative to the region.
     pairs_query = f"""
         SELECT "Origin Station Complex ID" AS origin_id,
                "Destination Station Complex ID" AS dest_id,
@@ -337,8 +340,9 @@ def regional_flow(
     in_in = in_out = out_in = out_out = 0.0
     n_ids = len(complexes_by_id)
     for origin_id, dest_id, riders in pairs:
-        # An id past the end is the one case an index can't answer for;
-        # one the file merely lacks resolves to a `MissingComplex`,
+        # Indexing can't handle an ID past the end, so check for that here.
+        # An ID missing from the middle of the file
+        # gives a `MissingComplex` instead,
         # which raises `MissingComplexError` when read below.
         if origin_id >= n_ids or dest_id >= n_ids:
             missing_id = origin_id if origin_id >= n_ids else dest_id
@@ -364,9 +368,9 @@ def regional_flow(
         else:
             out_out += riders
 
-        # Bare names, not `display()`:
-        # with no route universe to narrow against,
-        # a merged complex's full route list would just be noise.
+        # This uses plain names instead of `display()`.
+        # There's no set of analyzed routes to filter by,
+        # so a merged complex's full route list would only add clutter.
         rows.append(
             FlowRow(
                 origin_id=origin_id,
@@ -400,9 +404,9 @@ def regional_flow(
             "",
             f"Scenario: average {day_type} ridership ({n_distinct_days} distinct "
             f"days in the data, {coverage.first_month} to "
-            f"{coverage.last_month}), every "
-            f"origin/destination pair classified by whether each end falls "
-            f"inside {result.region_name}.",
+            f"{coverage.last_month}). Every origin-destination (OD) pair is "
+            f"classified by whether its origin and its destination are inside "
+            f"{result.region_name}.",
             "",
             f"Produced by `{invocation}`.",
             "",

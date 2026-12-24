@@ -1,7 +1,8 @@
 """The report of `mta-od-data analyze free-transfers`:
-which transfers out of the system would save riders the most time if they were free.
+which transfers that require leaving the system
+would save riders the most time if they were free.
 
-`free_transfers_compute.py` has what it computes, and how.
+`free_transfers_compute.py` describes what it computes and how.
 """
 
 import sys
@@ -33,7 +34,7 @@ def _duration(secs: float) -> str:
 
 
 def _hours(secs: float) -> str:
-    """A day's rider time, `secs`, as `h:mm`."""
+    """`secs`, the total rider time over a day, as `h:mm`."""
     h, m = divmod(round(secs / 60), 60)
     return f"{h:,}:{m:02}"
 
@@ -53,24 +54,25 @@ def render_markdown(
         table_rule("lr"),
         table_row("Riders on an average weekday", f"{totals.riders:,.0f}"),
         table_row(
-            "Riders making a free transfer out of the system",
+            "Riders making a free transfer that requires leaving the system",
             f"({totals.with_transfers / totals.riders:.1%}) "
             f"{totals.with_transfers:,.0f}",
         ),
         table_row("Rider time saved a day (h:mm)", _hours(saved)),
         table_row("By riders making a free transfer", _hours(totals.saved_with)),
         table_row(
-            "By the rest, splitting differently (not attributed)",
+            "By other riders, who change paths (not attributed to a transfer)",
             _hours(totals.saved_without),
         ),
         table_row(
-            "Time saved per rider making one",
+            "Time saved per rider making a free transfer",
             _duration(totals.saved_with / totals.with_transfers),
         ),
         "",
         f"## {min(top_n, len(pairs))} Transfers Saving the Most",
         "",
-        "Each way's riders are in the order the transfer names its complexes.",
+        "`Each way` counts riders in each direction: first from the complex "
+        "named first under `Transfer` to the other, then the reverse.",
         "",
         "| # | Transfer | Walk | Riders a day | Each way "
         "| Rider time saved a day (h:mm) | Time saved per rider |",
@@ -91,14 +93,16 @@ def render_markdown(
         )
     lines += [
         "",
-        f"## {min(top_n, len(transferring))} Complexes Whose Transfers Change the Most",
+        f"## {min(top_n, len(transferring))} Complexes Where Transfers Change the Most",
         "",
-        "Riders changing trains at each complex, today and with free walks: "
-        "each change from one ride to the next counted once "
-        "at each complex it gets off or on at (once if both), "
-        "as `mta-od-data ridership`'s Riders Transferring counts them, "
-        "but of the riders above, as routed, without fare evaders, "
-        "and by the MTA's complexes alone, not combined ones like Times Sq's.",
+        "How many riders change trains at each complex, today and with free "
+        "walks. Each change from one train to the next counts once at the "
+        "complex where the rider gets off and once at the complex where they "
+        "get on, or only once if those are the same. Riders Transferring in "
+        "`mta-od-data ridership` counts changes the same way. Unlike it, this "
+        "table covers only the riders above, as routed, without fare evaders, "
+        "and it uses only the MTA's station complexes, not combined ones like "
+        "Times Sq's.",
         "",
         "| # | Complex | Riders transferring today | With free walks | Change |",
         table_rule("rlrrr"),
@@ -133,18 +137,18 @@ CSV_FIELDS = [
 def free_transfers(
     ctx: Context,
     top_n: Annotated[
-        int, Option(help="Transfers, and complexes, to list in the report")
+        int, Option(help="How many transfers and complexes the report lists")
     ] = 50,
     csv_out: Annotated[Path | None, Option(help="Every transfer, as CSV")] = None,
     month: Annotated[
         str | None,
-        Option(help="Route only this month's dates, YYYY-MM, not all the reports'"),
+        Option(help="Route only this month (YYYY-MM), not all the reports' dates"),
     ] = None,
     markdown_out: Annotated[Path | None, Option(help="The report")] = None,
 ) -> None:
-    """Which transfers out of the system would save riders the most time if free,
-    and how much."""
-    # Here, not at the top: `builds` imports `scale_od`,
+    """Which transfers that require leaving the system
+    would save riders the most time if free, and how much."""
+    # Imported here to avoid a cycle: `builds` imports `scale_od`,
     # which imports `analyze.common`, and so this package.
     from mta_od_data.builds import report_dates, routed
 
@@ -184,24 +188,27 @@ def free_transfers(
         print(f"wrote {csv_out}", file=sys.stderr)
     if markdown_out:
         preamble = [
-            "# Free Transfers Out of the System",
+            "# Free Transfers That Require Leaving the System",
             "",
-            "Which transfers out of the system would save riders the most time "
-            "if they were free, on an average weekday "
-            f"({compared.days} weekdays, as `assign-range` routes them): "
-            "routed as today, where the only free ones are "
-            "Lexington Av/59 St and 63 St's and Junius St and Livonia Av's, "
-            "and with every walk between complexes on the streets free, "
-            "out one entrance and in another, all at once.",
+            "This report shows which transfers that require leaving the system "
+            "would save riders the most time if they were free, on an average "
+            f"weekday ({compared.days} weekdays, routed by `assign-range`). "
+            "It compares two routings. One is today's, where the only free "
+            "transfers that require leaving the system are between Lexington "
+            "Av/59 St and 63 St, and between Junius St and Livonia Av. The other "
+            "makes every walk between station complexes on the streets free "
+            "(out one entrance and in another), all at once.",
             "",
-            "A path's time saved is its OD row's mean journey as today less its own, "
-            "from entering to leaving the train, "
-            "split evenly between the transfers out of the system it makes. "
-            "Two transfers serving the same riders split them, "
-            "so either alone would save more than its share here. "
-            "Changes between a complex's stations take `transfers.txt`'s flat times, "
-            "mostly 180s, until the MTA publishes pathways. "
-            "See `free_transfers_compute.py` for the rest.",
+            "A path is one way of making a trip between an origin and a "
+            "destination. The time a path saves is today's average journey time "
+            "for that origin-destination (OD) row minus the path's own journey "
+            "time, both from entering the system to leaving the train. That "
+            "saving is split evenly between the transfers that require leaving "
+            "the system that the path makes. Two transfers that serve the same "
+            "riders split those riders, so either one alone would save more than "
+            "its share here. Transfers between stations within a complex take "
+            "the fixed times in `transfers.txt`, mostly 3:00, until the MTA "
+            "publishes pathways. See `free_transfers_compute.py` for details.",
             "",
             f"Produced by `{produced_by(ctx)}`.",
             "",

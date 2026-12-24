@@ -30,8 +30,8 @@ app = Typer()
 def prefer_primary(
     routes: frozenset[str], primary_routes: frozenset[str]
 ) -> frozenset[str]:
-    """A rider with the choice takes the express,
-    so a merely-present local isn't worth listing alongside it."""
+    """A rider who can choose takes the express,
+    so a local that also serves the trip isn't listed alongside it."""
     return (routes & primary_routes) or routes
 
 
@@ -47,7 +47,7 @@ class PairRow:
     one_seat: bool
     close: bool
     dist_m: float
-    # None for `1-seat` rows, which are 0m by construction.
+    # None for `1-seat` rows, whose distance is always 0m.
     near_station: str | None
 
 
@@ -56,8 +56,8 @@ class DestStats:
     name: str
     total: float = 0.0
     one_seat: float = 0.0
-    # Only `xfer` rows carry a close/dist signal,
-    # `1-seat` rows being 0m by construction.
+    # Only `xfer` rows have a meaningful close flag and distance,
+    # since `1-seat` rows are always 0m.
     many_seat_classified: float = 0.0
     many_seat_close: float = 0.0
     many_seat_dist_weighted: float = 0.0
@@ -107,7 +107,7 @@ class ScenarioResult:
 
     @property
     def close_one_seat_pct(self) -> float:
-        """Of the riders without a direct one-seat ride,
+        """The percentage of riders without a direct one-seat ride,
         not of total ridership."""
         return (
             100 * self.close_one_seat_riders / self.classified_many_seat_riders
@@ -128,6 +128,7 @@ class ScenarioResult:
         *,
         show_label: bool,
         day_type_label: str,
+        origin_side: str,
         dest_side: str,
         close_threshold_m: float,
     ) -> None:
@@ -135,7 +136,7 @@ class ScenarioResult:
             print(f"\n=== Scenario: {self.label} ===")
         else:
             print(
-                f"\n=== Scope: origin in {{south of boundary}}, destination "
+                f"\n=== Scope: origin {origin_side} of boundary, destination "
                 f"{dest_side} of boundary, day-type={day_type_label} ==="
             )
         print(f"Average {day_type_label} ridership: {self.total_riders:,.0f}")
@@ -170,7 +171,7 @@ class ScenarioResult:
         complexes_by_id: ComplexesById,
         origin_ids: list[int],
     ) -> None:
-        print("\n=== Per-origin-station breakdown (avg weekday riders) ===")
+        print("\n=== Per-origin-station breakdown (average riders) ===")
         for cid in origin_ids:
             name = complexes_by_id[cid].display()
             total, one_seat = self.per_origin[cid]
@@ -179,7 +180,7 @@ class ScenarioResult:
 
         print(
             "\n=== Per-destination-station breakdown "
-            "(avg weekday riders, sorted by total) ==="
+            "(average riders, sorted by total) ==="
         )
 
         def dest_total(d: DestStats) -> float:
@@ -207,9 +208,9 @@ class ScenarioResult:
             lines.append(self.corridor_scenario_note)
             lines.append("")
 
-        # These are the comparison table's own columns,
-        # so they'd just be repeated under every section
-        # when that table is present.
+        # The comparison table already has these figures as columns,
+        # so when that table is present,
+        # they aren't repeated under every section.
         headline: list[str] = []
         if not show_label:
             headline.append(
@@ -227,18 +228,18 @@ class ScenarioResult:
             )
             if self.corridor_scenario_active:
                 scope_note = "under this scenario "
-                own_routes_desc = "their own corridor's assigned trunk"
+                own_routes_desc = "the trunk assigned to their corridor"
             else:
                 scope_note = ""
-                own_routes_desc = "one of their origin's own routes"
+                own_routes_desc = "a route serving their origin"
             headline.append(
                 f"- **Close one-seat rides: {close_pct:.1f}%** of the riders "
                 f"without a direct one-seat ride {scope_note}"
                 f"({self.close_one_seat_riders:,.0f} of "
-                f"{self.classified_many_seat_riders:,.0f}) are within "
-                f"{close_threshold_m:.0f}m of a station on {own_routes_desc}: "
-                f"no train change, just a short walk at the end to reach "
-                f"their actual destination."
+                f"{self.classified_many_seat_riders:,.0f}) have a destination "
+                f"within {close_threshold_m:.0f}m of a station on "
+                f"{own_routes_desc}. They don't need to change trains, "
+                f"only walk a short way at the end."
             )
         if not show_label and self.total_riders:
             effective_pct = 100 * self.effective_one_seat_riders / self.total_riders
@@ -248,9 +249,9 @@ class ScenarioResult:
             headline.append(
                 f"- **Effective one-seat rides (direct + close): "
                 f"{effective_pct:.1f}%** ({self.effective_one_seat_riders:,.0f}/"
-                f"{day_type_label}), direct one-seat riders plus the close "
-                f"one-seat riders above, i.e. riders who wouldn't feel a worse "
-                f"trip{scenario_note}."
+                f"{day_type_label}). These are the direct one-seat riders plus "
+                f"the close one-seat riders above, meaning the riders whose "
+                f"trips wouldn't get worse{scenario_note}."
             )
         if headline:
             lines.append(f"{h2} Headline Numbers")
@@ -312,8 +313,9 @@ class ScenarioResult:
         )
         lines.append("")
         lines.append(
-            "Sorted by each destination's one-seat ridership (i.e. its share of the "
-            f"{self.one_seat_riders:,.0f}/{day_type_label} one-seat total)."
+            "Sorted by the number of one-seat riders going to each destination, "
+            f"out of {self.one_seat_riders:,.0f}/{day_type_label} "
+            "one-seat riders in total."
         )
         lines.append("")
         lines.append(
@@ -380,21 +382,20 @@ def classify_one_seat(
     primary_routes: frozenset[str],
     origin_reachable_primary_routes: frozenset[str],
 ) -> tuple[bool, frozenset[str]]:
-    """A trip is one-seat if some shared route
-    actually crosses the boundary junction (a primary route),
-    or if no primary route the origin could actually reach without a
-    transfer (its own physical line's express partners,
-    e.g. D/N for an R rider) serves the destination either:
-    riding the non-primary connection (e.g. R) the whole way
-    isn't standing in for a junction crossing that never really happens,
-    since switching to the assumed express and back
-    wouldn't have been faster.
+    """A trip is one-seat if the origin and destination share a route
+    that crosses the boundary junction (a primary route).
+    It's also one-seat if they share a non-primary route,
+    and no primary route that the origin's riders can reach without a transfer
+    (the express routes on the same physical line, such as D/N for an R rider)
+    serves the destination either.
+    In that case, riders take the non-primary route (such as R) the whole way,
+    because switching to an express and back wouldn't have been faster.
 
     A primary route that serves the destination
-    only via some *other* transfer doesn't count:
+    only through some *other* transfer doesn't count.
     DeKalb Av (B,Q,R) has no D/N,
-    so an R-only origin has no real express alternative there,
-    and this is one-seat via R."""
+    so riders from an R-only origin have no real express alternative there,
+    and this trip is one-seat via R."""
     shared = origin_routes & dest_routes & routes
     is_one_seat = bool(shared) and (
         bool(shared & primary_routes)
@@ -452,10 +453,10 @@ def run_scenario(
     verbose: bool,
 ) -> ScenarioResult:
     # A scenario reassigns only the primary routes,
-    # the ones that actually interline at the junction:
-    # deinterlining can't move a route that never used it
-    # (e.g. R, which never crosses DeKalb),
-    # and a station touching both corridors keeps access to both
+    # which are the ones that actually interline at the junction.
+    # Deinterlining can't move a route that never used the junction
+    # (such as R, which never crosses DeKalb),
+    # and a station on both corridors keeps access to both
     # assignments.
     effective_origin_routes: dict[int, frozenset[str]] = {}
     if verbose:
@@ -494,8 +495,8 @@ def run_scenario(
                 f"effective_routes={sorted(effective_origin_routes[cid])}"
             )
 
-    # Only now that this scenario's reassignment is known:
-    # it decides which stations serve which corridor.
+    # This is built only now, because this scenario's reassignment
+    # decides which stations serve which corridor.
     min_dist_to_corridor = make_min_dist_to_corridor(effective_origin_routes)
 
     one_seat_riders = 0.0
@@ -503,8 +504,8 @@ def run_scenario(
     close_one_seat_riders = 0.0
 
     rows: list[PairRow] = []
-    # The same per-row narrowing as `dest_name`, unioned across origins
-    # for the aggregate table below.
+    # Each destination's routes, narrowed as `dest_name` is for each row,
+    # and combined across origins for the per-destination table.
     dest_route_union: dict[int, set[str]] = {}
     for origin_id, dest_id, riders in scoped:
         origin = complexes_by_id[origin_id]
@@ -524,24 +525,23 @@ def run_scenario(
         xfer_applicable_routes: frozenset[str] | None = None
         if not is_one_seat:
             # How far a rider without a one-seat ride would have to walk
-            # to reach their own corridor's routes.
-            # Close enough, and that's a "close one-seat ride"
-            # (get off a short walk away, no train change)
-            # rather than a transfer.
+            # from a station on their own corridor's routes to the destination.
+            # If it's close enough, that's a "close one-seat ride":
+            # they get off a short walk away instead of changing trains.
             dist_m, near_station = min_dist_to_corridor(
                 dest,
-                # Unscoped, a station's unrelated service
-                # (e.g. F/G alongside its R) would credit "close"
-                # via a line unrelated to the junction being analyzed.
+                # Without this filter, a station's other service
+                # (such as F/G alongside its R) could count a trip as "close"
+                # through a line unrelated to the junction being analyzed.
                 effective_origin_routes[origin_id] & routes_set,
             )
             close = dist_m <= close_threshold_m
             if dist_m == 0.0:
-                # The origin's own corridor stops right here,
-                # so the rider is exiting rather than changing stations.
+                # The origin's own corridor stops at the destination,
+                # so the rider exits here without walking to another station.
                 # A rider with an express option on their own line
-                # (e.g. R's 4th Av line also carries D and N)
-                # is assumed to have ridden that instead, being faster.
+                # (such as D and N on the R's 4th Av line)
+                # is assumed to have taken the express, since it's faster.
                 xfer_applicable_routes = (
                     origin_express_partners.get(origin_id, frozenset()) & dest_routes
                 )
@@ -549,17 +549,18 @@ def run_scenario(
             if close:
                 close_one_seat_riders += riders
         else:
-            # A one-seat ride's own route already stops somewhere in
-            # this complex, so there's no walk to model,
-            # and no way to tell which station of a merged complex
-            # a rider used anyway, the source data being per-complex.
+            # The one-seat route already stops somewhere in this complex,
+            # so there's no walk to model.
+            # The source data is per complex,
+            # so we couldn't tell which station of a merged complex
+            # the rider used anyway.
             close, dist_m = True, 0.0
 
         if is_one_seat:
-            # The routes actually ridden pin down which station
-            # of a merged complex the rider lands on, at both ends.
-            # An `xfer` ride's arrival route isn't in the data at all,
-            # so it contributes nothing here rather than its full list.
+            # The routes ridden show which station of a merged complex
+            # the rider uses at both ends.
+            # The data doesn't say which route an `xfer` rider arrives on,
+            # so `xfer` rows without an express option add nothing here.
             ridden_routes = prefer_primary(shared, primary_routes_set)
             dest_route_union.setdefault(dest_id, set()).update(ridden_routes)
             dest_name = dest.display(ridden_routes)
@@ -571,11 +572,11 @@ def run_scenario(
                 effective_origin_routes[origin_id] & routes_set
             )
         else:
-            # A real transfer, to whichever of the destination's own
-            # in-scope routes.
-            # None of them can be ones the origin's corridor already has,
-            # which would have made this a `1-seat` row,
-            # so this is "the other corridor" without computing it.
+            # A real transfer to one of the destination's routes
+            # among those analyzed.
+            # The origin's corridor can't have any of these routes,
+            # or this would be a `1-seat` row,
+            # so they're the other corridor's routes without having to check.
             dest_name = dest.display(
                 prefer_primary(dest.routes & routes_set, primary_routes_set)
             )
@@ -605,7 +606,6 @@ def run_scenario(
         )
 
     # Only meaningful under a corridor scenario:
-    # `close_one_seat_riders` is 0 in baseline mode.
     effective_one_seat_riders = one_seat_riders + close_one_seat_riders
 
     per_origin: dict[int, list[float]] = {cid: [0.0, 0.0] for cid in origin_ids}
@@ -639,12 +639,12 @@ def run_scenario(
             f"Deinterlining scenario: {origin_corridor_a_label} served by "
             f"{','.join(sorted(corridor_a_assigned_primary))}; "
             f"{origin_corridor_b_label} served by "
-            f"{','.join(sorted(corridor_b_assigned_primary))} (each origin's "
-            f"one-seat eligibility swaps in these assigned primary routes in "
-            f"place of its real current primary routes; any non-primary route "
-            f"it already has (e.g. [R], which never crosses the junction) is "
-            f"unaffected, and a station touching both corridors keeps access "
-            f"to both)."
+            f"{','.join(sorted(corridor_b_assigned_primary))}. To decide which "
+            f"trips are one-seat rides, each origin's current primary routes "
+            f"(the ones that cross the junction) are replaced by these assigned "
+            f"routes. Any non-primary routes it has, which never cross the "
+            f"junction, are unaffected, and a station on both corridors keeps "
+            f"access to both."
         )
 
     return ScenarioResult(
@@ -683,9 +683,12 @@ def render_scenario_comparison(
     lines.append("## Scenario Comparison")
     lines.append("")
     lines.append(
-        f"Average {day_type_label} ridership is the same "
-        f"{results[0].total_riders:,.0f}/{day_type_label} across every scenario "
-        f"below; only how many of those riders get a one-seat ride changes."
+        f"Every scenario below has the same average {day_type_label} ridership, "
+        f"{results[0].total_riders:,.0f}/{day_type_label}. "
+        "Only the number of those riders who get a one-seat ride changes. "
+        "A close one-seat ride needs no train change, only a short walk at the "
+        'end. The "Close 1-Seat" percentage is of the riders without a direct '
+        "one-seat ride. The other percentages are of all riders."
     )
     lines.append("")
     lines.append(
@@ -717,29 +720,28 @@ def render_notes(*, close_threshold_m: float) -> str:
         [
             "## Notes on Reading These Tables",
             "",
-            '- "Close?"/"Dist" describe distance from the destination to the '
-            "nearest station on the origin's own effective corridor (real "
-            "routes in baseline, the scenario's assigned routes otherwise), "
-            f"thresholded at {close_threshold_m:.0f}m, for `xfer` rows, "
-            "i.e. riders without a direct one-seat ride. A close `xfer` row is a "
-            "*close one-seat ride*: no train change, just a short walk to "
-            "the actual destination. `1-seat` rows are always `close`/`0m`: "
-            "the destination is a Complex ID in the source data, not a "
-            "specific platform, so there's no way to tell which platform a "
-            "rider actually used; the effective route already stops "
-            "somewhere in that same complex, the rider's real historical "
-            "destination either way.",
+            '- For `xfer` rows (riders without a direct one-seat ride), "Dist" '
+            "is the distance from the destination to the nearest station on the "
+            "origin's own effective corridor. The effective corridor uses the "
+            "real routes in the baseline and the scenario's assigned routes "
+            'otherwise. "Close?" says whether that distance is within '
+            f"{close_threshold_m:.0f}m. A close `xfer` row is a *close one-seat "
+            "ride*: no train change, only a short walk to the actual "
+            "destination. `1-seat` rows are always `close` and `0m`. The source "
+            "data records each destination as a station complex (a Complex ID), "
+            "not a specific platform, so there's no way to tell which platform "
+            "a rider used. The effective route already stops somewhere in that "
+            "complex, which is where the rider really went.",
             '- In the per-pair table (and CSV), "1-Seat Destination" names '
-            "the specific station `dist_m` was measured to for a `xfer` "
-            "row: the nearest station on the origin's own effective "
-            "corridor, i.e. what the destination would have had to be "
-            "for this row to be a `1-seat` ride instead. Empty for `1-seat` "
-            "rows (already true of the actual destination) and omitted "
-            "from the per-destination table (an average across many pairs, "
-            "not a single station).",
-            '- In the per-destination table, "Close?"/"Dist" are '
-            "ridership-weighted across that destination's classified "
-            "`xfer` pairs.",
+            "the station that `dist_m` was measured to for an `xfer` row. "
+            "This is the nearest station on the origin's own effective "
+            "corridor, where the rider would have to be going for the trip to "
+            "be a `1-seat` ride. It's empty for `1-seat` rows, since their "
+            "actual destination already qualifies. The per-destination table "
+            "leaves it out, because each of its rows averages many pairs.",
+            '- In the per-destination table, "Close?" is the percentage of the '
+            'destination\'s `xfer` riders who are close, and "Dist" is their '
+            "average distance, weighted by ridership.",
             "",
         ]
     )
@@ -751,21 +753,21 @@ def one_seat_rides(
     day_type: Annotated[DayType, Option()] = DayType.WEEKDAY,
     days: Annotated[
         str | None,
-        Option(help="Comma-separated exact 'Day of Week' values, overrides --day-type"),
+        Option(help="Comma-separated exact 'Day of Week' values; overrides --day-type"),
     ] = None,
     boundary_complex_id: Annotated[
         int, Option(help="Junction station (default: Atlantic Av-Barclays Ctr)")
     ] = 617,
     origin_side: Annotated[
         Literal["south", "north"],
-        Option(help="Origin relative to boundary latitude"),
+        Option(help="Which side of the boundary's latitude origins are on"),
     ] = "south",
     dest_side: Annotated[
         Literal["south", "north", "either"],
         Option(
             help=(
-                "Destination relative to boundary latitude "
-                "(scopes to trips that actually cross the junction)"
+                "Which side of the boundary's latitude destinations are on "
+                "(limits the analysis to trips that cross the junction)"
             )
         ),
     ] = "north",
@@ -773,28 +775,28 @@ def one_seat_rides(
         bool,
         Option(
             help=(
-                "Exclude the boundary complex itself from valid destinations "
-                "(default: included, since ending at the junction still means "
-                "the trip crossed it)"
+                "Don't count the boundary complex itself as a destination "
+                "(by default it counts, since a trip ending at the junction "
+                "still crossed it)"
             )
         ),
     ] = False,
     routes: Annotated[
-        str, Option(help="Route universe: origin filter + one-seat eligibility")
+        str,
+        Option(help="Routes analyzed: they select origins and can give one-seat rides"),
     ] = "B,D,N,Q",
     primary_routes: Annotated[
         str | None,
         Option(
             help=(
                 "Routes that actually cross the boundary junction (default: same as "
-                "--routes). A route in --routes but not here (e.g. R, which reaches "
-                "Manhattan via the Montague St Tunnel and never passes "
-                "DeKalb/Atlantic) "
-                "only counts a trip as one-seat if the shared route is a primary one, "
-                "or if the destination isn't served by any primary route either; "
-                "otherwise it's treated as requiring a transfer at the junction, "
-                "matching real rider behavior even though the OD data itself has no "
-                "transfer field."
+                "--routes). A trip on a route that's in --routes but not here (e.g. "
+                "R, which reaches Manhattan through the Montague St Tunnel and never "
+                "passes DeKalb/Atlantic) counts as one-seat only if no primary route "
+                "reachable from the origin without a transfer serves the "
+                "destination. Otherwise the trip is treated as needing a transfer "
+                "at the junction, which matches how riders behave, even though the "
+                "OD data has no transfer field."
             ),
         ),
     ] = None,
@@ -806,27 +808,26 @@ def one_seat_rides(
         str,
         Option(
             help=(
-                "Real-world routes that put an origin station on physical corridor "
-                "A (used only to sort origins into a corridor, independent of any "
-                "--corridor-a-assigned override below)"
+                "Real-world routes that place an origin station on physical "
+                "corridor A. These only sort origins into corridors, whatever "
+                "--corridor-a-assigned says."
             )
         ),
     ] = "D,N",
     origin_corridor_a_label: Annotated[str, Option()] = "4 Av express",
     origin_corridor_b_routes: Annotated[
-        str, Option(help="Real-world routes that put an origin station on corridor B")
+        str, Option(help="Real-world routes that place an origin station on corridor B")
     ] = "B,Q",
     origin_corridor_b_label: Annotated[str, Option()] = "Brighton",
     corridor_a_assigned: Annotated[
         str | None,
         Option(
             help=(
-                "Deinterlining scenario override: routes that would actually serve "
-                "corridor A stations (e.g. N,Q), replacing each such origin's real "
-                "current routes for one-seat classification. Must be given together "
-                "with --corridor-b-assigned; omit both to use each origin's real "
-                "current routes (today's actual service, the default). Can't be "
-                "combined with --all-corridor-scenarios."
+                "Deinterlining scenario: routes that would serve corridor A stations "
+                "(e.g. N,Q). They replace each such origin's current primary routes "
+                "when classifying one-seat rides. Give this together with "
+                "--corridor-b-assigned. Omit both to use today's actual service "
+                "(the default). Can't be combined with --all-corridor-scenarios."
             )
         ),
     ] = None,
@@ -834,7 +835,7 @@ def one_seat_rides(
         str | None,
         Option(
             help=(
-                "Deinterlining scenario override for corridor B. See "
+                "Deinterlining scenario routes for corridor B. See "
                 "--corridor-a-assigned."
             )
         ),
@@ -843,8 +844,8 @@ def one_seat_rides(
         bool,
         Option(
             help=(
-                "Run today's actual routing plus both full corridor-swap "
-                "scenarios in one invocation: --trunk-a assigned to corridor A "
+                "Run today's actual routing and both full corridor-swap "
+                "scenarios at once: --trunk-a assigned to corridor A "
                 "and --trunk-b to corridor B, then vice versa. Can't be combined "
                 "with --corridor-a-assigned/--corridor-b-assigned. With "
                 "--markdown-out, all three reports are written to one file; "
@@ -855,25 +856,26 @@ def one_seat_rides(
     close_threshold_m: Annotated[float, Option()] = 300.0,
     csv_out: Annotated[
         Path | None,
-        Option(help="Optional: dump classified per-OD-pair rows here"),
+        Option(help="Optional: write every classified OD pair to this CSV file"),
     ] = None,
     markdown_out: Annotated[
         Path | None,
         Option(help="Optional: write a markdown report here"),
     ] = None,
     top_n: Annotated[
-        int, Option(help="Row count for the markdown top-pairs/top-destinations tables")
+        int, Option(help="Rows in the markdown top pairs and destinations tables")
     ] = 25,
 ) -> None:
-    """Analyze one-seat-ride / deinterlining share for trips crossing a subway junction.
+    """Analyze how many trips across a subway junction are one-seat rides,
+    today and under deinterlining scenarios.
+    A one-seat ride is a trip without a transfer.
 
-    Generalized so the same command can be re-run
-    for other day types, other station criteria, other data extracts,
+    Flags let the same command run for other day types,
+    other station criteria, other data extracts,
     and other deinterlining scenarios
-    (different junction, different trunk-line pairs),
-    just by passing flags.
+    (a different junction or pair of trunk lines).
 
-    Default scenario, the one this was built for:
+    The default scenario, which this was built for, is
     weekday trips on B/D/N/Q
     originating south of Atlantic Av-Barclays Ctr in Brooklyn,
     heading toward Manhattan through the DeKalb Av interlining junction.
@@ -888,8 +890,8 @@ def one_seat_rides(
         mta-od-data analyze one-seat-rides --day-type saturday
 
     \b
-        # Write the RESULTS.md-style snapshot report automatically instead of
-        # transcribing output by hand
+        # Write the snapshot report (like RESULTS.md) instead of
+        # copying the output by hand
         mta-od-data analyze one-seat-rides --routes B,D,N,Q,R \\
             --primary-routes B,D,N,Q --trunk-b N,Q,R \\
             --csv-out data/dekalb_weekday_pairs.csv \\
@@ -912,15 +914,14 @@ def one_seat_rides(
             --markdown-out src/mta_od_data/analyze/nostrand_one_seat_rides.md
 
     \b
-        # Full DeKalb deinterlining: N,Q run the 4 Av express corridor,
-        # B,D run Brighton (origin one-seat eligibility uses these assigned
-        # routes instead of each station's real current routes)
+        # Full DeKalb deinterlining: N,Q serve the 4 Av express corridor
+        # and B,D serve Brighton (one-seat rides are judged using these
+        # assigned routes instead of each origin's current ones)
         mta-od-data analyze one-seat-rides \\
             --corridor-a-assigned N,Q --corridor-b-assigned B,D
 
     \b
-        # Today's actual routing plus both full B,D/N,Q corridor swaps, in
-        # one invocation
+        # Today's actual routing and both full B,D/N,Q corridor swaps, at once
         mta-od-data analyze one-seat-rides \\
             --all-corridor-scenarios \\
             --markdown-out src/mta_od_data/analyze/dekalb_one_seat_rides.md
@@ -963,11 +964,11 @@ def one_seat_rides(
         parse_route_set(corridor_b_assigned) if corridor_b_assigned else frozenset()
     )
 
-    # Today's routing has no single corridor->trunk assignment
-    # to name it by: interlining lets each corridor reach *both* trunks
-    # (4 Av express gets D to 6 Av and N to Broadway),
-    # which is exactly why it beats either pure swap.
-    # Label it by real routes instead.
+    # Today's routing can't be named by one corridor-to-trunk assignment,
+    # because interlining lets each corridor reach *both* trunks
+    # (4 Av express has the D to 6 Av and the N to Broadway),
+    # which is why it beats either pure swap.
+    # So label it by its real routes.
     actual_routing_label = corridor_swap_label(
         origin_corridor_a_routes_set,
         origin_corridor_b_routes_set,
@@ -975,8 +976,8 @@ def one_seat_rides(
         origin_corridor_b_label,
     )
     if all_corridor_scenarios:
-        # Only primary routes interline, so only they're swappable:
-        # a non-primary one never moves and shouldn't be in the swap label.
+        # Only primary routes interline, so only they can be swapped.
+        # A non-primary route never moves, so it isn't in the swap label.
         trunk_a_primary_set = trunk_a_set & primary_routes_set
         trunk_b_primary_set = trunk_b_set & primary_routes_set
         scenario_defs = [
@@ -1030,11 +1031,11 @@ def one_seat_rides(
         ]
     show_label = len(scenario_defs) > 1
 
-    # An all-primary origin (e.g. a B/D/N/Q-only station)
-    # has nothing left to measure a walk to
-    # if its corridor's assignment has no primary route in scope.
-    # Only reachable by misconfiguring the CLI,
-    # so catch it once here rather than deep in a per-row loop.
+    # If a corridor is assigned no primary route among those analyzed,
+    # an origin with only primary routes (such as a B/D/N/Q-only station)
+    # has no station to measure a walk to.
+    # Only bad command-line options can cause this,
+    # so check it once here instead of deep inside the per-row loop.
     for sdef in scenario_defs:
         if not sdef.active:
             continue
@@ -1118,14 +1119,14 @@ def one_seat_rides(
         f"({coverage.first_month} to {coverage.last_month})"
     )
 
-    # Real geography only, so this is scenario-independent:
-    # computed once and reused across scenarios.
+    # This depends only on geography, not on the scenario,
+    # so it's computed once and reused.
     scoped = []
     for origin_id, dest_id, riders in pairs:
         dest = complexes_by_id[dest_id] if dest_id < len(complexes_by_id) else None
         if dest is None:
-            # Almost certainly a stale `data/stations.csv` against a newer
-            # OD extract; dropping it would silently undercount.
+            # `data/stations.csv` is almost certainly older than the OD extract.
+            # Dropping the trip would silently undercount.
             print(
                 f"error: destination complex {dest_id} not found in "
                 f"{complexes_path}; refetch station reference data with "
@@ -1144,26 +1145,26 @@ def one_seat_rides(
     stations_by_complex: dict[int, list[Station]] = {}
     for s in stations:
         stations_by_complex.setdefault(s.complex_id, []).append(s)
-    # Numbers those stations, so a sweep can key its distances on a
-    # pair of ids rather than on a pair of `Coord`s.
+    # This numbers the stations, so distances can be cached by a
+    # pair of IDs instead of a pair of `Coord`s.
     complex_stations = ComplexStations.build(stations, complexes)
 
-    # Keyed by borough too,
-    # since a `line` label can span physically distinct segments:
+    # The key includes the borough,
+    # because one `line` label can cover physically separate segments.
     # "6th Av - Culver" covers both the Manhattan 6th Av trunk (B,D,F,M)
     # and the Brooklyn Culver local (F,G),
-    # and by `line` alone a Culver station would get B,D
-    # as express partners it can't reach.
-    # A coarse split, since one borough can still hold two branches
-    # of a composite line, but it fixes the case that shows up.
+    # so keying by `line` alone would give a Culver station B,D
+    # as express routes it can't reach.
+    # This split is coarse, since one borough can still hold two branches
+    # of a composite line, but it fixes the case that actually occurs.
     routes_by_line: dict[tuple[str, str], set[str]] = {}
     for s in stations:
         routes_by_line.setdefault((s.line, s.borough), set()).update(s.routes)
 
-    # The primary routes on an origin's own physical line,
-    # which a rider on a slower one
-    # (e.g. R, whose 4th Av line also carries D and N)
-    # is assumed to have ridden instead.
+    # The primary routes on each origin's own physical line.
+    # A rider on a slower route there
+    # (such as R, on the 4th Av line that also carries D and N)
+    # is assumed to have ridden one of these instead.
     # Used for close `xfer` rows below.
     origin_express_partners: dict[int, frozenset[str]] = {
         cid: frozenset(
@@ -1175,41 +1176,41 @@ def one_seat_rides(
         for cid in origin_ids
     }
 
-    # Built per scenario, not once for all of them.
+    # This is built separately for each scenario.
     # A scenario reassigns which routes serve an origin,
-    # so which stations a rider could board a corridor at
-    # is a property of the scenario, not of today's route data.
-    # Sharing one lookup across scenarios silently measured every walk
-    # against today's routing;
-    # see `deinterlining.py`'s `make_close_lookup` for the same fix,
-    # and the commit that made it for what it cost there.
+    # so the stations where a rider could board a corridor
+    # depend on the scenario, not on today's route data.
+    # Sharing one lookup across scenarios would silently measure every walk
+    # against today's routing.
+    # See `make_close_lookup` in `deinterlining.py` for the same fix,
+    # and the commit that made it for how much the bug mattered there.
     #
-    # Latent here rather than wrong:
+    # Here the bug couldn't yet change any results:
     # this command reassigns origins only, all south of the boundary,
     # and only ever measures a walk to a *destination*, all north of it,
     # so the nearest corridor station is never a reassigned one.
-    # Fixed anyway: nothing in the types or the call enforces that,
+    # It's fixed anyway, because nothing in the types or the call enforces that,
     # and `--origin-side north` alone would break it.
     #
-    # Local, not cached at module level:
-    # these close over `stations`, loaded per invocation,
-    # so a longer-lived cache could serve another invocation's data.
-    # (`ComplexStations` has the same property by holding its own cache.)
+    # These functions are local, not cached at module level.
+    # They use `stations`, which each invocation loads again,
+    # so a longer-lived cache could return another invocation's data.
+    # (`ComplexStations` avoids this too, by holding its own cache.)
     def make_min_dist_to_corridor(
         effective_origin_routes: dict[int, frozenset[str]],
     ) -> Callable[[Complex, frozenset[str]], tuple[float, Station]]:
-        # Keyed by route set rather than by corridor,
-        # since "close" is about walking to whichever trunk a corridor
-        # got assigned, and assignments repeat across scenarios.
+        # Cached by route set instead of by corridor,
+        # since "close" means walking to whichever trunk a corridor
+        # was assigned, and assignments repeat across scenarios.
         @cache
         def assigned_points(
             assigned_routes: frozenset[str],
         ) -> list[Station]:
-            # Membership is decided at the complex level,
-            # the granularity a reassignment is keyed at,
-            # while the stations are what's returned and measured
-            # between, a complex being able to span physically separate
-            # stations.
+            # Whether a station is included is decided by its complex,
+            # because reassignments are made per complex.
+            # The result is still individual stations,
+            # since a complex can contain physically separate stations,
+            # and distances are measured between stations.
             return [
                 station
                 for station in stations
@@ -1217,19 +1218,19 @@ def one_seat_rides(
                 & assigned_routes
             ]
 
-        # (dest, route set) repeats constantly across rows,
-        # and skipping a whole sweep beats `ComplexStations.distance`'s own
-        # per-point-pair cache,
-        # which still catches the overlap between two different sweeps.
-        # On the default DeKalb scenario the two layers together
-        # take 2.19M haversine calls down to ~39K distinct point pairs.
+        # The same (dest, route set) repeats across many rows,
+        # and caching it skips a whole search over the stations.
+        # `ComplexStations.distance` also caches each pair of points,
+        # which covers the overlap between different searches.
+        # On the default DeKalb scenario, the two caches together
+        # reduce 2.19M haversine calls to about 39K distinct point pairs.
         @cache
         def min_dist_to_corridor(
             dest: Complex, assigned_routes: frozenset[str]
         ) -> tuple[float, Station]:
             candidates = assigned_points(assigned_routes)
             # The checks above rule out an empty route set,
-            # but not a gap in `stations.csv` itself.
+            # but `stations.csv` itself could be missing stations.
             assert candidates, "no individual station serves this route set"
             best: tuple[float, Station] | None = None
             for here in complex_stations.by_complex[dest]:
@@ -1267,6 +1268,7 @@ def one_seat_rides(
         result.print_headline(
             show_label=show_label,
             day_type_label=day_type_label,
+            origin_side=origin_side,
             dest_side=dest_side,
             close_threshold_m=close_threshold_m,
         )
@@ -1290,11 +1292,11 @@ def one_seat_rides(
             write_csv(path, result.rows)
 
     if markdown_out:
-        # argv[0] is an absolute path into the venv,
-        # not reproducible across checkouts.
+        # `argv[0]` is an absolute path into the venv,
+        # which differs between checkouts.
         invocation = produced_by(ctx)
         preamble_lines = [
-            "# One Seat Ride Analysis for Deinterlining "
+            "# One-Seat Ride Analysis for Deinterlining "
             f"{title_case(f'{trunk_a_label}/{trunk_b_label}')} at {boundary_name}",
             "",
             f"Scenario: average {day_type_label} ridership ({n_distinct_days} "
@@ -1302,7 +1304,8 @@ def one_seat_rides(
             f"{coverage.last_month}) on trains "
             f"originating at stations served by {','.join(sorted(routes_set))}, "
             f"{origin_side} of {boundary_name}, with destinations {dest_side} "
-            f"of it (i.e. trips that cross the junction).",
+            f"of it (that is, trips that cross the junction). A one-seat ride "
+            f"is a trip without a transfer.",
             "",
             f"Produced by `{invocation}`.",
             "",

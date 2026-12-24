@@ -1,7 +1,16 @@
 # Ridership by Trip
 
-Riders with fare evaders, each route's most crowded train the highest of an average weekday's, Saturday's, and Sunday's, over 22 weekdays, 4 Saturdays, and 4 Sundays from 2025-09-16 to 2025-09-22 (as `raptor assign-range` routes them).
-A train's load is its riders on board between two stops, averaged over the days it runs: a train is the same on any date with the same route, direction, first stop, and departure from it.
+This report lists the most crowded trains of each route: those with the most riders on board at once.
+Riders, including fare evaders, are averaged over 22 weekdays, 4 Saturdays, and 4 Sundays from 2025-09-16 to 2025-09-22, as `raptor assign-range` routes them. For each route, the highest of its weekday, Saturday, and Sunday averages is shown.
+A train's load is the number of riders on board between two stops, averaged over the days the train runs. It's counted as the same train on different dates if it has the same route, direction, first stop, departure time from that stop, and list of stops.
+A train is only listed if it is fullest on its route's usual track, between two stops that at least a tenth of the route's trains stop at. For example, an R to 96 St that is fullest on Second Av is left out, but an E to Jamaica-179 St that is fullest on Queens Blvd is listed.
+
+- Train: when the train leaves its first stop, and its first and last stops.
+- Peak Load: the riders on board where the train is fullest.
+- Peak Between: the two stops the train is between when it is fullest.
+- Leaving At: when it leaves the first of those two stops.
+- Day: the kind of day with that highest average.
+- Days Run: the number of days the train ran, among the days that are averaged.
 
 Produced by `mta-od-data ridership --by trip --month 2025-09 --markdown-out src/mta_od_data/ridership/2025-09/by_trip.md`.
 
@@ -41,7 +50,7 @@ Produced by `mta-od-data ridership --by trip --month 2025-09 --markdown-out src/
 | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 8:31 AM Franklin Av to Prospect Park | 131 | 150 | 53 | Park Pl to Botanic Garden | Weekday | 8:33 AM | 22 |
 | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 5:23 PM Rockaway Park-Beach 116 St to Broad Channel | 69 | 300 | 14 | Beach 90 St to Broad Channel | Sunday | 5:28 PM | 4 |
 
-\* A car is 60 ft of train, about one B Division car's length, so routes with different train lengths compare (`train_lengths.json5`).
+\* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`.
 
 </details>
 

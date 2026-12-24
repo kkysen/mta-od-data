@@ -1,4 +1,4 @@
-"""`cached_rows` serves a query's rows again
+"""`cached_rows` reuses a query's rows
 only for the same query on the same files."""
 
 from pathlib import Path

@@ -1,7 +1,8 @@
-"""A GTFS feed version without the MTA's known mistakes (`gtfs_corrections.json5`).
+"""Makes a copy of a GTFS feed version
+without the MTA's known mistakes (`gtfs_corrections.json5`).
 
-A corrected copy, rather than a rule in `raptor`,
-so only the dates on a version with a mistake are routed again for it.
+Correcting a copy, instead of adding a rule to `raptor`,
+means that only the dates on a version with a mistake are routed again for it.
 """
 
 from csv import DictReader, DictWriter
@@ -21,7 +22,7 @@ type StopTime = tuple[str, str]
 
 
 class Passed(TypedDict):
-    """A stop `route`'s trains from `after` to `before` don't make."""
+    """A stop that `route` trains going from `after` to `before` don't actually make."""
 
     route: str
     after: str
@@ -30,7 +31,7 @@ class Passed(TypedDict):
 
 
 def mistakes(feed: Path, corrections: Path = CORRECTIONS) -> frozenset[StopTime]:
-    """The stops in `feed` that its trains only pass."""
+    """The stop times in `feed` where the train only passes the stop."""
     passed: list[Passed] = json5.loads(
         corrections.read_text(), allow_duplicate_keys=False
     )["passed"]
@@ -61,7 +62,7 @@ def mistakes(feed: Path, corrections: Path = CORRECTIONS) -> frozenset[StopTime]
 
 
 def write_corrected(feed: Path, out: Path, wrong: frozenset[StopTime]) -> None:
-    """`feed` as `out`, without the stops in `wrong`."""
+    """Writes a copy of `feed` to `out`, without the stop times in `wrong`."""
     with ZipFile(feed) as old, ZipFile(out, "w", ZIP_DEFLATED) as new:
         for name in old.namelist():
             if name != STOP_TIMES:

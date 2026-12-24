@@ -1,8 +1,8 @@
 # Wait Times
 
-How long riders wait for trains on an average weekday (103 weekdays, as `assign-range` routes them), in all and on the first platform alone: from entering until leaving the train at the destination, less riding and walking, and from entering, less the walk to it, until the first train. Every rider's wait, not each path's mean, so the percentiles count how waits spread between departures. Hours are when riders enter.
+This report shows how long riders wait for trains on an average weekday (103 weekdays, routed by `assign-range`). The total wait is the time from entering until leaving the train at the destination, minus riding and walking. The wait on the first platform is the time from entering until the first train leaves, minus the walk to the platform. Both use every rider's own wait, not each path's average, so the percentiles reflect how waits vary between departures. Hours are the hours when riders enter.
 
-Riders are taken to enter evenly over their hour, not timing their arrival for a train. That overstates waits where trains are infrequent, overnight and on lines with long headways, since riders there time their arrival to the schedule.
+Riders are assumed to enter evenly over their hour, without timing their arrival to catch a train. This overstates waits where trains are infrequent (overnight and on lines with long headways), since riders there do time their arrival to the schedule.
 
 Produced by `mta-od-data analyze wait-times --markdown-out src/mta_od_data/analyze/wait_times.md`.
 

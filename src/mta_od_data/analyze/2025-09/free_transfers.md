@@ -1,8 +1,8 @@
-# Free Transfers Out of the System
+# Free Transfers That Require Leaving the System
 
-Which transfers out of the system would save riders the most time if they were free, on an average weekday (22 weekdays, as `assign-range` routes them): routed as today, where the only free ones are Lexington Av/59 St and 63 St's and Junius St and Livonia Av's, and with every walk between complexes on the streets free, out one entrance and in another, all at once.
+This report shows which transfers that require leaving the system would save riders the most time if they were free, on an average weekday (22 weekdays, routed by `assign-range`). It compares two routings. One is today's, where the only free transfers that require leaving the system are between Lexington Av/59 St and 63 St, and between Junius St and Livonia Av. The other makes every walk between station complexes on the streets free (out one entrance and in another), all at once.
 
-A path's time saved is its OD row's mean journey as today less its own, from entering to leaving the train, split evenly between the transfers out of the system it makes. Two transfers serving the same riders split them, so either alone would save more than its share here. Changes between a complex's stations take `transfers.txt`'s flat times, mostly 180s, until the MTA publishes pathways. See `free_transfers_compute.py` for the rest.
+A path is one way of making a trip between an origin and a destination. The time a path saves is today's average journey time for that origin-destination (OD) row minus the path's own journey time, both from entering the system to leaving the train. That saving is split evenly between the transfers that require leaving the system that the path makes. Two transfers that serve the same riders split those riders, so either one alone would save more than its share here. Transfers between stations within a complex take the fixed times in `transfers.txt`, mostly 3:00, until the MTA publishes pathways. See `free_transfers_compute.py` for details.
 
 Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out src/mta_od_data/analyze/2025-09/free_transfers.md`.
 
@@ -14,17 +14,17 @@ Produced by `mta-od-data analyze free-transfers --month 2025-09 --markdown-out s
 | Measure | Value |
 | --- | ---: |
 | Riders on an average weekday | 4,181,290 |
-| Riders making a free transfer out of the system | (6.3%) 264,143 |
+| Riders making a free transfer that requires leaving the system | (6.3%) 264,143 |
 | Rider time saved a day (h:mm) | 10,980:41 |
 | By riders making a free transfer | 7,487:45 |
-| By the rest, splitting differently (not attributed) | 3,492:56 |
-| Time saved per rider making one | 1:42 |
+| By other riders, who change paths (not attributed to a transfer) | 3,492:56 |
+| Time saved per rider making a free transfer | 1:42 |
 
 </details>
 
 ## 50 Transfers Saving the Most
 
-Each way's riders are in the order the transfer names its complexes.
+`Each way` counts riders in each direction: first from the complex named first under `Transfer` to the other, then the reverse.
 
 <details open>
 <summary>Table</summary>
@@ -84,9 +84,9 @@ Each way's riders are in the order the transfer names its complexes.
 
 </details>
 
-## 50 Complexes Whose Transfers Change the Most
+## 50 Complexes Where Transfers Change the Most
 
-Riders changing trains at each complex, today and with free walks: each change from one ride to the next counted once at each complex it gets off or on at (once if both), as `mta-od-data ridership`'s Riders Transferring counts them, but of the riders above, as routed, without fare evaders, and by the MTA's complexes alone, not combined ones like Times Sq's.
+How many riders change trains at each complex, today and with free walks. Each change from one train to the next counts once at the complex where the rider gets off and once at the complex where they get on, or only once if those are the same. Riders Transferring in `mta-od-data ridership` counts changes the same way. Unlike it, this table covers only the riders above, as routed, without fare evaders, and it uses only the MTA's station complexes, not combined ones like Times Sq's.
 
 <details open>
 <summary>Table</summary>

@@ -1,7 +1,8 @@
 """RAPTOR journey assignment of the OD data (see `raptor/raptor_design.md`).
 
-The routing is the `raptor` crate's, through `mta_od_data._raptor`;
-this is its command line, and `routing.py` routes a range of dates for `assign-range`.
+The `raptor` crate does the routing, and Python calls it through `mta_od_data._raptor`.
+This module is the command line for it.
+`routing.py` routes a range of dates for `assign-range`.
 """
 
 from datetime import date, timedelta
@@ -41,28 +42,35 @@ Stops = Annotated[
     list[str],
     Option(help="Parent stop ID, e.g. 127 (repeatable; several means any of them)"),
 ]
-MaxRides = Annotated[int, Option(min=1, max=255, help="Most rides in a journey")]
+MaxRides = Annotated[
+    int, Option(min=1, max=255, help="Maximum number of rides in a journey")
+]
 Config = Annotated[Path, Option(help="Generalized cost weights")]
 StreetWalks = Annotated[
     bool,
     Option(
-        help="Also change trains between complexes on the streets, "
-        "out of the system and back in with no fare, "
-        "walked each run at `--config`'s speeds, "
-        "writing the transfers added beside each date's paths"
+        help="Also let riders transfer between station complexes "
+        "by walking on the streets, "
+        "leaving the system and reentering without paying another fare. "
+        "The walks are computed on each run at the speeds in `--config`, "
+        "and the added transfers are written next to each date's paths"
     ),
 ]
 
 
 def streets_to_walk(street_walks: bool) -> tuple[Path, Path] | None:
-    """With `street_walks`, the streets, cut if need be, and the entrances, to walk."""
+    """If `street_walks` is set, the files needed to walk between stations:
+    the streets, cut first if necessary, and the station entrances."""
     return (cut(), DEFAULT_ACCESS) if street_walks else None
 
 
 def feed_for(day: date) -> Path:
-    """The latest-fetched feed version covering `day` and both its neighbors,
-    so its overnight trips from the previous date and early ones from the next
-    are there, with every version in `gtfs_versions.json5` fetched when missing."""
+    """The path of the latest-fetched feed version
+    that covers `day`, the day before, and the day after.
+    All three are needed,
+    because routing `day` uses overnight trips from the previous date
+    and early trips from the next one.
+    Any version in `gtfs_versions.json5` that's missing is fetched first."""
     one = timedelta(days=1)
     covering = [
         v
@@ -76,7 +84,8 @@ ZSTD_LEVELS = {"fast": 1, "medium": 6, "slow": 9}
 
 
 def parse_zstd_level(value: str) -> int:
-    """A zstd level, or one of `ZSTD_LEVELS`' names for one."""
+    """Parses a zstd level,
+    given as a number or as one of the names in `ZSTD_LEVELS`."""
     if value in ZSTD_LEVELS:
         return ZSTD_LEVELS[value]
     try:
@@ -88,16 +97,18 @@ def parse_zstd_level(value: str) -> int:
         ) from None
 
 
-# A name or number, parsed by the commands with `parse_zstd_level`:
-# Typer has no union type for `int` with a default of "fast".
+# The option takes a name or a number,
+# so it's a `str` that each command parses with `parse_zstd_level`.
+# Typer has no union type that would allow an `int` with a default of "fast".
 ZstdLevel = Annotated[
     str,
     Option(
         metavar="[fast|medium|slow|LEVEL]",
         help=(
-            "zstd level of the path Parquets: fast (1) writes fastest; "
+            "zstd compression level for the path Parquets: "
+            "fast (1) is the quickest to write; "
             "medium (6) and slow (9) make the path texts ~2/3 the size, "
-            "for outputs to keep"
+            "which is worth it for outputs you plan to keep"
         ),
     ),
 ]
@@ -111,7 +122,7 @@ def feed() -> None:
 
 @app.command()
 def timetable(date: Day) -> None:
-    """Build one service date's timetable and report what it found."""
+    """Build the timetable for one service date and report on it."""
     print(timetable_report(feed_for(date), date), end="")
 
 
@@ -125,7 +136,8 @@ def route(
     ],
     max_rides: MaxRides = DEFAULT_MAX_RIDES,
 ) -> None:
-    """Earliest-arrival journeys between two stops, one per number of rides."""
+    """Find the earliest-arriving journeys between two stops,
+    one for each number of rides."""
     print(
         route_report(feed_for(date), date, origin, destination, depart, max_rides),
         end="",
@@ -141,7 +153,8 @@ def profile(
     before: Annotated[str, Option(help="Window end, HH:MM:SS, exclusive")],
     max_rides: MaxRides = DEFAULT_MAX_RIDES,
 ) -> None:
-    """Every Pareto-optimal journey between two stops departing in a window."""
+    """Find every Pareto-optimal journey between two stops
+    that departs within a time window."""
     print(
         profile_report(
             feed_for(date), date, origin, destination, after, before, max_rides
@@ -152,9 +165,11 @@ def profile(
 
 @app.command()
 def od(date: Day) -> None:
-    """Load the OD rows for a date's service day, 04:00 to 04:00:
-    its (year, month, day of week)'s hours 4 to 23 and the next date's 0 to 3,
-    and map their station complexes to the date's timetable."""
+    """Load the OD rows for the service day of a date, from 04:00 to 04:00 the next day,
+    and match their station complexes to the stops in that date's timetable.
+    The OD data is grouped by (year, month, day of week),
+    so these are hours 4 to 23 of the date's group
+    and hours 0 to 3 of the next date's group."""
     print(
         od_report(feed_for(date), date, od_parquet(), DEFAULT_STATIONS),
         end="",
@@ -172,7 +187,8 @@ def assign(
     ] = None,
     zstd_level: ZstdLevel = "fast",
 ) -> None:
-    """Split a date's OD rows across their journeys, and write the paths taken."""
+    """Split the riders in each of a date's OD rows across the possible journeys,
+    and write the paths they take."""
     out = out or DEFAULT_OUT_DIR / f"paths-{date}.parquet"
     out.parent.mkdir(parents=True, exist_ok=True)
     summary = assign_date(
@@ -201,14 +217,15 @@ def assign_range(
     config: Config = DEFAULT_CONFIG,
     street_walks: StreetWalks = False,
     out_dir: Annotated[
-        Path, Option(help="Where the path Parquets and manifest.csv go")
+        Path, Option(help="Directory for the path Parquets and manifest.csv")
     ] = DEFAULT_OUT_DIR,
     zstd_level: ZstdLevel = "fast",
 ) -> None:
-    """`assign` each (month, weekday) in a date range on a representative date,
-    with the latest feed version covering it,
-    and write a manifest of the dates run and how many days each stands for.
-    Dates whose timetables route alike share one routing.
+    """Run `assign` on one representative date
+    for each (month, weekday) in a date range,
+    using the latest feed version that covers it.
+    Also write a manifest that lists the dates run and how many days each stands for.
+    Dates whose timetables route the same way share one routing.
 
     \b
     Examples:

@@ -1,4 +1,5 @@
-"""The station ridership spreadsheet is a pinned one, from its release."""
+"""`fetch_spreadsheet` downloads the pinned station ridership spreadsheet
+from its release."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -11,7 +12,8 @@ from mta_od_data.scale_od import fetch_spreadsheet
 
 @pytest.fixture
 def downloads(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
-    """The release assets downloaded, each of which holds `spreadsheet`."""
+    """Fake downloads of release assets, each holding `spreadsheet`,
+    and return the list of those downloaded."""
     fetched: list[tuple[str, str]] = []
 
     def release_asset(release: str, asset: str, path: Path) -> Path:

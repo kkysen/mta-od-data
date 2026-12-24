@@ -1,17 +1,19 @@
-"""Each route's and track's peak load point, and the loads into and out of areas,
-against the trains' capacity there (`peak_loads.json5`).
+"""Computes each route's and track's peak load point,
+and the loads into and out of areas,
+compared with the trains' capacity there (`peak_loads.json5`).
 
 A load is every rider on every train leaving one stop for the next,
-in one direction, over the 60 minutes with the most,
-starting on any quarter hour: riders an hour in one direction.
-Its capacity is those trains', by each route's cars, and for the guideline,
-by how often its trains run there.
+in one direction, over the 60 minutes with the most riders,
+starting on any quarter hour, so it's in riders per hour in one direction.
+Its capacity is the capacity of those same trains, which depends on each route's cars,
+and for the guideline, also on how often the trains run there.
 
-A route's loads are its own trains', between each two stops they make in a row.
-A track's are all the trains' that go over it, whatever their route,
-from `ridership`'s lines (`lines.json5`), whose express and local tracks
-are each their own: a train going past a station with no stop
-counts between each two stations of its tracks that it goes past.
+A route's loads count only its own trains, between each two consecutive stops they make.
+A track's loads count every train that goes over it, whatever its route.
+The tracks come from `ridership`'s lines (`lines.json5`),
+where express and local tracks are separate.
+A train that passes a station without stopping
+is counted between each pair of stations on its tracks that it passes.
 """
 
 from collections import defaultdict
@@ -33,31 +35,35 @@ HERE = Path(__file__).parent
 CONFIG = HERE / "peak_loads.json5"
 
 # The quarter hours that start in a service day, 4 AM to 4 AM.
-# A date is routed on past it, for its last riders to arrive,
-# on trains that are the next date's.
+# Routing a date continues past the end of its service day
+# so its last riders can arrive, on trains that belong to the next date.
 SERVICE_DAY = range(4 * 4, 28 * 4)
-# The quarter hours in the hour loads are counted over.
+# The number of quarter hours in the hour that loads are counted over.
 QUARTERS = 4
-# The fewest trains in an hour, on average, for it to be a place's fullest.
+# The fewest trains, on average, for an hour to count as a place's fullest.
 ENOUGH = 3
-# With fewer, as with the first express of the morning, it's only shown beside that one,
-# and only with this many, so not if it's a train on some of the days.
+# An hour with fewer, such as the one with the first express of the morning,
+# is only shown in addition to the fullest hour with `ENOUGH` trains.
+# It also needs at least this many trains,
+# which excludes a train that runs on only some of the days.
 FEWEST = 1
 
-# Standing room a rider, in square feet: as the guideline for frequent trains has,
-# "roughly the same" as a seated rider takes, and in NYCT's cars' specifications,
-# where AW2 and AW3 are every seat taken and riders standing in all the rest at these:
+# Standing room per rider, in square feet.
+# The guideline for frequent trains allows a standing rider "roughly the same" space
+# as a seated rider takes.
+# In NYCT's cars' specifications, AW2 and AW3 are every seat taken,
+# plus riders filling the rest of the floor with this much room each:
 # R211, https://web.archive.org/web/20230604084254/https://transitinnovation.org/wp-content/uploads/2019/12/R211%20Tech%20Spec.pdf,
 # page 1-12, and the R262's (contract R34262) the same.
 AW2_SQFT = 3
 AW3_SQFT = 2
 
 type Hop = tuple[str, str]
-"""A train's stop and its next."""
+"""A train's stop and its next stop."""
 
 
 class RouteTrack(TypedDict):
-    """A line's track that only some routes' trains go over."""
+    """A track of a line that only some routes' trains use."""
 
     routes: list[str]
     stops: list[str]
@@ -74,7 +80,7 @@ class LineTracks(TypedDict, total=False):
 
 @dataclass(frozen=True, slots=True)
 class Capacity:
-    """Riders that trains hold."""
+    """The number of riders that trains hold."""
 
     guideline: float = 0.0
     aw2: float = 0.0
@@ -95,13 +101,14 @@ class Capacity:
 class Guideline:
     """A car's loading guideline."""
 
-    # Riders by minutes between trains, in order.
+    # `(minutes between trains, riders)` pairs, sorted by minutes.
     peak: list[tuple[float, float]]
     off_peak: float
 
     def at(self, headway: float | None) -> float:
-        """At the peak with trains `headway` minutes apart,
-        in proportion between two of its headways, or off-peak, if `None`."""
+        """The guideline at the peak with trains `headway` minutes apart,
+        interpolated between listed headways,
+        or the off-peak guideline if `headway` is `None`."""
         if headway is None:
             return self.off_peak
         for (h0, load0), (h1, load1) in pairwise(self.peak):
@@ -124,8 +131,8 @@ class Car:
     seats: float
 
     def capacity(self, headway: float | None) -> Capacity:
-        """Its riders with trains `headway` minutes apart at the peak,
-        or off-peak, if `None`."""
+        """The riders it holds with trains `headway` minutes apart at the peak,
+        or off-peak if `headway` is `None`."""
         aw2 = self.guideline.most
         standees = (aw2 - self.seats) * AW2_SQFT / AW3_SQFT
         return Capacity(self.guideline.at(headway), aw2, self.seats + standees)
@@ -133,7 +140,7 @@ class Car:
 
 @dataclass(frozen=True, slots=True)
 class Makeup:
-    """How a route's trains are made up, and what share of them are."""
+    """One way a route's trains are made up, and the share of its trains like that."""
 
     cars: int
     car: Car
@@ -142,21 +149,22 @@ class Makeup:
 
 @dataclass(frozen=True, slots=True)
 class Config:
-    # Each kind of car, by name.
+    # Each kind of car, keyed by name.
     cars: dict[str, Car]
     trains: dict[str, list[Makeup]]
-    # In hours.
+    # `(start, end)` in hours.
     peak_periods: list[tuple[float, float]]
-    # Each route's schedule, if it shares one, by any name.
+    # The schedule of each route that shares one, named after one of its routes.
     schedules: dict[str, str]
     passes: list[tuple[str, ...]]
     same: list[list[Hop]]
     areas: dict[str, frozenset[str]]
-    # What one of each route's trains holds.
+    # The AW2 capacity of one train of each route.
     aw2: dict[str, float]
 
     def capacity(self, trains: Mapping[str, float], quarter: int) -> Capacity:
-        """What `trains`, each route's in the hour from `quarter`, hold together."""
+        """The total capacity of `trains`,
+        each route's number of trains in the hour starting at `quarter`."""
         at_peak = self.at_peak(quarter)
         by_schedule: defaultdict[str, float] = defaultdict(float)
         for route, n in trains.items():
@@ -168,13 +176,14 @@ class Config:
         return out
 
     def at_peak(self, quarter: int) -> bool:
-        """Whether the hour from `quarter` is mostly in a peak period."""
+        """Whether the hour starting at `quarter` is mostly in a peak period."""
         middle = quarter / QUARTERS + 0.5
         return any(start <= middle <= end for start, end in self.peak_periods)
 
     def train(self, route: str, headway: float | None) -> Capacity:
-        """What one of `route`'s trains holds, on average,
-        with its schedule's `headway` minutes apart at the peak, or off-peak."""
+        """The average capacity of one of `route`'s trains,
+        with trains on its schedule `headway` minutes apart at the peak,
+        or off-peak if `headway` is `None`."""
         out = Capacity()
         for m in self.trains[route]:
             out += m.car.capacity(headway) * (m.cars * m.share)
@@ -196,7 +205,8 @@ def makeups(
 
 
 def load_config(on: date, path: Path = CONFIG) -> Config:
-    """`path`'s, with each route's trains as they were `on` a date."""
+    """Loads the config from `path`,
+    with each route's trains as they were `on` a date."""
     raw = json5.loads(path.read_text(), allow_duplicate_keys=False)
     guidelines = {
         name: Guideline(
@@ -231,10 +241,10 @@ def load_config(on: date, path: Path = CONFIG) -> Config:
 
 @dataclass(frozen=True, slots=True)
 class Track:
-    """A line's track, or a branch of it."""
+    """A track of a line, or a branch of one."""
 
     line: str
-    # Its ends, if it's one of the line's several.
+    # Its end stops, if the line has several tracks.
     ends: Hop | None = None
 
 
@@ -245,7 +255,7 @@ class Segment:
     track: Track
     a: str
     b: str
-    # Whether it's the way its line's stops are listed.
+    # Whether it goes in the order its line's stops are listed.
     forward: bool
 
     def back(self) -> Segment:
@@ -254,7 +264,8 @@ class Segment:
 
 @dataclass(frozen=True, slots=True)
 class Way:
-    """What a hop goes over, on `routes`' trains if any, and never `not_routes`'."""
+    """The segments a hop goes over,
+    for trains of `routes` (all routes, if empty) other than `not_routes`."""
 
     line: str
     segments: tuple[Segment, ...]
@@ -268,7 +279,8 @@ class Way:
 
 
 def between(stops: Sequence[str], a: str, b: str) -> Sequence[str]:
-    """`stops` from `a` to `b`, or nothing if they aren't in it in order."""
+    """The stops from `a` to `b` in `stops`,
+    or nothing if they aren't both in it in order."""
     if a not in stops or b not in stops:
         return ()
     return stops[stops.index(a) : stops.index(b) + 1]
@@ -289,7 +301,8 @@ class Tracks:
             self.reroute((stops[0], stops[-1]), list(pairwise(stops)))
 
     def reroute(self, hop: Hop, over: list[Hop]) -> None:
-        """Counts `hop`'s trains over the tracks of `over`, both ways."""
+        """Counts `hop`'s trains on the tracks of the `over` hops,
+        in both directions."""
         (way,) = self.ways[hop]
         segments = [s for h in over for (w,) in [self.ways[h]] for s in w.segments]
         self.put(hop, Way(way.line, tuple(segments), way.routes))
@@ -317,7 +330,7 @@ class Tracks:
             ("local", local, none, routes),
             ("express", express, routes, none),
         ]:
-            # With no express tracks, its local ones are all it has.
+            # Without express tracks, the local ones are the line's only tracks.
             track = Track(f"{name} {kind}" if express else name)
             for hop in pairs(lists):
                 shared = frozenset(hop) in both
@@ -346,10 +359,10 @@ class Tracks:
         routes: frozenset[str],
         not_routes: frozenset[str],
     ) -> None:
-        """A hop on the one of `tracks` with the most stops between."""
+        """Adds a hop to whichever of `tracks` has the most stops between its ends."""
         old = self.ways[hop]
-        # A line's stretch listed as a line too (`Hillside Av`) adds none,
-        # but stops of the same ID on two lines' tracks are each their own.
+        # A stretch of one line that's also listed as its own line (`Hillside Av`)
+        # adds nothing, but stops with the same ID on two lines' tracks stay separate.
         if any(
             w.line != line and (not w.routes or not routes or w.routes & routes)
             for w in old
@@ -364,7 +377,8 @@ class Tracks:
             self.put(hop, *old, way)
 
     def segments(self, route: str, hop: Hop) -> tuple[Segment, ...]:
-        """What `route`'s trains go over on `hop`, or nothing if no line has it."""
+        """The segments `route`'s trains go over on `hop`,
+        or nothing if no line has it."""
         ways = [w for w in self.ways.get(hop, []) if w.on(route)]
         if len(ways) > 1:
             raise ValueError(f"{route} {hop}: on {ways}")
@@ -373,7 +387,7 @@ class Tracks:
 
 @dataclass(slots=True)
 class Flow:
-    """Riders and trains past one place in one direction, by quarter hour."""
+    """Riders and trains passing one place in one direction, by quarter hour."""
 
     riders: defaultdict[int, float] = field(default_factory=lambda: defaultdict(float))
     # By quarter hour, then route.
@@ -395,50 +409,51 @@ class Flow:
 
 @dataclass(frozen=True, slots=True)
 class Peak:
-    """The hour with the most riders past one place in one direction,
-    or with the fullest trains (`Measure`)."""
+    """The hour with the most riders passing one place in one direction,
+    or with the fullest trains, depending on the `Measure`."""
 
-    # The quarter hour it starts, from midnight.
+    # The quarter hour it starts in, counted from midnight.
     quarter: int
     riders: float
     trains: float
     capacity: Capacity
-    # Its trains by route, those with the most first.
+    # The number of trains of each route, most first.
     routes: tuple[tuple[str, float], ...]
-    # The kind of day it's on, if it's the highest of several's.
+    # The kind of day, if this is the highest over several kinds.
     day: DayType | None = None
 
     @property
     def share(self) -> float:
-        """How full of AW2 it is."""
+        """How full it is relative to AW2."""
         return self.riders / self.capacity.aw2
 
 
 class Measure(Enum):
-    """What a peak is the most of."""
+    """What a peak is ranked by."""
 
     RIDERS = auto()
-    # How full trains are of AW2.
+    # How full trains are relative to AW2.
     SHARE = auto()
-    # The same, in the hours with too few trains for `SHARE`.
+    # The same, but only in hours with too few trains for `SHARE`.
     FEW = auto()
 
     def of(self, riders: float, trains: float, aw2: float) -> tuple[int, float]:
-        """An hour's, to compare with another's of the same place."""
+        """A sort key to compare an hour with other hours at the same place."""
         if self is Measure.RIDERS:
             return 0, riders
         trains = round(trains, 1)
         share = riders / aw2 if aw2 else 0.0
         if self is Measure.FEW:
             return int(FEWEST <= trains < ENOUGH), share
-        # One with fewer trains is only the fullest if none have as many.
+        # An hour with fewer trains is only the fullest if no hour has enough.
         return (trains >= FEWEST) + (trains >= ENOUGH), share
 
     def __call__(self, p: Peak) -> tuple[int, float]:
         return self.of(p.riders, p.trains, p.capacity.aw2)
 
     def rank(self, p: Peak) -> tuple[bool, float]:
-        """To compare it with other places': last if only on some of the days."""
+        """A sort key to compare peaks of different places.
+        A share from a train that runs on only some days sorts last."""
         tier, amount = self(p)
         return self is Measure.RIDERS or tier > 0, amount
 
@@ -455,7 +470,7 @@ def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
 
     riders = by_hour([flow.riders.get(q, 0.0) for q in quarters])
     trains = aw2 = riders
-    # Only what it's measured by, as there are thousands of places.
+    # Only compute what the measure needs, since there are thousands of places.
     if measure is not Measure.RIDERS:
         by_route: list[Mapping[str, float]]
         by_route = [flow.trains.get(q, {}) for q in quarters]
@@ -484,23 +499,24 @@ def peak(flow: Flow, config: Config, measure: Measure) -> Peak:
 
 @dataclass(frozen=True, slots=True)
 class Load:
-    """A peak, and between which stops: each end's, one or more."""
+    """A peak and the stops it's between, with one or more stops at each end."""
 
     # A route, or a track.
     of: str | Track
     a: tuple[str, ...]
     b: tuple[str, ...]
     peak: Peak
-    # Which of them each of `peak.routes`' trains go between, or most of its do,
-    # or `None` if they pass one, or only go between others.
+    # For each of `peak.routes`, the pair of stops that most of its trains go between,
+    # or `None` if they pass one of the stops or only run between other stops.
     hops: tuple[Hop | None, ...]
-    # Where it is: the direction of a route's, or the track between two stations.
+    # Where it is: a route's direction, or a segment of track between two stations.
     at: str | Segment
 
 
 @dataclass(frozen=True, slots=True)
 class AreaLoads:
-    """The loads across an area's edge one way: each track's, and all of them."""
+    """The loads across an area's edge in one direction,
+    for each track and for all together."""
 
     name: str
     entering: bool
@@ -513,10 +529,10 @@ class PeakLoads:
     days: int
     routes: list[Load]
     tracks: list[Load]
-    # Between each two stations next to each other on a track, each way.
+    # Between each two neighboring stations on a track, in each direction.
     interstations: list[Load]
     areas: list[AreaLoads]
-    # Train trips between stops no line has, a day.
+    # Daily train runs between stops that no line has.
     off_lines: float
     trips: float
 
@@ -526,10 +542,10 @@ type TrainRow = tuple[str, str, str, str, int, float, float]
 
 
 def load_hops() -> None:
-    """`trip_stops` as a temp table `hops`: each date `d`'s trains
-    between each two stops they make in a row, by the quarter hour they leave in,
-    and their riders, minutes, and so on, summed over its `days`.
-    Once for all of a run's dates, for any of them to be averaged from."""
+    """Makes a temp table `hops` from `trip_stops`: for each date `d`,
+    the trains between each two consecutive stops, by the quarter hour they leave in,
+    with their riders, minutes, and so on, summed over the date's `days`.
+    It's made once for all of a run's dates, so any of them can be averaged from it."""
     connection().execute(
         f"""
         CREATE OR REPLACE TEMP TABLE hops AS
@@ -548,10 +564,10 @@ def load_hops() -> None:
             sum(days)::DOUBLE AS trains,
             sum(days * minutes)::DOUBLE AS minutes,
             sum(minutes * riders)::DOUBLE AS rider_minutes,
-            -- By the riders on each of its days' trains, with evaders.
+            -- From the riders on each of its days' trains, including evaders.
             sum(minutes * riders * riders / days)::DOUBLE AS squares
         FROM each
-        -- Not the next date's trains, which can be another kind of day's.
+        -- Exclude the next date's trains, which can be another kind of day.
         WHERE b IS NOT NULL AND quarter < {SERVICE_DAY.stop}
         GROUP BY ALL
         """
@@ -559,7 +575,7 @@ def load_hops() -> None:
 
 
 def hop_sums(columns: Sequence[str], over: Dates) -> list[tuple[Any, ...]]:
-    """`hops`' `columns` on an average one of `over`'s days,
+    """The `columns` of `hops` for an average day of `over`,
     by route, direction, stop, next stop, and quarter hour."""
     sums = ", ".join(f"sum({c}) / {over.days}" for c in columns)
     return (
@@ -579,15 +595,16 @@ def hop_sums(columns: Sequence[str], over: Dates) -> list[tuple[Any, ...]]:
 
 
 def train_rows(over: Dates) -> list[TrainRow]:
-    """The riders and trains between each two stops, from `hops`."""
+    """The riders and trains between each two consecutive stops, from `hops`."""
     return hop_sums(["riders", "trains"], over)
 
 
 def crossing(
     segments: Sequence[Segment], hop: Hop, stops: frozenset[str], entering: bool
 ) -> Segment | None:
-    """Where a hop goes into (or out of) `stops`: the segment, if a line has it,
-    or `None` if it doesn't."""
+    """The segment where a hop goes into (or out of) `stops`,
+    or `None` if it doesn't.
+    It's a segment of an `Other` track if no line has that crossing."""
 
     def crosses(a: str, b: str) -> bool:
         return (a in stops, b in stops) == (not entering, entering)
@@ -603,7 +620,7 @@ def crossing(
 def loads(
     rows: Sequence[TrainRow], tracks: Tracks, config: Config, days: int
 ) -> dict[Measure, PeakLoads]:
-    """The peaks by each measure."""
+    """The peaks for each measure."""
     routes: defaultdict[tuple[str, str], defaultdict[Hop, Flow]] = defaultdict(
         lambda: defaultdict(Flow)
     )
@@ -611,16 +628,16 @@ def loads(
     across: defaultdict[tuple[str, bool], defaultdict[Segment, Flow]] = defaultdict(
         lambda: defaultdict(Flow)
     )
-    # The stops trains over each segment go between, for one with several.
+    # The pairs of stops that the trains over each segment go between.
     ends: defaultdict[Segment, defaultdict[Hop, float]] = defaultdict(
         lambda: defaultdict(float)
     )
-    # And each route's.
+    # The same for each route.
     route_ends: defaultdict[tuple[Segment, str], defaultdict[Hop, float]]
     route_ends = defaultdict(lambda: defaultdict(float))
     off = trips = 0.0
-    # Rows are in order of these, then of quarter hours,
-    # so what they count towards is found once for all of a hop's.
+    # Rows are sorted by route, direction, and stops, then quarter hour,
+    # so each hop's flows are found once for all of its quarter hours.
     for (route, direction, a, b), quarters in groupby(rows, key=lambda r: r[:4]):
         over = tracks.segments(route, (a, b))
         flows = [routes[base_route(route), direction][a, b]]
@@ -641,7 +658,7 @@ def loads(
                 route_ends[over[0], route][a, b] += trains
 
     def load(s: Segment, p: Peak) -> Load:
-        # Those rare enough to be a reroute's aren't named.
+        # Stop pairs too rare to be more than reroutes aren't named.
         most = max(ends[s].values(), default=0)
         hops = sorted(
             (h for h, n in ends[s].items() if n >= most / 10), key=lambda h: -ends[s][h]
@@ -713,17 +730,17 @@ def loads(
 
 
 def track(x: Load) -> Hashable:
-    """What a track has one load of: each way on it."""
+    """The key of a track's single load: its track and direction."""
     return x.of, isinstance(x.at, Segment) and x.at.forward
 
 
 def place(x: Load) -> Hashable:
-    """What a route or an interstation has one load of: each way."""
+    """The key of a route's or interstation's single load: one per direction."""
     return x.of, x.at
 
 
 def with_few(share: PeakLoads, few: PeakLoads) -> PeakLoads:
-    """`Measure.SHARE`'s loads, and `Measure.FEW`'s that are fuller."""
+    """The loads of `Measure.SHARE`, plus those of `Measure.FEW` that are fuller."""
 
     def both(
         main: Sequence[Load], extra: Sequence[Load], key: Callable[[Load], Hashable]
@@ -733,7 +750,7 @@ def with_few(share: PeakLoads, few: PeakLoads) -> PeakLoads:
         def fuller(x: Load) -> bool:
             enough, most = Measure.SHARE(fullest[key(x)])
             fewer, amount = Measure.FEW(x.peak)
-            # If the fullest has too few trains too, they're the same.
+            # If the main load also has too few trains, the two are the same.
             return enough == 2 and fewer == 1 and amount > most
 
         return [*main, *(x for x in extra if fuller(x))]
@@ -751,7 +768,7 @@ def with_few(share: PeakLoads, few: PeakLoads) -> PeakLoads:
 
 
 def highest_loads(by_day: Mapping[DayType, PeakLoads], measure: Measure) -> PeakLoads:
-    """Each load of `by_day`'s on the kind of day it's the highest on by `measure`."""
+    """Each load from the kind of day in `by_day` where it's highest by `measure`."""
 
     def on(p: Peak, day: DayType) -> Peak:
         return replace(p, day=day)
@@ -786,7 +803,7 @@ def highest_loads(by_day: Mapping[DayType, PeakLoads], measure: Measure) -> Peak
             )
             for (name, entering), found in areas.items()
         ],
-        # A day's, on average over them all.
+        # Daily averages over all of the days.
         sum(got.off_lines * got.days for got in by_day.values()) / days,
         sum(got.trips * got.days for got in by_day.values()) / days,
     )

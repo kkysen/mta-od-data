@@ -1,5 +1,5 @@
-"""`route_range`'s manifest, with the routing itself faked,
-and runs split into their dates, and joined from them."""
+"""Test `route_range`'s manifest, with the routing itself faked,
+and splitting runs into their dates and joining them again."""
 
 from csv import DictReader
 from dataclasses import dataclass
@@ -73,7 +73,8 @@ def test_manifest_of_each_date(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
 
 def test_runs_split_and_joined(tmp_path: Path) -> None:
     days = [date(2025, 9, 16), date(2025, 9, 17), date(2025, 9, 18)]
-    # Two routed together, sharing texts, and one apart, whose texts have their name.
+    # Two dates routed together share a texts file.
+    # A third is routed separately, with a texts file of the same name.
     together = tmp_path / "together"
     together.mkdir()
     write_run(together, [(days[0], 1), (days[1], 1)])
@@ -85,7 +86,7 @@ def test_runs_split_and_joined(tmp_path: Path) -> None:
         assert len(read_rows(tmp_path / str(day))) == 1
     assert {f.name for f in (tmp_path / str(days[1])).iterdir()} == {
         "manifest.csv",
-        # The other date's, which it shares.
+        # The shared texts file, named for the other date.
         "path-texts-2025-09-16.parquet",
         *(f"{kind}-2025-09-17.parquet" for kind in KINDS),
     }

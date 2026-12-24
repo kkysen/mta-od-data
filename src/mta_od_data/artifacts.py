@@ -1,27 +1,35 @@
-"""Derived files, built once and kept on disk under `CACHE`,
-each named by a hash of everything it could depend on (its key),
-so a command builds what it needs itself, and builds it again only when that changes.
+"""Derived files are built once and kept on disk under `CACHE`.
+Each is named by a hash of everything it could depend on, called its key.
+So a command builds whatever it needs itself,
+and rebuilds it only when the key changes.
 
-A key hashes what it's built from, found rather than listed where it can be,
-since a missed input is a silently stale result, and an extra one only a rebuild:
-- Python's version, and that of every package the project needs to run (`packages`),
+A key hashes what an entry is built from.
+Where possible, those inputs are discovered instead of listed by hand,
+because a missed input silently gives a stale result,
+while an extra one only causes a rebuild.
+The inputs are:
+- Python's version,
+  and that of every package the project needs to run (`packages`),
   but not of its development tools, like `ruff`;
-- code, by what it does, not its comments, docstrings, or layout (`code`):
-  the source of the module building it
-  and of every module of the package it imports, transitively (`modules`);
+- code, hashed by what it does,
+  ignoring comments, docstrings, and layout (`code`):
+  the source of the module doing the build,
+  and of every module of the package that it imports,
+  directly or indirectly (`modules`);
 - checked-in data, and any other files the caller names, by content;
-- big files that aren't checked in, like downloads and other builds' outputs,
-  by their size and modification time (`stat`), as reading them all would take long;
-- its arguments.
-Content rather than modification time for whatever git tracks,
-since a checkout or a rebase rewrites the time of every file it touches.
+- big files that aren't checked in, like downloads and the outputs of other builds,
+  by their size and modification time (`stat`), as reading them all would take too long;
+- the build's arguments.
+Files that git tracks are hashed by content rather than modification time,
+because a checkout or a rebase rewrites the time of every file it touches.
 
-An entry is built under a temporary name beside it and renamed into place,
-so an interrupted build leaves no entry behind, only its partial build,
+An entry is built under a temporary name next to it and renamed into place,
+so an interrupted build leaves no entry behind, only a partial build,
 which the next build of the same key replaces.
-An entry whose inputs changed is never read again,
-so one is deleted once it's gone unused both for a week and for ten commits (`prune`):
-not for its age alone, so nothing goes while the repo is left alone for a month.
+Once an entry's inputs change, it's never read again.
+So `prune` deletes an entry once it has gone unused both for a week and for ten commits.
+Age alone isn't enough,
+so that nothing is deleted just because the repo was left alone for a month.
 """
 
 import ast
@@ -43,17 +51,18 @@ from time import time
 # The package's source, and the repository it's in.
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parent.parent
-# Every entry, by what builds it, then its key.
+# The cache directory. Entries are grouped by what builds them, then named by key.
 CACHE = Path.home() / ".cache" / "mta-od-data"
 
 
 def files(root: Path, skip: Collection[Path] = ()) -> list[Path]:
-    """Every file under `root`, in a set order,
-    but those under `skip` and Python's `__pycache__`."""
+    """Every file under `root`, in a consistent order,
+    except those under `skip` or Python's `__pycache__`."""
     found: list[Path] = []
     for parent, dirs, names in os.walk(root):
-        # Not walked into at all: `raptor/target/` alone is over 100,000 files,
-        # which took 11 s to list on each key of a routing run.
+        # Skipped directories aren't walked at all:
+        # `raptor/target/` alone has over 100,000 files,
+        # which took 11 s to list for each key of a routing run.
         dirs[:] = sorted(
             d for d in dirs if d != "__pycache__" and Path(parent) / d not in skip
         )
@@ -62,7 +71,8 @@ def files(root: Path, skip: Collection[Path] = ()) -> list[Path]:
 
 
 def module_file(name: str) -> Path | None:
-    """A module of the package's source, or `None` if it's not one."""
+    """The source file of the module `name`,
+    or `None` if it isn't a module of this package."""
     if name.split(".")[0] != PACKAGE.name:
         return None
     path = PACKAGE.parent.joinpath(*name.split("."))
@@ -74,8 +84,10 @@ def module_file(name: str) -> Path | None:
 
 @cache
 def imports(source: bytes, package: str) -> list[tuple[str, str | None]]:
-    """What Python `source` in `package` imports: each module,
-    and the name from it, if only that. Once a process for the same source,
+    """What the Python `source`, in `package`, imports.
+    Each item is a module, plus the name imported from it,
+    or `None` if the whole module is imported.
+    Cached, so each source is parsed once per process,
     as every key follows the same few modules."""
     found: list[tuple[str, str | None]] = []
     for node in ast.walk(ast.parse(source)):
@@ -93,12 +105,14 @@ def imports(source: bytes, package: str) -> list[tuple[str, str | None]]:
 def modules(
     root: str, extensions: Mapping[str, Sequence[Path]] | None = None
 ) -> list[Path]:
-    """The source of `root` and of every module of the package it imports,
-    transitively. A package's `__init__.py` is one only if a name in it is imported,
-    not a module in the package: `ridership/__init__.py` is a command's,
+    """The source files of `root`
+    and of every module of the package that it imports, directly or indirectly.
+    A package's `__init__.py` is included only if a name defined in it is imported,
+    not a module in the package.
+    For example, `ridership/__init__.py` defines a command,
     whose wording and layout `ridership/compute.py` doesn't depend on.
-    An extension module is the source it's built from, in `extensions`;
-    an import of one with no source to hash is an error rather than left out."""
+    For an extension module, `extensions` gives the files to hash instead.
+    Importing a module that has no file to hash is an error."""
     extensions = extensions or {}
     found: dict[str, Path] = {}
     built: set[Path] = set()
@@ -119,7 +133,7 @@ def modules(
             if imported is None:
                 todo.append(base)
                 continue
-            # `from package import module`, or just a name in it.
+            # In `from package import x`, `x` may be a module or a name in `package`.
             module = f"{base}.{imported}"
             is_module = module in extensions or module_file(module) is not None
             todo.append(module if is_module else base)
@@ -132,16 +146,17 @@ def stat(path: Path) -> tuple[str, int, int]:
 
 
 def label(path: Path) -> str:
-    """A file's name in a key: relative to the package, or else the repository,
-    or to the `data/` entry it's the target of a link from,
-    so the key is the same wherever the repository is, and in a worktree,
-    or for another entry, only what built it, not its key,
-    so one built again the same leaves this key as it was."""
+    """The name a file has in a key.
+    It's relative to the package if possible, or else to the repository.
+    A file reached through a link in `data/` is named by its path through that link.
+    So the key is the same wherever the repository is, including in a worktree.
+    A file that's another cache entry is named only by what built it, not by its key,
+    so rebuilding it with the same content leaves this key unchanged."""
     for base in (PACKAGE, REPO):
         if path.is_relative_to(base):
             return str(path.relative_to(base))
-    # A big input in another checkout's `data/`, linked into this one's:
-    # named as in that checkout, where it's in `data/` itself.
+    # A big input can be in another checkout's `data/` and linked into this one's.
+    # Name it as that checkout would, where it's in `data/` itself.
     for link in sorted((REPO / "data").glob("*")):
         if link.is_symlink() and path.is_relative_to(target := link.resolve()):
             return str(Path("data", link.name, path.relative_to(target)))
@@ -152,9 +167,10 @@ def label(path: Path) -> str:
 
 @cache
 def code(source: bytes) -> bytes:
-    """What Python `source` does, hashed: its syntax tree,
-    which has no comments or layout, less its docstrings,
-    which nothing in the package reads. Once a process for the same source."""
+    """A hash of what the Python `source` does.
+    It hashes the syntax tree, which has no comments or layout,
+    after removing the docstrings, which nothing in the package reads.
+    Cached, so each source is hashed once per process."""
     tree = ast.parse(source)
     for node in ast.walk(tree):
         match node:
@@ -171,7 +187,8 @@ def code(source: bytes) -> bytes:
 
 
 def digest(path: Path) -> bytes:
-    """`path`'s content, hashed, or for Python, what it does (`code`)."""
+    """A hash of the content of `path`,
+    or, for a Python file, of what it does (`code`)."""
     if path.suffix == ".py":
         return code(path.read_bytes())
     with path.open("rb") as f:
@@ -180,11 +197,11 @@ def digest(path: Path) -> bytes:
 
 @cache
 def packages() -> bytes:
-    """Every package the project needs to run, transitively, with its version,
-    from `uv.lock`, by which an environment is installed."""
+    """Every package the project needs to run, directly or indirectly, with its version.
+    They come from `uv.lock`, which environments are installed from."""
     locked: dict[str, list[dict[str, object]]] = {}
     for package in tomllib.loads((REPO / "uv.lock").read_text())["package"]:
-        # One can be locked at several versions, for different platforms.
+        # A package can be locked at several versions, for different platforms.
         locked.setdefault(package["name"], []).append(package)
     found: set[str] = set()
     todo = ["mta-od-data"]
@@ -202,9 +219,10 @@ def packages() -> bytes:
 
 
 def key(contents: Iterable[Path], stats: Iterable[Path], args: object) -> str:
-    """What an entry could depend on, hashed:
-    `contents` by their names and what's in them (`digest`),
-    `stats` by `stat`, and `args` by `repr`."""
+    """An entry's key: a hash of everything it could depend on.
+    `contents` are hashed by name and content (`digest`),
+    `stats` by name, size, and modification time (`stat`),
+    and `args` by their `repr`."""
     h = sha256()
     h.update(sys.version.encode())
     h.update(packages())
@@ -218,41 +236,45 @@ def key(contents: Iterable[Path], stats: Iterable[Path], args: object) -> str:
 
 
 def partial(entry: Path) -> Path:
-    """Where `entry` is built before it's renamed into place:
-    `<key>.partial.osm.pbf` for `<key>.osm.pbf`,
-    the extension last, as some writers tell the format by it."""
+    """The temporary path where `entry` is built before it's renamed into place,
+    such as `<key>.partial.osm.pbf` for `<key>.osm.pbf`.
+    The extension stays last, as some writers tell the file format by it."""
     head, dot, rest = entry.name.partition(".")
     return entry.with_name(f"{head}.partial{dot}{rest}")
 
 
 @contextmanager
 def locked(path: Path) -> Generator[None]:
-    """Holds the lock file `path`, once any other process holding it is done."""
+    """Holds a lock on the file `path`,
+    first waiting for any other process that holds it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w") as lock:
         flock(lock, LOCK_EX)
         yield
 
 
-# How long an entry goes unused before it's deleted: both.
+# An entry is deleted only once it has been unused for both of these.
 UNUSED_DAYS = 7
 UNUSED_COMMITS = 10
 
 
 def lock_of(entry: Path) -> Path:
-    """The file locked to build `entry`, whose modification time is its last use:
-    not its own, as other keys have that (`stat`)."""
+    """The file locked while building `entry`.
+    Its modification time records the entry's last use.
+    The entry's own time can't, because other keys hash it (`stat`)."""
     return entry.with_name(f"{entry.name}.lock")
 
 
 @cache
 def record_commit(commits: Path) -> None:
-    """Marks the checked out commit as having used the cache, when it first does,
-    as an empty file in `commits`, once a process."""
+    """Records that the checked-out commit has used the cache,
+    as an empty file in `commits`, created the first time it does.
+    Runs once per process."""
     head = run(
         ["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True
     ).stdout.strip()
-    # None outside a repository, which then never counts towards deleting anything.
+    # Outside a git repository there's no commit,
+    # so nothing is recorded, and nothing counts towards deleting entries.
     if head and not (commit := commits / head).exists():
         commits.mkdir(parents=True, exist_ok=True)
         commit.touch()
@@ -266,8 +288,8 @@ def used(entry: Path) -> None:
 
 
 def prune() -> None:
-    """Deletes `CACHE`'s entries last used over `UNUSED_DAYS` ago
-    and before the last `UNUSED_COMMITS` commits to use the cache first did."""
+    """Deletes the entries of `CACHE` that were last used over `UNUSED_DAYS` ago,
+    and also before the `UNUSED_COMMITS` most recent commits first used the cache."""
     commits = CACHE / "commits"
     if not commits.exists():
         return
@@ -283,7 +305,8 @@ def prune() -> None:
             if entry.suffix == ".lock":
                 continue
             lock = lock_of(entry)
-            # What an interrupted build left has none, but nothing else `cached` built.
+            # A partial build left by an interrupted run has no lock file.
+            # Anything else without one wasn't built by `cached`, so it stays.
             if not lock.exists() and ".partial" not in entry.name:
                 continue
             last_use = max(f.stat().st_mtime for f in (entry, lock) if f.exists())
@@ -297,30 +320,32 @@ def prune() -> None:
 
 
 def cached(entry: Path, build: Callable[[Path], None]) -> Path:
-    """`entry`, a file or a directory, built first if it isn't there yet:
-    `build` writes it to the path it's handed, `partial(entry)`,
+    """Returns `entry`, a file or a directory, building it first if it doesn't exist.
+    `build` writes to the path it's given, `partial(entry)`,
     which is then renamed to `entry`.
-    One process builds an entry at a time; another waits, then finds it built."""
+    Only one process builds an entry at a time.
+    Any others wait, then find it already built."""
     if entry.exists():
         used(entry)
         return entry
     with locked(lock_of(entry)):
         if not entry.exists():
             tmp = partial(entry)
-            # What an interrupted build left.
+            # Remove what an interrupted build left behind.
             if tmp.is_dir():
                 rmtree(tmp)
             build(tmp)
             tmp.rename(entry)
     used(entry)
-    # Only when there's a new entry to make room for.
+    # Prune only after adding a new entry.
     if entry.is_relative_to(CACHE):
         prune()
     return entry
 
 
 def cached_value[T](entry: Path, compute: Callable[[], T]) -> T:
-    """`compute()`, pickled to `entry` the first time, read back after."""
+    """Returns the result of `compute()`.
+    The first time, it's pickled to `entry`, and later calls read it back."""
 
     def build(tmp: Path) -> None:
         with tmp.open("wb") as f:

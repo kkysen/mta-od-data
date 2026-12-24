@@ -1,12 +1,14 @@
-"""Subway routes as their bullets, in the reports and their charts.
+"""Shows subway routes as their bullets, in the reports and their charts.
 
-The reports' code writes routes as text (`B,D,N,Q`), as commands take them
-and CSVs have them; `with_bullets` makes them bullets in a finished report,
-and `pieces` does in a chart's label.
+The reports' code writes routes as text (`B,D,N,Q`),
+as commands take them and CSVs have them.
+`with_bullets` turns them into bullets in a finished report,
+and `pieces` does the same in a chart's label.
 
 GitHub strips the styles that could draw a bullet out of Markdown,
-so there each is an image, `<route>.svg` here, with its route as its alt text,
-which is what's copied as text. `python -m mta_od_data.bullets` draws them.
+so there each bullet is an image, `<route>.svg` in this directory.
+Its alt text is the route, which is what you get when you copy it as text.
+`python -m mta_od_data.bullets` draws the images.
 """
 
 import re
@@ -15,7 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# From the repository's root, as GitHub takes it, so it's the same in any folder.
+# A path from the repository's root, which GitHub accepts,
+# so the same URL works from any folder.
 URL = "/src/mta_od_data/bullets"
 
 
@@ -27,9 +30,9 @@ class Bullet:
     letter: str
     color: str
     text_color: str
-    # A smaller letter, raised, telling apart those that share a letter.
+    # A smaller, raised letter that tells apart bullets with the same letter.
     raised: str = ""
-    # What it's copied and read as.
+    # The text it's copied and read aloud as.
     alt: str = ""
 
     @property
@@ -41,7 +44,8 @@ class Bullet:
         return f"![{self.alt or self.route}]({URL}/{self.route}.svg)"
 
     def shapes(self, x: float, y: float, size: float) -> str:
-        """Its SVG elements, `size` across from its top left corner."""
+        """The bullet's SVG elements,
+        `size` across, with its top left corner at (`x`, `y`)."""
         r = size / 2
         cx, cy = x + r, y + r
         if self.express:
@@ -51,12 +55,14 @@ class Bullet:
         else:
             shape = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" '
             shape += f'fill="{self.color}"/>'
-        # Smaller in a diamond, which has less room, and for more than one letter.
+        # A smaller font in a diamond, which has less room,
+        # and for more than one letter.
         font = size * (0.42 if len(self.letter) > 1 else 0.6 if self.express else 0.7)
         left = cx - (size * 0.12 if self.raised else 0)
 
         def letters(s: str, x: float, baseline: float, font: float) -> str:
-            # In its style, as a chart's own styles would win over attributes.
+            # The font is set in `style`,
+            # as a chart's own styles would override attributes.
             return (
                 f'<text x="{x:.1f}" y="{baseline:.1f}" text-anchor="middle" '
                 f'style="font:700 {font:.1f}px Helvetica,Arial,sans-serif;'
@@ -71,9 +77,11 @@ class Bullet:
 
 def bullets() -> Iterator[Bullet]:
     """The colors are `route_color` and `route_text_color` in the MTA's GTFS
-    `routes.txt`. It has every shuttle as an `S`; the raised letters are as in
-    https://github.com/louh/mta-subway-bullets, and an `L` the same way
-    for only the local trains of a route with express ones."""
+    `routes.txt`, which has every shuttle as an `S`.
+    The raised letters that tell the shuttles apart are as in
+    https://github.com/louh/mta-subway-bullets.
+    A raised `L`, in the same style,
+    marks only the local trains of a route that also has express trains."""
     for routes, color, text_color in (
         ("1 2 3", "#d82233", "#ffffff"),
         ("4 5 6 6X", "#009952", "#ffffff"),
@@ -103,19 +111,20 @@ BULLETS = {b.route: b for b in bullets()}
 ROUTE = f"(?:{'|'.join(sorted(BULLETS, key=len, reverse=True))})"
 SEPARATOR = r"(?:, (?:and |or )?|,|/| and )"
 SEVERAL = rf"{ROUTE}(?:{SEPARATOR}{ROUTE})+"
-# One route alone is only one where nothing else could be, as `7` can be a number:
+# A lone route is only matched where it can't be anything else,
+# since `7` can be a number:
 ROUTES = re.compile(
     "|".join(
         [
-            # `B,D,N,Q`, `N/Q`, or `B, D, N, or Q`,
+            # a list, like `B,D,N,Q`, `N/Q`, or `B, D, N, or Q`,
             rf"(?<![\w.:-]){SEVERAL}(?![\w%-]|[.:]\d)",
-            # `(L)`, or a change, `(Q→B,D)`,
+            # in parentheses, `(L)`, or in a change, `(Q→B,D)`,
             rf"(?<=\(){ROUTE}(?=\)|→)|(?<=→){ROUTE}(?=\))",
-            # a line's, `4 Av: R`, in a chart,
+            # after a line's name in a chart, `4 Av: R`,
             rf"(?<=: ){ROUTE}$",
-            # the scenario, as no station is on an `F 63 St`,
+            # in the scenario `F 63 St`, as no station is on a street of that name,
             r"(?<!\w)F(?= 63 St)",
-            # and in brackets, `[R]`, where the text says it is.
+            # and in brackets, `[R]`, which the text uses to mark a route.
             rf"\[{ROUTE}\](?![(\[])",
         ]
     )
@@ -123,16 +132,16 @@ ROUTES = re.compile(
 ONE = re.compile(rf"(?<!\w){ROUTE}(?!\w)")
 ONLY = re.compile(rf"{ROUTE}(?:{SEPARATOR}{ROUTE})*")
 
-# Columns whose cells are routes, so one alone is too.
+# Columns whose cells are routes, so a lone route in them counts too.
 COLUMNS = {"Route", "Routes", "On"}
-# What's left as it is: code, links and images, and HTML.
+# Left unchanged: code, links, images, and HTML.
 LITERAL = re.compile(r"(```.*?```|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<[^>]*>)", re.DOTALL)
 
 
 def pieces(text: str) -> list[str | Bullet]:
-    """`text`, a chart's label, split into text and bullets,
-    with none of the separators between bullets, nor the parentheses around them,
-    as they stand apart from the text already."""
+    """Splits `text`, a chart's label, into text and bullets.
+    The separators between bullets and the parentheses around them are dropped,
+    as bullets already stand apart from the text."""
     if ONLY.fullmatch(text):
         return [BULLETS[r] for r in ONE.findall(text)]
     out: list[str | Bullet] = []
@@ -147,12 +156,13 @@ def pieces(text: str) -> list[str | Bullet]:
 
 
 def markdown(routes: str) -> str:
-    """Each of `routes`' bullets, a space apart, so they're copied as `6X 6`."""
+    """The bullet of each of `routes`, separated by spaces,
+    so they're copied as `6X 6`."""
     return " ".join(BULLETS[r].markdown() for r in ONE.findall(routes))
 
 
 def with_bullets(report: str) -> str:
-    """A Markdown `report` with its routes as their bullets."""
+    """The Markdown `report` with its routes shown as bullets."""
     lines: list[str] = []
     columns: set[int] = set()
     in_table = False
@@ -163,7 +173,7 @@ def with_bullets(report: str) -> str:
             if not in_table:
                 columns = {i for i, c in enumerate(cells) if c.strip() in COLUMNS}
             for i, cell in enumerate(cells):
-                # A header that's only a route is its column's.
+                # A header that's only a route names the route its column is about.
                 if (i in columns or not in_table) and ONLY.fullmatch(cell.strip()):
                     cells[i] = f" {markdown(cell)} "
             line = "|".join(cells)

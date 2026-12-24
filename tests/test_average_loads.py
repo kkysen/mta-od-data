@@ -25,14 +25,14 @@ L = 8 * 145
 
 def test_riders_weigh_the_fullest_trains_more() -> None:
     config = load_config(on=date(2025, 9, 30))
-    # From Bedford Av to 1 Av, 4 minutes: one train full, and one empty,
-    # then on to 3 Av, 1 minute, both half full.
+    # Two trains take 4 minutes from Bedford Av to 1 Av, one full and one empty.
+    # Then they take 1 minute on to 3 Av, both half full.
     rows = [
         ("L", "N", "L08", "L06", 33, 2.0, 8.0, 4.0 * L, 4.0 * L * L),
         ("L", "N", "L06", "L05", 36, 2.0, 2.0, 1.0 * L, 0.5 * L * L),
         # Fewer riders the other way.
         ("L", "S", "L06", "L08", 34, 1.0, 4.0, 0.4 * L, 0.04 * L * L),
-        # Just outside the hour, either side.
+        # Just before and just after the hour.
         ("L", "N", "L08", "L06", 32, 1.0, 4.0, 0.9 * L, 0.2 * L * L),
         ("L", "N", "L08", "L06", 37, 1.0, 4.0, 0.1 * L, 0.1 * L * L),
     ]
@@ -78,14 +78,14 @@ def test_trains_count_in_the_quarter_hour_they_leave() -> None:
     )
     try:
         load_hops()
-        # Over 2 days, a train a day from Bedford Av before 7 AM and one after,
-        # and both from 1 Av after.
+        # There are 2 days. On each, one train leaves Bedford Av before 7 AM
+        # and one after, and both leave 1 Av after 7 AM.
         assert hop_rows(Dates((0,), 2)) == [
             ("L", "N", "L06", "L05", 28, 2.0, 2.0, 100.0, 5000.0),
             ("L", "N", "L08", "L06", 27, 1.0, 4.0, 400.0, 40000.0),
             ("L", "N", "L08", "L06", 28, 1.0, 4.0, 400.0, 40000.0),
         ]
-        # None on another date.
+        # Another date has no rows.
         assert hop_rows(Dates((1,), 2)) == []
     finally:
         connection().execute("DROP TABLE trip_stops")
