@@ -16,6 +16,7 @@ from mta_od_data.analyze.common import Names, load_names
 from mta_od_data.analyze.markdown import (
     collapsible_chart,
     collapsible_tables,
+    details,
     table_row,
     table_rule,
 )
@@ -299,13 +300,18 @@ def peak_loads(
         section: section_charts(markdown_out, section, table, subtitle)
         for section, table in sections.items()
     }
+    # Open, unlike the others, as it's short and has no chart.
     per_car = [
+        details(opened=True),
+        "<summary>What each car holds</summary>",
+        "",
         table_row("Car", "Seats", "AW2", "AW3"),
         table_rule("lrrr"),
     ]
     for kind, car in config.cars.items():
         c = car.capacity(None)
         per_car.append(table_row(kind, f"{car.seats}", f"{c.aw2:.0f}", f"{c.aw3:.0f}"))
+    per_car += ["", "</details>"]
     report = [
         "# Peak loads",
         "",

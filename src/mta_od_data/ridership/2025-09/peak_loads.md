@@ -37,8 +37,8 @@ an average over the weekdays, so not always whole.
 - Each route's trains are as in NYCT's November 2025 car assignments,
   with what's changed by these dates (`peak_loads.json5`). A car holds:
 
-<details>
-<summary>The table</summary>
+<details open>
+<summary>What each car holds</summary>
 
 | Car | Seats | AW2 | AW3 |
 | --- | ---: | ---: | ---: |
