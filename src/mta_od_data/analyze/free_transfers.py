@@ -185,7 +185,7 @@ def free_transfers(
         print(f"wrote {csv_out}", file=sys.stderr)
     if markdown_out:
         preamble = [
-            "# Free transfers out of the system",
+            "# Free Transfers Out of the System",
             "",
             "Which transfers out of the system would save riders the most time "
             "if they were free, on an average weekday "

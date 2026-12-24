@@ -7,6 +7,8 @@ is a diff the size of the table for a change the size of a digit.
 See `table_rule` for the rest of that argument.
 """
 
+import re
+
 from mta_od_data.bullets import with_bullets
 
 
@@ -32,6 +34,39 @@ def table_row(*cells: str) -> str:
     is trailing whitespace, which markdown linters flag.
     """
     return "|" + "|".join(f" {cell} " if cell else " " for cell in cells) + "|"
+
+
+# Words a title has in lowercase, unless they're its first.
+MINOR_WORDS = frozenset(
+    [
+        "a",
+        "an",
+        "and",
+        "as",
+        "at",
+        "but",
+        "by",
+        "for",
+        "in",
+        "of",
+        "on",
+        "or",
+        "the",
+        "to",
+    ]
+)
+
+
+def title_case(text: str) -> str:
+    """`text` with its major words capitalized, as a page's title has them,
+    for one made from names that aren't: `6 Av express` as `6 Av Express`."""
+    return re.sub(
+        r"(?<![\w'-])[a-z]+",
+        lambda m: (
+            m[0] if m.start() and m[0] in MINOR_WORDS else m[0][0].upper() + m[0][1:]
+        ),
+        text,
+    )
 
 
 def published(report: str, *, opened: bool) -> str:

@@ -1,4 +1,4 @@
-# Design: RAPTOR journey assignment for the OD data
+# Design: RAPTOR Journey Assignment for the OD Data
 
 Assign every OD trip in the MTA origin-destination dataset
 to the concrete journeys (trains, transfers, walks) a rider could have taken,

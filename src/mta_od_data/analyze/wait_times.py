@@ -230,7 +230,7 @@ def wait_times(
         print(f"wrote {csv_out}", file=sys.stderr)
     if markdown_out:
         preamble = [
-            "# Wait times",
+            "# Wait Times",
             "",
             "How long riders wait for trains on an average weekday "
             f"({days} weekdays, as `assign-range` routes them), "

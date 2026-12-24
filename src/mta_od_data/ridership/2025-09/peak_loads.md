@@ -1,4 +1,4 @@
-# Peak loads
+# Peak Loads
 
 Average weekday riders with fare evaders, over 22 weekdays from 2025-09-16 to 2025-09-22 (as `raptor assign-range` routes them).
 Riders per hour are in one direction, on every train leaving one stop for the next,

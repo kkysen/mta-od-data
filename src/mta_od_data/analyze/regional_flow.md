@@ -1,4 +1,4 @@
-# Regional Flow: Lower Manhattan (below 60th St / Congestion Relief Zone)
+# Regional Flow: Lower Manhattan (Below 60th St / Congestion Relief Zone)
 
 Scenario: average weekday ridership (60 distinct days in the data, 2025-01 to 2025-12), every origin/destination pair classified by whether each end falls inside Lower Manhattan (below 60th St / Congestion Relief Zone).
 

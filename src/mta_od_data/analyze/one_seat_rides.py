@@ -20,7 +20,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import published, table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule, title_case
 from mta_od_data.downloads import complexes_csv, od_parquet, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -1295,7 +1295,7 @@ def one_seat_rides(
         invocation = produced_by(ctx)
         preamble_lines = [
             "# One Seat Ride Analysis for Deinterlining "
-            f"{trunk_a_label}/{trunk_b_label} at {boundary_name}",
+            f"{title_case(f'{trunk_a_label}/{trunk_b_label}')} at {boundary_name}",
             "",
             f"Scenario: average {day_type_label} ridership ({n_distinct_days} "
             f"distinct days in the data, {coverage.first_month} to "

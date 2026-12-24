@@ -5,7 +5,7 @@ import re
 import pytest
 
 from mta_od_data import ROOT
-from mta_od_data.analyze.markdown import collapsible_tables
+from mta_od_data.analyze.markdown import collapsible_tables, title_case
 from mta_od_data.bullets import BULLETS, HERE, URL, pieces, with_bullets
 from mta_od_data.bullets.__main__ import svg
 
@@ -92,3 +92,12 @@ def test_a_labels_bullets_have_no_separators() -> None:
     assert pieces("15 [E] 9.3 [F]") == ["15", BULLETS["E"], "9.3", BULLETS["F"]]
     assert pieces("GS") == [BULLETS["GS"]]
     assert pieces("8:15 AM to 9:15 AM") == ["8:15 AM to 9:15 AM"]
+
+
+def test_a_titles_major_words_are_capitalized() -> None:
+    assert title_case("line and route") == "Line and Route"
+    assert (
+        title_case("6 Av express/Broadway express") == "6 Av Express/Broadway Express"
+    )
+    assert title_case("Zone (below 60th St)") == "Zone (Below 60th St)"
+    assert title_case("the 7 at 61 St-Woodside") == "The 7 at 61 St-Woodside"

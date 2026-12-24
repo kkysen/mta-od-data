@@ -134,7 +134,7 @@ def junctions(
             latest_quarter,
         )
         preamble = [
-            "# Riders through junctions",
+            "# Riders Through Junctions",
             "",
             "Riders on trains through the junctions deinterlining is about, "
             "and on the routes through DeKalb Av, on an average weekday "

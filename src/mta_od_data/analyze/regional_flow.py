@@ -15,7 +15,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import published, table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule, title_case
 from mta_od_data.analyze.regions import (
     Region,
     RegionPreset,
@@ -396,7 +396,7 @@ def regional_flow(
     if markdown_out:
         invocation = produced_by(ctx)
         preamble_lines = [
-            f"# Regional Flow: {result.region_name}",
+            f"# Regional Flow: {title_case(result.region_name)}",
             "",
             f"Scenario: average {day_type} ridership ({n_distinct_days} distinct "
             f"days in the data, {coverage.first_month} to "

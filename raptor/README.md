@@ -1,4 +1,4 @@
-# RAPTOR: routing the OD data onto trains
+# RAPTOR: Routing the OD Data Onto Trains
 
 MTA's origin-destination data says how many riders go from each station complex to each other,
 by month, day of week, and hour,

@@ -1,4 +1,4 @@
-# Wait times
+# Wait Times
 
 How long riders wait for trains on an average weekday (103 weekdays, as `assign-range` routes them), in all and on the first platform alone: from entering until leaving the train at the destination, less riding and walking, and from entering, less the walk to it, until the first train. Every rider's wait, not each path's mean, so the percentiles count how waits spread between departures. Hours are when riders enter.
 

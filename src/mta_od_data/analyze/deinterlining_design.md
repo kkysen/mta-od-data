@@ -1,4 +1,4 @@
-# Design: a systemwide, scenario-based deinterlining comparator
+# Design: A Systemwide, Scenario-Based Deinterlining Comparator
 
 Why `deinterlining.py` (next to this file) exists alongside
 `one_seat_rides.py`, and why it's shaped the way it is.

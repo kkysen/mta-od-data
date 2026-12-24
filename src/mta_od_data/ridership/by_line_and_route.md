@@ -1,4 +1,4 @@
-# Ridership by line and route
+# Ridership by Line and Route
 
 Average weekday riders with fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22 (as `raptor assign-range` routes them).
 The 2019 column scales the OD data on these dates to 2019's counted station entries.

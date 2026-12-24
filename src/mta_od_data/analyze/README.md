@@ -1,4 +1,4 @@
-# `mta-od-data analyze`: OD analyses
+# `mta-od-data analyze`: OD Analyses
 
 These read the OD Parquet (`data/mta_od_2025.parquet`),
 built by `mta-od-data fetch od` or downloaded when it's missing.

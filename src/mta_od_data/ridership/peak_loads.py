@@ -313,7 +313,7 @@ def peak_loads(
         per_car.append(table_row(kind, f"{car.seats}", f"{c.aw2:.0f}", f"{c.aw3:.0f}"))
     per_car += ["", "</details>"]
     report = [
-        "# Peak loads",
+        "# Peak Loads",
         "",
         f"Average weekday riders{evaders}, over {days} weekdays "
         f"from {dates[0]} to {dates[-1]} (as `raptor assign-range` routes them).",

@@ -1,4 +1,4 @@
-# The `mta-od-data` package
+# The `mta-od-data` Package
 
 The CLI's subcommands are overviewed in the [top-level `README.md`](../../README.md).
 `fetch`'s, `build`'s, and `repin`'s are detailed here, in their modules beside this file.

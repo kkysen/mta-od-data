@@ -40,6 +40,7 @@ from mta_od_data.analyze.markdown import (
     details,
     table_row,
     table_rule,
+    title_case,
 )
 from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.bullets import with_bullets
@@ -861,10 +862,11 @@ def render(
     charts: Sequence[tuple[str, str]] = (),
 ) -> str:
     dates = sorted(row["date"] for row in read_manifest(manifest))
+    bys = " and ".join(b.value.replace("-", " ") for b in by)
     scope = f" on {', '.join(route)}" if route else ""
     evaders = " with fare evaders" if fare_evasion else ""
     lines = [
-        f"# Ridership by {' and '.join(b.value.replace('-', ' ') for b in by)}{scope}",
+        f"# Ridership by {title_case(bys)}{scope}",
         "",
         f"Average weekday riders{evaders}, "
         f"over {days} weekdays from {dates[0]} to {dates[-1]} "

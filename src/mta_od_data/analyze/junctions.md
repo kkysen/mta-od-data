@@ -1,4 +1,4 @@
-# Riders through junctions
+# Riders Through Junctions
 
 Riders on trains through the junctions deinterlining is about, and on the routes through DeKalb Av, on an average weekday (238 weekdays, 2026-01 to 2026-11, as `assign-range` routes them). Everyone on a train over the junction's tracks counts, once each, whether or not they get on or off nearby.
 

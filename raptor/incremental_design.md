@@ -1,4 +1,4 @@
-# Incremental routing and reports
+# Incremental Routing and Reports
 
 How a commit could reroute and recount only what its change can reach,
 instead of every origin on every date,
