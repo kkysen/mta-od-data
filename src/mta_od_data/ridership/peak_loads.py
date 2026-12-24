@@ -3,7 +3,7 @@ and the loads into and out of Manhattan, its core, and Midtown,
 in riders an hour in one direction, against the trains' capacity
 (`peak_loads_compute.py`)."""
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
@@ -66,6 +66,12 @@ def cells(p: Peak) -> list[str]:
         f"{p.riders:,.0f}",
         *(x for c in capacities for x in (f"{p.riders / c:.0%}", f"{c:,.0f}")),
     ]
+
+
+def peak_label(row: Mapping[str, str]) -> list[str]:
+    """Where and when a `Layout.table` row's load peaks, its routes between
+    the two stations, as `by_trip.md`'s charts have each route's train."""
+    return [row["From"], row["Routes"], row["To"], row["Peak Hour"]]
 
 
 def by_riders(load: Load) -> float:
@@ -223,11 +229,8 @@ def peak_loads(
                     title,
                     ["Riders per Hour", "Guideline"],
                     ["Riders per hour", "Guideline capacity"],
-                    label=lambda row: [
-                        row.get("Route") or row["Track"],
-                        f"{row['From']} to {row['To']}",
-                    ],
-                    align="rl",
+                    label=peak_label,
+                    align="rmlr",
                 )
             ],
         )
