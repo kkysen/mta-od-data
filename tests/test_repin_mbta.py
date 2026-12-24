@@ -1,5 +1,6 @@
-"""`repin mbta` refetches the pinned MBTA GTFS, and when it's been edited,
-uploads it as a new release asset, never over one, and repins `mbta.py`."""
+"""`repin mbta` fetches the pinned MBTA GTFS again.
+If the file has been edited, it uploads it as a new release asset,
+never overwriting an existing one, and repins `mbta.py`."""
 
 import hashlib
 from pathlib import Path
@@ -32,7 +33,8 @@ def test_repinned_needs_one_pin() -> None:
 
 
 class Upstream:
-    """The MBTA serving `content`, and a release with `assets`, recording uploads."""
+    """Fake the MBTA serving `content`, and a release that has `assets`.
+    Records the uploads."""
 
     def __init__(
         self, monkeypatch: pytest.MonkeyPatch, content: bytes, assets: set[str]

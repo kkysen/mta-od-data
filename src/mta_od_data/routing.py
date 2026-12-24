@@ -1,14 +1,14 @@
 """Routing each (month, weekday) in a range of dates, as `raptor assign-range` does,
 writing the paths and a manifest of the dates run.
 
-Apart from `raptor.py`, which is the command line around it,
-so that what a cached run (`builds.routed`) is keyed on is the code that routes,
-not every module the commands import for their defaults.
+This module is separate from `raptor.py`, the command line around it,
+so that a cached run (`builds.routed`) is keyed on the code that routes,
+not on every module the commands import for their defaults.
 
-A run is a directory of each date's files and the manifest naming them,
-which can be split into runs of one date each (`split_run`),
-for `builds.routed` to keep, and those joined into a run of any dates (`join_runs`),
-without copying a file: each is a hard link to the one `raptor` wrote.
+A run is a directory with each date's files and a manifest naming them.
+`split_run` splits a run into runs of one date each, which `builds.routed` keeps.
+`join_runs` joins those into a run of any dates.
+Neither copies a file: each file is a hard link to the one `raptor` wrote.
 """
 
 from collections.abc import Mapping, Sequence
@@ -48,9 +48,9 @@ MANIFEST_FIELDS = [
 def pick_dates(
     gtfs_dir: Path, start: date, end: date, weekends: bool = False
 ) -> list[Pick]:
-    """A representative date per (month, weekday) from `start` to `end`,
-    Monday to Friday, or to Sunday with `weekends`,
-    with the latest feed version in `gtfs_dir` covering it."""
+    """A representative date for each (month, weekday) from `start` to `end`,
+    Monday to Friday, or Monday to Sunday with `weekends`,
+    each with the latest feed version in `gtfs_dir` that covers it."""
     return pick_weekdays(load_versions(gtfs_dir), start, end, weekends)
 
 
@@ -67,8 +67,9 @@ def route_range(
 ) -> Path:
     """Route each of `picks` (`pick_dates`) into `out_dir`,
     and write a manifest of the dates run and how many days each stands for.
-    Without `hourly`, the paths by hour aren't written, only their riders over the day,
-    and the manifest names none.
+    Without `hourly`, the paths by hour aren't written,
+    only each path's riders over the whole day,
+    and the manifest names no paths files.
     Returns the manifest's path."""
     out_dir.mkdir(parents=True, exist_ok=True)
     outs = [out_dir / f"paths-{day}.parquet" for day, _, _ in picks]
@@ -102,7 +103,7 @@ def route_range(
                     "feed": version.path,
                     "paths": out if hourly else "",
                     "path_texts": s.path_texts,
-                    # Beside its paths, as `assign_dates` writes it (`trips_out`).
+                    # `assign_dates` writes it next to the paths file (`trips_out`).
                     "trips": out.with_name(f"trips-{day}.parquet"),
                     "riders_in": s.riders_in,
                     "riders_assigned": s.riders_assigned,
@@ -128,26 +129,30 @@ def write_rows(run: Path, rows: Sequence[Mapping[str, str]]) -> None:
 
 
 def split_run(run: Path, day: date, out_dir: Path) -> None:
-    """`day`'s part of `run`, as a run of its own in `out_dir`.
-    The texts of its paths may be shared with other dates, and named for one.
-    Its manifest names its files where `run` had them:
-    only their names are read (`path_riders.read_manifest`)."""
+    """Make `day`'s part of `run` into a run of its own in `out_dir`.
+    Several dates may share one path texts file, which is named for one of them.
+    The new manifest still names the files where `run` had them.
+    That works because only the file names are read (`path_riders.read_manifest`)."""
     [row] = [r for r in read_rows(run) if r["date"] == str(day)]
     out_dir.mkdir(parents=True)
     texts = run / Path(row["path_texts"]).name
     for file in {texts, *run.glob(f"*-{day}.*")}:
-        # Another date's texts, if named for this one but not what it uses.
+        # Skip a texts file that's named for this date but isn't the one it uses:
+        # it belongs to other dates.
         if file == texts or not file.name.startswith("path-texts-"):
             link(file, out_dir / file.name)
     write_rows(out_dir, [row])
 
 
 def join_runs(runs: Sequence[tuple[Path, int]], out_dir: Path, named: Path) -> None:
-    """Runs of one date each, and the days each date stands for, as one in `out_dir`,
-    whose manifest names its files as in `named`, where `out_dir` will be moved to.
-    Texts that dates share stay shared, for them to be read once,
-    each named for the first date that uses it:
-    `runs` routed at different times can have different texts of the same name."""
+    """Join `runs` into one run in `out_dir`.
+    Each of `runs` is a run of one date, with the number of days it stands for.
+    The new manifest names its files as being in `named`,
+    which is where `out_dir` will be moved.
+    Texts files that dates share stay shared, so that each is read only once.
+    Each is named for the first date that uses it,
+    because `runs` routed at different times
+    can have different texts files with the same name."""
     out_dir.mkdir(parents=True)
     texts: dict[int, str] = {}
     rows: list[dict[str, str]] = []

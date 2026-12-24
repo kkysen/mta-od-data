@@ -1,4 +1,4 @@
-"""Platforms are named by their own routes, not all of their station's."""
+"""A platform is named by its own routes, not all of its station's routes."""
 
 from mta_od_data.analyze.common import Names
 from mta_od_data.ridership import platform_labels
@@ -78,7 +78,8 @@ def test_a_stations_only_platform_has_no_direction() -> None:
 
 
 def test_only_a_few_rerouted_trains_are_left_out() -> None:
-    # The M isn't listed there now, but was most of its trains; the R's are strays.
+    # The M isn't listed there now, but it still has over a quarter of the trains.
+    # The F's and R's shares are small, and only the F is listed there.
     rows = [("p", "F11", "N", ["E", "F", "M", "R"], [0.6, 0.02, 0.28, 0.1])]
     assert platform_labels(NAMES, rows) == {"p": "5 Av/53 St (E,F,M)"}
 

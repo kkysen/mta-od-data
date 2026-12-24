@@ -38,8 +38,10 @@ def test_platform_length_from_osm_or_a_full_train():
 def _platform_osm(
     path: Path, ways: list[tuple[int, list[int], dict[str, str]]]
 ) -> None:
-    """An OSM file of `ways`, each closed over its corners but tracks, whose node `n` is
-    `n // 10` m across the tracks, east, and `n % 10` times 50 m along them, north."""
+    """Write an OSM file of `ways`.
+    Every way except a track is closed into a ring of its corners.
+    Node `n` is `n // 10` m east, across the tracks,
+    and `n % 10` times 50 m north, along them."""
     lat0, lon0 = 40.85, -73.86
     corners = {n for _, ns, _ in ways for n in ns}
     nodes = [
@@ -65,15 +67,16 @@ def _platform_osm(
 
 
 def test_osm_lengths_measure_a_platform_mapped_in_pieces_whole(tmp_path: Path):
-    # Morris Park's: three pieces 50 m long, split at the tunnel and the bridge,
-    # 3 m wide, each sharing its ends' corners with the next.
+    # Morris Park's platform: three pieces, each 50 m long and 3 m wide,
+    # split at the tunnel and the bridge.
+    # Each shares its end corners with the next.
     platform = {"railway": "platform", "name": "Morris Park", "level": "-1"}
     ways = [
         (1, [0, 30, 31, 1], {**platform, "tunnel": "yes", "layer": "-1"}),
         (2, [1, 31, 32, 2], platform),
         (3, [2, 32, 33, 3], {**platform, "bridge": "yes", "layer": "1"}),
-        # Beyond the bridge, the next station's, and a level down, another platform:
-        # neither is a piece of it.
+        # The next station's platform, beyond the bridge,
+        # and a platform a level down. Neither is a piece of it.
         (4, [3, 33, 34, 4], {**platform, "name": "Pelham Pkwy"}),
         (5, [0, 30, 39, 9], {**platform, "level": "-2"}),
         # The platform across the tracks, not touching it.
@@ -97,7 +100,7 @@ def test_osm_lengths_measure_a_platform_mapped_in_pieces_whole(tmp_path: Path):
 
 
 def _tracks(*lines: list[tuple[float, float]]) -> Tracks:
-    """Tracks along each of `lines`, a node at each of its points."""
+    """Tracks along each of `lines`, with a node at each point."""
     at: dict[int, tuple[float, float]] = {}
     joined: dict[int, set[int]] = {}
     for line in lines:
@@ -110,7 +113,8 @@ def _tracks(*lines: list[tuple[float, float]]) -> Tracks:
 
 
 def _straight(x: float) -> list[tuple[float, float]]:
-    """A track `x` m east, north from 100 m south to 250 m north, a node each 10 m."""
+    """A straight track `x` m east,
+    running from 100 m south to 250 m north, with a node every 10 m."""
     return [(x, y) for y in range(-100, 260, 10)]
 
 
@@ -129,30 +133,30 @@ def _lengths(outline: Polygon, tracks: Tracks) -> list[float]:
 
 
 def test_track_edges_measure_a_straight_platform_end_to_end():
-    # 150 m by 4 m, its track 1.6 m to the east.
+    # A platform 150 m by 4 m, with its track 1.6 m to the east.
     rectangle = Polygon([(0, 0), (4, 0), (4, 150), (0, 150)])
     assert _lengths(rectangle, _tracks(_straight(5.6))) == [approx(150)]
-    # No track beside it, but one across the way: no edge along a track.
+    # A track farther away isn't beside the platform, so no edge is along a track.
     assert _lengths(rectangle, _tracks(_straight(30))) == []
-    # An express track beyond its local, not beside it.
+    # An express track beyond the local track isn't beside the platform.
     assert _lengths(rectangle, _tracks(_straight(5.6), _straight(9.3))) == [approx(150)]
 
 
 def test_track_edges_measure_a_curved_platform_along_its_track_edge():
-    # A side platform a 60 degree arc of a 150 m curve, 4 m wide outside it,
-    # its track 1.6 m inside, on past both ends.
+    # A side platform on the outside of a 60 degree arc of a 150 m curve, 4 m wide.
+    # Its track is 1.6 m inside the curve, and continues past both ends.
     theta = pi / 3
     strip = Polygon([*_arc(150, 0, theta, 31), *_arc(154, theta, 0, 31)])
     tracks = _tracks(_arc(148.4, -0.5, theta + 0.5, 80))
-    # Along the edge the trains stop at, the inner, 157 m,
-    # not straight end to end, 154 m.
+    # The length is along the inner edge, where trains stop: 157 m.
+    # Straight from end to end would be 154 m.
     assert _lengths(strip, tracks) == [approx(150 * theta, rel=0.002)]
     assert PlatformAxis.of(strip).length == approx(154)
 
 
 def test_track_edges_measure_a_jagged_outline_as_a_smooth_one():
-    # 150 m by 4 m, its track edge notched 1 m deep every 10 m,
-    # and stairs cut 2 m into the back, as OSM draws some.
+    # A platform 150 m by 4 m, with a 1 m notch in its track edge every 10 m,
+    # and stairs cut 2 m into its back, as OSM draws some.
     edge = [
         p
         for y in range(0, 150, 10)
@@ -175,7 +179,7 @@ def test_track_edges_measure_each_of_an_island_platforms_edges():
     tracks = _tracks(
         _arc(148.4, -0.5, theta + 0.5, 80), _arc(159.6, -0.5, theta + 0.5, 80)
     )
-    # The inner edge, along the curve, shorter than the outer.
+    # Each edge is measured along its curve, so the inner is shorter than the outer.
     assert _lengths(island, tracks) == [
         approx(150 * theta, rel=0.002),
         approx(158 * theta, rel=0.002),
@@ -197,10 +201,12 @@ def _lon_lat(x: float, y: float) -> tuple[float, float]:
 
 
 def test_osm_lengths_give_each_direction_its_islands_edge(tmp_path: Path):
-    # B's island, a 60 degree arc of a 150 m curve 8 m wide,
-    # its tracks 1.6 m inside and outside it;
-    # northbound, counterclockwise, on the outer, as its route's relation stops,
-    # and southbound on the inner. A and C are the stations before and after.
+    # B has an island 8 m wide on a 60 degree arc of a 150 m curve,
+    # with a track 1.6 m inside it and another 1.6 m outside it.
+    # By the stops in the route relations,
+    # northbound trains run counterclockwise on the outer track,
+    # and southbound trains on the inner one.
+    # A and C are the stations before and after.
     theta = pi / 3
     nodes: list[tuple[float, float]] = []
 
@@ -214,7 +220,7 @@ def test_osm_lengths_give_each_direction_its_islands_edge(tmp_path: Path):
     island = arc(150, 0, theta, 31) + arc(158, theta, 0, 31)
     outer = arc(159.6, -0.6, theta + 0.6, 121)
     inner = arc(148.4, -0.6, theta + 0.6, 121)
-    # C's platforms, a stretch on, each beside its track's last node.
+    # C's platforms, farther along, each beside the last node of a track.
     beyond = {
         track[-1]: [at(x + dx, y + dy) for dx, dy in [(0, 0), (1, 0), (1, 1), (0, 1)]]
         for track in (outer, inner)
@@ -242,7 +248,7 @@ def test_osm_lengths_give_each_direction_its_islands_edge(tmp_path: Path):
         )
 
     platform = {"railway": "platform", "name": "B"}
-    middle = 60  # Of each track's 121 nodes, at 30 degrees.
+    middle = 60  # The middle of each track's 121 nodes, at 30 degrees.
     elements = [
         way(1, [*island, island[0]], platform),
         way(2, outer, {"railway": "subway"}),
@@ -281,7 +287,7 @@ def test_osm_lengths_give_each_direction_its_islands_edge(tmp_path: Path):
     lengths = osm_lengths(extract, platforms, stations)
     assert lengths.edges["BN", "w1"] == approx(158 * theta / 0.3048, rel=0.003)
     assert lengths.edges["BS", "w1"] == approx(150 * theta / 0.3048, rel=0.003)
-    # For its stops whose platform isn't known, its longest.
+    # Stops at B whose platform isn't known get B's longest.
     assert lengths.longest["B"] == (approx(158 * theta / 0.3048, rel=0.003), "w1")
 
 
@@ -296,7 +302,8 @@ def test_lift_depths_adds_escalators_fixed_to_reach_the_street():
             "escalator_rise": rise,
         }
 
-    # `ES313` is from the street whatever's listed, and `ES315` goes on from it.
+    # `ES313` starts at the street, whatever's listed,
+    # and `ES315` continues from it.
     lifts = [escalator("ES313", "28' 6in"), escalator("ES315", "31' 6in")]
     assert lift_depths(lifts)["238"].escalator_ft == 60
 
@@ -330,8 +337,8 @@ def test_depths_adds_a_level_to_stations_measured_only_in_part():
             "escalator_rise": "",
         }
 
-    # One 2 levels down and 32 ft, so 16 ft a level,
-    # and 14 St's (A,C,E), whose elevators only go from the mezzanine.
+    # One station is 2 levels down and 32 ft deep, so a level is 16 ft.
+    # The other is 14 St (A,C,E), whose elevators only go from the mezzanine.
     stations = [station("1", "X01", 40.70), station("166", "A31", 40.80)]
     lifts = lift_depths([elevator("X", "1", "32'"), elevator("EL222", "166", "9'-6in")])
     osm = [(40.70, -73.95, "-2"), (40.80, -73.95, "-2")]

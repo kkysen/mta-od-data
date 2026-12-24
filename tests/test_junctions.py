@@ -36,11 +36,11 @@ def test_riders_count_once_on_trains_over_the_tracks(
         date(2026, 1, 5),
         3,
         {
-            # Over the bridge one way and back the other: once.
+            # Over the bridge one way and back the other, so counted once.
             "Q Q01>R30 | walk R30>R30 | D R31>D22": 10.0,
-            # The other way, not stopping at DeKalb Av.
+            # The other direction, without stopping at DeKalb Av.
             "N R31>Q01": 1.0,
-            # By the tunnel, not over the junction, and not on its routes.
+            # Through the tunnel, so not over the junction, and not on its routes.
             "R R29>R30>R31": 100.0,
             # On its routes, but nowhere near it.
             "B D14>D15": 5.0,
@@ -59,7 +59,7 @@ def test_riders_count_once_on_trains_over_the_tracks(
     assert january_average.average(NOSTRAND).paid == approx(7)
     assert january_average.average("B, D, N, or Q").paid == approx(16)
     assert january_average.average("Q").paid == approx(10)
-    # Each date by the days it stands for.
+    # Each date is weighted by the days it stands for.
     every = total(by_month)
     assert every.average(DEKALB).paid == approx((3 * 11 + 50) / 4)
     rates = filled(load_fare_evasion(None), date(2026, 10, 31)).rates
@@ -67,7 +67,7 @@ def test_riders_count_once_on_trains_over_the_tracks(
         (3 * 11 / (1 - rates[2026, 1]) + 50 / (1 - rates[2026, 4])) / 4
     )
 
-    # Each month is cached by itself, wherever its files are.
+    # Each month is cached on its own, and found again wherever its files are.
     def recount(*args: object) -> junctions_compute.Counted:
         raise AssertionError("counted again")
 

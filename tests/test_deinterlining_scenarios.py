@@ -1,6 +1,7 @@
-"""The checked-in `scenarios.json5` must still load:
-it's hand-edited, so a typo'd station name, line, or route
-only surfaces when `mta-od-data analyze deinterlining` actually resolves it.
+"""The checked-in `scenarios.json5` must still load.
+It's edited by hand, and without this test
+a typo in a station name, line, or route
+would only show up when `mta-od-data analyze deinterlining` resolves it.
 """
 
 import json
@@ -60,8 +61,8 @@ def test_scenarios_file_loads(scenario_file: ScenarioFile) -> None:
 def test_every_category_resolves(
     scenario_file: ScenarioFile, station_index: StationIndex
 ) -> None:
-    """Each category on its own is what `--category` selects,
-    and it has to yield both a route universe and something to compare."""
+    """`--category` selects one category on its own,
+    so each category has to give both a set of routes and something to compare."""
     for category in scenario_file.categories:
         comparison = resolve_scenarios(
             categories=[category.name],
@@ -75,8 +76,8 @@ def test_every_category_resolves(
 
 
 CONFLICT_ROUTES = ["B", "D", "N", "Q", "R"]
-# A real complex on a real line, so the failure under test is the
-# conflict and not a name that doesn't resolve.
+# A real complex on a real line, so that the tests fail on the conflict
+# and not on a name that doesn't resolve.
 CONFLICT_STATION = {"line": "Broadway - Brighton", "stations": ["Kings Hwy"]}
 
 
@@ -108,10 +109,10 @@ def test_a_group_cannot_add_and_remove_the_same_route(
 def test_a_repeated_station_is_an_error(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """A list in a scenario file is a set written down,
-    so a repeat says nothing and can't be seen in a report:
-    it's either a paste, or an entry never renamed to the station
-    it was added for."""
+    """A list in a scenario file stands for a set,
+    so a repeated entry adds nothing, and can't be seen in a report.
+    It's either a pasting mistake,
+    or a copied entry that was never renamed to the station it was added for."""
     path = write_scenarios(
         tmp_path,
         {
@@ -156,9 +157,10 @@ def test_a_repeated_route_is_an_error(
 def test_an_unsorted_route_list_is_an_error(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """A duplicate is caught first, and reported as one:
-    a repeat is out of order too, and `['B']` says more about it
-    than the sorted list the other check would print."""
+    """Duplicates are checked first, and reported as duplicates.
+    A repeated entry is also out of order,
+    and `['B']` says more about it than the sorted list
+    that the order check would print."""
     path = write_scenarios(
         tmp_path,
         {"X": [{"name": "Unsorted", "routes": ["D", "B", "N", "Q", "R"]}]},
@@ -170,8 +172,9 @@ def test_an_unsorted_route_list_is_an_error(
 def test_stations_out_of_line_order_are_an_error(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """Reversed is fine, since which end a group is written from
-    depends on the junction it's about; shuffled is not."""
+    """Reversed order is fine,
+    since the end a group is listed from depends on the junction it's about.
+    Shuffled order is not."""
     stations = ["7 Av", "Prospect Park", "Church Av", "Newkirk Plaza"]
     reversed_group = {
         "line": "Broadway - Brighton",
@@ -213,8 +216,9 @@ def test_stations_out_of_line_order_are_an_error(
 def test_two_groups_cannot_name_one_station_on_one_line(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """Even agreeing about it: one station takes one delta, and the
-    two groups each describe a routing the merge isn't either of."""
+    """This is an error even if the two groups agree.
+    A station takes only one change of routes,
+    and merging two groups would give a routing that neither one describes."""
     path = write_scenarios(
         tmp_path,
         {
@@ -237,10 +241,10 @@ def test_two_groups_cannot_name_one_station_on_one_line(
 def test_a_repeated_category_is_an_error(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """Written as text, not via `write_scenarios`:
-    a duplicate key is exactly what a Python dict can't hold,
-    and JSON5's default is to keep the last silently,
-    which is a whole category's scenarios missing from the report."""
+    """The file is written as text, not with `write_scenarios`,
+    since a Python dict can't hold a duplicate key.
+    By default, JSON5 silently keeps the last one,
+    which would leave a whole category's scenarios out of the report."""
     path = tmp_path / "scenarios.json5"
     entry = f'{{"name": "S", "routes": {json.dumps(CONFLICT_ROUTES)}}}'
     path.write_text(f'{{"X": [{entry}], "X": [{entry}]}}')
@@ -251,8 +255,9 @@ def test_a_repeated_category_is_an_error(
 def test_scenarios_that_slug_alike_are_rejected(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """Two names, one CSV file: `slugify` drops the punctuation that
-    tells them apart, and the second run would overwrite the first."""
+    """These two names would share one CSV file:
+    `slugify` drops the punctuation that tells them apart,
+    so the second run would overwrite the first."""
     path = write_scenarios(
         tmp_path,
         {
@@ -267,12 +272,12 @@ def test_scenarios_that_slug_alike_are_rejected(
 
 
 def test_a_name_two_complexes_share_on_one_line_is_ambiguous(tmp_path: Path) -> None:
-    """Which complex an override means has no answer then, and the index
-    used to answer with whichever station row came last.
+    """Then there's no way to know which complex an override means.
+    The index used to pick whichever station row came last.
 
-    Synthetic, because today's reference data has no such pair: the
-    failure would arrive with a station file, silently, as a scenario
-    quietly applying to the wrong complex.
+    The data here is made up, because today's reference data has no such pair.
+    The failure would arrive silently with a new station file,
+    as a scenario applying to the wrong complex.
     """
 
     def complex(complex_id: int) -> Complex:
@@ -307,10 +312,11 @@ def test_removing_a_route_the_line_does_not_serve_is_an_error(
 ) -> None:
     """The check is per line, not per complex.
 
-    62 St/New Utrecht Av is one complex over two lines: `D` stops at its
-    West End station, `N` at its Sea Beach one. Removing `D` from the
-    Sea Beach station is a no-op, and it passed while the check asked
-    the complex, which serves both.
+    62 St/New Utrecht Av is one complex on two lines:
+    `D` stops at its West End station, and `N` at its Sea Beach station.
+    Removing `D` from the Sea Beach station does nothing,
+    but it passed when the check looked at the whole complex,
+    which serves both.
     """
     path = write_scenarios(
         tmp_path,
@@ -337,9 +343,10 @@ def test_removing_a_route_the_line_does_not_serve_is_an_error(
 def test_two_categories_cannot_disagree_about_a_route(
     tmp_path: Path, station_index: StationIndex
 ) -> None:
-    """`RouteDelta.apply` removes before it adds, so a route one category
-    adds and another removes would silently survive.
-    Combining them raises instead."""
+    """`RouteDelta.apply` removes before it adds,
+    so if one category adds a route and another removes it,
+    the route would silently stay.
+    Combining them raises an error instead."""
     path = write_scenarios(
         tmp_path,
         {
@@ -372,10 +379,10 @@ def test_two_categories_cannot_disagree_about_a_route(
         )
 
 
-# Every route Kings Hwy has on the Brighton line, so the scenario leaves
-# it with nothing: a station losing its service is a thing a plan can
-# legitimately propose, and the comparison has to classify trips to it
-# rather than fall over.
+# This removes every route Kings Hwy has on the Brighton line,
+# leaving it with none.
+# A plan can legitimately take away a station's service,
+# so the comparison has to classify trips to it instead of crashing.
 STRANDING_SCENARIOS = {
     "Strip": [
         {
@@ -399,19 +406,20 @@ def test_a_stranded_pair_is_far_not_a_crash(
     complexes_by_id: ComplexesById,
     stations: list[Station],
 ) -> None:
-    """A trip between two stations the scenario leaves with no route in
-    the comparison's universe: no walk at either end turns it into a
-    one-seat ride, which is what `far` means."""
+    """A trip between two stations that have none of the comparison's routes
+    in the scenario.
+    No walk at either end makes it a one-seat ride, which is what `far` means."""
     path = write_scenarios(tmp_path, STRANDING_SCENARIOS)
     comparison = resolve_scenarios(
         categories=["Strip"], scenario_file=path, station_index=station_index
     )
-    # Stranded under the scenario, and off B/Q entirely to begin with:
-    # the origin is in scope only because today's routing puts it there.
+    # The scenario strands the origin,
+    # and the destination isn't on the B or Q to begin with.
+    # The origin is in scope only because today's routing serves it.
     origin = station_index.resolve("Kings Hwy", "Broadway - Brighton", path=path)
     dest = station_index.resolve("Astoria-Ditmars Blvd", "Astoria", path=path)
-    # As `deinterlining()` scopes a run: every complex some scenario
-    # gives one of the comparison's routes.
+    # Scope the run as `deinterlining()` does:
+    # every complex that some scenario gives one of the comparison's routes.
     scope = frozenset(
         complex
         for complex in complexes_of(complexes_by_id)

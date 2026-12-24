@@ -1,4 +1,4 @@
-"""A routing run's path files, written by hand as `raptor` writes them, for tests."""
+"""Write a routing run's path files by hand for tests, as `raptor` writes them."""
 
 from pathlib import Path
 
@@ -6,8 +6,9 @@ from mta_od_data.analyze.common import connection
 
 
 def write_paths(path: Path, rows: list[tuple[int, int, int, int, float, int]]) -> None:
-    """A path Parquet of `(hour, origin, destination, path_id, riders, seconds)` rows,
-    their seconds all waiting."""
+    """Write a path Parquet of `(hour, origin, destination, path_id, riders, seconds)`
+    rows.
+    All of each row's seconds are waiting time."""
     values = ", ".join(str(row) for row in rows)
     connection().execute(
         f"""
@@ -23,7 +24,7 @@ def write_paths(path: Path, rows: list[tuple[int, int, int, int, float, int]]) -
 
 
 def write_riders(path: Path, rows: list[tuple[int, int, int, int, float]]) -> None:
-    """A path riders Parquet of
+    """Write a path riders Parquet of
     `(next_day, origin, destination, path_id, riders)` rows."""
     values = ", ".join(str(row) for row in rows)
     connection().execute(
@@ -39,7 +40,8 @@ def write_riders(path: Path, rows: list[tuple[int, int, int, int, float]]) -> No
 
 
 def write_texts(path: Path, texts: list[str]) -> None:
-    """A path texts Parquet, each path's `path_id` its index in `texts`."""
+    """Write a path texts Parquet.
+    Each path's `path_id` is its index in `texts`."""
     values = ", ".join(str(row) for row in enumerate(texts))
     connection().execute(
         f"""

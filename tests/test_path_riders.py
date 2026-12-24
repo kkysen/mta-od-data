@@ -21,12 +21,13 @@ from mta_od_data.analyze.path_riders import (
 def riders_by_path(
     tmp_path: Path, day: date, paths: list[tuple[int, int, float]], c: Counting
 ) -> list[float]:
-    """Riders on each of `paths`, `(next_day, origin, riders)`s to complex 9, by `c`."""
+    """The riders on each of `paths`, counted by `c`.
+    Each path is a `(next_day, origin, riders)` tuple going to complex 9."""
     write_riders(
         tmp_path / "riders.parquet",
         [(n, o, 9, i, riders) for i, (n, o, riders) in enumerate(paths)],
     )
-    # Each with a leg of its own, so by leg is by path.
+    # Give each path its own leg, so that riders by leg are riders by path.
     write_texts(tmp_path / "texts.parquet", [f"{i} A>B" for i in range(len(paths))])
     loaded = PathRiders.load(
         [
@@ -49,7 +50,7 @@ def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
         (9, "Tuesday", 9, None, 2.0),
         (10, "Wednesday", 1, 0.25, None),
         (10, "Wednesday", 9, None, 2.0),
-        # Another month's Tuesday: not this date's.
+        # Another month's Tuesday, which doesn't apply to this date.
         (10, "Tuesday", 1, 100.0, None),
         (10, "Tuesday", 9, None, 100.0),
     ]
@@ -69,9 +70,10 @@ def test_scaled_riders_by_each_rows_slice_factors(tmp_path: Path) -> None:
     )
     scale = load_factors(file)
     assert scale.year == 2019
-    # Tuesday, 2025-09-30: its hours 24 to 27 are Wednesday, October 1's 0 to 3.
-    # x3 on September Tuesday's, x0.5 on October Wednesday's,
-    # and none from a complex with no trips in the slice.
+    # Tuesday, 2025-09-30: its hours 24 to 27 are hours 0 to 3
+    # of Wednesday, October 1.
+    # September Tuesday's factors give x3, October Wednesday's give x0.5,
+    # and a complex with no trips in the slice gives x0.
     assert riders_by_path(
         tmp_path,
         date(2025, 9, 30),
@@ -92,8 +94,9 @@ def test_fare_evaders_by_each_hours_quarter(tmp_path: Path) -> None:
 
 
 def test_dates_average_by_their_days(tmp_path: Path) -> None:
-    # The first two dates share their paths; the third's are its own,
-    # one of them the same path by another id.
+    # The first two dates share their paths.
+    # The third has its own paths, one of which is also one of theirs,
+    # under another id.
     write_texts(tmp_path / "a.parquet", ["1 A>B", "1 A>B>C"])
     write_texts(tmp_path / "b.parquet", ["2 A>B", "1 A>B"])
     by_date = [
@@ -109,7 +112,7 @@ def test_dates_average_by_their_days(tmp_path: Path) -> None:
         dates.append((riders, tmp_path / f"{texts}.parquet", days, [once, once]))
     loaded = PathRiders.load(dates)
     assert (loaded.days, loaded.columns) == (10, 2)
-    # Legs as first seen: `1 A>B`, `1 A>B>C`, `2 A>B`.
+    # Legs in the order first seen: `1 A>B`, `1 A>B>C`, `2 A>B`.
     got = loaded.by_label([(0, 0), (1, 1), (2, 2)])
     assert got == [(0, [3.0, 3.0]), (1, [2.0, 2.0]), (2, [0.7, 0.7])]
 
@@ -123,5 +126,5 @@ def test_a_quarter_with_no_rate_yet_takes_the_latest() -> None:
         (2027, 1): 0.1,
     }
     assert filled(evasion, date(2026, 9, 30)).rates == evasion.rates
-    # June, at Q2's, and July to October, at Q3's.
+    # June takes Q2's rate, and July to October take Q3's.
     assert average_evasion(evasion, "2026-06", "2026-10") == approx(0.6 / 5)

@@ -1,5 +1,7 @@
-"""`routed` routes again only when what it reads changes, with the routing faked,
-and the same of what each `build` command writes, for the tests to check."""
+"""Test that `routed` routes again only when what it reads changes,
+with the routing faked.
+The same is tested for each `build` command's output,
+which is built for tests to check."""
 
 from collections.abc import Callable
 from csv import DictReader
@@ -22,7 +24,7 @@ from mta_od_data.routing import Pick
 
 
 def write_feed(gtfs: Path, name: str, start: date, end: date) -> None:
-    """A feed version of only a calendar, from `start` to `end`."""
+    """Write a feed version that has only a calendar, from `start` to `end`."""
     days = "monday,tuesday,wednesday,thursday,friday,saturday,sunday"
     with ZipFile(gtfs / f"{name}.zip", "w") as feed:
         feed.writestr("stops.txt", "stop_id\n")
@@ -44,14 +46,16 @@ def write_platforms(inputs: Path, platform: str, trains: int) -> None:
 
 @pytest.fixture
 def runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[date]]:
-    """The dates of each routing, into a cache and from inputs of its own."""
+    """Fake the routing, with a cache and inputs of the test's own,
+    and return the dates of each run."""
     inputs = tmp_path / "inputs"
     (inputs / "gtfs").mkdir(parents=True)
     write_feed(inputs / "gtfs", "2025-08", date(2025, 8, 1), date(2026, 1, 31))
     (inputs / "od.parquet").write_bytes(b"od")
     for name in ["stations.csv", "access.csv", "platform_edges.csv", "streets.osm.pbf"]:
         (inputs / name).write_text(name)
-    # Alone, as `raptor` reads the platform CSVs beside it.
+    # In a directory of its own,
+    # since `raptor` reads the platform CSVs next to `platforms.csv`.
     (inputs / "platforms").mkdir()
     write_platforms(inputs, "w1", 10)
     for name in ["stacked_platforms", "platform_levels"]:
@@ -95,7 +99,7 @@ def test_routed_once(runs: list[list[date]], tmp_path: Path) -> None:
     manifest = routed()
     assert routed() == manifest
     assert manifest.parent.parent == tmp_path / "cache" / "routing"
-    # Each weekday of August to December, together.
+    # One run routes each (month, weekday) from August to December.
     assert runs == [picked(manifest)]
     assert len(runs[0]) == 25
 
@@ -131,7 +135,7 @@ def test_routed_again_when_inputs_change(
     (tmp_path / "inputs" / "stations.csv").write_text("other stations")
     assert routed() != first
     assert runs[1] == runs[0]
-    # The first is kept, and read again for its own inputs.
+    # The first run is kept, and used again once its inputs are back.
     (tmp_path / "inputs" / "stations.csv").write_text("stations.csv")
     assert routed() == first
     assert len(runs) == 2
@@ -165,7 +169,7 @@ def test_weekends_are_routed_only_if_asked(runs: list[list[date]]) -> None:
     routed()
     every = picked(routed(weekends=True))
     assert len(every) == 35
-    # Its weekdays already were.
+    # The weekdays were already routed.
     assert runs[1] == [day for day in every if day.weekday() >= 5]
 
 
@@ -200,7 +204,8 @@ def test_entrances_only_with_street_walks(
     (tmp_path / "inputs" / "access.csv").write_text("other times")
     assert routed() == plain
     assert routed(street_walks=True) != walked
-    # Transfers walk along platforms by their edges' lengths either way.
+    # With or without street walks,
+    # transfer walks along platforms depend on the platform edges' lengths.
     (tmp_path / "inputs" / "platform_edges.csv").write_text("other lengths")
     assert routed() != plain
 
@@ -212,7 +217,8 @@ def test_routed_again_only_for_a_feed_version_it_routes_on(
     first = routed()
     write_feed(gtfs, "2026-02", date(2026, 2, 1), date(2026, 5, 31))
     assert routed() == first
-    # Fetched later, and covering December, so only its dates are routed, on it.
+    # This version is newer and covers December,
+    # so only December's dates are routed again, on it.
     write_feed(gtfs, "2026-03", date(2025, 11, 30), date(2026, 1, 31))
     second = routed()
     assert second != first
@@ -226,8 +232,8 @@ def test_routed_again_only_for_a_feed_version_it_routes_on(
 
 @pytest.fixture
 def built(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Each `build` command's inputs, of its own, and its build faked:
-    the inputs it read, joined, in each file it writes."""
+    """Fake inputs for each `build` command, and fake builds,
+    which write `built` to each of their files."""
     inputs = tmp_path / "inputs"
     (inputs / "gtfs").mkdir(parents=True)
     (inputs / "gtfs" / "feed.zip").write_bytes(b"feed")
@@ -285,7 +291,8 @@ def test_built_again_when_each_input_changes(
     assert build() == first
     entries = {first}
     for name in reads:
-        # Longer, so its size changes too, for what's keyed by `stat`.
+        # The new text is longer, so the size changes too,
+        # for inputs that are keyed by their `stat`.
         (built / name).write_text(f"other {name}")
         entries.add(build())
     assert len(entries) == len(reads) + 1

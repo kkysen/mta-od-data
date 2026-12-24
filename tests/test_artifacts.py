@@ -1,5 +1,6 @@
-"""`artifacts`' keys change with what an entry is built from, and only with that,
-and an entry is there only once it's fully built."""
+"""A key from `artifacts` changes when what its entry is built from changes,
+and only then.
+An entry appears only once it's fully built."""
 
 from os import utime
 from pathlib import Path
@@ -21,8 +22,9 @@ from mta_od_data.artifacts import (
 
 @pytest.fixture
 def package(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A fake `mta_od_data`: `a` imports `b` and the extension `_ext`,
-    but not `c`, nor `sub`, only what's in it."""
+    """A fake `mta_od_data`: `a` imports the module `b` from the package `sub`,
+    and the extension `_ext`.
+    It doesn't import `c`, or anything from `sub` itself."""
     root = tmp_path / "src" / "mta_od_data"
     (root / "sub").mkdir(parents=True)
     (root / "__init__.py").write_text("")
@@ -73,7 +75,8 @@ def test_key_changes_with_inputs(
     before = code_key(extension, data, ("2025-09-17", True))
     assert code_key(extension, data, ("2025-09-17", True)) == before
 
-    # Not by a module nothing imports, nor a package for one of its modules.
+    # The key doesn't change with a module that nothing imports,
+    # or with a package when only one of its modules is imported.
     (package / "c.py").write_text("x = 1\n")
     (package / "sub" / "__init__.py").write_text("x = 1\n")
     assert code_key(extension, data, ("2025-09-17", True)) == before
@@ -118,7 +121,7 @@ class C:
 
 def test_packages_are_those_needed_to_run() -> None:
     names = packages().decode()
-    # Its own, and one of theirs, but no development tool.
+    # A direct dependency and a dependency of a dependency, but no development tool.
     assert "'duckdb'" in names
     assert "'shellingham'" in names
     assert "'pytest'" not in names
@@ -188,7 +191,8 @@ def test_interrupted_directory_is_built_afresh(tmp_path: Path) -> None:
 def test_entry_read_by_content_not_its_key(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """An entry built again, the same, under another key, leaves keys reading it."""
+    """A key that reads an entry depends on the entry's contents, not its name,
+    so building the same entry again under another key doesn't change it."""
     monkeypatch.setattr(artifacts, "CACHE", tmp_path)
     (tmp_path / "streets").mkdir()
     first = tmp_path / "streets" / "abc.osm.pbf"
@@ -203,8 +207,8 @@ def test_entry_read_by_content_not_its_key(
 def test_linked_data_is_named_as_in_its_own_checkout(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A worktree links the big inputs in the main checkout's `data/`,
-    and a key must be the same as in the main checkout."""
+    """A worktree links to the big inputs in the main checkout's `data/`,
+    and a key must be the same there as in the main checkout."""
     main = tmp_path / "main"
     (main / "data" / "gtfs").mkdir(parents=True)
     feed = main / "data" / "gtfs" / "feed.zip"
@@ -223,7 +227,7 @@ def test_linked_data_is_named_as_in_its_own_checkout(
 
 @pytest.fixture
 def cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A cache with an entry last used 30 days ago, and one 2 days ago."""
+    """A cache with one entry last used 30 days ago, and another 2 days ago."""
     monkeypatch.setattr(artifacts, "CACHE", tmp_path)
     for name, days in [("old", 30), ("new", 2)]:
         entry = tmp_path / "kind" / name
@@ -241,7 +245,7 @@ def age(path: Path, days: float) -> None:
 
 
 def commits(cache: Path, n: int, days: float) -> None:
-    """`n` commits that first used `cache` `days` ago."""
+    """Record `n` commits that first used `cache` `days` ago."""
     (cache / "commits").mkdir(exist_ok=True)
     for i in range(n):
         commit = cache / "commits" / f"{days}-{i}"
@@ -256,12 +260,13 @@ def entries(cache: Path) -> set[str]:
 def test_unused_for_a_week_and_ten_commits_is_deleted(cache: Path) -> None:
     commits(cache, 10, 1)
     artifacts.prune()
-    # The newer has as many commits after it, but not a week.
+    # The newer entry also has 10 commits after its last use,
+    # but that was less than a week ago.
     assert entries(cache) == {"new"}
 
 
 def test_kept_while_the_repo_is_left_alone(cache: Path) -> None:
-    # Many commits before its last use, and few after.
+    # Many commits came before the old entry's last use, and few after.
     commits(cache, 20, 40)
     commits(cache, 9, 1)
     artifacts.prune()
@@ -275,6 +280,6 @@ def test_used_entries_are_kept(cache: Path) -> None:
         tmp.write_text("built")
 
     cached(cache / "kind" / "old", build)
-    # A new entry is what deletes the old.
+    # Building a new entry is what deletes old ones.
     cached(cache / "kind" / "newest", build)
     assert entries(cache) == {"old", "new", "newest"}

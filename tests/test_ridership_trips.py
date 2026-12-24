@@ -16,8 +16,9 @@ SAS = [Hop("SAS", "R14", "B08"), Hop("SAS", "B08", "Q03")]
 
 
 def write_dates(tmp_path: Path, dates: list[tuple[str, int, str]]) -> Path:
-    """A manifest of `(date, days, trip rows)` dates, each its own trips file:
-    `trip,route,stop,departure,on,off,load` rows, `;`-separated."""
+    """Write a manifest of `(date, days, trip rows)` dates,
+    each with its own trips file.
+    The trip rows are `trip,route,stop,departure,on,off,load`, separated by `;`."""
     manifest = tmp_path / "manifest.csv"
     lines = ["date,days,trips"]
     for day, days, rows in dates:
@@ -38,8 +39,10 @@ def write_dates(tmp_path: Path, dates: list[tuple[str, int, str]]) -> Path:
 
 
 def test_trains_average_over_the_weekdays_they_run(tmp_path: Path) -> None:
-    # A Q from 72 St through 63 St to 57 St, boarding at 72 St and 63 St:
-    # 10 and 5 on a date standing for 3 weekdays, 2 and 5 on one for 1.
+    # A Q runs from 72 St through 63 St to 57 St,
+    # and riders board at 72 St and 63 St:
+    # 10 and 5 on a date standing for 3 weekdays,
+    # and 2 and 5 on a date standing for 1.
     busy = "a,Q,Q03,28800,10,0,10;a,Q,B08,28860,5,0,15;a,Q,R14,28920,0,15,0"
     quiet = "a,Q,Q03,28800,2,0,2;a,Q,B08,28860,5,0,7;a,Q,R14,28920,0,7,0"
     manifest = write_dates(
@@ -53,7 +56,8 @@ def test_trains_average_over_the_weekdays_they_run(tmp_path: Path) -> None:
         "CREATE OR REPLACE TEMP TABLE directions AS SELECT * FROM (VALUES "
         "('Q', 'B08', 'R14', 'S', 'S', 'p63', 'p57')) t(route, a, b, da, db, pa, pb)"
     )
-    # Joining SAS: 10 + 5 on one date, 2 + 5 on the other, averaged over 4 weekdays.
+    # On the SAS line: 10 + 5 on one date, 2 + 5 on the other,
+    # averaged over 4 weekdays.
     line_hops_table(SAS)
     assert line_hours(False, days) == [("SAS", 8, (15 * 3 + 7 * 1) / 4)]
     (train,) = crowded_trains(["Q"], 1, Dates((0, 1), 4))
@@ -63,25 +67,25 @@ def test_trains_average_over_the_weekdays_they_run(tmp_path: Path) -> None:
         "R14",
         4,
     )
-    # On only one of the dates, and the higher of the two.
+    # Each date on its own, then the higher of the two.
     first, second = (
         crowded_trains(["Q"], 1, x) for x in (Dates((0,), 3), Dates((1,), 1))
     )
     assert [t.peak for t in (*first, *second)] == [15, 7]
     [highest] = highest_trains({WEEKDAY: second, SATURDAY: first}, 1)
     assert (highest.day, highest.peak) == (SATURDAY, 15)
-    # On and off at 63 St, at 08:00.
+    # Riders getting on or off at 63 St in the 8:00 to 9:00 AM hour.
     hours = {(s, p, h): r for s, _, p, h, r in place_hours(False, days)}
     assert hours["B08", "p63", 8] == 5.0
-    # 57 St's platform, by the segment arriving there.
+    # 57 St's platform is found by the segment arriving there.
     assert hours["R14", "p57", 8] == (15 * 3 + 7 * 1) / 4
 
 
 def test_crowded_trains_peak_on_their_routes_usual_line(tmp_path: Path) -> None:
-    # Twenty Rs from 59 St to 57 St, and two fuller Rs on to 63 St,
-    # which too few Rs stop at to be on the R's usual line:
-    # one fullest on to 63 St, so not counted,
-    # and one fullest before, so counted.
+    # Twenty Rs run from 59 St to 57 St. Two fuller Rs continue to 63 St,
+    # which too few Rs stop at for it to be on the R's usual line.
+    # One of them is fullest on the way to 63 St, so it isn't counted.
+    # The other is fullest before that, so it is.
     usual = ";".join(
         f"r{i},R,R11,{28800 + 600 * i},10,0,10;r{i},R,R14,{28860 + 600 * i},0,10,0"
         for i in range(20)
@@ -95,10 +99,11 @@ def test_crowded_trains_peak_on_their_routes_usual_line(tmp_path: Path) -> None:
 
 
 def test_platform_loads_count_waiting_and_getting_off(tmp_path: Path) -> None:
-    # A Q from 63 St to 57 St at 08:01, 15 getting off at 57 St at 08:02.
+    # A Q leaves 63 St for 57 St at 08:01,
+    # and 15 riders get off at 57 St at 08:02.
     trips = "a,Q,B08,28860,15,0,15;a,Q,R14,28920,0,15,0"
     manifest = write_dates(tmp_path, [("2025-09-17", 2, trips)])
-    # 63 St's riders waiting for it, rising to 15 by 08:00.
+    # The riders waiting for it at 63 St, rising to 15 by 08:00.
     connection().execute(
         f"COPY (SELECT * FROM (VALUES ('Q', 0, 'B08', 'R14', 479, 7.5), "
         f"('Q', 0, 'B08', 'R14', 480, 15.0)) "

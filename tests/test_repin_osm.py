@@ -82,8 +82,9 @@ NEWER = "new-york-261201.osm.pbf"
 
 
 class Geofabrik:
-    """Geofabrik serving `pages` and `extract`, recording the URLs fetched,
-    and what's uploaded, by its release and name."""
+    """Fake Geofabrik serving `pages` and `extract`.
+    Records the URLs fetched,
+    and the release, name, and content of each upload."""
 
     def __init__(
         self, monkeypatch: pytest.MonkeyPatch, pages: dict[str, str], extract: bytes

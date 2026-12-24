@@ -1,4 +1,4 @@
-"""`od_parquet` leaves a Parquet that's there alone, and downloads one that isn't."""
+"""`od_parquet` keeps a Parquet that already exists, and downloads a missing one."""
 
 from pathlib import Path
 
