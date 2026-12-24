@@ -31,6 +31,7 @@ import pytest
 
 from mta_od_data import ROOT
 from mta_od_data.cli import app
+from mta_od_data.ridership.day_types import DAY_TYPES
 
 # Every case reruns a report through the CLI, which can route on a cache miss:
 # minutes to hours, so commits on agent worktrees skip them (`SKIP=pytest-e2e`).
@@ -59,6 +60,8 @@ class Snapshot:
     path: Path
     # Checked in CI rather than on each commit (see the docstring).
     full: bool = False
+    # Whether it writes each kind of day's report too, in folders beside its own.
+    each_day: bool = False
 
 
 def routed_snapshots(
@@ -190,8 +193,18 @@ SNAPSHOTS = [
     # after most of the other reports' dates.
     Snapshot(
         name="peak-loads-2026-10",
-        cmd=["mta-od-data", "peak-loads", "--month", "2026-10"],
+        cmd=["mta-od-data", "peak-loads", "--month", "2026-10", "--each-day"],
         path=RIDERSHIP_DIR / "2026-10" / "peak_loads.md",
+        each_day=True,
+    ),
+    Snapshot(
+        name="ridership-by-trip-2026-10",
+        cmd=[
+            *("mta-od-data", "ridership", "--by", "trip"),
+            *("--month", "2026-10", "--each-day"),
+        ],
+        path=RIDERSHIP_DIR / "2026-10" / "by_trip.md",
+        each_day=True,
     ),
     *(
         snapshot
@@ -258,16 +271,12 @@ def test_snapshot_matches_fresh_run(
     fresh = tmp_out.read_text().replace(str(tmp_out), str(rel_path))
     if csv_dir is not None:
         fresh = fresh.replace(f"{tmp_path}/", f"{csv_dir}/")
-    fresh_files = {snapshot.path.name: fresh}
-    # And its charts, `<its name>-<chart>.svg` beside it.
-    charts = f"{snapshot.path.stem}-*.svg"
-    fresh_files |= {p.name: p.read_text() for p in tmp_path.glob(charts)}
     # A missing one is just out of date too, for the same message.
-    committed = {
-        p.name: p.read_text()
-        for p in [snapshot.path, *snapshot.path.parent.glob(charts)]
-        if p.exists()
-    }
+    committed = written(snapshot, snapshot.path.parent)
+    fresh_files = {
+        name: text.replace(str(tmp_out), str(rel_path))
+        for name, text in written(snapshot, tmp_path).items()
+    } | {snapshot.path.name: fresh}
     if regenerate:
         write_changed(snapshot.path.parent, committed, fresh_files)
         return
@@ -277,13 +286,26 @@ def test_snapshot_matches_fresh_run(
     assert fresh_files == committed, stale
 
 
+def written(snapshot: Snapshot, out: Path) -> dict[str, str]:
+    """The report and its charts, `<its name>-<chart>.svg` beside it, in `out`,
+    and each kind of day's in its folder there."""
+    folders = [out, *(out / d.slug for d in DAY_TYPES if snapshot.each_day)]
+    name = snapshot.path
+    return {
+        str(file.relative_to(out)): file.read_text()
+        for folder in folders
+        for file in [folder / name.name, *folder.glob(f"{name.stem}-*.svg")]
+        if file.exists()
+    }
+
+
 def write_changed(out: Path, old: dict[str, str], new: dict[str, str]) -> None:
     """Makes `out`'s files `old` into `new`, touching none that are the same."""
     for name in old.keys() - new.keys():
         (out / name).unlink()
     for name, text in new.items():
         if old.get(name) != text:
-            out.mkdir(parents=True, exist_ok=True)
+            (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_text(text)
 
 

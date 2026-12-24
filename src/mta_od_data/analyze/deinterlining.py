@@ -43,7 +43,12 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import collapsed, table_row, table_rule
+from mta_od_data.analyze.markdown import (
+    collapsed,
+    published,
+    table_row,
+    table_rule,
+)
 from mta_od_data.analyze.path_riders import average_evasion, load_fare_evasion
 from mta_od_data.analyze.scenarios import (
     CURRENT,
@@ -898,7 +903,7 @@ class ScenarioResult:
         # than something a reader passes through on the way down.
         # The heading stays out, so that the report's outline still says
         # what is here; everything under it is what unfolds.
-        lines += collapsed(f"Show {top_n} rows", pairs)
+        lines += collapsed(f"Show {top_n} Rows", pairs)
 
         # Origins and destinations both, and not one table standing in for
         # the other: a station's one-seat share is not symmetric, since
@@ -932,7 +937,7 @@ class ScenarioResult:
                     )
                 )
             section.append("")
-            lines += collapsed(f"Show {top_n} rows", section)
+            lines += collapsed(f"Show {top_n} Rows", section)
 
         if csv_out:
             lines.append(
@@ -1800,15 +1805,14 @@ def deinterlining(
                 "",
             ]
         )
-        markdown_out.write_text(
-            result.render_markdown(
-                preamble=preamble,
-                close_threshold_m=close_threshold_m,
-                evasion=average_evasion(
-                    load_fare_evasion(None), coverage.first_month, coverage.last_month
-                ),
-                top_n=top_n,
-                csv_out=csv_out,
-            )
+        report = result.render_markdown(
+            preamble=preamble,
+            close_threshold_m=close_threshold_m,
+            evasion=average_evasion(
+                load_fare_evasion(None), coverage.first_month, coverage.last_month
+            ),
+            top_n=top_n,
+            csv_out=csv_out,
         )
+        markdown_out.write_text(published(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

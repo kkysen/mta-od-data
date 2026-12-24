@@ -161,6 +161,14 @@ def test_interrupted_routing_starts_over(
     assert runs[1] == runs[0]
 
 
+def test_weekends_are_routed_only_if_asked(runs: list[list[date]]) -> None:
+    routed()
+    every = picked(routed(weekends=True))
+    assert len(every) == 35
+    # Its weekdays already were.
+    assert runs[1] == [day for day in every if day.weekday() >= 5]
+
+
 def test_flags_are_their_own_runs(runs: list[list[date]]) -> None:
     assert routed() != routed(street_walks=True)
     assert routed() != routed(hourly=False)

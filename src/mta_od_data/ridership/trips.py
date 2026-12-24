@@ -13,19 +13,23 @@ Its stops too, as planned work can reroute a train that leaves when it always do
 (the F via 53 St, not 63 St).
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections import defaultdict
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
 from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import FareEvasion, read_manifest
+from mta_od_data.ridership.day_types import Dates, DayType
 
 # NYCT's GTFS: direction 0 is northbound, its stops' `N` platforms.
 DIRECTIONS = {0: "N", 1: "S"}
 
 DAY = 24 * 60 * 60
+# When a date's own trains stop leaving, and the next date's start, at 4 AM.
+LAST_DEPARTURE = DAY + 4 * 60 * 60
 
 # What `trip_stops` was last loaded from, so a run of reports loads it once.
 _loaded: dict[str, object] = {}
@@ -318,7 +322,7 @@ def line_hours(with_route: bool, days: int) -> list[tuple[Any, ...]]:
 
 @dataclass(frozen=True, slots=True)
 class Train:
-    """A train's average load at its busiest, over the weekdays it runs."""
+    """A train's average load at its busiest, over the days it runs."""
 
     route: str
     first_stop: str
@@ -330,10 +334,28 @@ class Train:
     peak_next: str
     peak_departure: int
     days: int
+    # The kind of day it's on, if it's one of the highest of several's.
+    day: DayType | None = None
 
 
-def crowded_trains(routes: Sequence[str], top: int) -> list[Train]:
-    """Each of `routes`' `top` trains by their average peak load, busiest first,
+def highest_trains(by_day: Mapping[DayType, Sequence[Train]], top: int) -> list[Train]:
+    """Each route's `top` trains of `by_day`'s, in `crowded_trains`' order."""
+    by_route: defaultdict[str, list[Train]] = defaultdict(list)
+    for day, trains in by_day.items():
+        for t in trains:
+            by_route[t.route].append(replace(t, day=day))
+    # Of two the same, the first day's.
+    most = [
+        t
+        for trains in by_route.values()
+        for t in sorted(trains, key=lambda t: -round(t.peak))[:top]
+    ]
+    return sorted(most, key=lambda t: (-round(t.peak), t.route, t.first_departure))
+
+
+def crowded_trains(routes: Sequence[str], top: int, over: Dates) -> list[Train]:
+    """Each of `routes`' `top` trains on `over`'s dates
+    by their average peak load, busiest first,
     of those fullest on its usual line:
     between stations a tenth of its trains stop at,
     so not an R to 96 St fullest on Second Av,
@@ -342,15 +364,20 @@ def crowded_trains(routes: Sequence[str], top: int) -> list[Train]:
         connection()
         .execute(
             """
-            WITH route_trains AS (
+            WITH stops_on AS (
+                SELECT * FROM trip_stops
+                -- Not the next date's trains, which can be another kind of day's.
+                WHERE list_contains($dates, d) AND first_departure < $last
+            ),
+            route_trains AS (
                 SELECT route_id, sum(days) AS n
-                FROM (SELECT DISTINCT route_id, d, trip_id, day, days FROM trip_stops)
+                FROM (SELECT DISTINCT route_id, d, trip_id, day, days FROM stops_on)
                 GROUP BY ALL
             ),
             unusual AS (
                 SELECT route_id, stop_id
                 FROM (SELECT DISTINCT route_id, d, trip_id, day, days, stop_id
-                    FROM trip_stops)
+                    FROM stops_on)
                 JOIN route_trains USING (route_id)
                 GROUP BY route_id, stop_id
                 HAVING sum(days) < any_value(n) / 10
@@ -361,11 +388,11 @@ def crowded_trains(routes: Sequence[str], top: int) -> list[Train]:
                     stop_sequence, stop_id, next_stop, min(departure) AS departure,
                     sum(load * w) / sum(days) AS load, sum(days) AS days,
                     u.stop_id IS NOT NULL OR un.stop_id IS NOT NULL AS unusual
-                FROM trip_stops
+                FROM stops_on
                 LEFT JOIN unusual u USING (route_id, stop_id)
                 LEFT JOIN unusual un
-                    ON un.route_id = trip_stops.route_id
-                    AND un.stop_id = trip_stops.next_stop
+                    ON un.route_id = stops_on.route_id
+                    AND un.stop_id = stops_on.next_stop
                 WHERE route_id IN (SELECT unnest($routes))
                 GROUP BY ALL
             ),
@@ -395,7 +422,12 @@ def crowded_trains(routes: Sequence[str], top: int) -> list[Train]:
             ) <= $top
             ORDER BY round(peak) DESC, route_id, first_departure, stops
             """,
-            {"routes": list(routes), "top": top},
+            {
+                "routes": list(routes),
+                "top": top,
+                "dates": list(over.dates),
+                "last": LAST_DEPARTURE,
+            },
         )
         .fetchall()
     )

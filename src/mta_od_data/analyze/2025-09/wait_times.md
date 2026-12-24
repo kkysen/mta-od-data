@@ -1,4 +1,4 @@
-# Wait times
+# Wait Times
 
 How long riders wait for trains on an average weekday (22 weekdays, as `assign-range` routes them), in all and on the first platform alone: from entering until leaving the train at the destination, less riding and walking, and from entering, less the walk to it, until the first train. Every rider's wait, not each path's mean, so the percentiles count how waits spread between departures. Hours are when riders enter.
 
@@ -6,7 +6,10 @@ Riders are taken to enter evenly over their hour, not timing their arrival for a
 
 Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/mta_od_data/analyze/2025-09/wait_times.md`.
 
-## Total wait (first platform and transfers)
+## Total Wait (First Platform and Transfers)
+
+<details open>
+<summary>Table</summary>
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,7 +18,12 @@ Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/m
 | PM peak (4 to 7 pm) | 1,061,831 | 3:31 | 2:58 | 4:50 | 7:01 | 8:31 |
 | Overnight (midnight to 5 am) | 83,263 | 10:39 | 9:44 | 15:07 | 19:41 | 23:05 |
 
-## Wait on the first platform
+</details>
+
+## Wait on the First Platform
+
+<details open>
+<summary>Table</summary>
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,3 +31,5 @@ Produced by `mta-od-data analyze wait-times --month 2025-09 --markdown-out src/m
 | AM peak (7 to 10 am) | 957,146 | 2:48 | 2:17 | 3:57 | 5:54 | 7:09 |
 | PM peak (4 to 7 pm) | 1,061,831 | 2:45 | 2:15 | 3:50 | 5:47 | 7:03 |
 | Overnight (midnight to 5 am) | 83,263 | 8:16 | 7:30 | 12:16 | 16:31 | 18:21 |
+
+</details>

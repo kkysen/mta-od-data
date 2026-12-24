@@ -1,4 +1,4 @@
-# `mta-od-data analyze`: OD analyses
+# `mta-od-data analyze`: OD Analyses
 
 These read the OD Parquet (`data/mta_od_2025.parquet`),
 built by `mta-od-data fetch od` or downloaded when it's missing.
@@ -15,14 +15,14 @@ in exchange for more reliable service.
 `one-seat-rides` and `deinterlining` quantify what that means for riders.
 Two junctions are tracked by both:
 
-- **DeKalb Av**: no longer letting B/D (6 Av express trunk)
-  and N/Q (Broadway express trunk) trains cross between trunks in Manhattan,
-  for weekday trips on B/D/N/Q/R
+- **DeKalb Av**: no longer letting ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) (6 Av express trunk)
+  and ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) (Broadway express trunk) trains cross between trunks in Manhattan,
+  for weekday trips on ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg)
   originating south of Atlantic Av-Barclays Ctr in Brooklyn.
-- **Nostrand/Rogers Junction**: MTA's planned reroute of 2,3 to the Nostrand Av Line
-  and 4,5 to Eastern Pkwy/New Lots
-  (today's actual routing interlines 2,5/3,4),
-  for weekday trips on 2,3,4,5 originating south of Franklin Av.
+- **Nostrand/Rogers Junction**: MTA's planned reroute of ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) to the Nostrand Av Line
+  and ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) to Eastern Pkwy/New Lots
+  (today's actual routing interlines ![2](/src/mta_od_data/bullets/2.svg) ![5](/src/mta_od_data/bullets/5.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg)),
+  for weekday trips on ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) originating south of Franklin Av.
 
 ## `one-seat-rides`
 
@@ -56,7 +56,7 @@ How it classifies:
   on the `--origin-side` (default south) of `--boundary-complex-id`'s latitude
   (default Atlantic Av-Barclays Ctr).
   This is a latitude-based proxy, not real route topology,
-  but it cleanly separates the Brooklyn B/D/N/Q/R branches from everything else
+  but it cleanly separates the Brooklyn ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) ![R](/src/mta_od_data/bullets/R.svg) branches from everything else
   without needing a GTFS feed.
 - **Destination scope**: destinations on `--dest-side` (default north) of the same latitude,
   i.e. trips that actually cross the junction;
@@ -65,12 +65,12 @@ How it classifies:
 - **One-seat ride**: true if some route in `--routes` serves both origin and destination.
   `--primary-routes` (a subset of `--routes`) marks which routes actually cross the junction.
   A route in `--routes` but not `--primary-routes`
-  (e.g. R, which reaches Manhattan via the Montague St Tunnel)
+  (e.g. ![R](/src/mta_od_data/bullets/R.svg), which reaches Manhattan via the Montague St Tunnel)
   only makes a trip one-seat if no primary route serves the destination either;
   otherwise a real transfer at the junction is assumed,
   matching actual rider behavior even though the OD data has no transfer field.
 - **Close to the other trunk**: for one-seat trips,
-  `--trunk-a`/`--trunk-b` (default B,D / N,Q) define the two trunks.
+  `--trunk-a`/`--trunk-b` (default ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) / ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) define the two trunks.
   A trip whose one-seat connection doesn't use any primary route at all is trivially close
   (deinterlining can't affect a trip that never crosses the junction).
   Otherwise, a destination already served by both trunks
@@ -199,7 +199,7 @@ Report: [`wait_times.md`](wait_times.md).
 ## `junctions`
 
 How many riders are on trains through each junction deinterlining is about,
-36 St in Queens (the F/M swap's), DeKalb Av, and Nostrand Av,
+36 St in Queens (the ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap's), DeKalb Av, and Nostrand Av,
 and on the routes through DeKalb Av, on an average weekday of 2026,
 with and without fare evaders.
 It's routed first if it hasn't been on what routing reads now.

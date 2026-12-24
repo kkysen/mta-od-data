@@ -22,7 +22,8 @@ and theirs after a month's routes only the other months.
 It's keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
 the built `raptor` extension (`extension.extensions`),
-the stations, the GTFS feed version it's routed on,
+the stations, the GTFS feed version it's routed on
+(or its copy without the MTA's known mistakes, `corrected`),
 what it reads of the platform CSVs (`platform_rows`),
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
@@ -60,6 +61,7 @@ from mta_od_data.downloads import (
     stations_csv,
 )
 from mta_od_data.extension import extensions
+from mta_od_data.gtfs_corrections import CORRECTIONS, mistakes, write_corrected
 from mta_od_data.mbta import build_mbta_fixture, fetch_feed
 from mta_od_data.osm_cuts import filter_streets, station_bounds
 from mta_od_data.platforms import (
@@ -138,23 +140,44 @@ def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
         return [tuple(row[c] for c in PLATFORM_COLUMNS) for row in DictReader(f)]
 
 
-def picked_dates(start: date, end: date) -> list[tuple[date, Path, int]]:
+def picked_dates(
+    start: date, end: date, weekends: bool = False
+) -> list[tuple[date, Path, int]]:
     """`pick_dates`' dates from `start` to `end`, each with its feed version's zip
     and the days it stands for: cached, as only reading every version tells,
     in seconds, which routing needs only for the dates it routes."""
     gtfs = gtfs_feeds().resolve()
     zips = sorted(gtfs.glob("*.zip"))
     entry = key(
-        [*modules("mta_od_data.routing", extensions()), *zips], [], (start, end)
+        [*modules("mta_od_data.routing", extensions()), *zips],
+        [],
+        (start, end, weekends),
     )
     picks = cached_value(
         CACHE / "picked-dates" / f"{entry}.pickle",
         lambda: [
             (day, version.path.name, days)
-            for day, version, days in pick_dates(gtfs, start, end)
+            for day, version, days in pick_dates(gtfs, start, end, weekends)
         ],
     )
     return [(day, gtfs / name, days) for day, name, days in picks]
+
+
+def corrected(feed: Path) -> Path:
+    """`feed`, or its copy without the MTA's known mistakes, if it has any."""
+    entry = key([*modules("mta_od_data.gtfs_corrections"), CORRECTIONS, feed], [], ())
+    wrong = cached_value(
+        CACHE / "gtfs-mistakes" / f"{entry}.pickle", lambda: mistakes(feed)
+    )
+    if not wrong:
+        return feed
+
+    def build(tmp: Path) -> None:
+        tmp.mkdir()
+        write_corrected(feed, tmp / feed.name, wrong)
+
+    # By its own name, as a run's manifest says which version each date is on.
+    return cached(CACHE / "gtfs-corrected" / entry, build) / feed.name
 
 
 def routed(
@@ -163,14 +186,18 @@ def routed(
     end: date = REPORT_TO,
     zstd_level: str = "fast",
     hourly: bool = True,
+    weekends: bool = False,
 ) -> Path:
     """`raptor assign-range --from start --to end`'s manifest,
     with `--street-walks` if `street_walks`, on the OD data of `start`'s year,
-    routed first if it hasn't been on these inputs.
+    routed first if it hasn't been on these inputs,
+    and with `weekends`, its Saturdays and Sundays too.
     Without `hourly`, it has no paths by hour, most of a run's size:
     only for dates no report reads them of (`free_transfers`),
     as dates are routed again for each."""
-    picks = picked_dates(start, end)
+    picked = picked_dates(start, end, weekends)
+    feeds = {feed: corrected(feed) for feed in {feed for _, feed, _ in picked}}
+    picks = [(day, feeds[feed], days) for day, feed, days in picked]
     od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()

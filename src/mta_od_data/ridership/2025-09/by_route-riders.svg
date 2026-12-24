@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1182" viewBox="0 0 760 1182" role="img" aria-label="Riders by route">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1240" viewBox="0 0 760 1240" role="img" aria-label="Riders by Route">
 <style>
-svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834; }
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
-  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926; }
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
 }
 text {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -11,180 +11,191 @@ text {
 }
 .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .label { fill: var(--ink); }
+.head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .s0 { fill: var(--s0); }
 .s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Riders by route</text>
+<text x="16.0" y="31.0" class="title">Riders by Route</text>
 <text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Sep 2025</text>
-<rect class="s1" x="106.8" y="64" width="12" height="12" rx="2"/>
-<text x="124.8" y="74.0">2019</text>
-<line class="grid" x1="37.2" x2="37.2" y1="84" y2="1142"/>
-<text x="37.2" y="1158.0" text-anchor="middle">0</text>
-<line class="grid" x1="200.8" x2="200.8" y1="84" y2="1142"/>
-<text x="200.8" y="1158.0" text-anchor="middle">200,000</text>
-<line class="grid" x1="364.5" x2="364.5" y1="84" y2="1142"/>
-<text x="364.5" y="1158.0" text-anchor="middle">400,000</text>
-<line class="grid" x1="528.1" x2="528.1" y1="84" y2="1142"/>
-<text x="528.1" y="1158.0" text-anchor="middle">600,000</text>
-<line class="grid" x1="691.8" x2="691.8" y1="84" y2="1142"/>
-<text x="691.8" y="1158.0" text-anchor="middle">800,000</text>
-<text x="29.2" y="109.0" class="label" text-anchor="end">6</text>
-<path class="s0" d="M37.2,92.0h465.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-465.0z"><title>6, Sep 2025: 573,176</title></path>
-<text x="510.2" y="102.0">573,176</text>
-<path class="s1" d="M37.2,106.0h619.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-619.8z"><title>6, 2019: 762,326</title></path>
-<text x="665.0" y="116.0">762,326</text>
-<text x="29.2" y="143.0" class="label" text-anchor="end">7</text>
-<path class="s0" d="M37.2,126.0h442.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-442.4z"><title>7, Sep 2025: 545,591</title></path>
-<text x="487.6" y="136.0">545,591</text>
-<path class="s1" d="M37.2,140.0h511.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-511.9z"><title>7, 2019: 630,443</title></path>
-<text x="557.1" y="150.0">630,443</text>
-<text x="29.2" y="177.0" class="label" text-anchor="end">F</text>
-<path class="s0" d="M37.2,160.0h431.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-431.8z"><title>F, Sep 2025: 532,542</title></path>
-<text x="477.0" y="170.0">532,542</text>
-<path class="s1" d="M37.2,174.0h550.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-550.8z"><title>F, 2019: 677,987</title></path>
-<text x="596.0" y="184.0">677,987</text>
-<text x="29.2" y="211.0" class="label" text-anchor="end">1</text>
-<path class="s0" d="M37.2,194.0h428.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-428.6z"><title>1, Sep 2025: 528,703</title></path>
-<text x="473.8" y="204.0">528,703</text>
-<path class="s1" d="M37.2,208.0h568.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-568.2z"><title>1, 2019: 699,333</title></path>
-<text x="613.4" y="218.0">699,333</text>
-<text x="29.2" y="245.0" class="label" text-anchor="end">FL</text>
-<path class="s0" d="M37.2,228.0h426.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-426.1z"><title>FL, Sep 2025: 525,621</title></path>
-<text x="471.3" y="238.0">525,621</text>
-<path class="s1" d="M37.2,242.0h543.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-543.4z"><title>FL, 2019: 669,014</title></path>
-<text x="588.6" y="252.0">669,014</text>
-<text x="29.2" y="279.0" class="label" text-anchor="end">A</text>
-<path class="s0" d="M37.2,262.0h360.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-360.3z"><title>A, Sep 2025: 445,183</title></path>
-<text x="405.5" y="272.0">445,183</text>
-<path class="s1" d="M37.2,276.0h500.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-500.4z"><title>A, 2019: 616,410</title></path>
-<text x="545.6" y="286.0">616,410</text>
-<text x="29.2" y="313.0" class="label" text-anchor="end">7L</text>
-<path class="s0" d="M37.2,296.0h358.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-358.3z"><title>7L, Sep 2025: 442,721</title></path>
-<text x="403.5" y="306.0">442,721</text>
-<path class="s1" d="M37.2,310.0h415.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-415.1z"><title>7L, 2019: 512,151</title></path>
-<text x="460.3" y="320.0">512,151</text>
-<text x="29.2" y="347.0" class="label" text-anchor="end">4</text>
-<path class="s0" d="M37.2,330.0h357.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-357.6z"><title>4, Sep 2025: 441,896</title></path>
-<text x="402.8" y="340.0">441,896</text>
-<path class="s1" d="M37.2,344.0h493.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-493.3z"><title>4, 2019: 607,729</title></path>
-<text x="538.5" y="354.0">607,729</text>
-<text x="29.2" y="381.0" class="label" text-anchor="end">6L</text>
-<path class="s0" d="M37.2,364.0h350.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-350.5z"><title>6L, Sep 2025: 433,199</title></path>
-<text x="395.7" y="374.0">433,199</text>
-<path class="s1" d="M37.2,378.0h464.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-464.6z"><title>6L, 2019: 572,694</title></path>
-<text x="509.8" y="388.0">572,694</text>
-<text x="29.2" y="415.0" class="label" text-anchor="end">E</text>
-<path class="s0" d="M37.2,398.0h339.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-339.3z"><title>E, Sep 2025: 419,583</title></path>
-<text x="384.5" y="408.0">419,583</text>
-<path class="s1" d="M37.2,412.0h434.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-434.3z"><title>E, 2019: 535,597</title></path>
-<text x="479.5" y="422.0">535,597</text>
-<text x="29.2" y="449.0" class="label" text-anchor="end">L</text>
-<path class="s0" d="M37.2,432.0h322.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-322.4z"><title>L, Sep 2025: 398,952</title></path>
-<text x="367.6" y="442.0">398,952</text>
-<path class="s1" d="M37.2,446.0h364.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-364.8z"><title>L, 2019: 450,747</title></path>
-<text x="410.0" y="456.0">450,747</text>
-<text x="29.2" y="483.0" class="label" text-anchor="end">R</text>
-<path class="s0" d="M37.2,466.0h313.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-313.5z"><title>R, Sep 2025: 388,054</title></path>
-<text x="358.7" y="476.0">388,054</text>
-<path class="s1" d="M37.2,480.0h411.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-411.8z"><title>R, 2019: 508,134</title></path>
-<text x="457.0" y="490.0">508,134</text>
-<text x="29.2" y="517.0" class="label" text-anchor="end">Q</text>
-<path class="s0" d="M37.2,500.0h307.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-307.7z"><title>Q, Sep 2025: 380,928</title></path>
-<text x="352.9" y="510.0">380,928</text>
-<path class="s1" d="M37.2,514.0h403.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-403.5z"><title>Q, 2019: 498,069</title></path>
-<text x="448.7" y="524.0">498,069</text>
-<text x="29.2" y="551.0" class="label" text-anchor="end">2</text>
-<path class="s0" d="M37.2,534.0h301.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-301.3z"><title>2, Sep 2025: 373,107</title></path>
-<text x="346.5" y="544.0">373,107</text>
-<path class="s1" d="M37.2,548.0h424.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-424.5z"><title>2, 2019: 523,635</title></path>
-<text x="469.7" y="558.0">523,635</text>
-<text x="29.2" y="585.0" class="label" text-anchor="end">5</text>
-<path class="s0" d="M37.2,568.0h256.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-256.4z"><title>5, Sep 2025: 318,235</title></path>
-<text x="301.6" y="578.0">318,235</text>
-<path class="s1" d="M37.2,582.0h352.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-352.3z"><title>5, 2019: 435,448</title></path>
-<text x="397.5" y="592.0">435,448</text>
-<text x="29.2" y="619.0" class="label" text-anchor="end">D</text>
-<path class="s0" d="M37.2,602.0h250.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-250.9z"><title>D, Sep 2025: 311,491</title></path>
-<text x="296.1" y="612.0">311,491</text>
-<path class="s1" d="M37.2,616.0h347.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-347.3z"><title>D, 2019: 429,365</title></path>
-<text x="392.5" y="626.0">429,365</text>
-<text x="29.2" y="653.0" class="label" text-anchor="end">N</text>
-<path class="s0" d="M37.2,636.0h241.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-241.2z"><title>N, Sep 2025: 299,617</title></path>
-<text x="286.4" y="646.0">299,617</text>
-<path class="s1" d="M37.2,650.0h289.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.6z"><title>N, 2019: 358,872</title></path>
-<text x="334.8" y="660.0">358,872</text>
-<text x="29.2" y="687.0" class="label" text-anchor="end">B</text>
-<path class="s0" d="M37.2,670.0h209.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-209.3z"><title>B, Sep 2025: 260,670</title></path>
-<text x="254.5" y="680.0">260,670</text>
-<path class="s1" d="M37.2,684.0h282.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-282.4z"><title>B, 2019: 350,075</title></path>
-<text x="327.6" y="694.0">350,075</text>
-<text x="29.2" y="721.0" class="label" text-anchor="end">C</text>
-<path class="s0" d="M37.2,704.0h207.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-207.4z"><title>C, Sep 2025: 258,300</title></path>
-<text x="252.6" y="714.0">258,300</text>
-<path class="s1" d="M37.2,718.0h270.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-270.2z"><title>C, 2019: 335,141</title></path>
-<text x="315.4" y="728.0">335,141</text>
-<text x="29.2" y="755.0" class="label" text-anchor="end">3</text>
-<path class="s0" d="M37.2,738.0h207.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-207.0z"><title>3, Sep 2025: 257,918</title></path>
-<text x="252.2" y="748.0">257,918</text>
-<path class="s1" d="M37.2,752.0h287.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-287.9z"><title>3, 2019: 356,776</title></path>
-<text x="333.1" y="762.0">356,776</text>
-<text x="29.2" y="789.0" class="label" text-anchor="end">M</text>
-<path class="s0" d="M37.2,772.0h191.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-191.9z"><title>M, Sep 2025: 239,405</title></path>
-<text x="237.1" y="782.0">239,405</text>
-<path class="s1" d="M37.2,786.0h256.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-256.6z"><title>M, 2019: 318,534</title></path>
-<text x="301.8" y="796.0">318,534</text>
-<text x="29.2" y="823.0" class="label" text-anchor="end">J</text>
-<path class="s0" d="M37.2,806.0h127.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-127.9z"><title>J, Sep 2025: 161,196</title></path>
-<text x="173.1" y="816.0">161,196</text>
-<path class="s1" d="M37.2,820.0h174.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.6z"><title>J, 2019: 218,239</title></path>
-<text x="219.8" y="830.0">218,239</text>
-<text x="29.2" y="857.0" class="label" text-anchor="end">G</text>
-<path class="s0" d="M37.2,840.0h126.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.7z"><title>G, Sep 2025: 159,676</title></path>
-<text x="171.9" y="850.0">159,676</text>
-<path class="s1" d="M37.2,854.0h149.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-149.0z"><title>G, 2019: 187,011</title></path>
-<text x="194.2" y="864.0">187,011</text>
-<text x="29.2" y="891.0" class="label" text-anchor="end">W</text>
-<path class="s0" d="M37.2,874.0h120.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-120.1z"><title>W, Sep 2025: 151,610</title></path>
-<text x="165.3" y="884.0">151,610</text>
-<path class="s1" d="M37.2,888.0h156.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-156.1z"><title>W, 2019: 195,663</title></path>
-<text x="201.3" y="898.0">195,663</text>
-<text x="29.2" y="925.0" class="label" text-anchor="end">6X</text>
-<path class="s0" d="M37.2,908.0h116.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.4z"><title>6X, Sep 2025: 147,174</title></path>
-<text x="161.6" y="918.0">147,174</text>
-<path class="s1" d="M37.2,922.0h159.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-159.5z"><title>6X, 2019: 199,842</title></path>
-<text x="204.7" y="932.0">199,842</text>
-<text x="29.2" y="959.0" class="label" text-anchor="end">7X</text>
-<path class="s0" d="M37.2,942.0h83.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.9z"><title>7X, Sep 2025: 107,485</title></path>
-<text x="129.1" y="952.0">107,485</text>
-<path class="s1" d="M37.2,956.0h97.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-97.4z"><title>7X, 2019: 123,888</title></path>
-<text x="142.6" y="966.0">123,888</text>
-<text x="29.2" y="993.0" class="label" text-anchor="end">GS</text>
-<path class="s0" d="M37.2,976.0h37.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.4z"><title>GS, Sep 2025: 50,582</title></path>
-<text x="82.6" y="986.0">50,582</text>
-<path class="s1" d="M37.2,990.0h51.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.5z"><title>GS, 2019: 67,847</title></path>
-<text x="96.7" y="1000.0">67,847</text>
-<text x="29.2" y="1027.0" class="label" text-anchor="end">FS</text>
-<path class="s0" d="M37.2,1010.0h7.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.7z"><title>FS, Sep 2025: 14,292</title></path>
-<text x="52.9" y="1020.0">14,292</text>
-<path class="s1" d="M37.2,1024.0h11.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.6z"><title>FS, 2019: 19,033</title></path>
-<text x="56.8" y="1034.0">19,033</text>
-<text x="29.2" y="1061.0" class="label" text-anchor="end">Z</text>
-<path class="s0" d="M37.2,1044.0h5.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-5.1z"><title>Z, Sep 2025: 11,117</title></path>
-<text x="50.3" y="1054.0">11,117</text>
-<path class="s1" d="M37.2,1058.0h8.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.4z"><title>Z, 2019: 15,107</title></path>
-<text x="53.6" y="1068.0">15,107</text>
-<text x="29.2" y="1095.0" class="label" text-anchor="end">FX</text>
-<path class="s0" d="M37.2,1078.0h1.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.9z"><title>FX, Sep 2025: 7,224</title></path>
-<text x="47.1" y="1088.0">7,224</text>
-<path class="s1" d="M37.2,1092.0h3.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.7z"><title>FX, 2019: 9,380</title></path>
-<text x="48.9" y="1102.0">9,380</text>
-<text x="29.2" y="1129.0" class="label" text-anchor="end">H</text>
-<path class="s0" d="M37.2,1112.0h0.0a2.6707679999999994,2.6707679999999994 0 0 1 2.6707679999999994,2.6707679999999994v6.7a2.6707679999999994,2.6707679999999994 0 0 1 -2.6707679999999994,2.6707679999999994h-0.0z"><title>H, Sep 2025: 3,264</title></path>
-<text x="43.9" y="1122.0">3,264</text>
-<path class="s1" d="M37.2,1126.0h1.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.3z"><title>H, 2019: 6,450</title></path>
-<text x="46.5" y="1136.0">6,450</text>
+<rect class="s1" x="112.80000000000001" y="64" width="12" height="12" rx="2"/>
+<text x="130.8" y="74.0">2019</text>
+<text x="58.1" y="118.0" class="head" text-anchor="end">Route</text>
+<text x="391.0" y="102.0" class="head" text-anchor="middle">Riders per Weekday</text>
+<text x="391.0" y="1216.0" class="head" text-anchor="middle">Riders per Weekday</text>
+<line class="grid" x1="76.1" x2="76.1" y1="124" y2="1182"/>
+<text x="76.1" y="118.0" text-anchor="middle">0</text>
+<text x="76.1" y="1198.0" text-anchor="middle">0</text>
+<line class="grid" x1="233.6" x2="233.6" y1="124" y2="1182"/>
+<text x="233.6" y="118.0" text-anchor="middle">200,000</text>
+<text x="233.6" y="1198.0" text-anchor="middle">200,000</text>
+<line class="grid" x1="391.0" x2="391.0" y1="124" y2="1182"/>
+<text x="391.0" y="118.0" text-anchor="middle">400,000</text>
+<text x="391.0" y="1198.0" text-anchor="middle">400,000</text>
+<line class="grid" x1="548.5" x2="548.5" y1="124" y2="1182"/>
+<text x="548.5" y="118.0" text-anchor="middle">600,000</text>
+<text x="548.5" y="1198.0" text-anchor="middle">600,000</text>
+<line class="grid" x1="706.0" x2="706.0" y1="124" y2="1182"/>
+<text x="706.0" y="118.0" text-anchor="middle">800,000</text>
+<text x="706.0" y="1198.0" text-anchor="middle">800,000</text>
+<circle cx="50.1" cy="145.0" r="7.5" fill="#009952"/><text x="50.1" y="148.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<path class="s0" d="M76.1,132.0h447.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-447.3z"><title>6, Sep 2025: 573,176</title></path>
+<text x="531.4" y="142.0">573,176</text>
+<path class="s1" d="M76.1,146.0h596.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-596.2z"><title>6, 2019: 762,326</title></path>
+<text x="680.3" y="156.0">762,326</text>
+<circle cx="50.1" cy="179.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="182.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<path class="s0" d="M76.1,166.0h425.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-425.6z"><title>7, Sep 2025: 545,591</title></path>
+<text x="509.6" y="176.0">545,591</text>
+<path class="s1" d="M76.1,180.0h492.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-492.4z"><title>7, 2019: 630,443</title></path>
+<text x="576.5" y="190.0">630,443</text>
+<circle cx="50.1" cy="213.0" r="7.5" fill="#eb6800"/><text x="50.1" y="216.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M76.1,200.0h415.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-415.3z"><title>F, Sep 2025: 532,542</title></path>
+<text x="499.4" y="210.0">532,542</text>
+<path class="s1" d="M76.1,214.0h529.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-529.8z"><title>F, 2019: 677,987</title></path>
+<text x="613.9" y="224.0">677,987</text>
+<circle cx="50.1" cy="247.0" r="7.5" fill="#d82233"/><text x="50.1" y="250.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<path class="s0" d="M76.1,234.0h412.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-412.3z"><title>1, Sep 2025: 528,703</title></path>
+<text x="496.4" y="244.0">528,703</text>
+<path class="s1" d="M76.1,248.0h546.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-546.6z"><title>1, 2019: 699,333</title></path>
+<text x="630.7" y="258.0">699,333</text>
+<circle cx="50.1" cy="281.0" r="7.5" fill="#eb6800"/><text x="48.3" y="284.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text><text x="53.7" y="281.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M76.1,268.0h409.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-409.8z"><title>FL, Sep 2025: 525,621</title></path>
+<text x="493.9" y="278.0">525,621</text>
+<path class="s1" d="M76.1,282.0h522.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-522.7z"><title>FL, 2019: 669,014</title></path>
+<text x="606.8" y="292.0">669,014</text>
+<circle cx="50.1" cy="315.0" r="7.5" fill="#0062cf"/><text x="50.1" y="318.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<path class="s0" d="M76.1,302.0h346.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-346.5z"><title>A, Sep 2025: 445,183</title></path>
+<text x="430.6" y="312.0">445,183</text>
+<path class="s1" d="M76.1,316.0h481.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-481.3z"><title>A, 2019: 616,410</title></path>
+<text x="565.4" y="326.0">616,410</text>
+<circle cx="50.1" cy="349.0" r="7.5" fill="#9a38a1"/><text x="48.3" y="352.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text><text x="53.7" y="349.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M76.1,336.0h344.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-344.6z"><title>7L, Sep 2025: 442,721</title></path>
+<text x="428.7" y="346.0">442,721</text>
+<path class="s1" d="M76.1,350.0h399.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-399.2z"><title>7L, 2019: 512,151</title></path>
+<text x="483.3" y="360.0">512,151</text>
+<circle cx="50.1" cy="383.0" r="7.5" fill="#009952"/><text x="50.1" y="386.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<path class="s0" d="M76.1,370.0h343.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-343.9z"><title>4, Sep 2025: 441,896</title></path>
+<text x="428.0" y="380.0">441,896</text>
+<path class="s1" d="M76.1,384.0h474.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-474.5z"><title>4, 2019: 607,729</title></path>
+<text x="558.6" y="394.0">607,729</text>
+<circle cx="50.1" cy="417.0" r="7.5" fill="#009952"/><text x="48.3" y="420.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text><text x="53.7" y="417.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M76.1,404.0h337.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-337.1z"><title>6L, Sep 2025: 433,199</title></path>
+<text x="421.2" y="414.0">433,199</text>
+<path class="s1" d="M76.1,418.0h446.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-446.9z"><title>6L, 2019: 572,694</title></path>
+<text x="531.0" y="428.0">572,694</text>
+<circle cx="50.1" cy="451.0" r="7.5" fill="#0062cf"/><text x="50.1" y="454.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<path class="s0" d="M76.1,438.0h326.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-326.3z"><title>E, Sep 2025: 419,583</title></path>
+<text x="410.4" y="448.0">419,583</text>
+<path class="s1" d="M76.1,452.0h417.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-417.7z"><title>E, 2019: 535,597</title></path>
+<text x="501.8" y="462.0">535,597</text>
+<circle cx="50.1" cy="485.0" r="7.5" fill="#7c858c"/><text x="50.1" y="488.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<path class="s0" d="M76.1,472.0h310.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-310.1z"><title>L, Sep 2025: 398,952</title></path>
+<text x="394.2" y="482.0">398,952</text>
+<path class="s1" d="M76.1,486.0h350.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-350.9z"><title>L, 2019: 450,747</title></path>
+<text x="435.0" y="496.0">450,747</text>
+<circle cx="50.1" cy="519.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="522.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<path class="s0" d="M76.1,506.0h301.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-301.5z"><title>R, Sep 2025: 388,054</title></path>
+<text x="385.6" y="516.0">388,054</text>
+<path class="s1" d="M76.1,520.0h396.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-396.1z"><title>R, 2019: 508,134</title></path>
+<text x="480.2" y="530.0">508,134</text>
+<circle cx="50.1" cy="553.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="556.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<path class="s0" d="M76.1,540.0h295.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-295.9z"><title>Q, Sep 2025: 380,928</title></path>
+<text x="380.0" y="550.0">380,928</text>
+<path class="s1" d="M76.1,554.0h388.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-388.1z"><title>Q, 2019: 498,069</title></path>
+<text x="472.2" y="564.0">498,069</text>
+<circle cx="50.1" cy="587.0" r="7.5" fill="#d82233"/><text x="50.1" y="590.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<path class="s0" d="M76.1,574.0h289.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.8z"><title>2, Sep 2025: 373,107</title></path>
+<text x="373.8" y="584.0">373,107</text>
+<path class="s1" d="M76.1,588.0h408.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-408.3z"><title>2, 2019: 523,635</title></path>
+<text x="492.4" y="598.0">523,635</text>
+<circle cx="50.1" cy="621.0" r="7.5" fill="#009952"/><text x="50.1" y="624.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<path class="s0" d="M76.1,608.0h246.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.6z"><title>5, Sep 2025: 318,235</title></path>
+<text x="330.6" y="618.0">318,235</text>
+<path class="s1" d="M76.1,622.0h338.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-338.8z"><title>5, 2019: 435,448</title></path>
+<text x="422.9" y="632.0">435,448</text>
+<circle cx="50.1" cy="655.0" r="7.5" fill="#eb6800"/><text x="50.1" y="658.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<path class="s0" d="M76.1,642.0h241.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-241.2z"><title>D, Sep 2025: 311,491</title></path>
+<text x="325.3" y="652.0">311,491</text>
+<path class="s1" d="M76.1,656.0h334.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-334.1z"><title>D, 2019: 429,365</title></path>
+<text x="418.1" y="666.0">429,365</text>
+<circle cx="50.1" cy="689.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="692.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<path class="s0" d="M76.1,676.0h231.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-231.9z"><title>N, Sep 2025: 299,617</title></path>
+<text x="316.0" y="686.0">299,617</text>
+<path class="s1" d="M76.1,690.0h278.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-278.6z"><title>N, 2019: 358,872</title></path>
+<text x="362.6" y="700.0">358,872</text>
+<circle cx="50.1" cy="723.0" r="7.5" fill="#eb6800"/><text x="50.1" y="726.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<path class="s0" d="M76.1,710.0h201.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-201.2z"><title>B, Sep 2025: 260,670</title></path>
+<text x="285.3" y="720.0">260,670</text>
+<path class="s1" d="M76.1,724.0h271.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-271.6z"><title>B, 2019: 350,075</title></path>
+<text x="355.7" y="734.0">350,075</text>
+<circle cx="50.1" cy="757.0" r="7.5" fill="#0062cf"/><text x="50.1" y="760.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<path class="s0" d="M76.1,744.0h199.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-199.4z"><title>C, Sep 2025: 258,300</title></path>
+<text x="283.5" y="754.0">258,300</text>
+<path class="s1" d="M76.1,758.0h259.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-259.9z"><title>C, 2019: 335,141</title></path>
+<text x="344.0" y="768.0">335,141</text>
+<circle cx="50.1" cy="791.0" r="7.5" fill="#d82233"/><text x="50.1" y="794.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<path class="s0" d="M76.1,778.0h199.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-199.1z"><title>3, Sep 2025: 257,918</title></path>
+<text x="283.2" y="788.0">257,918</text>
+<path class="s1" d="M76.1,792.0h276.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-276.9z"><title>3, 2019: 356,776</title></path>
+<text x="361.0" y="802.0">356,776</text>
+<circle cx="50.1" cy="825.0" r="7.5" fill="#eb6800"/><text x="50.1" y="828.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<path class="s0" d="M76.1,812.0h184.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-184.5z"><title>M, Sep 2025: 239,405</title></path>
+<text x="268.6" y="822.0">239,405</text>
+<path class="s1" d="M76.1,826.0h246.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-246.8z"><title>M, 2019: 318,534</title></path>
+<text x="330.9" y="836.0">318,534</text>
+<circle cx="50.1" cy="859.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="862.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<path class="s0" d="M76.1,846.0h122.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.9z"><title>J, Sep 2025: 161,196</title></path>
+<text x="207.0" y="856.0">161,196</text>
+<path class="s1" d="M76.1,860.0h167.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.8z"><title>J, 2019: 218,239</title></path>
+<text x="251.9" y="870.0">218,239</text>
+<circle cx="50.1" cy="893.0" r="7.5" fill="#799534"/><text x="50.1" y="896.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<path class="s0" d="M76.1,880.0h121.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-121.7z"><title>G, Sep 2025: 159,676</title></path>
+<text x="205.8" y="890.0">159,676</text>
+<path class="s1" d="M76.1,894.0h143.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.2z"><title>G, 2019: 187,011</title></path>
+<text x="227.3" y="904.0">187,011</text>
+<circle cx="50.1" cy="927.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="930.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<path class="s0" d="M76.1,914.0h115.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-115.4z"><title>W, Sep 2025: 151,610</title></path>
+<text x="199.5" y="924.0">151,610</text>
+<path class="s1" d="M76.1,928.0h150.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-150.1z"><title>W, 2019: 195,663</title></path>
+<text x="234.1" y="938.0">195,663</text>
+<polygon points="50.1,953.5 57.6,961.0 50.1,968.5 42.6,961.0" fill="#009952"/><text x="50.1" y="964.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<path class="s0" d="M76.1,948.0h111.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.9z"><title>6X, Sep 2025: 147,174</title></path>
+<text x="196.0" y="958.0">147,174</text>
+<path class="s1" d="M76.1,962.0h153.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-153.3z"><title>6X, 2019: 199,842</title></path>
+<text x="237.4" y="972.0">199,842</text>
+<polygon points="50.1,987.5 57.6,995.0 50.1,1002.5 42.6,995.0" fill="#9a38a1"/><text x="50.1" y="998.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<path class="s0" d="M76.1,982.0h80.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.6z"><title>7X, Sep 2025: 107,485</title></path>
+<text x="164.7" y="992.0">107,485</text>
+<path class="s1" d="M76.1,996.0h93.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-93.5z"><title>7X, 2019: 123,888</title></path>
+<text x="177.6" y="1006.0">123,888</text>
+<circle cx="50.1" cy="1029.0" r="7.5" fill="#7c858c"/><text x="50.1" y="1032.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<path class="s0" d="M76.1,1016.0h35.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.8z"><title>GS, Sep 2025: 50,582</title></path>
+<text x="119.9" y="1026.0">50,582</text>
+<path class="s1" d="M76.1,1030.0h49.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.4z"><title>GS, 2019: 67,847</title></path>
+<text x="133.5" y="1040.0">67,847</text>
+<circle cx="50.1" cy="1063.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1066.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1063.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M76.1,1050.0h7.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.3z"><title>FS, Sep 2025: 14,292</title></path>
+<text x="91.3" y="1060.0">14,292</text>
+<path class="s1" d="M76.1,1064.0h11.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.0z"><title>FS, 2019: 19,033</title></path>
+<text x="95.1" y="1074.0">19,033</text>
+<circle cx="50.1" cy="1097.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1100.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<path class="s0" d="M76.1,1084.0h4.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.8z"><title>Z, Sep 2025: 11,117</title></path>
+<text x="88.8" y="1094.0">11,117</text>
+<path class="s1" d="M76.1,1098.0h7.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.9z"><title>Z, 2019: 15,107</title></path>
+<text x="92.0" y="1108.0">15,107</text>
+<polygon points="50.1,1123.5 57.6,1131.0 50.1,1138.5 42.6,1131.0" fill="#eb6800"/><text x="50.1" y="1134.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<path class="s0" d="M76.1,1118.0h1.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.7z"><title>FX, Sep 2025: 7,224</title></path>
+<text x="85.8" y="1128.0">7,224</text>
+<path class="s1" d="M76.1,1132.0h3.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.4z"><title>FX, 2019: 9,380</title></path>
+<text x="87.5" y="1142.0">9,380</text>
+<circle cx="50.1" cy="1165.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1168.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1165.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<path class="s0" d="M76.1,1152.0h0.0a2.569842264,2.569842264 0 0 1 2.569842264,2.569842264v6.9a2.569842264,2.569842264 0 0 1 -2.569842264,2.569842264h-0.0z"><title>H, Sep 2025: 3,264</title></path>
+<text x="82.7" y="1162.0">3,264</text>
+<path class="s1" d="M76.1,1166.0h1.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.1z"><title>H, 2019: 6,450</title></path>
+<text x="85.2" y="1176.0">6,450</text>
 </svg>

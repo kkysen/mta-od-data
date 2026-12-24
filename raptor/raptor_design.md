@@ -1,4 +1,4 @@
-# Design: RAPTOR journey assignment for the OD data
+# Design: RAPTOR Journey Assignment for the OD Data
 
 Assign every OD trip in the MTA origin-destination dataset
 to the concrete journeys (trains, transfers, walks) a rider could have taken,
@@ -623,7 +623,7 @@ Complexity is added only once the simple version works end to end.
    and SAS Phase 1 by -0.02%;
    routing takes ~1.7 times as long, and the run 55s, not 41s.
    `mta-od-data raptor assign-range --from <date> --to <date>` assigns
-   every (month, weekday Monday to Friday) in the range on one date each,
+   every (month, weekday Monday to Friday, or to Sunday for `peak-loads` and `ridership --by trip`) in the range on one date each,
    writing `data/raptor/paths-<date>.parquet`, their `path-texts-<date>.parquet`,
    and `data/raptor/manifest.csv`
    (date, feed, the paths and their texts' files, how many of the month's dates in the range share its weekday,

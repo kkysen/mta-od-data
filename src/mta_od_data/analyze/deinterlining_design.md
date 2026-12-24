@@ -1,4 +1,4 @@
-# Design: a systemwide, scenario-based deinterlining comparator
+# Design: A Systemwide, Scenario-Based Deinterlining Comparator
 
 Why `deinterlining.py` (next to this file) exists alongside
 `one_seat_rides.py`, and why it's shaped the way it is.
@@ -123,12 +123,17 @@ origin on the routes and south of Atlantic Av, destination anywhere north:
 163,203 riders/weekday.
 Both-ends here is 837,408, and decomposes by side of that same boundary as:
 
+<details open>
+<summary>Table</summary>
+
 | Bucket | Riders/weekday | Share |
 | --- | --- | --- |
 | north to north | 546,052 | 65.2% |
 | south to north (the `one-seat-rides` direction) | 104,236 | 12.4% |
 | north to south (the return direction) | 102,771 | 12.3% |
 | south to south | 84,349 | 10.1% |
+
+</details>
 
 So they share only 104,236 riders.
 Both-ends adds 733,172 that `one-seat-rides` excludes by construction,

@@ -1,4 +1,4 @@
-# MTA OD data
+# MTA OD Data
 
 Analyses of MTA's public subway origin-destination (OD) ridership data,
 which says how many riders go from each station complex to each other,
@@ -23,6 +23,9 @@ from [`ridership`](#ridership), with how to read them in
 [`raptor/README.md`](raptor/README.md#the-reports-in-srcmta_od_dataridership).
 Each also has a version over September 2025 alone, which the commit hooks check on every commit.
 
+<details open>
+<summary>Table</summary>
+
 | Report | Riders by | September 2025 only |
 | --- | --- | --- |
 | [`by_complex.md`](src/mta_od_data/ridership/by_complex.md) | station complex | [Sep 2025](src/mta_od_data/ridership/2025-09/by_complex.md) |
@@ -32,25 +35,32 @@ Each also has a version over September 2025 alone, which the commit hooks check 
 | [`by_route.md`](src/mta_od_data/ridership/by_route.md) | route, and per km | [Sep 2025](src/mta_od_data/ridership/2025-09/by_route.md) |
 | [`by_line.md`](src/mta_od_data/ridership/by_line.md) | line, over its track | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line.md) |
 | [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
-| [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md) |
-| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md) |
+| [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, and its peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md), [Oct 2026](src/mta_od_data/ridership/2026-10/by_trip.md), and [each kind of day's](src/mta_od_data/ridership/2026-10/weekday/by_trip.md) |
+| [`peak_loads.md`](src/mta_od_data/ridership/peak_loads.md) | hour at each route's and track's peak load point, each route's and line's average in its peak hour, between each two stations, and into and out of Manhattan, its core, and Midtown, against capacity | [Sep 2025](src/mta_od_data/ridership/2025-09/peak_loads.md), [Oct 2026](src/mta_od_data/ridership/2026-10/peak_loads.md), and [each kind of day's](src/mta_od_data/ridership/2026-10/weekday/peak_loads.md) |
+
+</details>
 
 ### Analyses
 
 From [`analyze`](#analyze), detailed in [`analyze/README.md`](src/mta_od_data/analyze/README.md).
 The last two route, and have a version over September 2025 alone too.
 
+<details open>
+<summary>Table</summary>
+
 | Report | Question |
 | --- | --- |
-| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the B, D, N, and Q at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
-| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the 2, 3, 4, and 5 at Nostrand/Rogers Junction |
+| [`dekalb_one_seat_rides.md`](src/mta_od_data/analyze/dekalb_one_seat_rides.md) | Deinterlining the ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) at DeKalb Av: who loses a one-seat ride, and how far is the other trunk? |
+| [`nostrand_one_seat_rides.md`](src/mta_od_data/analyze/nostrand_one_seat_rides.md) | The same for the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg) at Nostrand/Rogers Junction |
 | [`dekalb_deinterlining.md`](src/mta_od_data/analyze/dekalb_deinterlining.md) ([2026](src/mta_od_data/analyze/2026/dekalb_deinterlining.md)) | One-seat rides and transfers under each DeKalb Av scenario |
 | [`nostrand_deinterlining.md`](src/mta_od_data/analyze/nostrand_deinterlining.md) | One-seat rides and transfers under each Nostrand/Rogers Junction scenario |
-| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an F/M swap |
+| [`fm_swap_deinterlining.md`](src/mta_od_data/analyze/fm_swap_deinterlining.md) | One-seat rides and transfers under an ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) swap |
 | [`regional_flow.md`](src/mta_od_data/analyze/regional_flow.md) | What share of riders enter, leave, or stay within the Congestion Relief Zone? |
 | [`free_transfers.md`](src/mta_od_data/analyze/free_transfers.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/free_transfers.md)) | Which transfers out of the system would save the most time if free? |
 | [`wait_times.md`](src/mta_od_data/analyze/wait_times.md) ([Sep 2025](src/mta_od_data/analyze/2025-09/wait_times.md)) | How long do riders wait for trains? |
 | [`junctions.md`](src/mta_od_data/analyze/junctions.md) ([Oct 2026](src/mta_od_data/analyze/2026-10/junctions.md)) | How many riders go through the junctions deinterlining is about? |
+
+</details>
 
 ## Setup
 
@@ -113,9 +123,13 @@ It routes the reports' dates first if they haven't been on what routing reads no
 uv run mta-od-data ridership --by line
 ```
 
-`peak-loads` reports each route's and track's peak load point,
+`peak-loads` reports how full each route's and line's trains are on average in its peak hour,
+each route's and track's peak load point,
+the peak load between each two stations next to each other on a track,
 and the loads into and out of Manhattan, its core, and Midtown,
-against the trains' guideline, AW2, and AW3 capacity.
+against the trains' guideline, AW2, and AW3 capacity,
+of an average weekday, Saturday, or Sunday, whichever is highest.
+With `--each-day`, it writes each kind of day's too: weekdays, weekends, and each day of the week.
 
 ```sh
 uv run mta-od-data peak-loads

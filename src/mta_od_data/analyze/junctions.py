@@ -29,7 +29,7 @@ from mta_od_data.analyze.junctions_compute import (
     count,
     group_name,
 )
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.analyze.path_riders import load_fare_evasion
 from mta_od_data.downloads import od_parquet
 from mta_od_data.invocation import produced_by
@@ -85,10 +85,10 @@ def _tables(by_month: dict[str, Counted], first: str, names: list[str]) -> list[
 def render_markdown(by_month: dict[str, Counted]) -> str:
     return "\n".join(
         [
-            "## Through each junction",
+            "## Through Each Junction",
             "",
             *_tables(by_month, "Junction", [j.name for j in JUNCTIONS]),
-            f"## On the routes through {ROUTES_THROUGH}",
+            f"## On the Routes Through {ROUTES_THROUGH}",
             "",
             "Anywhere on them, not only through the junction. "
             "Riders on more than one of them count once in the first row.",
@@ -134,7 +134,7 @@ def junctions(
             latest_quarter,
         )
         preamble = [
-            "# Riders through junctions",
+            "# Riders Through Junctions",
             "",
             "Riders on trains through the junctions deinterlining is about, "
             "and on the routes through DeKalb Av, on an average weekday "
@@ -156,5 +156,6 @@ def junctions(
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        markdown_out.write_text("\n".join([*preamble, ""]) + report)
+        report = "\n".join([*preamble, ""]) + report
+        markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

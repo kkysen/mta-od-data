@@ -18,7 +18,7 @@ from mta_od_data.analyze.free_transfers_compute import (
     Transferring,
     cached_compare,
 )
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.downloads import complexes_csv, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -68,7 +68,7 @@ def render_markdown(
             _duration(totals.saved_with / totals.with_transfers),
         ),
         "",
-        f"## The {min(top_n, len(pairs))} transfers saving the most",
+        f"## {min(top_n, len(pairs))} Transfers Saving the Most",
         "",
         "Each way's riders are in the order the transfer names its complexes.",
         "",
@@ -91,8 +91,7 @@ def render_markdown(
         )
     lines += [
         "",
-        f"## The {min(top_n, len(transferring))} complexes "
-        "whose transfers change the most",
+        f"## {min(top_n, len(transferring))} Complexes Whose Transfers Change the Most",
         "",
         "Riders changing trains at each complex, today and with free walks: "
         "each change from one ride to the next counted once "
@@ -185,7 +184,7 @@ def free_transfers(
         print(f"wrote {csv_out}", file=sys.stderr)
     if markdown_out:
         preamble = [
-            "# Free transfers out of the system",
+            "# Free Transfers Out of the System",
             "",
             "Which transfers out of the system would save riders the most time "
             "if they were free, on an average weekday "
@@ -207,5 +206,6 @@ def free_transfers(
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        markdown_out.write_text("\n".join([*preamble, ""]) + report)
+        report = "\n".join([*preamble, ""]) + report
+        markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

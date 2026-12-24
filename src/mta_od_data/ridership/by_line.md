@@ -1,4 +1,4 @@
-# Ridership by line
+# Ridership by Line
 
 Average weekday riders with fare evaders, over 103 weekdays from 2025-08-19 to 2025-12-22 (as `raptor assign-range` routes them).
 The 2019 column scales the OD data on these dates to 2019's counted station entries.
@@ -8,8 +8,8 @@ Produced by `mta-od-data ridership --by line --markdown-out src/mta_od_data/ride
 
 ## Table
 
-<details open>
-<summary>The table</summary>
+<details>
+<summary>Table</summary>
 
 | Line | Aug-Dec 2025 | 2019 | Peak Hour | Riders in Peak Hour, Aug-Dec 2025 |
 | --- | ---: | ---: | --- | ---: |
@@ -101,11 +101,11 @@ Produced by `mta-od-data ridership --by line --markdown-out src/mta_od_data/ride
 
 ## Charts
 
-### Riders by line
+### Riders by Line
 
-<details>
-<summary>The chart</summary>
+<details open>
+<summary>Chart</summary>
 
-![Riders by line](by_line-riders.svg)
+![Riders by Line](by_line-riders.svg)
 
 </details>

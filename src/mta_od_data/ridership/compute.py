@@ -9,7 +9,7 @@ a report's wording, or its places' names, can change without recomputing them.
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from enum import StrEnum
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,11 +23,13 @@ from mta_od_data.analyze.common import connection
 from mta_od_data.analyze.path_riders import (
     Counting,
     counting,
+    filled,
     load_fare_evasion,
     load_path_riders,
     read_manifest,
 )
 from mta_od_data.gtfs import DEFAULT_GTFS_DIR
+from mta_od_data.ridership.day_types import DayType
 from mta_od_data.ridership.service import (
     Feed,
     Pattern,
@@ -698,8 +700,9 @@ def line_rows(riders: PathRiders) -> list[tuple[Any, ...]]:
 def platform_routes() -> list[tuple[Any, ...]]:
     """Each platform's stop, direction, and routes (from `trip_stops`):
     those with a tenth of their trains at the station by day, from 6 AM to 9 PM,
-    there, or all its routes if none are there by day:
-    `(platform, stop, dir, routes)` rows."""
+    there, or all its routes if none are there by day,
+    and each one's share of the platform's trains by day:
+    `(platform, stop, dir, routes, shares)` rows."""
     return (
         connection()
         .execute(
@@ -725,12 +728,18 @@ def platform_routes() -> list[tuple[Any, ...]]:
                 SELECT *,
                     by_day > 0
                     AND by_day >= 0.1 * sum(by_day) OVER (PARTITION BY stop, route)
-                        AS kept
+                        AS kept,
+                    coalesce(
+                        by_day / nullif(sum(by_day) OVER (PARTITION BY platform), 0),
+                        0
+                    )::DOUBLE AS share
                 FROM s
             )
             SELECT platform, stop, dir,
                 if(bool_or(kept), list(route ORDER BY route) FILTER (kept),
-                    list(route ORDER BY route))
+                    list(route ORDER BY route)),
+                if(bool_or(kept), list(share ORDER BY route) FILTER (kept),
+                    list(share ORDER BY route))
             FROM r
             WHERE platform != ''
             GROUP BY ALL
@@ -759,8 +768,8 @@ class Computed:
     changes: list[tuple[Any, ...]] = field(default_factory=list)
     # `--by route`: each row's service.
     service: dict[str, RouteService] = field(default_factory=dict)
-    # `--by trip`: each route's most crowded trains.
-    trains: list[Train] = field(default_factory=list)
+    # `--by trip`: each route's most crowded trains on each kind of day.
+    trains: dict[DayType, list[Train]] = field(default_factory=dict)
 
 
 def trip_routes(route: Sequence[str]) -> list[str]:
@@ -784,13 +793,25 @@ def compute(
     fare_evasion: bool,
     lines: Path,
     top: int,
+    day_types: Sequence[DayType],
 ) -> Computed:
     """A report's rows: `ridership`'s, once its `--by` is checked."""
     dims = set(by)
     evasion = load_fare_evasion(None) if fare_evasion else None
     if By.TRIP in dims:
+        dates = read_manifest(manifest)
+        if evasion is not None:
+            # Trains past midnight on the last date are on the next.
+            last = max(date.fromisoformat(row["date"]) for row in dates)
+            evasion = filled(evasion, last + timedelta(days=1))
         days = load_trip_stops(manifest, evasion).days
-        return Computed(days, trains=crowded_trains(trip_routes(route), top))
+        return Computed(
+            days,
+            trains={
+                day: crowded_trains(trip_routes(route), top, day.of(dates))
+                for day in day_types
+            },
+        )
     cols, riders = load_paths(manifest, od_factors, fare_evasion, unscaled)
     names = load_legs(riders)
     kept, groups = ride_routes(route)

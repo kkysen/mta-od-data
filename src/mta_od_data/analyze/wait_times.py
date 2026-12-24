@@ -28,7 +28,7 @@ from typing import Annotated
 from typer import Context, Option, Typer
 
 from mta_od_data.analyze.common import connection
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule
 from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.invocation import produced_by
 
@@ -41,8 +41,8 @@ WAIT_SECS = 3 * 60 * 60
 
 # The histograms' kinds, and what the report calls them.
 KINDS = {
-    "total": "Total wait (first platform and transfers)",
-    "first_platform": "Wait on the first platform",
+    "total": "Total Wait (First Platform and Transfers)",
+    "first_platform": "Wait on the First Platform",
 }
 
 
@@ -230,7 +230,7 @@ def wait_times(
         print(f"wrote {csv_out}", file=sys.stderr)
     if markdown_out:
         preamble = [
-            "# Wait times",
+            "# Wait Times",
             "",
             "How long riders wait for trains on an average weekday "
             f"({days} weekdays, as `assign-range` routes them), "
@@ -251,5 +251,6 @@ def wait_times(
             f"Produced by `{produced_by(ctx)}`.",
             "",
         ]
-        markdown_out.write_text("\n".join([*preamble, ""]) + report)
+        report = "\n".join([*preamble, ""]) + report
+        markdown_out.write_text(published(report, opened=True))
         print(f"wrote {markdown_out}", file=sys.stderr)

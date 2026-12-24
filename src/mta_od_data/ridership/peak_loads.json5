@@ -21,7 +21,7 @@
     },
   },
   // When `peak` applies, in hours. No guideline is given for the hours between
-  // these and the off-peak ones, from 10:30 AM to 3 PM and from 8 PM,
+  // these and the off-peak ones, from 10:30 AM to 3:00 PM and from 8:00 PM,
   // so they count as off-peak.
   peak_periods: [[7, 9.5], [16, 18.5]],
   // Each kind of car: its guidelines, and its seats.

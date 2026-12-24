@@ -1,4 +1,4 @@
-# RAPTOR: routing the OD data onto trains
+# RAPTOR: Routing the OD Data Onto Trains
 
 MTA's origin-destination data says how many riders go from each station complex to each other,
 by month, day of week, and hour,
@@ -49,6 +49,7 @@ an ordinary date in that month with that weekday,
 with no holiday on it or the next date, and no clock change
 (see "representative-date rule" in [`raptor_design.md`](raptor_design.md)).
 August to December 2025 is 25 dates, Monday to Friday.
+`by_trip.md` and `peak_loads.md` route its Saturdays and Sundays too, 10 more.
 
 - **`manifest.csv`**: one row per routed date.
   - `date`, and the `year`, `month`, and `day_of_week` of the OD data it stands for.
@@ -118,7 +119,7 @@ Each also has its charts beside it, `<report>-<chart>.svg`, linked at its end:
 its rows ranked by each of its measures, every row,
 each bar labelled with its number in the table.
 
-Every number is an average weekday over the routed range (Aug-Dec 2025),
+Every number but `by_trip.md`'s and `peak_loads.md`'s is an average weekday over the routed range (Aug-Dec 2025),
 with fare evaders added, since the OD data leaves them out
 (each date's riders over 1 less that quarter's evasion rate).
 Most reports have two columns of riders:
@@ -144,15 +145,16 @@ From the whole complex (Times Sq-42 St/PABT) down to one platform.
   These are GTFS's `N` and `S`, with MTA's own label for each.
 - A **platform** is a physical platform, from OpenStreetMap,
   so an island counts both of its directions together.
-  A platform is named by its station,
-  plus only as much as it takes to tell it from the station's other platforms:
-  its directions (`Grand Central-42 St (4,5,6), Uptown`),
-  its routes (`Jamaica Center-Parsons/Archer (E,J,Z), E`),
-  or its routes each way (`59 St (4,5,6), Downtown 4,5`).
+  A platform is named by its station and its own routes, not all of the station's,
+  and, if the station has several, the directions its trains go:
+  the center one at 34 St-Penn Station is `Uptown & Downtown` ![A](/src/mta_od_data/bullets/A.svg),
+  and one at Queensboro Plaza is `Outbound` ![7](/src/mta_od_data/bullets/7.svg) `& Astoria` ![N](/src/mta_od_data/bullets/N.svg) ![W](/src/mta_od_data/bullets/W.svg).
   A route counts at a platform only if a tenth of its daytime trains there stop at it,
-  so a route that's local only overnight isn't listed.
+  so a route that's local only overnight isn't listed,
+  nor is one the MTA doesn't list at the station by day,
+  unless it's at least 15% of the platform's trains.
   [`direction_labels.json5`](../src/mta_od_data/ridership/direction_labels.json5) fixes MTA's labels
-  where they don't fit a route, like the G at Hoyt-Schermerhorn Sts.
+  where they don't fit a route, like the ![G](/src/mta_od_data/bullets/G.svg) at Hoyt-Schermerhorn Sts.
 
 The columns:
 
@@ -163,7 +165,7 @@ The columns:
 - **Riders Transferring**: riders changing from one ride to the next there,
   each change once at the place it gets off at and once at the place it gets on at,
   or once if those are the same place.
-  So a change from the 7 to the N at Queensboro Plaza counts once at each of its two stations,
+  So a change from the ![7](/src/mta_od_data/bullets/7.svg) to the ![N](/src/mta_od_data/bullets/N.svg) at Queensboro Plaza counts once at each of its two stations,
   and once at its complex.
 - **Staying On**: riders on trains that stop there and who stay on.
 
@@ -211,13 +213,13 @@ plus the 53 St and 63 St tunnels, the Manhattan Bridge, and SAS Phase 1 (57 St-7
 Some trunks are also split into their stretches, each counting only its own hops:
 Hillside Av and Queens Blvd east and west of Forest Hills-71 Av,
 Culver north and south of Church Av,
-and the A's Lefferts, Far Rockaway, and Rockaway Park branches.
+and the ![A](/src/mta_od_data/bullets/A.svg)'s Lefferts, Far Rockaway, and Rockaway Park branches.
 A trunk with express tracks is also two lines, `<trunk> local` and `<trunk> express`,
 for riders on each track over the stretch where it has both:
 a ride skipping a station is on the express tracks,
 and one between express stations with nothing between them is on whichever its route runs on by day,
-the A's express tracks or the C's local ones between Canal St and Chambers St.
-The J and Z's skip-stop is on the local tracks.
+the ![A](/src/mta_od_data/bullets/A.svg)'s express tracks or the ![C](/src/mta_od_data/bullets/C.svg)'s local ones between Canal St and Chambers St.
+The ![J](/src/mta_od_data/bullets/J.svg) ![Z](/src/mta_od_data/bullets/Z.svg)'s skip-stop is on the local tracks.
 
 ### By train: [`by_trip.md`](../src/mta_od_data/ridership/by_trip.md)
 
@@ -226,13 +228,17 @@ A train is the same across dates if it has the same route, direction, first depa
 Only trains fullest on their route's usual line count:
 between stations at least a tenth of the route's trains stop at,
 so not the few rush-hour Rs to 96 St fullest via Second Av,
-though an E to Jamaica-179 St fullest on Queens Blvd counts.
+though an ![E](/src/mta_od_data/bullets/E.svg) to Jamaica-179 St fullest on Queens Blvd counts.
 
 - **Train**: its first departure and its terminals.
-- **Peak Load**: riders on board at its fullest, averaged over the weekdays it runs.
+- **Peak Load**: riders on board at its fullest, averaged over the days it runs.
 - **Train Length (ft)**, **Peak per Car\***: its length, and that load per 60 ft car of it.
 - **Peak Between**, **Leaving At**: where and when it's that full.
-- **Weekdays Run**: how many of the range's weekdays it ran on.
+- **Days Run**: how many of the range's days of its kind it ran on.
+
+Each route's is on whichever of an average weekday, Saturday, or Sunday it's highest on,
+and [October 2026's](../src/mta_od_data/ridership/2026-10/by_trip.md) has each kind of day's too,
+as `peak_loads.md` does.
 
 ### Peak loads: [`peak_loads.md`](../src/mta_od_data/ridership/peak_loads.md)
 
@@ -248,6 +254,22 @@ from [`mta-od-data peak-loads`](../src/mta_od_data/ridership/peak_loads.py).
   ([`peak_loads.json5`](../src/mta_od_data/ridership/peak_loads.json5)).
   The guideline is less than AW2 where a route's trains come more than 4 minutes apart.
 
+`peak_loads.md` has each on whichever of an average weekday, Saturday, or Sunday it's highest on.
+[October 2026's](../src/mta_od_data/ridership/2026-10/peak_loads.md) also has a report for each kind of day,
+in folders beside it and linked from it: weekdays, weekends, and each day of the week,
+all from one run (`--each-day`).
+On a weekend, every hour is against the off-peak guideline.
+
+Each section has two tables: **by Ridership**, of the hour with the most riders,
+and **by % of Capacity**, of the hour with the fullest trains of AW2.
+An hour with fewer than 3 trains only adds a row if it's fuller, and doesn't replace the other.
+They can be different hours, or days: the ![F](/src/mta_od_data/bullets/F.svg) has the most riders on a weekday,
+but in October 2026 is fullest on a Saturday, with a third of the trains.
+
+It also has how full trains are over the whole of each route and line in its peak hour,
+for the average train and the average rider, by the minutes they ride
+([`average_loads.py`](../src/mta_od_data/ridership/average_loads.py)).
+
 A track's trains are every route's on it,
 with the express and local tracks apart, and a tunnel's or bridge's counted together,
 from [`lines.json5`](../src/mta_od_data/ridership/lines.json5).
@@ -258,11 +280,11 @@ of one fall day's riders into the core:
 from 8 to 9 AM it has 254,745 on the subway,
 and the report for September 2025 215,750, 85% of them,
 and from 5 to 6 PM out of it, 225,363, and 196,442 from 5:15 PM, 87%.
-By track, each in its own busiest hour, it has 100% of the 4 and 5's from the Upper East Side in the morning,
-99% of the 7's, 96% of the 2 and 3's from the Upper West Side, 92% of the L's,
-85% of those by 53 St, and 80% of the A and C's from Brooklyn.
-The farthest off are the 1's, with 72%, the 4 and 5's from Brooklyn, with 76%,
-and 63 St's, with 113%, the F and Q together.
+By track, each in its own busiest hour, it has 100% of the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)'s from the Upper East Side in the morning,
+99% of the ![7](/src/mta_od_data/bullets/7.svg)'s, 96% of the ![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg)'s from the Upper West Side, 92% of the ![L](/src/mta_od_data/bullets/L.svg)'s,
+85% of those by 53 St, and 80% of the ![A](/src/mta_od_data/bullets/A.svg) ![C](/src/mta_od_data/bullets/C.svg)'s from Brooklyn.
+The farthest off are the ![1](/src/mta_od_data/bullets/1.svg)'s, with 72%, the ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)'s from Brooklyn, with 76%,
+and 63 St's, with 113%, the ![F](/src/mta_od_data/bullets/F.svg) ![Q](/src/mta_od_data/bullets/Q.svg) together.
 Some of the shortfall may be from riders entering evenly through their hour,
 which flattens the peak within it.
 
@@ -276,6 +298,6 @@ which flattens the peak within it.
 - Routing starts at the platform:
   there's no time from fare gate to platform, and riders enter evenly through their hour.
 - An express route running local at night is still counted on the express tracks
-  between express stations with no station between, like the A from 42 St to 34 St.
+  between express stations with no station between, like the ![A](/src/mta_od_data/bullets/A.svg) from 42 St to 34 St.
 - Only August to December 2025 is routed,
   since earlier GTFS versions haven't been fetched.

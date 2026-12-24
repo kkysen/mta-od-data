@@ -20,7 +20,7 @@ from mta_od_data.analyze.common import (
     cached_rows,
     complexes_of,
 )
-from mta_od_data.analyze.markdown import table_row, table_rule
+from mta_od_data.analyze.markdown import published, table_row, table_rule, title_case
 from mta_od_data.downloads import complexes_csv, od_parquet, stations_csv
 from mta_od_data.invocation import produced_by
 
@@ -201,7 +201,7 @@ class ScenarioResult:
         h2 = "###" if show_label else "##"
         lines: list[str] = []
         if show_label:
-            lines.append(f"## {self.label}")
+            lines.append(f"## {title_case(self.label)}")
             lines.append("")
         if self.corridor_scenario_note:
             lines.append(self.corridor_scenario_note)
@@ -642,7 +642,7 @@ def run_scenario(
             f"{','.join(sorted(corridor_b_assigned_primary))} (each origin's "
             f"one-seat eligibility swaps in these assigned primary routes in "
             f"place of its real current primary routes; any non-primary route "
-            f"it already has (e.g. R, which never crosses the junction) is "
+            f"it already has (e.g. [R], which never crosses the junction) is "
             f"unaffected, and a station touching both corridors keeps access "
             f"to both)."
         )
@@ -1295,7 +1295,7 @@ def one_seat_rides(
         invocation = produced_by(ctx)
         preamble_lines = [
             "# One Seat Ride Analysis for Deinterlining "
-            f"{trunk_a_label}/{trunk_b_label} at {boundary_name}",
+            f"{title_case(f'{trunk_a_label}/{trunk_b_label}')} at {boundary_name}",
             "",
             f"Scenario: average {day_type_label} ridership ({n_distinct_days} "
             f"distinct days in the data, {coverage.first_month} to "
@@ -1326,5 +1326,6 @@ def one_seat_rides(
             ),
             render_notes(close_threshold_m=close_threshold_m),
         ]
-        markdown_out.write_text("\n---\n\n".join(sections))
+        report = "\n---\n\n".join(sections)
+        markdown_out.write_text(published(report, opened=True))
         print(f"\nWrote markdown report to {markdown_out}")

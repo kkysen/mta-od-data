@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="2950" viewBox="0 0 760 2950" role="img" aria-label="Riders by line">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="3008" viewBox="0 0 760 3008" role="img" aria-label="Riders by Line">
 <style>
-svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834; }
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
-  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926; }
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
 }
 text {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -11,438 +11,448 @@ text {
 }
 .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .label { fill: var(--ink); }
+.head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .s0 { fill: var(--s0); }
 .s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Riders by line</text>
+<text x="16.0" y="31.0" class="title">Riders by Line</text>
 <text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34.0" y="74.0">Sep 2025</text>
-<rect class="s1" x="106.8" y="64" width="12" height="12" rx="2"/>
-<text x="124.8" y="74.0">2019</text>
-<line class="grid" x1="182.4" x2="182.4" y1="84" y2="2910"/>
-<text x="182.4" y="2926.0" text-anchor="middle">0</text>
-<line class="grid" x1="347.8" x2="347.8" y1="84" y2="2910"/>
-<text x="347.8" y="2926.0" text-anchor="middle">500,000</text>
-<line class="grid" x1="513.2" x2="513.2" y1="84" y2="2910"/>
-<text x="513.2" y="2926.0" text-anchor="middle">1e+06</text>
-<line class="grid" x1="678.6" x2="678.6" y1="84" y2="2910"/>
-<text x="678.6" y="2926.0" text-anchor="middle">1.5e+06</text>
-<text x="174.4" y="109.0" class="label" text-anchor="end">Lexington Av</text>
-<path class="s0" d="M182.4,92.0h324.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-324.2z"><title>Lexington Av, Sep 2025: 992,086</title></path>
-<text x="514.6" y="102.0">992,086</text>
-<path class="s1" d="M182.4,106.0h434.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-434.0z"><title>Lexington Av, 2019: 1,324,001</title></path>
-<text x="624.4" y="116.0">1,324,001</text>
-<text x="174.4" y="143.0" class="label" text-anchor="end">8 Av</text>
-<path class="s0" d="M182.4,126.0h280.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-280.4z"><title>8 Av, Sep 2025: 859,767</title></path>
-<text x="470.8" y="136.0">859,767</text>
-<path class="s1" d="M182.4,140.0h378.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-378.7z"><title>8 Av, 2019: 1,156,767</title></path>
-<text x="569.1" y="150.0">1,156,767</text>
-<text x="174.4" y="177.0" class="label" text-anchor="end">Broadway-7 Av</text>
-<path class="s0" d="M182.4,160.0h273.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-273.1z"><title>Broadway-7 Av, Sep 2025: 837,599</title></path>
-<text x="463.5" y="170.0">837,599</text>
-<path class="s1" d="M182.4,174.0h370.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-370.1z"><title>Broadway-7 Av, 2019: 1,130,841</title></path>
-<text x="560.5" y="184.0">1,130,841</text>
-<text x="174.4" y="211.0" class="label" text-anchor="end">Broadway</text>
-<path class="s0" d="M182.4,194.0h255.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-255.0z"><title>Broadway, Sep 2025: 783,080</title></path>
-<text x="445.4" y="204.0">783,080</text>
-<path class="s1" d="M182.4,208.0h334.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-334.3z"><title>Broadway, 2019: 1,022,664</title></path>
-<text x="524.7" y="218.0">1,022,664</text>
-<text x="174.4" y="245.0" class="label" text-anchor="end">6 Av</text>
-<path class="s0" d="M182.4,228.0h248.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-248.2z"><title>6 Av, Sep 2025: 762,311</title></path>
-<text x="438.6" y="238.0">762,311</text>
-<path class="s1" d="M182.4,242.0h326.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-326.2z"><title>6 Av, 2019: 998,277</title></path>
-<text x="516.6" y="252.0">998,277</text>
-<text x="174.4" y="279.0" class="label" text-anchor="end">Flushing</text>
-<path class="s0" d="M182.4,262.0h176.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-176.5z"><title>Flushing, Sep 2025: 545,591</title></path>
-<text x="366.9" y="272.0">545,591</text>
-<path class="s1" d="M182.4,276.0h204.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.6z"><title>Flushing, 2019: 630,443</title></path>
-<text x="395.0" y="286.0">630,443</text>
-<text x="174.4" y="313.0" class="label" text-anchor="end">Queens Blvd</text>
-<path class="s0" d="M182.4,296.0h169.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-169.2z"><title>Queens Blvd, Sep 2025: 523,532</title></path>
-<text x="359.6" y="306.0">523,532</text>
-<path class="s1" d="M182.4,310.0h216.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-216.7z"><title>Queens Blvd, 2019: 667,241</title></path>
-<text x="407.1" y="320.0">667,241</text>
-<text x="174.4" y="347.0" class="label" text-anchor="end">Lexington Av express</text>
-<path class="s0" d="M182.4,330.0h167.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.9z"><title>Lexington Av express, Sep 2025: 519,505</title></path>
-<text x="358.3" y="340.0">519,505</text>
-<path class="s1" d="M182.4,344.0h227.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-227.1z"><title>Lexington Av express, 2019: 698,692</title></path>
-<text x="417.5" y="354.0">698,692</text>
-<text x="174.4" y="381.0" class="label" text-anchor="end">Lexington Av local</text>
-<path class="s0" d="M182.4,364.0h164.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.0z"><title>Lexington Av local, Sep 2025: 507,989</title></path>
-<text x="354.4" y="374.0">507,989</text>
-<path class="s1" d="M182.4,378.0h215.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.6z"><title>Lexington Av local, 2019: 663,927</title></path>
-<text x="406.0" y="388.0">663,927</text>
-<text x="174.4" y="415.0" class="label" text-anchor="end">8 Av local</text>
-<path class="s0" d="M182.4,398.0h147.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-147.7z"><title>8 Av local, Sep 2025: 458,514</title></path>
-<text x="338.1" y="408.0">458,514</text>
-<path class="s1" d="M182.4,412.0h192.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-192.5z"><title>8 Av local, 2019: 593,937</title></path>
-<text x="382.9" y="422.0">593,937</text>
-<text x="174.4" y="449.0" class="label" text-anchor="end">Queens Blvd west</text>
-<path class="s0" d="M182.4,432.0h145.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-145.5z"><title>Queens Blvd west, Sep 2025: 451,887</title></path>
-<text x="335.9" y="442.0">451,887</text>
-<path class="s1" d="M182.4,446.0h188.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.5z"><title>Queens Blvd west, 2019: 582,025</title></path>
-<text x="378.9" y="456.0">582,025</text>
-<text x="174.4" y="483.0" class="label" text-anchor="end">Broadway-7 Av local</text>
-<path class="s0" d="M182.4,466.0h128.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-128.5z"><title>Broadway-7 Av local, Sep 2025: 400,425</title></path>
-<text x="318.9" y="476.0">400,425</text>
-<path class="s1" d="M182.4,480.0h171.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-171.3z"><title>Broadway-7 Av local, 2019: 529,882</title></path>
-<text x="361.7" y="490.0">529,882</text>
-<text x="174.4" y="517.0" class="label" text-anchor="end">Canarsie</text>
-<path class="s0" d="M182.4,500.0h128.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-128.0z"><title>Canarsie, Sep 2025: 398,952</title></path>
-<text x="318.4" y="510.0">398,952</text>
-<path class="s1" d="M182.4,514.0h145.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-145.1z"><title>Canarsie, 2019: 450,747</title></path>
-<text x="335.5" y="524.0">450,747</text>
-<text x="174.4" y="551.0" class="label" text-anchor="end">Broadway local</text>
-<path class="s0" d="M182.4,534.0h126.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.3z"><title>Broadway local, Sep 2025: 394,026</title></path>
-<text x="316.7" y="544.0">394,026</text>
-<path class="s1" d="M182.4,548.0h167.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.0z"><title>Broadway local, 2019: 516,839</title></path>
-<text x="357.4" y="558.0">516,839</text>
-<text x="174.4" y="585.0" class="label" text-anchor="end">Broadway-7 Av express</text>
-<path class="s0" d="M182.4,568.0h122.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.7z"><title>Broadway-7 Av express, Sep 2025: 383,093</title></path>
-<text x="313.1" y="578.0">383,093</text>
-<path class="s1" d="M182.4,582.0h170.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-170.7z"><title>Broadway-7 Av express, 2019: 528,143</title></path>
-<text x="361.1" y="592.0">528,143</text>
-<text x="174.4" y="619.0" class="label" text-anchor="end">8 Av express</text>
-<path class="s0" d="M182.4,602.0h115.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-115.6z"><title>8 Av express, Sep 2025: 361,660</title></path>
-<text x="306.0" y="612.0">361,660</text>
-<path class="s1" d="M182.4,616.0h162.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-162.4z"><title>8 Av express, 2019: 503,030</title></path>
-<text x="352.8" y="626.0">503,030</text>
-<text x="174.4" y="653.0" class="label" text-anchor="end">6 Av local</text>
-<path class="s0" d="M182.4,636.0h107.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.7z"><title>6 Av local, Sep 2025: 337,606</title></path>
-<text x="298.1" y="646.0">337,606</text>
-<path class="s1" d="M182.4,650.0h141.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-141.7z"><title>6 Av local, 2019: 440,323</title></path>
-<text x="332.1" y="660.0">440,323</text>
-<text x="174.4" y="687.0" class="label" text-anchor="end">Broadway express</text>
-<path class="s0" d="M182.4,670.0h107.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-107.6z"><title>Broadway express, Sep 2025: 337,353</title></path>
-<text x="298.0" y="680.0">337,353</text>
-<path class="s1" d="M182.4,684.0h139.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-139.8z"><title>Broadway express, 2019: 434,830</title></path>
-<text x="330.2" y="694.0">434,830</text>
-<text x="174.4" y="721.0" class="label" text-anchor="end">53 St</text>
-<path class="s0" d="M182.4,704.0h105.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-105.0z"><title>53 St, Sep 2025: 329,626</title></path>
-<text x="295.4" y="714.0">329,626</text>
-<path class="s1" d="M182.4,718.0h138.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.5z"><title>53 St, 2019: 430,859</title></path>
-<text x="328.9" y="728.0">430,859</text>
-<text x="174.4" y="755.0" class="label" text-anchor="end">Eastern Pkwy</text>
-<path class="s0" d="M182.4,738.0h99.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.1z"><title>Eastern Pkwy, Sep 2025: 311,641</title></path>
-<text x="289.5" y="748.0">311,641</text>
-<path class="s1" d="M182.4,752.0h133.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-133.8z"><title>Eastern Pkwy, 2019: 416,636</title></path>
-<text x="324.2" y="762.0">416,636</text>
-<text x="174.4" y="789.0" class="label" text-anchor="end">63 St</text>
-<path class="s0" d="M182.4,772.0h95.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.5z"><title>63 St, Sep 2025: 300,651</title></path>
-<text x="285.9" y="782.0">300,651</text>
-<path class="s1" d="M182.4,786.0h124.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-124.5z"><title>63 St, 2019: 388,345</title></path>
-<text x="314.9" y="796.0">388,345</text>
-<text x="174.4" y="823.0" class="label" text-anchor="end">Manhattan Bridge</text>
-<path class="s0" d="M182.4,806.0h95.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.4z"><title>Manhattan Bridge, Sep 2025: 300,362</title></path>
-<text x="285.8" y="816.0">300,362</text>
-<path class="s1" d="M182.4,820.0h122.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-122.7z"><title>Manhattan Bridge, 2019: 383,000</title></path>
-<text x="313.1" y="830.0">383,000</text>
-<text x="174.4" y="857.0" class="label" text-anchor="end">Queens Blvd express</text>
-<path class="s0" d="M182.4,840.0h94.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.4z"><title>Queens Blvd express, Sep 2025: 297,558</title></path>
-<text x="284.8" y="850.0">297,558</text>
-<path class="s1" d="M182.4,854.0h120.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-120.9z"><title>Queens Blvd express, 2019: 377,521</title></path>
-<text x="311.3" y="864.0">377,521</text>
-<text x="174.4" y="891.0" class="label" text-anchor="end">Queens Blvd local</text>
-<path class="s0" d="M182.4,874.0h92.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-92.6z"><title>Queens Blvd local, Sep 2025: 292,047</title></path>
-<text x="283.0" y="884.0">292,047</text>
-<path class="s1" d="M182.4,888.0h124.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-124.9z"><title>Queens Blvd local, 2019: 389,770</title></path>
-<text x="315.3" y="898.0">389,770</text>
-<text x="174.4" y="925.0" class="label" text-anchor="end">4 Av</text>
-<path class="s0" d="M182.4,908.0h91.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.9z"><title>4 Av, Sep 2025: 289,977</title></path>
-<text x="282.3" y="918.0">289,977</text>
-<path class="s1" d="M182.4,922.0h112.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-112.8z"><title>4 Av, 2019: 353,098</title></path>
-<text x="303.2" y="932.0">353,098</text>
-<text x="174.4" y="959.0" class="label" text-anchor="end">Queens Blvd west express</text>
-<path class="s0" d="M182.4,942.0h91.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.3z"><title>Queens Blvd west express, Sep 2025: 287,991</title></path>
-<text x="281.7" y="952.0">287,991</text>
-<path class="s1" d="M182.4,956.0h116.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.7z"><title>Queens Blvd west express, 2019: 364,946</title></path>
-<text x="307.1" y="966.0">364,946</text>
-<text x="174.4" y="993.0" class="label" text-anchor="end">Flushing local</text>
-<path class="s0" d="M182.4,976.0h85.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-85.4z"><title>Flushing local, Sep 2025: 270,256</title></path>
-<text x="275.8" y="986.0">270,256</text>
-<path class="s1" d="M182.4,990.0h95.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.7z"><title>Flushing local, 2019: 301,367</title></path>
-<text x="286.1" y="1000.0">301,367</text>
-<text x="174.4" y="1027.0" class="label" text-anchor="end">Fulton St</text>
-<path class="s0" d="M182.4,1010.0h83.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.9z"><title>Fulton St, Sep 2025: 265,744</title></path>
-<text x="274.3" y="1020.0">265,744</text>
-<path class="s1" d="M182.4,1024.0h116.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.2z"><title>Fulton St, 2019: 363,448</title></path>
-<text x="306.6" y="1034.0">363,448</text>
-<text x="174.4" y="1061.0" class="label" text-anchor="end">6 Av express</text>
-<path class="s0" d="M182.4,1044.0h82.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.1z"><title>6 Av express, Sep 2025: 260,277</title></path>
-<text x="272.5" y="1054.0">260,277</text>
-<path class="s1" d="M182.4,1058.0h111.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.7z"><title>6 Av express, 2019: 349,642</title></path>
-<text x="302.1" y="1068.0">349,642</text>
-<text x="174.4" y="1095.0" class="label" text-anchor="end">Brighton</text>
-<path class="s0" d="M182.4,1078.0h75.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.4z"><title>Brighton, Sep 2025: 240,100</title></path>
-<text x="265.8" y="1088.0">240,100</text>
-<path class="s1" d="M182.4,1092.0h102.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.0z"><title>Brighton, 2019: 320,306</title></path>
-<text x="292.4" y="1102.0">320,306</text>
-<text x="174.4" y="1129.0" class="label" text-anchor="end">Queens Blvd west local</text>
-<path class="s0" d="M182.4,1112.0h61.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.9z"><title>Queens Blvd west local, Sep 2025: 199,243</title></path>
-<text x="252.3" y="1122.0">199,243</text>
-<path class="s1" d="M182.4,1126.0h83.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.5z"><title>Queens Blvd west local, 2019: 264,494</title></path>
-<text x="273.9" y="1136.0">264,494</text>
-<text x="174.4" y="1163.0" class="label" text-anchor="end">Jamaica</text>
-<path class="s0" d="M182.4,1146.0h61.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.2z"><title>Jamaica, Sep 2025: 196,993</title></path>
-<text x="251.6" y="1156.0">196,993</text>
-<path class="s1" d="M182.4,1160.0h83.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.6z"><title>Jamaica, 2019: 264,940</title></path>
-<text x="274.0" y="1170.0">264,940</text>
-<text x="174.4" y="1197.0" class="label" text-anchor="end">Queens Blvd east</text>
-<path class="s0" d="M182.4,1180.0h59.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.7z"><title>Queens Blvd east, Sep 2025: 192,700</title></path>
-<text x="250.1" y="1190.0">192,700</text>
-<path class="s1" d="M182.4,1194.0h79.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.7z"><title>Queens Blvd east, 2019: 253,110</title></path>
-<text x="270.1" y="1204.0">253,110</text>
-<text x="174.4" y="1231.0" class="label" text-anchor="end">White Plains Rd</text>
-<path class="s0" d="M182.4,1214.0h53.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.1z"><title>White Plains Rd, Sep 2025: 172,465</title></path>
-<text x="243.5" y="1224.0">172,465</text>
-<path class="s1" d="M182.4,1228.0h81.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-81.1z"><title>White Plains Rd, 2019: 257,377</title></path>
-<text x="271.5" y="1238.0">257,377</text>
-<text x="174.4" y="1265.0" class="label" text-anchor="end">Jerome Av</text>
-<path class="s0" d="M182.4,1248.0h51.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.8z"><title>Jerome Av, Sep 2025: 168,652</title></path>
-<text x="242.2" y="1258.0">168,652</text>
-<path class="s1" d="M182.4,1262.0h75.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.1z"><title>Jerome Av, 2019: 239,085</title></path>
-<text x="265.5" y="1272.0">239,085</text>
-<text x="174.4" y="1299.0" class="label" text-anchor="end">Jerome Av local</text>
-<path class="s0" d="M182.4,1282.0h51.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.8z"><title>Jerome Av local, Sep 2025: 168,643</title></path>
-<text x="242.2" y="1292.0">168,643</text>
-<path class="s1" d="M182.4,1296.0h75.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.1z"><title>Jerome Av local, 2019: 239,071</title></path>
-<text x="265.5" y="1306.0">239,071</text>
-<text x="174.4" y="1333.0" class="label" text-anchor="end">Culver</text>
-<path class="s0" d="M182.4,1316.0h50.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.5z"><title>Culver, Sep 2025: 164,642</title></path>
-<text x="240.9" y="1326.0">164,642</text>
-<path class="s1" d="M182.4,1330.0h64.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.6z"><title>Culver, 2019: 207,463</title></path>
-<text x="255.0" y="1340.0">207,463</text>
-<text x="174.4" y="1367.0" class="label" text-anchor="end">Eastern Pkwy express</text>
-<path class="s0" d="M182.4,1350.0h47.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.4z"><title>Eastern Pkwy express, Sep 2025: 155,424</title></path>
-<text x="237.8" y="1360.0">155,424</text>
-<path class="s1" d="M182.4,1364.0h64.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.9z"><title>Eastern Pkwy express, 2019: 208,171</title></path>
-<text x="255.3" y="1374.0">208,171</text>
-<text x="174.4" y="1401.0" class="label" text-anchor="end">SAS Phase 1</text>
-<path class="s0" d="M182.4,1384.0h47.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.4z"><title>SAS Phase 1, Sep 2025: 155,382</title></path>
-<text x="237.8" y="1394.0">155,382</text>
-<path class="s1" d="M182.4,1398.0h62.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.7z"><title>SAS Phase 1, 2019: 201,636</title></path>
-<text x="253.1" y="1408.0">201,636</text>
-<text x="174.4" y="1435.0" class="label" text-anchor="end">Culver local</text>
-<path class="s0" d="M182.4,1418.0h47.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.3z"><title>Culver local, Sep 2025: 155,037</title></path>
-<text x="237.7" y="1428.0">155,037</text>
-<path class="s1" d="M182.4,1432.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>Culver local, 2019: 195,878</title></path>
-<text x="251.2" y="1442.0">195,878</text>
-<text x="174.4" y="1469.0" class="label" text-anchor="end">4 Av express</text>
-<path class="s0" d="M182.4,1452.0h46.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.0z"><title>4 Av express, Sep 2025: 151,115</title></path>
-<text x="236.4" y="1462.0">151,115</text>
-<path class="s1" d="M182.4,1466.0h56.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-56.4z"><title>4 Av express, 2019: 182,538</title></path>
-<text x="246.8" y="1476.0">182,538</text>
-<text x="174.4" y="1503.0" class="label" text-anchor="end">Eastern Pkwy local</text>
-<path class="s0" d="M182.4,1486.0h45.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-45.5z"><title>Eastern Pkwy local, Sep 2025: 149,543</title></path>
-<text x="235.9" y="1496.0">149,543</text>
-<path class="s1" d="M182.4,1500.0h62.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.0z"><title>Eastern Pkwy local, 2019: 199,400</title></path>
-<text x="252.4" y="1510.0">199,400</text>
-<text x="174.4" y="1537.0" class="label" text-anchor="end">Upper Culver</text>
-<path class="s0" d="M182.4,1520.0h45.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-45.3z"><title>Upper Culver, Sep 2025: 149,177</title></path>
-<text x="235.7" y="1530.0">149,177</text>
-<path class="s1" d="M182.4,1534.0h58.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.0z"><title>Upper Culver, 2019: 187,543</title></path>
-<text x="248.4" y="1544.0">187,543</text>
-<text x="174.4" y="1571.0" class="label" text-anchor="end">Upper Culver local</text>
-<path class="s0" d="M182.4,1554.0h44.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-44.6z"><title>Upper Culver local, Sep 2025: 146,886</title></path>
-<text x="235.0" y="1564.0">146,886</text>
-<path class="s1" d="M182.4,1568.0h57.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.0z"><title>Upper Culver local, 2019: 184,462</title></path>
-<text x="247.4" y="1578.0">184,462</text>
-<text x="174.4" y="1605.0" class="label" text-anchor="end">Fulton St express</text>
-<path class="s0" d="M182.4,1588.0h43.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-43.1z"><title>Fulton St express, Sep 2025: 142,472</title></path>
-<text x="233.5" y="1598.0">142,472</text>
-<path class="s1" d="M182.4,1602.0h63.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.0z"><title>Fulton St express, 2019: 202,608</title></path>
-<text x="253.4" y="1612.0">202,608</text>
-<text x="174.4" y="1639.0" class="label" text-anchor="end">Crosstown</text>
-<path class="s0" d="M182.4,1622.0h42.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-42.5z"><title>Crosstown, Sep 2025: 140,622</title></path>
-<text x="232.9" y="1632.0">140,622</text>
-<path class="s1" d="M182.4,1636.0h49.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.9z"><title>Crosstown, 2019: 163,053</title></path>
-<text x="240.3" y="1646.0">163,053</text>
-<text x="174.4" y="1673.0" class="label" text-anchor="end">4 Av local</text>
-<path class="s0" d="M182.4,1656.0h41.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-41.7z"><title>4 Av local, Sep 2025: 138,265</title></path>
-<text x="232.1" y="1666.0">138,265</text>
-<path class="s1" d="M182.4,1670.0h52.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-52.1z"><title>4 Av local, 2019: 169,632</title></path>
-<text x="242.5" y="1680.0">169,632</text>
-<text x="174.4" y="1707.0" class="label" text-anchor="end">Pelham</text>
-<path class="s0" d="M182.4,1690.0h39.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.7z"><title>Pelham, Sep 2025: 132,255</title></path>
-<text x="230.1" y="1700.0">132,255</text>
-<path class="s1" d="M182.4,1704.0h59.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.6z"><title>Pelham, 2019: 192,126</title></path>
-<text x="250.0" y="1714.0">192,126</text>
-<text x="174.4" y="1741.0" class="label" text-anchor="end">Lenox Av</text>
-<path class="s0" d="M182.4,1724.0h39.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.4z"><title>Lenox Av, Sep 2025: 131,291</title></path>
-<text x="229.8" y="1734.0">131,291</text>
-<path class="s1" d="M182.4,1738.0h59.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.9z"><title>Lenox Av, 2019: 193,099</title></path>
-<text x="250.3" y="1748.0">193,099</text>
-<text x="174.4" y="1775.0" class="label" text-anchor="end">White Plains Rd local</text>
-<path class="s0" d="M182.4,1758.0h38.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-38.1z"><title>White Plains Rd local, Sep 2025: 127,282</title></path>
-<text x="228.5" y="1768.0">127,282</text>
-<path class="s1" d="M182.4,1772.0h59.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-59.3z"><title>White Plains Rd local, 2019: 191,347</title></path>
-<text x="249.7" y="1782.0">191,347</text>
-<text x="174.4" y="1809.0" class="label" text-anchor="end">Concourse</text>
-<path class="s0" d="M182.4,1792.0h35.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.5z"><title>Concourse, Sep 2025: 119,339</title></path>
-<text x="225.9" y="1802.0">119,339</text>
-<path class="s1" d="M182.4,1806.0h58.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.1z"><title>Concourse, 2019: 187,797</title></path>
-<text x="248.5" y="1816.0">187,797</text>
-<text x="174.4" y="1843.0" class="label" text-anchor="end">Jamaica local</text>
-<path class="s0" d="M182.4,1826.0h35.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.3z"><title>Jamaica local, Sep 2025: 118,857</title></path>
-<text x="225.7" y="1836.0">118,857</text>
-<path class="s1" d="M182.4,1840.0h48.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.7z"><title>Jamaica local, 2019: 159,442</title></path>
-<text x="239.1" y="1850.0">159,442</text>
-<text x="174.4" y="1877.0" class="label" text-anchor="end">Brighton local</text>
-<path class="s0" d="M182.4,1860.0h34.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.3z"><title>Brighton local, Sep 2025: 115,629</title></path>
-<text x="224.7" y="1870.0">115,629</text>
-<path class="s1" d="M182.4,1874.0h46.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.5z"><title>Brighton local, 2019: 152,710</title></path>
-<text x="236.9" y="1884.0">152,710</text>
-<text x="174.4" y="1911.0" class="label" text-anchor="end">Concourse local</text>
-<path class="s0" d="M182.4,1894.0h33.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-33.3z"><title>Concourse local, Sep 2025: 112,800</title></path>
-<text x="223.7" y="1904.0">112,800</text>
-<path class="s1" d="M182.4,1908.0h54.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.4z"><title>Concourse local, 2019: 176,649</title></path>
-<text x="244.8" y="1918.0">176,649</text>
-<text x="174.4" y="1945.0" class="label" text-anchor="end">Astoria</text>
-<path class="s0" d="M182.4,1928.0h30.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-30.7z"><title>Astoria, Sep 2025: 104,899</title></path>
-<text x="221.1" y="1938.0">104,899</text>
-<path class="s1" d="M182.4,1942.0h36.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.6z"><title>Astoria, 2019: 122,659</title></path>
-<text x="227.0" y="1952.0">122,659</text>
-<text x="174.4" y="1979.0" class="label" text-anchor="end">Fulton St local</text>
-<path class="s0" d="M182.4,1962.0h28.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.6z"><title>Fulton St local, Sep 2025: 98,471</title></path>
-<text x="219.0" y="1972.0">98,471</text>
-<path class="s1" d="M182.4,1976.0h39.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.2z"><title>Fulton St local, 2019: 130,621</title></path>
-<text x="229.6" y="1986.0">130,621</text>
-<text x="174.4" y="2013.0" class="label" text-anchor="end">Nostrand Av</text>
-<path class="s0" d="M182.4,1996.0h24.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.7z"><title>Nostrand Av, Sep 2025: 86,753</title></path>
-<text x="215.1" y="2006.0">86,753</text>
-<path class="s1" d="M182.4,2010.0h32.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-32.9z"><title>Nostrand Av, 2019: 111,669</title></path>
-<text x="223.3" y="2020.0">111,669</text>
-<text x="174.4" y="2047.0" class="label" text-anchor="end">West End</text>
-<path class="s0" d="M182.4,2030.0h24.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.2z"><title>West End, Sep 2025: 85,321</title></path>
-<text x="214.6" y="2040.0">85,321</text>
-<path class="s1" d="M182.4,2044.0h32.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-32.8z"><title>West End, 2019: 111,388</title></path>
-<text x="223.2" y="2054.0">111,388</text>
-<text x="174.4" y="2081.0" class="label" text-anchor="end">Pelham local</text>
-<path class="s0" d="M182.4,2064.0h23.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-23.8z"><title>Pelham local, Sep 2025: 84,110</title></path>
-<text x="214.2" y="2074.0">84,110</text>
-<path class="s1" d="M182.4,2078.0h35.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.8z"><title>Pelham local, 2019: 120,455</title></path>
-<text x="226.2" y="2088.0">120,455</text>
-<text x="174.4" y="2115.0" class="label" text-anchor="end">Sea Beach</text>
-<path class="s0" d="M182.4,2098.0h23.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-23.3z"><title>Sea Beach, Sep 2025: 82,464</title></path>
-<text x="213.7" y="2108.0">82,464</text>
-<path class="s1" d="M182.4,2112.0h25.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-25.9z"><title>Sea Beach, 2019: 90,463</title></path>
-<text x="216.3" y="2122.0">90,463</text>
-<text x="174.4" y="2149.0" class="label" text-anchor="end">Brighton express</text>
-<path class="s0" d="M182.4,2132.0h19.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-19.4z"><title>Brighton express, Sep 2025: 70,677</title></path>
-<text x="209.8" y="2142.0">70,677</text>
-<path class="s1" d="M182.4,2146.0h28.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-28.4z"><title>Brighton express, 2019: 98,013</title></path>
-<text x="218.8" y="2156.0">98,013</text>
-<text x="174.4" y="2183.0" class="label" text-anchor="end">Nassau St</text>
-<path class="s0" d="M182.4,2166.0h18.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-18.0z"><title>Nassau St, Sep 2025: 66,510</title></path>
-<text x="208.4" y="2176.0">66,510</text>
-<path class="s1" d="M182.4,2180.0h26.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-26.6z"><title>Nassau St, 2019: 92,453</title></path>
-<text x="217.0" y="2190.0">92,453</text>
-<text x="174.4" y="2217.0" class="label" text-anchor="end">Hillside Av</text>
-<path class="s0" d="M182.4,2200.0h16.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.0z"><title>Hillside Av, Sep 2025: 60,434</title></path>
-<text x="206.4" y="2210.0">60,434</text>
-<path class="s1" d="M182.4,2214.0h23.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-23.8z"><title>Hillside Av, 2019: 84,031</title></path>
-<text x="214.2" y="2224.0">84,031</text>
-<text x="174.4" y="2251.0" class="label" text-anchor="end">Hillside Av local</text>
-<path class="s0" d="M182.4,2234.0h15.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.3z"><title>Hillside Av local, Sep 2025: 58,333</title></path>
-<text x="205.7" y="2244.0">58,333</text>
-<path class="s1" d="M182.4,2248.0h22.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-22.8z"><title>Hillside Av local, 2019: 80,984</title></path>
-<text x="213.2" y="2258.0">80,984</text>
-<text x="174.4" y="2285.0" class="label" text-anchor="end">42 St Shuttle</text>
-<path class="s0" d="M182.4,2268.0h12.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.7z"><title>42 St Shuttle, Sep 2025: 50,582</title></path>
-<text x="203.1" y="2278.0">50,582</text>
-<path class="s1" d="M182.4,2282.0h18.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-18.4z"><title>42 St Shuttle, 2019: 67,847</title></path>
-<text x="208.8" y="2292.0">67,847</text>
-<text x="174.4" y="2319.0" class="label" text-anchor="end">Myrtle Av</text>
-<path class="s0" d="M182.4,2302.0h12.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.6z"><title>Myrtle Av, Sep 2025: 50,111</title></path>
-<text x="203.0" y="2312.0">50,111</text>
-<path class="s1" d="M182.4,2316.0h16.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.8z"><title>Myrtle Av, 2019: 63,003</title></path>
-<text x="207.2" y="2326.0">63,003</text>
-<text x="174.4" y="2353.0" class="label" text-anchor="end">Flushing express</text>
-<path class="s0" d="M182.4,2336.0h11.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.2z"><title>Flushing express, Sep 2025: 45,926</title></path>
-<text x="201.6" y="2346.0">45,926</text>
-<path class="s1" d="M182.4,2350.0h13.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.0z"><title>Flushing express, 2019: 51,455</title></path>
-<text x="203.4" y="2360.0">51,455</text>
-<text x="174.4" y="2387.0" class="label" text-anchor="end">Lower Culver</text>
-<path class="s0" d="M182.4,2370.0h10.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.0z"><title>Lower Culver, Sep 2025: 42,265</title></path>
-<text x="200.4" y="2380.0">42,265</text>
-<path class="s1" d="M182.4,2384.0h15.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.0z"><title>Lower Culver, 2019: 57,379</title></path>
-<text x="205.4" y="2394.0">57,379</text>
-<text x="174.4" y="2421.0" class="label" text-anchor="end">Lower Culver local</text>
-<path class="s0" d="M182.4,2404.0h9.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.0z"><title>Lower Culver local, Sep 2025: 39,161</title></path>
-<text x="199.4" y="2414.0">39,161</text>
-<path class="s1" d="M182.4,2418.0h13.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.7z"><title>Lower Culver local, 2019: 53,370</title></path>
-<text x="204.1" y="2428.0">53,370</text>
-<text x="174.4" y="2455.0" class="label" text-anchor="end">Pelham express</text>
-<path class="s0" d="M182.4,2438.0h8.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.2z"><title>Pelham express, Sep 2025: 36,926</title></path>
-<text x="198.6" y="2448.0">36,926</text>
-<path class="s1" d="M182.4,2452.0h14.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.4z"><title>Pelham express, 2019: 55,556</title></path>
-<text x="204.8" y="2462.0">55,556</text>
-<text x="174.4" y="2489.0" class="label" text-anchor="end">Rockaway</text>
-<path class="s0" d="M182.4,2472.0h5.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-5.7z"><title>Rockaway, Sep 2025: 29,331</title></path>
-<text x="196.1" y="2482.0">29,331</text>
-<path class="s1" d="M182.4,2486.0h13.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.3z"><title>Rockaway, 2019: 52,320</title></path>
-<text x="203.7" y="2496.0">52,320</text>
-<text x="174.4" y="2523.0" class="label" text-anchor="end">Jamaica express</text>
-<path class="s0" d="M182.4,2506.0h5.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-5.5z"><title>Jamaica express, Sep 2025: 28,644</title></path>
-<text x="195.9" y="2516.0">28,644</text>
-<path class="s1" d="M182.4,2520.0h9.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.0z"><title>Jamaica express, 2019: 39,191</title></path>
-<text x="199.4" y="2530.0">39,191</text>
-<text x="174.4" y="2557.0" class="label" text-anchor="end">Dyre Av</text>
-<path class="s0" d="M182.4,2540.0h4.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.9z"><title>Dyre Av, Sep 2025: 26,911</title></path>
-<text x="195.3" y="2550.0">26,911</text>
-<path class="s1" d="M182.4,2554.0h9.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.5z"><title>Dyre Av, 2019: 40,735</title></path>
-<text x="199.9" y="2564.0">40,735</text>
-<text x="174.4" y="2591.0" class="label" text-anchor="end">White Plains Rd express</text>
-<path class="s0" d="M182.4,2574.0h3.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.4z"><title>White Plains Rd express, Sep 2025: 22,315</title></path>
-<text x="193.8" y="2584.0">22,315</text>
-<path class="s1" d="M182.4,2588.0h7.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.0z"><title>White Plains Rd express, 2019: 33,171</title></path>
-<text x="197.4" y="2598.0">33,171</text>
-<text x="174.4" y="2625.0" class="label" text-anchor="end">Far Rockaway branch</text>
-<path class="s0" d="M182.4,2608.0h1.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.7z"><title>Far Rockaway branch, Sep 2025: 17,237</title></path>
-<text x="192.1" y="2618.0">17,237</text>
-<path class="s1" d="M182.4,2622.0h7.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.7z"><title>Far Rockaway branch, 2019: 35,445</title></path>
-<text x="198.1" y="2632.0">35,445</text>
-<text x="174.4" y="2659.0" class="label" text-anchor="end">Lefferts branch</text>
-<path class="s0" d="M182.4,2642.0h1.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.7z"><title>Lefferts branch, Sep 2025: 17,210</title></path>
-<text x="192.1" y="2652.0">17,210</text>
-<path class="s1" d="M182.4,2656.0h4.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.7z"><title>Lefferts branch, 2019: 26,170</title></path>
-<text x="195.1" y="2666.0">26,170</text>
-<text x="174.4" y="2693.0" class="label" text-anchor="end">Concourse express</text>
-<path class="s0" d="M182.4,2676.0h1.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.1z"><title>Concourse express, Sep 2025: 15,423</title></path>
-<text x="191.5" y="2686.0">15,423</text>
-<path class="s1" d="M182.4,2690.0h4.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.6z"><title>Concourse express, 2019: 25,897</title></path>
-<text x="195.0" y="2700.0">25,897</text>
-<text x="174.4" y="2727.0" class="label" text-anchor="end">Franklin Av Shuttle</text>
-<path class="s0" d="M182.4,2710.0h0.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-0.7z"><title>Franklin Av Shuttle, Sep 2025: 14,292</title></path>
-<text x="191.1" y="2720.0">14,292</text>
-<path class="s1" d="M182.4,2724.0h2.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-2.3z"><title>Franklin Av Shuttle, 2019: 19,033</title></path>
-<text x="192.7" y="2734.0">19,033</text>
-<text x="174.4" y="2761.0" class="label" text-anchor="end">Rockaway Park branch</text>
-<path class="s0" d="M182.4,2744.0h0.0a1.2279296,1.2279296 0 0 1 1.2279296,1.2279296v9.5a1.2279296,1.2279296 0 0 1 -1.2279296,1.2279296h-0.0z"><title>Rockaway Park branch, Sep 2025: 3,712</title></path>
-<text x="187.6" y="2754.0">3,712</text>
-<path class="s1" d="M182.4,2758.0h0.0a2.4267488,2.4267488 0 0 1 2.4267488,2.4267488v7.1a2.4267488,2.4267488 0 0 1 -2.4267488,2.4267488h-0.0z"><title>Rockaway Park branch, 2019: 7,336</title></path>
-<text x="188.8" y="2768.0">7,336</text>
-<text x="174.4" y="2795.0" class="label" text-anchor="end">Culver express</text>
-<path class="s0" d="M182.4,2778.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Culver express, Sep 2025: 2,653</title></path>
-<text x="187.4" y="2788.0">2,653</text>
-<path class="s1" d="M182.4,2792.0h0.0a1.1763248000000002,1.1763248000000002 0 0 1 1.1763248000000002,1.1763248000000002v9.6a1.1763248000000002,1.1763248000000002 0 0 1 -1.1763248000000002,1.1763248000000002h-0.0z"><title>Culver express, 2019: 3,556</title></path>
-<text x="187.6" y="2802.0">3,556</text>
-<text x="174.4" y="2829.0" class="label" text-anchor="end">Upper Culver express</text>
-<path class="s0" d="M182.4,2812.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Upper Culver express, Sep 2025: 2,653</title></path>
-<text x="187.4" y="2822.0">2,653</text>
-<path class="s1" d="M182.4,2826.0h0.0a1.1763248000000002,1.1763248000000002 0 0 1 1.1763248000000002,1.1763248000000002v9.6a1.1763248000000002,1.1763248000000002 0 0 1 -1.1763248000000002,1.1763248000000002h-0.0z"><title>Upper Culver express, 2019: 3,556</title></path>
-<text x="187.6" y="2836.0">3,556</text>
-<text x="174.4" y="2863.0" class="label" text-anchor="end">Hillside Av express</text>
-<path class="s0" d="M182.4,2846.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Hillside Av express, Sep 2025: 2,322</title></path>
-<text x="187.4" y="2856.0">2,322</text>
-<path class="s1" d="M182.4,2860.0h0.0a1.1065260000000001,1.1065260000000001 0 0 1 1.1065260000000001,1.1065260000000001v9.8a1.1065260000000001,1.1065260000000001 0 0 1 -1.1065260000000001,1.1065260000000001h-0.0z"><title>Hillside Av express, 2019: 3,345</title></path>
-<text x="187.5" y="2870.0">3,345</text>
-<text x="174.4" y="2897.0" class="label" text-anchor="end">Jerome Av express</text>
-<path class="s0" d="M182.4,2880.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Jerome Av express, Sep 2025: 408</title></path>
-<text x="187.4" y="2890.0">408</text>
-<path class="s1" d="M182.4,2894.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Jerome Av express, 2019: 602</title></path>
-<text x="187.4" y="2904.0">602</text>
+<rect class="s1" x="112.80000000000001" y="64" width="12" height="12" rx="2"/>
+<text x="130.8" y="74.0">2019</text>
+<text x="181.6" y="118.0" class="head" text-anchor="end">Line</text>
+<text x="455.5" y="102.0" class="head" text-anchor="middle">Riders per Weekday</text>
+<text x="455.5" y="2984.0" class="head" text-anchor="middle">Riders per Weekday</text>
+<line class="grid" x1="199.6" x2="199.6" y1="124" y2="2950"/>
+<text x="199.6" y="118.0" text-anchor="middle">0</text>
+<text x="199.6" y="2966.0" text-anchor="middle">0</text>
+<line class="grid" x1="370.2" x2="370.2" y1="124" y2="2950"/>
+<text x="370.2" y="118.0" text-anchor="middle">500,000</text>
+<text x="370.2" y="2966.0" text-anchor="middle">500,000</text>
+<line class="grid" x1="540.7" x2="540.7" y1="124" y2="2950"/>
+<text x="540.7" y="118.0" text-anchor="middle">1e+06</text>
+<text x="540.7" y="2966.0" text-anchor="middle">1e+06</text>
+<line class="grid" x1="711.3" x2="711.3" y1="124" y2="2950"/>
+<text x="711.3" y="118.0" text-anchor="middle">1.5e+06</text>
+<text x="711.3" y="2966.0" text-anchor="middle">1.5e+06</text>
+<text x="181.6" y="149.0" class="label" text-anchor="end">Lexington Av</text>
+<path class="s0" d="M199.6,132.0h334.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-334.4z"><title>Lexington Av, Sep 2025: 992,086</title></path>
+<text x="542.0" y="142.0">992,086</text>
+<path class="s1" d="M199.6,146.0h447.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-447.7z"><title>Lexington Av, 2019: 1,324,001</title></path>
+<text x="655.3" y="156.0">1,324,001</text>
+<text x="181.6" y="183.0" class="label" text-anchor="end">8 Av</text>
+<path class="s0" d="M199.6,166.0h289.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-289.3z"><title>8 Av, Sep 2025: 859,767</title></path>
+<text x="496.9" y="176.0">859,767</text>
+<path class="s1" d="M199.6,180.0h390.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-390.6z"><title>8 Av, 2019: 1,156,767</title></path>
+<text x="598.2" y="190.0">1,156,767</text>
+<text x="181.6" y="217.0" class="label" text-anchor="end">Broadway-7 Av</text>
+<path class="s0" d="M199.6,200.0h281.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-281.7z"><title>Broadway-7 Av, Sep 2025: 837,599</title></path>
+<text x="489.3" y="210.0">837,599</text>
+<path class="s1" d="M199.6,214.0h381.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.8z"><title>Broadway-7 Av, 2019: 1,130,841</title></path>
+<text x="589.4" y="224.0">1,130,841</text>
+<text x="181.6" y="251.0" class="label" text-anchor="end">Broadway</text>
+<path class="s0" d="M199.6,234.0h263.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-263.1z"><title>Broadway, Sep 2025: 783,080</title></path>
+<text x="470.7" y="244.0">783,080</text>
+<path class="s1" d="M199.6,248.0h344.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-344.9z"><title>Broadway, 2019: 1,022,664</title></path>
+<text x="552.5" y="258.0">1,022,664</text>
+<text x="181.6" y="285.0" class="label" text-anchor="end">6 Av</text>
+<path class="s0" d="M199.6,268.0h256.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-256.0z"><title>6 Av, Sep 2025: 762,311</title></path>
+<text x="463.6" y="278.0">762,311</text>
+<path class="s1" d="M199.6,282.0h336.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-336.5z"><title>6 Av, 2019: 998,277</title></path>
+<text x="544.1" y="292.0">998,277</text>
+<text x="181.6" y="319.0" class="label" text-anchor="end">Flushing</text>
+<path class="s0" d="M199.6,302.0h182.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.1z"><title>Flushing, Sep 2025: 545,591</title></path>
+<text x="389.7" y="312.0">545,591</text>
+<path class="s1" d="M199.6,316.0h211.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-211.1z"><title>Flushing, 2019: 630,443</title></path>
+<text x="418.7" y="326.0">630,443</text>
+<text x="181.6" y="353.0" class="label" text-anchor="end">Queens Blvd</text>
+<path class="s0" d="M199.6,336.0h174.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.6z"><title>Queens Blvd, Sep 2025: 523,532</title></path>
+<text x="382.2" y="346.0">523,532</text>
+<path class="s1" d="M199.6,350.0h223.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-223.6z"><title>Queens Blvd, 2019: 667,241</title></path>
+<text x="431.2" y="360.0">667,241</text>
+<text x="181.6" y="387.0" class="label" text-anchor="end">Lexington Av express</text>
+<path class="s0" d="M199.6,370.0h173.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-173.2z"><title>Lexington Av express, Sep 2025: 519,505</title></path>
+<text x="380.8" y="380.0">519,505</text>
+<path class="s1" d="M199.6,384.0h234.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.3z"><title>Lexington Av express, 2019: 698,692</title></path>
+<text x="441.9" y="394.0">698,692</text>
+<text x="181.6" y="421.0" class="label" text-anchor="end">Lexington Av local</text>
+<path class="s0" d="M199.6,404.0h169.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-169.3z"><title>Lexington Av local, Sep 2025: 507,989</title></path>
+<text x="376.9" y="414.0">507,989</text>
+<path class="s1" d="M199.6,418.0h222.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-222.5z"><title>Lexington Av local, 2019: 663,927</title></path>
+<text x="430.1" y="428.0">663,927</text>
+<text x="181.6" y="455.0" class="label" text-anchor="end">8 Av local</text>
+<path class="s0" d="M199.6,438.0h152.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-152.4z"><title>8 Av local, Sep 2025: 458,514</title></path>
+<text x="360.0" y="448.0">458,514</text>
+<path class="s1" d="M199.6,452.0h198.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-198.6z"><title>8 Av local, 2019: 593,937</title></path>
+<text x="406.2" y="462.0">593,937</text>
+<text x="181.6" y="489.0" class="label" text-anchor="end">Queens Blvd west</text>
+<path class="s0" d="M199.6,472.0h150.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-150.2z"><title>Queens Blvd west, Sep 2025: 451,887</title></path>
+<text x="357.8" y="482.0">451,887</text>
+<path class="s1" d="M199.6,486.0h194.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-194.5z"><title>Queens Blvd west, 2019: 582,025</title></path>
+<text x="402.1" y="496.0">582,025</text>
+<text x="181.6" y="523.0" class="label" text-anchor="end">Broadway-7 Av local</text>
+<path class="s0" d="M199.6,506.0h132.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.6z"><title>Broadway-7 Av local, Sep 2025: 400,425</title></path>
+<text x="340.2" y="516.0">400,425</text>
+<path class="s1" d="M199.6,520.0h176.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-176.8z"><title>Broadway-7 Av local, 2019: 529,882</title></path>
+<text x="384.4" y="530.0">529,882</text>
+<text x="181.6" y="557.0" class="label" text-anchor="end">Canarsie</text>
+<path class="s0" d="M199.6,540.0h132.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.1z"><title>Canarsie, Sep 2025: 398,952</title></path>
+<text x="339.7" y="550.0">398,952</text>
+<path class="s1" d="M199.6,554.0h149.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-149.8z"><title>Canarsie, 2019: 450,747</title></path>
+<text x="357.4" y="564.0">450,747</text>
+<text x="181.6" y="591.0" class="label" text-anchor="end">Broadway local</text>
+<path class="s0" d="M199.6,574.0h130.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-130.4z"><title>Broadway local, Sep 2025: 394,026</title></path>
+<text x="338.0" y="584.0">394,026</text>
+<path class="s1" d="M199.6,588.0h172.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.3z"><title>Broadway local, 2019: 516,839</title></path>
+<text x="379.9" y="598.0">516,839</text>
+<text x="181.6" y="625.0" class="label" text-anchor="end">Broadway-7 Av express</text>
+<path class="s0" d="M199.6,608.0h126.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.7z"><title>Broadway-7 Av express, Sep 2025: 383,093</title></path>
+<text x="334.3" y="618.0">383,093</text>
+<path class="s1" d="M199.6,622.0h176.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-176.2z"><title>Broadway-7 Av express, 2019: 528,143</title></path>
+<text x="383.8" y="632.0">528,143</text>
+<text x="181.6" y="659.0" class="label" text-anchor="end">8 Av express</text>
+<path class="s0" d="M199.6,642.0h119.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.4z"><title>8 Av express, Sep 2025: 361,660</title></path>
+<text x="327.0" y="652.0">361,660</text>
+<path class="s1" d="M199.6,656.0h167.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-167.6z"><title>8 Av express, 2019: 503,030</title></path>
+<text x="375.2" y="666.0">503,030</text>
+<text x="181.6" y="693.0" class="label" text-anchor="end">6 Av local</text>
+<path class="s0" d="M199.6,676.0h111.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.2z"><title>6 Av local, Sep 2025: 337,606</title></path>
+<text x="318.8" y="686.0">337,606</text>
+<path class="s1" d="M199.6,690.0h146.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-146.2z"><title>6 Av local, 2019: 440,323</title></path>
+<text x="353.8" y="700.0">440,323</text>
+<text x="181.6" y="727.0" class="label" text-anchor="end">Broadway express</text>
+<path class="s0" d="M199.6,710.0h111.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.1z"><title>Broadway express, Sep 2025: 337,353</title></path>
+<text x="318.7" y="720.0">337,353</text>
+<path class="s1" d="M199.6,724.0h144.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.3z"><title>Broadway express, 2019: 434,830</title></path>
+<text x="351.9" y="734.0">434,830</text>
+<text x="181.6" y="761.0" class="label" text-anchor="end">53 St</text>
+<path class="s0" d="M199.6,744.0h108.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-108.4z"><title>53 St, Sep 2025: 329,626</title></path>
+<text x="316.0" y="754.0">329,626</text>
+<path class="s1" d="M199.6,758.0h143.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.0z"><title>53 St, 2019: 430,859</title></path>
+<text x="350.6" y="768.0">430,859</text>
+<text x="181.6" y="795.0" class="label" text-anchor="end">Eastern Pkwy</text>
+<path class="s0" d="M199.6,778.0h102.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-102.3z"><title>Eastern Pkwy, Sep 2025: 311,641</title></path>
+<text x="309.9" y="788.0">311,641</text>
+<path class="s1" d="M199.6,792.0h138.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.1z"><title>Eastern Pkwy, 2019: 416,636</title></path>
+<text x="345.7" y="802.0">416,636</text>
+<text x="181.6" y="829.0" class="label" text-anchor="end">63 St</text>
+<path class="s0" d="M199.6,812.0h98.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-98.6z"><title>63 St, Sep 2025: 300,651</title></path>
+<text x="306.2" y="822.0">300,651</text>
+<path class="s1" d="M199.6,826.0h128.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-128.5z"><title>63 St, 2019: 388,345</title></path>
+<text x="336.1" y="836.0">388,345</text>
+<text x="181.6" y="863.0" class="label" text-anchor="end">Manhattan Bridge</text>
+<path class="s0" d="M199.6,846.0h98.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-98.5z"><title>Manhattan Bridge, Sep 2025: 300,362</title></path>
+<text x="306.1" y="856.0">300,362</text>
+<path class="s1" d="M199.6,860.0h126.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-126.7z"><title>Manhattan Bridge, 2019: 383,000</title></path>
+<text x="334.3" y="870.0">383,000</text>
+<text x="181.6" y="897.0" class="label" text-anchor="end">Queens Blvd express</text>
+<path class="s0" d="M199.6,880.0h97.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-97.5z"><title>Queens Blvd express, Sep 2025: 297,558</title></path>
+<text x="305.1" y="890.0">297,558</text>
+<path class="s1" d="M199.6,894.0h124.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-124.8z"><title>Queens Blvd express, 2019: 377,521</title></path>
+<text x="332.4" y="904.0">377,521</text>
+<text x="181.6" y="931.0" class="label" text-anchor="end">Queens Blvd local</text>
+<path class="s0" d="M199.6,914.0h95.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-95.6z"><title>Queens Blvd local, Sep 2025: 292,047</title></path>
+<text x="303.2" y="924.0">292,047</text>
+<path class="s1" d="M199.6,928.0h129.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.0z"><title>Queens Blvd local, 2019: 389,770</title></path>
+<text x="336.6" y="938.0">389,770</text>
+<text x="181.6" y="965.0" class="label" text-anchor="end">4 Av</text>
+<path class="s0" d="M199.6,948.0h94.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.9z"><title>4 Av, Sep 2025: 289,977</title></path>
+<text x="302.5" y="958.0">289,977</text>
+<path class="s1" d="M199.6,962.0h116.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.5z"><title>4 Av, 2019: 353,098</title></path>
+<text x="324.1" y="972.0">353,098</text>
+<text x="181.6" y="999.0" class="label" text-anchor="end">Queens Blvd west express</text>
+<path class="s0" d="M199.6,982.0h94.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-94.2z"><title>Queens Blvd west express, Sep 2025: 287,991</title></path>
+<text x="301.8" y="992.0">287,991</text>
+<path class="s1" d="M199.6,996.0h120.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-120.5z"><title>Queens Blvd west express, 2019: 364,946</title></path>
+<text x="328.1" y="1006.0">364,946</text>
+<text x="181.6" y="1033.0" class="label" text-anchor="end">Flushing local</text>
+<path class="s0" d="M199.6,1016.0h88.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-88.2z"><title>Flushing local, Sep 2025: 270,256</title></path>
+<text x="295.8" y="1026.0">270,256</text>
+<path class="s1" d="M199.6,1030.0h98.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-98.8z"><title>Flushing local, 2019: 301,367</title></path>
+<text x="306.4" y="1040.0">301,367</text>
+<text x="181.6" y="1067.0" class="label" text-anchor="end">Fulton St</text>
+<path class="s0" d="M199.6,1050.0h86.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.7z"><title>Fulton St, Sep 2025: 265,744</title></path>
+<text x="294.3" y="1060.0">265,744</text>
+<path class="s1" d="M199.6,1064.0h120.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-120.0z"><title>Fulton St, 2019: 363,448</title></path>
+<text x="327.6" y="1074.0">363,448</text>
+<text x="181.6" y="1101.0" class="label" text-anchor="end">6 Av express</text>
+<path class="s0" d="M199.6,1084.0h84.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-84.8z"><title>6 Av express, Sep 2025: 260,277</title></path>
+<text x="292.4" y="1094.0">260,277</text>
+<path class="s1" d="M199.6,1098.0h115.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-115.3z"><title>6 Av express, 2019: 349,642</title></path>
+<text x="322.9" y="1108.0">349,642</text>
+<text x="181.6" y="1135.0" class="label" text-anchor="end">Brighton</text>
+<path class="s0" d="M199.6,1118.0h77.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.9z"><title>Brighton, Sep 2025: 240,100</title></path>
+<text x="285.5" y="1128.0">240,100</text>
+<path class="s1" d="M199.6,1132.0h105.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-105.3z"><title>Brighton, 2019: 320,306</title></path>
+<text x="312.9" y="1142.0">320,306</text>
+<text x="181.6" y="1169.0" class="label" text-anchor="end">Queens Blvd west local</text>
+<path class="s0" d="M199.6,1152.0h64.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.0z"><title>Queens Blvd west local, Sep 2025: 199,243</title></path>
+<text x="271.6" y="1162.0">199,243</text>
+<path class="s1" d="M199.6,1166.0h86.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.2z"><title>Queens Blvd west local, 2019: 264,494</title></path>
+<text x="293.8" y="1176.0">264,494</text>
+<text x="181.6" y="1203.0" class="label" text-anchor="end">Jamaica</text>
+<path class="s0" d="M199.6,1186.0h63.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-63.2z"><title>Jamaica, Sep 2025: 196,993</title></path>
+<text x="270.8" y="1196.0">196,993</text>
+<path class="s1" d="M199.6,1200.0h86.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-86.4z"><title>Jamaica, 2019: 264,940</title></path>
+<text x="294.0" y="1210.0">264,940</text>
+<text x="181.6" y="1237.0" class="label" text-anchor="end">Queens Blvd east</text>
+<path class="s0" d="M199.6,1220.0h61.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.7z"><title>Queens Blvd east, Sep 2025: 192,700</title></path>
+<text x="269.3" y="1230.0">192,700</text>
+<path class="s1" d="M199.6,1234.0h82.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-82.3z"><title>Queens Blvd east, 2019: 253,110</title></path>
+<text x="289.9" y="1244.0">253,110</text>
+<text x="181.6" y="1271.0" class="label" text-anchor="end">White Plains Rd</text>
+<path class="s0" d="M199.6,1254.0h54.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-54.8z"><title>White Plains Rd, Sep 2025: 172,465</title></path>
+<text x="262.4" y="1264.0">172,465</text>
+<path class="s1" d="M199.6,1268.0h83.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-83.8z"><title>White Plains Rd, 2019: 257,377</title></path>
+<text x="291.4" y="1278.0">257,377</text>
+<text x="181.6" y="1305.0" class="label" text-anchor="end">Jerome Av</text>
+<path class="s0" d="M199.6,1288.0h53.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.5z"><title>Jerome Av, Sep 2025: 168,652</title></path>
+<text x="261.1" y="1298.0">168,652</text>
+<path class="s1" d="M199.6,1302.0h77.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.6z"><title>Jerome Av, 2019: 239,085</title></path>
+<text x="285.2" y="1312.0">239,085</text>
+<text x="181.6" y="1339.0" class="label" text-anchor="end">Jerome Av local</text>
+<path class="s0" d="M199.6,1322.0h53.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.5z"><title>Jerome Av local, Sep 2025: 168,643</title></path>
+<text x="261.1" y="1332.0">168,643</text>
+<path class="s1" d="M199.6,1336.0h77.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-77.6z"><title>Jerome Av local, 2019: 239,071</title></path>
+<text x="285.2" y="1346.0">239,071</text>
+<text x="181.6" y="1373.0" class="label" text-anchor="end">Culver</text>
+<path class="s0" d="M199.6,1356.0h52.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-52.2z"><title>Culver, Sep 2025: 164,642</title></path>
+<text x="259.8" y="1366.0">164,642</text>
+<path class="s1" d="M199.6,1370.0h66.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-66.8z"><title>Culver, 2019: 207,463</title></path>
+<text x="274.4" y="1380.0">207,463</text>
+<text x="181.6" y="1407.0" class="label" text-anchor="end">Eastern Pkwy express</text>
+<path class="s0" d="M199.6,1390.0h49.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.0z"><title>Eastern Pkwy express, Sep 2025: 155,424</title></path>
+<text x="256.6" y="1400.0">155,424</text>
+<path class="s1" d="M199.6,1404.0h67.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-67.0z"><title>Eastern Pkwy express, 2019: 208,171</title></path>
+<text x="274.6" y="1414.0">208,171</text>
+<text x="181.6" y="1441.0" class="label" text-anchor="end">SAS Phase 1</text>
+<path class="s0" d="M199.6,1424.0h49.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-49.0z"><title>SAS Phase 1, Sep 2025: 155,382</title></path>
+<text x="256.6" y="1434.0">155,382</text>
+<path class="s1" d="M199.6,1438.0h64.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.8z"><title>SAS Phase 1, 2019: 201,636</title></path>
+<text x="272.4" y="1448.0">201,636</text>
+<text x="181.6" y="1475.0" class="label" text-anchor="end">Culver local</text>
+<path class="s0" d="M199.6,1458.0h48.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.9z"><title>Culver local, Sep 2025: 155,037</title></path>
+<text x="256.5" y="1468.0">155,037</text>
+<path class="s1" d="M199.6,1472.0h62.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-62.8z"><title>Culver local, 2019: 195,878</title></path>
+<text x="270.4" y="1482.0">195,878</text>
+<text x="181.6" y="1509.0" class="label" text-anchor="end">4 Av express</text>
+<path class="s0" d="M199.6,1492.0h47.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.6z"><title>4 Av express, Sep 2025: 151,115</title></path>
+<text x="255.2" y="1502.0">151,115</text>
+<path class="s1" d="M199.6,1506.0h58.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.3z"><title>4 Av express, 2019: 182,538</title></path>
+<text x="265.9" y="1516.0">182,538</text>
+<text x="181.6" y="1543.0" class="label" text-anchor="end">Eastern Pkwy local</text>
+<path class="s0" d="M199.6,1526.0h47.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.0z"><title>Eastern Pkwy local, Sep 2025: 149,543</title></path>
+<text x="254.6" y="1536.0">149,543</text>
+<path class="s1" d="M199.6,1540.0h64.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-64.0z"><title>Eastern Pkwy local, 2019: 199,400</title></path>
+<text x="271.6" y="1550.0">199,400</text>
+<text x="181.6" y="1577.0" class="label" text-anchor="end">Upper Culver</text>
+<path class="s0" d="M199.6,1560.0h46.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.9z"><title>Upper Culver, Sep 2025: 149,177</title></path>
+<text x="254.5" y="1570.0">149,177</text>
+<path class="s1" d="M199.6,1574.0h60.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.0z"><title>Upper Culver, 2019: 187,543</title></path>
+<text x="267.6" y="1584.0">187,543</text>
+<text x="181.6" y="1611.0" class="label" text-anchor="end">Upper Culver local</text>
+<path class="s0" d="M199.6,1594.0h46.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-46.1z"><title>Upper Culver local, Sep 2025: 146,886</title></path>
+<text x="253.7" y="1604.0">146,886</text>
+<path class="s1" d="M199.6,1608.0h58.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-58.9z"><title>Upper Culver local, 2019: 184,462</title></path>
+<text x="266.5" y="1618.0">184,462</text>
+<text x="181.6" y="1645.0" class="label" text-anchor="end">Fulton St express</text>
+<path class="s0" d="M199.6,1628.0h44.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-44.6z"><title>Fulton St express, Sep 2025: 142,472</title></path>
+<text x="252.2" y="1638.0">142,472</text>
+<path class="s1" d="M199.6,1642.0h65.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-65.1z"><title>Fulton St express, 2019: 202,608</title></path>
+<text x="272.7" y="1652.0">202,608</text>
+<text x="181.6" y="1679.0" class="label" text-anchor="end">Crosstown</text>
+<path class="s0" d="M199.6,1662.0h44.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-44.0z"><title>Crosstown, Sep 2025: 140,622</title></path>
+<text x="251.6" y="1672.0">140,622</text>
+<path class="s1" d="M199.6,1676.0h51.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.6z"><title>Crosstown, 2019: 163,053</title></path>
+<text x="259.2" y="1686.0">163,053</text>
+<text x="181.6" y="1713.0" class="label" text-anchor="end">4 Av local</text>
+<path class="s0" d="M199.6,1696.0h43.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-43.2z"><title>4 Av local, Sep 2025: 138,265</title></path>
+<text x="250.8" y="1706.0">138,265</text>
+<path class="s1" d="M199.6,1710.0h53.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.9z"><title>4 Av local, 2019: 169,632</title></path>
+<text x="261.5" y="1720.0">169,632</text>
+<text x="181.6" y="1747.0" class="label" text-anchor="end">Pelham</text>
+<path class="s0" d="M199.6,1730.0h41.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-41.1z"><title>Pelham, Sep 2025: 132,255</title></path>
+<text x="248.7" y="1740.0">132,255</text>
+<path class="s1" d="M199.6,1744.0h61.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.5z"><title>Pelham, 2019: 192,126</title></path>
+<text x="269.1" y="1754.0">192,126</text>
+<text x="181.6" y="1781.0" class="label" text-anchor="end">Lenox Av</text>
+<path class="s0" d="M199.6,1764.0h40.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-40.8z"><title>Lenox Av, Sep 2025: 131,291</title></path>
+<text x="248.4" y="1774.0">131,291</text>
+<path class="s1" d="M199.6,1778.0h61.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.9z"><title>Lenox Av, 2019: 193,099</title></path>
+<text x="269.5" y="1788.0">193,099</text>
+<text x="181.6" y="1815.0" class="label" text-anchor="end">White Plains Rd local</text>
+<path class="s0" d="M199.6,1798.0h39.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-39.4z"><title>White Plains Rd local, Sep 2025: 127,282</title></path>
+<text x="247.0" y="1808.0">127,282</text>
+<path class="s1" d="M199.6,1812.0h61.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-61.3z"><title>White Plains Rd local, 2019: 191,347</title></path>
+<text x="268.9" y="1822.0">191,347</text>
+<text x="181.6" y="1849.0" class="label" text-anchor="end">Concourse</text>
+<path class="s0" d="M199.6,1832.0h36.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.7z"><title>Concourse, Sep 2025: 119,339</title></path>
+<text x="244.3" y="1842.0">119,339</text>
+<path class="s1" d="M199.6,1846.0h60.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.1z"><title>Concourse, 2019: 187,797</title></path>
+<text x="267.7" y="1856.0">187,797</text>
+<text x="181.6" y="1883.0" class="label" text-anchor="end">Jamaica local</text>
+<path class="s0" d="M199.6,1866.0h36.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-36.5z"><title>Jamaica local, Sep 2025: 118,857</title></path>
+<text x="244.1" y="1876.0">118,857</text>
+<path class="s1" d="M199.6,1880.0h50.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.4z"><title>Jamaica local, 2019: 159,442</title></path>
+<text x="258.0" y="1890.0">159,442</text>
+<text x="181.6" y="1917.0" class="label" text-anchor="end">Brighton local</text>
+<path class="s0" d="M199.6,1900.0h35.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-35.4z"><title>Brighton local, Sep 2025: 115,629</title></path>
+<text x="243.0" y="1910.0">115,629</text>
+<path class="s1" d="M199.6,1914.0h48.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-48.1z"><title>Brighton local, 2019: 152,710</title></path>
+<text x="255.7" y="1924.0">152,710</text>
+<text x="181.6" y="1951.0" class="label" text-anchor="end">Concourse local</text>
+<path class="s0" d="M199.6,1934.0h34.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.5z"><title>Concourse local, Sep 2025: 112,800</title></path>
+<text x="242.1" y="1944.0">112,800</text>
+<path class="s1" d="M199.6,1948.0h56.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-56.3z"><title>Concourse local, 2019: 176,649</title></path>
+<text x="263.9" y="1958.0">176,649</text>
+<text x="181.6" y="1985.0" class="label" text-anchor="end">Astoria</text>
+<path class="s0" d="M199.6,1968.0h31.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-31.8z"><title>Astoria, Sep 2025: 104,899</title></path>
+<text x="239.4" y="1978.0">104,899</text>
+<path class="s1" d="M199.6,1982.0h37.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.8z"><title>Astoria, 2019: 122,659</title></path>
+<text x="245.4" y="1992.0">122,659</text>
+<text x="181.6" y="2019.0" class="label" text-anchor="end">Fulton St local</text>
+<path class="s0" d="M199.6,2002.0h29.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.6z"><title>Fulton St local, Sep 2025: 98,471</title></path>
+<text x="237.2" y="2012.0">98,471</text>
+<path class="s1" d="M199.6,2016.0h40.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-40.6z"><title>Fulton St local, 2019: 130,621</title></path>
+<text x="248.2" y="2026.0">130,621</text>
+<text x="181.6" y="2053.0" class="label" text-anchor="end">Nostrand Av</text>
+<path class="s0" d="M199.6,2036.0h25.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-25.6z"><title>Nostrand Av, Sep 2025: 86,753</title></path>
+<text x="233.2" y="2046.0">86,753</text>
+<path class="s1" d="M199.6,2050.0h34.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.1z"><title>Nostrand Av, 2019: 111,669</title></path>
+<text x="241.7" y="2060.0">111,669</text>
+<text x="181.6" y="2087.0" class="label" text-anchor="end">West End</text>
+<path class="s0" d="M199.6,2070.0h25.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-25.1z"><title>West End, Sep 2025: 85,321</title></path>
+<text x="232.7" y="2080.0">85,321</text>
+<path class="s1" d="M199.6,2084.0h34.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-34.0z"><title>West End, 2019: 111,388</title></path>
+<text x="241.6" y="2094.0">111,388</text>
+<text x="181.6" y="2121.0" class="label" text-anchor="end">Pelham local</text>
+<path class="s0" d="M199.6,2104.0h24.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.7z"><title>Pelham local, Sep 2025: 84,110</title></path>
+<text x="232.3" y="2114.0">84,110</text>
+<path class="s1" d="M199.6,2118.0h37.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-37.1z"><title>Pelham local, 2019: 120,455</title></path>
+<text x="244.7" y="2128.0">120,455</text>
+<text x="181.6" y="2155.0" class="label" text-anchor="end">Sea Beach</text>
+<path class="s0" d="M199.6,2138.0h24.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.1z"><title>Sea Beach, Sep 2025: 82,464</title></path>
+<text x="231.7" y="2148.0">82,464</text>
+<path class="s1" d="M199.6,2152.0h26.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-26.9z"><title>Sea Beach, 2019: 90,463</title></path>
+<text x="234.5" y="2162.0">90,463</text>
+<text x="181.6" y="2189.0" class="label" text-anchor="end">Brighton express</text>
+<path class="s0" d="M199.6,2172.0h20.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-20.1z"><title>Brighton express, Sep 2025: 70,677</title></path>
+<text x="227.7" y="2182.0">70,677</text>
+<path class="s1" d="M199.6,2186.0h29.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-29.4z"><title>Brighton express, 2019: 98,013</title></path>
+<text x="237.0" y="2196.0">98,013</text>
+<text x="181.6" y="2223.0" class="label" text-anchor="end">Nassau St</text>
+<path class="s0" d="M199.6,2206.0h18.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-18.7z"><title>Nassau St, Sep 2025: 66,510</title></path>
+<text x="226.3" y="2216.0">66,510</text>
+<path class="s1" d="M199.6,2220.0h27.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-27.5z"><title>Nassau St, 2019: 92,453</title></path>
+<text x="235.1" y="2230.0">92,453</text>
+<text x="181.6" y="2257.0" class="label" text-anchor="end">Hillside Av</text>
+<path class="s0" d="M199.6,2240.0h16.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-16.6z"><title>Hillside Av, Sep 2025: 60,434</title></path>
+<text x="224.2" y="2250.0">60,434</text>
+<path class="s1" d="M199.6,2254.0h24.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-24.7z"><title>Hillside Av, 2019: 84,031</title></path>
+<text x="232.3" y="2264.0">84,031</text>
+<text x="181.6" y="2291.0" class="label" text-anchor="end">Hillside Av local</text>
+<path class="s0" d="M199.6,2274.0h15.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.9z"><title>Hillside Av local, Sep 2025: 58,333</title></path>
+<text x="223.5" y="2284.0">58,333</text>
+<path class="s1" d="M199.6,2288.0h23.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-23.6z"><title>Hillside Av local, 2019: 80,984</title></path>
+<text x="231.2" y="2298.0">80,984</text>
+<text x="181.6" y="2325.0" class="label" text-anchor="end">42 St Shuttle</text>
+<path class="s0" d="M199.6,2308.0h13.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.3z"><title>42 St Shuttle, Sep 2025: 50,582</title></path>
+<text x="220.9" y="2318.0">50,582</text>
+<path class="s1" d="M199.6,2322.0h19.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-19.1z"><title>42 St Shuttle, 2019: 67,847</title></path>
+<text x="226.7" y="2332.0">67,847</text>
+<text x="181.6" y="2359.0" class="label" text-anchor="end">Myrtle Av</text>
+<path class="s0" d="M199.6,2342.0h13.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.1z"><title>Myrtle Av, Sep 2025: 50,111</title></path>
+<text x="220.7" y="2352.0">50,111</text>
+<path class="s1" d="M199.6,2356.0h17.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-17.5z"><title>Myrtle Av, 2019: 63,003</title></path>
+<text x="225.1" y="2366.0">63,003</text>
+<text x="181.6" y="2393.0" class="label" text-anchor="end">Flushing express</text>
+<path class="s0" d="M199.6,2376.0h11.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-11.7z"><title>Flushing express, Sep 2025: 45,926</title></path>
+<text x="219.3" y="2386.0">45,926</text>
+<path class="s1" d="M199.6,2390.0h13.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.6z"><title>Flushing express, 2019: 51,455</title></path>
+<text x="221.2" y="2400.0">51,455</text>
+<text x="181.6" y="2427.0" class="label" text-anchor="end">Lower Culver</text>
+<path class="s0" d="M199.6,2410.0h10.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.4z"><title>Lower Culver, Sep 2025: 42,265</title></path>
+<text x="218.0" y="2420.0">42,265</text>
+<path class="s1" d="M199.6,2424.0h15.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.6z"><title>Lower Culver, 2019: 57,379</title></path>
+<text x="223.2" y="2434.0">57,379</text>
+<text x="181.6" y="2461.0" class="label" text-anchor="end">Lower Culver local</text>
+<path class="s0" d="M199.6,2444.0h9.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.4z"><title>Lower Culver local, Sep 2025: 39,161</title></path>
+<text x="217.0" y="2454.0">39,161</text>
+<path class="s1" d="M199.6,2458.0h14.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-14.2z"><title>Lower Culver local, 2019: 53,370</title></path>
+<text x="221.8" y="2468.0">53,370</text>
+<text x="181.6" y="2495.0" class="label" text-anchor="end">Pelham express</text>
+<path class="s0" d="M199.6,2478.0h8.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.6z"><title>Pelham express, Sep 2025: 36,926</title></path>
+<text x="216.2" y="2488.0">36,926</text>
+<path class="s1" d="M199.6,2492.0h15.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-15.0z"><title>Pelham express, 2019: 55,556</title></path>
+<text x="222.6" y="2502.0">55,556</text>
+<text x="181.6" y="2529.0" class="label" text-anchor="end">Rockaway</text>
+<path class="s0" d="M199.6,2512.0h6.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-6.0z"><title>Rockaway, Sep 2025: 29,331</title></path>
+<text x="213.6" y="2522.0">29,331</text>
+<path class="s1" d="M199.6,2526.0h13.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-13.8z"><title>Rockaway, 2019: 52,320</title></path>
+<text x="221.4" y="2536.0">52,320</text>
+<text x="181.6" y="2563.0" class="label" text-anchor="end">Jamaica express</text>
+<path class="s0" d="M199.6,2546.0h5.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-5.8z"><title>Jamaica express, Sep 2025: 28,644</title></path>
+<text x="213.4" y="2556.0">28,644</text>
+<path class="s1" d="M199.6,2560.0h9.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.4z"><title>Jamaica express, 2019: 39,191</title></path>
+<text x="217.0" y="2570.0">39,191</text>
+<text x="181.6" y="2597.0" class="label" text-anchor="end">Dyre Av</text>
+<path class="s0" d="M199.6,2580.0h5.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-5.2z"><title>Dyre Av, Sep 2025: 26,911</title></path>
+<text x="212.8" y="2590.0">26,911</text>
+<path class="s1" d="M199.6,2594.0h9.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-9.9z"><title>Dyre Av, 2019: 40,735</title></path>
+<text x="217.5" y="2604.0">40,735</text>
+<text x="181.6" y="2631.0" class="label" text-anchor="end">White Plains Rd express</text>
+<path class="s0" d="M199.6,2614.0h3.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-3.6z"><title>White Plains Rd express, Sep 2025: 22,315</title></path>
+<text x="211.2" y="2624.0">22,315</text>
+<path class="s1" d="M199.6,2628.0h7.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.3z"><title>White Plains Rd express, 2019: 33,171</title></path>
+<text x="214.9" y="2638.0">33,171</text>
+<text x="181.6" y="2665.0" class="label" text-anchor="end">Far Rockaway branch</text>
+<path class="s0" d="M199.6,2648.0h1.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.9z"><title>Far Rockaway branch, Sep 2025: 17,237</title></path>
+<text x="209.5" y="2658.0">17,237</text>
+<path class="s1" d="M199.6,2662.0h8.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.1z"><title>Far Rockaway branch, 2019: 35,445</title></path>
+<text x="215.7" y="2672.0">35,445</text>
+<text x="181.6" y="2699.0" class="label" text-anchor="end">Lefferts branch</text>
+<path class="s0" d="M199.6,2682.0h1.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.9z"><title>Lefferts branch, Sep 2025: 17,210</title></path>
+<text x="209.5" y="2692.0">17,210</text>
+<path class="s1" d="M199.6,2696.0h4.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.9z"><title>Lefferts branch, 2019: 26,170</title></path>
+<text x="212.5" y="2706.0">26,170</text>
+<text x="181.6" y="2733.0" class="label" text-anchor="end">Concourse express</text>
+<path class="s0" d="M199.6,2716.0h1.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.3z"><title>Concourse express, Sep 2025: 15,423</title></path>
+<text x="208.9" y="2726.0">15,423</text>
+<path class="s1" d="M199.6,2730.0h4.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-4.8z"><title>Concourse express, 2019: 25,897</title></path>
+<text x="212.4" y="2740.0">25,897</text>
+<text x="181.6" y="2767.0" class="label" text-anchor="end">Franklin Av Shuttle</text>
+<path class="s0" d="M199.6,2750.0h0.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-0.9z"><title>Franklin Av Shuttle, Sep 2025: 14,292</title></path>
+<text x="208.5" y="2760.0">14,292</text>
+<path class="s1" d="M199.6,2764.0h2.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-2.5z"><title>Franklin Av Shuttle, 2019: 19,033</title></path>
+<text x="210.1" y="2774.0">19,033</text>
+<text x="181.6" y="2801.0" class="label" text-anchor="end">Rockaway Park branch</text>
+<path class="s0" d="M199.6,2784.0h0.0a1.2662869333333333,1.2662869333333333 0 0 1 1.2662869333333333,1.2662869333333333v9.5a1.2662869333333333,1.2662869333333333 0 0 1 -1.2662869333333333,1.2662869333333333h-0.0z"><title>Rockaway Park branch, Sep 2025: 3,712</title></path>
+<text x="204.9" y="2794.0">3,712</text>
+<path class="s1" d="M199.6,2798.0h0.0a2.5025541333333337,2.5025541333333337 0 0 1 2.5025541333333337,2.5025541333333337v7.0a2.5025541333333337,2.5025541333333337 0 0 1 -2.5025541333333337,2.5025541333333337h-0.0z"><title>Rockaway Park branch, 2019: 7,336</title></path>
+<text x="206.1" y="2808.0">7,336</text>
+<text x="181.6" y="2835.0" class="label" text-anchor="end">Culver express</text>
+<path class="s0" d="M199.6,2818.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Culver express, Sep 2025: 2,653</title></path>
+<text x="204.6" y="2828.0">2,653</text>
+<path class="s1" d="M199.6,2832.0h0.0a1.2130701333333334,1.2130701333333334 0 0 1 1.2130701333333334,1.2130701333333334v9.6a1.2130701333333334,1.2130701333333334 0 0 1 -1.2130701333333334,1.2130701333333334h-0.0z"><title>Culver express, 2019: 3,556</title></path>
+<text x="204.8" y="2842.0">3,556</text>
+<text x="181.6" y="2869.0" class="label" text-anchor="end">Upper Culver express</text>
+<path class="s0" d="M199.6,2852.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Upper Culver express, Sep 2025: 2,653</title></path>
+<text x="204.6" y="2862.0">2,653</text>
+<path class="s1" d="M199.6,2866.0h0.0a1.2130701333333334,1.2130701333333334 0 0 1 1.2130701333333334,1.2130701333333334v9.6a1.2130701333333334,1.2130701333333334 0 0 1 -1.2130701333333334,1.2130701333333334h-0.0z"><title>Upper Culver express, 2019: 3,556</title></path>
+<text x="204.8" y="2876.0">3,556</text>
+<text x="181.6" y="2903.0" class="label" text-anchor="end">Hillside Av express</text>
+<path class="s0" d="M199.6,2886.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Hillside Av express, Sep 2025: 2,322</title></path>
+<text x="204.6" y="2896.0">2,322</text>
+<path class="s1" d="M199.6,2900.0h0.0a1.141091,1.141091 0 0 1 1.141091,1.141091v9.7a1.141091,1.141091 0 0 1 -1.141091,1.141091h-0.0z"><title>Hillside Av express, 2019: 3,345</title></path>
+<text x="204.7" y="2910.0">3,345</text>
+<text x="181.6" y="2937.0" class="label" text-anchor="end">Jerome Av express</text>
+<path class="s0" d="M199.6,2920.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Jerome Av express, Sep 2025: 408</title></path>
+<text x="204.6" y="2930.0">408</text>
+<path class="s1" d="M199.6,2934.0h0.0a1,1 0 0 1 1,1v10.0a1,1 0 0 1 -1,1h0.0z"><title>Jerome Av express, 2019: 602</title></path>
+<text x="204.6" y="2944.0">602</text>
 </svg>

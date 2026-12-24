@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="946" height="664" viewBox="0 0 946 664" role="img" aria-label="Each route&#x27;s most crowded train">
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="782" viewBox="0 0 868 782" role="img" aria-label="Each Route&#x27;s Most Crowded Train">
 <style>
-svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834; }
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
-  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926; }
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
 }
 text {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -11,189 +11,206 @@ text {
 }
 .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .label { fill: var(--ink); }
+.head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .s0 { fill: var(--s0); }
 .s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Each route&#x27;s most crowded train</text>
-<text x="16.0" y="51.0">Average weekday with fare evaders, 2025-09-16 to 2025-09-22</text>
-<line class="grid" x1="411.0" x2="411.0" y1="60" y2="624"/>
-<text x="411.0" y="640.0" text-anchor="middle">0</text>
-<line class="grid" x1="531.0" x2="531.0" y1="60" y2="624"/>
-<text x="531.0" y="640.0" text-anchor="middle">500</text>
-<line class="grid" x1="651.0" x2="651.0" y1="60" y2="624"/>
-<text x="651.0" y="640.0" text-anchor="middle">1,000</text>
-<line class="grid" x1="771.0" x2="771.0" y1="60" y2="624"/>
-<text x="771.0" y="640.0" text-anchor="middle">1,500</text>
-<line class="grid" x1="891.0" x2="891.0" y1="60" y2="624"/>
-<text x="891.0" y="640.0" text-anchor="middle">2,000</text>
-<text x="154.6" y="78.0" class="label" text-anchor="end">Roosevelt Island</text>
-<text x="169.2" y="78.0" class="label" text-anchor="middle">F</text>
-<text x="183.8" y="78.0" class="label" text-anchor="start">Lexington Av/63 St</text>
-<text x="403.0" y="78.0" class="label" text-anchor="end">9:10 AM</text>
-<path class="s0" d="M411.0,68.0h381.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-381.7z"><title>Roosevelt Island F Lexington Av/63 St 9:10 AM, Peak load: 1,607</title></path>
-<text x="800.7" y="78.0">1,607</text>
-<text x="154.6" y="98.0" class="label" text-anchor="end">Court Sq-23 St</text>
-<text x="169.2" y="98.0" class="label" text-anchor="middle">E</text>
-<text x="183.8" y="98.0" class="label" text-anchor="start">Lexington Av/53 St</text>
-<text x="403.0" y="98.0" class="label" text-anchor="end">8:51 AM</text>
-<path class="s0" d="M411.0,88.0h353.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-353.8z"><title>Court Sq-23 St E Lexington Av/53 St 8:51 AM, Peak load: 1,491</title></path>
-<text x="772.8" y="98.0">1,491</text>
-<text x="154.6" y="118.0" class="label" text-anchor="end">Grand Central-42 St</text>
-<text x="169.2" y="118.0" class="label" text-anchor="middle">4</text>
-<text x="183.8" y="118.0" class="label" text-anchor="start">14 St-Union Sq</text>
-<text x="403.0" y="118.0" class="label" text-anchor="end">5:37 PM</text>
-<path class="s0" d="M411.0,108.0h313.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-313.5z"><title>Grand Central-42 St 4 14 St-Union Sq 5:37 PM, Peak load: 1,323</title></path>
-<text x="732.5" y="118.0">1,323</text>
-<text x="154.6" y="138.0" class="label" text-anchor="end">14 St-Union Sq</text>
-<text x="169.2" y="138.0" class="label" text-anchor="middle">5</text>
-<text x="183.8" y="138.0" class="label" text-anchor="start">Grand Central-42 St</text>
-<text x="403.0" y="138.0" class="label" text-anchor="end">8:39 AM</text>
-<path class="s0" d="M411.0,128.0h304.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-304.9z"><title>14 St-Union Sq 5 Grand Central-42 St 8:39 AM, Peak load: 1,287</title></path>
-<text x="723.9" y="138.0">1,287</text>
-<text x="154.6" y="158.0" class="label" text-anchor="end">82 St-Jackson Hts</text>
-<text x="169.2" y="158.0" class="label" text-anchor="middle">7</text>
-<text x="183.8" y="158.0" class="label" text-anchor="start">74 St-Broadway</text>
-<text x="403.0" y="158.0" class="label" text-anchor="end">7:35 AM</text>
-<path class="s0" d="M411.0,148.0h304.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-304.2z"><title>82 St-Jackson Hts 7 74 St-Broadway 7:35 AM, Peak load: 1,284</title></path>
-<text x="723.2" y="158.0">1,284</text>
-<text x="154.6" y="178.0" class="label" text-anchor="end">14 St-Union Sq</text>
-<text x="169.2" y="178.0" class="label" text-anchor="middle">L</text>
-<text x="183.8" y="178.0" class="label" text-anchor="start">3 Av</text>
-<text x="403.0" y="178.0" class="label" text-anchor="end">5:44 PM</text>
-<path class="s0" d="M411.0,168.0h298.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.9z"><title>14 St-Union Sq L 3 Av 5:44 PM, Peak load: 1,262</title></path>
-<text x="717.9" y="178.0">1,262</text>
-<text x="154.6" y="198.0" class="label" text-anchor="end">DeKalb Av</text>
-<text x="169.2" y="198.0" class="label" text-anchor="middle">Q</text>
-<text x="183.8" y="198.0" class="label" text-anchor="start">Canal St</text>
-<text x="403.0" y="198.0" class="label" text-anchor="end">8:44 AM</text>
-<path class="s0" d="M411.0,188.0h293.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-293.8z"><title>DeKalb Av Q Canal St 8:44 AM, Peak load: 1,241</title></path>
-<text x="712.8" y="198.0">1,241</text>
-<text x="154.6" y="218.0" class="label" text-anchor="end">125 St</text>
-<text x="169.2" y="218.0" class="label" text-anchor="middle">A</text>
-<text x="183.8" y="218.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
-<text x="403.0" y="218.0" class="label" text-anchor="end">7:47 AM</text>
-<path class="s0" d="M411.0,208.0h274.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.2z"><title>125 St A 59 St-Columbus Circle 7:47 AM, Peak load: 1,159</title></path>
-<text x="693.2" y="218.0">1,159</text>
-<text x="154.6" y="238.0" class="label" text-anchor="end">42 St-Bryant Pk</text>
-<text x="169.2" y="238.0" class="label" text-anchor="middle">B</text>
-<text x="183.8" y="238.0" class="label" text-anchor="start">34 St-Herald Sq</text>
-<text x="403.0" y="238.0" class="label" text-anchor="end">5:46 PM</text>
-<path class="s0" d="M411.0,228.0h271.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-271.8z"><title>42 St-Bryant Pk B 34 St-Herald Sq 5:46 PM, Peak load: 1,149</title></path>
-<text x="690.8" y="238.0">1,149</text>
-<text x="154.6" y="258.0" class="label" text-anchor="end">7 Av</text>
-<text x="169.2" y="258.0" class="label" text-anchor="middle">D</text>
-<text x="183.8" y="258.0" class="label" text-anchor="start">47-50 Sts-Rockefeller Ctr</text>
-<text x="403.0" y="258.0" class="label" text-anchor="end">8:17 AM</text>
-<path class="s0" d="M411.0,248.0h263.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-263.8z"><title>7 Av D 47-50 Sts-Rockefeller Ctr 8:17 AM, Peak load: 1,116</title></path>
-<text x="682.8" y="258.0">1,116</text>
-<text x="154.6" y="278.0" class="label" text-anchor="end">Atlantic Av</text>
-<text x="169.2" y="278.0" class="label" text-anchor="middle">N</text>
-<text x="183.8" y="278.0" class="label" text-anchor="start">Canal St</text>
-<text x="403.0" y="278.0" class="label" text-anchor="end">8:51 AM</text>
-<path class="s0" d="M411.0,268.0h263.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-263.4z"><title>Atlantic Av N Canal St 8:51 AM, Peak load: 1,114</title></path>
-<text x="682.4" y="278.0">1,114</text>
-<text x="154.6" y="298.0" class="label" text-anchor="end">Queensboro Plaza</text>
-<text x="169.2" y="298.0" class="label" text-anchor="middle">W</text>
-<text x="183.8" y="298.0" class="label" text-anchor="start">Lexington Av/59 St</text>
-<text x="403.0" y="298.0" class="label" text-anchor="end">9:01 AM</text>
-<path class="s0" d="M411.0,288.0h252.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-252.6z"><title>Queensboro Plaza W Lexington Av/59 St 9:01 AM, Peak load: 1,069</title></path>
-<text x="671.6" y="298.0">1,069</text>
-<text x="154.6" y="318.0" class="label" text-anchor="end">Broadway-Lafayette St</text>
-<text x="169.2" y="318.0" class="label" text-anchor="middle">FX</text>
-<text x="183.8" y="318.0" class="label" text-anchor="start">2 Av</text>
-<text x="403.0" y="318.0" class="label" text-anchor="end">5:45 PM</text>
-<path class="s0" d="M411.0,308.0h243.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-243.9z"><title>Broadway-Lafayette St FX 2 Av 5:45 PM, Peak load: 1,033</title></path>
-<text x="662.9" y="318.0">1,033</text>
-<text x="154.6" y="338.0" class="label" text-anchor="end">High St</text>
-<text x="169.2" y="338.0" class="label" text-anchor="middle">C</text>
-<text x="183.8" y="338.0" class="label" text-anchor="start">Fulton St</text>
-<text x="403.0" y="338.0" class="label" text-anchor="end">8:51 AM</text>
-<path class="s0" d="M411.0,328.0h231.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-231.2z"><title>High St C Fulton St 8:51 AM, Peak load: 980</title></path>
-<text x="650.2" y="338.0">980</text>
-<text x="154.6" y="358.0" class="label" text-anchor="end">34 St-Penn Station</text>
-<text x="169.2" y="358.0" class="label" text-anchor="middle">3</text>
-<text x="183.8" y="358.0" class="label" text-anchor="start">14 St</text>
-<text x="403.0" y="358.0" class="label" text-anchor="end">8:21 AM</text>
-<path class="s0" d="M411.0,348.0h231.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-231.0z"><title>34 St-Penn Station 3 14 St 8:21 AM, Peak load: 979</title></path>
-<text x="650.0" y="358.0">979</text>
-<text x="154.6" y="378.0" class="label" text-anchor="end">Times Sq-42 St</text>
-<text x="169.2" y="378.0" class="label" text-anchor="middle">1</text>
-<text x="183.8" y="378.0" class="label" text-anchor="start">50 St</text>
-<text x="403.0" y="378.0" class="label" text-anchor="end">7:36 AM</text>
-<path class="s0" d="M411.0,368.0h219.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-219.9z"><title>Times Sq-42 St 1 50 St 7:36 AM, Peak load: 933</title></path>
-<text x="638.9" y="378.0">933</text>
-<text x="154.6" y="398.0" class="label" text-anchor="end">74 St-Broadway</text>
-<text x="169.2" y="398.0" class="label" text-anchor="middle">7X</text>
-<text x="183.8" y="398.0" class="label" text-anchor="start">Junction Blvd</text>
-<text x="403.0" y="398.0" class="label" text-anchor="end">5:23 PM</text>
-<path class="s0" d="M411.0,388.0h217.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-217.0z"><title>74 St-Broadway 7X Junction Blvd 5:23 PM, Peak load: 921</title></path>
-<text x="636.0" y="398.0">921</text>
-<text x="154.6" y="418.0" class="label" text-anchor="end">3 Av-138 St</text>
-<text x="169.2" y="418.0" class="label" text-anchor="middle">6X</text>
-<text x="183.8" y="418.0" class="label" text-anchor="start">125 St</text>
-<text x="403.0" y="418.0" class="label" text-anchor="end">9:11 AM</text>
-<path class="s0" d="M411.0,408.0h215.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.8z"><title>3 Av-138 St 6X 125 St 9:11 AM, Peak load: 916</title></path>
-<text x="634.8" y="418.0">916</text>
-<text x="154.6" y="438.0" class="label" text-anchor="end">72 St</text>
-<text x="169.2" y="438.0" class="label" text-anchor="middle">2</text>
-<text x="183.8" y="438.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="403.0" y="438.0" class="label" text-anchor="end">8:22 AM</text>
-<path class="s0" d="M411.0,428.0h215.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-215.6z"><title>72 St 2 Times Sq-42 St 8:22 AM, Peak load: 915</title></path>
-<text x="634.6" y="438.0">915</text>
-<text x="154.6" y="458.0" class="label" text-anchor="end">77 St</text>
-<text x="169.2" y="458.0" class="label" text-anchor="middle">6</text>
-<text x="183.8" y="458.0" class="label" text-anchor="start">68 St-Hunter College</text>
-<text x="403.0" y="458.0" class="label" text-anchor="end">8:49 AM</text>
-<path class="s0" d="M411.0,448.0h209.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-209.1z"><title>77 St 6 68 St-Hunter College 8:49 AM, Peak load: 888</title></path>
-<text x="628.1" y="458.0">888</text>
-<text x="154.6" y="478.0" class="label" text-anchor="end">Atlantic Av</text>
-<text x="169.2" y="478.0" class="label" text-anchor="middle">R</text>
-<text x="183.8" y="478.0" class="label" text-anchor="start">DeKalb Av</text>
-<text x="403.0" y="478.0" class="label" text-anchor="end">8:51 AM</text>
-<path class="s0" d="M411.0,468.0h194.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-194.7z"><title>Atlantic Av R DeKalb Av 8:51 AM, Peak load: 828</title></path>
-<text x="613.7" y="478.0">828</text>
-<text x="154.6" y="498.0" class="label" text-anchor="end">Court Sq-23 St</text>
-<text x="169.2" y="498.0" class="label" text-anchor="middle">M</text>
-<text x="183.8" y="498.0" class="label" text-anchor="start">Lexington Av/53 St</text>
-<text x="403.0" y="498.0" class="label" text-anchor="end">9:45 AM</text>
-<path class="s0" d="M411.0,488.0h189.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.2z"><title>Court Sq-23 St M Lexington Av/53 St 9:45 AM, Peak load: 805</title></path>
-<text x="608.2" y="498.0">805</text>
-<text x="154.6" y="518.0" class="label" text-anchor="end">Marcy Av</text>
-<text x="169.2" y="518.0" class="label" text-anchor="middle">J</text>
-<text x="183.8" y="518.0" class="label" text-anchor="start">Delancey St-Essex St</text>
-<text x="403.0" y="518.0" class="label" text-anchor="end">8:59 AM</text>
-<path class="s0" d="M411.0,508.0h171.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-171.7z"><title>Marcy Av J Delancey St-Essex St 8:59 AM, Peak load: 732</title></path>
-<text x="590.7" y="518.0">732</text>
-<text x="154.6" y="538.0" class="label" text-anchor="end">Hoyt-Schermerhorn Sts</text>
-<text x="169.2" y="538.0" class="label" text-anchor="middle">G</text>
-<text x="183.8" y="538.0" class="label" text-anchor="start">Fulton St</text>
-<text x="403.0" y="538.0" class="label" text-anchor="end">6:03 PM</text>
-<path class="s0" d="M411.0,528.0h135.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-135.2z"><title>Hoyt-Schermerhorn Sts G Fulton St 6:03 PM, Peak load: 580</title></path>
-<text x="554.2" y="538.0">580</text>
-<text x="154.6" y="558.0" class="label" text-anchor="end">Marcy Av</text>
-<text x="169.2" y="558.0" class="label" text-anchor="middle">Z</text>
-<text x="183.8" y="558.0" class="label" text-anchor="start">Delancey St-Essex St</text>
-<text x="403.0" y="558.0" class="label" text-anchor="end">8:24 AM</text>
-<path class="s0" d="M411.0,548.0h123.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-123.2z"><title>Marcy Av Z Delancey St-Essex St 8:24 AM, Peak load: 530</title></path>
-<text x="542.2" y="558.0">530</text>
-<text x="154.6" y="578.0" class="label" text-anchor="end">Grand Central-42 St</text>
-<text x="169.2" y="578.0" class="label" text-anchor="middle">GS</text>
-<text x="183.8" y="578.0" class="label" text-anchor="start">Times Sq-42 St</text>
-<text x="403.0" y="578.0" class="label" text-anchor="end">5:54 PM</text>
-<path class="s0" d="M411.0,568.0h91.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.3z"><title>Grand Central-42 St GS Times Sq-42 St 5:54 PM, Peak load: 397</title></path>
-<text x="510.3" y="578.0">397</text>
-<text x="154.6" y="598.0" class="label" text-anchor="end">Park Pl</text>
-<text x="169.2" y="598.0" class="label" text-anchor="middle">FS</text>
-<text x="183.8" y="598.0" class="label" text-anchor="start">Botanic Garden</text>
-<text x="403.0" y="598.0" class="label" text-anchor="end">8:33 AM</text>
-<path class="s0" d="M411.0,588.0h27.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-27.4z"><title>Park Pl FS Botanic Garden 8:33 AM, Peak load: 131</title></path>
-<text x="446.4" y="598.0">131</text>
-<text x="154.6" y="618.0" class="label" text-anchor="end">Beach 90 St</text>
-<text x="169.2" y="618.0" class="label" text-anchor="middle">H</text>
-<text x="183.8" y="618.0" class="label" text-anchor="start">Broad Channel</text>
-<text x="403.0" y="618.0" class="label" text-anchor="end">6:26 AM</text>
-<path class="s0" d="M411.0,608.0h10.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-10.2z"><title>Beach 90 St H Broad Channel 6:26 AM, Peak load: 59</title></path>
-<text x="429.2" y="618.0">59</text>
+<text x="16.0" y="31.0" class="title">Each Route&#x27;s Most Crowded Train</text>
+<text x="16.0" y="51.0">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22</text>
+<text x="163.0" y="94.0" class="head" text-anchor="end">From</text>
+<text x="196.0" y="94.0" class="head" text-anchor="middle">Route</text>
+<text x="229.1" y="94.0" class="head" text-anchor="start">To</text>
+<text x="449.9" y="94.0" class="head" text-anchor="end">Leaving At</text>
+<text x="647.9" y="78.0" class="head" text-anchor="middle">Riders on the Train</text>
+<text x="647.9" y="758.0" class="head" text-anchor="middle">Riders on the Train</text>
+<line class="grid" x1="467.9" x2="467.9" y1="100" y2="724"/>
+<text x="467.9" y="94.0" text-anchor="middle">0</text>
+<text x="467.9" y="740.0" text-anchor="middle">0</text>
+<line class="grid" x1="557.9" x2="557.9" y1="100" y2="724"/>
+<text x="557.9" y="94.0" text-anchor="middle">500</text>
+<text x="557.9" y="740.0" text-anchor="middle">500</text>
+<line class="grid" x1="647.9" x2="647.9" y1="100" y2="724"/>
+<text x="647.9" y="94.0" text-anchor="middle">1,000</text>
+<text x="647.9" y="740.0" text-anchor="middle">1,000</text>
+<line class="grid" x1="737.9" x2="737.9" y1="100" y2="724"/>
+<text x="737.9" y="94.0" text-anchor="middle">1,500</text>
+<text x="737.9" y="740.0" text-anchor="middle">1,500</text>
+<line class="grid" x1="827.9" x2="827.9" y1="100" y2="724"/>
+<text x="827.9" y="94.0" text-anchor="middle">2,000</text>
+<text x="827.9" y="740.0" text-anchor="middle">2,000</text>
+<text x="163.0" y="118.0" class="label" text-anchor="end">Roosevelt Island</text>
+<circle cx="196.0" cy="114.0" r="7.5" fill="#eb6800"/><text x="196.0" y="117.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="229.1" y="118.0" class="label" text-anchor="start">Lexington Av/63 St</text>
+<text x="449.9" y="118.0" class="label" text-anchor="end">9:10 AM</text>
+<path class="s0" d="M467.9,108.0h285.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-285.3z"><title>Roosevelt Island F Lexington Av/63 St 9:10 AM, Peak load: 1,607</title></path>
+<text x="761.2" y="118.0">1,607</text>
+<text x="163.0" y="138.0" class="label" text-anchor="end">Court Sq-23 St</text>
+<circle cx="196.0" cy="134.0" r="7.5" fill="#0062cf"/><text x="196.0" y="137.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
+<text x="229.1" y="138.0" class="label" text-anchor="start">Lexington Av/53 St</text>
+<text x="449.9" y="138.0" class="label" text-anchor="end">8:51 AM</text>
+<path class="s0" d="M467.9,128.0h264.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-264.4z"><title>Court Sq-23 St E Lexington Av/53 St 8:51 AM, Peak load: 1,491</title></path>
+<text x="740.3" y="138.0">1,491</text>
+<text x="163.0" y="158.0" class="label" text-anchor="end">Grand Central-42 St</text>
+<circle cx="196.0" cy="154.0" r="7.5" fill="#009952"/><text x="196.0" y="157.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
+<text x="229.1" y="158.0" class="label" text-anchor="start">14 St-Union Sq</text>
+<text x="449.9" y="158.0" class="label" text-anchor="end">5:37 PM</text>
+<path class="s0" d="M467.9,148.0h234.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.1z"><title>Grand Central-42 St 4 14 St-Union Sq 5:37 PM, Peak load: 1,323</title></path>
+<text x="710.0" y="158.0">1,323</text>
+<text x="163.0" y="178.0" class="label" text-anchor="end">14 St-Union Sq</text>
+<circle cx="196.0" cy="174.0" r="7.5" fill="#009952"/><text x="196.0" y="177.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
+<text x="229.1" y="178.0" class="label" text-anchor="start">Grand Central-42 St</text>
+<text x="449.9" y="178.0" class="label" text-anchor="end">8:39 AM</text>
+<path class="s0" d="M467.9,168.0h227.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-227.7z"><title>14 St-Union Sq 5 Grand Central-42 St 8:39 AM, Peak load: 1,287</title></path>
+<text x="703.5" y="178.0">1,287</text>
+<text x="163.0" y="198.0" class="label" text-anchor="end">82 St-Jackson Hts</text>
+<circle cx="196.0" cy="194.0" r="7.5" fill="#9a38a1"/><text x="196.0" y="197.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="229.1" y="198.0" class="label" text-anchor="start">74 St-Broadway</text>
+<text x="449.9" y="198.0" class="label" text-anchor="end">7:35 AM</text>
+<path class="s0" d="M467.9,188.0h227.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-227.1z"><title>82 St-Jackson Hts 7 74 St-Broadway 7:35 AM, Peak load: 1,284</title></path>
+<text x="703.0" y="198.0">1,284</text>
+<text x="163.0" y="218.0" class="label" text-anchor="end">14 St-Union Sq</text>
+<circle cx="196.0" cy="214.0" r="7.5" fill="#7c858c"/><text x="196.0" y="217.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
+<text x="229.1" y="218.0" class="label" text-anchor="start">3 Av</text>
+<text x="449.9" y="218.0" class="label" text-anchor="end">5:44 PM</text>
+<path class="s0" d="M467.9,208.0h223.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-223.2z"><title>14 St-Union Sq L 3 Av 5:44 PM, Peak load: 1,262</title></path>
+<text x="699.0" y="218.0">1,262</text>
+<text x="163.0" y="238.0" class="label" text-anchor="end">DeKalb Av</text>
+<circle cx="196.0" cy="234.0" r="7.5" fill="#f6bc26"/><text x="196.0" y="237.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
+<text x="229.1" y="238.0" class="label" text-anchor="start">Canal St</text>
+<text x="449.9" y="238.0" class="label" text-anchor="end">8:44 AM</text>
+<path class="s0" d="M467.9,228.0h219.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-219.4z"><title>DeKalb Av Q Canal St 8:44 AM, Peak load: 1,241</title></path>
+<text x="695.3" y="238.0">1,241</text>
+<text x="163.0" y="258.0" class="label" text-anchor="end">125 St</text>
+<circle cx="196.0" cy="254.0" r="7.5" fill="#0062cf"/><text x="196.0" y="257.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
+<text x="229.1" y="258.0" class="label" text-anchor="start">59 St-Columbus Circle</text>
+<text x="449.9" y="258.0" class="label" text-anchor="end">7:47 AM</text>
+<path class="s0" d="M467.9,248.0h204.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.6z"><title>125 St A 59 St-Columbus Circle 7:47 AM, Peak load: 1,159</title></path>
+<text x="680.5" y="258.0">1,159</text>
+<text x="163.0" y="278.0" class="label" text-anchor="end">42 St-Bryant Pk</text>
+<circle cx="196.0" cy="274.0" r="7.5" fill="#eb6800"/><text x="196.0" y="277.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
+<text x="229.1" y="278.0" class="label" text-anchor="start">34 St-Herald Sq</text>
+<text x="449.9" y="278.0" class="label" text-anchor="end">5:46 PM</text>
+<path class="s0" d="M467.9,268.0h202.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-202.8z"><title>42 St-Bryant Pk B 34 St-Herald Sq 5:46 PM, Peak load: 1,149</title></path>
+<text x="678.7" y="278.0">1,149</text>
+<text x="163.0" y="298.0" class="label" text-anchor="end">7 Av</text>
+<circle cx="196.0" cy="294.0" r="7.5" fill="#eb6800"/><text x="196.0" y="297.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
+<text x="229.1" y="298.0" class="label" text-anchor="start">47-50 Sts-Rockefeller Ctr</text>
+<text x="449.9" y="298.0" class="label" text-anchor="end">8:17 AM</text>
+<path class="s0" d="M467.9,288.0h196.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.9z"><title>7 Av D 47-50 Sts-Rockefeller Ctr 8:17 AM, Peak load: 1,116</title></path>
+<text x="672.8" y="298.0">1,116</text>
+<text x="163.0" y="318.0" class="label" text-anchor="end">Atlantic Av</text>
+<circle cx="196.0" cy="314.0" r="7.5" fill="#f6bc26"/><text x="196.0" y="317.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
+<text x="229.1" y="318.0" class="label" text-anchor="start">Canal St</text>
+<text x="449.9" y="318.0" class="label" text-anchor="end">8:51 AM</text>
+<path class="s0" d="M467.9,308.0h196.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.5z"><title>Atlantic Av N Canal St 8:51 AM, Peak load: 1,114</title></path>
+<text x="672.4" y="318.0">1,114</text>
+<text x="163.0" y="338.0" class="label" text-anchor="end">Queensboro Plaza</text>
+<circle cx="196.0" cy="334.0" r="7.5" fill="#f6bc26"/><text x="196.0" y="337.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
+<text x="229.1" y="338.0" class="label" text-anchor="start">Lexington Av/59 St</text>
+<text x="449.9" y="338.0" class="label" text-anchor="end">9:01 AM</text>
+<path class="s0" d="M467.9,328.0h188.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.4z"><title>Queensboro Plaza W Lexington Av/59 St 9:01 AM, Peak load: 1,069</title></path>
+<text x="664.3" y="338.0">1,069</text>
+<text x="163.0" y="358.0" class="label" text-anchor="end">Broadway-Lafayette St</text>
+<polygon points="196.0,346.5 203.5,354.0 196.0,361.5 188.5,354.0" fill="#eb6800"/><text x="196.0" y="357.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="229.1" y="358.0" class="label" text-anchor="start">2 Av</text>
+<text x="449.9" y="358.0" class="label" text-anchor="end">5:45 PM</text>
+<path class="s0" d="M467.9,348.0h181.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-181.9z"><title>Broadway-Lafayette St FX 2 Av 5:45 PM, Peak load: 1,033</title></path>
+<text x="657.8" y="358.0">1,033</text>
+<text x="163.0" y="388.0" class="label" text-anchor="end">42 St-PABT</text>
+<circle cx="196.0" cy="384.0" r="7.5" fill="#0062cf"/><text x="196.0" y="387.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
+<text x="229.1" y="388.0" class="label" text-anchor="start">34 St-Penn Station</text>
+<text x="449.9" y="380.0" class="label" text-anchor="end">4:54 PM</text>
+<text x="449.9" y="396.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M467.9,378.0h174.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-174.6z"><title>42 St-PABT C 34 St-Penn Station 4:54 PM Saturday, Peak load: 992</title></path>
+<text x="650.5" y="388.0">992</text>
+<text x="163.0" y="418.0" class="label" text-anchor="end">34 St-Penn Station</text>
+<circle cx="196.0" cy="414.0" r="7.5" fill="#d82233"/><text x="196.0" y="417.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
+<text x="229.1" y="418.0" class="label" text-anchor="start">14 St</text>
+<text x="449.9" y="418.0" class="label" text-anchor="end">8:21 AM</text>
+<path class="s0" d="M467.9,408.0h172.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.2z"><title>34 St-Penn Station 3 14 St 8:21 AM, Peak load: 979</title></path>
+<text x="648.1" y="418.0">979</text>
+<text x="163.0" y="438.0" class="label" text-anchor="end">Times Sq-42 St</text>
+<circle cx="196.0" cy="434.0" r="7.5" fill="#d82233"/><text x="196.0" y="437.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
+<text x="229.1" y="438.0" class="label" text-anchor="start">50 St</text>
+<text x="449.9" y="438.0" class="label" text-anchor="end">7:36 AM</text>
+<path class="s0" d="M467.9,428.0h163.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-163.9z"><title>Times Sq-42 St 1 50 St 7:36 AM, Peak load: 933</title></path>
+<text x="639.8" y="438.0">933</text>
+<text x="163.0" y="458.0" class="label" text-anchor="end">74 St-Broadway</text>
+<polygon points="196.0,446.5 203.5,454.0 196.0,461.5 188.5,454.0" fill="#9a38a1"/><text x="196.0" y="457.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
+<text x="229.1" y="458.0" class="label" text-anchor="start">Junction Blvd</text>
+<text x="449.9" y="458.0" class="label" text-anchor="end">5:23 PM</text>
+<path class="s0" d="M467.9,448.0h161.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-161.8z"><title>74 St-Broadway 7X Junction Blvd 5:23 PM, Peak load: 921</title></path>
+<text x="637.7" y="458.0">921</text>
+<text x="163.0" y="478.0" class="label" text-anchor="end">3 Av-138 St</text>
+<polygon points="196.0,466.5 203.5,474.0 196.0,481.5 188.5,474.0" fill="#009952"/><text x="196.0" y="477.2" text-anchor="middle" style="font:700 9.0px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="229.1" y="478.0" class="label" text-anchor="start">125 St</text>
+<text x="449.9" y="478.0" class="label" text-anchor="end">9:11 AM</text>
+<path class="s0" d="M467.9,468.0h160.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-160.9z"><title>3 Av-138 St 6X 125 St 9:11 AM, Peak load: 916</title></path>
+<text x="636.8" y="478.0">916</text>
+<text x="163.0" y="498.0" class="label" text-anchor="end">72 St</text>
+<circle cx="196.0" cy="494.0" r="7.5" fill="#d82233"/><text x="196.0" y="497.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
+<text x="229.1" y="498.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="449.9" y="498.0" class="label" text-anchor="end">8:22 AM</text>
+<path class="s0" d="M467.9,488.0h160.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-160.7z"><title>72 St 2 Times Sq-42 St 8:22 AM, Peak load: 915</title></path>
+<text x="636.6" y="498.0">915</text>
+<text x="163.0" y="518.0" class="label" text-anchor="end">77 St</text>
+<circle cx="196.0" cy="514.0" r="7.5" fill="#009952"/><text x="196.0" y="517.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
+<text x="229.1" y="518.0" class="label" text-anchor="start">68 St-Hunter College</text>
+<text x="449.9" y="518.0" class="label" text-anchor="end">8:49 AM</text>
+<path class="s0" d="M467.9,508.0h155.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-155.8z"><title>77 St 6 68 St-Hunter College 8:49 AM, Peak load: 888</title></path>
+<text x="631.7" y="518.0">888</text>
+<text x="163.0" y="548.0" class="label" text-anchor="end">34 St-Herald Sq</text>
+<circle cx="196.0" cy="544.0" r="7.5" fill="#f6bc26"/><text x="196.0" y="547.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
+<text x="229.1" y="548.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="449.9" y="540.0" class="label" text-anchor="end">6:45 PM</text>
+<text x="449.9" y="556.0" class="label" text-anchor="end">Saturday</text>
+<path class="s0" d="M467.9,538.0h155.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-155.1z"><title>34 St-Herald Sq R Times Sq-42 St 6:45 PM Saturday, Peak load: 884</title></path>
+<text x="631.0" y="548.0">884</text>
+<text x="163.0" y="578.0" class="label" text-anchor="end">Court Sq-23 St</text>
+<circle cx="196.0" cy="574.0" r="7.5" fill="#eb6800"/><text x="196.0" y="577.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
+<text x="229.1" y="578.0" class="label" text-anchor="start">Lexington Av/53 St</text>
+<text x="449.9" y="578.0" class="label" text-anchor="end">9:45 AM</text>
+<path class="s0" d="M467.9,568.0h140.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.9z"><title>Court Sq-23 St M Lexington Av/53 St 9:45 AM, Peak load: 805</title></path>
+<text x="616.8" y="578.0">805</text>
+<text x="163.0" y="598.0" class="label" text-anchor="end">Marcy Av</text>
+<circle cx="196.0" cy="594.0" r="7.5" fill="#8e5c33"/><text x="196.0" y="597.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
+<text x="229.1" y="598.0" class="label" text-anchor="start">Delancey St-Essex St</text>
+<text x="449.9" y="598.0" class="label" text-anchor="end">8:59 AM</text>
+<path class="s0" d="M467.9,588.0h127.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-127.8z"><title>Marcy Av J Delancey St-Essex St 8:59 AM, Peak load: 732</title></path>
+<text x="603.6" y="598.0">732</text>
+<text x="163.0" y="618.0" class="label" text-anchor="end">Hoyt-Schermerhorn Sts</text>
+<circle cx="196.0" cy="614.0" r="7.5" fill="#799534"/><text x="196.0" y="617.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
+<text x="229.1" y="618.0" class="label" text-anchor="start">Fulton St</text>
+<text x="449.9" y="618.0" class="label" text-anchor="end">6:03 PM</text>
+<path class="s0" d="M467.9,608.0h100.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-100.4z"><title>Hoyt-Schermerhorn Sts G Fulton St 6:03 PM, Peak load: 580</title></path>
+<text x="576.3" y="618.0">580</text>
+<text x="163.0" y="638.0" class="label" text-anchor="end">Marcy Av</text>
+<circle cx="196.0" cy="634.0" r="7.5" fill="#8e5c33"/><text x="196.0" y="637.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
+<text x="229.1" y="638.0" class="label" text-anchor="start">Delancey St-Essex St</text>
+<text x="449.9" y="638.0" class="label" text-anchor="end">8:24 AM</text>
+<path class="s0" d="M467.9,628.0h91.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.4z"><title>Marcy Av Z Delancey St-Essex St 8:24 AM, Peak load: 530</title></path>
+<text x="567.3" y="638.0">530</text>
+<text x="163.0" y="658.0" class="label" text-anchor="end">Grand Central-42 St</text>
+<circle cx="196.0" cy="654.0" r="7.5" fill="#7c858c"/><text x="196.0" y="657.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
+<text x="229.1" y="658.0" class="label" text-anchor="start">Times Sq-42 St</text>
+<text x="449.9" y="658.0" class="label" text-anchor="end">5:54 PM</text>
+<path class="s0" d="M467.9,648.0h67.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-67.5z"><title>Grand Central-42 St GS Times Sq-42 St 5:54 PM, Peak load: 397</title></path>
+<text x="543.4" y="658.0">397</text>
+<text x="163.0" y="678.0" class="label" text-anchor="end">Park Pl</text>
+<circle cx="196.0" cy="674.0" r="7.5" fill="#7c858c"/><text x="194.2" y="677.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="199.6" y="674.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
+<text x="229.1" y="678.0" class="label" text-anchor="start">Botanic Garden</text>
+<text x="449.9" y="678.0" class="label" text-anchor="end">8:33 AM</text>
+<path class="s0" d="M467.9,668.0h19.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-19.6z"><title>Park Pl FS Botanic Garden 8:33 AM, Peak load: 131</title></path>
+<text x="495.5" y="678.0">131</text>
+<text x="163.0" y="708.0" class="label" text-anchor="end">Beach 90 St</text>
+<circle cx="196.0" cy="704.0" r="7.5" fill="#7c858c"/><text x="194.2" y="707.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="199.6" y="704.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
+<text x="229.1" y="708.0" class="label" text-anchor="start">Broad Channel</text>
+<text x="449.9" y="700.0" class="label" text-anchor="end">5:28 PM</text>
+<text x="449.9" y="716.0" class="label" text-anchor="end">Sunday</text>
+<path class="s0" d="M467.9,698.0h8.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-8.4z"><title>Beach 90 St H Broad Channel 5:28 PM Sunday, Peak load: 69</title></path>
+<text x="484.3" y="708.0">69</text>
 </svg>
