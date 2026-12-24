@@ -357,6 +357,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Manhattan, by track](peak_loads-into-manhattan.svg)
+
+</details>
+
 ## Out of Manhattan
 
 <details>
@@ -384,6 +391,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | Concourse express | 145 St | 161 St-Yankee Stadium | 5:15 PM to 6:15 PM | D | 8.4 | 2,751 | 28% | 9,931 | 23% | 11,784 | 18% | 15,252 |
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | 5:15 PM to 6:15 PM | 1 | 14.0 | 2,363 | 16% | 15,200 | 15% | 15,400 | 12% | 20,300 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 315.7 | 153,127 | 39% | 392,023 | 38% | 399,016 | 29% | 533,062 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Manhattan, by track](peak_loads-out-of-manhattan.svg)
 
 </details>
 
@@ -418,6 +432,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into the core (Manhattan below 60 St), by track](peak_loads-into-the-core.svg)
+
+</details>
+
 ## Out of the core (Manhattan below 60 St)
 
 <details>
@@ -446,6 +467,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 5,381 | 38% | 14,296 | 30% | 18,026 | 21% | 25,038 |
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | 5:00 PM to 6:00 PM | R | 10.0 | 2,893 | 23% | 12,500 | 20% | 14,500 | 15% | 19,650 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 354.0 | 183,642 | 41% | 446,446 | 41% | 448,909 | 31% | 600,113 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of the core (Manhattan below 60 St), by track](peak_loads-out-of-the-core.svg)
 
 </details>
 
@@ -481,6 +509,13 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Midtown (34 St to 60 St), by track](peak_loads-into-midtown.svg)
+
+</details>
+
 ## Out of Midtown (34 St to 60 St)
 
 <details>
@@ -510,5 +545,12 @@ Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/pea
 | 8 Av local | 59 St-Columbus Circle | 72 St | 5:15 PM to 6:15 PM | B, C | 13.0 | 5,381 | 38% | 14,296 | 30% | 18,026 | 21% | 25,038 |
 | Broadway local | 34 St-Herald Sq | 28 St | 8:45 AM to 9:45 AM | R, W | 16.0 | 4,590 | 25% | 18,480 | 20% | 22,800 | 15% | 30,216 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 368.6 | 188,996 | 41% | 466,562 | 40% | 468,108 | 30% | 624,569 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Midtown (34 St to 60 St), by track](peak_loads-out-of-midtown.svg)
 
 </details>

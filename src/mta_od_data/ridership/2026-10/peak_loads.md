@@ -356,6 +356,13 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Manhattan, by track](peak_loads-into-manhattan.svg)
+
+</details>
+
 ## Out of Manhattan
 
 <details>
@@ -383,6 +390,13 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 | Concourse express | 145 St | 161 St-Yankee Stadium | 5:15 PM to 6:15 PM | D | 9.0 | 3,017 | 28% | 10,840 | 24% | 12,600 | 19% | 16,308 |
 | Broadway-7 Av: Van Cortlandt Park-242 St to 96 St | 215 St | Marble Hill-225 St | 5:00 PM to 6:00 PM | 1 | 13.0 | 2,759 | 20% | 13,900 | 19% | 14,300 | 15% | 18,850 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 322.0 | 172,119 | 43% | 399,047 | 42% | 406,388 | 32% | 542,997 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Manhattan, by track](peak_loads-out-of-manhattan.svg)
 
 </details>
 
@@ -417,6 +431,13 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into the core (Manhattan below 60 St), by track](peak_loads-into-the-core.svg)
+
+</details>
+
 ## Out of the core (Manhattan below 60 St)
 
 <details>
@@ -445,6 +466,13 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 | 63 St: 21 St-Queensbridge to 57 St | 57 St | Lexington Av/63 St | 5:15 PM to 6:15 PM | M | 9.0 | 3,610 | 42% | 8,680 | 35% | 10,440 | 26% | 14,148 |
 | Broadway: Whitehall St-South Ferry to DeKalb Av | Whitehall St-South Ferry | Court St | 5:15 PM to 6:15 PM | R | 10.0 | 3,160 | 25% | 12,500 | 22% | 14,500 | 16% | 19,650 |
 | **All, in its busiest hour** | | | 5:15 PM to 6:15 PM | | 356.0 | 208,613 | 46% | 448,810 | 46% | 451,214 | 35% | 603,254 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of the core (Manhattan below 60 St), by track](peak_loads-out-of-the-core.svg)
 
 </details>
 
@@ -480,6 +508,13 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 
 </details>
 
+<details open>
+<summary>The chart</summary>
+
+![Into Midtown (34 St to 60 St), by track](peak_loads-into-midtown.svg)
+
+</details>
+
 ## Out of Midtown (34 St to 60 St)
 
 <details>
@@ -509,5 +544,12 @@ Produced by `mta-od-data peak-loads --month 2026-10 --markdown-out src/mta_od_da
 | Broadway local | 34 St-Herald Sq | 28 St | 8:15 AM to 9:15 AM | R, W | 17.0 | 5,688 | 28% | 20,500 | 23% | 24,300 | 18% | 32,334 |
 | 63 St: 21 St-Queensbridge to 57 St | 57 St | Lexington Av/63 St | 5:15 PM to 6:15 PM | M | 9.0 | 3,610 | 42% | 8,680 | 35% | 10,440 | 26% | 14,148 |
 | **All, in its busiest hour** | | | 5:00 PM to 6:00 PM | | 378.0 | 215,428 | 45% | 478,825 | 45% | 479,912 | 34% | 640,549 |
+
+</details>
+
+<details open>
+<summary>The chart</summary>
+
+![Out of Midtown (34 St to 60 St), by track](peak_loads-out-of-midtown.svg)
 
 </details>

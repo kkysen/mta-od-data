@@ -29,6 +29,7 @@ from mta_od_data.ridership import (
     write,
 )
 from mta_od_data.ridership.charts import Chart
+from mta_od_data.ridership.charts import cells as chart_cells
 from mta_od_data.ridership.peak_loads_compute import (
     Load,
     Peak,
@@ -57,6 +58,8 @@ HEADS = [
     "% of AW3",
     "AW3",
 ]
+# The row of an area's every track together.
+ALL = "**All, in its busiest hour**"
 RULE = "llrl" + "r" * 8
 
 
@@ -136,7 +139,7 @@ def tables(got: PeakLoads, layout: Layout) -> dict[str, list[str]]:
             *layout.table("Track", sorted(area.tracks, key=by_riders)),
             # Every route's, so not naming them.
             table_row(
-                "**All, in its busiest hour**",
+                ALL,
                 "",
                 "",
                 *cells(replace(area.total, routes=())),
@@ -181,6 +184,41 @@ A track's trains are every route's that go over it.
 """
 
 
+def section_chart(
+    markdown_out: Path | None, section: str, table: list[str], subtitle: str
+) -> list[tuple[str, str]]:
+    """A section's chart, saved beside the report, by `save_charts`."""
+    slug, title = {
+        "By route": ("routes", "Each route's peak load point, each way"),
+        "By track": ("tracks", "Each track's peak load point, each way"),
+    }.get(section, (slugged(section), f"{section}, by track"))
+    # An area's total is many times any of its tracks, so it's not a bar with them.
+    rows = [row for row in table if not row.startswith(f"| {ALL} |")]
+    note = ""
+    for row in table[len(rows) :]:
+        total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
+        note = (
+            f"all, {total['Peak Hour']}: {total['Riders per Hour']} "
+            f"({total['% of Guideline']} of {total['Guideline']})"
+        )
+    chart = Chart(
+        slug,
+        title,
+        ["Riders per Hour", "Guideline"],
+        ["Riders per hour (% of guideline)", "Guideline capacity"],
+        note,
+        label=peak_label,
+        align="rmlr",
+        share="% of Guideline",
+    )
+    return save_charts(markdown_out, rows, 1, subtitle, [chart])
+
+
+def slugged(section: str) -> str:
+    """`Into Midtown (34 St to 59 St)` as `into-midtown`, for a file name."""
+    return section.partition(" (")[0].lower().replace("'", "").replace(" ", "-")
+
+
 @app.command()
 def peak_loads(
     ctx: Context,
@@ -218,28 +256,10 @@ def peak_loads(
     dates = sorted(row["date"] for row in read_manifest(manifest))
     evaders = " with fare evaders" if fare_evasion else ""
     subtitle = f"Average weekday{evaders}, {dates[0]} to {dates[-1]}"
-    charts: dict[str, list[tuple[str, str]]] = {}
-    for section, slug, title in [
-        ("By route", "routes", "Each route's peak load point, each way"),
-        ("By track", "tracks", "Each track's peak load point, each way"),
-    ]:
-        charts[section] = save_charts(
-            markdown_out,
-            sections[section],
-            1,
-            subtitle,
-            [
-                Chart(
-                    slug,
-                    title,
-                    ["Riders per Hour", "Guideline"],
-                    ["Riders per hour (% of guideline)", "Guideline capacity"],
-                    label=peak_label,
-                    align="rmlr",
-                    share="% of Guideline",
-                )
-            ],
-        )
+    charts = {
+        section: section_chart(markdown_out, section, table, subtitle)
+        for section, table in sections.items()
+    }
     per_car = [
         table_row("Car", "Seats", "AW2", "AW3"),
         table_rule("lrrr"),

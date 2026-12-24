@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1157" height="808" viewBox="0 0 1157 808" role="img" aria-label="Out of the core (Manhattan below 60 St), by track">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16.0" y="31.0" class="title">Out of the core (Manhattan below 60 St), by track</text>
+<text x="16.0" y="51.0">Average weekday with fare evaders, 2026-10-15 to 2026-10-21; all, 5:15 PM to 6:15 PM: 208,613 (46% of 448,810)</text>
+<rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34.0" y="74.0">Riders per hour (% of guideline)</text>
+<rect class="s1" x="265.2" y="64" width="12" height="12" rx="2"/>
+<text x="283.2" y="74.0">Guideline capacity</text>
+<line class="grid" x1="576.0" x2="576.0" y1="84" y2="768"/>
+<text x="576.0" y="784.0" text-anchor="middle">0</text>
+<line class="grid" x1="672.0" x2="672.0" y1="84" y2="768"/>
+<text x="672.0" y="784.0" text-anchor="middle">10,000</text>
+<line class="grid" x1="768.0" x2="768.0" y1="84" y2="768"/>
+<text x="768.0" y="784.0" text-anchor="middle">20,000</text>
+<line class="grid" x1="864.0" x2="864.0" y1="84" y2="768"/>
+<text x="864.0" y="784.0" text-anchor="middle">30,000</text>
+<line class="grid" x1="960.0" x2="960.0" y1="84" y2="768"/>
+<text x="960.0" y="784.0" text-anchor="middle">40,000</text>
+<line class="grid" x1="1056.0" x2="1056.0" y1="84" y2="768"/>
+<text x="1056.0" y="784.0" text-anchor="middle">50,000</text>
+<text x="174.4" y="109.0" class="label" text-anchor="end">Lexington Av/53 St</text>
+<text x="205.5" y="109.0" class="label" text-anchor="middle">F, E</text>
+<text x="236.6" y="109.0" class="label" text-anchor="start">Court Sq-23 St</text>
+<text x="568.0" y="109.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,92.0h234.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-234.8z"><title>Lexington Av/53 St F, E Court Sq-23 St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 24,871 (60%)</title></path>
+<text x="818.8" y="102.0">24,871 (60%)</text>
+<path class="s1" d="M576.0,106.0h395.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-395.8z"><title>Lexington Av/53 St F, E Court Sq-23 St 5:15 PM to 6:15 PM, Guideline capacity: 41,650</title></path>
+<text x="979.8" y="116.0">41,650</text>
+<text x="174.4" y="143.0" class="label" text-anchor="end">1 Av</text>
+<text x="205.5" y="143.0" class="label" text-anchor="middle">L</text>
+<text x="236.6" y="143.0" class="label" text-anchor="start">Bedford Av</text>
+<text x="568.0" y="143.0" class="label" text-anchor="end">5:30 PM to 6:30 PM</text>
+<path class="s0" d="M576.0,126.0h149.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-149.3z"><title>1 Av L Bedford Av 5:30 PM to 6:30 PM, Riders per hour (% of guideline): 15,966 (76%)</title></path>
+<text x="733.3" y="136.0">15,966 (76%)</text>
+<path class="s1" d="M576.0,140.0h196.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.4z"><title>1 Av L Bedford Av 5:30 PM to 6:30 PM, Guideline capacity: 20,880</title></path>
+<text x="780.4" y="150.0">20,880</text>
+<text x="174.4" y="177.0" class="label" text-anchor="end">Fulton St</text>
+<text x="205.5" y="177.0" class="label" text-anchor="middle">A, C</text>
+<text x="236.6" y="177.0" class="label" text-anchor="start">High St</text>
+<text x="568.0" y="177.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,160.0h141.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-141.1z"><title>Fulton St A, C High St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 15,114 (52%)</title></path>
+<text x="725.1" y="170.0">15,114 (52%)</text>
+<path class="s1" d="M576.0,174.0h274.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-274.8z"><title>Fulton St A, C High St 5:15 PM to 6:15 PM, Guideline capacity: 29,037</title></path>
+<text x="858.8" y="184.0">29,037</text>
+<text x="174.4" y="211.0" class="label" text-anchor="end">59 St</text>
+<text x="205.5" y="211.0" class="label" text-anchor="middle">4, 5</text>
+<text x="236.6" y="211.0" class="label" text-anchor="start">86 St</text>
+<text x="568.0" y="211.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,194.0h132.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-132.6z"><title>59 St 4, 5 86 St 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 14,233 (56%)</title></path>
+<text x="716.6" y="204.0">14,233 (56%)</text>
+<path class="s1" d="M576.0,208.0h237.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-237.9z"><title>59 St 4, 5 86 St 5:00 PM to 6:00 PM, Guideline capacity: 25,200</title></path>
+<text x="821.9" y="218.0">25,200</text>
+<text x="174.4" y="245.0" class="label" text-anchor="end">Times Sq-42 St</text>
+<text x="205.5" y="245.0" class="label" text-anchor="middle">2, 3</text>
+<text x="236.6" y="245.0" class="label" text-anchor="start">72 St</text>
+<text x="568.0" y="245.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,228.0h129.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-129.6z"><title>Times Sq-42 St 2, 3 72 St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 13,919 (70%)</title></path>
+<text x="713.6" y="238.0">13,919 (70%)</text>
+<path class="s1" d="M576.0,242.0h188.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.0z"><title>Times Sq-42 St 2, 3 72 St 5:15 PM to 6:15 PM, Guideline capacity: 20,000</title></path>
+<text x="772.0" y="252.0">20,000</text>
+<text x="174.4" y="279.0" class="label" text-anchor="end">Canal St</text>
+<text x="205.5" y="279.0" class="label" text-anchor="middle">N, Q</text>
+<text x="236.6" y="279.0" class="label" text-anchor="start">DeKalb Av / Atlantic Av</text>
+<text x="568.0" y="279.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,262.0h128.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-128.8z"><title>Canal St N, Q DeKalb Av / Atlantic Av 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 13,836 (64%)</title></path>
+<text x="712.8" y="272.0">13,836 (64%)</text>
+<path class="s1" d="M576.0,276.0h204.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-204.1z"><title>Canal St N, Q DeKalb Av / Atlantic Av 5:00 PM to 6:00 PM, Guideline capacity: 21,680</title></path>
+<text x="788.1" y="286.0">21,680</text>
+<text x="174.4" y="313.0" class="label" text-anchor="end">Grand Central-42 St</text>
+<text x="205.5" y="313.0" class="label" text-anchor="middle">7, 7X</text>
+<text x="236.6" y="313.0" class="label" text-anchor="start">Vernon Blvd-Jackson Av</text>
+<text x="568.0" y="313.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,296.0h127.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-127.1z"><title>Grand Central-42 St 7, 7X Vernon Blvd-Jackson Av 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 13,660 (43%)</title></path>
+<text x="711.1" y="306.0">13,660 (43%)</text>
+<path class="s1" d="M576.0,310.0h298.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-298.0z"><title>Grand Central-42 St 7, 7X Vernon Blvd-Jackson Av 5:15 PM to 6:15 PM, Guideline capacity: 31,460</title></path>
+<text x="882.0" y="320.0">31,460</text>
+<text x="174.4" y="347.0" class="label" text-anchor="end">Lexington Av/59 St</text>
+<text x="205.5" y="347.0" class="label" text-anchor="middle">R, W, N</text>
+<text x="236.6" y="347.0" class="label" text-anchor="start">Queensboro Plaza / Queens Plaza</text>
+<text x="568.0" y="347.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,330.0h119.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.8z"><title>Lexington Av/59 St R, W, N Queensboro Plaza / Queens Plaza 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 12,899 (48%)</title></path>
+<text x="703.8" y="340.0">12,899 (48%)</text>
+<path class="s1" d="M576.0,344.0h252.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-252.9z"><title>Lexington Av/59 St R, W, N Queensboro Plaza / Queens Plaza 5:00 PM to 6:00 PM, Guideline capacity: 26,760</title></path>
+<text x="836.9" y="354.0">26,760</text>
+<text x="174.4" y="381.0" class="label" text-anchor="end">59 St-Columbus Circle</text>
+<text x="205.5" y="381.0" class="label" text-anchor="middle">A, D</text>
+<text x="236.6" y="381.0" class="label" text-anchor="start">125 St</text>
+<text x="568.0" y="381.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,364.0h104.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.4z"><title>59 St-Columbus Circle A, D 125 St 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 11,292 (52%)</title></path>
+<text x="688.4" y="374.0">11,292 (52%)</text>
+<path class="s1" d="M576.0,378.0h205.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.1z"><title>59 St-Columbus Circle A, D 125 St 5:00 PM to 6:00 PM, Guideline capacity: 21,780</title></path>
+<text x="789.1" y="388.0">21,780</text>
+<text x="174.4" y="415.0" class="label" text-anchor="end">Grand St</text>
+<text x="205.5" y="415.0" class="label" text-anchor="middle">B, D</text>
+<text x="236.6" y="415.0" class="label" text-anchor="start">DeKalb Av / Atlantic Av</text>
+<text x="568.0" y="415.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,398.0h92.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-92.6z"><title>Grand St B, D DeKalb Av / Atlantic Av 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 10,060 (50%)</title></path>
+<text x="676.6" y="408.0">10,060 (50%)</text>
+<path class="s1" d="M576.0,412.0h189.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-189.2z"><title>Grand St B, D DeKalb Av / Atlantic Av 5:00 PM to 6:00 PM, Guideline capacity: 20,130</title></path>
+<text x="773.2" y="422.0">20,130</text>
+<text x="174.4" y="449.0" class="label" text-anchor="end">59 St</text>
+<text x="205.5" y="449.0" class="label" text-anchor="middle">6</text>
+<text x="236.6" y="449.0" class="label" text-anchor="start">68 St-Hunter College</text>
+<text x="568.0" y="449.0" class="label" text-anchor="end">7:45 AM to 8:45 AM</text>
+<path class="s0" d="M576.0,432.0h80.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-80.3z"><title>59 St 6 68 St-Hunter College 7:45 AM to 8:45 AM, Riders per hour (% of guideline): 8,782 (47%)</title></path>
+<text x="664.3" y="442.0">8,782 (47%)</text>
+<path class="s1" d="M576.0,446.0h175.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.5z"><title>59 St 6 68 St-Hunter College 7:45 AM to 8:45 AM, Guideline capacity: 18,700</title></path>
+<text x="759.5" y="456.0">18,700</text>
+<text x="174.4" y="483.0" class="label" text-anchor="end">East Broadway</text>
+<text x="205.5" y="483.0" class="label" text-anchor="middle">F, FX</text>
+<text x="236.6" y="483.0" class="label" text-anchor="start">York St</text>
+<text x="568.0" y="483.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,466.0h78.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-78.5z"><title>East Broadway F, FX York St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 8,592 (53%)</title></path>
+<text x="662.5" y="476.0">8,592 (53%)</text>
+<path class="s1" d="M576.0,480.0h151.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-151.5z"><title>East Broadway F, FX York St 5:15 PM to 6:15 PM, Guideline capacity: 16,200</title></path>
+<text x="735.5" y="490.0">16,200</text>
+<text x="174.4" y="517.0" class="label" text-anchor="end">59 St-Columbus Circle</text>
+<text x="205.5" y="517.0" class="label" text-anchor="middle">1</text>
+<text x="236.6" y="517.0" class="label" text-anchor="start">66 St-Lincoln Center</text>
+<text x="568.0" y="517.0" class="label" text-anchor="end">5:45 PM to 6:45 PM</text>
+<path class="s0" d="M576.0,500.0h75.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-75.8z"><title>59 St-Columbus Circle 1 66 St-Lincoln Center 5:45 PM to 6:45 PM, Riders per hour (% of guideline): 8,311 (50%)</title></path>
+<text x="659.8" y="510.0">8,311 (50%)</text>
+<path class="s1" d="M576.0,514.0h154.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-154.4z"><title>59 St-Columbus Circle 1 66 St-Lincoln Center 5:45 PM to 6:45 PM, Guideline capacity: 16,500</title></path>
+<text x="738.4" y="524.0">16,500</text>
+<text x="174.4" y="551.0" class="label" text-anchor="end">Delancey St-Essex St</text>
+<text x="205.5" y="551.0" class="label" text-anchor="middle">M, J, Z</text>
+<text x="236.6" y="551.0" class="label" text-anchor="start">Marcy Av</text>
+<text x="568.0" y="551.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,534.0h71.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-71.0z"><title>Delancey St-Essex St M, J, Z Marcy Av 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 7,816 (44%)</title></path>
+<text x="655.0" y="544.0">7,816 (44%)</text>
+<path class="s1" d="M576.0,548.0h168.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-168.0z"><title>Delancey St-Essex St M, J, Z Marcy Av 5:15 PM to 6:15 PM, Guideline capacity: 17,920</title></path>
+<text x="752.0" y="558.0">17,920</text>
+<text x="174.4" y="585.0" class="label" text-anchor="end">Bowling Green</text>
+<text x="205.5" y="585.0" class="label" text-anchor="middle">4, 5</text>
+<text x="236.6" y="585.0" class="label" text-anchor="start">Borough Hall</text>
+<text x="568.0" y="585.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,568.0h67.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-67.7z"><title>Bowling Green 4, 5 Borough Hall 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 7,464 (28%)</title></path>
+<text x="651.7" y="578.0">7,464 (28%)</text>
+<path class="s1" d="M576.0,582.0h250.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-250.4z"><title>Bowling Green 4, 5 Borough Hall 5:15 PM to 6:15 PM, Guideline capacity: 26,500</title></path>
+<text x="834.4" y="592.0">26,500</text>
+<text x="174.4" y="619.0" class="label" text-anchor="end">57 St-7 Av</text>
+<text x="205.5" y="619.0" class="label" text-anchor="middle">Q, N</text>
+<text x="236.6" y="619.0" class="label" text-anchor="start">Lexington Av/63 St</text>
+<text x="568.0" y="619.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,602.0h67.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-67.4z"><title>57 St-7 Av Q, N Lexington Av/63 St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 7,434 (55%)</title></path>
+<text x="651.4" y="612.0">7,434 (55%)</text>
+<path class="s1" d="M576.0,616.0h125.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-125.8z"><title>57 St-7 Av Q, N Lexington Av/63 St 5:15 PM to 6:15 PM, Guideline capacity: 13,520</title></path>
+<text x="709.8" y="626.0">13,520</text>
+<text x="174.4" y="653.0" class="label" text-anchor="end">Wall St</text>
+<text x="205.5" y="653.0" class="label" text-anchor="middle">2, 3</text>
+<text x="236.6" y="653.0" class="label" text-anchor="start">Clark St</text>
+<text x="568.0" y="653.0" class="label" text-anchor="end">5:00 PM to 6:00 PM</text>
+<path class="s0" d="M576.0,636.0h60.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.2z"><title>Wall St 2, 3 Clark St 5:00 PM to 6:00 PM, Riders per hour (% of guideline): 6,687 (38%)</title></path>
+<text x="644.2" y="646.0">6,687 (38%)</text>
+<path class="s1" d="M576.0,650.0h165.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-165.0z"><title>Wall St 2, 3 Clark St 5:00 PM to 6:00 PM, Guideline capacity: 17,600</title></path>
+<text x="749.0" y="660.0">17,600</text>
+<text x="174.4" y="687.0" class="label" text-anchor="end">59 St-Columbus Circle</text>
+<text x="205.5" y="687.0" class="label" text-anchor="middle">B, C</text>
+<text x="236.6" y="687.0" class="label" text-anchor="start">72 St</text>
+<text x="568.0" y="687.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,670.0h50.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-50.9z"><title>59 St-Columbus Circle B, C 72 St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 5,723 (40%)</title></path>
+<text x="634.9" y="680.0">5,723 (40%)</text>
+<path class="s1" d="M576.0,684.0h133.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-133.2z"><title>59 St-Columbus Circle B, C 72 St 5:15 PM to 6:15 PM, Guideline capacity: 14,296</title></path>
+<text x="717.2" y="694.0">14,296</text>
+<text x="174.4" y="721.0" class="label" text-anchor="end">57 St</text>
+<text x="205.5" y="721.0" class="label" text-anchor="middle">M</text>
+<text x="236.6" y="721.0" class="label" text-anchor="start">Lexington Av/63 St</text>
+<text x="568.0" y="721.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,704.0h30.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-30.7z"><title>57 St M Lexington Av/63 St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 3,610 (42%)</title></path>
+<text x="614.7" y="714.0">3,610 (42%)</text>
+<path class="s1" d="M576.0,718.0h79.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.3z"><title>57 St M Lexington Av/63 St 5:15 PM to 6:15 PM, Guideline capacity: 8,680</title></path>
+<text x="663.3" y="728.0">8,680</text>
+<text x="174.4" y="755.0" class="label" text-anchor="end">Whitehall St-South Ferry</text>
+<text x="205.5" y="755.0" class="label" text-anchor="middle">R</text>
+<text x="236.6" y="755.0" class="label" text-anchor="start">Court St</text>
+<text x="568.0" y="755.0" class="label" text-anchor="end">5:15 PM to 6:15 PM</text>
+<path class="s0" d="M576.0,738.0h26.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-26.3z"><title>Whitehall St-South Ferry R Court St 5:15 PM to 6:15 PM, Riders per hour (% of guideline): 3,160 (25%)</title></path>
+<text x="610.3" y="748.0">3,160 (25%)</text>
+<path class="s1" d="M576.0,752.0h116.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-116.0z"><title>Whitehall St-South Ferry R Court St 5:15 PM to 6:15 PM, Guideline capacity: 12,500</title></path>
+<text x="700.0" y="762.0">12,500</text>
+</svg>
