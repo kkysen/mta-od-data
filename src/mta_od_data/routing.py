@@ -45,10 +45,13 @@ MANIFEST_FIELDS = [
 ]
 
 
-def pick_dates(gtfs_dir: Path, start: date, end: date) -> list[Pick]:
+def pick_dates(
+    gtfs_dir: Path, start: date, end: date, weekends: bool = False
+) -> list[Pick]:
     """A representative date per (month, weekday) from `start` to `end`,
+    Monday to Friday, or to Sunday with `weekends`,
     with the latest feed version in `gtfs_dir` covering it."""
-    return pick_weekdays(load_versions(gtfs_dir), start, end)
+    return pick_weekdays(load_versions(gtfs_dir), start, end, weekends)
 
 
 def route_range(

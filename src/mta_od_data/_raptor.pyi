@@ -41,7 +41,7 @@ class AssignSummary:
 
 def load_versions(dir: StrPath) -> list[Version]: ...
 def pick_weekdays(
-    versions: list[Version], start: date, end: date
+    versions: list[Version], start: date, end: date, weekends: bool = False
 ) -> list[tuple[date, Version, int]]: ...
 def assign_date(
     version: Version,

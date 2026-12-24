@@ -524,22 +524,28 @@ fn py_load_versions(py: Python<'_>, dir: PathBuf) -> Result<Vec<Version>> {
     py.detach(|| load_versions(&dir))
 }
 
-/// For each (month, weekday Monday to Friday) in `[start, end]`,
+/// For each (month, weekday) in `[start, end]`, Monday to Friday,
+/// or to Sunday with `weekends`,
 /// its representative date, the version to route it on,
 /// and how many of the month's dates in the range fall on that weekday.
 #[pyfunction(name = "pick_weekdays")]
+#[pyo3(signature = (versions, start, end, weekends = false))]
 fn py_pick_weekdays<'py>(
     versions: Vec<Bound<'py, Version>>,
     start: Date,
     end: Date,
+    weekends: bool,
 ) -> Result<Vec<(Date, Bound<'py, Version>, usize)>> {
-    let weekdays = [
+    let mut weekdays = vec![
         Weekday::Monday,
         Weekday::Tuesday,
         Weekday::Wednesday,
         Weekday::Thursday,
         Weekday::Friday,
     ];
+    if weekends {
+        weekdays.extend([Weekday::Saturday, Weekday::Sunday]);
+    }
     let refs: Vec<&Version> = versions.iter().map(Bound::get).collect();
     let picks = pick_dates(&refs, start, end, &weekdays)?;
     Ok(picks
