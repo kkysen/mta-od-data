@@ -6,9 +6,9 @@ on:
   pull_request:
 
 env:
-  # Not `target-cpu=native`, as in `.cargo/config.toml`, which this overrides:
+  # This overrides the `target-cpu=native` in `.cargo/config.toml`:
   # the runners' CPUs differ, and crates cached from one must run on the others.
-  # AVX2, FMA, and BMI2, but not AVX-512, which not every runner has.
+  # `x86-64-v3` has AVX2, FMA, and BMI2, but not AVX-512, which not every runner has.
   RUSTFLAGS: -C target-cpu=x86-64-v3
 
 jobs:
@@ -22,29 +22,30 @@ jobs:
         with:
           enable-cache: true
 
-      # The crates `raptor` depends on, compiled, until `Cargo.lock` or `rustc` changes.
+      # Caches the compiled crates that `raptor` depends on,
+      # until `Cargo.lock` or `rustc` changes.
       - uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: extension
 
-      # What's cut from Geofabrik's pinned 500 MB street map, a few megabytes,
-      # so that it's downloaded and cut only when what's cut changes:
-      # its pin, the code cutting it, or its versions.
+      # Caches the few megabytes cut from Geofabrik's pinned 500 MB street map,
+      # so that the map is downloaded and cut only when the cut would change:
+      # because of its pin, the code cutting it, or package versions.
       # `check` reads the subway, and `reports` the streets.
-      # A cut no longer right is never read, as the program keys each itself,
-      # so a key here that misses a change only costs the download.
+      # An outdated cut is never read, as the program keys each one itself,
+      # so if the key here misses a change, the only cost is the download.
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/mta-od-data/subway-map
           key: subway-map-${{ hashFiles('src/mta_od_data/platforms.py', 'src/mta_od_data/osm_cuts.py', 'data/stations.csv', 'uv.lock') }}
 
-      # Every GTFS feed version, each pinned too.
+      # Caches every GTFS feed version, all of which are pinned too.
       - uses: actions/cache@v6.1.0
         with:
           path: data/gtfs
           key: gtfs-${{ hashFiles('src/mta_od_data/gtfs_versions.json5') }}
 
-      # Apart from what first uses it, so that its time shows.
+      # A separate step from the first one that needs it, so that the build time shows.
       - name: build
         run: uv sync
 
@@ -60,15 +61,16 @@ jobs:
       - name: pyrefly
         run: uv run pyrefly check
 
-      # Every test builds what it reads: the GTFS feeds, the OSM extract, and the rest.
-      # Nothing skips, so a missing input fails CI.
+      # Each test builds what it reads: the GTFS feeds, the OSM extract, and the rest.
+      # No test skips, so a missing input fails CI.
       - name: pytest
         env:
           GH_TOKEN: ${{ github.token }}
         run: uv run pytest --ignore tests/test_analyze_snapshots.py --durations 10
 
-  # What the reports are made from, hashed, and whether they've passed on the same before,
-  # in this PR or on `main`, which `reports-passed` records.
+  # Hashes what the reports are made from,
+  # and checks whether they've passed on the same inputs before, in this PR or on `main`.
+  # The `reports-passed` job records that.
   inputs:
     runs-on: ubuntu-latest
     outputs:
@@ -77,11 +79,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Everything tracked but what's listed here as not going into the reports,
-      # so that a new file counts until it's listed: missing one would pass a stale report.
+      # The hash covers every tracked file except those listed here as not going into the reports.
+      # A new file therefore counts until it's listed,
+      # as missing one would let a stale report pass.
       # This file counts, so that a change to these jobs runs them.
-      # And the OD Parquets, by their hashes on the release.
-      # Not `rustc`: only `main`, which always checks the reports, notices it change.
+      # The hash also covers the OD Parquets, by their hashes on the release.
+      # It doesn't cover `rustc`:
+      # only `main`, which always checks the reports, notices it change.
       - name: hash
         id: key
         shell: bash
@@ -106,21 +110,23 @@ jobs:
           key: ${{ steps.key.outputs.key }}
           lookup-only: true
 
-  # Every report builds what it reads, as its command does:
+  # Each report builds what it reads, as its command does:
   # the OD Parquet from its release asset (see `README.md`, with `gh`, hence the token),
   # the GTFS feeds and OSM extract, and the routings.
   # The `full` reports, over all their dates, are checked only here, not by a git hook.
-  # Split by the routing they read: `junctions` reads its own, of 2026,
-  # and the rest share 2025's, which `free-transfers` compares with another, on the streets.
-  # So 2025's is routed twice, a fifth more work in all,
-  # but the longest job does a third less than with those two together.
-  # The last job is all that the others aren't, so no report is left out.
-  # A PR skips them if they've passed on the same inputs; `main` never does.
+  # The jobs are split by the routing they read.
+  # `junctions` reads its own routing, of 2026.
+  # The rest share the 2025 routing,
+  # which `free-transfers` compares with another one, with walks on the streets.
+  # So 2025 is routed twice, a fifth more work in all,
+  # but the longest job does a third less than if those two ran together.
+  # The last job runs everything the others don't, so no report is left out.
+  # A PR skips these jobs if they've passed on the same inputs; `main` never does.
   reports:
     needs: inputs
     if: github.event_name != 'pull_request' || needs.inputs.outputs.passed != 'true'
     strategy:
-      # One's failing says nothing of the others'.
+      # One job failing says nothing about the others.
       fail-fast: false
       matrix:
         include:
@@ -144,7 +150,7 @@ jobs:
           shared-key: extension
 
       - uses: actions/cache@v6.1.0
-        # The only one that walks the streets.
+        # Only this job walks the streets.
         if: matrix.name == 'free-transfers'
         with:
           path: ~/.cache/mta-od-data/streets
@@ -155,7 +161,7 @@ jobs:
           path: data/gtfs
           key: gtfs-${{ hashFiles('src/mta_od_data/gtfs_versions.json5') }}
 
-      # The runners' CPUs differ, and so do these times.
+      # The runners' CPUs differ, and so the times below differ too.
       - name: CPU
         run: lscpu
 
@@ -168,7 +174,7 @@ jobs:
           SELECT: ${{ matrix.select }}
         run: uv run pytest tests/test_analyze_snapshots.py -k "$SELECT" --durations 0
 
-  # Records that every report passed on these inputs: an empty file, cached by their hash.
+  # Records that every report passed on these inputs, as an empty file cached by their hash.
   # Skipped when `reports` failed or was itself skipped.
   reports-passed:
     needs: [inputs, reports]

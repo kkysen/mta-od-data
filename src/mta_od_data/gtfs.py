@@ -44,9 +44,9 @@ def dataset_url(dataset_id: str) -> str:
 
 
 def service_range(zip_path: Path) -> tuple[str, str]:
-    """The span of `calendar.txt`'s service periods, as `YYYYMMDD`.
+    """The first and last dates of the service periods in `calendar.txt`, as `YYYYMMDD`.
 
-    Not `feed_info.txt`, which older versions don't have.
+    This doesn't use `feed_info.txt`, which older versions don't have.
     """
     with ZipFile(zip_path) as z, z.open("calendar.txt") as f:
         rows = list(DictReader(TextIOWrapper(f, encoding="utf-8-sig")))
@@ -56,8 +56,8 @@ def service_range(zip_path: Path) -> tuple[str, str]:
 def fetch_version(
     dataset_id: str, expected_sha256: str, out_dir: Path, *, force: bool
 ) -> None:
-    """The zip of `dataset_id` in `out_dir`, fetched if missing or `force`d,
-    and checked against `expected_sha256` either way."""
+    """Fetches the zip of `dataset_id` into `out_dir` if it's missing or `force` is set,
+    and checks it against `expected_sha256` either way."""
     out = out_dir / f"{dataset_id}.zip"
     if out.exists() and not force:
         print(f"skip: {out} already exists (use --force to refetch)")
@@ -65,8 +65,8 @@ def fetch_version(
     else:
         url = dataset_url(dataset_id)
         print(f"fetching {url}")
-        # Downloaded beside `out` and renamed into place,
-        # so an interrupted fetch never leaves a truncated zip that looks done.
+        # Download next to `out` and rename into place,
+        # so an interrupted fetch never leaves a truncated zip that looks complete.
         part = out.with_suffix(".zip.part")
         retrieve(url, part)
         # A bad download is left as `.zip.part`, never as the zip.

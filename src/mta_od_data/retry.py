@@ -28,9 +28,10 @@ def is_transient(error: BaseException) -> bool:
 def with_retries[T](
     attempt: Callable[[], T], transient: Callable[[Exception], bool], what: str
 ) -> T:
-    """`attempt()`, tried up to `ATTEMPTS` times in all while it fails with an error
-    that `transient` accepts, waiting 2 s, 8 s, then 32 s between tries.
-    The last error is raised once the tries run out."""
+    """Calls `attempt()`, up to `ATTEMPTS` times in total,
+    as long as it fails with an error that `transient` accepts.
+    It waits 2 s, 8 s, then 32 s between tries,
+    and raises the last error once the tries run out."""
     delay = FIRST_BACKOFF
     for number in range(1, ATTEMPTS + 1):
         try:
@@ -48,7 +49,7 @@ def with_retries[T](
 
 
 def retrieve(url: str, path: Path) -> None:
-    """Download `url` to `path`, overwriting what a failed try left there."""
+    """Download `url` to `path`, overwriting anything a failed try left there."""
     with_retries(lambda: urlretrieve(url, path), is_transient, f"downloading {url}")
 
 

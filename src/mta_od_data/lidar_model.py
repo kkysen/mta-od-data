@@ -1,25 +1,29 @@
-"""Text extracts of Sabrina Mielke's 3D station models
-(CC BY-SA 4.0, https://commons.wikimedia.org/wiki/User:Sjmielke),
-the Blender models she fitted to her iPhone LiDAR scans
+"""Makes text extracts of Sabrina Mielke's 3D station models
+(CC BY-SA 4.0, https://commons.wikimedia.org/wiki/User:Sjmielke).
+These are the Blender models she fitted to her iPhone LiDAR scans
 and drew her station maps from (`lidar`).
 
-A model is in metres, `z` up, at true heights where its levels aren't drawn apart,
-in its own frame, not tied to the ground: `lidar` fits it to OSM
-and walks its floors (`model_walks`).
+A model is in metres with `z` up,
+at true heights except where its levels are drawn apart.
+It has its own coordinate frame, not tied to the ground,
+so `lidar` fits it to OSM and walks its floors (`model_walks`).
 Its floors are filled outlines (Blender curves) at their heights,
-tilted for slopes and ramps,
-and its stairs and escalators are meshes, mostly one step repeated (Array modifiers).
-Every object is named, like `Q mezzanine` or `stairs L->Q dt bot`,
+tilted for slopes and ramps.
+Its stairs and escalators are meshes,
+mostly one step repeated by Array modifiers.
+Every object has a name, such as `Q mezzanine` or `stairs L->Q dt bot`,
 and floors outside the fare gates are named `outside` or `street`.
 
-The extract keeps, in each object's place in the model (Blender's world space):
-- each curve's outlines, as Blender draws them, within a centimetre;
-- each mesh's bounds, and the middles of its lowest and highest points,
-  a stair's bottom and top, with its Array modifiers applied;
-- each object's collections, and any modifiers it doesn't apply.
+The extract records, in each object's position in the model (Blender's world space):
 
-The `.blend` files themselves aren't checked in,
-as they're binary and weren't published; their extracts are, in `lidar_maps/`.
+- Each curve's outlines, as Blender draws them, to within a centimetre.
+- Each mesh's bounds,
+  and the middles of its lowest and highest points (a stair's bottom and top),
+  with its Array modifiers applied.
+- Each object's collections, and any modifiers the extract doesn't apply.
+
+The `.blend` files aren't checked in, because they're binary and weren't published.
+Their extracts are checked in, in `lidar_maps/`.
 """
 
 import json
@@ -39,24 +43,25 @@ TABLES = Path(__file__).parent / "lidar_maps"
 # Blender's object types: mesh and curve.
 OB_MESH = 1
 OB_CURVE = 2
-# A curve's spline that closes on itself.
+# The flag for a spline that closes on itself.
 CU_NURB_CYCLIC = 1
 # Array modifier offsets: constant, relative to its mesh's size, and by an object.
 ARRAY_CONSTANT = 1
 ARRAY_RELATIVE = 2
 ARRAY_OBJECT = 4
 ARRAY_FIXED_COUNT = 0
-# A mesh's bottom and top: the middle of its points this near its lowest and highest.
+# A mesh's bottom and top are the middles of its points
+# within this distance, in metres, of its lowest and highest points.
 END_M = 0.25
-# Rounded to the centimetre, and outlines kept within a centimetre
-# of Blender's, with as few points as that needs.
+# Coordinates are rounded to the centimetre.
+# Outlines stay within a centimetre of Blender's, using as few points as that takes.
 DECIMALS = 2
 TOLERANCE_M = 0.01
 
 
 def world(ob: Block, b: Blend) -> np.ndarray:
-    """An object's transform to world space, from its saved matrix,
-    which Blender stores column by column."""
+    """An object's transform to world space, from its saved matrix.
+    Blender stores the matrix column by column."""
     return np.array(b.floats(ob, "obmat")).reshape(4, 4).T
 
 
@@ -65,8 +70,9 @@ def apply(m: np.ndarray, pts: np.ndarray) -> np.ndarray:
 
 
 def bezier(knots: np.ndarray, cyclic: bool, resolution: int) -> np.ndarray:
-    """A Bézier spline's points, `resolution` a segment, as Blender draws it,
-    from its knots' `(left handle, point, right handle)`."""
+    """The points of a Bézier spline, with `resolution` points per segment,
+    as Blender draws it.
+    Each knot is `(left handle, point, right handle)`."""
     n = len(knots)
     t = np.linspace(0, 1, resolution, endpoint=False)[:, None]
     out = []
@@ -85,8 +91,9 @@ def bezier(knots: np.ndarray, cyclic: bool, resolution: int) -> np.ndarray:
 
 
 def simplify(pts: np.ndarray) -> np.ndarray:
-    """Ramer-Douglas-Peucker: the fewest of a line's points
-    keeping it within `TOLERANCE_M` of all of them."""
+    """Ramer-Douglas-Peucker simplification:
+    a subset of a line's points whose line stays within `TOLERANCE_M`
+    of every original point."""
     keep = np.zeros(len(pts), bool)
     keep[[0, -1]] = True
     stack = [(0, len(pts) - 1)]
@@ -127,15 +134,15 @@ def curve_rings(ob: Block, b: Blend) -> list[np.ndarray]:
                 name = b.text(ob, "id.name")[2:]
                 raise ValueError(f"{name}: curve type {t} isn't read")
         pts = apply(world(ob, b), pts)
-        # A closed one's first point is kept as its last too.
+        # For a closed spline, repeat the first point at the end while simplifying.
         closed = np.vstack([pts, pts[:1]]) if cyclic else pts
         rings.append(simplify(closed)[:-1] if cyclic else simplify(closed))
     return rings
 
 
 def mesh_points(ob: Block, b: Blend) -> np.ndarray:
-    """A mesh's points, in its own frame, from its `position` attribute,
-    as Blender 4 saves them."""
+    """A mesh's points, in its own frame,
+    read from its `position` attribute, where Blender 4 saves them."""
     data = b.at[b.integer(ob, "data")]
     n = b.integer(data, "totvert")
     layers = b.at[b.integer(data, "vdata.layers")]
@@ -153,9 +160,9 @@ def modifiers(ob: Block, b: Blend) -> list[Block]:
 
 def array(pts: np.ndarray, mod: Block, b: Blend) -> np.ndarray | None:
     """A mesh's points repeated by an Array modifier with a fixed count,
-    or `None` if it fits a length or is offset by another object,
-    as a turnstile's struts turn about its hub.
-    Its `scale` is the relative offset, in multiples of the mesh's size."""
+    or `None` if the modifier fits a length or is offset by another object,
+    as the one that turns a turnstile's struts about its hub does.
+    The modifier's `scale` is its relative offset, in multiples of the mesh's size."""
     kinds = b.integer(mod, "offset_type")
     if b.integer(mod, "fit_type") != ARRAY_FIXED_COUNT or kinds & ARRAY_OBJECT:
         return None
@@ -234,7 +241,7 @@ def extract(path: Path) -> dict[str, Any]:
 
 
 def dumps(model: dict[str, Any]) -> str:
-    """JSON with a point a line, for small diffs."""
+    """JSON with one point per line, to keep diffs small."""
     text = json.dumps(model, indent=1, ensure_ascii=False)
     num = r"-?\d+(?:\.\d+)?(?:e-?\d+)?"
     return (
@@ -248,10 +255,10 @@ def lidar_model(
     blend: Annotated[Path, Argument(help="A station's `.blend` model")],
     out: Annotated[
         Path | None,
-        Option(help="Its extract; by default `lidar_maps/<its name>.json`"),
+        Option(help="Where to write the extract (default `lidar_maps/<name>.json`)"),
     ] = None,
 ) -> None:
-    """Extract a station's floors, stairs and escalators
+    """Extract a station's floors, stairs, and escalators
     from Sabrina Mielke's Blender model of it."""
     model = extract(blend)
     out = out or TABLES / f"{blend.stem}.json"

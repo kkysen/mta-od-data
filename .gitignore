@@ -19,24 +19,25 @@ src/mta_od_data/_raptor.*.so
 data/*
 
 # Small (~150K total) and needed by the analyze tests,
-# so checked in rather than refetched from `data.ny.gov` by `mta-od-data prepare`.
+# so checked in rather than refetched from `data.ny.gov` by `mta-od-data fetch od`.
 !data/complexes.csv
 !data/stations.csv
-# What `build station-access` reads from `data.ny.gov` (~900K),
-# so checked in, so that every checkout builds the same `station_access.csv`.
+# `build station-access` reads these from `data.ny.gov` (~900K).
+# They're checked in, so that every checkout builds the same `station_access.csv`.
 !data/entrances.csv
 !data/lifts.csv
-# The fare evasion rates (~700B), so that a report counting evaders
-# only changes with them when they're refetched and committed.
+# The fare evasion rates (~700B).
+# They're checked in, so that a report counting evaders changes
+# only when the rates are refetched and committed.
 !data/fare_evasion.csv
-# Reviewed on each rebuild by `mta-od-data access`, so checked in:
-# what the MTA or OSM change doesn't change routing until then.
+# Checked in, to be reviewed on each rebuild by `mta-od-data build station-access`.
+# Changes by the MTA or OSM don't change routing until then.
 !data/station_access.csv
 !data/platform_edges.csv
 # Hand-reviewed, so checked in rather than regenerated.
 !src/mta_od_data/station_ridership_complexes.csv
 # Small (~100K), and ~100 s to build from a ~500MB OSM extract,
-# so checked in rather than built by `mta-od-data fetch-platforms` on every checkout.
+# so checked in rather than built by `mta-od-data build platforms` on every checkout.
 !src/mta_od_data/ridership/platforms.csv
 !src/mta_od_data/ridership/platform_areas.csv
 !src/mta_od_data/ridership/stacked_platforms.csv

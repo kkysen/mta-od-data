@@ -1,50 +1,61 @@
 """
 How long it takes to get between the street and the platforms
-through each station entrance,
-for changing trains between stations on the streets:
-climbing or riding the station's depth or height, and through the fare gates,
-in `secs`.
-`raptor` adds the walk along the platform, at `raptor/assign.json5`'s speeds:
-in, none, as riders board right where the stairs reach the platform;
-out, the average from riders' spots along the train to the stairs,
-some planning their car to be near them and the rest anywhere (`cars`),
-as for changing trains on a platform.
-Where the stairs reach the platform is taken as `platform_ft` from its middle,
-the station's GTFS coordinate, in a straight line from the entrance,
-or its end if that's farther than half the platform,
-and the rest is a corridor walked both ways.
-The platform's length is that of the edge of the platform OpenStreetMap outlines
-where a stop's trains stop, each direction's its own,
-as an island's two edges differ where it curves,
-measured along the edge, so a curved one along the curve,
-and whole where OSM maps the platform in pieces, as Morris Park's.
-Each GTFS stop's edge, by direction and platform, is in `platform_edges.csv`,
-and each entrance's `length_ft` is the station's longest,
-for its stops whose platform isn't known.
-Where OSM outlines none of the station's platforms, it's a full-length train's:
-600 ft in the B Division, 510 ft in the A (IRT),
+through each station entrance.
+Routing uses these times when riders change between stations by walking on the streets.
+The time, in `secs`, covers climbing or riding the station's depth or height
+and passing through the fare gates.
+
+`raptor` adds the walk along the platform, at the speeds in `raptor/assign.json5`.
+On the way in, there is no walk,
+because riders board right where the stairs reach the platform.
+On the way out, the walk is the average distance to the stairs
+from where riders are along the train,
+with some riders picking a car near the stairs and the rest riding anywhere (`cars`),
+the same as for changing trains on a platform.
+
+`platform_ft` estimates where the stairs reach the platform:
+it is the straight-line distance from the entrance
+to the station's GTFS coordinate, which is taken as the middle of the platform.
+If that distance is more than half the platform's length,
+the stairs are taken to reach the platform at its end,
+and the rest of the distance is a corridor walked both ways.
+
+The platform's length is the length of the edge
+where a stop's trains stop, on the platform as OpenStreetMap outlines it.
+Each direction has its own length, because an island's two edges differ where it curves.
+The edge is measured along its curve.
+A platform that OSM maps in pieces, such as Morris Park's, is measured as a whole.
+`platform_edges.csv` lists each GTFS stop's edge length by direction and platform.
+Each entrance's `length_ft` is the station's longest edge,
+for stops whose platform isn't known.
+Where OSM outlines none of the station's platforms,
+the length is that of a full-length train:
+600 ft in the B Division, 510 ft in the A Division (IRT),
 and 300 ft on the Staten Island Railway, whose trains are half as long.
 
-The depth comes from, in order:
-depths published or counted elsewhere, for the few stations
-whose heights the MTA leaves blank or gives only part of (`DEPTHS`),
-the heights of the MTA's elevators and escalators,
-or if they cover only one part of the depth, that and a level (`ONE_PART_FT`),
-the levels OpenStreetMap puts the station's platforms on,
-in feet as the MTA's heights fit them,
-and last the station's structure.
+The depth comes from the first of these sources that has it:
 
-Moved from `subway-sheds`, as it was there but for its planned stations,
-and since walking along the platform too.
+1. Depths published or counted elsewhere (`DEPTHS`),
+   for the few stations where the MTA's heights are blank
+   or cover only part of the depth.
+2. The heights of the MTA's elevators and escalators.
+   If they cover only one part of the depth,
+   the other part is counted as one level (`ONE_PART_FT`).
+3. The level OpenStreetMap puts the station's platforms on,
+   converted to feet using the MTA's heights at stations that have both.
+4. The station's type of structure.
 
-OSM's platforms are read from Geofabrik's New York extract
-(`platforms.DEFAULT_EXTRACT`),
-through the subway cut from it (`platforms.subway_map`),
-each station's as `platforms.csv` matches them to its stops,
-and their levels from it too (`platform_levels`),
-and the MTA's entrances and elevators and escalators
-from their copies checked in to `data/`,
-so every input is pinned.
+This code was moved from `subway-sheds`.
+It works as it did there, except for that project's planned stations,
+and it has since gained the walk along the platform.
+
+Every input is pinned.
+OSM's platforms and their levels (`platform_levels`)
+are read from the subway map (`platforms.subway_map`)
+cut from Geofabrik's New York extract (`platforms.DEFAULT_EXTRACT`),
+and `platforms.csv` matches the platforms to each station's stops.
+The MTA's entrances, elevators, and escalators
+are read from the copies checked in to `data/`.
 """
 
 import re
@@ -91,14 +102,16 @@ from mta_od_data.prepare import (
 
 app = Typer()
 
-# The city, as `(south, west, north, east)`, for the platforms whose levels are read.
+# The city's bounds, as `(south, west, north, east)`.
+# Only platform levels inside them are read.
 CITY = (40.49, -74.27, 40.92, -73.68)
 
-# What routing reads: committed,
-# so that what the MTA or OSM change doesn't change routing
-# until it's rebuilt and reviewed.
+# The table routing reads.
+# It's committed, so changes by the MTA or OSM don't change routing
+# until the table is rebuilt and reviewed.
 TABLE = DATA / "station_access.csv"
-# Each stop's edge, by direction and platform, beside it, as `raptor` reads it.
+# Each stop's edge length, by direction and platform,
+# in a file next to the table, which `raptor` also reads.
 EDGES = TABLE.with_name("platform_edges.csv")
 EDGE_COLUMNS = ["stop", "platform", "length_ft"]
 COLUMNS = [
@@ -116,122 +129,130 @@ COLUMNS = [
     "secs",
 ]
 
-# Stairs, about 1 ft a second up or down, averaged: Fruin's walking speeds on stairs,
-# about 0.5 to 0.6 m/s along a 7 in riser's slope.
+# On stairs, riders climb or descend about 1 ft a second, averaging up and down.
+# This comes from Fruin's walking speeds on stairs,
+# about 0.5 to 0.6 m/s along the slope of stairs with 7 in risers.
 STAIRS_FT_PER_S = 1.0
-# Escalators at the 100 ft a minute that US code allows and NYC's run at,
-# riders standing,
-# half of it upwards on a 30 degree incline.
+# Escalators run at 100 ft a minute, which US code allows and NYC's use,
+# with riders standing.
+# On a 30 degree incline, half of that speed is vertical.
 ESCALATOR_FT_PER_S = 100 / 60 / 2
-# Elevators: half a minute's wait, as if they came every minute,
+# An elevator trip is a half-minute wait (as if one came every minute),
 # the doors, and the ride.
 ELEVATOR_WAIT_S = 30
 ELEVATOR_DOORS_S = 10
 ELEVATOR_FT_PER_S = 2.0
-# Through the fare gates and across to the stairs, once each way in or out.
+# The time through the fare gates and over to the stairs, counted once going in or out.
 GATES_S = 15
-# Deeper than this, no one takes stairs: the station's escalators or elevators instead.
+# Below this depth, no one takes the stairs:
+# riders use the station's escalators or elevators instead.
 DEEP_FT = 60
-# The walking speed of the street walks, for the long walks inside a station (`WALKS`).
+# Long walks inside a station (`WALKS`) use the same speed as walks on the street.
 WALK_FT_PER_S = 3 * 5280 / 3600
-# A platform's length where OSM outlines none of the station's:
-# a full-length train's, ten 60 ft cars in the B Division
-# and ten 51 ft cars in the A, the IRT's;
-# the Staten Island Railway's trains are half a B Division one.
+# The platform length where OSM outlines none of the station's platforms
+# is the length of a full-length train:
+# ten 60 ft cars in the B Division, or ten 51 ft cars in the A Division (IRT).
+# The Staten Island Railway's trains are half as long as a B Division train.
 B_DIVISION_FT = 600
 A_DIVISION_FT = 510
 SIR_FT = 300
-# How far a track beside a platform is from its outline, at most, in metres:
-# a train's side is about 1.6 m from its track's middle,
-# with room for OSM's tracks and outlines being a little off.
+# The farthest a track can be from a platform's outline and still be beside it,
+# in metres.
+# A train's side is about 1.6 m from the middle of its track,
+# and the extra allows for OSM's tracks and outlines being a little off.
 BESIDE_M = 6.0
-# How much farther from a track than its nearest corner
-# a platform's corners along its track edge can be, in metres,
-# as where OSM draws the edge a little crooked.
+# A platform corner still counts as part of the track edge
+# if it is at most this much farther from the track than the nearest corner,
+# in metres, since OSM sometimes draws the edge a little crooked.
 EDGE_M = 2.0
-# How far past a platform's ends its track is followed, in metres.
+# How far the track is followed past the platform's ends, in metres.
 PAST_M = 50.0
-# How far a track is run on straight past where OSM's ends,
-# as at a terminal's bumpers, in metres.
+# How far a track is extended straight past where OSM's track ends,
+# such as at a terminal's bumpers, in metres.
 RUN_ON_M = 100.0
-# The sharpest a track turns at one node, in degrees:
-# sharper is another track crossing it, or a way doubling back.
+# The sharpest a track can turn at one node, in degrees.
+# A sharper turn means another track crosses it, or a way doubles back.
 MAX_TURN_DEG = 30.0
 
-# Depths the MTA's heights leave blank, or give only part of,
-# as published or counted, in feet to the platform.
+# Depths to the platform, in feet, as published or counted,
+# for stations where the MTA's heights are blank or cover only part of the depth.
 DEPTHS = {
     # https://en.wikipedia.org/wiki/72nd_Street_station_(Second_Avenue_Subway),
     # https://subwaynut.com/second_ave_subway/72_street/index.php
     "Q03": (99.0, "about 99 ft: Wikipedia, subwaynut"),
-    # The upper level, toward Manhattan, about 140 ft,
-    # the lower, toward Queens, about 155:
+    # The upper level, toward Manhattan, is about 140 ft deep,
+    # and the lower level, toward Queens, about 155 ft:
     # https://en.wikipedia.org/wiki/Lexington_Avenue%E2%80%9363rd_Street_station
     "B08": (148.0, "140 and 155 ft levels: Wikipedia"),
     # https://en.wikipedia.org/wiki/190th_Street_station,
     # https://untappedcities.com/deepest-highest-subway-stations-nyc
     "A05": (140.0, "about 140 ft: Wikipedia, Untapped Cities"),
-    # 125 St's (A,B,C,D): the MTA's heights are only from the mezzanine down.
+    # 125 St (A,B,C,D): the MTA's heights only cover the mezzanine down.
     "A15": (24.5, "46 steps down, counted"),
-    # 96 St's (1,2,3), from its headhouse, slightly above the street:
-    # OSM puts it 2 levels down, 30 ft.
+    # 96 St (1,2,3), measured from its headhouse, which is slightly above the street.
+    # OSM puts the platform 2 levels down, or 30 ft.
     "120": (18.0, "35 steps down, counted"),
 }
 
-# Stations whose elevators and escalators have heights for only one of the parts
-# between the street, the mezzanine, and the platform, by those heights in feet:
-# the other part is taken as a level. Those lifts' heights are blank in `LIFT_FIXES`.
-# Taking 125 St's (A,B,C,D) so gives 26 ft, against 24.5 ft counted.
+# Stations where the elevator and escalator heights cover only one part of the depth,
+# either street to mezzanine or mezzanine to platform.
+# The value is that part's height in feet, and the other part is counted as one level.
+# `LIFT_FIXES` blanks these lifts' heights so they aren't taken as the whole depth.
+# For 125 St (A,B,C,D), this method gives 26 ft, against 24.5 ft counted.
 ONE_PART_FT = {
-    # Mezzanine to platform: 14 St's (A,C,E), EL222 and EL223, 9'-6" and 9'-2.5".
+    # Mezzanine to platform at 14 St (A,C,E): EL222 and EL223, 9'-6" and 9'-2.5".
     "A31": 9.5,
-    # Westchester Sq's, EL514.
+    # Westchester Sq: EL514.
     "604": 14.8,
-    # 7 Av's (B,D,E) lower platform, ES237 and ES238.
+    # 7 Av (B,D,E) lower platform: ES237 and ES238.
     "D14": 24.0,
-    # East Broadway's, ES329, 29' 8.75".
-    # OSM has 4 levels, one of them the closed mezzanine between.
+    # East Broadway: ES329, 29' 8.75".
+    # OSM has 4 levels, and one of them is the closed mezzanine in between.
     "F16": 29.7,
-    # Street to mezzanine: Greenpoint Av's, EL763, 16' 11".
+    # Street to mezzanine at Greenpoint Av: EL763, 16' 11".
     "G26": 16.9,
 }
 
 
 @dataclass(frozen=True, slots=True)
 class Walk:
-    """An entrance reached by a level walk inside the station before its climb."""
+    """An entrance with a level walk inside the station before the climb."""
 
     feet: float
     climb_ft: float
     note: str
 
 
-# Complexes changed between without leaving the system,
-# which the MTA lists as separate, each by the one it's joined to:
-# 42 St-Bryant Pk and 5 Av's, by the passage to Times Sq-42 St's.
+# Complexes that riders can transfer between without leaving the system,
+# though the MTA lists them as separate.
+# Each is mapped to the complex it's joined to.
+# 42 St-Bryant Pk and 5 Av are joined to Times Sq-42 St by a passage.
 JOINED_COMPLEXES = {"609": "611"}
 
-# Entrances the MTA lists under the wrong station, by station and coordinates:
-# 86 St's (R) at 78 St, 870 m from its platforms and 80 m from 77 St's.
+# Entrances the MTA lists under the wrong station, by station and coordinates.
+# The MTA lists an entrance at 78 St under 86 St (R),
+# but it is 870 m from 86 St's platforms and 80 m from 77 St's.
 WRONG_ENTRANCES = {("R44", 40.6302302, -74.0254577)}
 
-# Fields of the MTA's elevators and escalators that are wrong or mislead
-# about their station's depth, corrected, by the lift's code.
+# Corrections, by equipment code, to fields in the MTA's elevator and escalator data
+# that are wrong or give a misleading station depth.
 LIFT_FIXES = {
-    # Smith-9 Sts' escalators between the street and the intermediate mezzanine,
-    # by their own notes, but listed as not reaching the street.
+    # Smith-9 Sts' escalators connect the street and the intermediate mezzanine,
+    # according to their own notes, but are listed as not reaching the street.
     "ES313": {"street_access": "YES"},
     "ES314": {"street_access": "YES"},
     "ES348": {"street_access": "YES"},
-    # 14 St's (1,2,3), from the corner of 7 Av, by its own notes, listed the same way.
+    # This elevator at 14 St (1,2,3) runs from the corner of 7 Av,
+    # according to its own notes, and is listed the same way.
     "EL615": {"street_access": "YES"},
-    # Beach 67 St's, listed as rising 100 ft between 2 landings
-    # to an elevated station OSM puts at level 2.
+    # This elevator at Beach 67 St is listed as rising 100 ft between 2 landings,
+    # but the station is elevated and OSM puts it at level 2.
     "EL480": {"elevator_rise": ""},
-    # Only from the mezzanine to the platform, at stations where
-    # no rise from the street to the mezzanine is given, so not the whole depth:
-    # Beach 67 St's other, 14 St's (F,M), Court Sq's (G), 14 St's (A,C,E),
-    # Westchester Sq's, 7 Av's (B,D,E), East Broadway's, and 125 St's (A,B,C,D).
+    # These only go from the mezzanine to the platform,
+    # at stations where no height from the street to the mezzanine is given,
+    # so they don't cover the whole depth.
+    # They are at Beach 67 St (the other one), 14 St (F,M), Court Sq (G), 14 St (A,C,E),
+    # Westchester Sq, 7 Av (B,D,E), East Broadway, and 125 St (A,B,C,D).
     "EL481": {"elevator_rise": ""},
     "EL613": {"elevator_rise": ""},
     "EL614": {"elevator_rise": ""},
@@ -244,21 +265,23 @@ LIFT_FIXES = {
     "ES237": {"escalator_rise": ""},
     "ES238": {"escalator_rise": ""},
     "ES329": {"escalator_rise": ""},
-    # Only from the street to the mezzanine: Greenpoint Av's.
+    # This one at Greenpoint Av only goes from the street to the mezzanine.
     "EL763": {"elevator_rise": ""},
 }
 
 # Entrances reached by a long walk inside the station,
 # by the MTA's entrance coordinates.
 WALKS = {
-    # 191 St's Broadway entrance: OSM's "Tunnel Street" footway, 280 m,
-    # to the elevators under St Nicholas Ave,
-    # whose top is 66.8 m up by NYC's 2017 LiDAR ground model, to the entrance's 23.7 m,
-    # so with the elevators' 173 ft the platform is about 32 ft below the entrance.
+    # 191 St's Broadway entrance leads along OSM's "Tunnel Street" footway, 280 m,
+    # to the elevators under St Nicholas Ave.
+    # In NYC's 2017 LiDAR ground model,
+    # the top of the elevators is at 66.8 m and the entrance is at 23.7 m.
+    # The elevators descend 173 ft, so the platform is about 32 ft below the entrance.
     (40.856413, -73.932605): Walk(280 / 0.3048, 32, "Broadway tunnel, 280 m"),
 }
 
-# Each structure's depth or height where nothing else gives it.
+# The depth or height assumed for each type of structure
+# when no other source gives one.
 STRUCTURE_FT = {
     "Subway": 25,
     "Elevated": 30,
@@ -286,7 +309,7 @@ def feet(text: str) -> float:
 
 
 def _max(values: list[float]) -> float:
-    """The largest of `values` that aren't NaN, or NaN if none."""
+    """The largest value in `values` that isn't NaN, or NaN if there is none."""
     values = [v for v in values if not isnan(v)]
     return max(values) if values else nan
 
@@ -299,7 +322,7 @@ class Lift:
 
 @dataclass(frozen=True, slots=True)
 class LiftDepths:
-    """A station's depth or height by its elevators' and escalators' heights."""
+    """A station's depth or height, from its elevators' and escalators' heights."""
 
     elevator_ft: float
     escalator_ft: float
@@ -308,10 +331,13 @@ class LiftDepths:
 
 def _chain(lifts: list[Lift]) -> float:
     """
-    Elevators side by side, so the tallest,
-    or the tallest from the street and then to the platform;
-    escalators one after another, from the street and then down further,
-    as at Hudson Yards.
+    The height covered by a station's elevators, or by its escalators.
+
+    Lifts may run side by side, so this is at least the tallest one.
+    They may also run one after another,
+    from the street and then on to the platform, as the escalators at Hudson Yards do,
+    so it is also at least the tallest from the street
+    plus the tallest that doesn't reach the street.
     """
     tallest = _max([lift.rise for lift in lifts])
     if isnan(tallest):
@@ -347,17 +373,18 @@ def lift_depths(lifts: list[dict[str, str]]) -> dict[str, LiftDepths]:
 
 
 def platform_levels(osm: Path) -> list[tuple[float, float, str]]:
-    """Every platform OSM gives a `level`, in the city:
-    its middle's `(lat, lon)`, and its `level` tag.
+    """The `(lat, lon)` of the middle and the `level` tag
+    of every platform in the city that OSM gives a `level`.
 
     A platform is tagged `railway=platform`,
-    or `public_transport=platform` and `subway=yes` (`osm_cuts.is_platform`);
-    it's a node, a way, or a multipolygon relation of ways,
-    in the city if any of its nodes is,
-    and its middle is that of the box around its nodes,
-    as the Overpass API's `out center` puts it.
-    The subway map (`platforms.subway_map`) is read three times,
-    for the platforms, then their relations' ways' nodes, then the nodes' locations.
+    or both `public_transport=platform` and `subway=yes` (`osm_cuts.is_platform`).
+    It can be a node, a way, or a multipolygon relation of ways.
+    It is in the city if any of its nodes is.
+    Its middle is the middle of the box around its nodes,
+    which is what the Overpass API's `out center` gives.
+    The subway map (`platforms.subway_map`) is read three times:
+    once for the platforms, once for the nodes of their relations' ways,
+    and once for the nodes' locations.
     """
     south, west, north, east = CITY
     found: list[tuple[list[int], str]] = []
@@ -407,8 +434,9 @@ def platform_levels(osm: Path) -> list[tuple[float, float, str]]:
 def osm_levels(
     stations: list[dict[str, str]], osm: list[tuple[float, float, str]]
 ) -> list[float]:
-    """The level of the platform OSM puts nearest each station, within 150 m,
-    of `platform_levels`."""
+    """For each station, the level of the nearest OSM platform within 150 m,
+    or NaN if there is none.
+    The platforms in `osm` come from `platform_levels`."""
     platforms = []
     for lat, lon, tag in osm:
         try:
@@ -431,8 +459,8 @@ def osm_levels(
 
 
 def platform_ft(station: dict[str, str], lat: float, lon: float) -> float:
-    """How far an entrance at `lat`, `lon` is along the platforms from their middle,
-    the station's GTFS coordinate, in a straight line."""
+    """The straight-line distance in feet from an entrance at `lat`, `lon`
+    to the station's GTFS coordinate, taken as the middle of its platforms."""
     slat = float(station["gtfs_latitude"])
     slon = float(station["gtfs_longitude"])
     dy = (lat - slat) * 111_111
@@ -441,10 +469,14 @@ def platform_ft(station: dict[str, str], lat: float, lon: float) -> float:
 
 
 class _PlatformWays(Relations):
-    """Every platform OSM outlines: its nodes, by its way's ID,
-    and its name and level, by which its pieces are told apart from other platforms;
-    the tracks: the nodes each track node is joined to;
-    and the NYC Subway's route relations, whose stops are on the tracks they stop on."""
+    """Collects three things from OSM:
+
+    - Every outlined platform's nodes, by its way's ID,
+      and its name and level, which tell its pieces apart from other platforms.
+    - The tracks, as the nodes each track node is joined to.
+    - The NYC Subway's route relations,
+      whose stops are nodes on the tracks where trains stop.
+    """
 
     def __init__(self) -> None:
         super().__init__()
@@ -466,7 +498,7 @@ class _PlatformWays(Relations):
 
     @cached_property
     def by_node(self) -> dict[int, set[str]]:
-        """The platforms each node outlines."""
+        """For each node, the platforms whose outlines include it."""
         by_node: dict[int, set[str]] = defaultdict(set)
         for w, nodes in self.nodes.items():
             for n in nodes:
@@ -474,10 +506,11 @@ class _PlatformWays(Relations):
         return by_node
 
     def pieces(self, way: str) -> set[str]:
-        """The way, and the platform's other pieces, joined to it node to node.
+        """The way and the platform's other pieces, which share nodes with it.
 
         OSM splits some platforms where they change from tunnel to embankment to bridge,
-        as at Morris Park, so the way `platforms.csv` matches is only part of it.
+        such as at Morris Park,
+        so the way that `platforms.csv` matches is only part of the platform.
         """
         found = {way}
         todo = [way]
@@ -492,8 +525,8 @@ class _PlatformWays(Relations):
 
 @dataclass(frozen=True, slots=True)
 class Tracks:
-    """Track nodes, at metres east and north of a platform,
-    and the nodes each is joined to by a track."""
+    """Track nodes, positioned in metres east and north of a platform,
+    and the nodes each one is joined to by a track."""
 
     at: dict[int, tuple[float, float]]
     joined: dict[int, set[int]]
@@ -501,25 +534,29 @@ class Tracks:
 
 @dataclass(frozen=True, slots=True)
 class TrackEdge:
-    """A platform's edge where trains stop: its length in metres,
-    and the track beside it, as OSM maps it."""
+    """One edge of a platform where trains stop:
+    its length in metres, and the track beside it as OSM maps it."""
 
     metres: float
     track: LineString
 
 
 def track_edges(outline: Polygon | MultiPolygon, tracks: Tracks) -> list[TrackEdge]:
-    """A platform's edges where trains stop, measured along their tracks:
-    a side platform's one, an island's two, which differ where it curves;
-    none if no track runs beside it.
+    """A platform's edges where trains stop, each measured along its track.
 
-    Each track beside the platform is followed on past both its ends,
-    and the platform's edge along it is measured along it.
-    A track beyond another, as an express track past a side platform's local,
-    isn't beside it.
-    The ends are measured, not the outline between them,
-    so a jagged or notched outline measures as a smooth one,
-    and a platform OSM outlines with a few corners as on the curve its track takes.
+    A side platform has one such edge, and an island has two,
+    which differ in length where the platform curves.
+    A platform with no track beside it has none.
+
+    Each track beside the platform is followed past both of the platform's ends,
+    and the platform's edge is measured along the track.
+    A track on the far side of another,
+    such as an express track beyond a side platform's local track,
+    doesn't count as beside the platform.
+    Only the two ends of an edge come from the outline, and the track gives the shape.
+    So a jagged or notched outline measures the same as a smooth one,
+    and a platform that OSM outlines with just a few corners
+    is still measured along the curve of its track.
     """
     besides = sorted(
         (d, a, b)
@@ -527,7 +564,8 @@ def track_edges(outline: Polygon | MultiPolygon, tracks: Tracks) -> list[TrackEd
         for b in tracks.joined.get(a, set())
         if a < b
         and b in tracks.at
-        # Beside it, not under or over it.
+        # A distance of 0 means the track runs under or over the platform,
+        # not beside it.
         and 0
         < (d := LineString([tracks.at[a], tracks.at[b]]).distance(outline))
         <= BESIDE_M
@@ -537,16 +575,17 @@ def track_edges(outline: Polygon | MultiPolygon, tracks: Tracks) -> list[TrackEd
         middle = LineString([tracks.at[a], tracks.at[b]]).interpolate(
             0.5, normalized=True
         )
-        # Each track once, from its stretch nearest the platform.
+        # Follow each track only once, starting from its segment nearest the platform.
         if all(line.distance(middle) > 1 for line in lines):
             lines.append(_follow(tracks, (a, b), outline, d))
-    # As OSM maps them, not run on.
+    # The tracks as OSM maps them, without the straight extensions at their ends.
     mapped = [LineString(line.coords[1:-1]) for line in lines]
 
     def beyond(line: LineString, across: LineString) -> bool:
-        """Whether another track is between `line` and the platform:
-        tracks side by side are about 3.5 m apart or more, middle to middle,
-        so a track nearer than half that is one joining it at a switch."""
+        """Whether another track is between `line` and the platform.
+
+        Parallel tracks are at least about 3.5 m apart, center to center,
+        so a track closer than half of that is one joining `line` at a switch."""
         return any(
             other is not line
             and across.intersects(track)
@@ -564,8 +603,8 @@ def track_edges(outline: Polygon | MultiPolygon, tracks: Tracks) -> list[TrackEd
 def _turn(
     a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]
 ) -> float:
-    """How far a track from `a` to `b` turns at `b` toward `c`,
-    in radians, left positive."""
+    """The angle a track coming from `a` turns at `b` to head to `c`,
+    in radians, positive for a left turn."""
     t = atan2(c[1] - b[1], c[0] - b[0]) - atan2(b[1] - a[1], b[0] - a[0])
     return (t + pi) % (2 * pi) - pi
 
@@ -573,11 +612,13 @@ def _turn(
 def _follow(
     tracks: Tracks, start: tuple[int, int], outline: Polygon | MultiPolygon, d: float
 ) -> LineString:
-    """The track through `start`, a stretch `d` from the platform,
-    on past its ends, or run on straight past where OSM's track ends.
+    """The track through the segment `start`, which is `d` from the platform,
+    followed past both of the platform's ends,
+    then extended straight past where it stops.
 
-    Where tracks fork beside the platform, it keeps to the one as far from it;
-    past it, to the straighter.
+    Where the track forks alongside the platform,
+    this takes the branch that stays about as far from the platform.
+    Beyond the platform, it takes the straighter branch.
     """
     at = tracks.at
 
@@ -625,16 +666,18 @@ def _follow(
 def _edge(
     outline: Polygon | MultiPolygon, track: LineString
 ) -> tuple[float, LineString] | None:
-    """The length of the platform's edge along `track`, in metres,
-    and the way across from the track to it at its middle,
-    or `None` if the track only touches it.
+    """The length in metres of the platform's edge along `track`,
+    and a line from the middle of that stretch of track across to the platform,
+    or `None` if the edge would be shorter than 1 m along the track.
 
-    The edge's corners are those the track faces across no platform,
-    or as near it as its nearest, within `EDGE_M`,
-    and it runs between the two farthest apart along the track.
-    It's as long as the track between them,
-    less its distance from the track for each radian the track turns toward it,
-    or more, turning away.
+    A corner of the outline belongs to the edge
+    if a straight line from it to the track doesn't cross the platform,
+    or if it is within `EDGE_M` as close to the track as the closest corner.
+    The edge runs between the two such corners farthest apart along the track.
+    Its length is the length of track between them, adjusted for curves:
+    for each radian the track turns toward the platform,
+    subtract the edge's distance from the track,
+    and for each radian it turns away, add it.
     """
     corners = [Point(c) for c in get_coordinates(outline)]
     apart = [track.distance(c) for c in corners]
@@ -656,12 +699,12 @@ def _edge(
     bends = [
         (float(x), float(y)) for x, y in get_coordinates(substring(track, start, end))
     ]
-    # Without a corner twice over, which turns no way.
+    # Drop repeated points, which have no turning angle.
     bends = bends[:1] + [b for a, b in pairwise(bends) if b != a]
     turns = sum(
         _turn(a, b, c) for a, b, c in zip(bends, bends[1:], bends[2:], strict=False)
     )
-    # Which side of the track the platform is, at the edge's middle.
+    # Find which side of the track the platform is on, at the middle of the edge.
     middle = track.interpolate((start + end) / 2)
     ahead = track.interpolate((start + end) / 2 + 1)
     _, toward = nearest_points(middle, outline)
@@ -679,11 +722,11 @@ def _edge(
 class OsmLengths:
     """OSM's platform lengths, in feet.
 
-    `longest`: each station's longest edge where trains stop, and its platform's way,
-    by GTFS stop ID, for its stops whose platform isn't known.
-    `edges`: the length of the edge each direction's trains stop at
-    on each of its platforms,
-    by GTFS stop, as `127N`, and platform way.
+    `longest`: by GTFS stop ID,
+    each station's longest edge where trains stop, and that platform's way,
+    for stops whose platform isn't known.
+    `edges`: by GTFS stop with direction, such as `127N`, and platform way,
+    the length of the edge where that direction's trains stop.
     """
 
     longest: dict[str, tuple[float, str]]
@@ -695,23 +738,27 @@ def osm_lengths(
     platforms: Path = DEFAULT_PLATFORMS,
     stations: Path = DEFAULT_STATIONS_CSV,
 ) -> OsmLengths:
-    """The length of each platform OSM outlines, along each of its edges,
-    by `track_edges`, so a curved one along the curve,
-    or, where OSM maps no track beside it, straight, along its outline's longest side.
-    A platform OSM splits into pieces is measured whole.
+    """The length of each edge of every platform that OSM outlines.
 
-    Each of `platforms.csv`'s stops is at the edge beside the track
-    its route's OSM relation stops on there, going the same way,
-    by the relation's stop on that track:
-    the most trains' where a stop's trains stop at both edges of an island,
-    as locals and expresses at an island between them,
-    or the platform's longest edge where no relation's stop is on either.
+    `track_edges` measures each edge along its curve.
+    Where OSM maps no track beside a platform,
+    its length is instead measured in a straight line,
+    along the longest side of its outline.
+    A platform that OSM splits into pieces is measured as a whole.
 
-    The subway map (`platforms.subway_map`) is read twice,
-    for the tracks, platforms, and route relations,
-    then for their nodes' locations.
+    Each stop in `platforms.csv` is matched to a platform edge
+    using the OSM route relation for its route, going the same direction:
+    it is the edge beside the track that holds the relation's stop at that platform.
+    A stop's trains may stop at both edges of an island,
+    such as locals and expresses at an island between their tracks.
+    Then the edge used by the most trains counts.
+    If no relation's stop is on either edge, the platform's longest edge counts.
+
+    The subway map (`platforms.subway_map`) is read twice:
+    once for the tracks, platforms, and route relations,
+    and once for their nodes' locations.
     """
-    # `lidar` reads this module's table.
+    # Imported here because `lidar` reads this module's table.
     from mta_od_data.lidar import PlatformAxis, as_polygon, ground_outline
 
     rows = [r for r in _rows(platforms) if r["platform"].startswith("w")]
@@ -730,8 +777,8 @@ def osm_lengths(
         for w in {r["platform"] for r in rows}
         if w in outlined.nodes
     }
-    # Each route's stops at each platform, by the relations:
-    # its stop on the track, and the stops before and after it.
+    # From the route relations, collect each route's stops at each platform:
+    # the stop node on the track, and the stop nodes before and after it.
     stops_at: dict[tuple[str, str], list[_RelationStop]] = defaultdict(list)
     for route, members in outlined.relations:
         listed = _relation_stops(members)
@@ -764,12 +811,12 @@ def osm_lengths(
     def outline(way: str) -> list[tuple[float, float]] | None:
         nodes = outlined.nodes[way]
         at = [located[n] for n in nodes if n in located]
-        # Outlined, not mapped as a line or with nodes missing.
+        # Keep only closed outlines with all their nodes, not ways mapped as lines.
         return at if len(at) == len(nodes) > 3 and nodes[0] == nodes[-1] else None
 
     def tracks(origin: tuple[float, float]) -> Tracks:
-        """The tracks within about 600 m of `origin`, in metres from it,
-        as `ground_outline` puts a platform."""
+        """The tracks within about 600 m of `origin`,
+        in the same metres from it that `ground_outline` uses for platforms."""
         near = np.flatnonzero(
             (np.abs(track_at[:, 0] - origin[0]) < 0.008)
             & (np.abs(track_at[:, 1] - origin[1]) < 0.006)
@@ -783,7 +830,7 @@ def osm_lengths(
             outlined.joined,
         )
 
-    # Each platform's edges, and where it's measured from.
+    # Each platform's edges, and the origin their coordinates are measured from.
     measured: dict[str, tuple[list[TrackEdge], tuple[float, float]]] = {}
     for way, ps in pieces.items():
         outlines = [o for p in sorted(ps) if (o := outline(p))]
@@ -791,7 +838,8 @@ def osm_lengths(
             origin = outlines[0][0]
             whole = unary_union([ground_outline(o, origin) for o in outlines])
             assert isinstance(whole, Polygon | MultiPolygon), whole.geom_type
-            # Or straight, along the longest side of its pieces' hull.
+            # With no track beside it, measure straight,
+            # along the longest side of the hull around its pieces.
             edges = track_edges(whole, tracks(origin)) or [
                 TrackEdge(
                     PlatformAxis.of(as_polygon(whole.convex_hull)).length, LineString()
@@ -800,7 +848,8 @@ def osm_lengths(
             measured[way] = (edges, origin)
 
     def edge(r: dict[str, str]) -> int | None:
-        """Which of its platform's edges the stop `r` of `platforms.csv` is at."""
+        """The index of the platform edge where the stop in row `r`
+        of `platforms.csv` is, or `None` if no relation's stop is on any edge."""
         edges, origin = measured[r["platform"]]
         here = coords.get(r["stop"])
         before = coords.get(r["prev_stop"], here)
@@ -816,7 +865,7 @@ def osm_lengths(
                 continue
             node = Point(_metres(np.array([located[s.node]]), origin)[0])
             apart, i = min((e.track.distance(node), i) for i, e in enumerate(edges))
-            # On its track, not another.
+            # Within 1 m means the stop is on this edge's track.
             if apart < 1:
                 return i
         return None
@@ -841,8 +890,9 @@ def osm_lengths(
 
 @dataclass(frozen=True, slots=True)
 class _RelationStop:
-    """A route relation's stop at a platform, a node on its track,
-    and its stops before and after, or itself where it has none."""
+    """A route relation's stop at a platform, as a node on the track,
+    with the stop nodes before and after it.
+    At either end of the route, the missing neighbor is the stop itself."""
 
     node: int
     before: int
@@ -850,8 +900,8 @@ class _RelationStop:
 
 
 def _relation_stops(members: list[tuple[str, int, str]]) -> list[tuple[int, str]]:
-    """A route relation's stops on the tracks, each with the platform after it,
-    as `platforms.build_platforms` pairs them."""
+    """A route relation's stop nodes, each paired with the platform listed after it,
+    the same way `platforms.build_platforms` pairs them."""
     out = []
     stop = None
     for kind, ref, role in members:
@@ -864,8 +914,8 @@ def _relation_stops(members: list[tuple[str, int, str]]) -> list[tuple[int, str]
 
 
 def _metres(points: np.ndarray, origin: tuple[float, float]) -> np.ndarray:
-    """`(lon, lat)` points in metres east and north of `origin`,
-    as `ground_outline` puts a platform."""
+    """`(lon, lat)` points converted to metres east and north of `origin`,
+    the same way `ground_outline` converts a platform."""
     lon0, lat0 = origin
     return np.stack(
         [
@@ -879,8 +929,9 @@ def _metres(points: np.ndarray, origin: tuple[float, float]) -> np.ndarray:
 def platform_length(
     station: dict[str, str], osm: dict[str, tuple[float, str]]
 ) -> tuple[float, str]:
-    """The station's platform length in feet, from OSM's `osm_lengths` if it has it,
-    or else a full-length train's in its division, and where it's from."""
+    """The station's platform length in feet, and its source.
+    This is the length in `osm` (from `osm_lengths`) if the stop is there,
+    or else the length of a full-length train in its division."""
     if station["gtfs_stop_id"] in osm:
         ft, way = osm[station["gtfs_stop_id"]]
         return ft, f"OSM {way}"
@@ -888,7 +939,8 @@ def platform_length(
         case "IRT":
             return A_DIVISION_FT, "A Division train"
         case "SIR":
-            # Its route relations aren't the NYC Subway's, so `platforms.csv` has none.
+            # SIR's route relations aren't the NYC Subway's,
+            # so `platforms.csv` has no SIR platforms.
             return SIR_FT, "SIR train"
         case _:
             return B_DIVISION_FT, "B Division train"
@@ -897,9 +949,10 @@ def platform_length(
 def entrance_secs(
     kind: str, depth_ft: float, has_escalators: bool, walk: Walk | None
 ) -> float:
-    """Seconds between the street and where the stairs reach the platform
-    through an entrance of `kind`,
-    or to the platform's middle through a long walk inside the station."""
+    """Seconds through an entrance of `kind`, between the street
+    and where the stairs reach the platform.
+    For an entrance with a long `walk` inside the station,
+    it's the time to the middle of the platform."""
     if walk is not None:
         return walk.feet / WALK_FT_PER_S + walk.climb_ft / STAIRS_FT_PER_S + GATES_S
     return _climb_secs(kind, depth_ft, has_escalators)
@@ -917,7 +970,7 @@ def _climb_secs(kind: str, depth_ft: float, has_escalators: bool) -> float:
 
 @dataclass(frozen=True, slots=True)
 class Depth:
-    """A station's depth or height, and what it's from."""
+    """A station's depth or height, and its source."""
 
     station: dict[str, str]
     ft: float
@@ -935,7 +988,8 @@ def depths(
     none = LiftDepths(nan, nan, has_escalators=False)
     by_lifts = [lifts.get(s["station_id"], none) for s in stations]
     mta_ft = [_max([d.elevator_ft, d.escalator_ft]) for d in by_lifts]
-    # Feet a level, as the MTA's heights fit OSM's levels where both have a station.
+    # The height of one level in feet: the median ratio of the MTA's heights
+    # to OSM's levels, over the stations that have both.
     ft_per_level = median(
         ft / abs(level)
         for ft, level in zip(mta_ft, levels, strict=True)
@@ -973,10 +1027,13 @@ def build(
     entrances_csv: Path = DEFAULT_ENTRANCES_CSV,
     lifts_csv: Path = DEFAULT_LIFTS_CSV,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
-    """Every entrance's time between the street and its station's platforms,
-    without the walk along them,
-    and the length of the edge of each platform each stop's trains stop at,
-    by direction."""
+    """Two tables of rows:
+
+    - Each entrance's time between the street and its station's platforms,
+      not including the walk along the platform.
+    - For each stop and direction, the length of each platform edge
+      where its trains stop.
+    """
     entrances = _rows(entrances_csv)
     lifts = lift_depths(_rows(lifts_csv))
     osm = subway_map()
@@ -988,7 +1045,8 @@ def build(
         complex_id = depth.station["complex_id"]
         walk = WALKS.get((lat, lon))
         along = 0.0 if walk else platform_ft(depth.station, lat, lon)
-        # Blank for a long walk inside the station, timed to the platform's middle.
+        # The length is left blank for a long walk inside the station,
+        # which is timed to the middle of the platform.
         length = None if walk else platform_length(depth.station, lengths.longest)
         return {
             "station": gtfs_id,
@@ -1014,7 +1072,7 @@ def build(
         )
         for e in entrances
         if "YES" in (e["entry_allowed"], e["exit_allowed"])
-        # An entrance a complex's stations share lists each of them.
+        # An entrance shared by several stations of a complex lists all of them.
         for gtfs_id in e["gtfs_stop_id"].split("; ")
         if (
             gtfs_id,
@@ -1024,7 +1082,8 @@ def build(
         not in WRONG_ENTRANCES
     ]
     rows = _drop_misattributed(rows)
-    # Stations the MTA lists no entrances for, at their own coordinates.
+    # For stations with no entrances in the MTA's list,
+    # add one at the station's own coordinates.
     listed = {r["station"] for r in rows}
     rows += [
         row(
@@ -1047,19 +1106,22 @@ STREET = "Easement - Street"
 
 
 def _drop_misattributed(rows: list[dict[str, object]]) -> list[dict[str, object]]:
-    """`rows` without street entrances the MTA lists
-    under stations not connected to each other.
+    """`rows` without the street entrances that the MTA lists
+    under stations that aren't connected to each other.
 
-    The MTA lists some entrances under stations of different complexes.
-    A station house or passage may really join them, as at Fulton St,
-    but it lists a street entrance at Broadway under both 50 Sts,
-    the 1's and the C and E's at 8 Av,
-    and one near William St under both Wall Sts and Broad St,
-    so routing changed between them through it in barely more than going in and out.
-    Stations are connected if in one complex or sharing a station house or passage,
-    and a street entrance listed under stations not all connected
+    The MTA lists some entrances under stations in different complexes.
+    Sometimes a station house or passage really does join them, as at Fulton St.
+    But it also lists one street entrance on Broadway under both 50 St stations
+    (the 1 on Broadway and the C and E on 8 Av),
+    and one near William St under both Wall St stations and Broad St.
+    Routing then transferred between these stations through the shared entrance
+    in barely more time than it takes to go in and out.
+
+    Stations count as connected if they are in the same complex
+    or share a station house or passage.
+    A street entrance listed under stations that aren't all connected
     is dropped from all of them,
-    as there's no telling whose it is.
+    because there is no way to tell which one it belongs to.
     """
     complexes: dict[tuple[object, object], set[object]] = {}
     joining: dict[tuple[object, object], set[object]] = {}
@@ -1094,16 +1156,21 @@ def _drop_misattributed(rows: list[dict[str, object]]) -> list[dict[str, object]
 
 @app.command("station-access")
 def build_station_access(
-    out: Annotated[Path, Option(help="Each entrance's time to the platforms")] = TABLE,
+    out: Annotated[
+        Path, Option(help="Where to write each entrance's time to the platforms")
+    ] = TABLE,
     edges_out: Annotated[
-        Path, Option(help="Each stop's length of platform edge")
+        Path, Option(help="Where to write each stop's platform edge lengths")
     ] = EDGES,
 ) -> None:
     """
-    Rebuild each station entrance's time to the platforms, `data/station_access.csv`,
-    and each stop's platform edge's length, `data/platform_edges.csv`,
-    from the MTA's data checked in to `data/` and OSM's pinned extract,
-    to review and commit.
+    Rebuild `data/station_access.csv`,
+    with each station entrance's time to the platforms,
+    and `data/platform_edges.csv`, with each stop's platform edge lengths.
+
+    They are built from the MTA data checked in to `data/`
+    and the pinned OSM extract.
+    Review and commit the results.
     """
     rows, edges = build(fetch_stations(), fetch_entrances(), fetch_lifts())
     for path, columns, table in [

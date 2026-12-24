@@ -1,10 +1,11 @@
-"""What's read of Geofabrik's New York extract, cut from it:
-the streets routing walks on (`filter_streets`), and the subway (`cut_subway`).
+"""Cuts the parts of Geofabrik's New York extract that are used:
+the streets that routing walks on (`filter_streets`), and the subway (`cut_subway`).
 
 Each pass over the extract's 500 MB takes a minute or so,
-so the cuts are kept in the cache (`builds.streets`, `platforms.subway_map`),
-and are apart from what reads them, importing nothing else of the package,
-so that only a change to what's cut cuts them again.
+so the cut files are cached (`builds.streets`, `platforms.subway_map`).
+This module is kept separate from the code that reads the cuts
+and imports nothing else from the package,
+so only a change to the cutting code makes them be cut again.
 """
 
 from csv import DictReader
@@ -14,15 +15,16 @@ from osmium import BackReferenceWriter, FileProcessor
 from osmium.filter import KeyFilter, TagFilter
 from osmium.osm import NODE, RELATION, WAY, Relation, TagList, Way
 
-# The ways OSM maps a platform's trains' tracks as.
+# The `railway` values OSM uses for the tracks that trains run on at platforms.
 TRACKS = {"subway", "rail", "light_rail"}
 
-# How far past the stations to keep streets, in degrees (about 2 km),
-# more than any walk between them (`TRANSFER_LIMIT`, 15 minutes) reaches.
+# How far beyond the stations to keep streets, in degrees (about 2 km).
+# This is farther than any walk between stations can reach
+# (`TRANSFER_LIMIT`, 15 minutes).
 MARGIN = 0.02
 
-# What `streets` builds its walking network from, as R5 did,
-# besides streets, sidewalks, footpaths, and steps, which are all `highway`.
+# Platforms are also part of the walking network `streets` builds, as R5 did.
+# The other parts, streets, sidewalks, footpaths, and steps, are all `highway` ways.
 PLATFORM_TAGS = {("railway", "platform"), ("public_transport", "platform")}
 
 
@@ -37,8 +39,8 @@ def _walkable(way: Way) -> bool:
 
 
 def station_bounds(stations: Path) -> tuple[float, float, float, float]:
-    """`(min_lat, min_lon, max_lat, max_lon)` around `stations`' coordinates,
-    `MARGIN` out."""
+    """`(min_lat, min_lon, max_lat, max_lon)` of a box around `stations`' coordinates,
+    extended by `MARGIN` on every side."""
     with stations.open(newline="") as f:
         points = [
             (float(r["gtfs_latitude"]), float(r["gtfs_longitude"]))
@@ -56,8 +58,9 @@ def station_bounds(stations: Path) -> tuple[float, float, float, float]:
 def filter_streets(
     extract: Path, dest: Path, bounds: tuple[float, float, float, float]
 ) -> int:
-    """Write the ways in `extract` that routing walks on within `bounds` to `dest`,
-    with the nodes they use. Returns how many ways were kept."""
+    """Write to `dest` the ways in `extract` within `bounds` that routing walks on,
+    with the nodes they use.
+    Returns the number of ways kept."""
     min_lat, min_lon, max_lat, max_lon = bounds
 
     def in_bounds(way: Way) -> bool:
@@ -68,17 +71,17 @@ def filter_streets(
             for node in way.nodes
         )
 
-    # `osmium` tells the format from the extension, so `.partial` goes before it.
+    # `osmium` reads the format from the extension, so `.partial` goes before it.
     partial = dest.with_name(dest.name.replace(".osm.pbf", ".partial.osm.pbf"))
     kept = 0
     # Node tags are kept, for barriers, crossings, and the like.
     with BackReferenceWriter(
         partial, ref_src=extract, overwrite=True, remove_tags=False
     ) as w:
-        # Nodes are read only for the locations of ways' nodes;
-        # `w` adds the ones it needs.
-        # Most of the extract is neither (it's buildings and bare nodes),
-        # which the filter skips without making a Python object of each.
+        # Nodes are read only to locate the nodes of ways,
+        # and `w` adds the ones it needs.
+        # Most of the extract is buildings and untagged nodes,
+        # which the filter skips without making a Python object for each.
         processor = FileProcessor(extract, NODE | WAY).with_locations()
         for obj in processor.with_filter(KeyFilter(*WALKED_KEYS)):
             if isinstance(obj, Way) and _walkable(obj) and in_bounds(obj):
@@ -89,17 +92,17 @@ def filter_streets(
 
 
 def is_platform(tags: TagList) -> bool:
-    """Whether OSM tags an object a subway platform."""
+    """Whether OSM tags an object as a subway platform."""
     return tags.get("railway") == "platform" or (
         tags.get("public_transport") == "platform" and tags.get("subway") == "yes"
     )
 
 
 def cut_subway(extract: Path, dest: Path) -> None:
-    """Write the subway in `extract` to `dest`:
+    """Write the subway from `extract` to `dest`:
     the platforms (`is_platform`), the tracks (`TRACKS`),
     and the subway's route relations,
-    with the ways and nodes they're made of, with their tags."""
+    along with the ways and nodes that make them up, with their tags."""
     tagged = TagFilter(
         ("railway", "platform"),
         ("public_transport", "platform"),

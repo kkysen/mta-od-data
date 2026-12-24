@@ -1,11 +1,12 @@
-"""Uploading a source's new version to the release its pinned ones are fetched from."""
+"""Uploads a new version of a source
+to the release that its pinned versions are fetched from."""
 
 import subprocess
 from pathlib import Path
 
 
 def gh(args: list[str]) -> str:
-    """`gh` run with `args`, its output, failing on a nonzero exit."""
+    """Runs `gh` with `args` and returns its output, failing on a nonzero exit."""
     return subprocess.run(
         ["gh", *args], check=True, capture_output=True, text=True
     ).stdout
@@ -17,8 +18,9 @@ def release_assets(release: str) -> set[str]:
 
 
 def upload_new(release: str, asset: Path) -> None:
-    """`asset` uploaded to `release` by its name, unless it's already there:
-    never overwritten, as an earlier run may have uploaded it already."""
+    """Uploads `asset` to `release` under its file name,
+    unless an asset of that name is already there, as from an earlier run.
+    Assets are never overwritten."""
     if asset.name in release_assets(release):
         print(f"{asset.name} is already in the {release} release")
     else:

@@ -2,43 +2,57 @@
 from OpenStreetMap's NYC Subway route relations
 (© OpenStreetMap contributors, under the ODbL: https://www.openstreetmap.org/copyright).
 
-GTFS has each station's directions (`127N`, `127S`), not its platforms:
-an island platform serves both directions, and an express station has two platforms
-a direction.
-OSM maps each platform, and each route's relation (one a direction and service pattern,
-in the PTv2 scheme) lists its stops in order, each followed by its platform.
-Each relation's stops are matched to the nearest GTFS stop its route serves,
-so each stop a route makes, with the stops before and after it,
-maps to the platform it stops at:
-which also tells express from local platforms of the same route and direction,
-and a route's trains that stop at different platforms by how they run,
-like the 2 uptown at 34 St-Penn Station, express by day and local late at night.
-Where relations differ, the one the feeds have more trains like wins.
+GTFS lists each station's directions (`127N`, `127S`), not its platforms.
+An island platform serves both directions,
+and an express station has two platforms in each direction.
+OSM maps each platform, and each route has relations there,
+one for each direction and service pattern (the PTv2 scheme).
+A relation lists its stops in order, each followed by its platform.
+Each relation's stops are matched to the nearest GTFS stop that its route serves.
+So each stop a route makes, together with the stops before and after it,
+maps to the platform where the train stops.
+This distinguishes the express and local platforms of one route and direction,
+and it handles a route whose trains use different platforms depending on how they run,
+like the 2 uptown at 34 St-Penn Station,
+which runs express by day and local late at night.
+Where relations differ,
+the one matching more of the trains in the GTFS feeds wins.
 
-Where a feed's route and OSM's relations disagree on its stops
-(a station closed, or a reroute OSM doesn't have),
-a stop's platform falls back to its route's there with the same next stop,
-then the same previous stop, then its route's at that stop in that direction,
-then to the stop's in that direction if one platform serves it.
+A GTFS feed and OSM's relations can disagree on a route's stops,
+for example because a station is closed or OSM doesn't have a reroute.
+Then a stop's platform is taken from the first of these:
 
-Each platform's area is its OSM outline's, for how crowded it is (`platform_areas.csv`):
-every platform a route relation lists is mapped as a closed way
-but one, Elmhurst Av's northbound, a multipolygon relation, left without.
-A few are mapped in pieces, which a relation lists one after another after its stop,
-like Newkirk Plaza's southbound, in four:
-such a platform is its first piece, with all its pieces' area.
+1. The same route at that stop with the same next stop.
+2. The same route at that stop with the same previous stop.
+3. The same route at that stop in that direction.
+4. Any route at that stop in that direction.
 
-Platforms stacked one right over another, on different levels (by OSM's `level`)
-and overlapping by at least half the smaller one,
-are a flight of stairs a level apart, for OSM transfers (`stacked_platforms.csv`):
-7 Av's on 53 St, say, one level apart, or W 4 St's, two,
-but not 59 St-Columbus Circle's 1 and A/B/C/D, crossing at an angle,
-nor 74 St-Broadway's 7, on the el.
+If several platforms match, it's the one with the most trains.
 
-Read from Geofabrik's New York extract, not the Overpass API,
-whose public servers were too busy to answer,
-through the subway cut from it once (`subway_map`).
-Each GTFS feed's trips' stops are read once too, and kept (`feed_stops`).
+`platform_areas.csv` has the area of each platform's OSM outline,
+used to work out how crowded the platform is.
+Every platform a route relation lists is mapped as a closed way,
+except Elmhurst Av's northbound platform,
+which is a multipolygon relation and gets no area.
+A few platforms are mapped in pieces,
+which a relation lists one after another following the stop.
+Newkirk Plaza's southbound platform, for example, is in four pieces.
+Such a platform is identified by its first piece,
+and its area is the total of all its pieces.
+
+`stacked_platforms.csv` lists platforms stacked directly over one another:
+on different levels (by OSM's `level`)
+and overlapping by at least half of the smaller one.
+For OSM transfers, they are a flight of stairs apart for each level between them.
+For example, 7 Av's platforms on 53 St are one level apart, and W 4 St's are two.
+59 St-Columbus Circle's 1 and A/B/C/D platforms don't count,
+since they cross at an angle,
+and neither does the 7 at 74 St-Broadway, which is on the el.
+
+OSM is read from Geofabrik's New York extract,
+because the Overpass API's public servers were too busy to answer.
+The subway is cut from the extract once (`subway_map`).
+The stops of each GTFS feed's trips are also read once and cached (`feed_stops`).
 """
 
 import csv
@@ -72,30 +86,34 @@ from mta_od_data.ridership.service import stop_directions, trip_stops
 app = Typer()
 
 # Geofabrik's New York extract of the 1st of a month,
-# pinned so every checkout builds from the same map; a newer one moves both lines.
+# pinned so every checkout builds from the same map.
+# Moving to a newer extract means changing both of these lines.
 EXTRACT = "new-york-261101.osm.pbf"
 EXTRACT_SHA256 = "08e1f52bbb7c2c349bbfc8c5afad0e45092139be71ba6103473ce30d7127582c"
-# Where it's from, which only `repin osm` reads: Geofabrik keeps each a few months,
+# Where the extract comes from. Only `repin osm` reads this,
+# because Geofabrik keeps each extract for only a few months
 # and often can't be reached from GitHub's runners.
 EXTRACT_URL = f"https://download.geofabrik.de/north-america/us/new-york/{EXTRACT}"
-# The release holding every pinned extract, by its name, never overwritten.
+# The GitHub release that holds every pinned extract under its name.
+# Its files are never overwritten.
 EXTRACT_RELEASE = "osm-extract"
 DEFAULT_EXTRACT = DATA / "osm" / EXTRACT
 DEFAULT_OUT = Path(__file__).parent / "ridership" / "platforms.csv"
 DEFAULT_AREAS_OUT = Path(__file__).parent / "ridership" / "platform_areas.csv"
-# Beside `platforms.csv`, where RAPTOR looks for it.
+# Next to `platforms.csv`, where RAPTOR looks for it.
 DEFAULT_STACKED_OUT = Path(__file__).parent / "ridership" / "stacked_platforms.csv"
 DEFAULT_LEVELS_OUT = Path(__file__).parent / "ridership" / "platform_levels.csv"
 
-# Two platforms on different levels overlapping by at least this much of the smaller
-# are stacked: on OSM's, those a level apart overlap 68% or more, or 28% or less.
+# Two platforms on different levels are stacked
+# if their overlap is at least this fraction of the smaller platform.
+# In OSM, platforms a level apart overlap either 68% or more, or 28% or less.
 STACKED_OVERLAP = 0.5
 
-# A relation's stop more than this far from every GTFS stop of its route
-# is one the feed doesn't have (or a mapping error), and is skipped.
+# A relation's stop farther than this from every GTFS stop of its route
+# is skipped, as the feed doesn't have it (or OSM has a mapping error).
 MAX_MATCH_METRES = 300
 
-# Shuttles are all `S` in OSM; GTFS has a route each.
+# OSM labels every shuttle `S`, but GTFS gives each one its own route.
 SHUTTLES = {"42nd": "GS", "Franklin": "FS", "Rockaway": "H"}
 
 
@@ -109,7 +127,7 @@ class Member:
 
 
 class Relations(osmium.SimpleHandler):
-    """NYC Subway route relations: each one's route and members, in order."""
+    """The NYC Subway route relations: each one's route and its members, in order."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -131,11 +149,12 @@ class Relations(osmium.SimpleHandler):
 
 
 class Locations:
-    """Each wanted node's location, and each wanted way's centroid,
-    and its area if it's closed.
+    """The location of each wanted node and the centroid of each wanted way,
+    plus the area of each closed way.
 
-    The subway map (`subway_map`) is read twice,
-    for the ways, then their nodes' and the wanted nodes' locations.
+    The subway map (`subway_map`) is read twice:
+    once for the ways,
+    and once for the locations of their nodes and of the wanted nodes.
     """
 
     def __init__(self, osm: Path, nodes: set[int], ways: set[int]) -> None:
@@ -173,20 +192,22 @@ class Locations:
 
 
 def metres(a: tuple[float, float], b: tuple[float, float]) -> float:
-    """Roughly, at New York's latitude: plenty to tell stations apart."""
+    """The rough distance in metres at New York's latitude,
+    accurate enough to tell stations apart."""
     return hypot((a[0] - b[0]) * 111_000, (a[1] - b[1]) * 84_000)
 
 
 def square_metres(ring: list[tuple[float, float]]) -> float:
-    """A closed ring's area, by the shoelace formula,
-    on a plane through its first point: exact enough across a platform."""
+    """A closed ring's area by the shoelace formula,
+    on a flat plane through its first point,
+    which is accurate enough across a platform."""
     lat0 = radians(ring[0][0])
     xy = [(lon * 111_320 * cos(lat0), lat * 111_320) for lat, lon in ring]
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in pairwise(xy))) / 2
 
 
 def plane(ring: list[tuple[float, float]]) -> BaseGeometry:
-    """A ring as a polygon in metres, on a plane through New York."""
+    """A ring as a polygon in metres, on a flat plane through New York."""
     k = 111_320 * cos(radians(40.7))
     return Polygon([(lon * k, lat * 111_320) for lat, lon in ring]).buffer(0)
 
@@ -195,7 +216,7 @@ def stacked(
     platforms: list[str], pieces: dict[str, set[str]], locations: Locations
 ) -> list[tuple[str, str, int, float]]:
     """Each pair of `platforms` stacked one over another,
-    how many levels the second is above the first, below if negative,
+    with how many levels the second is above the first (negative if below)
     and how much they overlap."""
     shapes: dict[str, BaseGeometry] = {}
     for p in platforms:
@@ -220,12 +241,12 @@ def stacked(
 
 @dataclass(frozen=True, slots=True)
 class FeedStops:
-    """What `build_platforms` reads of a GTFS feed."""
+    """The parts of a GTFS feed that `build_platforms` reads."""
 
-    # Each route's parent stops, in order, and its trains stopping at them.
+    # For each route and ordered sequence of parent stops, the number of trains.
     trains: dict[tuple[str, tuple[str, ...]], int]
-    # Each route's consecutive parent stops to their platforms' directions,
-    # as in `Feed.directions`.
+    # For each route and pair of consecutive parent stops,
+    # their platforms' directions, as in `Feed.directions`.
     directions: dict[tuple[str, str, str], tuple[str, str]]
     # Each parent stop's location.
     coords: dict[str, tuple[float, float]]
@@ -233,15 +254,18 @@ class FeedStops:
 
 @cache
 def source() -> tuple[Path, ...]:
-    """This module's code, and what it imports, found once for every feed's key."""
+    """The files of this module and everything it imports,
+    found once and reused in every feed's cache key."""
     return tuple(modules(__name__))
 
 
 def feed_stops(feed_zip: Path) -> FeedStops:
-    """`FeedStops` of a feed, read once and kept in the cache,
-    keyed on the feed by content and on this module's code:
-    its trips' stops and its stops, not its shapes,
-    which `load_feed` measures each trip along, for most of its time."""
+    """The `FeedStops` of a feed, read once and cached,
+    keyed on the feed's content and this module's code.
+
+    This reads only the trips' stops and the stops.
+    It skips the shapes,
+    which `load_feed` measures each trip along and which takes most of its time."""
 
     def read() -> FeedStops:
         with ZipFile(feed_zip) as z:
@@ -259,7 +283,8 @@ def feed_stops(feed_zip: Path) -> FeedStops:
 def direction(
     feed: FeedStops, route: str, prev: str, stop: str, next_: str
 ) -> str | None:
-    """The direction `route`'s trains stopping at `stop` between those go there."""
+    """The direction of `route`'s trains at `stop`
+    when they come from `prev` and go to `next_`."""
     if (d := feed.directions.get((route, stop, next_))) is not None:
         return d[0]
     if (d := feed.directions.get((route, prev, stop))) is not None:
@@ -283,8 +308,9 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
     """Geofabrik's pinned New York extract, downloaded from the release if missing."""
     if not extract.exists():
         extract.parent.mkdir(parents=True, exist_ok=True)
-        # Beside it and renamed into place, so an interrupted fetch leaves no extract,
-        # and only once its checksum is the pinned one.
+        # Download to a `.part` file next to the extract,
+        # and rename it into place only once its checksum matches the pinned one,
+        # so an interrupted download leaves no extract behind.
         part = extract.with_name(f"{extract.name}.part")
         release_asset(EXTRACT_RELEASE, EXTRACT, part)
         digest = sha256()
@@ -300,12 +326,12 @@ def fetch_extract(extract: Path = DEFAULT_EXTRACT) -> Path:
 
 
 def subway_map() -> Path:
-    """The subway, cut from Geofabrik's extract (`cut_subway`),
-    and kept in the cache, keyed on the extract by its pinned hash
-    and on the code that cuts it,
-    so `build platforms` and `build station-access` read a few megabytes
-    instead of the extract's 500, in each of their passes over it,
-    which is fetched only to be cut.
+    """The subway, cut from Geofabrik's extract (`cut_subway`) and cached,
+    keyed on the extract's pinned hash and on the code that cuts it.
+
+    This way `build platforms` and `build station-access`
+    read a few megabytes in each pass instead of the extract's 500,
+    and the full extract is only downloaded when it needs to be cut.
     """
     entry = artifact_key(modules("mta_od_data.osm_cuts"), [], EXTRACT_SHA256)
     return cached(
@@ -317,20 +343,20 @@ def subway_map() -> Path:
 @app.command("platforms")
 def build_platforms(
     out: Annotated[
-        Path, Option(help="The platform of each route's stops")
+        Path, Option(help="Where to write the platform of each route's stops")
     ] = DEFAULT_OUT,
     areas_out: Annotated[
-        Path, Option(help="Each of those platforms' area")
+        Path, Option(help="Where to write each of those platforms' area")
     ] = DEFAULT_AREAS_OUT,
     stacked_out: Annotated[
-        Path, Option(help="Those platforms stacked one right over another")
+        Path, Option(help="Where to write which platforms are stacked on each other")
     ] = DEFAULT_STACKED_OUT,
     levels_out: Annotated[
-        Path, Option(help="Each of those platforms' OSM `level`")
+        Path, Option(help="Where to write each of those platforms' OSM `level`")
     ] = DEFAULT_LEVELS_OUT,
 ) -> None:
-    """Map each route's consecutive stops, in every feed version,
-    to the OSM platforms its trains stop at there."""
+    """Map each route's consecutive stops, across every GTFS feed version,
+    to the OSM platforms where its trains stop."""
     osm = subway_map()
     relations = Relations()
     relations.apply_file(str(osm), filters=[TagFilter(("route", "subway"))])
@@ -342,26 +368,28 @@ def build_platforms(
     )
     print(f"{len(relations.relations)} route relations")
 
-    # (route, previous stop, stop, next stop) -> platform -> trains, over every feed,
-    # "" for no previous or next stop.
+    # (route, previous stop, stop, next stop) -> platform -> trains, over every feed.
+    # The previous or next stop is "" if there is none.
     exact: defaultdict[tuple[str, str, str, str], Counter[str]] = defaultdict(Counter)
-    # The same without the previous stop, and without the next.
+    # The same counts keyed without the previous stop, and without the next stop.
     by_next: defaultdict[tuple[str, str, str], Counter[str]] = defaultdict(Counter)
     by_previous: defaultdict[tuple[str, str, str], Counter[str]] = defaultdict(Counter)
     # (route, stop, direction) and (stop, direction) -> platform -> trains.
     by_route_dir: defaultdict[tuple[str, str, str], Counter[str]] = defaultdict(Counter)
     by_dir: defaultdict[tuple[str, str], Counter[str]] = defaultdict(Counter)
-    # Each platform's pieces, by its first: itself, and those listed right after it.
+    # The pieces of each platform, keyed by its first piece:
+    # that piece and the ones listed right after it.
     pieces: defaultdict[str, set[str]] = defaultdict(set)
-    # The feeds' trains stopping at each (route, previous stop, stop, next stop),
-    # and each one's direction there.
+    # The number of trains in all feeds stopping at each
+    # (route, previous stop, stop, next stop), and their direction there.
     trains: Counter[tuple[str, str, str, str]] = Counter()
     directions: dict[tuple[str, str, str, str], str] = {}
     for feed_zip in sorted(gtfs_feeds().glob("*.zip")):
         feed = feed_stops(feed_zip)
         coords = feed.coords
         served: defaultdict[str, set[str]] = defaultdict(set)
-        # This feed's trains stopping at each (route, previous stop, stop, next stop).
+        # The number of this feed's trains stopping at each
+        # (route, previous stop, stop, next stop).
         feed_trains: Counter[tuple[str, str, str, str]] = Counter()
 
         for (route, sequence), n in feed.trains.items():
@@ -374,18 +402,19 @@ def build_platforms(
         trains += feed_trains
 
         for route, ms in relations.relations:
-            # Each matched stop, and its platform: the platform member after it.
+            # Each matched stop, with its platform, which is the next platform member.
             stops: list[tuple[str, str]] = []
             stop = None
-            # The platform being listed, so its further pieces are its.
+            # The first piece of the current platform,
+            # which any platform members right after it belong to.
             first = None
             for t, ref, role in ms:
                 key = f"{t[0]}{ref}"
                 if not role.startswith("platform"):
                     first = None
                 if role.startswith("stop") and key in locations.at and served[route]:
-                    # A stop listed without its platform, as 66 St on the uptown 1,
-                    # still counts as the stop before and after its neighbours.
+                    # A stop listed without a platform, such as 66 St on the uptown 1,
+                    # still counts as the previous or next stop of its neighbors.
                     if stop is not None:
                         stops.append((stop, ""))
                     at = locations.at[key]
@@ -406,22 +435,25 @@ def build_platforms(
                 if not platform:
                     continue
                 key = (route, prev, stop, next_)
-                # The feed's trains stopping as the relation does there,
-                # so where two relations of a route differ, as the 2 express by day
-                # and local by night, uptown at Penn, the busier one's platform wins.
-                # At least 1, so a relation the feed has no trains like still counts.
+                # Weight by the feed's trains that stop the way the relation does here.
+                # So where two relations of a route differ, like the uptown 2 at Penn,
+                # express by day and local by night,
+                # the platform of the one with more trains wins.
+                # The weight is at least 1,
+                # so a relation that matches no trains in the feed still counts.
                 n = max(1, feed_trains[key])
                 exact[key][platform] += n
                 by_next[route, stop, next_][platform] += n
                 by_previous[route, prev, stop][platform] += n
-                # From the stop before or after alone,
-                # as a relation may skip a stop the feed has.
+                # Find the direction from just the previous or next stop,
+                # because a relation may skip a stop that the feed has.
                 if (d := direction(feed, *key)) is not None:
                     by_route_dir[route, stop, d][platform] += n
                     by_dir[stop, d][platform] += n
 
     def platform(route: str, prev: str, stop: str, next_: str, d: str) -> str:
-        """The platform trains stop at, from the relations stopping most like them."""
+        """The platform where trains stop,
+        taken from the relations whose stops best match theirs."""
         for seen in (
             exact.get((route, prev, stop, next_)),
             by_next.get((route, stop, next_)) if next_ else None,

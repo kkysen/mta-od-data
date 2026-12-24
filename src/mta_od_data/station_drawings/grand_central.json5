@@ -1,15 +1,17 @@
-// Grand Central-42 St, read off Candy Chan's drawings of Grand Central Terminal:
-// where things are off the view from above,
-// which stairs join what off the view from the side.
+// Grand Central-42 St, read from Candy Chan's drawings of Grand Central Terminal:
+// the view from above gives where things are,
+// and the view from the side gives which stairs connect what.
 //
-// Heights are from the main mezzanine, inside the fare gates,
-// by the MTA's elevators and escalators (`data/lifts.csv`):
+// Heights are measured from the main mezzanine, inside the fare gates,
+// using the MTA's elevators and escalators (`data/lifts.csv`):
 // 51 ft 4 in down to the 7 (EL244), 40 ft down to the passage over it (ES205 and ES206),
 // and 19 ft 8 in to the western mezzanine over it (ES208 and ES210).
-// The MTA gives none for the 4/5/6. By the colors of her legend it's 28 ft down,
-// but the same colors put the passage 46 ft down and the 7 60,
-// 1.16 times what they are, so it's taken as 24 ft down;
-// and the landing under the downtown platform, 37 ft by its color, as 32.
+// The MTA gives no height for the 4/5/6.
+// The colors in Chan's legend put it 28 ft down,
+// but the same colors put the passage 46 ft down and the 7 60 ft down,
+// which is 1.16 times their actual depths,
+// so the 4/5/6 is taken as 24 ft down.
+// The landing under the downtown platform, 37 ft by its color, is likewise taken as 32.
 {
   station: "Grand Central-42 St",
   source: "https://www.projectsubwaynyc.com/",
@@ -26,7 +28,7 @@
         downtown_4: 0.53,
         downtown_5: 0.79,
         downtown_6: 0.935,
-        // Down toward the 7.
+        // Stairs down toward the 7.
         downtown_7_west: 0.43,
         downtown_7_east: 0.57,
       },
@@ -47,8 +49,9 @@
         uptown_7_east: 0.57,
       },
     },
-    // Drawn some 12 to 30 m from where OSM has it, so not fit by,
-    // and walks down to it are given their lengths on the level.
+    // The drawing puts this platform 12 to 30 m from where OSM has it,
+    // so it isn't used to fit the page,
+    // and the walks down to it give their level lengths.
     flushing: {
       way: "w903249947",
       start: "west",
@@ -61,7 +64,7 @@
         flushing_4: 0.545,
       },
     },
-    // Its trains are met at its east end, on one level with the hall there.
+    // Riders board its trains at its east end, on the same level as the hall there.
     shuttle: {
       way: "w911683972",
       start: "west",
@@ -70,7 +73,7 @@
     },
   },
   points: {
-    // The mezzanine's ends of the stairs to the 4/5/6.
+    // The mezzanine ends of the stairs to the 4/5/6.
     mezzanine_downtown_1: { ft: 0, page: [1421, 1638] },
     mezzanine_downtown_2: { ft: 0, page: [1439, 1620] },
     mezzanine_downtown_3: { ft: 0, page: [1450, 1610] },
@@ -79,25 +82,26 @@
     mezzanine_uptown_2: { ft: 0, page: [1464, 1646] },
     mezzanine_uptown_3: { ft: 0, page: [1474, 1635] },
     mezzanine_uptown_4: { ft: 0, page: [1509, 1600] },
-    // The north mezzanine, behind fare gates of its own.
+    // The north mezzanine, which has its own fare gates.
     north_downtown_5: { ft: 0, page: [1561, 1499] },
     north_downtown_6: { ft: 0, page: [1578, 1482] },
     north_uptown_5: { ft: 0, page: [1593, 1517] },
     north_uptown_6: { ft: 0, page: [1603, 1507] },
-    // The passage from the shuttle, a ramp down to the mezzanine, walked on the level.
+    // The passage from the shuttle, a ramp down to the mezzanine,
+    // counted as level walking.
     passage_shuttle: { ft: 0, page: [1112, 1606] },
     passage_mezzanine: { ft: 0, page: [1371, 1622] },
-    // The escalators to the 7's west end, by the western mezzanine.
+    // The escalators to the west end of the 7, via the western mezzanine.
     escalators_west: { ft: 0, page: [1389, 1606] },
     western_mezzanine_top: { ft: -19.7, page: [1406, 1608] },
     // The escalators to the passage over the 7.
     escalators_east: { ft: 0, page: [1549, 1630] },
     over_flushing_escalators: { ft: -40, page: [1564, 1613] },
-    // The stairs down from the 4/5/6 to that passage,
-    // the downtown platform's by a landing.
+    // The stairs down from the 4/5/6 to the passage over the 7.
+    // The downtown platform's stairs go by way of a landing.
     under_downtown: { ft: -32, page: [1472, 1588] },
     over_flushing_west: { ft: -40, page: [1496, 1614] },
-    // Its two landings over the 7, each with stairs down either way.
+    // The passage's two landings over the 7, each with stairs down in both directions.
     over_flushing_1: { ft: -40, page: [1576, 1599] },
     over_flushing_2: { ft: -40, page: [1624, 1599] },
   },

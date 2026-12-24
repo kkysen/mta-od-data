@@ -1,9 +1,12 @@
-"""`repin mbta`: the MBTA edits an archived feed in place now and then,
-so refetch the pinned one from the MBTA, and if its sha256 has changed,
-upload it to the `mbta-gtfs` release as a new asset and repin `mbta.py` to it.
+"""`repin mbta`.
 
-Only edits to the pinned file are tracked, not newer feeds:
-the fixture's day and stations are chosen for this one.
+The MBTA sometimes edits an archived feed in place.
+So this refetches the pinned feed from the MBTA,
+and if its sha256 has changed, uploads it to the `mbta-gtfs` release as a new asset
+and repins `mbta.py` to it.
+
+Only edits to the pinned file are tracked, not newer feeds,
+because the fixture's day and stations are chosen for this one.
 """
 
 import re
@@ -49,11 +52,11 @@ def file_sha256(path: Path) -> str:
 def repin(
     feed: Path = DEFAULT_FEED, pin_file: Path = PIN_FILE, pinned: str = SHA256
 ) -> bool:
-    """Whether the MBTA's copy of the pinned feed has changed;
-    if it has, it's uploaded (unless already there), moved to `feed`,
-    and `pin_file` is repinned to it."""
+    """Returns whether the MBTA's copy of the pinned feed has changed.
+    If it has, this uploads it (unless it's already on the release),
+    moves it to `feed`, and repins `pin_file` to it."""
     feed.parent.mkdir(parents=True, exist_ok=True)
-    # Beside `feed`, on the same disk, so it moves there without a copy.
+    # Next to `feed`, on the same disk, so it can be moved there without a copy.
     with TemporaryDirectory(dir=feed.parent) as tmp:
         fresh = fetch_from_mbta(Path(tmp) / "fresh.zip")
         digest = file_sha256(fresh)
@@ -61,7 +64,7 @@ def repin(
             print(f"{URL} is unchanged: sha256 {digest}")
             return False
         print(f"{URL} has changed: sha256 {digest}, not the pinned {pinned}")
-        # Uploaded first, so a pin is never moved to an asset that isn't there.
+        # Upload before repinning, so the pin never points to an asset that isn't there.
         asset = fresh.rename(Path(tmp) / asset_name(digest))
         upload_new(RELEASE, asset)
         asset.replace(feed)

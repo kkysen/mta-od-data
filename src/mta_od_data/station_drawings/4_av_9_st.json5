@@ -1,14 +1,18 @@
-// 4 Av-9 St, read off Candy Chan's drawing of its complex (Project Subway NYC),
-// and as a regular rider describes it:
-// fare gates at street level, stairs from there up to a small mezzanine
-// and on up to the F and G, and down to the R by two flights with a small landing.
-// 4 Av has a hall on each side, the west one's stairs down to the R toward Bay Ridge,
-// the east one's to the R toward Manhattan, each with stairs up to both of the F and G's.
+// 4 Av-9 St, read from Candy Chan's drawing of the complex (Project Subway NYC),
+// and from a regular rider's description:
+// the fare gates are at street level.
+// Stairs go from there up to a small mezzanine and on up to the F and G,
+// and down to the R in two flights with a small landing.
+// 4 Av has a hall on each side.
+// The west hall has stairs down to the R toward Bay Ridge,
+// and the east hall has stairs down to the R toward Manhattan.
+// Both halls have stairs up to both of the F and G platforms.
 //
 // The halls are where the MTA lists the station houses' entrances.
-// Where the drawing has the R's stairs is within 10 m of the MTA's entrances to it.
-// Heights are from the street, by OSM's levels at the 15.0 ft each the MTA's heights fit,
-// as in `data/station_access.csv`.
+// The R's stairs, as the drawing places them,
+// are within 10 m of the MTA's entrances to the R.
+// Heights are measured from the street, using OSM's levels at 15.0 ft each,
+// which fits the MTA's heights, as in `data/station_access.csv`.
 {
   station: "4 Av-9 St",
   source: "https://www.projectsubwaynyc.com/",

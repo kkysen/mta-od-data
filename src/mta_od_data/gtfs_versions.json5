@@ -1,11 +1,12 @@
 // Mobility Database dataset versions of the regular NYC Subway GTFS feed
 // (`mdb-516`, https://mobilitydatabase.org/feeds/gtfs/mdb-516),
 // fetched by `mta-od-data fetch gtfs`.
-// Dataset ID to sha256, listed by hand from that page, oldest first;
-// a new version is a new line here, with its zip's sha256
-// (`sha256sum` of the download),
-// which `fetch gtfs` checks the zip against, failing on a mismatch.
-// The comment on each is its `calendar.txt` service range, inclusive,
+// Each line maps a dataset ID to its zip's sha256.
+// They're listed by hand from that page, oldest first.
+// To add a new version, add a line with the sha256 of its zip
+// (`sha256sum` of the download).
+// `fetch gtfs` checks each zip against it, failing on a mismatch.
+// The comment on each line is that version's `calendar.txt` service range, inclusive,
 // as `fetch gtfs` prints it.
 {
   "mdb-516-202510180014": "a6b10f6fdff9ea11c09b3a3008120c78fc65c43cff97c8c307cbce376d33ac87", // 2025-08-11 to 2025-11-01

@@ -1,11 +1,13 @@
-"""The streets `mta-od-data raptor assign --street-walks` walks between stations on,
-out one entrance and in another, to change trains between complexes on
-(`raptor/src/walks.rs`), each run, with its own config's speeds.
+"""The streets used by `mta-od-data raptor assign --street-walks`.
+Riders walk on them to change trains between station complexes,
+going out one entrance and in another.
+`raptor/src/walks.rs` computes these walks on each run,
+using the speeds in that run's config.
 
-The streets are cut from Geofabrik's New York extract
-to what's walked on near the stations,
-about 20 MB of its 500,
-as `streets` keeps every node of what it reads in memory.
+The streets are the walkable ways near the stations,
+cut from Geofabrik's New York extract.
+The cut is about 20 MB of the extract's 500,
+and it matters because `streets` keeps every node it reads in memory.
 """
 
 from pathlib import Path
@@ -23,8 +25,9 @@ def cut(
     streets: Path = DEFAULT_STREETS,
     stations: Path = DEFAULT_STATIONS_CSV,
 ) -> Path:
-    """`streets`, cut from `extract`, fetched if missing,
-    unless `streets` is newer than it."""
+    """Cut `streets` from `extract`, fetching `extract` first if it's missing,
+    and return `streets`.
+    Nothing is cut if `streets` exists and is no older than `extract`."""
     fetch_extract(extract)
     if not streets.exists() or streets.stat().st_mtime < extract.stat().st_mtime:
         kept = filter_streets(extract, streets, station_bounds(stations))

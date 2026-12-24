@@ -1,14 +1,18 @@
-"""What the reports read that's downloaded, fetched when missing into `data/`,
-where it's kept rather than in the cache: a download needn't be fetched again,
-and the MTA's or the Mobility Database's copy can change or go.
-Geofabrik's extract and the station ridership spreadsheet,
-from releases too, are fetched beside
-what reads them (`platforms.fetch_extract`, `scale_od.fetch_spreadsheet`).
+"""The downloaded files that the reports read, fetched into `data/` when missing.
+They're kept there rather than in the cache,
+because a download needn't be fetched again,
+and the MTA's or the Mobility Database's copy can change or disappear.
+Geofabrik's extract and the station ridership spreadsheet
+are downloaded from releases too,
+but by the code that reads them
+(`platforms.fetch_extract`, `scale_od.fetch_spreadsheet`).
 
-The OD Parquet is here too: it's converted from a 27 GB CSV by `fetch od`
+The OD Parquet is handled here too.
+It's converted from a 27 GB CSV by `fetch od`
 or downloaded from the `od-data` release, and both give the same file.
-Apart from `builds`, so that the `analyze` commands reading only it
-don't import all that routing does.
+This module is separate from `builds`,
+so that the `analyze` commands that read only the OD Parquet
+don't import everything that routing does.
 """
 
 from pathlib import Path
@@ -37,12 +41,13 @@ from mta_od_data.prepare import (
 )
 from mta_od_data.retry import run_download
 
-# The release the OD Parquet is an asset of (see `README.md`).
+# The release that holds the OD Parquets (see `README.md`).
 OD_RELEASE = "od-data"
 
 
 def release_asset(release: str, asset: str, path: Path) -> Path:
-    """The release's `asset`, downloaded whole to `path`, with retries."""
+    """Downloads `asset` from `release` to `path`, with retries.
+    `path` is only written once the whole file has arrived."""
     print(f"downloading {asset} from the {release} release")
     part = path.with_name(f"{path.name}.part")
     run_download(
@@ -64,8 +69,10 @@ def release_asset(release: str, asset: str, path: Path) -> Path:
 
 
 def od_parquet(path: Path = DEFAULT_PARQUET) -> Path:
-    """An OD Parquet, built from the 2025 extract's CSV if it's missing and that one,
-    or else downloaded from the release, which has each year's by its name."""
+    """The path of an OD Parquet, created if it's missing.
+    The 2025 one is converted from the extract's CSV if that exists.
+    Otherwise the Parquet is downloaded from the release,
+    which has each year's under its file name."""
     if path.exists():
         return path
     if path == DEFAULT_PARQUET and od_csv(DEFAULT_YEAR).exists():
@@ -102,8 +109,9 @@ def fetch_reference(url: str, path: Path) -> Path:
 
 
 def gtfs_feeds(gtfs_dir: Path = DEFAULT_GTFS_DIR) -> Path:
-    """`gtfs_dir`, with every feed version in `gtfs_versions.json5` fetched into it,
-    each checked against its pinned sha256."""
+    """Returns `gtfs_dir`, after fetching into it
+    every feed version in `gtfs_versions.json5` that's missing,
+    and checking each against its pinned sha256."""
     gtfs_dir.mkdir(parents=True, exist_ok=True)
     for dataset_id, digest in load_versions(VERSIONS_FILE).items():
         zip_path = gtfs_dir / f"{dataset_id}.zip"

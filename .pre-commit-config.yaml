@@ -1,9 +1,9 @@
 repos:
   - repo: local
     hooks:
-      # Every Python tool runs from the project's own environment,
-      # at the version `uv.lock` pins, rather than from a copy pinned here:
-      # two pins for one tool drift apart, and a hook and CI then disagree.
+      # Each Python tool runs from the project's own environment,
+      # at the version `uv.lock` pins, not from a copy pinned here.
+      # Two pins for one tool would drift apart, and the hooks and CI would then disagree.
       - id: ruff-check
         name: ruff check
         entry: uv run ruff check
@@ -32,7 +32,7 @@ repos:
 
   - repo: local
     hooks:
-      # Split so that commits on agent worktrees can run
+      # `pytest` is split in two, so that commits on agent worktrees can run
       # `SKIP=pytest-e2e git commit` and still run every cheap test.
       - id: pytest
         name: pytest
@@ -41,8 +41,8 @@ repos:
         pass_filenames: false
         always_run: true
 
-      # Not the `full` ones, the reports that route, over all their dates:
-      # five times the routing of the one month this checks them for, so only CI runs them.
+      # This skips the `full` tests, which run the reports that route over all their dates.
+      # That's five times the routing of the one month checked here, so only CI runs them.
       - id: pytest-e2e
         name: pytest (e2e)
         entry: uv run pytest -m "e2e and not full"

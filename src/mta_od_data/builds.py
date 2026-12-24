@@ -1,36 +1,43 @@
-"""What the reports read, built when they need it, through the cache (`artifacts`),
-so no command has to be run first, and none reads a stale earlier one's output.
+"""What the reports read is built when they need it, through the cache (`artifacts`).
+So no command has to be run first,
+and no report reads stale output from an earlier one.
 
 - Downloads, and the OD Parquet, are fetched or built when missing, and kept in `data/`
   (`downloads`, `platforms.fetch_extract`, `scale_od.fetch_spreadsheet`).
 - What's derived from them is keyed on everything it's built from:
-  the streets cut for walking (`streets`),
-  the subway cut for the platforms (`platforms.subway_map`),
+  the streets cut out for walking (`streets`),
+  the subway cut out for the platforms (`platforms.subway_map`),
   `scale-od`'s factors (`od_factors`),
   and a routing run (`routed`).
-- What a `build` command writes, built again into the cache
-  for the tests to check the checked-in files against (`built_platforms` and the rest),
-  keyed on its code, checked-in inputs, and GTFS feeds by content,
-  the OSM extract by its pinned hash, so it's fetched only to be cut,
-  and the MBTA's feed by size and modification time,
-  so a commit that changes none of them checks them in no time.
+- What each `build` command writes is also built into the cache,
+  so the tests can check the checked-in files against it
+  (`built_platforms` and the rest).
+  It's keyed on its code, checked-in inputs, and the content of the GTFS feeds.
+  The OSM extract is identified by its pinned hash,
+  so it's fetched only when it has to be cut,
+  and the MBTA's feed by its size and modification time.
+  So a commit that changes none of them checks the files in almost no time.
 
-Each date routed is an entry of its own (`routed-dates/`),
-so a run routes only its dates no run has yet, together:
-a month's run after all the reports' routes nothing,
-and theirs after a month's routes only the other months.
-It's keyed on its code and everything it reads:
-`routing.py` and the package modules it imports,
-the built `raptor` extension (`extension.extensions`),
-the stations, the GTFS feed version it's routed on
-(or its copy without the MTA's known mistakes, `corrected`),
-what it reads of the platform CSVs (`platform_rows`),
-and with `street_walks`, the streets and each entrance's time, all by content,
-the OD Parquet by size and modification time, too big to hash on each run,
-and its flags.
-A run (`routing/`) is hard links to its dates' files,
-keyed on those entries and the days each date stands for,
-so a new feed version routes again only the dates it's picked for.
+Each routed date is its own entry (`routed-dates/`).
+A run routes, together, only the dates that no earlier run has routed.
+So after a run over all the report dates, a one-month run routes nothing,
+and after a one-month run, a full run routes only the other months.
+A date's entry is keyed on its code and everything it reads, including:
+- `routing.py` and the package modules it imports
+- the built `raptor` extension (`extension.extensions`)
+- the stations
+- the GTFS feed version it's routed on
+  (or its copy without the MTA's known mistakes, `corrected`)
+- what it reads of the platform CSVs (`platform_rows`)
+- with `street_walks`, the streets and each entrance's time
+- its flags
+All of these are hashed by content,
+except the OD Parquet, which is too big to hash on each run
+and is identified by its size and modification time.
+
+A run's entry (`routing/`) is made of hard links to its dates' files.
+It's keyed on those date entries and the number of days each date stands for,
+so a new feed version reroutes only the dates it's picked for.
 """
 
 from csv import DictReader
@@ -78,14 +85,17 @@ from mta_od_data.raptor import DEFAULT_CONFIG, DEFAULT_STATIONS, ZSTD_LEVELS
 from mta_od_data.routing import join_runs, pick_dates, route_range, split_run
 from mta_od_data.scale_od import MAPPING, fetch_spreadsheet, fit_factors
 
-# The dates the reports route, as `assign-range` picks a weekday of each month in them.
+# The date range the reports route.
+# As `assign-range` does, they pick one date for each weekday of each month in it.
 REPORT_FROM = date(2025, 8, 11)
 REPORT_TO = date(2025, 12, 31)
 
 
 def report_dates(month: str | None) -> tuple[date, date]:
-    """The dates a report routes: `month`'s (`YYYY-MM`), or else all the reports',
-    for the snapshot tests to check one month on each commit, a fifth of the routing."""
+    """The date range a report routes: `month` (`YYYY-MM`),
+    or else the range for all the reports.
+    A single month lets the snapshot tests check one month on each commit,
+    which is a fifth of the routing."""
     if month is None:
         return REPORT_FROM, REPORT_TO
     try:
@@ -99,8 +109,8 @@ def report_dates(month: str | None) -> tuple[date, date]:
 
 
 def streets(stations: Path = DEFAULT_STATIONS) -> Path:
-    """The streets near `stations`, cut from Geofabrik's extract,
-    which is fetched only to be cut."""
+    """The streets near `stations`, cut from Geofabrik's extract.
+    The extract is fetched only when a cut is needed."""
     bounds = station_bounds(stations)
     entry = key(modules("mta_od_data.osm_cuts"), [], (EXTRACT_SHA256, bounds))
 
@@ -115,7 +125,8 @@ def streets(stations: Path = DEFAULT_STATIONS) -> Path:
 def od_factors(
     year: int, to_counts: bool, od_year: int = 2025, od: Path | None = None
 ) -> Path:
-    """`scale-od --year year`'s factors, with `--to-counts` if `to_counts`."""
+    """The factors from `scale-od --year year`,
+    with `--to-counts` if `to_counts` is set."""
     od = (od or od_parquet()).resolve()
     spreadsheet = fetch_spreadsheet().resolve()
     entry = key(
@@ -134,8 +145,9 @@ PLATFORM_COLUMNS = ["route", "prev_stop", "stop", "next_stop", "platform"]
 
 
 def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
-    """What routing reads of `platforms.csv`: not how many trains stop at each,
-    which every new feed version changes."""
+    """The part of `platforms.csv` that routing reads.
+    This leaves out how many trains stop at each platform,
+    which changes with every new feed version."""
     with platforms.open(newline="") as f:
         return [tuple(row[c] for c in PLATFORM_COLUMNS) for row in DictReader(f)]
 
@@ -143,9 +155,11 @@ def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
 def picked_dates(
     start: date, end: date, weekends: bool = False
 ) -> list[tuple[date, Path, int]]:
-    """`pick_dates`' dates from `start` to `end`, each with its feed version's zip
-    and the days it stands for: cached, as only reading every version tells,
-    in seconds, which routing needs only for the dates it routes."""
+    """The dates that `pick_dates` chooses from `start` to `end`,
+    each with its feed version's zip and the number of days it stands for.
+    Cached, because working this out means reading every feed version,
+    which takes seconds,
+    while routing needs the versions only for the dates it actually routes."""
     gtfs = gtfs_feeds().resolve()
     zips = sorted(gtfs.glob("*.zip"))
     entry = key(
@@ -164,7 +178,8 @@ def picked_dates(
 
 
 def corrected(feed: Path) -> Path:
-    """`feed`, or its copy without the MTA's known mistakes, if it has any."""
+    """If `feed` has any of the MTA's known mistakes, a copy of it without them,
+    and otherwise `feed` itself."""
     entry = key([*modules("mta_od_data.gtfs_corrections"), CORRECTIONS, feed], [], ())
     wrong = cached_value(
         CACHE / "gtfs-mistakes" / f"{entry}.pickle", lambda: mistakes(feed)
@@ -176,7 +191,8 @@ def corrected(feed: Path) -> Path:
         tmp.mkdir()
         write_corrected(feed, tmp / feed.name, wrong)
 
-    # By its own name, as a run's manifest says which version each date is on.
+    # The copy keeps the feed's file name,
+    # because a run's manifest records by name which version each date is on.
     return cached(CACHE / "gtfs-corrected" / entry, build) / feed.name
 
 
@@ -188,13 +204,14 @@ def routed(
     hourly: bool = True,
     weekends: bool = False,
 ) -> Path:
-    """`raptor assign-range --from start --to end`'s manifest,
-    with `--street-walks` if `street_walks`, on the OD data of `start`'s year,
-    routed first if it hasn't been on these inputs,
-    and with `weekends`, its Saturdays and Sundays too.
-    Without `hourly`, it has no paths by hour, most of a run's size:
-    only for dates no report reads them of (`free_transfers`),
-    as dates are routed again for each."""
+    """The manifest from `raptor assign-range --from start --to end`,
+    with `--street-walks` if `street_walks` is set,
+    on the OD data of `start`'s year.
+    The dates are routed first if they haven't been routed with the current inputs yet.
+    With `weekends`, Saturdays and Sundays are included too.
+    Without `hourly`, the run has no paths by hour, which are most of its size.
+    Use that only for dates whose hourly paths no report reads (`free_transfers`),
+    because a date needed both with and without them is routed twice."""
     picked = picked_dates(start, end, weekends)
     feeds = {feed: corrected(feed) for feed in {feed for _, feed, _ in picked}}
     picks = [(day, feeds[feed], days) for day, feed, days in picked]
@@ -207,23 +224,23 @@ def routed(
     contents = [
         *modules("mta_od_data.routing", extensions()),
         stations,
-        # The platforms `raptor` reads beside `platforms.csv`.
+        # The other platform files that `raptor` reads from next to `platforms.csv`.
         platforms.with_name(DEFAULT_STACKED_OUT.name),
         platforms.with_name(DEFAULT_LEVELS_OUT.name),
         config,
-        # The measured walks and passages it reads beside its config.
+        # The measured walks and passages that `raptor` reads from next to its config.
         *sorted(
             {*config.parent.glob("*.csv"), *config.parent.glob("*.json5")} - {config}
         ),
-        # The stops' platform edges it reads beside the stations,
-        # and beside the entrances.
+        # The stops' platform edges, which it reads from next to the stations file
+        # and from next to the entrances file.
         stations.with_name(EDGES.name),
         *(walks or ()),
         *([access.with_name(EDGES.name)] if walks else []),
     ]
     level = ZSTD_LEVELS[zstd_level]
     dates = CACHE / "routed-dates"
-    # Hashed once for all the dates, as the extension and the streets are big.
+    # Hashed once and shared by all the dates, as the extension and the streets are big.
     shared = key(
         contents, [od], (street_walks, level, hourly, platform_rows(platforms))
     )
@@ -238,7 +255,7 @@ def routed(
     )
 
     def build(tmp: Path) -> None:
-        # One run routes at a time, as each takes most of the memory there is,
+        # Only one run routes at a time, as each takes most of the memory there is,
         # and another may be routing the same dates.
         with locked(dates / "routing.lock"):
             missing = [
@@ -248,7 +265,8 @@ def routed(
             ]
             if missing:
                 print(f"routing {len(missing)} of {len(picks)} dates, {start} to {end}")
-                # Together, as dates whose trains are the same are routed once.
+                # Route them in one call,
+                # so that dates with the same trains are routed once.
                 together = dates / f"{run.name}.partial"
                 if together.exists():
                     rmtree(together)
@@ -272,16 +290,18 @@ def routed(
         join_runs(weighed, tmp, run)
 
     manifest = cached(run, build) / "manifest.csv"
-    # Its dates' too, for as long as a run of other dates may want them.
+    # Mark the date entries as used too,
+    # so they're kept in case a run over other dates needs them.
     for entry in entries:
         used(entry)
     return manifest
 
 
 def built_platforms() -> Path:
-    """`build platforms`'s files, built into the cache rather than the package,
-    for the tests to check the checked-in ones against."""
-    # Every feed version it reads, by content, as `routed` keys them.
+    """The files that `build platforms` writes,
+    built into the cache rather than the package,
+    so the tests can check the checked-in ones against them."""
+    # Every feed version it reads, hashed by content, as in `routed`.
     feeds = sorted(gtfs_feeds().resolve().glob("*.zip"))
     entry = key([*modules("mta_od_data.platforms"), *feeds], [], EXTRACT_SHA256)
 
@@ -298,8 +318,9 @@ def built_platforms() -> Path:
 
 
 def built_station_access() -> Path:
-    """`build station-access`'s files, built into the cache rather than `data/`,
-    for the tests to check the checked-in ones against."""
+    """The files that `build station-access` writes,
+    built into the cache rather than `data/`,
+    so the tests can check the checked-in ones against them."""
     contents = [
         *modules("mta_od_data.access"),
         stations_csv().resolve(),
@@ -317,9 +338,11 @@ def built_station_access() -> Path:
 
 
 def built_mbta_fixture() -> Path:
-    """`build mbta-fixture`'s files, built into the cache rather than `raptor/`,
-    for the tests to check the checked-in ones against."""
-    # By its size and time, as `fetch_feed` checks it against its pinned hash.
+    """The files that `build mbta-fixture` writes,
+    built into the cache rather than `raptor/`,
+    so the tests can check the checked-in ones against them."""
+    # Size and modification time are enough,
+    # because `fetch_feed` checks the feed against its pinned hash.
     feed = fetch_feed().resolve()
     entry = key(modules("mta_od_data.mbta"), [feed], ())
     return cached(CACHE / "mbta-fixture" / entry, build_mbta_fixture)
