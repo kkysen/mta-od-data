@@ -32,6 +32,6 @@ Anywhere on them, not only through the junction. Riders on more than one of them
 | ![B](/src/mta_od_data/bullets/B.svg) | 249,636 | 279,861 |
 | ![D](/src/mta_od_data/bullets/D.svg) | 309,482 | 346,953 |
 | ![N](/src/mta_od_data/bullets/N.svg) | 281,799 | 315,919 |
-| ![Q](/src/mta_od_data/bullets/Q.svg) | 353,857 | 396,700 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 353,856 | 396,700 |
 
 </details>

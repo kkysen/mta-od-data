@@ -1,0 +1,12 @@
+// Mistakes in the MTA's timetables, corrected before routing on them (`gtfs_corrections.py`).
+{
+  // Stops that `route`'s trains going from `after` to `before` only pass.
+  passed: [
+    // Since May 2026, the 6:27 AM F from Jamaica-179 St on weekdays has a stop at 36 St,
+    // between Jackson Hts-Roosevelt Av and Queens Plaza,
+    // though it's on the express track, which has no platform there:
+    // it takes the same 5 minutes as the expresses before and after it,
+    // and would have to pass an R on the local track.
+    {route: "F", after: "G14S", stop: "G20S", before: "G21S"},
+  ],
+}

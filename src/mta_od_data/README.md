@@ -106,6 +106,9 @@ the timetables `raptor` routes on and `build platforms` maps.
 Those fetch any missing themselves, so this is only to fetch them ahead.
 Each version has a sha256 in that file, and every zip, fetched or already there, is checked against it:
 a mismatch stops with an error, and a bad download is never kept as the zip.
+The zips are kept as the MTA published them:
+the reports route on a copy without its known mistakes,
+listed in [`gtfs_corrections.json5`](gtfs_corrections.json5).
 
 ```sh
 uv run mta-od-data fetch gtfs

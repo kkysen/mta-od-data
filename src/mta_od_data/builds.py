@@ -22,7 +22,8 @@ and theirs after a month's routes only the other months.
 It's keyed on its code and everything it reads:
 `routing.py` and the package modules it imports,
 the built `raptor` extension (`extension.extensions`),
-the stations, the GTFS feed version it's routed on,
+the stations, the GTFS feed version it's routed on
+(or its copy without the MTA's known mistakes, `corrected`),
 what it reads of the platform CSVs (`platform_rows`),
 and with `street_walks`, the streets and each entrance's time, all by content,
 the OD Parquet by size and modification time, too big to hash on each run,
@@ -60,6 +61,7 @@ from mta_od_data.downloads import (
     stations_csv,
 )
 from mta_od_data.extension import extensions
+from mta_od_data.gtfs_corrections import CORRECTIONS, mistakes, write_corrected
 from mta_od_data.mbta import build_mbta_fixture, fetch_feed
 from mta_od_data.osm_cuts import filter_streets, station_bounds
 from mta_od_data.platforms import (
@@ -157,6 +159,23 @@ def picked_dates(start: date, end: date) -> list[tuple[date, Path, int]]:
     return [(day, gtfs / name, days) for day, name, days in picks]
 
 
+def corrected(feed: Path) -> Path:
+    """`feed`, or its copy without the MTA's known mistakes, if it has any."""
+    entry = key([*modules("mta_od_data.gtfs_corrections"), CORRECTIONS, feed], [], ())
+    wrong = cached_value(
+        CACHE / "gtfs-mistakes" / f"{entry}.pickle", lambda: mistakes(feed)
+    )
+    if not wrong:
+        return feed
+
+    def build(tmp: Path) -> None:
+        tmp.mkdir()
+        write_corrected(feed, tmp / feed.name, wrong)
+
+    # By its own name, as a run's manifest says which version each date is on.
+    return cached(CACHE / "gtfs-corrected" / entry, build) / feed.name
+
+
 def routed(
     street_walks: bool = False,
     start: date = REPORT_FROM,
@@ -170,7 +189,9 @@ def routed(
     Without `hourly`, it has no paths by hour, most of a run's size:
     only for dates no report reads them of (`free_transfers`),
     as dates are routed again for each."""
-    picks = picked_dates(start, end)
+    picked = picked_dates(start, end)
+    feeds = {feed: corrected(feed) for feed in {feed for _, feed, _ in picked}}
+    picks = [(day, feeds[feed], days) for day, feed, days in picked]
     od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()
