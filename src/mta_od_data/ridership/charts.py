@@ -40,7 +40,10 @@ BAR_GAP = 2
 ROW_GAP = 8
 PAD = 16
 TITLE_H = 48
-AXIS_H = 24
+# Above the bars, the axis's title and its ticks' numbers, and the labels' headings;
+# and the same below, without the headings.
+HEAD_H = 40
+AXIS_H = 42
 LEGEND_H = 24
 
 STYLE = """
@@ -55,6 +58,7 @@ text {
 }
 .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .label { fill: var(--ink); }
+.head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 %(series)s
 """
@@ -79,12 +83,14 @@ class Chart:
     title: str
     columns: Sequence[str]
     series: Sequence[str]
+    # What its values are, along the x axis.
+    axis: str
     note: str = ""
-    # A row's label's columns from its cells by their column's heading,
-    # if not its first `keys` cells, joined;
-    # and each column's alignment: `l`eft, `m`iddle, or `r`ight.
-    label: Callable[[Mapping[str, str]], Sequence[str]] | None = None
-    align: str = "r"
+    # A row's label's columns by their headings, from its cells by theirs,
+    # if not its first `keys` cells;
+    # and each column's alignment: `l`eft, `m`iddle, or `r`ight, all if not given.
+    label: Callable[[Mapping[str, str]], Mapping[str, str]] | None = None
+    align: str = ""
     # By a series' column, the one with a share shown after its value.
     shares: Mapping[str, str] = field(default_factory=dict)
     # Each series' color in `SERIES`, for one to be the same across charts.
@@ -112,24 +118,40 @@ def table_charts(
     its rows labelled by their first `keys` cells, and ranked."""
     head = cells(table[0])
     rows = [cells(r) for r in table[2:] if r.startswith("|")]
+
+    def first_cells(row: Mapping[str, str]) -> Mapping[str, str]:
+        return {h: row[h] for h in head[:keys]}
+
     out: dict[str, str] = {}
     for c in charts:
         idx = [head.index(col) for col in c.columns]
         shares = {head.index(k): head.index(v) for k, v in c.shares.items()}
-        bars: list[Bar] = [
-            Bar(
-                c.label(dict(zip(head, r, strict=True)))
-                if c.label
-                else [": ".join(r[:keys])],
-                [number(r[i]) for i in idx],
-                [f"{r[i]} ({r[shares[i]]})" if i in shares else r[i] for i in idx],
-            )
+        labelled = [
+            (r, (c.label or first_cells)(dict(zip(head, r, strict=True))))
             for r in rows
             if r[idx[0]]
         ]
+        bars: list[Bar] = [
+            Bar(
+                list(names.values()),
+                [number(r[i]) for i in idx],
+                [f"{r[i]} ({r[shares[i]]})" if i in shares else r[i] for i in idx],
+            )
+            for r, names in labelled
+        ]
         bars.sort(key=first_value, reverse=True)
         sub = f"{subtitle}; {c.note}" if c.note else subtitle
-        out[c.slug] = bar_chart(c.title, sub, c.series, bars, c.align, c.colors)
+        heads = list(labelled[0][1])
+        out[c.slug] = bar_chart(
+            c.title,
+            sub,
+            c.series,
+            bars,
+            heads,
+            c.axis,
+            c.align or "r" * len(heads),
+            c.colors,
+        )
     return out
 
 
@@ -222,14 +244,21 @@ def bar_chart(
     subtitle: str,
     series: Sequence[str],
     bars: Sequence[Bar],
-    align: str = "r",
+    heads: Sequence[str],
+    axis: str,
+    align: str,
     colors: Sequence[int] = (0, 1),
 ) -> str:
     """Horizontal bars, one row per `bars`, in its order, one bar per `series`,
-    each labelled with its text."""
+    each labelled with its text, under its labels' `heads`,
+    with the `axis` and its ticks above and below, as many are taller than a screen."""
     n = len(series)
     # Each label column's width, and where its text is anchored.
-    col_ws = [max(label_width(b.label[j]) for b in bars) for j in range(len(align))]
+    col_ws = [
+        # A heading's bold, so wider.
+        max(len(h) * CHAR_W * 1.25, *(label_width(b.label[j]) for b in bars))
+        for j, h in enumerate(heads)
+    ]
     anchors = []
     x = PAD
     for a, w in zip(align, col_ws, strict=True):
@@ -237,13 +266,14 @@ def bar_chart(
             {"l": (x, "start"), "m": (x + w / 2, "middle")}.get(a, (x + w, "end"))
         )
         x += w + 8
-    label_w = x - PAD
+    # More before the plot, for its first tick's number, centered on its edge.
+    label_w = x - PAD + 14
     value_w = max(len(t) for b in bars for t in b.texts) * CHAR_W
     plot_x = PAD + label_w
     width = max(WIDTH, plot_x + MIN_PLOT_W + value_w + 6 + PAD)
     plot_w = width - plot_x - PAD - value_w - 6
     row_h = n * BAR_H + (n - 1) * BAR_GAP
-    top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0)
+    top = PAD + TITLE_H + (LEGEND_H if n > 1 else 0) + HEAD_H
     bottom = top + len(bars) * (row_h + ROW_GAP)
     height = bottom + AXIS_H + PAD
     vmax = max((v for b in bars for v in b.values if v is not None), default=0)
@@ -269,13 +299,19 @@ def bar_chart(
         )
         out.append(text(x + 18, y + 10, s))
         x += 18 + len(s) * CHAR_W + 20
+    for (ax, anchor), h in zip(anchors, heads, strict=True):
+        out.append(text(ax, top - 10, h, f' class="head" text-anchor="{anchor}"'))
+    for y in (top - 26, bottom + 34):
+        middle = plot_x + plot_w / 2
+        out.append(text(middle, y, axis, ' class="head" text-anchor="middle"'))
     for t in ticks:
         x = plot_x + t * scale
         out.append(
             f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" '
             f'y1="{top - 4}" y2="{bottom}"/>'
         )
-        out.append(text(x, bottom + 16, f"{t:,g}{unit}", ' text-anchor="middle"'))
+        for y in (top - 10, bottom + 16):
+            out.append(text(x, y, f"{t:,g}{unit}", ' text-anchor="middle"'))
     for r, b in enumerate(bars):
         y0 = top + r * (row_h + ROW_GAP) + ROW_GAP / 2
         for (ax, anchor), part in zip(anchors, b.label, strict=True):

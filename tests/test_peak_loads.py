@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 from itertools import pairwise
 
@@ -172,7 +173,7 @@ def test_a_hop_on_no_line_is_counted_as_off_them(
 def test_a_charts_bars_have_their_shares_beside_them() -> None:
     table = ["| Route | Riders | % | Room |", "| --- | --- | --- | --- |"]
     chart = Chart(
-        "x", "X", ["Riders", "Room"], ["Riders", "Room"], shares={"Room": "%"}
+        "x", "X", ["Riders", "Room"], ["Riders", "Room"], "Riders", shares={"Room": "%"}
     )
     svg = table_charts([*table, "| L | 1,500 | 75% | 2,000 |"], 1, "", [chart])["x"]
     assert ">1,500</text>" in svg
@@ -186,10 +187,27 @@ def test_a_routes_trains_an_hour_are_whole_unless_they_arent() -> None:
 def test_a_chart_of_shares_is_ranked_by_the_first() -> None:
     table = ["| Route | % | AW3 |", "| --- | --- | --- |"]
     table += ["| L | 74% | 60% |", "| E | 103% | 50% |"]
-    chart = Chart("x", "X", ["%", "AW3"], ["%", "AW3"], colors=(2, 1))
+    chart = Chart("x", "X", ["%", "AW3"], ["%", "AW3"], "% Full", colors=(2, 1))
     svg = table_charts(table, 1, "", [chart])["x"]
     assert svg.index(">103%</text>") < svg.index(">74%</text>")
     # The axis is in %, and the colors are the ones it's given.
     assert ">100%</text>" in svg
     assert 'class="s2"' in svg
     assert 'class="s0"' not in svg
+
+
+def test_a_charts_labels_and_axis_have_headings() -> None:
+    table = ["| Line | Route | Riders |", "| --- | --- | --- |"]
+    table += ["| Canarsie | L | 1,500 |"]
+    chart = Chart("x", "X", ["Riders"], ["Riders"], "Riders per Weekday")
+    svg = table_charts(table, 2, "", [chart])["x"]
+    assert ">Line</text>" in svg
+    assert ">Route</text>" in svg
+    # Above and below the bars, with its numbers.
+    assert svg.count(">Riders per Weekday</text>") == 2
+    assert svg.count(">1,000</text>") == 2
+    # Headed as they're given, if not as the table's columns.
+    named = replace(chart, label=lambda row: {"Where": row["Line"]})
+    svg = table_charts(table, 2, "", [named])["x"]
+    assert ">Where</text>" in svg
+    assert ">Line</text>" not in svg

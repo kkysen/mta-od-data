@@ -566,6 +566,7 @@ def ridership(
                     "Each Route's Most Crowded Train",
                     [f"Peak Load, {label}"],
                     ["Peak load"],
+                    "Riders on the Train",
                     label=peak_label,
                     align="rmlr",
                 ),
@@ -574,6 +575,7 @@ def ridership(
                     "Each Route's Most Crowded Train, per Car*",
                     ["Peak per Car\\*"],
                     ["Peak per car"],
+                    "Riders per Car*",
                     CAR_CHART_NOTE,
                     peak_label,
                     "rmlr",
@@ -609,6 +611,7 @@ def ridership(
                 f"Riders On and Off by {title_case(what)}",
                 [f"On + Off, {c.label}" for c in cols],
                 [c.label for c in cols],
+                "Riders On and Off per Weekday",
             )
         ]
         if place is By.PLATFORM and not with_route:
@@ -618,12 +621,14 @@ def ridership(
                     "Riders On and Off per m² of Platform",
                     [f"On + Off per m², {first}"],
                     [first],
+                    "Riders On and Off per m² per Weekday",
                 ),
                 Chart(
                     "peak-per-m2",
                     "Riders On and Off in the Peak Hour per m² of Platform",
                     [f"On + Off in Peak Hour per m², {first}"],
                     [first],
+                    "Riders On and Off per m² in the Peak Hour",
                     label=peak_hour_label,
                     align="rr",
                 ),
@@ -632,6 +637,7 @@ def ridership(
                     "Most Riders on the Platform at Once",
                     [f"Most On Platform, {first}"],
                     [first],
+                    "Riders on the Platform",
                     label=most_on_label,
                     align="rr",
                 ),
@@ -640,6 +646,7 @@ def ridership(
                     "Most Riders on the Platform at Once per m²",
                     [f"Most On Platform per m², {first}"],
                     [first],
+                    "Riders on the Platform per m²",
                     label=most_on_label,
                     align="rr",
                 ),
@@ -721,18 +728,21 @@ def ridership(
                 "Riders per Route-km",
                 [f"Per Route-km, {first}"],
                 [first],
+                "Riders per Route-km",
             ),
             Chart(
                 "per-train-km",
                 "Riders per Train-km",
                 [f"Per Train-km, {first}"],
                 [first],
+                "Riders per Train-km",
             ),
             Chart(
                 "per-car-km",
                 "Riders per Car*-km",
                 [f"Per Car\\*-km, {first}"],
                 [first],
+                "Riders per Car*-km",
                 CAR_CHART_NOTE,
             ),
         ]
@@ -746,25 +756,26 @@ def ridership(
     write(report, markdown_out)
 
 
-def peak_label(row: Mapping[str, str]) -> list[str]:
+def peak_label(row: Mapping[str, str]) -> dict[str, str]:
     """Where and when a `trip_table` row's train is fullest,
     its route between the two stations: `Court Sq-23 St`, `F`, ...."""
     a, b = row["Peak Between"].split(" to ")
-    return [a, row["Route"], b, row["Leaving At"]]
+    return {"From": a, "Route": row["Route"], "To": b, "Leaving At": row["Leaving At"]}
 
 
-def peak_hour_label(row: Mapping[str, str]) -> list[str]:
+def peak_hour_label(row: Mapping[str, str]) -> dict[str, str]:
     """A `place_table` row's place, and its peak hour."""
-    return [row["Platform"], row["Peak Hour"]]
+    return {h: row[h] for h in ("Platform", "Peak Hour")}
 
 
-def most_on_label(row: Mapping[str, str]) -> list[str]:
+def most_on_label(row: Mapping[str, str]) -> dict[str, str]:
     """A `place_table` row's platform, and when it's fullest."""
-    return [row["Platform"], row["Most On Platform At"]]
+    return {"Platform": row["Platform"], "Most At": row["Most On Platform At"]}
 
 
 def riders_chart(title: str, cols: Sequence[Column]) -> Chart:
-    return Chart("riders", title, [c.label for c in cols], [c.label for c in cols])
+    names = [c.label for c in cols]
+    return Chart("riders", title, names, names, "Riders per Weekday")
 
 
 def chart_subtitle(manifest: Path, fare_evasion: bool) -> str:

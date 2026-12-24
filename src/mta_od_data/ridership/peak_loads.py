@@ -96,14 +96,20 @@ def cells(p: Peak) -> list[str]:
     ]
 
 
-def peak_label(row: Mapping[str, str]) -> list[str]:
+def peak_label(row: Mapping[str, str]) -> dict[str, str]:
     """Where and when a `Layout.table` row's load peaks, its routes
     and their trains an hour between the two stations,
     as `by_trip.md`'s charts have each route's train,
     after its line if it's a track's."""
     # Without a branch's ends, `Flushing: 61 St-Woodside to 34 St-Hudson Yards`.
-    line = [row["Track"].partition(": ")[0]] if "Track" in row else []
-    return [*line, row["From"], row["Routes"], row["To"], row["Peak Hour"]]
+    line = {"Line": row["Track"].partition(": ")[0]} if "Track" in row else {}
+    return {
+        **line,
+        "From": row["From"],
+        "TPH": row["Routes"],
+        "To": row["To"],
+        "Peak Hour": row["Peak Hour"],
+    }
 
 
 def by_riders(load: Load) -> float:
@@ -278,10 +284,10 @@ def average_table(head: str, rows: Sequence[Average]) -> list[str]:
     ]
 
 
-def average_label(row: Mapping[str, str]) -> list[str]:
+def average_label(row: Mapping[str, str]) -> dict[str, str]:
     """An `average_table` row's route, or line and its routes, and its peak hour."""
-    of = [row["Line"], row["Routes"]] if "Line" in row else [row["Route"]]
-    return [*of, row["Peak Hour"]]
+    of = ("Line", "Routes") if "Line" in row else ("Route",)
+    return {h: row[h] for h in (*of, "Peak Hour")}
 
 
 def average_charts(
@@ -304,7 +310,8 @@ def average_charts(
                 f"{slug}{suffix}",
                 f"{section} in Its Peak Hour, {which}",
                 columns,
-                ["Average rider's train, % of AW2", "Average train, % of AW2"],
+                ["Average rider's train", "Average train"],
+                "% of AW2",
                 f"all, {rider} and {train}",
                 label=average_label,
                 align="rlr" if "Line" in total else "rr",
@@ -342,11 +349,11 @@ def section_charts(
     }.get(section, (slugged(section), f"{section}, by Track"))
     # An area's total is many times any of its tracks, so it's not a bar with them.
     rows = [row for row in table if not row.startswith(f"| {ALL} |")]
-    note = "trains per hour beside each route"
+    note = ""
     for row in table[len(rows) :]:
         total = dict(zip(chart_cells(table[0]), chart_cells(row), strict=True))
         note += (
-            f"; all, {total['Peak Hour']}: {total['Riders per Hour']} "
+            f"all, {total['Peak Hour']}: {total['Riders per Hour']} "
             f"({total['% of AW2']} of AW2, {total['% of Guideline']} of guideline)"
         )
     align = "rmlr" if section == "By Route" else "lrmlr"
@@ -355,6 +362,7 @@ def section_charts(
         title,
         ["Riders per Hour", "AW2", "Guideline"],
         ["Riders per hour", "AW2 capacity (% full)", "Guideline capacity (% full)"],
+        "Riders per Hour",
         note,
         label=peak_label,
         align=align,
@@ -371,6 +379,7 @@ def section_charts(
             "Guideline capacity (% full)",
             "AW3 capacity, a crush load (% full)",
         ],
+        "Riders per Hour",
         note,
         label=peak_label,
         align=align,
@@ -382,6 +391,7 @@ def section_charts(
         f"{title}, by % of Capacity",
         ["% of AW2", "% of Guideline", "% of AW3"],
         ["% of AW2", "% of guideline", "% of AW3 (crush load)"],
+        "% of Capacity",
         note,
         label=peak_label,
         align=align,
