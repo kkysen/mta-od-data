@@ -36,7 +36,7 @@ use serde::Deserialize;
 
 use crate::cars::{Cars, Path};
 use crate::gtfs::Secs;
-use crate::pathways::GATE_SECS;
+use crate::pathways::{ELEVATOR_SECS, GATE_SECS};
 use crate::speeds::{Speeds, m_per_s};
 use crate::timetable::{StopIdx, Timetable};
 use crate::walks::Entrance;
@@ -49,6 +49,9 @@ pub struct LidarWalk {
     pub stairs_down_m: f64,
     pub escalator_up_m: f64,
     pub escalator_down_m: f64,
+    /// How many elevators it takes. Only `drawn_walks.csv` has this column.
+    #[serde(default)]
+    pub elevators: u32,
     /// Where the walk leaves the first platform, measured from one end, if known,
     #[serde(default)]
     pub along_m: Option<f64>,
@@ -120,6 +123,7 @@ impl LidarWalk {
             + at(self.stairs_down_m, speeds.stairs_down_mph)
             + at(self.escalator_up_m, speeds.escalator_up_mph)
             + at(self.escalator_down_m, speeds.escalator_down_mph)
+            + f64::from(self.elevators) * f64::from(ELEVATOR_SECS)
     }
 }
 
@@ -186,6 +190,7 @@ impl AccessRow {
             stairs_down_m: self.stairs_down_m,
             escalator_up_m: self.escalator_up_m,
             escalator_down_m: self.escalator_down_m,
+            elevators: 0,
             along_m: self.along_m,
             platform_m: self.platform_m,
         }
@@ -372,10 +377,12 @@ mod tests {
             stairs_down_m: 7.1526,
             escalator_up_m: 5.8115,
             escalator_down_m: 0.0,
+            elevators: 1,
             along_m: None,
             platform_m: None,
         };
-        // 20s at 3 mph, then 10s each up stairs, down stairs, and up an escalator.
-        assert_eq!(walk.secs(&Speeds::default()).round(), 50.0);
+        // 20s at 3 mph, then 10s each up stairs, down stairs, and up an escalator,
+        // and 60s for an elevator.
+        assert_eq!(walk.secs(&Speeds::default()).round(), 110.0);
     }
 }

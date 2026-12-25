@@ -1,0 +1,110 @@
+// 14 St/8 Av, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// A mezzanine inside the fare gates runs over the A/C/E from 14 St to 16 St.
+// Each A/C/E platform has four stairs up to it: two near 15 St, and two near 16 St.
+// From its 14 St end, stairs go down to the middle of the L,
+// and a passage slopes down to a landing over the east end of the L.
+// The L's western stairs are left out:
+// they have their own fare gates, so they only meet the mezzanine outside the gates.
+//
+// Heights are measured from the mezzanine, using the MTA's elevators (`data/lifts.csv`):
+// 9 ft 2.5 in down to the uptown A/C/E (EL223), 9 ft 6 in down to the downtown A/C/E (EL222),
+// and 27 ft 1 in down to the L (EL224).
+// The landings over the L are assumed to be a third of the way up to the mezzanine:
+// the drawing shows three equal flights.
+//
+// The other points were placed by fitting the oblique drawing to OSM's platforms (within 4.9 m).
+// The drawing has the A/C/E about 43 m farther north of the L than OSM does.
+// The MTA's point for the A/C/E is also north of OSM's platforms' middle, by 32 m,
+// where its points at most other stations are within 10 m or so,
+// and its entrances at 15 St are 27 to 29 m farther north than OSM's platforms put them.
+// So the mezzanine's ends of the A/C/E's stairs are moved 32 m north of where OSM would have them,
+// and those stairs give their level length.
+{
+  station: "14 St/8 Av",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    uptown_ace: {
+      way: "w739454516",
+      start: "south",
+      ft: -9.2,
+      // Named by street, and by which way the stairs go down.
+      stairs: {
+        uptown_15_south: 0.193,
+        uptown_15_north: 0.291,
+        uptown_16_south: 0.453,
+        uptown_16_north: 0.622,
+      },
+    },
+    downtown_ace: {
+      way: "w739454517",
+      start: "south",
+      ft: -9.5,
+      stairs: {
+        downtown_15_south: 0.192,
+        downtown_15_north: 0.29,
+        downtown_16_south: 0.452,
+        downtown_16_north: 0.62,
+      },
+    },
+    // One island platform for both directions.
+    l: {
+      way: "w906965758",
+      start: "west",
+      ft: -27.1,
+      stairs: { l_middle: 0.643, l_east_1: 0.817, l_east_2: 0.926 },
+    },
+  },
+  points: {
+    // The mezzanine ends of the stairs to the A/C/E.
+    mezzanine_uptown_15_south: { ft: 0, lat_lon: [40.740426, -74.001888] },
+    mezzanine_uptown_15_north: { ft: 0, lat_lon: [40.740467, -74.001875] },
+    mezzanine_uptown_16_south: { ft: 0, lat_lon: [40.740836, -74.001591] },
+    mezzanine_uptown_16_north: { ft: 0, lat_lon: [40.740989, -74.001501] },
+    mezzanine_downtown_15_south: { ft: 0, lat_lon: [40.740522, -74.002114] },
+    mezzanine_downtown_15_north: { ft: 0, lat_lon: [40.740563, -74.002101] },
+    mezzanine_downtown_16_south: { ft: 0, lat_lon: [40.740932, -74.001815] },
+    mezzanine_downtown_16_north: { ft: 0, lat_lon: [40.741081, -74.001723] },
+    // The stairs to the middle of the L, and the landing under them,
+    // which crosses over the 8 Av-bound track.
+    mezzanine_l_middle: { ft: 0, lat_lon: [40.739733, -74.002303] },
+    landing_middle_north: { ft: -18.1, lat_lon: [40.739686, -74.002192] },
+    landing_middle_south: { ft: -18.1, lat_lon: [40.739643, -74.002247] },
+    // The sloping passage, counted as level walking, and the landing at its east end.
+    mezzanine_passage: { ft: 0, lat_lon: [40.739783, -74.002289] },
+    landing_east_passage: { ft: -18.1, lat_lon: [40.739585, -74.001948] },
+    landing_east_1: { ft: -18.1, lat_lon: [40.739531, -74.001984] },
+    landing_east_2: { ft: -18.1, lat_lon: [40.7395, -74.001908] },
+  },
+  floors: {
+    mezzanine: [
+      "mezzanine_uptown_15_south",
+      "mezzanine_uptown_15_north",
+      "mezzanine_uptown_16_south",
+      "mezzanine_uptown_16_north",
+      "mezzanine_downtown_15_south",
+      "mezzanine_downtown_15_north",
+      "mezzanine_downtown_16_south",
+      "mezzanine_downtown_16_north",
+      "mezzanine_l_middle",
+      "mezzanine_passage",
+    ],
+    landing_middle: ["landing_middle_north", "landing_middle_south"],
+    passage: ["mezzanine_passage", "landing_east_passage"],
+    landing_east: ["landing_east_passage", "landing_east_1", "landing_east_2"],
+  },
+  climbs: [
+    { between: ["mezzanine_uptown_15_south", "uptown_15_south"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_uptown_15_north", "uptown_15_north"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_uptown_16_south", "uptown_16_south"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_uptown_16_north", "uptown_16_north"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_downtown_15_south", "downtown_15_south"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_downtown_15_north", "downtown_15_north"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_downtown_16_south", "downtown_16_south"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_downtown_16_north", "downtown_16_north"], by: "stairs", level_m: 0 },
+    { between: ["mezzanine_l_middle", "landing_middle_north"], by: "stairs" },
+    { between: ["landing_middle_south", "l_middle"], by: "stairs" },
+    { between: ["landing_east_1", "l_east_1"], by: "stairs" },
+    { between: ["landing_east_2", "l_east_2"], by: "stairs" },
+  ],
+}

@@ -1,0 +1,134 @@
+// Borough Hall/Court St, combining OSM, Candy Chan's drawing (Project Subway NYC),
+// and the MTA's elevators and escalators.
+//
+// The 2/3's platforms are stacked, Manhattan-bound over Brooklyn-bound, with a mezzanine over their north end.
+// Its stairs, ES303, and the passage to the R are all inside the fare gates in the drawing.
+// A level passage joins the south end of the Manhattan-bound 2/3 to the Manhattan-bound 4/5.
+// The 4/5 has three separate mezzanines inside the fare gates, each with stairs to both platforms.
+//
+// Heights are measured from the 2/3's mezzanine:
+// - Brooklyn-bound 2/3: 29 ft down (ES303 in `data/lifts.csv`).
+// - Manhattan-bound 2/3: assumed to be half of that, being one of OSM's two levels.
+//   It's then 31.9 ft under the street (EL317 is 17 ft 5 in), against 31.3 ft for the 4/5 (EL773 and EL774).
+// - 4/5 platforms: level with the Manhattan-bound 2/3, as both sources show the passage level.
+// - 4/5 mezzanines: 15 ft 8 in over the platforms (EL774 and EL775).
+//   Those serve the middle one. The west and east ones are assumed to be as high.
+// - The hall over the R: 22 ft down (ES305 and ES306).
+// - The R: assumed to be one level of 10.8 ft under that hall.
+//
+// Stairs are where OSM has them. The bottom and top of each are as drawn, since OSM doesn't tag them.
+{
+  station: "Borough Hall/Court St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_23: {
+      way: "w510228149",
+      start: "north",
+      ft: -14.5,
+      stairs: {
+        // Where the landing beside the platform opens onto it, in OSM's outline.
+        manhattan_23_north: 0.315,
+        manhattan_23_south: 0.917, // OSM 510228147
+        manhattan_23_passage: 1.0,
+      },
+    },
+    brooklyn_23: {
+      way: "w510228138",
+      start: "north",
+      ft: -29,
+      stairs: {
+        // Drawn at 0.179, moved 17 m south like the stairs beside it.
+        // OSM's outline has an alcove there, at 0.255 to 0.291.
+        brooklyn_23_escalator: 0.274,
+        brooklyn_23_north: 0.364, // OSM 510228148
+        brooklyn_23_south: 0.86, // OSM 510228146
+      },
+    },
+    manhattan_45: {
+      way: "w510228175",
+      start: "west",
+      ft: -14.5,
+      stairs: {
+        manhattan_45_west: 0.057, // OSM 510228132
+        manhattan_45_middle_1: 0.252, // OSM 510228136
+        manhattan_45_middle_2: 0.345, // OSM 510228135
+        manhattan_45_east: 0.472, // OSM 510228133
+        // The middle of the passage's mouth in OSM's outline, which includes the passage.
+        manhattan_45_passage: 0.684,
+      },
+    },
+    brooklyn_45: {
+      way: "w510228173",
+      start: "west",
+      ft: -14.5,
+      stairs: {
+        brooklyn_45_west: 0.057, // OSM 510228131
+        brooklyn_45_middle: 0.251, // OSM 510228130
+        brooklyn_45_east: 0.472, // OSM 510228129
+      },
+    },
+    r: {
+      way: "w510228160",
+      start: "west",
+      ft: -32.8,
+      // Each is two of OSM's flights with a landing between: 510228155 and 510228153, 510228152 and 510228151.
+      stairs: { r_west: 0.624, r_east: 0.78 },
+    },
+  },
+  points: {
+    mezzanine_stairs: { ft: 0, lat_lon: [40.69368, -73.990396] }, // OSM 510228150
+    // The next two are drawn, moved 17 m south as above.
+    mezzanine_escalator: { ft: 0, lat_lon: [40.693769, -73.990375] },
+    r_passage_east: { ft: 0, lat_lon: [40.693755, -73.990526] },
+    // The next two are drawn, moved about 15 m east like the R's stairs.
+    r_passage_west: { ft: 0, lat_lon: [40.693983, -73.991237] },
+    r_hall_escalators: { ft: -22, lat_lon: [40.694018, -73.991366] },
+    r_hall_west: { ft: -22, lat_lon: [40.694015, -73.991529] }, // OSM 510228153
+    r_hall_east: { ft: -22, lat_lon: [40.693992, -73.991438] }, // OSM 510228152
+    // The landing beside the Manhattan-bound 2/3, level with it.
+    landing_from_mezzanine: { ft: -14.5, lat_lon: [40.693624, -73.990353] }, // OSM 510228150
+    landing_to_brooklyn: { ft: -14.5, lat_lon: [40.693538, -73.990231] }, // OSM 510228148
+    // The tops of the 4/5's stairs, by the other end of the OSM ways above.
+    west_mezzanine_manhattan: { ft: 1.2, lat_lon: [40.692582, -73.990946] },
+    west_mezzanine_brooklyn: { ft: 1.2, lat_lon: [40.692479, -73.990973] },
+    middle_mezzanine_manhattan_1: { ft: 1.2, lat_lon: [40.692537, -73.99045] },
+    middle_mezzanine_manhattan_2: { ft: 1.2, lat_lon: [40.692532, -73.9904] },
+    middle_mezzanine_brooklyn: { ft: 1.2, lat_lon: [40.692414, -73.990473] },
+    east_mezzanine_manhattan: { ft: 1.2, lat_lon: [40.692507, -73.990152] },
+    east_mezzanine_brooklyn: { ft: 1.2, lat_lon: [40.692375, -73.990186] },
+  },
+  floors: {
+    mezzanine: ["mezzanine_stairs", "mezzanine_escalator", "r_passage_east"],
+    r_passage: ["r_passage_east", "r_passage_west"],
+    r_hall: ["r_hall_escalators", "r_hall_west", "r_hall_east"],
+    landing: ["landing_from_mezzanine", "landing_to_brooklyn", "manhattan_23_north"],
+    passage: ["manhattan_23_passage", "manhattan_45_passage"],
+    west_mezzanine: ["west_mezzanine_manhattan", "west_mezzanine_brooklyn"],
+    middle_mezzanine: [
+      "middle_mezzanine_manhattan_1",
+      "middle_mezzanine_manhattan_2",
+      "middle_mezzanine_brooklyn",
+    ],
+    east_mezzanine: ["east_mezzanine_manhattan", "east_mezzanine_brooklyn"],
+  },
+  climbs: [
+    { between: ["mezzanine_stairs", "landing_from_mezzanine"], by: "stairs" },
+    { between: ["landing_to_brooklyn", "brooklyn_23_north"], by: "stairs" },
+    // ES303, up only: "Brooklyn-bound 2/3 platform to mezzanine".
+    { between: ["brooklyn_23_escalator", "mezzanine_escalator"], by: "escalators", one_way: true },
+    // ES305 runs up and ES306 down.
+    { between: ["r_passage_west", "r_hall_escalators"], by: "escalators" },
+    { between: ["r_hall_west", "r_west"], by: "stairs" },
+    { between: ["r_hall_east", "r_east"], by: "stairs" },
+    // Taken as one stair with a landing: OSM's two flights are end to end,
+    // and together are as long as one 14.5 ft climb needs.
+    { between: ["manhattan_23_south", "brooklyn_23_south"], by: "stairs" },
+    { between: ["west_mezzanine_manhattan", "manhattan_45_west"], by: "stairs" },
+    { between: ["west_mezzanine_brooklyn", "brooklyn_45_west"], by: "stairs" },
+    { between: ["middle_mezzanine_manhattan_1", "manhattan_45_middle_1"], by: "stairs" },
+    { between: ["middle_mezzanine_manhattan_2", "manhattan_45_middle_2"], by: "stairs" },
+    { between: ["middle_mezzanine_brooklyn", "brooklyn_45_middle"], by: "stairs" },
+    { between: ["east_mezzanine_manhattan", "manhattan_45_east"], by: "stairs" },
+    { between: ["east_mezzanine_brooklyn", "brooklyn_45_east"], by: "stairs" },
+  ],
+}

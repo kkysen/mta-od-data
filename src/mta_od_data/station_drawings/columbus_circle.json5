@@ -1,0 +1,123 @@
+// 59 St-Columbus Circle, read from Candy Chan's drawing of the complex (Project Subway NYC),
+// an oblique view, fitted to the ground by the platforms' ends in OSM.
+// The A/B/C/D platforms fit within 8 m.
+// The 1's fit only within 31 m:
+// the drawing makes its two platforms the same length and level with each other,
+// and OSM has them 147 and 155 m long, with the downtown one about 30 m farther north.
+// So where the 1's platforms open onto the floors is taken from the fitted ground position,
+// not from the share of the drawn platform.
+// The five MTA entrances nearest those floors (`data/entrances.csv`) are within 12 m of the fit,
+// but the ones past the ends of the 1 are 19 to 55 m off.
+//
+// Heights are measured from the 1's platforms, which are level with the floors beside them.
+// The A/B/C/D are 17 ft 2 in below the mezzanine (EL622 in `data/lifts.csv`).
+// EL622's notes name both the A/B/C/D and the 1,
+// so its rise being from the mezzanine to the A/B/C/D is an assumption.
+// Nothing gives the height from the mezzanine up to the 1,
+// so it is assumed to be one level, 10.8 ft.
+// The 28 ft in all is close to OSM's two levels at 15 ft each.
+//
+// The uptown A/B/C/D has a third opening over it in the south mezzanine,
+// and there is an elevator there (EL278), but no stairs are drawn,
+// so the downtown 1 has no walk to the uptown A/B/C/D here.
+{
+  station: "59 St-Columbus Circle",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_1: {
+      way: "w510806166",
+      start: "south",
+      ft: 0,
+      // The south end, middle, and north end of its opening onto the west floor.
+      stairs: {
+        downtown_1_south: 0.12,
+        downtown_1_middle: 0.18,
+        downtown_1_north: 0.24,
+      },
+    },
+    uptown_1: {
+      way: "w510806167",
+      start: "south",
+      ft: 0,
+      // The south end, middle, and north end of its opening onto the east floor,
+      // as far north as the fare gates.
+      stairs: {
+        uptown_1_south: 0.64,
+        uptown_1_middle: 0.69,
+        uptown_1_north: 0.73,
+      },
+    },
+    downtown_abcd: {
+      way: "w510806176",
+      start: "south",
+      ft: -28.0,
+      stairs: {
+        downtown_abcd_mezzanine: 0.04,
+        // Mostly hidden behind the uptown 1.
+        downtown_abcd_south_passage: 0.38,
+        downtown_abcd_north_passage: 0.595,
+      },
+    },
+    uptown_abcd: {
+      way: "w510806175",
+      start: "south",
+      ft: -28.0,
+      stairs: {
+        uptown_abcd_south_passage: 0.42,
+        uptown_abcd_north_passage: 0.635,
+      },
+    },
+  },
+  points: {
+    // The floor beside the downtown 1, and its stairs down to the south mezzanine.
+    west_floor_stairs: { ft: 0, lat_lon: [40.76793, -73.982025] },
+    mezzanine_stairs: { ft: -10.8, lat_lon: [40.767821, -73.982118] },
+    // The mezzanine's stairs down to the downtown A/B/C/D.
+    mezzanine_downtown_abcd: { ft: -10.8, lat_lon: [40.767773, -73.982215] },
+    // The floor beside the uptown 1, and its two stairs down to the south passage.
+    east_floor_1: { ft: 0, lat_lon: [40.768416, -73.981655] },
+    east_floor_2: { ft: 0, lat_lon: [40.768417, -73.981581] },
+    // The passage over the A/B/C/D, assumed to be as high as the mezzanine.
+    south_passage_1: { ft: -10.8, lat_lon: [40.768311, -73.981745] },
+    south_passage_2: { ft: -10.8, lat_lon: [40.768311, -73.981672] },
+    south_passage_downtown: { ft: -10.8, lat_lon: [40.768293, -73.981826] },
+    south_passage_uptown: { ft: -10.8, lat_lon: [40.768289, -73.981633] },
+    // The passage farther north, which joins only the A/B/C/D platforms.
+    // Its height is assumed to be the same too.
+    north_passage_downtown: { ft: -10.8, lat_lon: [40.768618, -73.981575] },
+    north_passage_uptown: { ft: -10.8, lat_lon: [40.76862, -73.981375] },
+  },
+  floors: {
+    west_floor: [
+      "downtown_1_south",
+      "downtown_1_middle",
+      "downtown_1_north",
+      "west_floor_stairs",
+    ],
+    mezzanine: ["mezzanine_stairs", "mezzanine_downtown_abcd"],
+    east_floor: [
+      "uptown_1_south",
+      "uptown_1_middle",
+      "uptown_1_north",
+      "east_floor_1",
+      "east_floor_2",
+    ],
+    south_passage: [
+      "south_passage_1",
+      "south_passage_2",
+      "south_passage_downtown",
+      "south_passage_uptown",
+    ],
+    north_passage: ["north_passage_downtown", "north_passage_uptown"],
+  },
+  climbs: [
+    { between: ["west_floor_stairs", "mezzanine_stairs"], by: "stairs" },
+    { between: ["mezzanine_downtown_abcd", "downtown_abcd_mezzanine"], by: "stairs" },
+    { between: ["east_floor_1", "south_passage_1"], by: "stairs" },
+    { between: ["east_floor_2", "south_passage_2"], by: "stairs" },
+    { between: ["south_passage_downtown", "downtown_abcd_south_passage"], by: "stairs" },
+    { between: ["south_passage_uptown", "uptown_abcd_south_passage"], by: "stairs" },
+    { between: ["north_passage_downtown", "downtown_abcd_north_passage"], by: "stairs" },
+    { between: ["north_passage_uptown", "uptown_abcd_north_passage"], by: "stairs" },
+  ],
+}

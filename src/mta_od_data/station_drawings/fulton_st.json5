@@ -1,0 +1,160 @@
+// Fulton St: OSM's positions, Candy Chan's drawing (Project Subway NYC) for what connects,
+// and the MTA's heights.
+//
+// Heights are measured from the lower concourse, over the west half of the A/C:
+// - The 4/5 is 20 ft 2 in up (ES364, `data/lifts.csv`).
+// - The J/Z to Jamaica is level with the concourse:
+//   the MTA calls EL720's upper floor "concourse (Brooklyn-bound J/Z)", and OSM has both at level -2.
+// - The A/C is one OSM level down, assumed 10.8 ft.
+// - The transfer mezzanine over the east half of the A/C is one OSM level over it, assumed 10.8 ft.
+// - The J/Z to Broad St and the Nassau St mezzanine beside it
+//   are one OSM level over the concourse, assumed 10.8 ft.
+// - The William St mezzanine is 17 ft 2 in over the transfer mezzanine (ES367 and ES368).
+// - The 2/3 is assumed 10.8 ft under the William St mezzanine, as drawn.
+//   OSM has it over the mezzanine, which would put it 28 ft over the concourse,
+//   higher than the 4/5, which is itself just under the street.
+//
+// Left out, since the sources disagree or don't say whether they are inside the fare gates
+// (`check_combined.py` prints what each would change):
+// the Dey St stairs and ES364,
+// OSM's stairs at the A/C's east end, and four of OSM's stairs to the 2/3.
+{
+  station: "Fulton St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_45: {
+      way: "w512380308",
+      start: "south",
+      ft: 20.2,
+      // Where OSM's floor at Fulton St opens onto the platform: opposite the stairs, and its south side.
+      stairs: { downtown_45_fulton: 0.911, downtown_45_fulton_south: 0.837 },
+    },
+    uptown_45: {
+      way: "w512380298",
+      start: "south",
+      ft: 20.2,
+      stairs: { uptown_45_hall: 0.8 },
+    },
+    // OSM's shares. The drawing has these at 0.67 to 0.75,
+    // but the MTA's point for the station is 12 m from the middle of OSM's outline,
+    // and would be about 56 m from the middle of the drawing's.
+    broad_st_jz: {
+      way: "w512131404",
+      start: "south",
+      ft: 10.8,
+      stairs: { broad_st_jz_1: 0.27, broad_st_jz_2: 0.36 },
+    },
+    // Where OSM's concourse opens onto the platform.
+    jamaica_jz: {
+      way: "w512131405",
+      start: "south",
+      ft: 0,
+      stairs: { jamaica_jz_1: 0.411, jamaica_jz_2: 0.467 },
+    },
+    ac: {
+      way: "w512131385",
+      start: "west",
+      ft: -10.8,
+      stairs: {
+        // From the lower concourse, west to east: OSM's, but `ac_6`, which only the drawing has.
+        ac_wide: 0.009,
+        ac_2: 0.102,
+        ac_3: 0.244,
+        ac_4: 0.305,
+        ac_5: 0.389,
+        ac_6: 0.422,
+        // From the transfer mezzanine, west to east: OSM's, then three only the drawing has.
+        ac_7: 0.662,
+        ac_8: 0.704,
+        ac_9: 0.761,
+        ac_10: 0.808,
+      },
+    },
+    p23: {
+      way: "w512131368",
+      start: "south",
+      ft: 6.4,
+      stairs: { p23_1: 0.258, p23_2: 0.423, p23_3: 0.486 },
+    },
+  },
+  points: {
+    // The uptown 4/5's stairs beside EL716, as the drawing has them.
+    // The transfer is inside the fare gates, according to a regular rider.
+    hall_uptown: { ft: 20.2, lat_lon: [40.71073, -74.00902] },
+    concourse_uptown: { ft: 0, lat_lon: [40.710676, -74.008914] },
+    // The top of OSM's stairs at Fulton St, on the downtown 4/5's level.
+    fulton_top: { ft: 20.2, lat_lon: [40.710977, -74.009236] },
+    // The lower concourse, with the passage under the 4/5.
+    concourse_fulton: { ft: 0, lat_lon: [40.710961, -74.009202] },
+    concourse_wide: { ft: 0, lat_lon: [40.710754, -74.00878] },
+    concourse_2: { ft: 0, lat_lon: [40.710645, -74.008559] },
+    concourse_3: { ft: 0, lat_lon: [40.710502, -74.008281] },
+    concourse_4: { ft: 0, lat_lon: [40.710457, -74.008179] },
+    concourse_5: { ft: 0, lat_lon: [40.710352, -74.008012] },
+    concourse_6: { ft: 0, lat_lon: [40.710335, -74.00795] },
+    // The Nassau St mezzanine, and the bottom of its long stairs.
+    nassau_stairs: { ft: 10.8, lat_lon: [40.710181, -74.007656] },
+    transfer_nassau: { ft: 0, lat_lon: [40.710151, -74.007594] },
+    // The transfer mezzanine. The escalators are at the drawing's place.
+    transfer_7: { ft: 0, lat_lon: [40.710087, -74.007468] },
+    transfer_8: { ft: 0, lat_lon: [40.710008, -74.007308] },
+    transfer_9: { ft: 0, lat_lon: [40.709951, -74.007197] },
+    transfer_10: { ft: 0, lat_lon: [40.709905, -74.007105] },
+    transfer_escalators: { ft: 0, lat_lon: [40.709885, -74.007066] },
+    // The William St mezzanine.
+    william_escalators: { ft: 17.2, lat_lon: [40.709815, -74.006929] },
+    william_1: { ft: 17.2, lat_lon: [40.709155, -74.006835] },
+    william_2: { ft: 17.2, lat_lon: [40.709351, -74.006654] },
+    william_3: { ft: 17.2, lat_lon: [40.709426, -74.006579] },
+  },
+  // The lower concourse and the transfer mezzanine meet only by the A/C platform,
+  // which walks between other platforms may cross.
+  floors: {
+    uptown_hall: ["uptown_45_hall", "hall_uptown"],
+    downtown_fulton: ["downtown_45_fulton", "downtown_45_fulton_south", "fulton_top"],
+    concourse: [
+      "concourse_fulton",
+      "concourse_uptown",
+      "concourse_wide",
+      "concourse_2",
+      "concourse_3",
+      "concourse_4",
+      "concourse_5",
+      "concourse_6",
+      "jamaica_jz_1",
+      "jamaica_jz_2",
+    ],
+    nassau_mezzanine: ["broad_st_jz_1", "broad_st_jz_2", "nassau_stairs"],
+    transfer_mezzanine: [
+      "transfer_nassau",
+      "transfer_7",
+      "transfer_8",
+      "transfer_9",
+      "transfer_10",
+      "transfer_escalators",
+    ],
+    william_mezzanine: ["william_escalators", "william_1", "william_2", "william_3"],
+  },
+  climbs: [
+    { between: ["hall_uptown", "concourse_uptown"], by: "stairs" },
+    { between: ["fulton_top", "concourse_fulton"], by: "stairs" },
+    { between: ["concourse_wide", "ac_wide"], by: "stairs" },
+    { between: ["concourse_2", "ac_2"], by: "stairs" },
+    { between: ["concourse_3", "ac_3"], by: "stairs" },
+    { between: ["concourse_4", "ac_4"], by: "stairs" },
+    { between: ["concourse_5", "ac_5"], by: "stairs" },
+    { between: ["concourse_6", "ac_6"], by: "stairs" },
+    // Drawn landing on the transfer mezzanine. OSM instead has it go straight down to the A/C,
+    // but the MTA calls that mezzanine the way to both the A/C and the J/Z to Broad St (ES367).
+    { between: ["nassau_stairs", "transfer_nassau"], by: "stairs" },
+    { between: ["transfer_7", "ac_7"], by: "stairs" },
+    { between: ["transfer_8", "ac_8"], by: "stairs" },
+    { between: ["transfer_9", "ac_9"], by: "stairs" },
+    { between: ["transfer_10", "ac_10"], by: "stairs" },
+    // ES367 runs down and ES368 runs up.
+    { between: ["transfer_escalators", "william_escalators"], by: "escalators" },
+    { between: ["william_1", "p23_1"], by: "stairs" },
+    { between: ["william_2", "p23_2"], by: "stairs" },
+    { between: ["william_3", "p23_3"], by: "stairs" },
+  ],
+}

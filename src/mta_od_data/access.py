@@ -15,7 +15,8 @@ the same as for changing trains on a platform.
 
 `platform_ft` estimates where the stairs reach the platform:
 it is the straight-line distance from the entrance
-to the station's GTFS coordinate, which is taken as the middle of the platform.
+to the station's GTFS coordinate, which is taken as the middle of the platform,
+except where it's known (`STAIRS_FT`).
 If that distance is more than half the platform's length,
 the stairs are taken to reach the platform at its end,
 and the rest of the distance is a corridor walked both ways.
@@ -35,7 +36,7 @@ and 300 ft on the Staten Island Railway, whose trains are half as long.
 
 The depth comes from the first of these sources that has it:
 
-1. Depths published or counted elsewhere (`DEPTHS`),
+1. Depths published, counted, or added up from the lifts' notes (`DEPTHS`),
    for the few stations where the MTA's heights are blank
    or cover only part of the depth.
 2. The heights of the MTA's elevators and escalators.
@@ -174,7 +175,7 @@ RUN_ON_M = 100.0
 # A sharper turn means another track crosses it, or a way doubles back.
 MAX_TURN_DEG = 30.0
 
-# Depths to the platform, in feet, as published or counted,
+# Depths to the platform, in feet, as published, counted, or added up,
 # for stations where the MTA's heights are blank or cover only part of the depth.
 DEPTHS = {
     # https://en.wikipedia.org/wiki/72nd_Street_station_(Second_Avenue_Subway),
@@ -192,6 +193,101 @@ DEPTHS = {
     # 96 St (1,2,3), measured from its headhouse, which is slightly above the street.
     # OSM puts the platform 2 levels down, or 30 ft.
     "120": (18.0, "35 steps down, counted"),
+    # The rest add up the MTA's heights along the way down or up,
+    # where the tallest lift doesn't start at the street, serves another platform,
+    # or doesn't meet the next lift.
+    # Each lift's own notes say which floors it joins.
+    # Where a part has no height, it's assumed to be one level of 10.8 ft (3.3 m),
+    # and the source says so.
+    # The tables in `station_drawings/` explain the ones at the larger stations.
+    #
+    # Atlantic Av: the tallest lift at the 2/3/4/5
+    # goes down from it to the passage below.
+    "235": (10.8, "a level assumed"),
+    "D24": (43.2, "EL305, EL307, and a level assumed"),
+    # Borough Hall: EL317 to the mezzanine,
+    # then ES303 to the Brooklyn-bound platform, 46.4 ft down,
+    # and half as far to the Manhattan-bound one, 31.9 ft down.
+    "232": (39.2, "EL317 and ES303"),
+    # Court St: EL317, then ES305 to the lower mezzanine, then a level.
+    "R28": (50.2, "EL317, ES305, and a level assumed"),
+    # Jay St: ES317 to the mezzanine all the lines share, then ES356 to the R.
+    "R29": (46.9, "ES317 and ES356"),
+    "A41": (33.9, "ES317, and half of ES356"),
+    # Fulton St: the 4/5 is one level down, ES364 joins it to the concourse,
+    # and ES367 joins the William St mezzanine to the one level with the concourse.
+    "418": (10.8, "a level assumed"),
+    "A38": (41.8, "ES364, and a level assumed twice"),
+    "229": (24.6, "ES364, ES367, and a level assumed twice"),
+    # The Jamaica-bound platform is level with the concourse,
+    # and the other a level higher.
+    "M22": (25.6, "ES364, and a level assumed"),
+    # 34 St-Herald Sq: both lines are below one mezzanine, 15.75 ft down.
+    "R17": (25.9, "EL209, EL211, and the depth of the B/D/F/M"),
+    # 34 St-Penn Station: EL225 goes straight to the uptown C/E's platform,
+    # and the other lifts go between the platforms and the concourse below them.
+    "A28": (16.6, "EL225"),
+    # EL618 goes down to the concourse, and EL216 back up from it to the platform.
+    "128": (27.2, "EL618 less EL216"),
+    # 59 St: the N/R/W is 33 ft down.
+    # The 6 is 19 ft above it (ES215), and the 4/5 is 50 ft below the 6 (ES211).
+    "629": (39.0, "ES211 and ES215: the 6 at 14 ft and the 4/5 at 64 ft"),
+    # Grand Central: ES255 to the main mezzanine, then a level to the 4/5/6,
+    # or ES208 and ES207 to the 7. EL244 to the 7 instead makes 69.3 ft.
+    "631": (28.8, "ES255 and a level assumed"),
+    "723": (69.5, "ES255, ES208, and ES207"),
+    # Jackson Hts: EL420 goes up from the street to the 7,
+    # and EL421 down to the E/F/M/R.
+    "710": (39.1, "EL420"),
+    "G14": (19.3, "EL421"),
+    # 149 St: EL100 goes to a mezzanine under the 4,
+    # and EL102 goes from the 2/5 to the 4.
+    "415": (29.9, "OSM level -2"),
+    "222": (58.2, "EL101 and OSM level -2"),
+    # 161 St: EL131 goes to the mezzanine,
+    # then EL134 goes down to the B/D, and EL132 up to the 4.
+    "D11": (26.2, "EL131 and EL134"),
+    "414": (22.6, "EL131 and EL132"),
+    # South Ferry: ES369 to the upper mezzanine, then ES371 to the 1,
+    # or ES311 or ES351 and a level to the R/W.
+    "142": (46.3, "ES369 and ES371"),
+    "R27": (52.3, "ES369, ES311, and a level assumed"),
+    # WTC Cortlandt: EL736 goes straight to the downtown platform,
+    # and the other lifts go up to the platforms from the mezzanine below them.
+    "138": (20.6, "EL736"),
+    # Bowling Green: ES345 to the uptown mezzanine, ES336 to the lower one,
+    # and ES340 back up to the platform.
+    "420": (17.0, "ES345 and ES336, less ES340"),
+    # W 4 St: EL333 to the mezzanine, a level to the A/C/E, then EL334 to the B/D/F/M.
+    "A32": (24.9, "EL333 and a level assumed"),
+    "D20": (49.5, "EL333, EL334, and a level assumed"),
+    # Broadway-Lafayette St: ES300 goes down from the uptown 6.
+    "D21": (38.6, "ES300 and OSM level -1"),
+    # 168 St (1): a level to the A/C's mezzanine, EL111 to the hall, then a level.
+    "112": (100.1, "EL111, and a level assumed twice"),
+    # 14 St (F,M): the L crosses 38.8 ft down, too close under OSM's level -2
+    # at the usual height of a level.
+    "D19": (21.6, "a level assumed twice"),
+    # High St: ES321 joins the two mezzanines.
+    "A40": (61.6, "ES321, and a level assumed twice"),
+    # Roosevelt Island: ES411, ES414, and ES417, one after another.
+    "B06": (88.0, "ES411, ES414, and ES417"),
+    # 86 St (Q): ES276 to the lower mezzanine, then ES273 to the platform.
+    "Q04": (93.4, "ES276 and ES273"),
+    # 181 St (A): EL117 to the lower mezzanine, then EL517.
+    "A06": (117.1, "EL117 and EL517"),
+    # The E is above the J/Z at both of these.
+    # Jamaica Center: ES439, then ES447 to the E, or ES445 to the J/Z.
+    "G05": (45.5, "ES439, ES445, and ES447: the E at 37 ft and the J/Z at 54 ft"),
+    # Sutphin Blvd: a level to the mezzanine, ES434 to the E, then ES436 to the J/Z.
+    "G06": (30.9, "ES434, ES436, and a level assumed: the E at 22 ft, J/Z at 40"),
+    # 5 Av/53 St: the platforms are stacked.
+    # ES239 goes from the lower one to the mezzanine.
+    "F12": (53.4, "ES239 and a level assumed: the platforms at 48 and 59 ft"),
+    # Broadway Junction: the A/C's escalators go up from the street to the J/Z and L.
+    "A51": (15.0, "OSM level -1"),
+    "J27": (33.2, "ES330, less a level assumed"),
+    "L22": (44.0, "ES330"),
 }
 
 # Stations where the elevator and escalator heights cover only one part of the depth,
@@ -211,6 +307,27 @@ ONE_PART_FT = {
     "F16": 29.7,
     # Street to mezzanine at Greenpoint Av: EL763, 16' 11".
     "G26": 16.9,
+    # Mezzanine to platform at Times Sq (N,Q,R,W): EL230.
+    "R16": 16.4,
+    # 14 St-Union Sq: EL220 (N,Q,R,W), EL217 (4,5,6), and EL218 (L).
+    "R20": 10.2,
+    "635": 12.5,
+    "L03": 26.3,
+    # Passage to platform at Livonia Av: EL772.
+    "L26": 17.2,
+    # Lexington Av/53 St: ES244.
+    "F11": 57.8,
+    # Park Place: ES301.
+    "228": 30.0,
+    # Times Sq (7): ES218.
+    "725": 39.0,
+    # 181 St (1): EL107, from the mezzanine to the bridge over the platforms.
+    "111": 103.4,
+    # Street to mezzanine at Brighton Beach (ES346), West Farms Sq (ES106),
+    # and 61 St-Woodside (ES448).
+    "D40": 14.0,
+    "214": 20.0,
+    "712": 35.0,
 }
 
 
@@ -245,6 +362,13 @@ LIFT_FIXES = {
     # This elevator at 14 St (1,2,3) runs from the corner of 7 Av,
     # according to its own notes, and is listed the same way.
     "EL615": {"street_access": "YES"},
+    # This elevator at 57 St-7 Av also starts at the street, by its notes,
+    # and this one at 57 St (M) goes from the mezzanine to the platform.
+    "EL604": {"street_access": "YES"},
+    "EL621": {"street_access": "NO"},
+    # Flatbush Av's elevator is listed as rising 51' 4" from the street to the platform,
+    # which is one level down in OSM.
+    "EL319": {"elevator_rise": ""},
     # This elevator at Beach 67 St is listed as rising 100 ft between 2 landings,
     # but the station is elevated and OSM puts it at level 2.
     "EL480": {"elevator_rise": ""},
@@ -278,6 +402,16 @@ WALKS = {
     # the top of the elevators is at 66.8 m and the entrance is at 23.7 m.
     # The elevators descend 173 ft, so the platform is about 32 ft below the entrance.
     (40.856413, -73.932605): Walk(280 / 0.3048, 32, "Broadway tunnel, 280 m"),
+}
+
+# How far from the middle of the platforms an entrance's stairs reach them, in feet,
+# where that is known, by the MTA's entrance coordinates.
+STAIRS_FT = {
+    # 96 St's headhouse, by either door:
+    # a rider puts its two stairs down to each platform
+    # about 1 and 3 cars (of 51 ft) from the north end, so 2 on average.
+    (40.7940752, -73.9722294): 168.0,
+    (40.7943215, -73.9720456): 168.0,
 }
 
 # The depth or height assumed for each type of structure
@@ -1044,7 +1178,11 @@ def build(
         depth = by_id[gtfs_id]
         complex_id = depth.station["complex_id"]
         walk = WALKS.get((lat, lon))
-        along = 0.0 if walk else platform_ft(depth.station, lat, lon)
+        along = (
+            0.0
+            if walk
+            else STAIRS_FT.get((lat, lon), platform_ft(depth.station, lat, lon))
+        )
         # The length is left blank for a long walk inside the station,
         # which is timed to the middle of the platform.
         length = None if walk else platform_length(depth.station, lengths.longest)

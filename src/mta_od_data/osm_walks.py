@@ -452,6 +452,7 @@ def add(a: Walk, b: Walk) -> Walk:
         a.stairs_down + b.stairs_down,
         a.escalator_up + b.escalator_up,
         a.escalator_down + b.escalator_down,
+        a.elevators + b.elevators,
     )
 
 

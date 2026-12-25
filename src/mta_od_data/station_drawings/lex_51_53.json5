@@ -1,0 +1,79 @@
+// Lexington Av/51-53 Sts, read from Candy Chan's drawing of the complex
+// (Project Subway NYC), an oblique view.
+// The mezzanine is level with the uptown 6 platform and starts at its north end.
+// Stairs and one escalator go from it down to an underpass,
+// which goes back under the tracks to stairs up to the downtown 6 platform.
+// The mezzanine turns east along 53 St to the long escalators down to the E and F.
+//
+// The page was fitted to OSM's platforms with a tilted (affine) fit,
+// and a page shift for the E and F's depth, to within 3.6 m.
+// The points' locations come from that fit.
+//
+// Heights are measured from the platforms of the 6.
+// The E and F are 56 ft down (ES269 and ES243 in `data/lifts.csv`).
+// No source gives the underpass's depth: 10.8 ft, one level, is assumed.
+//
+// Left out:
+// - The elevators, which are never quicker than the stairs and escalators.
+// - The stairs and escalators at the platform's 3 Av end,
+//   which lead only to a separate mezzanine and the street.
+// - The mezzanines at 50 and 51 Sts, which lead only to the street.
+{
+  station: "Lexington Av/51-53 Sts",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_6: {
+      way: "w907542973",
+      start: "south",
+      ft: 0,
+      stairs: { downtown_stairs: 0.91 },
+    },
+    uptown_6: {
+      way: "w907542972",
+      start: "south",
+      ft: 0,
+      // Its north end opens onto the mezzanine.
+      stairs: { uptown_end: 1.0 },
+    },
+    e_f: {
+      way: "w907542974",
+      start: "west",
+      ft: -56,
+      stairs: { e_f_escalators: 0.02, e_f_long_stairs: 0.01, e_f_middle: 0.18 },
+    },
+  },
+  points: {
+    // `around_opening` is the way past the hole for the stairs to the underpass,
+    // inside the fare gates.
+    around_opening: { ft: 0, lat_lon: [40.757806, -73.971022] },
+    mezzanine_corner_south: { ft: 0, lat_lon: [40.758068, -73.97082] },
+    mezzanine_corner_east: { ft: 0, lat_lon: [40.758096, -73.970681] },
+    escalators_top: { ft: 0, lat_lon: [40.758086, -73.970489] },
+    middle_top: { ft: 0, lat_lon: [40.757943, -73.970183] },
+    long_stairs_top: { ft: 0, lat_lon: [40.758059, -73.970496] },
+    underpass_stairs_top: { ft: 0, lat_lon: [40.757841, -73.971047] },
+    underpass_stairs_bottom: { ft: -10.8, lat_lon: [40.757794, -73.971141] },
+    underpass_corner: { ft: -10.8, lat_lon: [40.757659, -73.971294] },
+    under_downtown: { ft: -10.8, lat_lon: [40.757674, -73.971551] },
+  },
+  floors: {
+    mezzanine_south: ["uptown_end", "around_opening"],
+    mezzanine_opening: ["around_opening", "underpass_stairs_top"],
+    mezzanine_lexington: ["around_opening", "mezzanine_corner_south"],
+    mezzanine_stairs: ["underpass_stairs_top", "mezzanine_corner_south"],
+    mezzanine_corner: ["mezzanine_corner_south", "mezzanine_corner_east"],
+    mezzanine_53_st: ["mezzanine_corner_east", "escalators_top", "long_stairs_top", "middle_top"],
+    underpass_north: ["underpass_stairs_bottom", "underpass_corner"],
+    underpass_tracks: ["underpass_corner", "under_downtown"],
+  },
+  climbs: [
+    { between: ["underpass_stairs_top", "underpass_stairs_bottom"], by: "stairs" },
+    // One escalator beside the stairs, running up (ES253X).
+    { between: ["underpass_stairs_bottom", "underpass_stairs_top"], by: "escalators", one_way: true },
+    { between: ["under_downtown", "downtown_stairs"], by: "stairs" },
+    // Two side by side (ES243 and ES244), which both run up, and one farther east (ES269), down.
+    { between: ["middle_top", "e_f_middle"], by: "escalators", one_way: true },
+    { between: ["e_f_escalators", "escalators_top"], by: "escalators", one_way: true },
+    { between: ["long_stairs_top", "e_f_long_stairs"], by: "stairs" },
+  ],
+}

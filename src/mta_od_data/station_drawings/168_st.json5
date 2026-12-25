@@ -1,0 +1,134 @@
+// 168 St-Washington Hts, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// A mezzanine inside the fare gates runs over the A/C,
+// with six stairs down to each of its platforms.
+// The 1 has a hall west of it, with two bridges over the tracks:
+// stairs go down from the hall to the downtown 1,
+// and from the far end of each bridge, by a landing, to the uptown 1.
+// The hall is only joined to the A/C by elevators (EL111 to EL114)
+// and a passage about 65 m long at their top, as drawn.
+// It has a short flight of stairs of unknown height, which is counted as level.
+//
+// Heights are measured from the A/C's mezzanine.
+// The MTA gives no rise for the elevators to the A/C (EL140 and EL141),
+// so the A/C is assumed to be one level of 10.8 ft (3.3 m) down.
+// The hall and bridges are 78.5 ft down, the rise of EL111 to EL114 (`data/lifts.csv`),
+// assuming that the passage at their top is level with the mezzanine.
+// The 1 is assumed to be 10.8 ft under its hall, and the landings half of that.
+//
+// Stairs were placed by fitting the oblique drawing to OSM's platforms (within 1.8 m,
+// once the A/C is taken to be drawn at 0.76 of the 1's scale).
+// The mezzanine ends of the A/C's stairs are one flight's run from where the stairs land.
+{
+  station: "168 St-Washington Hts",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_ac: {
+      way: "w515596367",
+      start: "south",
+      ft: -10.8,
+      // From south to north. Stairs 3 and 4 go down northward, and the rest southward.
+      stairs: {
+        downtown_ac_1: 0.192,
+        downtown_ac_2: 0.329,
+        downtown_ac_3: 0.422,
+        downtown_ac_4: 0.55,
+        downtown_ac_5: 0.675,
+        downtown_ac_6: 0.854,
+      },
+    },
+    uptown_ac: {
+      way: "w515596368",
+      start: "south",
+      ft: -10.8,
+      stairs: {
+        uptown_ac_1: 0.199,
+        uptown_ac_2: 0.334,
+        uptown_ac_3: 0.427,
+        uptown_ac_4: 0.553,
+        uptown_ac_5: 0.678,
+        uptown_ac_6: 0.858,
+      },
+    },
+    downtown_1: {
+      way: "w515596366",
+      start: "south",
+      ft: -89.3,
+      stairs: { downtown_1_south: 0.51, downtown_1_north: 0.622 },
+    },
+    uptown_1: {
+      way: "w515596365",
+      start: "south",
+      ft: -89.3,
+      stairs: { uptown_1_south: 0.523, uptown_1_north: 0.645 },
+    },
+  },
+  points: {
+    mezzanine_downtown_1: { ft: 0, lat_lon: [40.840406, -73.939712] },
+    mezzanine_downtown_2: { ft: 0, lat_lon: [40.840629, -73.939647] },
+    mezzanine_downtown_3: { ft: 0, lat_lon: [40.840680, -73.939632] },
+    mezzanine_downtown_4: { ft: 0, lat_lon: [40.840887, -73.939571] },
+    mezzanine_downtown_5: { ft: 0, lat_lon: [40.841190, -73.939482] },
+    mezzanine_downtown_6: { ft: 0, lat_lon: [40.841481, -73.939397] },
+    mezzanine_uptown_1: { ft: 0, lat_lon: [40.840395, -73.939570] },
+    mezzanine_uptown_2: { ft: 0, lat_lon: [40.840615, -73.939506] },
+    mezzanine_uptown_3: { ft: 0, lat_lon: [40.840666, -73.939491] },
+    mezzanine_uptown_4: { ft: 0, lat_lon: [40.840871, -73.939431] },
+    mezzanine_uptown_5: { ft: 0, lat_lon: [40.841175, -73.939342] },
+    mezzanine_uptown_6: { ft: 0, lat_lon: [40.841468, -73.939256] },
+    // The middle of the elevators' doors, and where their top passage meets the mezzanine.
+    elevators_bottom: { ft: -78.5, lat_lon: [40.840694, -73.940269] },
+    elevators_top: { ft: 0, lat_lon: [40.840694, -73.940269] },
+    passage_end: { ft: 0, lat_lon: [40.84086, -73.93959] },
+    // The hall ends of the stairs to the downtown 1, by the start of each bridge.
+    hall_south: { ft: -78.5, lat_lon: [40.840605, -73.940272] },
+    hall_north: { ft: -78.5, lat_lon: [40.840733, -73.940172] },
+    // The far ends of the bridges, and the landings under them.
+    bridge_south: { ft: -78.5, lat_lon: [40.840565, -73.940119] },
+    bridge_north: { ft: -78.5, lat_lon: [40.840676, -73.939976] },
+    landing_south: { ft: -83.9, lat_lon: [40.840554, -73.940105] },
+    landing_north: { ft: -83.9, lat_lon: [40.840665, -73.939949] },
+  },
+  floors: {
+    mezzanine: [
+      "mezzanine_downtown_1",
+      "mezzanine_downtown_2",
+      "mezzanine_downtown_3",
+      "mezzanine_downtown_4",
+      "mezzanine_downtown_5",
+      "mezzanine_downtown_6",
+      "mezzanine_uptown_1",
+      "mezzanine_uptown_2",
+      "mezzanine_uptown_3",
+      "mezzanine_uptown_4",
+      "mezzanine_uptown_5",
+      "mezzanine_uptown_6",
+      "passage_end",
+    ],
+    elevator_passage: ["elevators_top", "passage_end"],
+    hall: ["hall_south", "hall_north", "elevators_bottom"],
+    south_bridge: ["hall_south", "bridge_south"],
+    north_bridge: ["hall_north", "bridge_north"],
+  },
+  climbs: [
+    { between: ["elevators_bottom", "elevators_top"], by: "elevator" },
+    { between: ["mezzanine_downtown_1", "downtown_ac_1"], by: "stairs" },
+    { between: ["mezzanine_downtown_2", "downtown_ac_2"], by: "stairs" },
+    { between: ["mezzanine_downtown_3", "downtown_ac_3"], by: "stairs" },
+    { between: ["mezzanine_downtown_4", "downtown_ac_4"], by: "stairs" },
+    { between: ["mezzanine_downtown_5", "downtown_ac_5"], by: "stairs" },
+    { between: ["mezzanine_downtown_6", "downtown_ac_6"], by: "stairs" },
+    { between: ["mezzanine_uptown_1", "uptown_ac_1"], by: "stairs" },
+    { between: ["mezzanine_uptown_2", "uptown_ac_2"], by: "stairs" },
+    { between: ["mezzanine_uptown_3", "uptown_ac_3"], by: "stairs" },
+    { between: ["mezzanine_uptown_4", "uptown_ac_4"], by: "stairs" },
+    { between: ["mezzanine_uptown_5", "uptown_ac_5"], by: "stairs" },
+    { between: ["mezzanine_uptown_6", "uptown_ac_6"], by: "stairs" },
+    { between: ["hall_south", "downtown_1_south"], by: "stairs" },
+    { between: ["hall_north", "downtown_1_north"], by: "stairs" },
+    { between: ["bridge_south", "landing_south"], by: "stairs" },
+    { between: ["landing_south", "uptown_1_south"], by: "stairs" },
+    { between: ["bridge_north", "landing_north"], by: "stairs" },
+    { between: ["landing_north", "uptown_1_north"], by: "stairs" },
+  ],
+}

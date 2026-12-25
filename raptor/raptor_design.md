@@ -294,7 +294,22 @@ Walks read by hand off Candy Chan's station drawings
 (`raptor/drawn_walks.csv`, `mta-od-data drawn-walks`) take precedence over OSM's.
 For each station, a table records where along each platform its stairs land,
 what they join, and how high each level is (`src/mta_od_data/station_drawings/`).
-Two stations have such tables.
+29 stations have such tables.
+The comments at the top of each say where its heights come from, what is assumed, and what is left out.
+Most heights are the MTA's, for its elevators and escalators.
+Where nothing gives one, a level is assumed to be 10.8 ft (3.3 m).
+At Atlantic Av, Borough Hall, Fulton St, and Herald Sq,
+the stairs are where OSM has them, and the drawing says what they join.
+
+Where a drawing and OSM put a platform in different places, the MTA's point for the station decides.
+At Broadway Junction (the A/C), Franklin Av (the shuttle), Myrtle-Wyckoff (the L),
+and Lexington Av/59 St (the N/R/W), it's within 6 m of the drawing and 30 to 55 m from OSM.
+At 14 St/8 Av, it's 32 m from OSM and 11 m from the drawing, so that table uses the MTA's.
+
+A single escalator is only ridden the way the MTA says it runs.
+Only 168 St needs elevators, between the 1 and the A/C.
+Each is taken to be 60s, including the wait, the same as in `pathways.txt` walks.
+
 For Grand Central-42 St, the drawing's view from above fits OSM's 4/5/6 platforms within 1 m.
 Its heights are the MTA's for its elevators and escalators,
 not the drawing's, which are a sixth deeper.
@@ -393,6 +408,8 @@ so they always use the run's configured speeds and spread of riders along the tr
 
 Each entrance takes its time to the platforms (`data/station_access.csv`):
 its climb by the station's depth and the fare gates.
+The depth adds up the elevators and escalators along the way,
+going by which floors the MTA says each one joins (`DEPTHS` in `src/mta_od_data/access.py`).
 Going in, riders board right where the stairs reach the platform.
 Going out, the time is the average from riders' spots along the train to there (`cars`).
 The stairs reach the platform as far from its middle as the entrance is,
@@ -471,12 +488,10 @@ and the cost model still charges a transfer penalty
 
 In order:
 
-1. Measure 96 St's underpass and overpass.
-   Candy Chan has no drawing of them, but their stairs are counted:
-   35 steps, 18 ft, from the platforms up to the headhouse,
-   and 21, 11 ft, down to the underpass.
-   We still need to know where along the platforms these stairs land.
-   Also add more of the complexes that Candy Chan has drawn, where OSM joins no platforms.
+1. Find where 96 St's underpass stairs land along the platforms.
+   They're 21 steps, 11 ft, down. Candy Chan has no drawing of the station.
+   The headhouse's stairs, 35 steps or 18 ft up, are roughly 1 and 3 cars from the north end.
+   Also replace the drawings with 3D models, where Sabrina Mielke has them.
 2. Find how near the stairs riders who plan their car stand (`plan_sigma_m`, now about a car),
    by counting riders by car.
 

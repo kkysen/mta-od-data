@@ -1,0 +1,128 @@
+// Broadway Junction, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The A/C's two platforms each have stairs from their east end up to the station house,
+// which is at street level and has the fare gates.
+// Escalators and stairs climb from there to a passage,
+// which leads to the mezzanine over the J/Z.
+// Two stairs go down from the mezzanine to each J/Z platform.
+// A second passage leads level to the L platform toward Canarsie.
+// Stairs from its end go over that platform's track,
+// to two stairs down to the L platform toward Manhattan.
+//
+// The drawing is an oblique view, so its spots were fitted to OSM's platforms separately,
+// within 3.1 m, with a page shift for each level, and are given here as locations.
+// It draws the A/C's platforms about 45 m farther west than OSM does,
+// ending at the station house instead of running under it.
+//
+// Heights are measured from the street.
+// The passage and mezzanine are 44 ft up, from the MTA's escalators
+// (ES330 and ES331 in `data/lifts.csv`; ES347 rises 43 ft).
+// The A/C is OSM's level -1, at 15.0 ft a level.
+// The L is level with the mezzanine, as in the drawing and OSM.
+// The J/Z is assumed to be 10.8 ft (3.3 m) under the mezzanine, one OSM level.
+// The bridge over the L is assumed to be 10.8 ft over it, also one OSM level.
+{
+  station: "Broadway Junction",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_ac: {
+      way: "w507362399",
+      start: "west",
+      ft: -15.0,
+      // OSM puts these stairs at 0.69 instead.
+      stairs: { manhattan_ac_stairs: 1.0 },
+    },
+    queens_ac: {
+      way: "w507362400",
+      start: "west",
+      ft: -15.0,
+      // OSM puts these stairs at 0.70 instead.
+      stairs: { queens_ac_stairs: 1.0 },
+    },
+    jamaica_jz: {
+      way: "w507362411",
+      start: "west",
+      ft: 33.2,
+      stairs: { jamaica_jz_1: 0.68, jamaica_jz_2: 0.905 },
+    },
+    manhattan_jz: {
+      way: "w507362412",
+      start: "west",
+      ft: 33.2,
+      stairs: { manhattan_jz_1: 0.69, manhattan_jz_2: 0.905 },
+    },
+    canarsie_l: {
+      way: "w507362418",
+      start: "north",
+      ft: 44,
+      // Where the passage meets the platform, with no stairs.
+      stairs: { canarsie_l_passage: 0.44 },
+    },
+    manhattan_l: {
+      way: "w507362420",
+      start: "north",
+      ft: 44,
+      // The drawing hides where the first stairs land, so that is from OSM.
+      stairs: { manhattan_l_1: 0.4, manhattan_l_2: 0.51 },
+    },
+  },
+  points: {
+    // The station house, inside the fare gates: the tops of the stairs from the A/C.
+    house_manhattan_ac: { ft: 0, lat_lon: [40.678333, -73.904112] },
+    house_queens_ac: { ft: 0, lat_lon: [40.678221, -73.904105] },
+    // The bottom is where a 30 degree climb puts it.
+    escalators_bottom: { ft: 0, lat_lon: [40.678467, -73.903959] },
+    escalators_top: { ft: 44, lat_lon: [40.678667, -73.903879] },
+    // Where each passage meets the mezzanine.
+    mezzanine_escalators: { ft: 44, lat_lon: [40.678976, -73.903685] },
+    mezzanine_l: { ft: 44, lat_lon: [40.678959, -73.903532] },
+    mezzanine_jamaica_1: { ft: 44, lat_lon: [40.679226, -73.904119] },
+    mezzanine_jamaica_2: { ft: 44, lat_lon: [40.679033, -73.903739] },
+    mezzanine_manhattan_1: { ft: 44, lat_lon: [40.679287, -73.904049] },
+    mezzanine_manhattan_2: { ft: 44, lat_lon: [40.67908, -73.903682] },
+    // The end of the passage to the L, and the bridge over the track.
+    passage_l_end: { ft: 44, lat_lon: [40.678878, -73.903437] },
+    bridge_west: { ft: 54.8, lat_lon: [40.678837, -73.903377] },
+    bridge_east: { ft: 54.8, lat_lon: [40.678852, -73.903266] },
+  },
+  floors: {
+    station_house: ["house_manhattan_ac", "house_queens_ac", "escalators_bottom"],
+    escalator_passage: ["escalators_top", "mezzanine_escalators"],
+    mezzanine: [
+      "mezzanine_escalators",
+      "mezzanine_l",
+      "mezzanine_jamaica_1",
+      "mezzanine_jamaica_2",
+      "mezzanine_manhattan_1",
+      "mezzanine_manhattan_2",
+    ],
+    l_passage: ["mezzanine_l", "passage_l_end", "canarsie_l_passage"],
+    bridge: ["bridge_west", "bridge_east"],
+  },
+  climbs: [
+    // The level distances are the landings: OSM's lengths for these stairs,
+    // 12.9 and 14.1 m, less the 7.9 m that a 15 ft climb covers.
+    // The ends' positions can't be used, since OSM and the drawing disagree on the platforms.
+    {
+      between: ["manhattan_ac_stairs", "house_manhattan_ac"],
+      by: "stairs",
+      level_m: 5.0,
+    },
+    {
+      between: ["queens_ac_stairs", "house_queens_ac"],
+      by: "stairs",
+      level_m: 6.2,
+    },
+    // ES330 and ES347 go up, and ES331 goes down.
+    // The stairs beside them are left out because they are never quicker,
+    // and two climbs that take the same time crash `drawn_walks.quickest`.
+    { between: ["escalators_bottom", "escalators_top"], by: "escalators" },
+    { between: ["jamaica_jz_1", "mezzanine_jamaica_1"], by: "stairs" },
+    { between: ["jamaica_jz_2", "mezzanine_jamaica_2"], by: "stairs" },
+    { between: ["manhattan_jz_1", "mezzanine_manhattan_1"], by: "stairs" },
+    { between: ["manhattan_jz_2", "mezzanine_manhattan_2"], by: "stairs" },
+    { between: ["passage_l_end", "bridge_west"], by: "stairs" },
+    { between: ["bridge_east", "manhattan_l_1"], by: "stairs" },
+    { between: ["bridge_east", "manhattan_l_2"], by: "stairs" },
+  ],
+}

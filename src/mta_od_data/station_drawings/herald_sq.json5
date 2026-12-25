@@ -1,0 +1,164 @@
+// 34 St-Herald Sq, combining three sources:
+//
+// - Which stairs connect what: Candy Chan's drawing of the complex (Project Subway NYC), checked against OSM.
+// - Where they are: OSM's stairs (© OpenStreetMap contributors, under the ODbL).
+//   Each top is placed from the bottom in the direction OSM draws the flight,
+//   as far as its climb covers at 30 degrees, since OSM draws the long flights too short.
+// - Heights: the MTA's elevators and escalators (`data/lifts.csv`).
+//
+// Heights are measured from the mezzanine:
+// 27 ft 3 in down to both B/D/F/M platforms (EL209 and EL210),
+// and 10 ft 1 in down to the downtown N/Q/R/W (EL211).
+// EL212, to the uptown N/Q/R/W, has no rise, so it's assumed to be the same.
+// The escalators to the B/D/F/M are listed as 28 to 30 ft, in whole feet.
+//
+// Left out, because the sources disagree or are unclear (see `combined_notes.md`):
+// the south hall's way to the passage over the N/Q/R/W,
+// and OSM's flights w511809758, w511809759, and w511809768.
+{
+  station: "34 St-Herald Sq",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    uptown_bdfm: {
+      way: "w511809778",
+      start: "south",
+      ft: -27.25,
+      stairs: {
+        // w511809761.
+        uptown_bdfm_hall: 0.206,
+        // ES229 and ES230, w511809767.
+        uptown_bdfm_escalators_south: 0.585,
+        // w511809770.
+        uptown_bdfm_stairs: 0.687,
+        // ES233 and ES234, w511809771.
+        uptown_bdfm_escalators_north: 0.739,
+        // w511809774.
+        uptown_bdfm_landing: 0.881,
+      },
+    },
+    downtown_bdfm: {
+      way: "w511809779",
+      start: "south",
+      ft: -27.25,
+      stairs: {
+        // w511809763.
+        downtown_bdfm_hall_1: 0.074,
+        // Only in the drawing, so it's placed by the drawing.
+        downtown_bdfm_hall_2: 0.133,
+        // w511809765.
+        downtown_bdfm_hall_3: 0.201,
+        // ES231 and ES232, w511809772.
+        downtown_bdfm_escalators_south: 0.62,
+        // ES235 and ES236, not in OSM as escalators.
+        // Placed as far past ES231 and ES232 as the drawing has them.
+        downtown_bdfm_escalators_north: 0.711,
+        // w511809775.
+        downtown_bdfm_landing: 0.829,
+      },
+    },
+    uptown_nqrw: {
+      way: "w511809787",
+      start: "south",
+      ft: -10.1,
+      stairs: {
+        // w511809819, w511809792, w511809795, and w511809798.
+        uptown_nqrw_passage: 0.016,
+        uptown_nqrw_1: 0.576,
+        uptown_nqrw_2: 0.649,
+        uptown_nqrw_3: 0.855,
+      },
+    },
+    downtown_nqrw: {
+      way: "w511809790",
+      start: "south",
+      ft: -10.1,
+      stairs: {
+        // w511809821, w511809794, w511809797, and w511809799.
+        downtown_nqrw_passage: 0.024,
+        downtown_nqrw_1: 0.578,
+        downtown_nqrw_2: 0.651,
+        downtown_nqrw_3: 0.854,
+      },
+    },
+  },
+  points: {
+    // The mezzanine ends of the stairs and escalators.
+    mezzanine_uptown_bdfm_escalators_south: { ft: 0, lat_lon: [40.749828, -73.987657] },
+    mezzanine_uptown_bdfm_stairs: { ft: 0, lat_lon: [40.750015, -73.987525] },
+    mezzanine_uptown_bdfm_escalators_north: { ft: 0, lat_lon: [40.750105, -73.987446] },
+    mezzanine_downtown_bdfm_escalators_south: { ft: 0, lat_lon: [40.750122, -73.987645] },
+    mezzanine_downtown_bdfm_escalators_north: { ft: 0, lat_lon: [40.750277, -73.987534] },
+    // From the drawing, moved by as much as the stairs up to the landing are off from OSM's.
+    mezzanine_landing: { ft: 0, lat_lon: [40.750383, -73.987315] },
+    mezzanine_uptown_nqrw_1: { ft: 0, lat_lon: [40.74965, -73.987849] },
+    mezzanine_uptown_nqrw_2: { ft: 0, lat_lon: [40.749774, -73.987824] },
+    mezzanine_uptown_nqrw_3: { ft: 0, lat_lon: [40.750119, -73.987748] },
+    mezzanine_downtown_nqrw_1: { ft: 0, lat_lon: [40.74967, -73.988016] },
+    mezzanine_downtown_nqrw_2: { ft: 0, lat_lon: [40.749793, -73.987992] },
+    mezzanine_downtown_nqrw_3: { ft: 0, lat_lon: [40.750134, -73.987915] },
+    // The landing across both B/D/F/M platforms' north stairs, assumed to be halfway up, as drawn.
+    // OSM gives its stairs a middle level too, at the N/Q/R/W's level.
+    landing_uptown: { ft: -13.6, lat_lon: [40.750311, -73.987309] },
+    // From the drawing, moved like `mezzanine_landing`.
+    landing_middle: { ft: -13.6, lat_lon: [40.75038, -73.987361] },
+    landing_downtown: { ft: -13.6, lat_lon: [40.750418, -73.987429] },
+    // The passage over the south end of the N/Q/R/W, assumed to be level with the mezzanine:
+    // OSM puts both on level -1, and the drawing puts it 12 ft above the platforms.
+    passage_uptown_nqrw: { ft: 0, lat_lon: [40.748611, -73.98805] },
+    passage_downtown_nqrw: { ft: 0, lat_lon: [40.748645, -73.988227] },
+    // The south hall over the B/D/F/M, 12 ft below the mezzanine.
+    // It's drawn as one floor with the PATH mezzanine,
+    // which is 12 ft down ES223 and ES224 from the intermediate mezzanine.
+    // That one is 13 ft below the street (ES221 and ES222),
+    // and is assumed to be level with the main mezzanine.
+    // The drawing's stairs separately give 15.8 ft above the platforms, against 15.25 here.
+    hall_uptown: { ft: -12, lat_lon: [40.748951, -73.988261] },
+    hall_downtown_1: { ft: -12, lat_lon: [40.749031, -73.988448] },
+    // Between the other two, by its share along the platform.
+    hall_downtown_2: { ft: -12, lat_lon: [40.749128, -73.98837] },
+    hall_downtown_3: { ft: -12, lat_lon: [40.74924, -73.988281] },
+  },
+  floors: {
+    mezzanine: [
+      "mezzanine_uptown_bdfm_escalators_south",
+      "mezzanine_uptown_bdfm_stairs",
+      "mezzanine_uptown_bdfm_escalators_north",
+      "mezzanine_downtown_bdfm_escalators_south",
+      "mezzanine_downtown_bdfm_escalators_north",
+      "mezzanine_landing",
+      "mezzanine_uptown_nqrw_1",
+      "mezzanine_uptown_nqrw_2",
+      "mezzanine_uptown_nqrw_3",
+      "mezzanine_downtown_nqrw_1",
+      "mezzanine_downtown_nqrw_2",
+      "mezzanine_downtown_nqrw_3",
+    ],
+    landing: ["landing_uptown", "landing_middle", "landing_downtown"],
+    passage: ["passage_uptown_nqrw", "passage_downtown_nqrw"],
+    // Its way to the passage over the N/Q/R/W is unclear, so it's left out.
+    south_hall: ["hall_uptown", "hall_downtown_1", "hall_downtown_2", "hall_downtown_3"],
+  },
+  climbs: [
+    { between: ["uptown_bdfm_escalators_south", "mezzanine_uptown_bdfm_escalators_south"], by: "escalators" },
+    { between: ["uptown_bdfm_stairs", "mezzanine_uptown_bdfm_stairs"], by: "stairs" },
+    { between: ["uptown_bdfm_escalators_north", "mezzanine_uptown_bdfm_escalators_north"], by: "escalators" },
+    { between: ["downtown_bdfm_escalators_south", "mezzanine_downtown_bdfm_escalators_south"], by: "escalators" },
+    { between: ["downtown_bdfm_escalators_north", "mezzanine_downtown_bdfm_escalators_north"], by: "escalators" },
+    { between: ["uptown_bdfm_landing", "landing_uptown"], by: "stairs" },
+    { between: ["downtown_bdfm_landing", "landing_downtown"], by: "stairs" },
+    // The drawing shows only the opening over these stairs. OSM has them too.
+    { between: ["landing_middle", "mezzanine_landing"], by: "stairs" },
+    { between: ["uptown_bdfm_hall", "hall_uptown"], by: "stairs" },
+    { between: ["downtown_bdfm_hall_1", "hall_downtown_1"], by: "stairs" },
+    { between: ["downtown_bdfm_hall_2", "hall_downtown_2"], by: "stairs" },
+    { between: ["downtown_bdfm_hall_3", "hall_downtown_3"], by: "stairs" },
+    { between: ["uptown_nqrw_passage", "passage_uptown_nqrw"], by: "stairs" },
+    { between: ["uptown_nqrw_1", "mezzanine_uptown_nqrw_1"], by: "stairs" },
+    { between: ["uptown_nqrw_2", "mezzanine_uptown_nqrw_2"], by: "stairs" },
+    { between: ["uptown_nqrw_3", "mezzanine_uptown_nqrw_3"], by: "stairs" },
+    { between: ["downtown_nqrw_passage", "passage_downtown_nqrw"], by: "stairs" },
+    { between: ["downtown_nqrw_1", "mezzanine_downtown_nqrw_1"], by: "stairs" },
+    { between: ["downtown_nqrw_2", "mezzanine_downtown_nqrw_2"], by: "stairs" },
+    { between: ["downtown_nqrw_3", "mezzanine_downtown_nqrw_3"], by: "stairs" },
+  ],
+}

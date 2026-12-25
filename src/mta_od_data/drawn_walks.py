@@ -17,7 +17,11 @@ Each table lists:
   each given by a spot on the drawing's page or a location on the ground,
   and its height in feet.
 - Its floors, which riders walk across in straight lines between the points on them.
-- Its stairs and escalators.
+- Its stairs, escalators, and elevators.
+  Escalators run both ways, unless their row says `one_way`,
+  which is from the first end to the second.
+  Elevators are only listed where there are no stairs,
+  and each ride takes `lidar.ELEVATOR_SECS`, with the wait.
 
 A table that uses spots on the page
 also says where some platforms' ends are on the page.
@@ -35,11 +39,13 @@ to any such spot on another,
 timed at `raptor`'s default speeds to pick it (`lidar.Walk`).
 It records where along the platform it leaves,
 which `raptor` uses to spread riders along the train.
+A walk can cross a third platform, or go along it from one of its stairs to another.
 A walk that is never the quickest from any spot is left out (`lidar.useful`).
 """
 
 import csv
 import heapq
+import itertools
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
@@ -101,10 +107,13 @@ class Point(TypedDict):
 
 
 class Climb(TypedDict):
-    """Stairs, or escalators running each way, between two points."""
+    """Stairs, escalators, or an elevator between two points,
+    running each way unless `one_way`."""
 
     between: tuple[str, str]
-    by: Literal["stairs", "escalators"]
+    by: Literal["stairs", "escalators", "elevator"]
+    # Whether it only runs from the first point to the second, as a lone escalator does.
+    one_way: NotRequired[bool]
     # The level distance walked beyond the stairs' horizontal run,
     # given when it shouldn't be worked out from the positions of the ends.
     level_m: NotRequired[float]
@@ -200,6 +209,12 @@ def place(drawing: Drawing, platforms: Platforms) -> Placed:
 def climb(c: Climb, placed: Placed) -> tuple[Walk, Walk]:
     """The walk from the first end of `c` to the second, and the walk back."""
     a, b = c["between"]
+    if c["by"] == "elevator":
+        # Its two doors are taken to be right over each other,
+        # so any distance between the points is walked on the level.
+        apart = float(np.linalg.norm(placed.at[a] - placed.at[b]))
+        ride = Walk(c.get("level_m", apart), elevators=1)
+        return ride, ride
     rise = (placed.ft[b] - placed.ft[a]) * M_PER_FT
     run = abs(rise) * RUN_PER_RISE
     apart = float(np.linalg.norm(placed.at[a] - placed.at[b]))
@@ -224,11 +239,19 @@ def drawn_walks(
             walk = Walk(float(np.linalg.norm(placed.at[a] - placed.at[b])))
             ways[a].append((b, walk))
             ways[b].append((a, walk))
+    # A platform is a floor too, for walks between two others that cross it.
+    for a, b in combinations(placed.on, 2):
+        (way, along, _), (other, along_other, _) = placed.on[a], placed.on[b]
+        if way == other:
+            walk = Walk(abs(along - along_other))
+            ways[a].append((b, walk))
+            ways[b].append((a, walk))
     for c in drawing["climbs"]:
         a, b = c["between"]
         there, back = climb(c, placed)
         ways[a].append((b, there))
-        ways[b].append((a, back))
+        if not c.get("one_way", False):
+            ways[b].append((a, back))
     paths: dict[tuple[str, str], list[WayOff]] = {}
     for start, (way, along, length) in placed.on.items():
         for other, walk in quickest(ways, placed, start).items():
@@ -240,25 +263,26 @@ def quickest(
     ways: dict[str, list[tuple[str, Walk]]], placed: Placed, start: str
 ) -> dict[str, Walk]:
     """The quickest walk from `start` to each other platform, keyed by its OSM way,
-    never passing through another platform on the way."""
+    which may cross another platform on the way, but never goes back to its own:
+    `raptor` adds the walk along that one."""
     home = placed.on[start][0]
     found: dict[str, Walk] = {}
     done: set[str] = set()
-    queue: list[tuple[float, str, Walk]] = [(0.0, start, Walk(0.0))]
+    # The count orders walks that take the same time, as `Walk`s have no order.
+    count = itertools.count()
+    queue: list[tuple[float, int, str, Walk]] = [(0.0, next(count), start, Walk(0.0))]
     while queue:
-        _, here, walk = heapq.heappop(queue)
+        _, _, here, walk = heapq.heappop(queue)
         if here in done:
             continue
         done.add(here)
         if here in placed.on and here != start:
-            way = placed.on[here][0]
-            if way != home:
-                found.setdefault(way, walk)
-            continue
+            found.setdefault(placed.on[here][0], walk)
         for there, step in ways[here]:
-            if there not in done:
+            at_home = there in placed.on and placed.on[there][0] == home
+            if there not in done and not at_home:
                 total = add(walk, step)
-                heapq.heappush(queue, (total.secs(), there, total))
+                heapq.heappush(queue, (total.secs(), next(count), there, total))
     return found
 
 
@@ -288,6 +312,7 @@ def write_drawn_walks(
                 "escalator_down_m",
                 "along_m",
                 "platform_m",
+                "elevators",
                 "station",
             ]
         )
@@ -295,6 +320,6 @@ def write_drawn_walks(
             walks = drawn_walks(d, platforms)
             print(f"{d['station']}: {len(walks)} walks")
             w.writerows(
-                (a, b, *path.row(), d["station"])
+                (a, b, *path.row(), path.walk.elevators, d["station"])
                 for a, b, path in sorted(walks, key=lambda t: (*t[:2], t[2].along or 0))
             )

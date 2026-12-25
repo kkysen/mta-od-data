@@ -1,0 +1,79 @@
+// Franklin Av (C and Franklin Av shuttle), read from Candy Chan's drawing of the complex
+// (Project Subway NYC).
+//
+// The C's two side platforms each have a hall beside their east end, at the platform's height.
+// From the Manhattan-bound one, stairs go up to a footbridge over Fulton St,
+// and from its south end more stairs go up to the shuttle's platform.
+// From the Euclid-bound one, stairs go up to the station house, at street level,
+// and from there stairs and an escalator go up to the shuttle's platform.
+// The two elevators (EL339 and EL340) are left out, as the stairs are quicker.
+//
+// Locations come from an affine fit of the page to OSM's platforms,
+// within 4.9 m at the platforms' ends, with a shift up the page for each level.
+//
+// Heights are measured from the street:
+// - The shuttle is 30 ft up, by the escalator from the street (ES352 in `data/lifts.csv`).
+// - The C is 15 ft down, by OSM's level -1, as in `data/station_access.csv`.
+// - The footbridge is assumed to be 10.8 ft, one level, below the shuttle.
+//   The drawing has it between the street and the shuttle, at about 17 ft.
+//   Its height doesn't change the total climb.
+{
+  station: "Franklin Av (C/S)",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_c: {
+      way: "w904344143",
+      start: "west",
+      ft: -15.0,
+      stairs: { manhattan_c_hall: 0.96 },
+    },
+    euclid_c: {
+      way: "w904344144",
+      start: "west",
+      ft: -15.0,
+      stairs: { euclid_c_hall: 0.97 },
+    },
+    shuttle: {
+      way: "w426452974",
+      start: "south",
+      ft: 30.0,
+      stairs: { shuttle_end: 1.0 },
+    },
+  },
+  points: {
+    // Where the stairs to the footbridge start, in the Manhattan-bound hall.
+    manhattan_c_stairs: { ft: -15.0, lat_lon: [40.681455, -73.955974] },
+    bridge_north: { ft: 19.2, lat_lon: [40.681331, -73.955912] },
+    bridge_bend: { ft: 19.2, lat_lon: [40.681121, -73.955982] },
+    bridge_south: { ft: 19.2, lat_lon: [40.681027, -73.955946] },
+    // The top of the stairs from the footbridge, north of the shuttle's platform.
+    shuttle_bridge_stairs: { ft: 30.0, lat_lon: [40.680927, -73.955897] },
+    // The top of the stairs and escalator from the station house,
+    // assumed to be together, since the drawing hides them under the platform.
+    shuttle_house_stairs: { ft: 30.0, lat_lon: [40.680756, -73.955901] },
+    // In the station house, inside the fare gates.
+    house_up: { ft: 0, lat_lon: [40.680932, -73.955931] },
+    house_down: { ft: 0, lat_lon: [40.680959, -73.955882] },
+    // Where the stairs from the station house end, in the Euclid-bound hall.
+    euclid_c_stairs: { ft: -15.0, lat_lon: [40.680998, -73.955784] },
+  },
+  floors: {
+    manhattan_c_hall: ["manhattan_c_hall", "manhattan_c_stairs"],
+    euclid_c_hall: ["euclid_c_hall", "euclid_c_stairs"],
+    // The footbridge bends, so it is walked in two parts.
+    bridge_over_fulton: ["bridge_north", "bridge_bend"],
+    bridge_to_shuttle: ["bridge_bend", "bridge_south"],
+    shuttle_floor: ["shuttle_end", "shuttle_bridge_stairs", "shuttle_house_stairs"],
+    station_house: ["house_up", "house_down"],
+  },
+  climbs: [
+    // Two flights, with a landing between them.
+    { between: ["manhattan_c_stairs", "bridge_north"], by: "stairs" },
+    { between: ["bridge_south", "shuttle_bridge_stairs"], by: "stairs" },
+    // Two flights, with a landing between them.
+    { between: ["house_down", "euclid_c_stairs"], by: "stairs" },
+    { between: ["house_up", "shuttle_house_stairs"], by: "stairs" },
+    // ES352, "entrance to S platform", so it runs up.
+    { between: ["house_up", "shuttle_house_stairs"], by: "escalators", one_way: true },
+  ],
+}

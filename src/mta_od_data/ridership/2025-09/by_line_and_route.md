@@ -20,232 +20,232 @@ Riders on each line, split by route, on an average weekday from 2025-09-16 to 20
 
 | Line | Route | Sep 2025 | 2019 | Peak Hour | Riders in Peak Hour, Sep 2025 |
 | --- | --- | ---: | ---: | --- | ---: |
-| 4 Av | ![R](/src/mta_od_data/bullets/R.svg) | 149,498 | 185,013 | 7:55 AM | 16,200 |
-| 4 Av | ![N](/src/mta_od_data/bullets/N.svg) | 96,562 | 110,014 | 7:24 AM | 9,289 |
-| 4 Av | ![D](/src/mta_od_data/bullets/D.svg) | 78,825 | 101,723 | 7:17 AM | 8,092 |
-| 4 Av | ![W](/src/mta_od_data/bullets/W.svg) | 1,922 | 2,344 | 7:17 AM | 1,080 |
-| 4 Av express | ![N](/src/mta_od_data/bullets/N.svg) | 85,772 | 97,728 | 7:24 AM | 9,289 |
-| 4 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 66,401 | 85,981 | 7:17 AM | 8,092 |
-| 4 Av local | ![R](/src/mta_od_data/bullets/R.svg) | 114,644 | 141,408 | 7:40 AM | 12,155 |
-| 4 Av local | ![N](/src/mta_od_data/bullets/N.svg) | 12,335 | 13,980 | 5:16 AM | 2,200 |
-| 4 Av local | ![D](/src/mta_od_data/bullets/D.svg) | 10,700 | 13,536 | 5:03 AM | 2,448 |
-| 4 Av local | ![W](/src/mta_od_data/bullets/W.svg) | 1,267 | 1,502 | 7:17 AM | 601 |
-| 42 St Shuttle | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 50,582 | 67,847 | 5:02 PM | 6,154 |
-| 53 St | ![E](/src/mta_od_data/bullets/E.svg) | 269,555 | 349,701 | 5:06 PM | 29,162 |
-| 53 St | ![M](/src/mta_od_data/bullets/M.svg) | 60,524 | 81,796 | 8:13 AM | 6,674 |
-| 6 Av | ![F](/src/mta_od_data/bullets/F.svg) | 353,487 | 448,035 | 5:03 PM | 36,960 |
-| 6 Av | ![F local](/src/mta_od_data/bullets/FL.svg) | 348,408 | 441,493 | 5:12 PM | 34,782 |
-| 6 Av | ![D](/src/mta_od_data/bullets/D.svg) | 187,881 | 255,949 | 8:15 AM | 18,641 |
-| 6 Av | ![B](/src/mta_od_data/bullets/B.svg) | 159,387 | 208,422 | 5:13 PM | 19,003 |
-| 6 Av | ![M](/src/mta_od_data/bullets/M.svg) | 121,394 | 164,689 | 5:21 PM | 13,554 |
-| 6 Av | ![FX](/src/mta_od_data/bullets/FX.svg) | 5,079 | 6,542 | 4:59 PM | 2,885 |
-| 6 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 140,613 | 191,910 | 8:06 AM | 14,186 |
-| 6 Av express | ![B](/src/mta_od_data/bullets/B.svg) | 119,664 | 157,732 | 5:13 PM | 15,147 |
-| 6 Av local | ![F](/src/mta_od_data/bullets/F.svg) | 242,999 | 311,129 | 5:12 PM | 25,982 |
-| 6 Av local | ![F local](/src/mta_od_data/bullets/FL.svg) | 239,685 | 306,811 | 5:12 PM | 24,819 |
-| 6 Av local | ![M](/src/mta_od_data/bullets/M.svg) | 94,736 | 129,368 | 5:19 PM | 11,321 |
-| 6 Av local | ![FX](/src/mta_od_data/bullets/FX.svg) | 3,314 | 4,318 | 5:02 PM | 2,034 |
-| 63 St | ![F](/src/mta_od_data/bullets/F.svg) | 199,910 | 255,645 | 5:10 PM | 20,097 |
-| 63 St | ![F local](/src/mta_od_data/bullets/FL.svg) | 198,668 | 254,041 | 5:10 PM | 19,617 |
-| 63 St | ![Q](/src/mta_od_data/bullets/Q.svg) | 108,959 | 142,436 | 5:22 PM | 12,188 |
-| 63 St | ![N](/src/mta_od_data/bullets/N.svg) | 4,441 | 5,778 | 4:17 PM | 1,985 |
-| 63 St | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,268 | 1,643 | 4:52 PM | 783 |
-| 63 St | ![R](/src/mta_od_data/bullets/R.svg) | 484 | 630 | 7:54 AM | 484 |
-| 8 Av | ![A](/src/mta_od_data/bullets/A.svg) | 356,128 | 490,341 | 5:05 PM | 39,779 |
-| 8 Av | ![C](/src/mta_od_data/bullets/C.svg) | 205,354 | 265,386 | 6:02 PM | 17,916 |
-| 8 Av | ![E](/src/mta_od_data/bullets/E.svg) | 188,063 | 245,943 | 5:07 PM | 20,812 |
-| 8 Av | ![D](/src/mta_od_data/bullets/D.svg) | 89,419 | 133,140 | 7:52 AM | 7,630 |
-| 8 Av | ![B](/src/mta_od_data/bullets/B.svg) | 79,770 | 103,665 | 4:58 PM | 10,560 |
-| 8 Av express | ![A](/src/mta_od_data/bullets/A.svg) | 276,812 | 376,912 | 4:50 PM | 32,401 |
-| 8 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 89,419 | 133,140 | 7:52 AM | 7,630 |
-| 8 Av local | ![E](/src/mta_od_data/bullets/E.svg) | 187,173 | 244,541 | 5:07 PM | 20,564 |
-| 8 Av local | ![C](/src/mta_od_data/bullets/C.svg) | 171,769 | 219,699 | 6:01 PM | 15,595 |
-| 8 Av local | ![B](/src/mta_od_data/bullets/B.svg) | 79,770 | 103,665 | 4:58 PM | 10,560 |
-| 8 Av local | ![A](/src/mta_od_data/bullets/A.svg) | 23,034 | 30,279 | 11:00 PM | 10,812 |
-| Astoria | ![N](/src/mta_od_data/bullets/N.svg) | 56,826 | 66,066 | 5:08 PM | 5,883 |
-| Astoria | ![W](/src/mta_od_data/bullets/W.svg) | 48,073 | 56,593 | 8:04 AM | 6,275 |
-| Brighton | ![Q](/src/mta_od_data/bullets/Q.svg) | 162,900 | 213,980 | 5:28 PM | 14,906 |
-| Brighton | ![B](/src/mta_od_data/bullets/B.svg) | 91,577 | 124,764 | 7:58 AM | 10,037 |
-| Brighton express | ![B](/src/mta_od_data/bullets/B.svg) | 70,677 | 98,013 | 7:33 AM | 8,012 |
-| Brighton local | ![Q](/src/mta_od_data/bullets/Q.svg) | 115,629 | 152,710 | 8:00 AM | 10,523 |
-| Broadway | ![R](/src/mta_od_data/bullets/R.svg) | 233,035 | 314,799 | 5:02 PM | 24,727 |
-| Broadway | ![Q](/src/mta_od_data/bullets/Q.svg) | 231,730 | 305,472 | 5:10 PM | 24,723 |
-| Broadway | ![N](/src/mta_od_data/bullets/N.svg) | 202,615 | 251,155 | 4:36 PM | 20,604 |
-| Broadway | ![W](/src/mta_od_data/bullets/W.svg) | 138,451 | 181,102 | 5:06 PM | 14,681 |
-| Broadway express | ![Q](/src/mta_od_data/bullets/Q.svg) | 226,180 | 298,210 | 5:10 PM | 24,723 |
-| Broadway express | ![N](/src/mta_od_data/bullets/N.svg) | 111,173 | 136,619 | 4:18 PM | 13,992 |
-| Broadway local | ![R](/src/mta_od_data/bullets/R.svg) | 150,717 | 205,825 | 5:01 PM | 16,149 |
-| Broadway local | ![N](/src/mta_od_data/bullets/N.svg) | 119,632 | 147,291 | 4:34 PM | 11,695 |
-| Broadway local | ![W](/src/mta_od_data/bullets/W.svg) | 114,721 | 152,188 | 5:04 PM | 11,809 |
-| Broadway local | ![Q](/src/mta_od_data/bullets/Q.svg) | 11,378 | 14,669 | 11:34 PM | 5,045 |
-| Broadway-7 Av | ![1](/src/mta_od_data/bullets/1.svg) | 528,703 | 699,333 | 4:59 PM | 53,986 |
-| Broadway-7 Av | ![2](/src/mta_od_data/bullets/2.svg) | 244,181 | 337,084 | 5:06 PM | 24,549 |
-| Broadway-7 Av | ![3](/src/mta_od_data/bullets/3.svg) | 189,264 | 260,921 | 8:01 AM | 21,603 |
-| Broadway-7 Av express | ![2](/src/mta_od_data/bullets/2.svg) | 215,558 | 297,716 | 5:09 PM | 22,005 |
-| Broadway-7 Av express | ![3](/src/mta_od_data/bullets/3.svg) | 167,556 | 230,459 | 8:05 AM | 19,347 |
-| Broadway-7 Av local | ![1](/src/mta_od_data/bullets/1.svg) | 393,568 | 520,471 | 5:02 PM | 39,343 |
-| Broadway-7 Av local | ![2](/src/mta_od_data/bullets/2.svg) | 6,957 | 9,551 | 12:43 AM | 2,370 |
-| Canarsie | ![L](/src/mta_od_data/bullets/L.svg) | 398,952 | 450,747 | 5:14 PM | 38,508 |
-| Concourse | ![D](/src/mta_od_data/bullets/D.svg) | 82,883 | 132,307 | 2:54 PM | 6,960 |
-| Concourse | ![B](/src/mta_od_data/bullets/B.svg) | 37,604 | 57,378 | 7:17 AM | 6,174 |
-| Concourse express | ![D](/src/mta_od_data/bullets/D.svg) | 15,392 | 25,838 | 7:23 AM | 3,760 |
-| Concourse express | ![B](/src/mta_od_data/bullets/B.svg) | 31 | 58 | 9:09 AM | 31 |
-| Concourse local | ![D](/src/mta_od_data/bullets/D.svg) | 75,372 | 119,602 | 2:54 PM | 6,978 |
-| Concourse local | ![B](/src/mta_od_data/bullets/B.svg) | 37,603 | 57,375 | 7:17 AM | 6,174 |
-| Crosstown | ![G](/src/mta_od_data/bullets/G.svg) | 140,622 | 163,053 | 5:19 PM | 14,301 |
-| Culver | ![F](/src/mta_od_data/bullets/F.svg) | 120,859 | 155,721 | 8:00 AM | 12,748 |
-| Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 118,229 | 152,198 | 8:00 AM | 12,748 |
-| Culver | ![G](/src/mta_od_data/bullets/G.svg) | 49,098 | 58,100 | 7:30 AM | 4,819 |
-| Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,909 | 3,892 | 7:07 AM | 1,757 |
-| Culver express | ![F](/src/mta_od_data/bullets/F.svg) | 2,653 | 3,556 | 7:27 AM | 1,558 |
-| Culver express | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,653 | 3,556 | 7:27 AM | 1,558 |
-| Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 116,845 | 150,523 | 8:00 AM | 12,482 |
-| Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 115,175 | 148,255 | 8:00 AM | 12,482 |
-| Culver local | ![G](/src/mta_od_data/bullets/G.svg) | 40,211 | 47,772 | 7:31 AM | 4,029 |
-| Culver local | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,691 | 2,295 | 7:16 AM | 1,055 |
-| Dyre Av | ![5](/src/mta_od_data/bullets/5.svg) | 26,911 | 40,735 | 7:01 AM | 3,332 |
-| Eastern Pkwy | ![3](/src/mta_od_data/bullets/3.svg) | 99,553 | 136,809 | 7:52 AM | 10,624 |
-| Eastern Pkwy | ![2](/src/mta_od_data/bullets/2.svg) | 91,859 | 120,006 | 8:09 AM | 9,718 |
-| Eastern Pkwy | ![4](/src/mta_od_data/bullets/4.svg) | 84,215 | 114,318 | 8:04 AM | 7,765 |
-| Eastern Pkwy | ![5](/src/mta_od_data/bullets/5.svg) | 79,617 | 104,985 | 7:16 AM | 9,319 |
-| Eastern Pkwy express | ![4](/src/mta_od_data/bullets/4.svg) | 81,067 | 110,073 | 8:04 AM | 7,765 |
-| Eastern Pkwy express | ![5](/src/mta_od_data/bullets/5.svg) | 74,442 | 98,224 | 7:49 AM | 8,838 |
-| Eastern Pkwy local | ![3](/src/mta_od_data/bullets/3.svg) | 73,782 | 100,779 | 7:52 AM | 7,640 |
-| Eastern Pkwy local | ![2](/src/mta_od_data/bullets/2.svg) | 69,087 | 89,597 | 5:12 PM | 6,908 |
-| Eastern Pkwy local | ![4](/src/mta_od_data/bullets/4.svg) | 7,550 | 10,273 | 5:10 AM | 2,229 |
-| Eastern Pkwy local | ![5](/src/mta_od_data/bullets/5.svg) | 192 | 274 | 5:59 AM | 192 |
-| Far Rockaway branch | ![A](/src/mta_od_data/bullets/A.svg) | 17,237 | 35,445 | 7:03 AM | 1,797 |
-| Flushing | ![7](/src/mta_od_data/bullets/7.svg) | 545,591 | 630,443 | 5:03 PM | 54,362 |
-| Flushing | ![7 local](/src/mta_od_data/bullets/7L.svg) | 442,721 | 512,151 | 5:01 PM | 36,444 |
-| Flushing | ![7X](/src/mta_od_data/bullets/7X.svg) | 107,485 | 123,888 | 5:15 PM | 18,241 |
-| Flushing express | ![7](/src/mta_od_data/bullets/7.svg) | 45,926 | 51,455 | 5:11 PM | 9,319 |
-| Flushing express | ![7X](/src/mta_od_data/bullets/7X.svg) | 45,926 | 51,455 | 5:11 PM | 9,319 |
-| Flushing local | ![7](/src/mta_od_data/bullets/7.svg) | 270,256 | 301,367 | 4:38 PM | 22,994 |
-| Flushing local | ![7 local](/src/mta_od_data/bullets/7L.svg) | 249,106 | 277,661 | 3:31 PM | 19,123 |
-| Flushing local | ![7X](/src/mta_od_data/bullets/7X.svg) | 22,002 | 24,674 | 5:08 PM | 5,813 |
-| Franklin Av Shuttle | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 14,292 | 19,033 | 8:03 AM | 1,284 |
-| Fulton St | ![A](/src/mta_od_data/bullets/A.svg) | 180,010 | 252,939 | 5:11 PM | 17,441 |
-| Fulton St | ![C](/src/mta_od_data/bullets/C.svg) | 96,851 | 126,457 | 5:16 PM | 9,070 |
-| Fulton St express | ![A](/src/mta_od_data/bullets/A.svg) | 142,472 | 202,608 | 7:34 AM | 15,886 |
-| Fulton St local | ![C](/src/mta_od_data/bullets/C.svg) | 83,434 | 109,867 | 5:18 PM | 7,815 |
-| Fulton St local | ![A](/src/mta_od_data/bullets/A.svg) | 15,037 | 20,755 | 10:58 PM | 4,272 |
-| Hillside Av | ![F](/src/mta_od_data/bullets/F.svg) | 58,162 | 80,745 | 4:47 PM | 5,392 |
-| Hillside Av | ![F local](/src/mta_od_data/bullets/FL.svg) | 57,789 | 80,245 | 4:47 PM | 5,266 |
-| Hillside Av | ![E](/src/mta_od_data/bullets/E.svg) | 2,494 | 3,584 | 7:10 AM | 982 |
-| Hillside Av | ![FX](/src/mta_od_data/bullets/FX.svg) | 373 | 501 | 4:26 PM | 220 |
-| Hillside Av express | ![E](/src/mta_od_data/bullets/E.svg) | 2,322 | 3,345 | 7:10 AM | 982 |
-| Hillside Av local | ![F](/src/mta_od_data/bullets/F.svg) | 58,162 | 80,745 | 4:47 PM | 5,392 |
-| Hillside Av local | ![F local](/src/mta_od_data/bullets/FL.svg) | 57,789 | 80,245 | 4:47 PM | 5,266 |
-| Hillside Av local | ![FX](/src/mta_od_data/bullets/FX.svg) | 373 | 501 | 4:26 PM | 220 |
-| Hillside Av local | ![E](/src/mta_od_data/bullets/E.svg) | 171 | 239 | 8:02 PM | 171 |
-| Jamaica | ![J](/src/mta_od_data/bullets/J.svg) | 136,391 | 184,228 | 4:12 PM | 11,138 |
-| Jamaica | ![M](/src/mta_od_data/bullets/M.svg) | 58,571 | 78,296 | 8:05 AM | 6,273 |
-| Jamaica | ![Z](/src/mta_od_data/bullets/Z.svg) | 9,574 | 12,949 | 7:32 AM | 4,545 |
-| Jamaica express | ![J](/src/mta_od_data/bullets/J.svg) | 24,373 | 33,348 | 8:45 AM | 3,677 |
-| Jamaica express | ![Z](/src/mta_od_data/bullets/Z.svg) | 4,272 | 5,843 | 7:49 AM | 2,434 |
-| Jamaica local | ![J](/src/mta_od_data/bullets/J.svg) | 69,690 | 94,357 | 4:08 PM | 5,751 |
-| Jamaica local | ![M](/src/mta_od_data/bullets/M.svg) | 51,341 | 68,120 | 8:06 AM | 5,547 |
-| Jamaica local | ![Z](/src/mta_od_data/bullets/Z.svg) | 4,558 | 6,251 | 7:42 AM | 2,604 |
-| Jerome Av | ![4](/src/mta_od_data/bullets/4.svg) | 168,652 | 239,085 | 3:26 PM | 14,684 |
-| Jerome Av express | ![4](/src/mta_od_data/bullets/4.svg) | 408 | 602 | 10:04 AM | 146 |
-| Jerome Av local | ![4](/src/mta_od_data/bullets/4.svg) | 168,643 | 239,071 | 3:26 PM | 14,684 |
-| Lefferts branch | ![A](/src/mta_od_data/bullets/A.svg) | 17,210 | 26,170 | 7:07 AM | 2,107 |
-| Lenox Av | ![2](/src/mta_od_data/bullets/2.svg) | 98,593 | 145,046 | 7:55 AM | 9,126 |
-| Lenox Av | ![3](/src/mta_od_data/bullets/3.svg) | 33,530 | 49,361 | 7:38 AM | 3,497 |
-| Lexington Av | ![6](/src/mta_od_data/bullets/6.svg) | 500,928 | 654,570 | 8:03 AM | 49,196 |
-| Lexington Av | ![6 local](/src/mta_od_data/bullets/6L.svg) | 377,473 | 491,063 | 8:20 AM | 34,680 |
-| Lexington Av | ![4](/src/mta_od_data/bullets/4.svg) | 357,953 | 487,513 | 5:12 PM | 34,359 |
-| Lexington Av | ![5](/src/mta_od_data/bullets/5.svg) | 257,219 | 350,965 | 7:55 AM | 29,030 |
-| Lexington Av | ![6X](/src/mta_od_data/bullets/6X.svg) | 124,070 | 164,294 | 7:46 AM | 15,567 |
-| Lexington Av express | ![4](/src/mta_od_data/bullets/4.svg) | 297,993 | 400,330 | 5:12 PM | 29,972 |
-| Lexington Av express | ![5](/src/mta_od_data/bullets/5.svg) | 221,542 | 298,400 | 7:40 AM | 25,112 |
-| Lexington Av local | ![6](/src/mta_od_data/bullets/6.svg) | 500,928 | 654,570 | 8:03 AM | 49,196 |
-| Lexington Av local | ![6 local](/src/mta_od_data/bullets/6L.svg) | 377,473 | 491,063 | 8:20 AM | 34,680 |
-| Lexington Av local | ![6X](/src/mta_od_data/bullets/6X.svg) | 124,070 | 164,294 | 7:46 AM | 15,567 |
-| Lexington Av local | ![4](/src/mta_od_data/bullets/4.svg) | 7,330 | 9,759 | 4:31 AM | 2,362 |
-| Lower Culver | ![F](/src/mta_od_data/bullets/F.svg) | 42,265 | 57,379 | 7:06 AM | 4,712 |
-| Lower Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 40,524 | 55,019 | 7:43 AM | 4,272 |
-| Lower Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,742 | 2,360 | 7:07 AM | 1,090 |
-| Lower Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 39,161 | 53,370 | 7:16 AM | 4,522 |
-| Lower Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 37,469 | 51,075 | 7:52 AM | 4,089 |
-| Lower Culver local | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,691 | 2,295 | 7:16 AM | 1,055 |
-| Manhattan Bridge | ![Q](/src/mta_od_data/bullets/Q.svg) | 108,893 | 142,185 | 8:00 AM | 11,254 |
-| Manhattan Bridge | ![N](/src/mta_od_data/bullets/N.svg) | 71,715 | 84,656 | 5:14 PM | 7,936 |
-| Manhattan Bridge | ![D](/src/mta_od_data/bullets/D.svg) | 60,917 | 78,136 | 4:46 PM | 6,316 |
-| Manhattan Bridge | ![B](/src/mta_od_data/bullets/B.svg) | 58,838 | 78,023 | 5:05 PM | 7,143 |
-| Myrtle Av | ![M](/src/mta_od_data/bullets/M.svg) | 50,111 | 63,003 | 7:29 AM | 4,628 |
-| Nassau St | ![J](/src/mta_od_data/bullets/J.svg) | 61,687 | 85,646 | 8:47 AM | 5,073 |
-| Nassau St | ![Z](/src/mta_od_data/bullets/Z.svg) | 4,823 | 6,807 | 8:00 AM | 2,584 |
-| Nostrand Av | ![5](/src/mta_od_data/bullets/5.svg) | 46,516 | 59,977 | 7:06 AM | 5,628 |
-| Nostrand Av | ![2](/src/mta_od_data/bullets/2.svg) | 41,859 | 53,880 | 5:16 PM | 4,123 |
-| Pelham | ![6](/src/mta_od_data/bullets/6.svg) | 132,255 | 192,126 | 7:03 AM | 14,662 |
-| Pelham | ![6 local](/src/mta_od_data/bullets/6L.svg) | 94,310 | 134,869 | 7:01 AM | 8,386 |
-| Pelham | ![6X](/src/mta_od_data/bullets/6X.svg) | 42,003 | 63,050 | 7:04 AM | 6,415 |
-| Pelham express | ![6](/src/mta_od_data/bullets/6.svg) | 36,926 | 55,556 | 7:12 AM | 5,751 |
-| Pelham express | ![6X](/src/mta_od_data/bullets/6X.svg) | 36,926 | 55,556 | 7:12 AM | 5,751 |
-| Pelham local | ![6](/src/mta_od_data/bullets/6.svg) | 84,110 | 120,455 | 7:03 AM | 7,509 |
-| Pelham local | ![6 local](/src/mta_od_data/bullets/6L.svg) | 84,110 | 120,455 | 7:03 AM | 7,509 |
-| Queens Blvd | ![E](/src/mta_od_data/bullets/E.svg) | 243,597 | 301,747 | 5:03 PM | 22,705 |
-| Queens Blvd | ![F](/src/mta_od_data/bullets/F.svg) | 195,279 | 251,550 | 5:22 PM | 18,625 |
-| Queens Blvd | ![F local](/src/mta_od_data/bullets/FL.svg) | 194,220 | 250,193 | 5:22 PM | 18,625 |
-| Queens Blvd | ![R](/src/mta_od_data/bullets/R.svg) | 86,079 | 115,042 | 7:33 AM | 9,122 |
-| Queens Blvd | ![M](/src/mta_od_data/bullets/M.svg) | 83,098 | 111,609 | 8:04 AM | 8,400 |
-| Queens Blvd | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,059 | 1,357 | 4:26 PM | 596 |
-| Queens Blvd east | ![E](/src/mta_od_data/bullets/E.svg) | 110,735 | 140,092 | 7:09 AM | 10,571 |
-| Queens Blvd east | ![F](/src/mta_od_data/bullets/F.svg) | 85,628 | 118,017 | 7:40 AM | 8,149 |
-| Queens Blvd east | ![F local](/src/mta_od_data/bullets/FL.svg) | 85,042 | 117,231 | 7:18 AM | 8,007 |
-| Queens Blvd east | ![FX](/src/mta_od_data/bullets/FX.svg) | 586 | 786 | 4:33 PM | 336 |
-| Queens Blvd express | ![E](/src/mta_od_data/bullets/E.svg) | 216,406 | 267,549 | 5:03 PM | 21,960 |
-| Queens Blvd express | ![F](/src/mta_od_data/bullets/F.svg) | 83,665 | 113,374 | 4:56 PM | 8,564 |
-| Queens Blvd express | ![F local](/src/mta_od_data/bullets/FL.svg) | 83,119 | 112,660 | 4:56 PM | 8,381 |
-| Queens Blvd express | ![FX](/src/mta_od_data/bullets/FX.svg) | 546 | 714 | 4:39 PM | 296 |
-| Queens Blvd local | ![F](/src/mta_od_data/bullets/F.svg) | 98,479 | 134,372 | 7:17 AM | 8,295 |
-| Queens Blvd local | ![F local](/src/mta_od_data/bullets/FL.svg) | 97,871 | 133,558 | 7:17 AM | 8,295 |
-| Queens Blvd local | ![R](/src/mta_od_data/bullets/R.svg) | 86,079 | 115,042 | 7:33 AM | 9,122 |
-| Queens Blvd local | ![M](/src/mta_od_data/bullets/M.svg) | 83,098 | 111,609 | 8:04 AM | 8,400 |
-| Queens Blvd local | ![E](/src/mta_od_data/bullets/E.svg) | 33,956 | 42,232 | 10:15 PM | 5,182 |
-| Queens Blvd local | ![FX](/src/mta_od_data/bullets/FX.svg) | 608 | 815 | 4:26 PM | 345 |
-| Queens Blvd west | ![E](/src/mta_od_data/bullets/E.svg) | 221,955 | 273,616 | 5:03 PM | 20,900 |
-| Queens Blvd west | ![F](/src/mta_od_data/bullets/F.svg) | 98,714 | 132,697 | 4:56 PM | 8,564 |
-| Queens Blvd west | ![F local](/src/mta_od_data/bullets/FL.svg) | 98,168 | 131,983 | 4:56 PM | 8,381 |
-| Queens Blvd west | ![R](/src/mta_od_data/bullets/R.svg) | 86,079 | 115,042 | 7:33 AM | 9,122 |
-| Queens Blvd west | ![M](/src/mta_od_data/bullets/M.svg) | 83,098 | 111,609 | 8:04 AM | 8,400 |
-| Queens Blvd west | ![FX](/src/mta_od_data/bullets/FX.svg) | 546 | 714 | 4:39 PM | 296 |
-| Queens Blvd west express | ![E](/src/mta_od_data/bullets/E.svg) | 206,814 | 254,939 | 5:03 PM | 20,900 |
-| Queens Blvd west express | ![F](/src/mta_od_data/bullets/F.svg) | 83,665 | 113,374 | 4:56 PM | 8,564 |
-| Queens Blvd west express | ![F local](/src/mta_od_data/bullets/FL.svg) | 83,119 | 112,660 | 4:56 PM | 8,381 |
-| Queens Blvd west express | ![FX](/src/mta_od_data/bullets/FX.svg) | 546 | 714 | 4:39 PM | 296 |
-| Queens Blvd west local | ![R](/src/mta_od_data/bullets/R.svg) | 86,079 | 115,042 | 7:33 AM | 9,122 |
-| Queens Blvd west local | ![M](/src/mta_od_data/bullets/M.svg) | 83,098 | 111,609 | 8:04 AM | 8,400 |
-| Queens Blvd west local | ![E](/src/mta_od_data/bullets/E.svg) | 15,223 | 18,792 | 10:22 PM | 4,606 |
-| Queens Blvd west local | ![F](/src/mta_od_data/bullets/F.svg) | 15,072 | 19,356 | 10:00 PM | 4,602 |
-| Queens Blvd west local | ![F local](/src/mta_od_data/bullets/FL.svg) | 15,072 | 19,356 | 10:00 PM | 4,602 |
-| Rockaway | ![A](/src/mta_od_data/bullets/A.svg) | 29,252 | 52,113 | 7:03 AM | 2,714 |
-| Rockaway | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3,264 | 6,450 | 4:17 PM | 328 |
-| Rockaway Park branch | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3,264 | 6,450 | 4:17 PM | 328 |
-| Rockaway Park branch | ![A](/src/mta_od_data/bullets/A.svg) | 448 | 886 | 7:04 AM | 173 |
-| SAS Phase 1 | ![Q](/src/mta_od_data/bullets/Q.svg) | 148,550 | 192,808 | 8:07 AM | 16,178 |
-| SAS Phase 1 | ![N](/src/mta_od_data/bullets/N.svg) | 6,061 | 7,850 | 4:11 PM | 2,914 |
-| SAS Phase 1 | ![R](/src/mta_od_data/bullets/R.svg) | 822 | 1,054 | 7:54 AM | 822 |
-| Sea Beach | ![N](/src/mta_od_data/bullets/N.svg) | 81,927 | 89,883 | 7:12 AM | 8,025 |
-| Sea Beach | ![W](/src/mta_od_data/bullets/W.svg) | 539 | 581 | 7:01 AM | 300 |
-| Upper Culver | ![F](/src/mta_od_data/bullets/F.svg) | 109,697 | 140,630 | 8:02 AM | 11,844 |
-| Upper Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 107,321 | 137,441 | 8:02 AM | 11,844 |
-| Upper Culver | ![G](/src/mta_od_data/bullets/G.svg) | 40,211 | 47,772 | 7:31 AM | 4,029 |
-| Upper Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,653 | 3,556 | 7:27 AM | 1,558 |
-| Upper Culver express | ![F](/src/mta_od_data/bullets/F.svg) | 2,653 | 3,556 | 7:27 AM | 1,558 |
-| Upper Culver express | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,653 | 3,556 | 7:27 AM | 1,558 |
-| Upper Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 107,321 | 137,441 | 8:02 AM | 11,844 |
-| Upper Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 107,321 | 137,441 | 8:02 AM | 11,844 |
-| Upper Culver local | ![G](/src/mta_od_data/bullets/G.svg) | 40,211 | 47,772 | 7:31 AM | 4,029 |
-| West End | ![D](/src/mta_od_data/bullets/D.svg) | 85,252 | 111,300 | 7:08 AM | 9,021 |
-| West End | ![W](/src/mta_od_data/bullets/W.svg) | 72 | 92 | 9:41 AM | 72 |
-| West End | ![R](/src/mta_od_data/bullets/R.svg) | 36 | 46 | 9:00 AM | 36 |
-| White Plains Rd | ![2](/src/mta_od_data/bullets/2.svg) | 103,503 | 158,207 | 7:08 AM | 9,996 |
-| White Plains Rd | ![5](/src/mta_od_data/bullets/5.svg) | 82,525 | 119,933 | 7:06 AM | 10,286 |
-| White Plains Rd express | ![5](/src/mta_od_data/bullets/5.svg) | 22,315 | 33,171 | 7:06 AM | 5,372 |
-| White Plains Rd local | ![2](/src/mta_od_data/bullets/2.svg) | 88,559 | 135,284 | 7:01 AM | 8,591 |
-| White Plains Rd local | ![5](/src/mta_od_data/bullets/5.svg) | 40,581 | 59,056 | 3:26 PM | 5,203 |
+| 4 Av | ![R](/src/mta_od_data/bullets/R.svg) | 148,224 | 183,494 | 7:55 AM | 15,977 |
+| 4 Av | ![N](/src/mta_od_data/bullets/N.svg) | 96,234 | 109,694 | 7:24 AM | 9,290 |
+| 4 Av | ![D](/src/mta_od_data/bullets/D.svg) | 79,108 | 102,026 | 7:17 AM | 8,154 |
+| 4 Av | ![W](/src/mta_od_data/bullets/W.svg) | 1,882 | 2,298 | 7:17 AM | 1,036 |
+| 4 Av express | ![N](/src/mta_od_data/bullets/N.svg) | 85,601 | 97,587 | 7:24 AM | 9,290 |
+| 4 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 66,775 | 86,409 | 7:17 AM | 8,154 |
+| 4 Av local | ![R](/src/mta_od_data/bullets/R.svg) | 114,103 | 140,708 | 7:40 AM | 12,095 |
+| 4 Av local | ![N](/src/mta_od_data/bullets/N.svg) | 12,204 | 13,833 | 5:16 AM | 2,164 |
+| 4 Av local | ![D](/src/mta_od_data/bullets/D.svg) | 10,670 | 13,496 | 5:03 AM | 2,445 |
+| 4 Av local | ![W](/src/mta_od_data/bullets/W.svg) | 1,240 | 1,471 | 7:17 AM | 567 |
+| 42 St Shuttle | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 48,271 | 64,784 | 5:02 PM | 5,917 |
+| 53 St | ![E](/src/mta_od_data/bullets/E.svg) | 266,915 | 345,949 | 5:06 PM | 29,320 |
+| 53 St | ![M](/src/mta_od_data/bullets/M.svg) | 57,047 | 77,103 | 8:13 AM | 6,313 |
+| 6 Av | ![F](/src/mta_od_data/bullets/F.svg) | 366,028 | 463,409 | 5:03 PM | 37,987 |
+| 6 Av | ![F local](/src/mta_od_data/bullets/FL.svg) | 360,854 | 456,767 | 5:12 PM | 35,646 |
+| 6 Av | ![D](/src/mta_od_data/bullets/D.svg) | 189,976 | 258,280 | 8:15 AM | 18,894 |
+| 6 Av | ![B](/src/mta_od_data/bullets/B.svg) | 164,071 | 214,708 | 5:08 PM | 19,355 |
+| 6 Av | ![M](/src/mta_od_data/bullets/M.svg) | 117,294 | 158,619 | 5:21 PM | 13,288 |
+| 6 Av | ![FX](/src/mta_od_data/bullets/FX.svg) | 5,174 | 6,642 | 4:59 PM | 2,965 |
+| 6 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 139,804 | 190,697 | 4:59 PM | 14,097 |
+| 6 Av express | ![B](/src/mta_od_data/bullets/B.svg) | 118,781 | 156,772 | 5:13 PM | 14,684 |
+| 6 Av local | ![F](/src/mta_od_data/bullets/F.svg) | 250,023 | 319,283 | 5:12 PM | 26,419 |
+| 6 Av local | ![F local](/src/mta_od_data/bullets/FL.svg) | 246,637 | 314,896 | 5:12 PM | 25,149 |
+| 6 Av local | ![M](/src/mta_od_data/bullets/M.svg) | 91,849 | 124,853 | 5:19 PM | 11,015 |
+| 6 Av local | ![FX](/src/mta_od_data/bullets/FX.svg) | 3,386 | 4,388 | 5:02 PM | 2,123 |
+| 63 St | ![F](/src/mta_od_data/bullets/F.svg) | 202,358 | 258,089 | 5:10 PM | 19,982 |
+| 63 St | ![F local](/src/mta_od_data/bullets/FL.svg) | 201,075 | 256,440 | 5:10 PM | 19,449 |
+| 63 St | ![Q](/src/mta_od_data/bullets/Q.svg) | 109,036 | 142,396 | 8:07 AM | 12,361 |
+| 63 St | ![N](/src/mta_od_data/bullets/N.svg) | 4,408 | 5,735 | 4:17 PM | 1,992 |
+| 63 St | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,307 | 1,684 | 4:52 PM | 827 |
+| 63 St | ![R](/src/mta_od_data/bullets/R.svg) | 477 | 622 | 7:54 AM | 477 |
+| 8 Av | ![A](/src/mta_od_data/bullets/A.svg) | 354,958 | 489,178 | 5:05 PM | 39,363 |
+| 8 Av | ![C](/src/mta_od_data/bullets/C.svg) | 206,092 | 266,537 | 5:54 PM | 18,275 |
+| 8 Av | ![E](/src/mta_od_data/bullets/E.svg) | 187,135 | 244,995 | 5:07 PM | 20,976 |
+| 8 Av | ![D](/src/mta_od_data/bullets/D.svg) | 88,730 | 132,045 | 7:52 AM | 7,473 |
+| 8 Av | ![B](/src/mta_od_data/bullets/B.svg) | 80,001 | 103,923 | 4:58 PM | 10,505 |
+| 8 Av express | ![A](/src/mta_od_data/bullets/A.svg) | 275,464 | 375,446 | 4:50 PM | 32,090 |
+| 8 Av express | ![D](/src/mta_od_data/bullets/D.svg) | 88,730 | 132,045 | 7:52 AM | 7,473 |
+| 8 Av local | ![E](/src/mta_od_data/bullets/E.svg) | 186,109 | 243,385 | 5:03 PM | 20,713 |
+| 8 Av local | ![C](/src/mta_od_data/bullets/C.svg) | 171,887 | 220,006 | 6:01 PM | 15,907 |
+| 8 Av local | ![B](/src/mta_od_data/bullets/B.svg) | 80,001 | 103,923 | 4:58 PM | 10,505 |
+| 8 Av local | ![A](/src/mta_od_data/bullets/A.svg) | 22,999 | 30,228 | 11:00 PM | 10,690 |
+| Astoria | ![N](/src/mta_od_data/bullets/N.svg) | 57,210 | 66,557 | 5:08 PM | 5,783 |
+| Astoria | ![W](/src/mta_od_data/bullets/W.svg) | 47,689 | 56,102 | 8:04 AM | 6,181 |
+| Brighton | ![Q](/src/mta_od_data/bullets/Q.svg) | 161,277 | 211,833 | 5:28 PM | 14,775 |
+| Brighton | ![B](/src/mta_od_data/bullets/B.svg) | 91,859 | 125,267 | 7:58 AM | 10,155 |
+| Brighton express | ![B](/src/mta_od_data/bullets/B.svg) | 71,233 | 98,816 | 7:52 AM | 8,061 |
+| Brighton local | ![Q](/src/mta_od_data/bullets/Q.svg) | 115,174 | 152,048 | 8:00 AM | 10,460 |
+| Broadway | ![R](/src/mta_od_data/bullets/R.svg) | 236,737 | 319,686 | 5:02 PM | 24,887 |
+| Broadway | ![Q](/src/mta_od_data/bullets/Q.svg) | 227,607 | 300,012 | 5:10 PM | 24,420 |
+| Broadway | ![N](/src/mta_od_data/bullets/N.svg) | 207,469 | 257,357 | 4:36 PM | 20,784 |
+| Broadway | ![W](/src/mta_od_data/bullets/W.svg) | 143,013 | 186,801 | 5:06 PM | 15,335 |
+| Broadway express | ![Q](/src/mta_od_data/bullets/Q.svg) | 222,108 | 292,812 | 5:10 PM | 24,420 |
+| Broadway express | ![N](/src/mta_od_data/bullets/N.svg) | 109,758 | 135,068 | 4:18 PM | 13,657 |
+| Broadway local | ![R](/src/mta_od_data/bullets/R.svg) | 150,809 | 206,087 | 4:54 PM | 16,293 |
+| Broadway local | ![N](/src/mta_od_data/bullets/N.svg) | 120,306 | 148,338 | 4:34 PM | 11,776 |
+| Broadway local | ![W](/src/mta_od_data/bullets/W.svg) | 114,606 | 152,288 | 5:04 PM | 11,814 |
+| Broadway local | ![Q](/src/mta_od_data/bullets/Q.svg) | 11,290 | 14,558 | 11:34 PM | 5,010 |
+| Broadway-7 Av | ![1](/src/mta_od_data/bullets/1.svg) | 533,379 | 705,254 | 4:59 PM | 54,515 |
+| Broadway-7 Av | ![2](/src/mta_od_data/bullets/2.svg) | 241,346 | 333,494 | 5:06 PM | 24,269 |
+| Broadway-7 Av | ![3](/src/mta_od_data/bullets/3.svg) | 188,977 | 260,728 | 8:01 AM | 20,973 |
+| Broadway-7 Av express | ![2](/src/mta_od_data/bullets/2.svg) | 210,661 | 291,484 | 5:09 PM | 21,387 |
+| Broadway-7 Av express | ![3](/src/mta_od_data/bullets/3.svg) | 164,536 | 226,606 | 7:58 AM | 18,694 |
+| Broadway-7 Av local | ![1](/src/mta_od_data/bullets/1.svg) | 400,097 | 528,914 | 5:02 PM | 40,010 |
+| Broadway-7 Av local | ![2](/src/mta_od_data/bullets/2.svg) | 6,746 | 9,264 | 12:43 AM | 2,339 |
+| Canarsie | ![L](/src/mta_od_data/bullets/L.svg) | 392,853 | 442,142 | 5:14 PM | 38,027 |
+| Concourse | ![D](/src/mta_od_data/bullets/D.svg) | 82,526 | 131,702 | 2:57 PM | 7,053 |
+| Concourse | ![B](/src/mta_od_data/bullets/B.svg) | 38,601 | 58,945 | 7:17 AM | 6,145 |
+| Concourse express | ![D](/src/mta_od_data/bullets/D.svg) | 15,306 | 25,704 | 7:23 AM | 3,751 |
+| Concourse express | ![B](/src/mta_od_data/bullets/B.svg) | 32 | 60 | 9:09 AM | 32 |
+| Concourse local | ![D](/src/mta_od_data/bullets/D.svg) | 75,066 | 119,077 | 2:55 PM | 7,041 |
+| Concourse local | ![B](/src/mta_od_data/bullets/B.svg) | 38,600 | 58,942 | 7:17 AM | 6,145 |
+| Crosstown | ![G](/src/mta_od_data/bullets/G.svg) | 140,883 | 163,309 | 5:19 PM | 14,339 |
+| Culver | ![F](/src/mta_od_data/bullets/F.svg) | 121,645 | 156,664 | 8:00 AM | 12,888 |
+| Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 118,987 | 153,106 | 8:00 AM | 12,888 |
+| Culver | ![G](/src/mta_od_data/bullets/G.svg) | 48,725 | 57,640 | 7:30 AM | 4,742 |
+| Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,934 | 3,924 | 7:07 AM | 1,781 |
+| Culver express | ![F](/src/mta_od_data/bullets/F.svg) | 2,679 | 3,589 | 7:27 AM | 1,583 |
+| Culver express | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,679 | 3,589 | 7:27 AM | 1,583 |
+| Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 117,624 | 151,457 | 8:00 AM | 12,622 |
+| Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 115,939 | 149,171 | 8:00 AM | 12,622 |
+| Culver local | ![G](/src/mta_od_data/bullets/G.svg) | 40,035 | 47,530 | 7:15 AM | 4,035 |
+| Culver local | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,706 | 2,312 | 7:16 AM | 1,068 |
+| Dyre Av | ![5](/src/mta_od_data/bullets/5.svg) | 26,911 | 40,735 | 7:01 AM | 3,339 |
+| Eastern Pkwy | ![3](/src/mta_od_data/bullets/3.svg) | 99,298 | 136,492 | 7:54 AM | 10,436 |
+| Eastern Pkwy | ![2](/src/mta_od_data/bullets/2.svg) | 91,938 | 120,041 | 8:09 AM | 9,727 |
+| Eastern Pkwy | ![4](/src/mta_od_data/bullets/4.svg) | 83,286 | 113,107 | 7:12 AM | 7,686 |
+| Eastern Pkwy | ![5](/src/mta_od_data/bullets/5.svg) | 78,572 | 103,570 | 7:16 AM | 9,169 |
+| Eastern Pkwy express | ![4](/src/mta_od_data/bullets/4.svg) | 80,221 | 108,976 | 7:12 AM | 7,724 |
+| Eastern Pkwy express | ![5](/src/mta_od_data/bullets/5.svg) | 73,224 | 96,588 | 7:49 AM | 8,590 |
+| Eastern Pkwy local | ![3](/src/mta_od_data/bullets/3.svg) | 73,227 | 100,040 | 7:54 AM | 7,801 |
+| Eastern Pkwy local | ![2](/src/mta_od_data/bullets/2.svg) | 68,580 | 88,882 | 5:12 PM | 6,731 |
+| Eastern Pkwy local | ![4](/src/mta_od_data/bullets/4.svg) | 7,465 | 10,168 | 5:10 AM | 2,247 |
+| Eastern Pkwy local | ![5](/src/mta_od_data/bullets/5.svg) | 170 | 242 | 5:59 AM | 170 |
+| Far Rockaway branch | ![A](/src/mta_od_data/bullets/A.svg) | 17,237 | 35,445 | 7:03 AM | 1,795 |
+| Flushing | ![7](/src/mta_od_data/bullets/7.svg) | 540,031 | 623,182 | 5:03 PM | 53,523 |
+| Flushing | ![7 local](/src/mta_od_data/bullets/7L.svg) | 439,176 | 507,478 | 5:01 PM | 35,742 |
+| Flushing | ![7X](/src/mta_od_data/bullets/7X.svg) | 105,866 | 121,779 | 5:04 PM | 18,122 |
+| Flushing express | ![7](/src/mta_od_data/bullets/7.svg) | 45,988 | 51,498 | 5:11 PM | 9,163 |
+| Flushing express | ![7X](/src/mta_od_data/bullets/7X.svg) | 45,988 | 51,498 | 5:11 PM | 9,163 |
+| Flushing local | ![7](/src/mta_od_data/bullets/7.svg) | 271,283 | 302,779 | 4:50 PM | 22,849 |
+| Flushing local | ![7 local](/src/mta_od_data/bullets/7L.svg) | 250,978 | 280,021 | 7:07 AM | 19,399 |
+| Flushing local | ![7X](/src/mta_od_data/bullets/7X.svg) | 21,097 | 23,658 | 4:56 PM | 5,679 |
+| Franklin Av Shuttle | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 16,077 | 21,359 | 5:16 PM | 1,450 |
+| Fulton St | ![A](/src/mta_od_data/bullets/A.svg) | 178,145 | 250,640 | 5:11 PM | 17,089 |
+| Fulton St | ![C](/src/mta_od_data/bullets/C.svg) | 97,523 | 127,312 | 5:16 PM | 9,138 |
+| Fulton St express | ![A](/src/mta_od_data/bullets/A.svg) | 140,954 | 200,713 | 7:34 AM | 15,816 |
+| Fulton St local | ![C](/src/mta_od_data/bullets/C.svg) | 84,294 | 110,939 | 5:18 PM | 7,892 |
+| Fulton St local | ![A](/src/mta_od_data/bullets/A.svg) | 15,094 | 20,824 | 10:58 PM | 4,261 |
+| Hillside Av | ![F](/src/mta_od_data/bullets/F.svg) | 58,166 | 80,751 | 4:47 PM | 5,389 |
+| Hillside Av | ![F local](/src/mta_od_data/bullets/FL.svg) | 57,792 | 80,249 | 4:47 PM | 5,268 |
+| Hillside Av | ![E](/src/mta_od_data/bullets/E.svg) | 2,488 | 3,578 | 7:10 AM | 968 |
+| Hillside Av | ![FX](/src/mta_od_data/bullets/FX.svg) | 374 | 502 | 4:26 PM | 218 |
+| Hillside Av express | ![E](/src/mta_od_data/bullets/E.svg) | 2,323 | 3,346 | 7:10 AM | 968 |
+| Hillside Av local | ![F](/src/mta_od_data/bullets/F.svg) | 58,166 | 80,751 | 4:47 PM | 5,389 |
+| Hillside Av local | ![F local](/src/mta_od_data/bullets/FL.svg) | 57,792 | 80,249 | 4:47 PM | 5,268 |
+| Hillside Av local | ![FX](/src/mta_od_data/bullets/FX.svg) | 374 | 502 | 4:26 PM | 218 |
+| Hillside Av local | ![E](/src/mta_od_data/bullets/E.svg) | 165 | 232 | 8:02 PM | 165 |
+| Jamaica | ![J](/src/mta_od_data/bullets/J.svg) | 137,966 | 186,332 | 4:12 PM | 11,250 |
+| Jamaica | ![M](/src/mta_od_data/bullets/M.svg) | 54,957 | 73,407 | 7:58 AM | 5,723 |
+| Jamaica | ![Z](/src/mta_od_data/bullets/Z.svg) | 9,572 | 12,955 | 7:32 AM | 4,538 |
+| Jamaica express | ![J](/src/mta_od_data/bullets/J.svg) | 26,393 | 36,083 | 8:45 AM | 4,232 |
+| Jamaica express | ![Z](/src/mta_od_data/bullets/Z.svg) | 4,561 | 6,238 | 7:49 AM | 2,665 |
+| Jamaica local | ![J](/src/mta_od_data/bullets/J.svg) | 70,995 | 96,219 | 4:08 PM | 5,874 |
+| Jamaica local | ![M](/src/mta_od_data/bullets/M.svg) | 48,256 | 63,988 | 5:00 PM | 5,068 |
+| Jamaica local | ![Z](/src/mta_od_data/bullets/Z.svg) | 4,737 | 6,496 | 7:42 AM | 2,730 |
+| Jerome Av | ![4](/src/mta_od_data/bullets/4.svg) | 175,346 | 248,832 | 3:26 PM | 15,510 |
+| Jerome Av express | ![4](/src/mta_od_data/bullets/4.svg) | 409 | 604 | 10:04 AM | 158 |
+| Jerome Av local | ![4](/src/mta_od_data/bullets/4.svg) | 175,336 | 248,818 | 3:26 PM | 15,510 |
+| Lefferts branch | ![A](/src/mta_od_data/bullets/A.svg) | 17,210 | 26,170 | 7:07 AM | 2,106 |
+| Lenox Av | ![2](/src/mta_od_data/bullets/2.svg) | 98,298 | 144,649 | 7:55 AM | 9,096 |
+| Lenox Av | ![3](/src/mta_od_data/bullets/3.svg) | 33,315 | 49,043 | 7:17 AM | 3,429 |
+| Lexington Av | ![6](/src/mta_od_data/bullets/6.svg) | 508,456 | 664,412 | 5:02 PM | 49,878 |
+| Lexington Av | ![6 local](/src/mta_od_data/bullets/6L.svg) | 384,543 | 500,212 | 8:09 AM | 35,655 |
+| Lexington Av | ![4](/src/mta_od_data/bullets/4.svg) | 363,030 | 494,794 | 5:01 PM | 34,618 |
+| Lexington Av | ![5](/src/mta_od_data/bullets/5.svg) | 255,271 | 347,422 | 7:55 AM | 29,050 |
+| Lexington Av | ![6X](/src/mta_od_data/bullets/6X.svg) | 124,554 | 165,024 | 7:46 AM | 15,385 |
+| Lexington Av express | ![4](/src/mta_od_data/bullets/4.svg) | 301,360 | 405,043 | 5:12 PM | 29,974 |
+| Lexington Av express | ![5](/src/mta_od_data/bullets/5.svg) | 220,696 | 296,551 | 7:40 AM | 25,194 |
+| Lexington Av local | ![6](/src/mta_od_data/bullets/6.svg) | 508,456 | 664,412 | 5:02 PM | 49,878 |
+| Lexington Av local | ![6 local](/src/mta_od_data/bullets/6L.svg) | 384,543 | 500,212 | 8:09 AM | 35,655 |
+| Lexington Av local | ![6X](/src/mta_od_data/bullets/6X.svg) | 124,554 | 165,024 | 7:46 AM | 15,385 |
+| Lexington Av local | ![4](/src/mta_od_data/bullets/4.svg) | 7,348 | 9,789 | 4:32 AM | 2,441 |
+| Lower Culver | ![F](/src/mta_od_data/bullets/F.svg) | 42,352 | 57,478 | 7:06 AM | 4,739 |
+| Lower Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 40,596 | 55,100 | 7:43 AM | 4,287 |
+| Lower Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,756 | 2,378 | 7:07 AM | 1,103 |
+| Lower Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 39,254 | 53,478 | 7:16 AM | 4,541 |
+| Lower Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 37,549 | 51,165 | 7:52 AM | 4,104 |
+| Lower Culver local | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,706 | 2,312 | 7:16 AM | 1,068 |
+| Manhattan Bridge | ![Q](/src/mta_od_data/bullets/Q.svg) | 107,518 | 140,343 | 8:00 AM | 11,142 |
+| Manhattan Bridge | ![N](/src/mta_od_data/bullets/N.svg) | 71,609 | 84,511 | 5:14 PM | 7,908 |
+| Manhattan Bridge | ![D](/src/mta_od_data/bullets/D.svg) | 62,136 | 79,582 | 4:46 PM | 6,492 |
+| Manhattan Bridge | ![B](/src/mta_od_data/bullets/B.svg) | 60,883 | 80,838 | 5:05 PM | 7,357 |
+| Myrtle Av | ![M](/src/mta_od_data/bullets/M.svg) | 50,323 | 63,269 | 7:29 AM | 4,666 |
+| Nassau St | ![J](/src/mta_od_data/bullets/J.svg) | 66,879 | 92,654 | 5:54 PM | 5,422 |
+| Nassau St | ![Z](/src/mta_od_data/bullets/Z.svg) | 5,491 | 7,726 | 8:00 AM | 3,083 |
+| Nostrand Av | ![5](/src/mta_od_data/bullets/5.svg) | 46,186 | 59,539 | 7:01 AM | 5,534 |
+| Nostrand Av | ![2](/src/mta_od_data/bullets/2.svg) | 42,168 | 54,289 | 5:16 PM | 4,133 |
+| Pelham | ![6](/src/mta_od_data/bullets/6.svg) | 132,255 | 192,126 | 7:03 AM | 14,657 |
+| Pelham | ![6 local](/src/mta_od_data/bullets/6L.svg) | 94,303 | 134,856 | 7:01 AM | 8,393 |
+| Pelham | ![6X](/src/mta_od_data/bullets/6X.svg) | 42,015 | 63,070 | 7:04 AM | 6,404 |
+| Pelham express | ![6](/src/mta_od_data/bullets/6.svg) | 36,939 | 55,576 | 7:12 AM | 5,744 |
+| Pelham express | ![6X](/src/mta_od_data/bullets/6X.svg) | 36,939 | 55,576 | 7:12 AM | 5,744 |
+| Pelham local | ![6](/src/mta_od_data/bullets/6.svg) | 84,100 | 120,438 | 7:03 AM | 7,511 |
+| Pelham local | ![6 local](/src/mta_od_data/bullets/6L.svg) | 84,100 | 120,438 | 7:03 AM | 7,511 |
+| Queens Blvd | ![E](/src/mta_od_data/bullets/E.svg) | 246,662 | 305,145 | 5:03 PM | 23,342 |
+| Queens Blvd | ![F](/src/mta_od_data/bullets/F.svg) | 198,744 | 255,382 | 5:17 PM | 18,460 |
+| Queens Blvd | ![F local](/src/mta_od_data/bullets/FL.svg) | 197,644 | 253,981 | 5:22 PM | 18,418 |
+| Queens Blvd | ![R](/src/mta_od_data/bullets/R.svg) | 88,631 | 118,452 | 7:33 AM | 9,355 |
+| Queens Blvd | ![M](/src/mta_od_data/bullets/M.svg) | 81,139 | 108,912 | 8:04 AM | 8,337 |
+| Queens Blvd | ![FX](/src/mta_od_data/bullets/FX.svg) | 1,100 | 1,402 | 4:26 PM | 656 |
+| Queens Blvd east | ![E](/src/mta_od_data/bullets/E.svg) | 110,399 | 139,675 | 7:09 AM | 10,459 |
+| Queens Blvd east | ![F](/src/mta_od_data/bullets/F.svg) | 85,531 | 117,869 | 7:40 AM | 8,151 |
+| Queens Blvd east | ![F local](/src/mta_od_data/bullets/FL.svg) | 84,942 | 117,079 | 7:18 AM | 8,000 |
+| Queens Blvd east | ![FX](/src/mta_od_data/bullets/FX.svg) | 589 | 789 | 4:33 PM | 336 |
+| Queens Blvd express | ![E](/src/mta_od_data/bullets/E.svg) | 219,455 | 270,967 | 5:03 PM | 22,598 |
+| Queens Blvd express | ![F](/src/mta_od_data/bullets/F.svg) | 83,537 | 113,169 | 4:56 PM | 8,493 |
+| Queens Blvd express | ![F local](/src/mta_od_data/bullets/FL.svg) | 82,995 | 112,461 | 4:56 PM | 8,321 |
+| Queens Blvd express | ![FX](/src/mta_od_data/bullets/FX.svg) | 542 | 708 | 4:39 PM | 294 |
+| Queens Blvd local | ![F](/src/mta_od_data/bullets/F.svg) | 98,671 | 134,551 | 7:17 AM | 8,292 |
+| Queens Blvd local | ![F local](/src/mta_od_data/bullets/FL.svg) | 98,061 | 133,733 | 7:17 AM | 8,292 |
+| Queens Blvd local | ![R](/src/mta_od_data/bullets/R.svg) | 88,631 | 118,452 | 7:33 AM | 9,355 |
+| Queens Blvd local | ![M](/src/mta_od_data/bullets/M.svg) | 81,139 | 108,912 | 8:04 AM | 8,337 |
+| Queens Blvd local | ![E](/src/mta_od_data/bullets/E.svg) | 34,033 | 42,298 | 10:15 PM | 5,125 |
+| Queens Blvd local | ![FX](/src/mta_od_data/bullets/FX.svg) | 610 | 818 | 4:26 PM | 345 |
+| Queens Blvd west | ![E](/src/mta_od_data/bullets/E.svg) | 225,115 | 277,139 | 5:03 PM | 21,555 |
+| Queens Blvd west | ![F](/src/mta_od_data/bullets/F.svg) | 98,912 | 132,869 | 4:56 PM | 8,493 |
+| Queens Blvd west | ![F local](/src/mta_od_data/bullets/FL.svg) | 98,370 | 132,160 | 4:56 PM | 8,321 |
+| Queens Blvd west | ![R](/src/mta_od_data/bullets/R.svg) | 88,631 | 118,452 | 7:33 AM | 9,355 |
+| Queens Blvd west | ![M](/src/mta_od_data/bullets/M.svg) | 81,139 | 108,912 | 8:04 AM | 8,337 |
+| Queens Blvd west | ![FX](/src/mta_od_data/bullets/FX.svg) | 542 | 708 | 4:39 PM | 294 |
+| Queens Blvd west express | ![E](/src/mta_od_data/bullets/E.svg) | 209,882 | 258,381 | 5:03 PM | 21,555 |
+| Queens Blvd west express | ![F](/src/mta_od_data/bullets/F.svg) | 83,537 | 113,169 | 4:56 PM | 8,493 |
+| Queens Blvd west express | ![F local](/src/mta_od_data/bullets/FL.svg) | 82,995 | 112,461 | 4:56 PM | 8,321 |
+| Queens Blvd west express | ![FX](/src/mta_od_data/bullets/FX.svg) | 542 | 708 | 4:39 PM | 294 |
+| Queens Blvd west local | ![R](/src/mta_od_data/bullets/R.svg) | 88,631 | 118,452 | 7:33 AM | 9,355 |
+| Queens Blvd west local | ![M](/src/mta_od_data/bullets/M.svg) | 81,139 | 108,912 | 8:04 AM | 8,337 |
+| Queens Blvd west local | ![F](/src/mta_od_data/bullets/F.svg) | 15,397 | 19,731 | 10:00 PM | 4,755 |
+| Queens Blvd west local | ![F local](/src/mta_od_data/bullets/FL.svg) | 15,397 | 19,731 | 10:00 PM | 4,755 |
+| Queens Blvd west local | ![E](/src/mta_od_data/bullets/E.svg) | 15,314 | 18,872 | 10:22 PM | 4,564 |
+| Rockaway | ![A](/src/mta_od_data/bullets/A.svg) | 29,252 | 52,113 | 7:03 AM | 2,707 |
+| Rockaway | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3,262 | 6,447 | 4:17 PM | 328 |
+| Rockaway Park branch | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3,262 | 6,447 | 4:17 PM | 328 |
+| Rockaway Park branch | ![A](/src/mta_od_data/bullets/A.svg) | 450 | 889 | 7:04 AM | 173 |
+| SAS Phase 1 | ![Q](/src/mta_od_data/bullets/Q.svg) | 148,744 | 192,882 | 8:07 AM | 16,658 |
+| SAS Phase 1 | ![N](/src/mta_od_data/bullets/N.svg) | 6,027 | 7,802 | 4:11 PM | 2,933 |
+| SAS Phase 1 | ![R](/src/mta_od_data/bullets/R.svg) | 843 | 1,075 | 7:54 AM | 843 |
+| Sea Beach | ![N](/src/mta_od_data/bullets/N.svg) | 82,270 | 90,351 | 7:12 AM | 8,091 |
+| Sea Beach | ![W](/src/mta_od_data/bullets/W.svg) | 520 | 559 | 7:01 AM | 301 |
+| Upper Culver | ![F](/src/mta_od_data/bullets/F.svg) | 110,510 | 141,605 | 8:02 AM | 12,013 |
+| Upper Culver | ![F local](/src/mta_od_data/bullets/FL.svg) | 108,104 | 138,379 | 8:02 AM | 12,013 |
+| Upper Culver | ![G](/src/mta_od_data/bullets/G.svg) | 40,035 | 47,530 | 7:15 AM | 4,035 |
+| Upper Culver | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,679 | 3,589 | 7:27 AM | 1,583 |
+| Upper Culver express | ![F](/src/mta_od_data/bullets/F.svg) | 2,679 | 3,589 | 7:27 AM | 1,583 |
+| Upper Culver express | ![FX](/src/mta_od_data/bullets/FX.svg) | 2,679 | 3,589 | 7:27 AM | 1,583 |
+| Upper Culver local | ![F](/src/mta_od_data/bullets/F.svg) | 108,104 | 138,379 | 8:02 AM | 12,013 |
+| Upper Culver local | ![F local](/src/mta_od_data/bullets/FL.svg) | 108,104 | 138,379 | 8:02 AM | 12,013 |
+| Upper Culver local | ![G](/src/mta_od_data/bullets/G.svg) | 40,035 | 47,530 | 7:15 AM | 4,035 |
+| West End | ![D](/src/mta_od_data/bullets/D.svg) | 85,544 | 111,619 | 7:08 AM | 9,056 |
+| West End | ![W](/src/mta_od_data/bullets/W.svg) | 73 | 93 | 9:41 AM | 73 |
+| West End | ![R](/src/mta_od_data/bullets/R.svg) | 35 | 44 | 9:00 AM | 35 |
+| White Plains Rd | ![2](/src/mta_od_data/bullets/2.svg) | 103,991 | 158,864 | 7:08 AM | 9,900 |
+| White Plains Rd | ![5](/src/mta_od_data/bullets/5.svg) | 79,394 | 115,353 | 7:07 AM | 10,267 |
+| White Plains Rd express | ![5](/src/mta_od_data/bullets/5.svg) | 22,229 | 33,046 | 7:06 AM | 5,421 |
+| White Plains Rd local | ![2](/src/mta_od_data/bullets/2.svg) | 88,887 | 135,709 | 7:01 AM | 8,582 |
+| White Plains Rd local | ![5](/src/mta_od_data/bullets/5.svg) | 39,660 | 57,673 | 3:12 PM | 4,971 |
 
 </details>
 

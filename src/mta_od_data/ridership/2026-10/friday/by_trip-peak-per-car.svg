@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="862" height="722" viewBox="0 0 862 722" role="img" aria-label="Each Route&#x27;s Most Crowded Train, per Car*">
+<svg xmlns="http://www.w3.org/2000/svg" width="869" height="722" viewBox="0 0 869 722" role="img" aria-label="Each Route&#x27;s Most Crowded Train, per Car*">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -28,190 +28,187 @@ text {
 <text x="175" y="94" class="head" text-anchor="end">From</text>
 <text x="208" y="94" class="head" text-anchor="middle">Route</text>
 <text x="241.1" y="94" class="head">To</text>
-<text x="450.5" y="94" class="head" text-anchor="end">Leaving At</text>
-<text x="648.5" y="78" class="head" text-anchor="middle">Riders per Car*</text>
-<text x="648.5" y="698" class="head" text-anchor="middle">Riders per Car*</text>
-<line class="grid" x1="468.5" x2="468.5" y1="100" y2="664"/>
-<text x="468.5" y="94" text-anchor="middle">0</text>
-<text x="468.5" y="680" text-anchor="middle">0</text>
-<line class="grid" x1="558.5" x2="558.5" y1="100" y2="664"/>
-<text x="558.5" y="94" text-anchor="middle">50</text>
-<text x="558.5" y="680" text-anchor="middle">50</text>
-<line class="grid" x1="648.5" x2="648.5" y1="100" y2="664"/>
-<text x="648.5" y="94" text-anchor="middle">100</text>
-<text x="648.5" y="680" text-anchor="middle">100</text>
-<line class="grid" x1="738.5" x2="738.5" y1="100" y2="664"/>
-<text x="738.5" y="94" text-anchor="middle">150</text>
-<text x="738.5" y="680" text-anchor="middle">150</text>
-<line class="grid" x1="828.5" x2="828.5" y1="100" y2="664"/>
-<text x="828.5" y="94" text-anchor="middle">200</text>
-<text x="828.5" y="680" text-anchor="middle">200</text>
+<text x="449.9" y="94" class="head" text-anchor="end">Leaving At</text>
+<text x="647.9" y="78" class="head" text-anchor="middle">Riders per Car*</text>
+<text x="647.9" y="698" class="head" text-anchor="middle">Riders per Car*</text>
+<line class="grid" x1="467.9" x2="467.9" y1="100" y2="664"/>
+<text x="467.9" y="94" text-anchor="middle">0</text>
+<text x="467.9" y="680" text-anchor="middle">0</text>
+<line class="grid" x1="587.9" x2="587.9" y1="100" y2="664"/>
+<text x="587.9" y="94" text-anchor="middle">50</text>
+<text x="587.9" y="680" text-anchor="middle">50</text>
+<line class="grid" x1="707.9" x2="707.9" y1="100" y2="664"/>
+<text x="707.9" y="94" text-anchor="middle">100</text>
+<text x="707.9" y="680" text-anchor="middle">100</text>
+<line class="grid" x1="827.9" x2="827.9" y1="100" y2="664"/>
+<text x="827.9" y="94" text-anchor="middle">150</text>
+<text x="827.9" y="680" text-anchor="middle">150</text>
 <text x="175" y="118" class="label" text-anchor="end">Jackson Hts-Roosevelt Av</text>
 <circle cx="208" cy="114" r="7.5" fill="#eb6800"/><text x="208" y="117.8" class="b0">F</text>
 <text x="241.1" y="118" class="label">Queens Plaza</text>
-<text x="450.5" y="118" class="label" text-anchor="end">8:52 AM</text>
-<path class="s0" d="M468.5,108h276.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="753.3" y="118">156</text>
-<text x="175" y="138" class="label" text-anchor="end">14 St-Union Sq</text>
-<circle cx="208" cy="134" r="7.5" fill="#7c858c"/><text x="208" y="137.8" class="b0">L</text>
-<text x="241.1" y="138" class="label">3 Av</text>
-<text x="450.5" y="138" class="label" text-anchor="end">5:48 PM</text>
-<path class="s0" d="M468.5,128h244.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="720.9" y="138">138</text>
-<text x="175" y="158" class="label" text-anchor="end">Jackson Hts-Roosevelt Av</text>
-<circle cx="208" cy="154" r="7.5" fill="#0062cf"/><text x="208" y="157.8" class="b0">E</text>
-<text x="241.1" y="158" class="label">Queens Plaza</text>
-<text x="450.5" y="158" class="label" text-anchor="end">7:51 AM</text>
-<path class="s0" d="M468.5,148h224.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="701.1" y="158">127</text>
-<text x="175" y="178" class="label" text-anchor="end">74 St-Broadway</text>
-<circle cx="208" cy="174" r="7.5" fill="#9a38a1"/><text x="208" y="177.8" class="b0">7</text>
-<text x="241.1" y="178" class="label">82 St-Jackson Hts</text>
-<text x="450.5" y="178" class="label" text-anchor="end">3:17 PM</text>
-<path class="s0" d="M468.5,168h222.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="699.3" y="178">126</text>
-<text x="175" y="198" class="label" text-anchor="end">Grand Central-42 St</text>
-<circle cx="208" cy="194" r="7.5" fill="#009952"/><text x="208" y="197.8" class="b0">4</text>
-<text x="241.1" y="198" class="label">14 St-Union Sq</text>
-<text x="450.5" y="198" class="label" text-anchor="end">6:12 PM</text>
-<path class="s0" d="M468.5,188h222.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="699.3" y="198">126</text>
-<text x="175" y="218" class="label" text-anchor="end">33 St-Rawson St</text>
-<polygon points="208,206.5 215.5,214 208,221.5 200.5,214" fill="#9a38a1"/><text x="208" y="217.2" class="b1">7</text>
-<text x="241.1" y="218" class="label">40 St-Lowery St</text>
-<text x="450.5" y="218" class="label" text-anchor="end">4:56 PM</text>
-<path class="s0" d="M468.5,208h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="681.3" y="218">116</text>
-<text x="175" y="238" class="label" text-anchor="end">Times Sq-42 St</text>
-<circle cx="208" cy="234" r="7.5" fill="#d82233"/><text x="208" y="237.8" class="b0">2</text>
-<text x="241.1" y="238" class="label">72 St</text>
-<text x="450.5" y="238" class="label" text-anchor="end">5:26 PM</text>
-<path class="s0" d="M468.5,228h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="681.3" y="238">116</text>
-<text x="175" y="258" class="label" text-anchor="end">Broadway</text>
-<circle cx="208" cy="254" r="7.5" fill="#799534"/><text x="208" y="257.8" class="b0">G</text>
-<text x="241.1" y="258" class="label">Metropolitan Av</text>
-<text x="450.5" y="258" class="label" text-anchor="end">6:04 PM</text>
-<path class="s0" d="M468.5,248h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="681.3" y="258">116</text>
-<text x="175" y="278" class="label" text-anchor="end">14 St-Union Sq</text>
-<circle cx="208" cy="274" r="7.5" fill="#009952"/><text x="208" y="277.8" class="b0">5</text>
-<text x="241.1" y="278" class="label">Grand Central-42 St</text>
-<text x="450.5" y="278" class="label" text-anchor="end">3:14 PM</text>
-<path class="s0" d="M468.5,268h201.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="677.7" y="278">114</text>
-<text x="175" y="298" class="label" text-anchor="end">34 St-Herald Sq</text>
-<circle cx="208" cy="294" r="7.5" fill="#f6bc26"/><text x="208" y="297.8" class="b3">Q</text>
-<text x="241.1" y="298" class="label">14 St-Union Sq</text>
-<text x="450.5" y="298" class="label" text-anchor="end">5:51 PM</text>
-<path class="s0" d="M468.5,288h181.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="657.9" y="298">103</text>
-<text x="175" y="318" class="label" text-anchor="end">125 St</text>
-<circle cx="208" cy="314" r="7.5" fill="#0062cf"/><text x="208" y="317.8" class="b0">A</text>
-<text x="241.1" y="318" class="label">59 St-Columbus Circle</text>
-<text x="450.5" y="318" class="label" text-anchor="end">8:01 AM</text>
-<path class="s0" d="M468.5,308h181.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="657.9" y="318">103</text>
-<text x="175" y="338" class="label" text-anchor="end">Lexington Av/59 St</text>
-<circle cx="208" cy="334" r="7.5" fill="#f6bc26"/><text x="208" y="337.8" class="b3">W</text>
-<text x="241.1" y="338" class="label">Queensboro Plaza</text>
-<text x="450.5" y="338" class="label" text-anchor="end">4:50 PM</text>
-<path class="s0" d="M468.5,328h181.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="657.9" y="338">103</text>
-<text x="175" y="358" class="label" text-anchor="end">3 Av-138 St</text>
-<polygon points="208,346.5 215.5,354 208,361.5 200.5,354" fill="#009952"/><text x="208" y="357.2" class="b1">6</text>
-<text x="241.1" y="358" class="label">125 St</text>
-<text x="450.5" y="358" class="label" text-anchor="end">9:11 AM</text>
-<path class="s0" d="M468.5,348h168.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="645.3" y="358">96</text>
-<text x="175" y="378" class="label" text-anchor="end">36 St</text>
-<circle cx="208" cy="374" r="7.5" fill="#f6bc26"/><text x="208" y="377.8" class="b3">N</text>
-<text x="241.1" y="378" class="label">Atlantic Av</text>
-<text x="450.5" y="378" class="label" text-anchor="end">8:30 AM</text>
-<path class="s0" d="M468.5,368h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="643.5" y="378">95</text>
-<text x="175" y="398" class="label" text-anchor="end">Times Sq-42 St</text>
-<circle cx="208" cy="394" r="7.5" fill="#d82233"/><text x="208" y="397.8" class="b0">3</text>
-<text x="241.1" y="398" class="label">72 St</text>
-<text x="450.5" y="398" class="label" text-anchor="end">4:49 PM</text>
-<path class="s0" d="M468.5,388h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="643.5" y="398">95</text>
-<text x="175" y="418" class="label" text-anchor="end">50 St</text>
-<circle cx="208" cy="414" r="7.5" fill="#d82233"/><text x="208" y="417.8" class="b0">1</text>
-<text x="241.1" y="418" class="label">Times Sq-42 St</text>
-<text x="450.5" y="418" class="label" text-anchor="end">10:51 PM</text>
-<path class="s0" d="M468.5,408h165.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="641.7" y="418">94</text>
-<text x="175" y="438" class="label" text-anchor="end">Atlantic Av</text>
-<circle cx="208" cy="434" r="7.5" fill="#eb6800"/><text x="208" y="437.8" class="b0">D</text>
-<text x="241.1" y="438" class="label">36 St</text>
-<text x="450.5" y="438" class="label" text-anchor="end">5:59 PM</text>
-<path class="s0" d="M468.5,428h163.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="639.9" y="438">93</text>
-<text x="175" y="458" class="label" text-anchor="end">51 St</text>
-<circle cx="208" cy="454" r="7.5" fill="#009952"/><text x="208" y="457.8" class="b0">6</text>
-<text x="241.1" y="458" class="label">59 St</text>
-<text x="450.5" y="458" class="label" text-anchor="end">6:41 AM</text>
-<path class="s0" d="M468.5,448h156.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="632.7" y="458">89</text>
-<text x="175" y="478" class="label" text-anchor="end">7 Av</text>
-<circle cx="208" cy="474" r="7.5" fill="#eb6800"/><text x="208" y="477.8" class="b0">B</text>
-<text x="241.1" y="478" class="label">Atlantic Av</text>
-<text x="450.5" y="478" class="label" text-anchor="end">8:58 AM</text>
-<path class="s0" d="M468.5,468h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="630.9" y="478">88</text>
-<text x="175" y="498" class="label" text-anchor="end">Lexington Av/63 St</text>
-<circle cx="208" cy="494" r="7.5" fill="#eb6800"/><text x="208" y="497.8" class="b0">M</text>
-<text x="241.1" y="498" class="label">Roosevelt Island</text>
-<text x="450.5" y="498" class="label" text-anchor="end">5:42 PM</text>
-<path class="s0" d="M468.5,488h152.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="629.1" y="498">87</text>
-<text x="175" y="518" class="label" text-anchor="end">Delancey St-Essex St</text>
-<circle cx="208" cy="514" r="7.5" fill="#8e5c33"/><text x="208" y="517.8" class="b0">J</text>
-<text x="241.1" y="518" class="label">Marcy Av</text>
-<text x="450.5" y="518" class="label" text-anchor="end">12:00 AM</text>
-<path class="s0" d="M468.5,508h150.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="627.3" y="518">86</text>
-<text x="175" y="538" class="label" text-anchor="end">Broadway-Lafayette St</text>
-<polygon points="208,526.5 215.5,534 208,541.5 200.5,534" fill="#eb6800"/><text x="208" y="537.2" class="b1">F</text>
-<text x="241.1" y="538" class="label">2 Av</text>
-<text x="450.5" y="538" class="label" text-anchor="end">5:43 PM</text>
-<path class="s0" d="M468.5,528h143.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="620.1" y="538">82</text>
-<text x="175" y="558" class="label" text-anchor="end">Queens Plaza</text>
-<circle cx="208" cy="554" r="7.5" fill="#f6bc26"/><text x="208" y="557.8" class="b3">R</text>
-<text x="241.1" y="558" class="label">Lexington Av/59 St</text>
-<text x="450.5" y="558" class="label" text-anchor="end">7:30 AM</text>
-<path class="s0" d="M468.5,548h123.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="600.3" y="558">71</text>
+<text x="449.9" y="118" class="label" text-anchor="end">8:52 AM</text>
+<path class="s0" d="M467.9,108h353.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="829.5" y="118">149</text>
+<text x="175" y="138" class="label" text-anchor="end">74 St-Broadway</text>
+<circle cx="208" cy="134" r="7.5" fill="#9a38a1"/><text x="208" y="137.8" class="b0">7</text>
+<text x="241.1" y="138" class="label">82 St-Jackson Hts</text>
+<text x="449.9" y="138" class="label" text-anchor="end">4:30 PM</text>
+<path class="s0" d="M467.9,128h339.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="815.1" y="138">143</text>
+<text x="175" y="158" class="label" text-anchor="end">14 St-Union Sq</text>
+<circle cx="208" cy="154" r="7.5" fill="#7c858c"/><text x="208" y="157.8" class="b0">L</text>
+<text x="241.1" y="158" class="label">3 Av</text>
+<text x="449.9" y="158" class="label" text-anchor="end">5:48 PM</text>
+<path class="s0" d="M467.9,148h322.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="798.3" y="158">136</text>
+<text x="175" y="178" class="label" text-anchor="end">Grand Central-42 St</text>
+<circle cx="208" cy="174" r="7.5" fill="#009952"/><text x="208" y="177.8" class="b0">4</text>
+<text x="241.1" y="178" class="label">14 St-Union Sq</text>
+<text x="449.9" y="178" class="label" text-anchor="end">6:12 PM</text>
+<path class="s0" d="M467.9,168h317.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="793.5" y="178">134</text>
+<text x="175" y="198" class="label" text-anchor="end">Jackson Hts-Roosevelt Av</text>
+<circle cx="208" cy="194" r="7.5" fill="#0062cf"/><text x="208" y="197.8" class="b0">E</text>
+<text x="241.1" y="198" class="label">Queens Plaza</text>
+<text x="449.9" y="198" class="label" text-anchor="end">7:51 AM</text>
+<path class="s0" d="M467.9,188h298.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="774.3" y="198">126</text>
+<text x="175" y="218" class="label" text-anchor="end">Grand Central-42 St</text>
+<circle cx="208" cy="214" r="7.5" fill="#009952"/><text x="208" y="217.8" class="b0">5</text>
+<text x="241.1" y="218" class="label">14 St-Union Sq</text>
+<text x="449.9" y="218" class="label" text-anchor="end">5:53 PM</text>
+<path class="s0" d="M467.9,208h284a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="759.9" y="218">120</text>
+<text x="175" y="238" class="label" text-anchor="end">Metropolitan Av</text>
+<circle cx="208" cy="234" r="7.5" fill="#799534"/><text x="208" y="237.8" class="b0">G</text>
+<text x="241.1" y="238" class="label">Nassau Av</text>
+<text x="449.9" y="238" class="label" text-anchor="end">6:05 PM</text>
+<path class="s0" d="M467.9,228h281.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="757.5" y="238">119</text>
+<text x="175" y="258" class="label" text-anchor="end">34 St-Penn Station</text>
+<circle cx="208" cy="254" r="7.5" fill="#d82233"/><text x="208" y="257.8" class="b0">2</text>
+<text x="241.1" y="258" class="label">Times Sq-42 St</text>
+<text x="449.9" y="258" class="label" text-anchor="end">6:39 PM</text>
+<path class="s0" d="M467.9,248h279.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="755.1" y="258">118</text>
+<text x="175" y="278" class="label" text-anchor="end">Queensboro Plaza</text>
+<polygon points="208,266.5 215.5,274 208,281.5 200.5,274" fill="#9a38a1"/><text x="208" y="277.2" class="b1">7</text>
+<text x="241.1" y="278" class="label">33 St-Rawson St</text>
+<text x="449.9" y="278" class="label" text-anchor="end">4:54 PM</text>
+<path class="s0" d="M467.9,268h267.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="743.1" y="278">113</text>
+<text x="175" y="298" class="label" text-anchor="end">Lexington Av/59 St</text>
+<circle cx="208" cy="294" r="7.5" fill="#f6bc26"/><text x="208" y="297.8" class="b3">N</text>
+<text x="241.1" y="298" class="label">Queensboro Plaza</text>
+<text x="449.9" y="298" class="label" text-anchor="end">5:23 PM</text>
+<path class="s0" d="M467.9,288h264.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="740.7" y="298">112</text>
+<text x="175" y="318" class="label" text-anchor="end">Lexington Av/59 St</text>
+<circle cx="208" cy="314" r="7.5" fill="#f6bc26"/><text x="208" y="317.8" class="b3">W</text>
+<text x="241.1" y="318" class="label">Queensboro Plaza</text>
+<text x="449.9" y="318" class="label" text-anchor="end">4:50 PM</text>
+<path class="s0" d="M467.9,308h245.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="721.5" y="318">104</text>
+<text x="175" y="338" class="label" text-anchor="end">34 St-Herald Sq</text>
+<circle cx="208" cy="334" r="7.5" fill="#f6bc26"/><text x="208" y="337.8" class="b3">Q</text>
+<text x="241.1" y="338" class="label">14 St-Union Sq</text>
+<text x="449.9" y="338" class="label" text-anchor="end">5:51 PM</text>
+<path class="s0" d="M467.9,328h245.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="721.5" y="338">104</text>
+<text x="175" y="358" class="label" text-anchor="end">125 St</text>
+<circle cx="208" cy="354" r="7.5" fill="#0062cf"/><text x="208" y="357.8" class="b0">A</text>
+<text x="241.1" y="358" class="label">59 St-Columbus Circle</text>
+<text x="449.9" y="358" class="label" text-anchor="end">8:01 AM</text>
+<path class="s0" d="M467.9,348h243.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="719.1" y="358">103</text>
+<text x="175" y="378" class="label" text-anchor="end">50 St</text>
+<circle cx="208" cy="374" r="7.5" fill="#d82233"/><text x="208" y="377.8" class="b0">1</text>
+<text x="241.1" y="378" class="label">59 St-Columbus Circle</text>
+<text x="449.9" y="378" class="label" text-anchor="end">11:27 PM</text>
+<path class="s0" d="M467.9,368h236a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="711.9" y="378">100</text>
+<text x="175" y="398" class="label" text-anchor="end">59 St</text>
+<circle cx="208" cy="394" r="7.5" fill="#009952"/><text x="208" y="397.8" class="b0">6</text>
+<text x="241.1" y="398" class="label">68 St-Hunter College</text>
+<text x="449.9" y="398" class="label" text-anchor="end">7:38 AM</text>
+<path class="s0" d="M467.9,388h228.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="704.7" y="398">97</text>
+<text x="175" y="418" class="label" text-anchor="end">Atlantic Av</text>
+<circle cx="208" cy="414" r="7.5" fill="#eb6800"/><text x="208" y="417.8" class="b0">D</text>
+<text x="241.1" y="418" class="label">36 St</text>
+<text x="449.9" y="418" class="label" text-anchor="end">5:59 PM</text>
+<path class="s0" d="M467.9,408h226.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="702.3" y="418">96</text>
+<text x="175" y="438" class="label" text-anchor="end">3 Av-138 St</text>
+<polygon points="208,426.5 215.5,434 208,441.5 200.5,434" fill="#009952"/><text x="208" y="437.2" class="b1">6</text>
+<text x="241.1" y="438" class="label">125 St</text>
+<text x="449.9" y="438" class="label" text-anchor="end">9:11 AM</text>
+<path class="s0" d="M467.9,428h226.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="702.3" y="438">96</text>
+<text x="175" y="458" class="label" text-anchor="end">Queens Plaza</text>
+<circle cx="208" cy="454" r="7.5" fill="#f6bc26"/><text x="208" y="457.8" class="b3">R</text>
+<text x="241.1" y="458" class="label">Lexington Av/59 St</text>
+<text x="449.9" y="458" class="label" text-anchor="end">7:30 AM</text>
+<path class="s0" d="M467.9,448h214.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="690.3" y="458">91</text>
+<text x="175" y="478" class="label" text-anchor="end">34 St-Penn Station</text>
+<circle cx="208" cy="474" r="7.5" fill="#d82233"/><text x="208" y="477.8" class="b0">3</text>
+<text x="241.1" y="478" class="label">Times Sq-42 St</text>
+<text x="449.9" y="478" class="label" text-anchor="end">5:40 PM</text>
+<path class="s0" d="M467.9,468h214.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="690.3" y="478">91</text>
+<text x="175" y="498" class="label" text-anchor="end">Myrtle Av</text>
+<circle cx="208" cy="494" r="7.5" fill="#8e5c33"/><text x="208" y="497.8" class="b0">J</text>
+<text x="241.1" y="498" class="label">Marcy Av</text>
+<text x="449.9" y="498" class="label" text-anchor="end">8:55 AM</text>
+<path class="s0" d="M467.9,488h214.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="690.3" y="498">91</text>
+<text x="175" y="518" class="label" text-anchor="end">Roosevelt Island</text>
+<circle cx="208" cy="514" r="7.5" fill="#eb6800"/><text x="208" y="517.8" class="b0">M</text>
+<text x="241.1" y="518" class="label">Lexington Av/63 St</text>
+<text x="449.9" y="518" class="label" text-anchor="end">9:13 AM</text>
+<path class="s0" d="M467.9,508h207.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="683.1" y="518">88</text>
+<text x="175" y="538" class="label" text-anchor="end">34 St-Herald Sq</text>
+<circle cx="208" cy="534" r="7.5" fill="#eb6800"/><text x="208" y="537.8" class="b0">B</text>
+<text x="241.1" y="538" class="label">W 4 St-Wash Sq</text>
+<text x="449.9" y="538" class="label" text-anchor="end">4:38 PM</text>
+<path class="s0" d="M467.9,528h204.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="680.7" y="538">87</text>
+<text x="175" y="558" class="label" text-anchor="end">Broadway-Lafayette St</text>
+<polygon points="208,546.5 215.5,554 208,561.5 200.5,554" fill="#eb6800"/><text x="208" y="557.2" class="b1">F</text>
+<text x="241.1" y="558" class="label">2 Av</text>
+<text x="449.9" y="558" class="label" text-anchor="end">5:43 PM</text>
+<path class="s0" d="M467.9,548h202.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="678.3" y="558">86</text>
 <text x="175" y="578" class="label" text-anchor="end">Grand Central-42 St</text>
 <circle cx="208" cy="574" r="7.5" fill="#7c858c"/><text x="208" y="577.8" class="b0">S</text>
 <text x="241.1" y="578" class="label">Times Sq-42 St</text>
-<text x="450.5" y="578" class="label" text-anchor="end">3:53 PM</text>
-<path class="s0" d="M468.5,568h123.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="600.3" y="578">71</text>
+<text x="449.9" y="578" class="label" text-anchor="end">3:53 PM</text>
+<path class="s0" d="M467.9,568h149.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="625.5" y="578">64</text>
 <text x="175" y="598" class="label" text-anchor="end">Van Siclen Av</text>
 <circle cx="208" cy="594" r="7.5" fill="#8e5c33"/><text x="208" y="597.8" class="b0">Z</text>
 <text x="241.1" y="598" class="label">Alabama Av</text>
-<text x="450.5" y="598" class="label" text-anchor="end">7:39 AM</text>
-<path class="s0" d="M468.5,588h107.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="584.1" y="598">62</text>
-<text x="175" y="618" class="label" text-anchor="end">Jay St-MetroTech</text>
+<text x="449.9" y="598" class="label" text-anchor="end">7:39 AM</text>
+<path class="s0" d="M467.9,588h144.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="620.7" y="598">62</text>
+<text x="175" y="618" class="label" text-anchor="end">Hoyt-Schermerhorn Sts</text>
 <circle cx="208" cy="614" r="7.5" fill="#0062cf"/><text x="208" y="617.8" class="b0">C</text>
-<text x="241.1" y="618" class="label">Hoyt-Schermerhorn Sts</text>
-<text x="450.5" y="618" class="label" text-anchor="end">5:00 PM</text>
-<path class="s0" d="M468.5,608h98.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="575.1" y="618">57</text>
-<text x="175" y="638" class="label" text-anchor="end">Park Pl</text>
+<text x="241.1" y="618" class="label">Jay St-MetroTech</text>
+<text x="449.9" y="618" class="label" text-anchor="end">9:32 AM</text>
+<path class="s0" d="M467.9,608h137.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="613.5" y="618">59</text>
+<text x="175" y="638" class="label" text-anchor="end">Botanic Garden</text>
 <circle cx="208" cy="634" r="7.5" fill="#7c858c"/><text x="206.2" y="637.8" class="b0">S</text><text x="211.6" y="634" class="b2">F</text>
-<text x="241.1" y="638" class="label">Botanic Garden</text>
-<text x="450.5" y="638" class="label" text-anchor="end">4:03 PM</text>
-<path class="s0" d="M468.5,628h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="558.9" y="638">48</text>
+<text x="241.1" y="638" class="label">Park Pl</text>
+<text x="449.9" y="638" class="label" text-anchor="end">7:24 AM</text>
+<path class="s0" d="M467.9,628h137.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="613.5" y="638">59</text>
 <text x="175" y="658" class="label" text-anchor="end">Beach 90 St</text>
 <circle cx="208" cy="654" r="7.5" fill="#7c858c"/><text x="206.2" y="657.8" class="b0">S</text><text x="211.6" y="654" class="b2">R</text>
 <text x="241.1" y="658" class="label">Broad Channel</text>
-<text x="450.5" y="658" class="label" text-anchor="end">6:26 AM</text>
-<path class="s0" d="M468.5,648h14a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H468.5z"/>
-<text x="490.5" y="658">10</text>
+<text x="449.9" y="658" class="label" text-anchor="end">6:26 AM</text>
+<path class="s0" d="M467.9,648h20a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="495.9" y="658">10</text>
 </svg>

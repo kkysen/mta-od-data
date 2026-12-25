@@ -1,0 +1,100 @@
+// Franklin Av-Medgar Evers College/Botanic Garden,
+// read from Candy Chan's drawing of the complex (Project Subway NYC), an oblique view.
+//
+// The 2/3/4/5 platforms have two mezzanines, each with one flight down to each platform.
+// The west one also has the passage to the shuttle.
+// The passage arrives at the north end of the shuttle's Franklin Av-bound platform,
+// a short flight below it.
+// The shuttle's mezzanine is over its tracks, with stairs down to both platforms,
+// so the Prospect Park-bound platform's riders reach the passage
+// by going up to it and down to the end of the other platform.
+//
+// The page was fitted to the 2/3/4/5 platforms' ends in OSM.
+// OSM has the shuttle's platforms 39 m farther north than the drawing does.
+// The drawing agrees with the MTA's entrance to the shuttle (within 9 m) and OSM doesn't (30 m off),
+// so the shuttle's end is placed by the drawing,
+// and the walks to its platforms give their level lengths.
+//
+// Heights are measured from the street.
+// The platforms' are OSM's levels (-3 and -2) at 15.0 ft each, as in `data/station_access.csv`.
+// The MTA lists no elevators or escalators here.
+// Every mezzanine is assumed to be 10.8 ft (3.3 m) over its platforms.
+// The passage is assumed to split the remaining 4.2 ft
+// between the shuttle's platform and the west mezzanine as the drawing does, 23 to 10.
+{
+  station: "Franklin Av-Medgar Evers College/Botanic Garden",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_2345: {
+      way: "w907162375",
+      start: "west",
+      ft: -44.9,
+      stairs: { manhattan_west: 0.116, manhattan_east: 0.645 },
+    },
+    outbound_2345: {
+      way: "w907162376",
+      start: "west",
+      ft: -44.9,
+      stairs: { outbound_west: 0.119, outbound_east: 0.646 },
+    },
+    // Toward Franklin Av.
+    franklin_av_s: {
+      way: "w426452971",
+      start: "south",
+      ft: -29.9,
+      stairs: { franklin_av_up: 0.787, franklin_av_down: 0.813 },
+    },
+    prospect_park_s: {
+      way: "w426452973",
+      start: "south",
+      ft: -29.9,
+      stairs: { prospect_park_up: 0.573 },
+    },
+  },
+  points: {
+    // The west mezzanine of the 2/3/4/5.
+    west_manhattan: { ft: -34.1, lat_lon: [40.670881, -73.958674] },
+    west_outbound: { ft: -34.1, lat_lon: [40.670768, -73.958713] },
+    west_passage: { ft: -34.1, lat_lon: [40.670789, -73.95885] },
+    // The east mezzanine, inside the fare gates.
+    east_manhattan: { ft: -34.1, lat_lon: [40.670693, -73.957733] },
+    east_outbound: { ft: -34.1, lat_lon: [40.67058, -73.957771] },
+    // The passage and its two bends, from the 2/3/4/5 to the shuttle.
+    passage_east: { ft: -32.8, lat_lon: [40.670775, -73.958856] },
+    passage_bend_2: { ft: -32.8, lat_lon: [40.670748, -73.958865] },
+    passage_bend_1: { ft: -32.8, lat_lon: [40.670662, -73.959016] },
+    passage_west: { ft: -32.8, lat_lon: [40.670523, -73.959066] },
+    // The north end of the Franklin Av-bound platform,
+    // listed apart from the platform since walks never pass through one.
+    landing_up: { ft: -29.9, lat_lon: [40.670472, -73.959073] },
+    landing_down: { ft: -29.9, lat_lon: [40.670488, -73.959074] },
+    // The shuttle's mezzanine, inside the fare gates.
+    shuttle_franklin_av: { ft: -19.1, lat_lon: [40.670439, -73.959084] },
+    shuttle_prospect_park: { ft: -19.1, lat_lon: [40.670448, -73.959228] },
+  },
+  floors: {
+    west_mezzanine: ["west_manhattan", "west_outbound", "west_passage"],
+    east_mezzanine: ["east_manhattan", "east_outbound"],
+    // One floor for each straight part of the passage.
+    passage_1: ["passage_west", "passage_bend_1"],
+    passage_2: ["passage_bend_1", "passage_bend_2"],
+    passage_3: ["passage_bend_2", "passage_east"],
+    landing: ["landing_up", "landing_down"],
+    shuttle_mezzanine: ["shuttle_franklin_av", "shuttle_prospect_park"],
+  },
+  climbs: [
+    { between: ["west_manhattan", "manhattan_west"], by: "stairs" },
+    { between: ["west_outbound", "outbound_west"], by: "stairs" },
+    { between: ["east_manhattan", "manhattan_east"], by: "stairs" },
+    { between: ["east_outbound", "outbound_east"], by: "stairs" },
+    { between: ["passage_east", "west_passage"], by: "stairs" },
+    { between: ["landing_down", "passage_west"], by: "stairs" },
+    { between: ["shuttle_franklin_av", "landing_up"], by: "stairs" },
+    // The level lengths are the drawing's: its ends are 3.9 m, 3.8 m, and 8.2 m apart,
+    // where the climbs cover 1.5 m, 5.7 m, and 5.7 m.
+    // The last is two flights with a landing.
+    { between: ["franklin_av_down", "passage_west"], by: "stairs", level_m: 2.4 },
+    { between: ["shuttle_franklin_av", "franklin_av_up"], by: "stairs", level_m: 0 },
+    { between: ["shuttle_prospect_park", "prospect_park_up"], by: "stairs", level_m: 2.5 },
+  ],
+}

@@ -95,6 +95,8 @@ STAIRS_UP_M_PER_S = 1.1 * MPH
 STAIRS_DOWN_M_PER_S = 1.6 * MPH
 ESCALATOR_UP_M_PER_S = 1.3 * MPH
 ESCALATOR_DOWN_M_PER_S = 1.6 * MPH
+# An elevator's wait and ride, as in `raptor/src/pathways.rs`.
+ELEVATOR_SECS = 60.0
 # The maps are read at a quarter of their size, where a pixel is still under 10 cm.
 REDUCE = 4
 # How many rows of a full-size map are copied at a time into its memory-mapped copy.
@@ -1008,6 +1010,8 @@ class Walk:
     stairs_down: float = 0.0
     escalator_up: float = 0.0
     escalator_down: float = 0.0
+    # How many elevators it takes.
+    elevators: int = 0
 
     def secs(self) -> float:
         return (
@@ -1016,6 +1020,7 @@ class Walk:
             + self.stairs_down / STAIRS_DOWN_M_PER_S
             + self.escalator_up / ESCALATOR_UP_M_PER_S
             + self.escalator_down / ESCALATOR_DOWN_M_PER_S
+            + self.elevators * ELEVATOR_SECS
         )
 
     def climb(self, kind: str, levels: int, flight: Flight) -> Walk:
@@ -1615,7 +1620,8 @@ class ModelGraph:
         parts = np.bincount(
             self.part[steps], weights=self.length[steps], minlength=len(PARTS)
         )
-        return Walk(*(float(x) for x in parts))
+        metres, up, down, escalator_up, escalator_down = (float(x) for x in parts)
+        return Walk(metres, up, down, escalator_up, escalator_down)
 
 
 def nearest_at(

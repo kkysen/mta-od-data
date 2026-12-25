@@ -1,0 +1,136 @@
+// Canal St (6, J/Z, N/Q, and R/W), read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// Everything joins through the N/Q platforms:
+// - At their west end, stairs from both go up to a passage to the R/W.
+// - Under each 6 platform's hall, a passage has stairs down to both.
+// - The J/Z has stairs straight down to each.
+// The drawing shows no walk inside the fare gates between the 6, the J/Z, and the R/W
+// that doesn't cross an N/Q platform, nor between the two 6 platforms.
+// It has no escalators, and its two elevators only join the street and the 6.
+//
+// Stairs are placed on platforms as the drawing places them along its own platforms.
+// The passages are placed by the street stairs, which match the MTA's entrances,
+// since OSM's N/Q platforms are about 26 m farther southeast, along Canal St, than the drawing's.
+// So stairs down to the platforms give their level distance as drawn.
+//
+// Heights are measured from the street:
+// - The 6 is 15.2 ft down, from the MTA's elevator EL324.
+// - The J/Z (15.0 ft), R/W (29.9 ft), and N/Q (44.9 ft) are OSM's levels, as in `data/station_access.csv`.
+// - Each passage is assumed to be 10.8 ft (3.3 m) from the platform named beside it.
+{
+  station: "Canal St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_6: {
+      way: "w905665585",
+      start: "south",
+      ft: -15.2,
+      stairs: { downtown_6_hall: 0.28 },
+    },
+    uptown_6: {
+      way: "w905665586",
+      start: "south",
+      ft: -15.2,
+      stairs: { uptown_6_hall: 0.21 },
+    },
+    jz: {
+      way: "w905665582",
+      start: "south",
+      ft: -15.0,
+      stairs: { jz_south: 0.46, jz_north: 0.8 },
+    },
+    // The side of Canal St with the uptown trains.
+    uptown_nq: {
+      way: "w905665584",
+      start: "west",
+      ft: -44.9,
+      stairs: {
+        uptown_nq_rw: 0.03,
+        uptown_nq_downtown_6: 0.27,
+        uptown_nq_uptown_6: 0.58,
+        uptown_nq_jz: 0.78,
+      },
+    },
+    downtown_nq: {
+      way: "w905665583",
+      start: "west",
+      ft: -44.9,
+      stairs: {
+        downtown_nq_rw: 0.03,
+        downtown_nq_downtown_6: 0.27,
+        downtown_nq_uptown_6: 0.73,
+        downtown_nq_jz: 0.81,
+      },
+    },
+    downtown_rw: {
+      way: "w905665587",
+      start: "south",
+      ft: -29.9,
+      stairs: { downtown_rw_stairs: 0.38 },
+    },
+    uptown_rw: {
+      way: "w905665588",
+      start: "south",
+      ft: -29.9,
+      stairs: { uptown_rw_stairs: 0.43 },
+    },
+  },
+  points: {
+    // The passage from the R/W to the N/Q, assumed 10.8 ft above the N/Q.
+    transfer_middle: { ft: -34.1, lat_lon: [40.71907, -74.001413] },
+    transfer_west: { ft: -34.1, lat_lon: [40.718983, -74.001494] },
+    transfer_east: { ft: -34.1, lat_lon: [40.719138, -74.001285] },
+    // The corridor by the uptown R/W, which a ramp joins to that passage.
+    // Assumed 2.2 ft below the passage: the ramp's share of the drop from the R/W to the N/Q, as drawn.
+    ramp: { ft: -36.3, lat_lon: [40.719202, -74.00164] },
+    corridor_stairs: { ft: -36.3, lat_lon: [40.719172, -74.001716] },
+    corridor_start: { ft: -36.3, lat_lon: [40.719249, -74.001787] },
+    uptown_rw_bottom: { ft: -36.3, lat_lon: [40.719318, -74.001806] },
+    // The passage under the R/W's tracks, assumed 10.8 ft below its platforms.
+    underpass_downtown: { ft: -40.7, lat_lon: [40.719398, -74.001995] },
+    underpass_end: { ft: -40.7, lat_lon: [40.719232, -74.00177] },
+    // The top of the stairs in each of the 6's halls, level with its platform.
+    downtown_6_top: { ft: -15.2, lat_lon: [40.718616, -74.000782] },
+    uptown_6_top: { ft: -15.2, lat_lon: [40.718246, -74.000278] },
+    // The passages under the halls, assumed 10.8 ft below the 6.
+    downtown_6_bottom: { ft: -26.0, lat_lon: [40.718631, -74.000813] },
+    downtown_6_west: { ft: -26.0, lat_lon: [40.718552, -74.000945] },
+    downtown_6_east: { ft: -26.0, lat_lon: [40.718719, -74.000709] },
+    uptown_6_bottom: { ft: -26.0, lat_lon: [40.718244, -74.00028] },
+    uptown_6_west: { ft: -26.0, lat_lon: [40.718141, -74.000405] },
+    uptown_6_corner: { ft: -26.0, lat_lon: [40.718311, -74.000167] },
+    uptown_6_east: { ft: -26.0, lat_lon: [40.718354, -74.000209] },
+  },
+  floors: {
+    transfer: ["ramp", "transfer_middle"],
+    transfer_ends: ["transfer_middle", "transfer_west", "transfer_east"],
+    corridor: ["corridor_start", "corridor_stairs", "ramp"],
+    corridor_end: ["uptown_rw_bottom", "corridor_start"],
+    underpass: ["underpass_downtown", "underpass_end"],
+    downtown_6_hall_floor: ["downtown_6_hall", "downtown_6_top"],
+    uptown_6_hall_floor: ["uptown_6_hall", "uptown_6_top"],
+    downtown_6_passage: ["downtown_6_bottom", "downtown_6_west", "downtown_6_east"],
+    uptown_6_passage: ["uptown_6_bottom", "uptown_6_west", "uptown_6_corner"],
+    uptown_6_passage_end: ["uptown_6_corner", "uptown_6_east"],
+  },
+  climbs: [
+    { between: ["transfer_west", "downtown_nq_rw"], by: "stairs", level_m: 4.3 },
+    { between: ["transfer_east", "uptown_nq_rw"], by: "stairs", level_m: 4.5 },
+    // Partly hidden in the drawing.
+    { between: ["uptown_rw_stairs", "uptown_rw_bottom"], by: "stairs", level_m: 11.7 },
+    // 5.8 m from the platform's middle to the stairs, and a 2 m landing.
+    { between: ["downtown_rw_stairs", "underpass_downtown"], by: "stairs", level_m: 7.8 },
+    { between: ["underpass_end", "corridor_stairs"], by: "stairs" },
+    { between: ["downtown_6_top", "downtown_6_bottom"], by: "stairs", level_m: 0 },
+    { between: ["uptown_6_top", "uptown_6_bottom"], by: "stairs", level_m: 0 },
+    { between: ["downtown_6_west", "downtown_nq_downtown_6"], by: "stairs", level_m: 2.8 },
+    // Partly hidden in the drawing.
+    { between: ["downtown_6_east", "uptown_nq_downtown_6"], by: "stairs", level_m: 3.8 },
+    { between: ["uptown_6_west", "downtown_nq_uptown_6"], by: "stairs", level_m: 0 },
+    // Partly hidden in the drawing.
+    { between: ["uptown_6_east", "uptown_nq_uptown_6"], by: "stairs", level_m: 4.0 },
+    // Each turns at a landing, and the drawn distance is shorter than the stairs' own run.
+    { between: ["jz_south", "downtown_nq_jz"], by: "stairs", level_m: 0 },
+    { between: ["jz_north", "uptown_nq_jz"], by: "stairs", level_m: 0 },
+  ],
+}

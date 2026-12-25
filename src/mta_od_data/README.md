@@ -190,7 +190,7 @@ It writes two checked-in files to review:
 and [`platform_edges.csv`](../../data/platform_edges.csv), with the length of platform edge at each stop.
 The height of each climb comes from the MTA's [entrances](https://data.ny.gov/d/i9wp-a4ja)
 and [elevators and escalators](https://data.ny.gov/d/94fv-bak7) datasets,
-from depths published elsewhere where those are blank,
+from depths published elsewhere or added up by hand where those don't cover the whole climb,
 and from the levels OSM puts platforms on.
 It reads only pinned inputs,
 so every checkout builds the same files:

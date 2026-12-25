@@ -9,9 +9,9 @@ Riders on trains through the deinterlining junctions, and on the routes through 
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
-| 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 385,854 | 432,571 |
-| DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 293,856 | 329,435 |
-| Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 158,546 | 177,743 |
+| 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 393,794 | 441,473 |
+| DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 295,174 | 330,912 |
+| Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 158,695 | 177,909 |
 
 </details>
 
@@ -24,11 +24,11 @@ These count riders anywhere on these routes, not only those going through the ju
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |
-| ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 1,122,144 | 1,258,009 |
-| ![B](/src/mta_od_data/bullets/B.svg) | 249,636 | 279,861 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 309,482 | 346,953 |
-| ![N](/src/mta_od_data/bullets/N.svg) | 281,799 | 315,919 |
-| ![Q](/src/mta_od_data/bullets/Q.svg) | 353,856 | 396,700 |
+| ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 1,132,143 | 1,269,219 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 254,766 | 285,612 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 311,452 | 349,162 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 285,787 | 320,389 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 350,702 | 393,164 |
 
 </details>
 

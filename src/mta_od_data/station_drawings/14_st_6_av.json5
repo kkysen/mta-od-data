@@ -1,0 +1,109 @@
+// 14 St/6 Av, read from Candy Chan's drawing of the complex (Project Subway NYC),
+// an oblique view, so stairs are placed by their shares of the drawn platforms,
+// and mezzanine points beside the platforms they are drawn next to.
+//
+// Riders change between the F/M and the L at the south ends of the F/M platforms,
+// and between the L and the 1/2/3 by stairs up from the L's west end
+// to the long passage under 14 St.
+// The drawing has no other way between the F/M and the 1/2/3 inside the fare gates,
+// so those riders walk along the L platform (the `along_l` floor).
+//
+// The drawing has the 1/2/3's stairs about 35 m too far south, at 0.64 and 0.36 of the platforms.
+// A rider puts the northernmost stairs on the downtown platform just south of the first car,
+// about 1.1 cars (17 m) from the north end, and the MTA's entrances at 14 St agree.
+// The uptown platform is assumed to be the same.
+// The 13 St stairs are placed by the MTA's entrances there, about halfway.
+// The two mezzanines and the passage's 7 Av end are moved north with their stairs.
+//
+// Heights are measured from the street:
+// - 1/2/3 mezzanine: 13 ft 9 in down (EL615, `data/lifts.csv`).
+// - 1/2/3 platforms: 10 ft 4 in below it (EL616 and EL617).
+// - L platform: 38.8 ft down (`data/station_access.csv`, from EL609 to EL612).
+// - L lower mezzanine: 10 ft 6 in above it (EL609 and EL610).
+// - F/M platforms: assumed to be two levels of 10.8 ft (3.3 m) down, as OSM's level is -2.
+//   That is 17.2 ft above the L. The drawing shows about 16 ft.
+//   At 15 ft a level it would only be 8.9 ft, too little for the F/M's tracks to cross over the L's.
+{
+  station: "14 St/6 Av",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_123: {
+      way: "w907093985",
+      start: "south",
+      ft: -24.0,
+      stairs: { downtown_123_13_st: 0.5, downtown_123_14_st: 0.89 },
+    },
+    uptown_123: {
+      way: "w907093986",
+      start: "south",
+      ft: -24.0,
+      stairs: { uptown_123_13_st: 0.5, uptown_123_14_st: 0.89 },
+    },
+    // No elevator rise reaches from the street or the L to these platforms: see the top.
+    downtown_fm: {
+      way: "w554392756",
+      start: "south",
+      ft: -21.6,
+      stairs: { downtown_fm_end: 0.0 },
+    },
+    uptown_fm: {
+      way: "w554392754",
+      start: "south",
+      ft: -21.6,
+      stairs: { uptown_fm_end: 0.0 },
+    },
+    l: {
+      way: "w552734862",
+      start: "west",
+      ft: -38.8,
+      stairs: { l_passage: 0.159, l_downtown_fm: 0.542, l_uptown_fm: 0.599 },
+    },
+  },
+  points: {
+    // The 13 St mezzanine, which crosses over the tracks inside the fare gates.
+    mezzanine_13_st_downtown: { ft: -13.7, lat_lon: [40.737996, -74.000152] },
+    mezzanine_13_st_uptown: { ft: -13.7, lat_lon: [40.737950, -74.000035] },
+    // The 14 St mezzanine.
+    mezzanine_14_st_downtown: { ft: -13.7, lat_lon: [40.738480, -73.999812] },
+    mezzanine_14_st_uptown: { ft: -13.7, lat_lon: [40.738437, -73.999685] },
+    // The corner of its fare gates, which riders go around.
+    gate_corner: { ft: -13.7, lat_lon: [40.738479, -73.999690] },
+    // The passage falls 14.6 ft on its way to 6 Av, counted as level walking.
+    passage_7_av: { ft: -13.7, lat_lon: [40.738547, -73.999569] },
+    passage_6_av: { ft: -28.3, lat_lon: [40.737558, -73.997260] },
+    // Landings between the F/M and the L.
+    // Their heights are assumed: 0.43 of the way down, as drawn.
+    landing_downtown_fm: { ft: -29.0, lat_lon: [40.737367, -73.996776] },
+    landing_uptown_fm: { ft: -29.0, lat_lon: [40.737277, -73.996576] },
+    // The same spots on the L platform as its stairs,
+    // for riders walking along it between the F/M and the 1/2/3.
+    along_l_passage: { ft: -38.8, lat_lon: [40.737564, -73.997322] },
+    along_l_downtown_fm: { ft: -38.8, lat_lon: [40.737319, -73.996735] },
+    along_l_uptown_fm: { ft: -38.8, lat_lon: [40.737283, -73.996648] },
+  },
+  floors: {
+    mezzanine_13_st: ["mezzanine_13_st_downtown", "mezzanine_13_st_uptown"],
+    mezzanine_14_st: [
+      "mezzanine_14_st_downtown",
+      "mezzanine_14_st_uptown",
+      "gate_corner",
+    ],
+    mezzanine_14_st_east: ["mezzanine_14_st_uptown", "gate_corner", "passage_7_av"],
+    passage: ["passage_7_av", "passage_6_av"],
+    along_l: ["along_l_passage", "along_l_downtown_fm", "along_l_uptown_fm"],
+  },
+  climbs: [
+    { between: ["downtown_123_13_st", "mezzanine_13_st_downtown"], by: "stairs" },
+    { between: ["uptown_123_13_st", "mezzanine_13_st_uptown"], by: "stairs" },
+    { between: ["downtown_123_14_st", "mezzanine_14_st_downtown"], by: "stairs" },
+    { between: ["uptown_123_14_st", "mezzanine_14_st_uptown"], by: "stairs" },
+    { between: ["l_passage", "passage_6_av"], by: "stairs" },
+    { between: ["along_l_passage", "passage_6_av"], by: "stairs" },
+    { between: ["downtown_fm_end", "landing_downtown_fm"], by: "stairs" },
+    { between: ["l_downtown_fm", "landing_downtown_fm"], by: "stairs" },
+    { between: ["along_l_downtown_fm", "landing_downtown_fm"], by: "stairs" },
+    { between: ["uptown_fm_end", "landing_uptown_fm"], by: "stairs" },
+    { between: ["l_uptown_fm", "landing_uptown_fm"], by: "stairs" },
+    { between: ["along_l_uptown_fm", "landing_uptown_fm"], by: "stairs" },
+  ],
+}
