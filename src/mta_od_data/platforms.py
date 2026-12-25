@@ -26,14 +26,15 @@ Then a stop's platform is taken from the first of these:
 2. The same route at that stop with the same previous stop.
 3. The same route at that stop in that direction.
 4. Any route at that stop in that direction.
+5. `UNLISTED`, for platforms that OSM outlines but no relation lists.
 
 If several platforms match, it's the one with the most trains.
 
 `platform_areas.csv` has the area of each platform's OSM outline,
 used to work out how crowded the platform is.
 Every platform a route relation lists is mapped as a closed way,
-except Elmhurst Av's northbound platform,
-which is a multipolygon relation and gets no area.
+except Elmhurst Av's northbound platform, which is a multipolygon relation,
+and 66 St's, which is a line. Those get no area.
 A few platforms are mapped in pieces,
 which a relation lists one after another following the stop.
 Newkirk Plaza's southbound platform, for example, is in four pieces.
@@ -112,6 +113,17 @@ STACKED_OVERLAP = 0.5
 # A relation's stop farther than this from every GTFS stop of its route
 # is skipped, as the feed doesn't have it (or OSM has a mapping error).
 MAX_MATCH_METRES = 300
+
+# Platforms that OSM's relations leave out, by stop and direction.
+UNLISTED = {
+    # Canal St and Bowery each have one island platform in use,
+    # with the J/Z on both sides,
+    # and only the uptown relations list it.
+    ("M19", "S"): "w905667275",
+    ("M20", "S"): "w905665582",
+    # 66 St's uptown platform is the one on the east side of Broadway.
+    ("124", "N"): "w449258631",
+}
 
 # OSM labels every shuttle `S`, but GTFS gives each one its own route.
 SHUTTLES = {"42nd": "GS", "Franklin": "FS", "Rockaway": "H"}
@@ -463,7 +475,7 @@ def build_platforms(
         ):
             if seen:
                 return seen.most_common(1)[0][0]
-        return ""
+        return UNLISTED.get((stop, d), "")
 
     rows = sorted(
         (*key, d, platform(*key, d), n)
