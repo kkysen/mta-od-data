@@ -20,89 +20,89 @@ Riders on each line, a stretch of track, on an average weekday from 2025-08-19 t
 
 | Line | Aug-Dec 2025 | 2019 | Peak Hour | Riders in Peak Hour, Aug-Dec 2025 |
 | --- | ---: | ---: | --- | ---: |
-| Lexington Av | 947,966 | 1,266,197 | 5:01 PM | 103,341 |
-| 8 Av | 825,213 | 1,111,774 | 5:03 PM | 88,042 |
-| Broadway-7 Av | 818,264 | 1,106,244 | 5:02 PM | 94,764 |
-| Broadway | 773,545 | 1,011,811 | 5:02 PM | 81,768 |
-| 6 Av | 757,630 | 994,433 | 5:03 PM | 84,472 |
-| Flushing | 517,961 | 600,431 | 5:03 PM | 51,536 |
-| Queens Blvd | 499,972 | 638,637 | 5:04 PM | 53,866 |
-| Lexington Av express | 491,021 | 661,329 | 5:01 PM | 49,944 |
-| Lexington Av local | 490,945 | 642,199 | 5:02 PM | 46,528 |
-| Queens Blvd west | 441,850 | 568,731 | 5:11 PM | 44,302 |
-| 8 Av local | 433,625 | 561,751 | 5:03 PM | 42,451 |
-| Broadway local | 397,473 | 521,869 | 5:06 PM | 39,296 |
-| Broadway-7 Av local | 396,666 | 525,980 | 5:02 PM | 38,554 |
-| Canarsie | 381,183 | 431,024 | 5:10 PM | 36,578 |
-| Broadway-7 Av express | 371,628 | 512,827 | 5:06 PM | 38,027 |
-| 8 Av express | 353,345 | 492,137 | 5:05 PM | 36,302 |
-| 53 St | 336,489 | 440,612 | 5:06 PM | 35,014 |
-| 6 Av local | 336,186 | 439,809 | 5:10 PM | 35,775 |
-| Broadway express | 329,095 | 425,114 | 5:07 PM | 35,997 |
-| Eastern Pkwy | 297,157 | 397,791 | 7:58 AM | 33,511 |
-| Queens Blvd express | 295,064 | 374,378 | 5:04 PM | 29,641 |
-| Manhattan Bridge | 290,130 | 370,412 | 5:20 PM | 28,950 |
-| Queens Blvd west express | 285,673 | 362,041 | 4:56 PM | 28,635 |
-| Queens Blvd local | 283,647 | 378,536 | 7:18 AM | 23,637 |
-| 4 Av | 281,081 | 342,572 | 7:24 AM | 30,381 |
-| 63 St | 270,638 | 350,514 | 5:10 PM | 28,744 |
-| 6 Av express | 258,424 | 347,688 | 5:03 PM | 27,493 |
-| Flushing local | 251,041 | 281,670 | 4:38 PM | 21,870 |
-| Fulton St | 250,786 | 343,425 | 5:02 PM | 24,387 |
-| Brighton | 227,340 | 303,927 | 5:28 PM | 23,006 |
-| Queens Blvd west local | 195,969 | 260,023 | 5:01 PM | 15,915 |
-| Jamaica | 188,598 | 254,084 | 5:11 PM | 18,500 |
-| Queens Blvd east | 184,196 | 242,233 | 7:40 AM | 17,019 |
-| White Plains Rd | 163,744 | 244,621 | 7:18 AM | 18,159 |
-| Culver | 156,394 | 197,236 | 5:08 PM | 15,769 |
-| Jerome Av | 156,260 | 222,409 | 3:26 PM | 13,604 |
-| Jerome Av local | 156,251 | 222,396 | 3:26 PM | 13,604 |
-| Eastern Pkwy express | 148,387 | 199,089 | 7:49 AM | 15,175 |
-| SAS Phase 1 | 148,352 | 192,892 | 5:14 PM | 16,107 |
-| Culver local | 147,367 | 186,354 | 8:00 AM | 14,926 |
-| 4 Av express | 146,512 | 177,186 | 7:24 AM | 15,912 |
-| Eastern Pkwy local | 143,591 | 191,826 | 5:09 PM | 13,219 |
-| Upper Culver | 141,800 | 178,429 | 5:19 PM | 14,263 |
-| Upper Culver local | 139,741 | 175,659 | 8:00 AM | 14,252 |
-| Fulton St express | 136,095 | 193,611 | 7:34 AM | 14,453 |
-| 4 Av local | 135,022 | 165,785 | 5:13 PM | 11,648 |
-| Crosstown | 132,532 | 153,881 | 5:19 PM | 13,424 |
-| Lenox Av | 127,466 | 187,643 | 7:55 AM | 11,691 |
-| Pelham | 126,272 | 183,651 | 7:03 AM | 13,528 |
-| White Plains Rd local | 120,572 | 181,429 | 3:18 PM | 11,224 |
-| Jamaica local | 113,709 | 152,656 | 8:04 AM | 11,298 |
-| Concourse | 112,306 | 177,844 | 7:17 AM | 10,261 |
-| Brighton local | 108,121 | 143,263 | 8:00 AM | 9,743 |
-| Concourse local | 105,980 | 167,058 | 3:18 PM | 9,038 |
-| Astoria | 101,023 | 118,222 | 5:28 PM | 10,242 |
-| Fulton St local | 91,626 | 121,767 | 5:17 PM | 7,178 |
-| Nostrand Av | 82,120 | 105,809 | 7:40 AM | 8,083 |
-| West End | 81,873 | 106,983 | 7:09 AM | 8,231 |
-| Pelham local | 80,706 | 115,713 | 3:36 PM | 6,655 |
-| Sea Beach | 78,954 | 86,711 | 4:59 PM | 7,459 |
-| Brighton express | 66,519 | 92,436 | 7:13 AM | 7,402 |
-| Nassau St | 63,765 | 88,649 | 5:00 PM | 6,012 |
-| Hillside Av | 57,653 | 80,236 | 7:13 AM | 5,574 |
-| Hillside Av local | 55,670 | 77,366 | 4:47 PM | 5,165 |
-| 42 St Shuttle | 50,989 | 68,435 | 5:02 PM | 6,075 |
-| Myrtle Av | 47,955 | 60,366 | 5:05 PM | 4,368 |
-| Flushing express | 41,382 | 46,733 | 5:11 PM | 8,146 |
-| Lower Culver | 39,669 | 53,959 | 7:06 AM | 4,306 |
-| Lower Culver local | 36,780 | 50,224 | 7:16 AM | 4,162 |
-| Pelham express | 36,419 | 54,716 | 7:12 AM | 5,787 |
-| Rockaway | 27,467 | 49,200 | 4:01 PM | 2,658 |
-| Jamaica express | 26,960 | 36,922 | 7:32 AM | 4,516 |
-| Dyre Av | 25,099 | 37,996 | 7:01 AM | 2,977 |
-| White Plains Rd express | 20,674 | 30,721 | 7:06 AM | 4,876 |
-| Far Rockaway branch | 16,535 | 34,093 | 7:03 AM | 1,707 |
-| Lefferts branch | 16,087 | 24,484 | 7:07 AM | 1,936 |
-| Concourse express | 14,747 | 24,775 | 7:12 AM | 3,581 |
-| Franklin Av Shuttle | 13,195 | 17,593 | 8:03 AM | 1,190 |
+| Lexington Av | 960,095 | 1,281,835 | 4:59 PM | 104,925 |
+| 8 Av | 825,228 | 1,112,413 | 5:03 PM | 88,019 |
+| Broadway-7 Av | 819,961 | 1,108,448 | 5:02 PM | 95,201 |
+| Broadway | 781,357 | 1,021,590 | 5:02 PM | 82,367 |
+| 6 Av | 771,711 | 1,011,198 | 5:03 PM | 85,862 |
+| Flushing | 512,451 | 593,242 | 5:03 PM | 50,804 |
+| Queens Blvd | 508,488 | 648,469 | 5:04 PM | 54,260 |
+| Lexington Av local | 498,358 | 651,935 | 5:02 PM | 47,584 |
+| Lexington Av express | 493,674 | 664,352 | 5:01 PM | 50,334 |
+| Queens Blvd west | 447,327 | 575,045 | 5:11 PM | 44,869 |
+| 8 Av local | 432,475 | 560,653 | 5:03 PM | 42,512 |
+| Broadway-7 Av local | 402,880 | 534,029 | 5:02 PM | 39,268 |
+| Broadway local | 397,754 | 522,824 | 5:05 PM | 39,292 |
+| Canarsie | 375,240 | 422,618 | 5:10 PM | 36,071 |
+| Broadway-7 Av express | 364,352 | 503,562 | 5:06 PM | 37,318 |
+| 8 Av express | 351,991 | 490,403 | 5:05 PM | 36,280 |
+| 6 Av local | 340,097 | 443,139 | 5:12 PM | 35,892 |
+| 53 St | 331,007 | 432,960 | 5:06 PM | 34,909 |
+| Broadway express | 323,493 | 418,020 | 5:10 PM | 35,308 |
+| Queens Blvd express | 298,645 | 378,402 | 4:54 PM | 30,234 |
+| Eastern Pkwy | 296,058 | 396,333 | 7:58 AM | 33,061 |
+| Manhattan Bridge | 291,886 | 372,649 | 5:20 PM | 29,071 |
+| Queens Blvd west express | 289,276 | 366,094 | 4:56 PM | 29,263 |
+| Queens Blvd local | 284,531 | 379,526 | 7:10 AM | 23,650 |
+| 4 Av | 279,940 | 341,180 | 7:24 AM | 30,294 |
+| 63 St | 271,226 | 350,626 | 5:10 PM | 28,559 |
+| 6 Av express | 257,076 | 345,936 | 5:03 PM | 27,185 |
+| Flushing local | 252,003 | 282,980 | 4:50 PM | 21,660 |
+| Fulton St | 249,953 | 342,448 | 5:02 PM | 24,152 |
+| Brighton | 225,914 | 302,157 | 5:28 PM | 22,897 |
+| Queens Blvd west local | 197,038 | 261,278 | 7:59 AM | 15,933 |
+| Jamaica | 187,985 | 253,266 | 5:11 PM | 18,472 |
+| Queens Blvd east | 183,809 | 241,731 | 7:40 AM | 16,958 |
+| White Plains Rd | 163,031 | 243,605 | 7:18 AM | 18,094 |
+| Jerome Av | 162,764 | 231,892 | 3:26 PM | 14,413 |
+| Jerome Av local | 162,755 | 231,880 | 3:26 PM | 14,413 |
+| Culver | 156,941 | 197,874 | 5:12 PM | 15,813 |
+| SAS Phase 1 | 148,200 | 192,549 | 7:54 AM | 16,067 |
+| Culver local | 147,972 | 187,055 | 8:00 AM | 14,991 |
+| 4 Av express | 146,832 | 177,598 | 7:24 AM | 15,971 |
+| Eastern Pkwy express | 146,443 | 196,506 | 7:49 AM | 14,812 |
+| Eastern Pkwy local | 142,558 | 190,410 | 8:02 AM | 13,276 |
+| Upper Culver | 142,407 | 179,133 | 8:00 AM | 14,321 |
+| Upper Culver local | 140,331 | 176,341 | 8:00 AM | 14,321 |
+| Fulton St express | 134,842 | 192,062 | 7:34 AM | 14,390 |
+| 4 Av local | 134,385 | 164,971 | 5:13 PM | 11,590 |
+| Crosstown | 132,826 | 154,186 | 5:19 PM | 13,496 |
+| Lenox Av | 126,980 | 186,958 | 7:55 AM | 11,607 |
+| Pelham | 126,272 | 183,651 | 7:03 AM | 13,522 |
+| White Plains Rd local | 120,597 | 181,459 | 3:18 PM | 11,013 |
+| Jamaica local | 113,503 | 152,536 | 5:17 PM | 10,877 |
+| Concourse | 113,025 | 178,905 | 7:17 AM | 10,244 |
+| Brighton local | 107,758 | 142,726 | 8:00 AM | 9,681 |
+| Concourse local | 106,736 | 168,180 | 3:18 PM | 9,091 |
+| Astoria | 101,023 | 118,222 | 5:28 PM | 10,230 |
+| Fulton St local | 92,367 | 122,693 | 5:17 PM | 7,233 |
+| West End | 82,150 | 107,287 | 7:09 AM | 8,255 |
+| Nostrand Av | 82,120 | 105,809 | 7:40 AM | 8,073 |
+| Pelham local | 80,693 | 115,695 | 7:12 AM | 6,659 |
+| Sea Beach | 79,164 | 87,002 | 7:12 AM | 7,462 |
+| Nassau St | 69,483 | 96,379 | 4:59 PM | 6,640 |
+| Brighton express | 67,003 | 93,135 | 7:52 AM | 7,478 |
+| Hillside Av | 57,653 | 80,236 | 7:02 AM | 5,571 |
+| Hillside Av local | 55,671 | 77,367 | 4:47 PM | 5,161 |
+| 42 St Shuttle | 48,644 | 65,320 | 5:02 PM | 5,864 |
+| Myrtle Av | 48,163 | 60,623 | 5:05 PM | 4,395 |
+| Flushing express | 41,453 | 46,795 | 5:11 PM | 8,040 |
+| Lower Culver | 39,743 | 54,044 | 7:06 AM | 4,326 |
+| Lower Culver local | 36,860 | 50,316 | 7:16 AM | 4,176 |
+| Pelham express | 36,440 | 54,746 | 7:12 AM | 5,784 |
+| Jamaica express | 29,053 | 39,773 | 7:32 AM | 5,088 |
+| Rockaway | 27,467 | 49,200 | 4:01 PM | 2,657 |
+| Dyre Av | 25,099 | 37,996 | 7:01 AM | 2,983 |
+| White Plains Rd express | 20,594 | 30,602 | 7:06 AM | 4,918 |
+| Far Rockaway branch | 16,535 | 34,093 | 7:03 AM | 1,706 |
+| Lefferts branch | 16,087 | 24,484 | 7:07 AM | 1,935 |
+| Franklin Av Shuttle | 14,835 | 19,742 | 8:04 AM | 1,318 |
+| Concourse express | 14,654 | 24,629 | 7:12 AM | 3,572 |
 | Rockaway Park branch | 3,201 | 6,265 | 7:14 AM | 328 |
-| Culver express | 2,357 | 3,162 | 7:27 AM | 1,382 |
-| Upper Culver express | 2,357 | 3,162 | 7:27 AM | 1,382 |
-| Hillside Av express | 2,173 | 3,127 | 7:10 AM | 910 |
-| Jerome Av express | 387 | 572 | 10:04 AM | 142 |
+| Culver express | 2,368 | 3,175 | 7:27 AM | 1,395 |
+| Upper Culver express | 2,368 | 3,175 | 7:27 AM | 1,395 |
+| Hillside Av express | 2,171 | 3,124 | 7:10 AM | 895 |
+| Jerome Av express | 380 | 560 | 10:04 AM | 147 |
 
 </details>
 

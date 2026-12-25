@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 5:17 to 6:17 PM: 217,524 (49% of AW2, 49% of guideline)</text>
+<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 5:17 to 6:17 PM: 217,958 (49% of AW2, 49% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -55,13 +55,13 @@ text {
 <circle cx="263.8" cy="152" r="7.5" fill="#7c858c"/><text x="263.8" y="155.8" class="b0">L</text>
 <text x="251.8" y="156" class="label" text-anchor="end">17</text>
 <text x="283.8" y="156" class="label">Bedford Av</text>
-<text x="489.6" y="156" class="label" text-anchor="end">5:19 to 6:19 PM</text>
-<path class="s2" d="M507.6,132h200a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="715.6" y="142">85%</text>
-<path class="s1" d="M507.6,146h200a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="715.6" y="156">85%</text>
-<path class="s3" d="M507.6,160h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="662.8" y="170">63%</text>
+<text x="489.6" y="156" class="label" text-anchor="end">5:12 to 6:12 PM</text>
+<path class="s2" d="M507.6,132h202.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="718" y="142">86%</text>
+<path class="s1" d="M507.6,146h202.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="718" y="156">86%</text>
+<path class="s3" d="M507.6,160h149.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="665.2" y="170">64%</text>
 <text x="16" y="196" class="label">Broadway-7 Av</text>
 <text x="16" y="212" class="label">express</text>
 <text x="224.2" y="204" class="label" text-anchor="end">Times Sq-42 St</text>
@@ -71,12 +71,12 @@ text {
 <text x="251.8" y="212" class="label" text-anchor="end">9</text>
 <text x="283.8" y="204" class="label">72 St</text>
 <text x="489.6" y="204" class="label" text-anchor="end">5:17 to 6:17 PM</text>
-<path class="s2" d="M507.6,180h159.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="674.8" y="190">68%</text>
-<path class="s1" d="M507.6,194h176a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="691.6" y="204">75%</text>
-<path class="s3" d="M507.6,208h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="634" y="218">51%</text>
+<path class="s2" d="M507.6,180h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="670" y="190">66%</text>
+<path class="s1" d="M507.6,194h171.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="686.8" y="204">73%</text>
+<path class="s3" d="M507.6,208h116a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="631.6" y="218">50%</text>
 <text x="16" y="252" class="label">53 St</text>
 <text x="224.2" y="244" class="label" text-anchor="end">Lexington Av/</text>
 <text x="224.2" y="260" class="label" text-anchor="end">53 St</text>
@@ -86,42 +86,42 @@ text {
 <text x="251.8" y="260" class="label" text-anchor="end">12</text>
 <text x="283.8" y="252" class="label">Court Sq-23 St</text>
 <text x="489.6" y="252" class="label" text-anchor="end">5:45 to 6:45 PM</text>
-<path class="s2" d="M507.6,228h152a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="667.6" y="238">65%</text>
-<path class="s1" d="M507.6,242h161.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="677.2" y="252">69%</text>
-<path class="s3" d="M507.6,256h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="626.8" y="266">48%</text>
-<text x="16" y="300" class="label">Manhattan Bridge</text>
-<text x="224.2" y="300" class="label" text-anchor="end">Canal St</text>
-<circle cx="263.8" cy="288" r="7.5" fill="#f6bc26"/><text x="263.8" y="291.8" class="b3">Q</text>
+<path class="s2" d="M507.6,228h149.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="665.2" y="238">64%</text>
+<path class="s1" d="M507.6,242h159.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="674.8" y="252">68%</text>
+<path class="s3" d="M507.6,256h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="624.4" y="266">47%</text>
+<text x="16" y="292" class="label">Lexington Av</text>
+<text x="16" y="308" class="label">express</text>
+<text x="224.2" y="300" class="label" text-anchor="end">59 St</text>
+<circle cx="263.8" cy="288" r="7.5" fill="#009952"/><text x="263.8" y="291.8" class="b0">4</text>
 <text x="251.8" y="292" class="label" text-anchor="end">9</text>
-<circle cx="263.8" cy="304" r="7.5" fill="#f6bc26"/><text x="263.8" y="307.8" class="b3">N</text>
-<text x="251.8" y="308" class="label" text-anchor="end">7</text>
-<text x="283.8" y="292" class="label">DeKalb Av</text>
-<text x="283.8" y="308" class="label">Atlantic Av</text>
-<text x="489.6" y="300" class="label" text-anchor="end">5:09 to 6:09 PM</text>
-<path class="s2" d="M507.6,276h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="662.8" y="286">63%</text>
-<path class="s1" d="M507.6,290h176a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="691.6" y="300">75%</text>
-<path class="s3" d="M507.6,304h113.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="629.2" y="314">49%</text>
-<text x="16" y="340" class="label">Lexington Av</text>
-<text x="16" y="356" class="label">express</text>
-<text x="224.2" y="348" class="label" text-anchor="end">59 St</text>
-<circle cx="263.8" cy="336" r="7.5" fill="#009952"/><text x="263.8" y="339.8" class="b0">4</text>
+<circle cx="263.8" cy="304" r="7.5" fill="#009952"/><text x="263.8" y="307.8" class="b0">5</text>
+<text x="251.8" y="308" class="label" text-anchor="end">9</text>
+<text x="283.8" y="300" class="label">86 St</text>
+<text x="489.6" y="300" class="label" text-anchor="end">4:02 to 5:02 PM</text>
+<path class="s2" d="M507.6,276h144.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="660.4" y="286">62%</text>
+<path class="s1" d="M507.6,290h164a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="679.6" y="300">70%</text>
+<path class="s3" d="M507.6,304h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="624.4" y="314">47%</text>
+<text x="16" y="348" class="label">Manhattan Bridge</text>
+<text x="224.2" y="348" class="label" text-anchor="end">Canal St</text>
+<circle cx="263.8" cy="336" r="7.5" fill="#f6bc26"/><text x="263.8" y="339.8" class="b3">Q</text>
 <text x="251.8" y="340" class="label" text-anchor="end">9</text>
-<circle cx="263.8" cy="352" r="7.5" fill="#009952"/><text x="263.8" y="355.8" class="b0">5</text>
-<text x="251.8" y="356" class="label" text-anchor="end">9</text>
-<text x="283.8" y="348" class="label">86 St</text>
-<text x="489.6" y="348" class="label" text-anchor="end">4:02 to 5:02 PM</text>
+<circle cx="263.8" cy="352" r="7.5" fill="#f6bc26"/><text x="263.8" y="355.8" class="b3">N</text>
+<text x="251.8" y="356" class="label" text-anchor="end">7</text>
+<text x="283.8" y="340" class="label">DeKalb Av</text>
+<text x="283.8" y="356" class="label">Atlantic Av</text>
+<text x="489.6" y="348" class="label" text-anchor="end">5:09 to 6:09 PM</text>
 <path class="s2" d="M507.6,324h144.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="660.4" y="334">62%</text>
-<path class="s1" d="M507.6,338h161.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="677.2" y="348">69%</text>
-<path class="s3" d="M507.6,352h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="624.4" y="362">47%</text>
+<path class="s1" d="M507.6,338h171.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="686.8" y="348">73%</text>
+<path class="s3" d="M507.6,352h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="626.8" y="362">48%</text>
 <text x="16" y="388" class="label">Broadway-7 Av</text>
 <text x="16" y="404" class="label">local</text>
 <text x="224.2" y="388" class="label" text-anchor="end">59 St-</text>
@@ -131,54 +131,54 @@ text {
 <text x="283.8" y="388" class="label">66 St-</text>
 <text x="283.8" y="404" class="label">Lincoln Center</text>
 <text x="489.6" y="396" class="label" text-anchor="end">3:02 to 4:02 PM</text>
-<path class="s2" d="M507.6,372h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="655.6" y="382">60%</text>
-<path class="s1" d="M507.6,386h312.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="828.4" y="396">132%</text>
-<path class="s3" d="M507.6,400h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="619.6" y="410">45%</text>
-<text x="16" y="436" class="label">Lexington Av</text>
-<text x="16" y="452" class="label">local</text>
-<text x="224.2" y="444" class="label" text-anchor="end">59 St</text>
-<circle cx="263.8" cy="440" r="7.5" fill="#009952"/><text x="263.8" y="443.8" class="b0">6</text>
-<text x="251.8" y="444" class="label" text-anchor="end">8</text>
-<text x="283.8" y="436" class="label">68 St-</text>
-<text x="283.8" y="452" class="label">Hunter College</text>
-<text x="489.6" y="444" class="label" text-anchor="end">6:22 to 7:22 AM</text>
+<path class="s2" d="M507.6,372h144.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="660.4" y="382">62%</text>
+<path class="s1" d="M507.6,386h322.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="838" y="396">136%</text>
+<path class="s3" d="M507.6,400h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="624.4" y="410">47%</text>
+<text x="16" y="444" class="label">6 Av</text>
+<text x="224.2" y="444" class="label" text-anchor="end">East Broadway</text>
+<circle cx="263.8" cy="432" r="7.5" fill="#eb6800"/><text x="263.8" y="435.8" class="b0">F</text>
+<text x="251.8" y="436" class="label" text-anchor="end">10</text>
+<polygon points="263.8,440.5 271.3,448 263.8,455.5 256.3,448" fill="#eb6800"/><text x="263.8" y="451.2" class="b1">F</text>
+<text x="251.8" y="452" class="label" text-anchor="end">1</text>
+<text x="283.8" y="444" class="label">York St</text>
+<text x="489.6" y="444" class="label" text-anchor="end">5:22 to 6:22 PM</text>
 <path class="s2" d="M507.6,420h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="650.8" y="430">58%</text>
-<path class="s1" d="M507.6,434h300.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="816.4" y="444">127%</text>
-<path class="s3" d="M507.6,448h101.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="617.2" y="458">44%</text>
-<text x="16" y="492" class="label">8 Av</text>
-<text x="224.2" y="492" class="label" text-anchor="end">Fulton St</text>
-<circle cx="263.8" cy="480" r="7.5" fill="#0062cf"/><text x="263.8" y="483.8" class="b0">A</text>
-<text x="251.8" y="484" class="label" text-anchor="end">11</text>
-<circle cx="263.8" cy="496" r="7.5" fill="#0062cf"/><text x="263.8" y="499.8" class="b0">C</text>
-<text x="251.8" y="500" class="label" text-anchor="end">7</text>
-<text x="283.8" y="492" class="label">High St</text>
-<text x="489.6" y="492" class="label" text-anchor="end">5:43 to 6:43 PM</text>
-<path class="s2" d="M507.6,468h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="641.2" y="478">54%</text>
-<path class="s1" d="M507.6,482h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="662.8" y="492">63%</text>
-<path class="s3" d="M507.6,496h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="605.2" y="506">39%</text>
-<text x="16" y="540" class="label">6 Av</text>
-<text x="224.2" y="540" class="label" text-anchor="end">East Broadway</text>
-<circle cx="263.8" cy="528" r="7.5" fill="#eb6800"/><text x="263.8" y="531.8" class="b0">F</text>
-<text x="251.8" y="532" class="label" text-anchor="end">10</text>
-<polygon points="263.8,536.5 271.3,544 263.8,551.5 256.3,544" fill="#eb6800"/><text x="263.8" y="547.2" class="b1">F</text>
-<text x="251.8" y="548" class="label" text-anchor="end">1</text>
-<text x="283.8" y="540" class="label">York St</text>
-<text x="489.6" y="540" class="label" text-anchor="end">5:22 to 6:22 PM</text>
-<path class="s2" d="M507.6,516h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="641.2" y="526">54%</text>
-<path class="s1" d="M507.6,530h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="655.6" y="540">60%</text>
-<path class="s3" d="M507.6,544h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="607.6" y="554">40%</text>
+<path class="s1" d="M507.6,434h149.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="665.2" y="444">64%</text>
+<path class="s3" d="M507.6,448h99.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="614.8" y="458">43%</text>
+<text x="16" y="484" class="label">Lexington Av</text>
+<text x="16" y="500" class="label">local</text>
+<text x="224.2" y="492" class="label" text-anchor="end">59 St</text>
+<circle cx="263.8" cy="488" r="7.5" fill="#009952"/><text x="263.8" y="491.8" class="b0">6</text>
+<text x="251.8" y="492" class="label" text-anchor="end">13</text>
+<text x="283.8" y="484" class="label">68 St-</text>
+<text x="283.8" y="500" class="label">Hunter College</text>
+<text x="489.6" y="492" class="label" text-anchor="end">7:14 to 8:14 AM</text>
+<path class="s2" d="M507.6,468h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="648.4" y="478">57%</text>
+<path class="s1" d="M507.6,482h137.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="653.2" y="492">59%</text>
+<path class="s3" d="M507.6,496h101.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="617.2" y="506">44%</text>
+<text x="16" y="540" class="label">8 Av</text>
+<text x="224.2" y="540" class="label" text-anchor="end">Fulton St</text>
+<circle cx="263.8" cy="528" r="7.5" fill="#0062cf"/><text x="263.8" y="531.8" class="b0">A</text>
+<text x="251.8" y="532" class="label" text-anchor="end">11</text>
+<circle cx="263.8" cy="544" r="7.5" fill="#0062cf"/><text x="263.8" y="547.8" class="b0">C</text>
+<text x="251.8" y="548" class="label" text-anchor="end">7</text>
+<text x="283.8" y="540" class="label">High St</text>
+<text x="489.6" y="540" class="label" text-anchor="end">5:43 to 6:43 PM</text>
+<path class="s2" d="M507.6,516h123.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="638.8" y="526">53%</text>
+<path class="s1" d="M507.6,530h144.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="660.4" y="540">62%</text>
+<path class="s3" d="M507.6,544h87.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="602.8" y="554">38%</text>
 <text x="16" y="588" class="label">63 St</text>
 <text x="224.2" y="588" class="label" text-anchor="end">57 St-7 Av</text>
 <circle cx="263.8" cy="576" r="7.5" fill="#f6bc26"/><text x="263.8" y="579.8" class="b3">Q</text>
@@ -188,78 +188,78 @@ text {
 <text x="283.8" y="580" class="label">Lexington Av/</text>
 <text x="283.8" y="596" class="label">63 St</text>
 <text x="489.6" y="588" class="label" text-anchor="end">4:50 to 5:50 PM</text>
-<path class="s2" d="M507.6,564h123.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="638.8" y="574">53%</text>
-<path class="s1" d="M507.6,578h149.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="665.2" y="588">64%</text>
-<path class="s3" d="M507.6,592h94.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="610" y="602">41%</text>
-<text x="16" y="636" class="label">Flushing</text>
-<text x="224.2" y="628" class="label" text-anchor="end">Grand Central-</text>
-<text x="224.2" y="644" class="label" text-anchor="end">42 St</text>
-<circle cx="263.8" cy="624" r="7.5" fill="#9a38a1"/><text x="263.8" y="627.8" class="b0">7</text>
-<text x="251.8" y="628" class="label" text-anchor="end">10</text>
-<polygon points="263.8,632.5 271.3,640 263.8,647.5 256.3,640" fill="#9a38a1"/><text x="263.8" y="643.2" class="b1">7</text>
-<text x="251.8" y="644" class="label" text-anchor="end">10</text>
-<text x="283.8" y="628" class="label">Vernon Blvd-</text>
-<text x="283.8" y="644" class="label">Jackson Av</text>
-<text x="489.6" y="636" class="label" text-anchor="end">6:02 to 7:02 PM</text>
-<path class="s2" d="M507.6,612h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="626.8" y="622">48%</text>
-<path class="s1" d="M507.6,626h250.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="766" y="636">106%</text>
-<path class="s3" d="M507.6,640h84.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="600.4" y="650">37%</text>
-<text x="16" y="676" class="label">8 Av</text>
-<text x="16" y="692" class="label">express</text>
-<text x="224.2" y="676" class="label" text-anchor="end">59 St-</text>
-<text x="224.2" y="692" class="label" text-anchor="end">Columbus Circle</text>
-<circle cx="263.8" cy="672" r="7.5" fill="#0062cf"/><text x="263.8" y="675.8" class="b0">A</text>
-<text x="251.8" y="676" class="label" text-anchor="end">9</text>
-<circle cx="263.8" cy="688" r="7.5" fill="#eb6800"/><text x="263.8" y="691.8" class="b0">D</text>
-<text x="251.8" y="692" class="label" text-anchor="end">8</text>
-<text x="283.8" y="684" class="label">125 St</text>
-<text x="489.6" y="684" class="label" text-anchor="end">5:16 to 6:16 PM</text>
-<path class="s2" d="M507.6,660h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="626.8" y="670">48%</text>
-<path class="s1" d="M507.6,674h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="650.8" y="684">58%</text>
-<path class="s3" d="M507.6,688h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="598" y="698">36%</text>
-<text x="16" y="744" class="label">Broadway</text>
-<text x="224.2" y="736" class="label" text-anchor="end">Lexington Av/</text>
-<text x="224.2" y="752" class="label" text-anchor="end">59 St</text>
-<circle cx="263.8" cy="716" r="7.5" fill="#f6bc26"/><text x="263.8" y="719.8" class="b3">R</text>
-<text x="251.8" y="720" class="label" text-anchor="end">8</text>
-<circle cx="263.8" cy="748" r="7.5" fill="#f6bc26"/><text x="263.8" y="751.8" class="b3">W</text>
-<text x="251.8" y="752" class="label" text-anchor="end">7</text>
-<circle cx="263.8" cy="764" r="7.5" fill="#f6bc26"/><text x="263.8" y="767.8" class="b3">N</text>
-<text x="251.8" y="768" class="label" text-anchor="end">6</text>
-<text x="283.8" y="720" class="label">Queens Plaza</text>
-<text x="283.8" y="752" class="label">Queensboro</text>
-<text x="283.8" y="768" class="label">Plaza</text>
-<text x="489.6" y="744" class="label" text-anchor="end">5:09 to 6:09 PM</text>
-<path class="s2" d="M507.6,720h106.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="622" y="730">46%</text>
-<path class="s1" d="M507.6,734h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="634" y="744">51%</text>
-<path class="s3" d="M507.6,748h80a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="595.6" y="758">35%</text>
-<text x="16" y="804" class="label">Manhattan Bridge</text>
-<text x="224.2" y="804" class="label" text-anchor="end">Grand St</text>
-<circle cx="263.8" cy="792" r="7.5" fill="#eb6800"/><text x="263.8" y="795.8" class="b0">B</text>
+<path class="s2" d="M507.6,564h120.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="636.4" y="574">52%</text>
+<path class="s1" d="M507.6,578h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="662.8" y="588">63%</text>
+<path class="s3" d="M507.6,592h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="607.6" y="602">40%</text>
+<text x="16" y="648" class="label">Broadway</text>
+<text x="224.2" y="640" class="label" text-anchor="end">Lexington Av/</text>
+<text x="224.2" y="656" class="label" text-anchor="end">59 St</text>
+<circle cx="263.8" cy="620" r="7.5" fill="#f6bc26"/><text x="263.8" y="623.8" class="b3">R</text>
+<text x="251.8" y="624" class="label" text-anchor="end">8</text>
+<circle cx="263.8" cy="652" r="7.5" fill="#f6bc26"/><text x="263.8" y="655.8" class="b3">W</text>
+<text x="251.8" y="656" class="label" text-anchor="end">7</text>
+<circle cx="263.8" cy="668" r="7.5" fill="#f6bc26"/><text x="263.8" y="671.8" class="b3">N</text>
+<text x="251.8" y="672" class="label" text-anchor="end">6</text>
+<text x="283.8" y="624" class="label">Queens Plaza</text>
+<text x="283.8" y="656" class="label">Queensboro</text>
+<text x="283.8" y="672" class="label">Plaza</text>
+<text x="489.6" y="648" class="label" text-anchor="end">5:09 to 6:09 PM</text>
+<path class="s2" d="M507.6,624h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="634" y="634">51%</text>
+<path class="s1" d="M507.6,638h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="648.4" y="648">57%</text>
+<path class="s3" d="M507.6,652h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="605.2" y="662">39%</text>
+<text x="16" y="700" class="label">8 Av</text>
+<text x="16" y="716" class="label">express</text>
+<text x="224.2" y="700" class="label" text-anchor="end">59 St-</text>
+<text x="224.2" y="716" class="label" text-anchor="end">Columbus Circle</text>
+<circle cx="263.8" cy="696" r="7.5" fill="#0062cf"/><text x="263.8" y="699.8" class="b0">A</text>
+<text x="251.8" y="700" class="label" text-anchor="end">9</text>
+<circle cx="263.8" cy="712" r="7.5" fill="#eb6800"/><text x="263.8" y="715.8" class="b0">D</text>
+<text x="251.8" y="716" class="label" text-anchor="end">8</text>
+<text x="283.8" y="708" class="label">125 St</text>
+<text x="489.6" y="708" class="label" text-anchor="end">5:16 to 6:16 PM</text>
+<path class="s2" d="M507.6,684h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="626.8" y="694">48%</text>
+<path class="s1" d="M507.6,698h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="650.8" y="708">58%</text>
+<path class="s3" d="M507.6,712h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="598" y="722">36%</text>
+<text x="16" y="756" class="label">Manhattan Bridge</text>
+<text x="224.2" y="756" class="label" text-anchor="end">Grand St</text>
+<circle cx="263.8" cy="744" r="7.5" fill="#eb6800"/><text x="263.8" y="747.8" class="b0">B</text>
+<text x="251.8" y="748" class="label" text-anchor="end">10</text>
+<circle cx="263.8" cy="760" r="7.5" fill="#eb6800"/><text x="263.8" y="763.8" class="b0">D</text>
+<text x="251.8" y="764" class="label" text-anchor="end">7</text>
+<text x="283.8" y="748" class="label">DeKalb Av</text>
+<text x="283.8" y="764" class="label">Atlantic Av</text>
+<text x="489.6" y="756" class="label" text-anchor="end">5:24 to 6:24 PM</text>
+<path class="s2" d="M507.6,732h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="624.4" y="742">47%</text>
+<path class="s1" d="M507.6,746h130.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="646" y="756">56%</text>
+<path class="s3" d="M507.6,760h80a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="595.6" y="770">35%</text>
+<text x="16" y="804" class="label">Flushing</text>
+<text x="224.2" y="796" class="label" text-anchor="end">Grand Central-</text>
+<text x="224.2" y="812" class="label" text-anchor="end">42 St</text>
+<circle cx="263.8" cy="792" r="7.5" fill="#9a38a1"/><text x="263.8" y="795.8" class="b0">7</text>
 <text x="251.8" y="796" class="label" text-anchor="end">10</text>
-<circle cx="263.8" cy="808" r="7.5" fill="#eb6800"/><text x="263.8" y="811.8" class="b0">D</text>
-<text x="251.8" y="812" class="label" text-anchor="end">7</text>
-<text x="283.8" y="796" class="label">DeKalb Av</text>
-<text x="283.8" y="812" class="label">Atlantic Av</text>
-<text x="489.6" y="804" class="label" text-anchor="end">5:24 to 6:24 PM</text>
+<polygon points="263.8,800.5 271.3,808 263.8,815.5 256.3,808" fill="#9a38a1"/><text x="263.8" y="811.2" class="b1">7</text>
+<text x="251.8" y="812" class="label" text-anchor="end">10</text>
+<text x="283.8" y="796" class="label">Vernon Blvd-</text>
+<text x="283.8" y="812" class="label">Jackson Av</text>
+<text x="489.6" y="804" class="label" text-anchor="end">6:02 to 7:02 PM</text>
 <path class="s2" d="M507.6,780h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="619.6" y="790">45%</text>
-<path class="s1" d="M507.6,794h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="641.2" y="804">54%</text>
-<path class="s3" d="M507.6,808h75.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="590.8" y="818">33%</text>
+<path class="s1" d="M507.6,794h233.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="749.2" y="804">99%</text>
+<path class="s3" d="M507.6,808h77.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="593.2" y="818">34%</text>
 <text x="16" y="856" class="label">Jamaica</text>
 <text x="224.2" y="848" class="label" text-anchor="end">Delancey St-</text>
 <text x="224.2" y="864" class="label" text-anchor="end">Essex St</text>
@@ -271,8 +271,8 @@ text {
 <text x="251.8" y="872" class="label" text-anchor="end">1</text>
 <text x="283.8" y="856" class="label">Marcy Av</text>
 <text x="489.6" y="856" class="label" text-anchor="end">5:51 to 6:51 PM</text>
-<path class="s2" d="M507.6,832h94.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="610" y="842">41%</text>
+<path class="s2" d="M507.6,832h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="612.4" y="842">42%</text>
 <path class="s1" d="M507.6,846h120.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="636.4" y="856">52%</text>
 <path class="s3" d="M507.6,860h70.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
@@ -293,15 +293,15 @@ text {
 <text x="16" y="956" class="label">Eastern Pkwy</text>
 <text x="224.2" y="956" class="label" text-anchor="end">Wall St</text>
 <circle cx="263.8" cy="944" r="7.5" fill="#d82233"/><text x="263.8" y="947.8" class="b0">2</text>
-<text x="251.8" y="948" class="label" text-anchor="end">10</text>
+<text x="251.8" y="948" class="label" text-anchor="end">9</text>
 <circle cx="263.8" cy="960" r="7.5" fill="#d82233"/><text x="263.8" y="963.8" class="b0">3</text>
 <text x="251.8" y="964" class="label" text-anchor="end">8</text>
 <text x="283.8" y="956" class="label">Clark St</text>
-<text x="489.6" y="956" class="label" text-anchor="end">5:12 to 6:12 PM</text>
-<path class="s2" d="M507.6,932h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="598" y="942">36%</text>
-<path class="s1" d="M507.6,946h94.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="610" y="956">41%</text>
+<text x="489.6" y="956" class="label" text-anchor="end">5:38 to 6:38 PM</text>
+<path class="s2" d="M507.6,932h84.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="600.4" y="942">37%</text>
+<path class="s1" d="M507.6,946h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="612.4" y="956">42%</text>
 <path class="s3" d="M507.6,960h63.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="578.8" y="970">28%</text>
 <text x="16" y="1004" class="label">Lexington Av</text>
@@ -309,15 +309,15 @@ text {
 <circle cx="263.8" cy="992" r="7.5" fill="#009952"/><text x="263.8" y="995.8" class="b0">4</text>
 <text x="251.8" y="996" class="label" text-anchor="end">10</text>
 <circle cx="263.8" cy="1008" r="7.5" fill="#009952"/><text x="263.8" y="1011.8" class="b0">5</text>
-<text x="251.8" y="1012" class="label" text-anchor="end">8</text>
+<text x="251.8" y="1012" class="label" text-anchor="end">7</text>
 <text x="283.8" y="1004" class="label">Borough Hall</text>
-<text x="489.6" y="1004" class="label" text-anchor="end">5:50 to 6:50 PM</text>
-<path class="s2" d="M507.6,980h77.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="593.2" y="990">34%</text>
-<path class="s1" d="M507.6,994h87.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="602.8" y="1004">38%</text>
-<path class="s3" d="M507.6,1008h58.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="574" y="1018">26%</text>
+<text x="489.6" y="1004" class="label" text-anchor="end">5:56 to 6:56 PM</text>
+<path class="s2" d="M507.6,980h75.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="590.8" y="990">33%</text>
+<path class="s1" d="M507.6,994h84.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="600.4" y="1004">37%</text>
+<path class="s3" d="M507.6,1008h56a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="571.6" y="1018">25%</text>
 <text x="16" y="1044" class="label">8 Av</text>
 <text x="16" y="1060" class="label">local</text>
 <text x="224.2" y="1044" class="label" text-anchor="end">59 St-</text>
@@ -332,17 +332,17 @@ text {
 <text x="590.8" y="1038">33%</text>
 <path class="s1" d="M507.6,1042h94.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="610" y="1052">41%</text>
-<path class="s3" d="M507.6,1056h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="569.2" y="1066">24%</text>
+<path class="s3" d="M507.6,1056h51.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="566.8" y="1066">23%</text>
 <text x="16" y="1100" class="label">Broadway</text>
 <text x="224.2" y="1092" class="label" text-anchor="end">Whitehall St-</text>
 <text x="224.2" y="1108" class="label" text-anchor="end">South Ferry</text>
 <circle cx="263.8" cy="1096" r="7.5" fill="#f6bc26"/><text x="263.8" y="1099.8" class="b3">R</text>
-<text x="251.8" y="1100" class="label" text-anchor="end">10</text>
+<text x="251.8" y="1100" class="label" text-anchor="end">9</text>
 <text x="283.8" y="1100" class="label">Court St</text>
-<text x="489.6" y="1100" class="label" text-anchor="end">5:12 to 6:12 PM</text>
-<path class="s2" d="M507.6,1076h56a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="571.6" y="1086">25%</text>
+<text x="489.6" y="1100" class="label" text-anchor="end">5:06 to 6:06 PM</text>
+<path class="s2" d="M507.6,1076h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="569.2" y="1086">24%</text>
 <path class="s1" d="M507.6,1090h65.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="581.2" y="1100">29%</text>
 <path class="s3" d="M507.6,1104h39.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>

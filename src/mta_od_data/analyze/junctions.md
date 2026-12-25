@@ -9,9 +9,9 @@ Riders on trains through the deinterlining junctions, and on the routes through 
 
 | Junction | Riders | With evaders |
 | --- | ---: | ---: |
-| 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 360,929 | 403,631 |
-| DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 270,219 | 302,194 |
-| Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 145,781 | 163,030 |
+| 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | 368,837 | 412,475 |
+| DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | 271,597 | 303,735 |
+| Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) | 145,913 | 163,178 |
 
 </details>
 
@@ -22,17 +22,17 @@ By month, without evaders:
 
 | Month | Weekdays | 36 St Junction, Queens (![E](/src/mta_od_data/bullets/E.svg) ![F](/src/mta_od_data/bullets/F.svg) ![M](/src/mta_od_data/bullets/M.svg) ![R](/src/mta_od_data/bullets/R.svg)) | DeKalb Junction (![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg)) | Nostrand Junction (![2](/src/mta_od_data/bullets/2.svg) ![3](/src/mta_od_data/bullets/3.svg) ![4](/src/mta_od_data/bullets/4.svg) ![5](/src/mta_od_data/bullets/5.svg)) |
 | --- | ---: | ---: | ---: | ---: |
-| 2026-01 | 22 | 326,485 | 240,315 | 134,218 |
-| 2026-02 | 20 | 337,184 | 247,794 | 142,611 |
-| 2026-03 | 22 | 372,769 | 273,040 | 154,840 |
-| 2026-04 | 22 | 372,788 | 274,965 | 148,097 |
-| 2026-05 | 21 | 378,005 | 280,319 | 150,256 |
-| 2026-06 | 22 | 370,267 | 282,527 | 148,011 |
-| 2026-07 | 23 | 349,220 | 263,962 | 135,627 |
-| 2026-08 | 21 | 347,242 | 261,192 | 135,215 |
-| 2026-09 | 22 | 370,267 | 279,338 | 150,759 |
-| 2026-10 | 22 | 385,854 | 293,856 | 158,546 |
-| 2026-11 | 21 | 358,558 | 273,549 | 145,281 |
+| 2026-01 | 22 | 333,580 | 241,850 | 134,334 |
+| 2026-02 | 20 | 344,425 | 249,415 | 142,732 |
+| 2026-03 | 22 | 380,824 | 274,815 | 154,979 |
+| 2026-04 | 22 | 380,861 | 276,633 | 148,223 |
+| 2026-05 | 21 | 386,775 | 281,717 | 150,398 |
+| 2026-06 | 22 | 378,373 | 283,670 | 148,155 |
+| 2026-07 | 23 | 356,887 | 265,043 | 135,754 |
+| 2026-08 | 21 | 355,396 | 262,294 | 135,338 |
+| 2026-09 | 22 | 378,773 | 280,604 | 150,894 |
+| 2026-10 | 22 | 393,794 | 295,174 | 158,695 |
+| 2026-11 | 21 | 365,916 | 274,818 | 145,411 |
 
 </details>
 
@@ -45,11 +45,11 @@ These count riders anywhere on these routes, not only those going through the ju
 
 | On | Riders | With evaders |
 | --- | ---: | ---: |
-| ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 1,034,733 | 1,157,149 |
-| ![B](/src/mta_od_data/bullets/B.svg) | 228,731 | 255,789 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 285,465 | 319,240 |
-| ![N](/src/mta_od_data/bullets/N.svg) | 262,441 | 293,488 |
-| ![Q](/src/mta_od_data/bullets/Q.svg) | 327,960 | 366,757 |
+| ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | 1,043,960 | 1,167,467 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 232,565 | 260,077 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 288,242 | 322,344 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 265,680 | 297,111 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 325,225 | 363,698 |
 
 </details>
 
@@ -60,17 +60,17 @@ By month, without evaders:
 
 | Month | Weekdays | ![B](/src/mta_od_data/bullets/B.svg) ![D](/src/mta_od_data/bullets/D.svg) ![N](/src/mta_od_data/bullets/N.svg) ![Q](/src/mta_od_data/bullets/Q.svg) | ![B](/src/mta_od_data/bullets/B.svg) | ![D](/src/mta_od_data/bullets/D.svg) | ![N](/src/mta_od_data/bullets/N.svg) | ![Q](/src/mta_od_data/bullets/Q.svg) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-01 | 22 | 937,322 | 203,767 | 253,190 | 242,469 | 304,050 |
-| 2026-02 | 20 | 972,780 | 212,204 | 266,056 | 250,141 | 313,139 |
-| 2026-03 | 22 | 1,061,229 | 236,336 | 290,756 | 270,647 | 338,216 |
-| 2026-04 | 22 | 1,063,622 | 239,224 | 290,944 | 270,589 | 337,413 |
-| 2026-05 | 21 | 1,079,554 | 241,068 | 298,775 | 271,556 | 341,820 |
-| 2026-06 | 22 | 1,080,517 | 237,547 | 298,593 | 274,460 | 341,461 |
-| 2026-07 | 23 | 996,432 | 218,622 | 275,600 | 255,430 | 312,738 |
-| 2026-08 | 21 | 969,685 | 214,170 | 272,857 | 243,928 | 303,598 |
-| 2026-09 | 22 | 1,050,225 | 231,482 | 293,216 | 262,641 | 331,278 |
-| 2026-10 | 22 | 1,122,144 | 249,636 | 309,482 | 281,799 | 353,856 |
-| 2026-11 | 21 | 1,044,176 | 230,940 | 289,546 | 261,939 | 328,898 |
+| 2026-01 | 22 | 945,795 | 205,948 | 257,127 | 244,735 | 301,974 |
+| 2026-02 | 20 | 981,734 | 214,584 | 270,176 | 252,579 | 310,908 |
+| 2026-03 | 22 | 1,071,087 | 239,024 | 295,280 | 273,398 | 335,664 |
+| 2026-04 | 22 | 1,073,546 | 241,919 | 295,458 | 273,336 | 334,851 |
+| 2026-05 | 21 | 1,089,239 | 245,238 | 301,749 | 274,718 | 338,967 |
+| 2026-06 | 22 | 1,089,277 | 242,264 | 300,139 | 277,972 | 338,369 |
+| 2026-07 | 23 | 1,004,641 | 223,060 | 277,043 | 258,704 | 309,852 |
+| 2026-08 | 21 | 977,867 | 218,474 | 274,284 | 247,210 | 300,867 |
+| 2026-09 | 22 | 1,059,656 | 236,304 | 295,070 | 266,438 | 328,271 |
+| 2026-10 | 22 | 1,132,143 | 254,766 | 311,452 | 285,787 | 350,702 |
+| 2026-11 | 21 | 1,054,229 | 235,499 | 291,894 | 266,329 | 325,996 |
 
 </details>
 

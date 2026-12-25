@@ -9,10 +9,10 @@ How long riders wait for trains on an average weekday (2025-09-01 to 2025-09-30)
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All day | 4,181,287 | 4:07 | 3:25 | 5:37 | 8:12 | 10:09 |
-| AM peak (7 to 10 am) | 957,146 | 3:34 | 3:00 | 4:58 | 7:11 | 8:40 |
-| PM peak (4 to 7 pm) | 1,061,831 | 3:31 | 2:58 | 4:50 | 7:01 | 8:31 |
-| Overnight (midnight to 5 am) | 83,263 | 10:39 | 9:44 | 15:07 | 19:41 | 23:05 |
+| All day | 4,181,287 | 4:10 | 3:27 | 5:41 | 8:17 | 10:14 |
+| AM peak (7 to 10 am) | 957,146 | 3:37 | 3:03 | 5:02 | 7:15 | 8:45 |
+| PM peak (4 to 7 pm) | 1,061,831 | 3:33 | 3:01 | 4:54 | 7:06 | 8:36 |
+| Overnight (midnight to 5 am) | 83,263 | 10:41 | 9:46 | 15:09 | 19:43 | 23:09 |
 
 </details>
 
@@ -23,10 +23,10 @@ How long riders wait for trains on an average weekday (2025-09-01 to 2025-09-30)
 
 | Period | Riders a day | Mean | Median | P75 | P90 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All day | 4,181,287 | 3:12 | 2:34 | 4:27 | 6:41 | 8:09 |
+| All day | 4,181,287 | 3:12 | 2:34 | 4:27 | 6:41 | 8:08 |
 | AM peak (7 to 10 am) | 957,146 | 2:48 | 2:17 | 3:57 | 5:54 | 7:09 |
-| PM peak (4 to 7 pm) | 1,061,831 | 2:45 | 2:15 | 3:50 | 5:47 | 7:03 |
-| Overnight (midnight to 5 am) | 83,263 | 8:16 | 7:30 | 12:16 | 16:31 | 18:21 |
+| PM peak (4 to 7 pm) | 1,061,831 | 2:44 | 2:14 | 3:49 | 5:46 | 7:02 |
+| Overnight (midnight to 5 am) | 83,263 | 8:16 | 7:30 | 12:15 | 16:31 | 18:21 |
 
 </details>
 
