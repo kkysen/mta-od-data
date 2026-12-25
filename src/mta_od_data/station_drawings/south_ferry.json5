@@ -1,0 +1,87 @@
+// South Ferry (1) and Whitehall St (R/W), read from Candy Chan's drawing of the complex
+// (Project Subway NYC).
+// The R/W's two platforms share a small lower mezzanine at their south end,
+// and a landing at their north end, both inside the fare gates.
+// Escalators go up from the lower mezzanine to the upper one,
+// whose curved passage leads, inside its gates, to stairs and escalators down to the 1.
+//
+// Heights are measured from the upper mezzanine, using `data/lifts.csv`:
+// 26 ft 4 in down to the 1 (ES371 and ES372),
+// and 21.5 ft down to the R/W's lower mezzanine (ES351 rises 21 ft and ES311 22 ft).
+// The R/W's platforms are assumed to be one level, 10.8 ft, below that.
+// The north landing is assumed to be as high as the lower mezzanine.
+//
+// Locations come from fitting the drawing to the MTA's street entrances, 4.3 m off RMS.
+// OSM's R/W platforms are up to 42 m from there,
+// so the climbs give their level lengths, measured in that same fit,
+// and stairs on platforms are shares of the platforms as drawn.
+{
+  station: "South Ferry/Whitehall St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    rw_west: {
+      way: "w907575466",
+      start: "north",
+      ft: -32.3,
+      stairs: { rw_west_north: 0.023, rw_west_1: 0.914, rw_west_2: 0.962 },
+    },
+    rw_east: {
+      way: "w907575467",
+      start: "north",
+      ft: -32.3,
+      stairs: { rw_east_north: 0.023, rw_east_1: 0.913, rw_east_2: 0.961 },
+    },
+    south_ferry_1: {
+      way: "w552726205",
+      start: "north",
+      ft: -26.3,
+      stairs: { one_stairs: 0.752, one_escalators: 0.829 },
+    },
+  },
+  points: {
+    north_landing_west: { ft: -21.5, lat_lon: [40.703873, -74.013203] },
+    north_landing_east: { ft: -21.5, lat_lon: [40.70388, -74.013132] },
+    lower_west_1: { ft: -21.5, lat_lon: [40.702463, -74.012897] },
+    lower_west_2: { ft: -21.5, lat_lon: [40.702396, -74.012885] },
+    lower_east_1: { ft: -21.5, lat_lon: [40.702471, -74.012827] },
+    lower_east_2: { ft: -21.5, lat_lon: [40.702402, -74.012814] },
+    lower_escalators: { ft: -21.5, lat_lon: [40.702335, -74.012845] },
+    upper_escalators: { ft: 0, lat_lon: [40.702186, -74.012788] },
+    // Along the curved passage, on the inside of its fare gates.
+    passage_1: { ft: 0, lat_lon: [40.702104, -74.012926] },
+    passage_2: { ft: 0, lat_lon: [40.702005, -74.01304] },
+    passage_3: { ft: 0, lat_lon: [40.701804, -74.013083] },
+    // Where the way to the stairs and the way to the escalators part.
+    passage_4: { ft: 0, lat_lon: [40.70176, -74.013104] },
+    one_stairs_top: { ft: 0, lat_lon: [40.701774, -74.013275] },
+    one_escalators_top: { ft: 0, lat_lon: [40.701712, -74.013157] },
+  },
+  floors: {
+    north_landing: ["north_landing_west", "north_landing_east"],
+    lower_mezzanine: [
+      "lower_west_1",
+      "lower_west_2",
+      "lower_east_1",
+      "lower_east_2",
+      "lower_escalators",
+    ],
+    passage_a: ["upper_escalators", "passage_1"],
+    passage_b: ["passage_1", "passage_2"],
+    passage_c: ["passage_2", "passage_3"],
+    passage_d: ["passage_3", "passage_4"],
+    over_the_1: ["passage_4", "one_stairs_top", "one_escalators_top"],
+  },
+  climbs: [
+    { between: ["north_landing_west", "rw_west_north"], by: "stairs", level_m: 1.0 },
+    { between: ["north_landing_east", "rw_east_north"], by: "stairs", level_m: 1.0 },
+    { between: ["lower_west_1", "rw_west_1"], by: "stairs", level_m: 1.1 },
+    { between: ["lower_west_2", "rw_west_2"], by: "stairs", level_m: 1.0 },
+    { between: ["lower_east_1", "rw_east_1"], by: "stairs", level_m: 1.1 },
+    { between: ["lower_east_2", "rw_east_2"], by: "stairs", level_m: 1.0 },
+    // ES311 runs down and ES351 runs up.
+    { between: ["lower_escalators", "upper_escalators"], by: "escalators", level_m: 5.9 },
+    { between: ["one_stairs_top", "one_stairs"], by: "stairs", level_m: 9.0 },
+    // ES371 runs down and ES372 runs up.
+    { between: ["one_escalators_top", "one_escalators"], by: "escalators", level_m: 8.0 },
+  ],
+}

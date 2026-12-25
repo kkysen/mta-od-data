@@ -1,0 +1,112 @@
+// Lexington Av/59 St, read from Candy Chan's drawing of the complex
+// (Project Subway NYC, "03 - D18"), an oblique view.
+//
+// From the top down: the 6's two platforms, the N/R/W's island platform,
+// a transfer mezzanine under it, and the 4/5's two platforms.
+// Heights are measured from the 6's platforms,
+// using the rises of the MTA's escalators (`data/lifts.csv`):
+// 50 ft down to the 4/5 (ES211 and ES212),
+// 39 ft down to the transfer mezzanine
+// (ES214, and ES213 at 38 ft 11 5/8 in),
+// and 19 ft down to the N/R/W (ES215).
+// The drawing agrees: at its 1.875 px a foot, set by the 50 ft,
+// the mezzanine's escalators drop 38 to 39 ft, and the N/R/W's stairs 21 ft.
+//
+// The drawing has the N/R/W about 34 m from where OSM does, relative to Lexington Av,
+// so each platform's stairs are shares of its own length on the page,
+// the points are placed relative to the Lexington Av platforms,
+// and the climbs to the N/R/W give their level lengths, measured on the drawing.
+//
+// `one_way` marks the MTA's single escalators, taken as running up,
+// as the MTA describes four of the five from the bottom to the top (direction assumed).
+{
+  station: "Lexington Av/59 St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    uptown_6: {
+      way: "w907507584",
+      start: "south",
+      ft: 0,
+      stairs: {
+        uptown_6_to_45: 0.458,
+        uptown_6_to_transfer: 0.523,
+        uptown_6_to_nrw: 0.743,
+      },
+    },
+    downtown_6: {
+      way: "w907507586",
+      start: "south",
+      ft: 0,
+      stairs: {
+        downtown_6_to_45: 0.436,
+        downtown_6_to_transfer: 0.503,
+        downtown_6_to_nrw: 0.778,
+      },
+    },
+    uptown_45: {
+      way: "w907507583",
+      start: "south",
+      ft: -50,
+      stairs: { uptown_45_to_6: 0.31, uptown_45_to_transfer: 0.692 },
+    },
+    downtown_45: {
+      way: "w907507585",
+      start: "south",
+      ft: -50,
+      stairs: { downtown_45_to_6: 0.311, downtown_45_to_transfer: 0.693 },
+    },
+    nrw: {
+      way: "w907507587",
+      start: "west",
+      ft: -19,
+      stairs: {
+        nrw_to_transfer: 0.104,
+        nrw_to_downtown_6: 0.168,
+        nrw_to_uptown_6: 0.431,
+      },
+    },
+  },
+  points: {
+    // The transfer mezzanine, 39 ft down by ES213 and ES214,
+    // so 11 ft over the 4/5 and 20 ft under the N/R/W.
+    transfer_uptown_6: { ft: -39, lat_lon: [40.762893, -73.967588] },
+    transfer_uptown_45: { ft: -39, lat_lon: [40.762898, -73.967597] },
+    transfer_downtown_6: { ft: -39, lat_lon: [40.762961, -73.967756] },
+    transfer_downtown_45: { ft: -39, lat_lon: [40.762957, -73.967738] },
+    transfer_nrw: { ft: -39, lat_lon: [40.763099, -73.96781] },
+    // The passage between two flights from the uptown 6 to the N/R/W.
+    // Its height is assumed to be halfway, which fits the drawing within 2 ft.
+    landing_uptown_6: { ft: -9.5, lat_lon: [40.762885, -73.967471] },
+    landing_nrw: { ft: -9.5, lat_lon: [40.762864, -73.967267] },
+  },
+  floors: {
+    transfer_mezzanine: [
+      "transfer_uptown_6",
+      "transfer_uptown_45",
+      "transfer_downtown_6",
+      "transfer_downtown_45",
+      "transfer_nrw",
+    ],
+    passage: ["landing_uptown_6", "landing_nrw"],
+  },
+  climbs: [
+    // The long stairs between the 6 and the 4/5, each with an escalator beside it:
+    // ES211 uptown, and ES212 downtown.
+    { between: ["uptown_45_to_6", "uptown_6_to_45"], by: "stairs" },
+    { between: ["uptown_45_to_6", "uptown_6_to_45"], by: "escalators", one_way: true },
+    { between: ["downtown_45_to_6", "downtown_6_to_45"], by: "stairs" },
+    { between: ["downtown_45_to_6", "downtown_6_to_45"], by: "escalators", one_way: true },
+    // ES213 and ES214, which have no stairs beside them.
+    { between: ["transfer_uptown_6", "uptown_6_to_transfer"], by: "escalators", one_way: true },
+    { between: ["transfer_downtown_6", "downtown_6_to_transfer"], by: "escalators", one_way: true },
+    { between: ["uptown_45_to_transfer", "transfer_uptown_45"], by: "stairs" },
+    { between: ["downtown_45_to_transfer", "transfer_downtown_45"], by: "stairs" },
+    { between: ["transfer_nrw", "nrw_to_transfer"], by: "stairs", level_m: 0 },
+    // Drawn as one flight. ES215 is taken to be here because its rise fits,
+    // and stairs are assumed to be here too, as the drawing doesn't say which it is.
+    { between: ["nrw_to_downtown_6", "downtown_6_to_nrw"], by: "stairs", level_m: 0 },
+    { between: ["nrw_to_downtown_6", "downtown_6_to_nrw"], by: "escalators", level_m: 0, one_way: true },
+    { between: ["landing_uptown_6", "uptown_6_to_nrw"], by: "stairs" },
+    { between: ["nrw_to_uptown_6", "landing_nrw"], by: "stairs", level_m: 0 },
+  ],
+}

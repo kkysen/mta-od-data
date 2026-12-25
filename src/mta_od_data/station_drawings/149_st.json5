@@ -1,0 +1,103 @@
+// 149 St-Hostos, which the drawing calls 149 St-Grand Concourse,
+// read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The 4's two platforms cross above the 2/5's two platforms.
+// An upper mezzanine crosses over the 4, with fare gates at each end,
+// and one flight of stairs down to each of the 4's platforms.
+// A lower mezzanine lies between the 4 and the 2/5.
+// Each of the 4's platforms has two flights down to it, facing each other,
+// and each of the 2/5's platforms has one flight up to it near the west end.
+// A passage leads east from it, with another flight down to each of the 2/5's platforms.
+//
+// The drawing predates the elevators (EL100, EL101, and EL102), so they aren't here.
+//
+// Spots come from an affine fit of the page to the platforms' ends in OSM,
+// with a separate shift for each level. It is within 1.4 m at the ends.
+//
+// Heights are measured from the street:
+// - The 4 is at OSM's level -2, at 15.0 ft a level.
+// - EL101 and EL102 stop at the lower mezzanine, the 4, and the 2/5, and rise 28' 2" and 28' 4.5",
+//   which puts the 2/5 at -58.1 ft and -58.3 ft. OSM's level -4 would be -59.8 ft.
+// - EL100 falls 46' 7" from the street to the mezzanine that EL101 and EL102 serve.
+//   Assumed to be the lower one: the upper one is above the 4, so it can't be that deep.
+// - The upper mezzanine is assumed to be one level of 10.8 ft above the 4.
+{
+  station: "149 St-Hostos",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_4: {
+      way: "w904894287",
+      start: "south",
+      ft: -29.9,
+      stairs: { manhattan_4_upper: 0.51, manhattan_4_south: 0.703, manhattan_4_north: 0.882 },
+    },
+    woodlawn_4: {
+      way: "w904894288",
+      start: "south",
+      ft: -29.9,
+      stairs: { woodlawn_4_upper: 0.51, woodlawn_4_south: 0.697, woodlawn_4_north: 0.883 },
+    },
+    manhattan_25: {
+      way: "w904894285",
+      start: "west",
+      ft: -58.3,
+      stairs: { manhattan_25_west: 0.278, manhattan_25_east: 0.701 },
+    },
+    bronx_25: {
+      way: "w904894286",
+      start: "west",
+      ft: -58.1,
+      stairs: { bronx_25_west: 0.276, bronx_25_east: 0.7 },
+    },
+  },
+  points: {
+    // Where the stairs from the 4 meet the upper mezzanine.
+    // It has a few steps between them, which are left out.
+    upper_manhattan_4: { ft: -19.1, lat_lon: [40.818449, -73.927429] },
+    upper_woodlawn_4: { ft: -19.1, lat_lon: [40.818421, -73.927316] },
+    // Where the stairs from the 4 meet the lower mezzanine.
+    lower_manhattan_4_south: { ft: -46.6, lat_lon: [40.818751, -73.927288] },
+    lower_woodlawn_4_south: { ft: -46.6, lat_lon: [40.818713, -73.927179] },
+    lower_manhattan_4_north: { ft: -46.6, lat_lon: [40.818855, -73.927239] },
+    lower_woodlawn_4_north: { ft: -46.6, lat_lon: [40.818819, -73.927126] },
+    // The corner between the lower mezzanine's north hall and the rest of it.
+    hall_corner: { ft: -46.6, lat_lon: [40.81878, -73.927161] },
+    // Where the stairs from the 2/5 meet the lower mezzanine.
+    lower_manhattan_25_west: { ft: -46.6, lat_lon: [40.818573, -73.927169] },
+    lower_bronx_25_west: { ft: -46.6, lat_lon: [40.818482, -73.927204] },
+    // The passage's inside corners.
+    // Its west one is midway between where the fits for the 4's level and the 2/5's level put it,
+    // 8 m apart.
+    passage_west: { ft: -46.6, lat_lon: [40.818634, -73.927128] },
+    passage_corner: { ft: -46.6, lat_lon: [40.818436, -73.926417] },
+    lower_manhattan_25_east: { ft: -46.6, lat_lon: [40.818378, -73.926397] },
+    lower_bronx_25_east: { ft: -46.6, lat_lon: [40.818271, -73.926448] },
+  },
+  floors: {
+    upper: ["upper_manhattan_4", "upper_woodlawn_4"],
+    north_hall: ["lower_manhattan_4_north", "lower_woodlawn_4_north", "hall_corner"],
+    lower: [
+      "hall_corner",
+      "lower_woodlawn_4_north",
+      "lower_manhattan_4_south",
+      "lower_woodlawn_4_south",
+      "lower_manhattan_25_west",
+      "lower_bronx_25_west",
+      "passage_west",
+    ],
+    passage: ["passage_west", "passage_corner"],
+    passage_end: ["passage_corner", "lower_manhattan_25_east", "lower_bronx_25_east"],
+  },
+  climbs: [
+    { between: ["upper_manhattan_4", "manhattan_4_upper"], by: "stairs" },
+    { between: ["upper_woodlawn_4", "woodlawn_4_upper"], by: "stairs" },
+    { between: ["manhattan_4_south", "lower_manhattan_4_south"], by: "stairs" },
+    { between: ["woodlawn_4_south", "lower_woodlawn_4_south"], by: "stairs" },
+    { between: ["manhattan_4_north", "lower_manhattan_4_north"], by: "stairs" },
+    { between: ["woodlawn_4_north", "lower_woodlawn_4_north"], by: "stairs" },
+    { between: ["lower_manhattan_25_west", "manhattan_25_west"], by: "stairs" },
+    { between: ["lower_bronx_25_west", "bronx_25_west"], by: "stairs" },
+    { between: ["lower_manhattan_25_east", "manhattan_25_east"], by: "stairs" },
+    { between: ["lower_bronx_25_east", "bronx_25_east"], by: "stairs" },
+  ],
+}

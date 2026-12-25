@@ -1,0 +1,79 @@
+// Chambers St/WTC/Park Pl/Cortlandt St, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The drawing shows which stairs join what. Where they are comes from OSM's indoor stairs,
+// matched one by one to the drawing's, since the drawing's platforms are up to 14 m off OSM's.
+//
+// Heights are measured from Church St.
+// The mezzanine is 13 ft 2 in down by EL326 (`data/lifts.csv`),
+// taking its lower landing as the mezzanine, as OSM does (its notes only say "to E Line").
+// Everything below the mezzanine is assumed to be 10.8 ft (3.3 m) a level, by OSM's levels.
+// ES301 and ES302 rise 30 ft from the 2/3, but to the separate mezzanine at Broadway.
+//
+// The drawing shows no clear way from the E to the A/C or 2/3 inside the fare gates,
+// but a rider says there is one: the E's north end and the A/C's south end
+// both have stairs up to one mezzanine, which has the stairs down to the 2/3.
+// The E's stairs are OSM's there (w515665886).
+// The uptown R/W is left out too: its only drawn link is an underpass at Dey St,
+// and it's unclear which side of the gates that's on.
+{
+  station: "Chambers St/WTC/Park Pl/Cortlandt St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    ac: {
+      way: "w515665875",
+      start: "south",
+      // Assumed: one level below the mezzanine.
+      ft: -24.0,
+      stairs: { ac_south: 0.0 },
+    },
+    e: {
+      way: "w515665874",
+      start: "south",
+      // Assumed: one level below the mezzanine.
+      ft: -24.0,
+      stairs: { e_south_end: 0.0, e_north: 0.961 },
+    },
+    park_pl: {
+      way: "w515665870",
+      start: "west",
+      // Assumed: two levels below the mezzanine.
+      ft: -34.8,
+      stairs: { park_pl_west: 0.19, park_pl_east: 0.25 },
+    },
+    downtown_rw: {
+      way: "w907577403",
+      start: "south",
+      // Assumed level with the E: the drawing shows no stairs in the passage between them.
+      ft: -24.0,
+      stairs: { downtown_rw_north_end: 1.0 },
+    },
+  },
+  points: {
+    // OSM w515665876.
+    mezzanine_ac: { ft: -13.2, lat_lon: [40.713335, -74.009279] },
+    // OSM w515665886.
+    mezzanine_e: { ft: -13.2, lat_lon: [40.713378, -74.009092] },
+    // OSM w515665881, which turns on its way down.
+    mezzanine_park_pl: { ft: -13.2, lat_lon: [40.713353, -74.009385] },
+    landing_top: { ft: -24.0, lat_lon: [40.713353, -74.009456] },
+    // OSM w515665883 and w515665882.
+    landing_west: { ft: -24.0, lat_lon: [40.713344, -74.009539] },
+    landing_east: { ft: -24.0, lat_lon: [40.713335, -74.009492] },
+    // Where the passage from the E turns to meet the R/W, 8 m north of the platform's end by the drawing.
+    passage_turn: { ft: -24.0, lat_lon: [40.711224, -74.010783] },
+  },
+  floors: {
+    mezzanine: ["mezzanine_ac", "mezzanine_e", "mezzanine_park_pl"],
+    landing: ["landing_top", "landing_west", "landing_east"],
+    passage_e: ["e_south_end", "passage_turn"],
+    passage_rw: ["passage_turn", "downtown_rw_north_end"],
+  },
+  climbs: [
+    { between: ["mezzanine_ac", "ac_south"], by: "stairs" },
+    { between: ["mezzanine_e", "e_north"], by: "stairs" },
+    // 8.6 m along OSM's stairs with their turn, of which the stairs cover 5.7 m.
+    { between: ["mezzanine_park_pl", "landing_top"], by: "stairs", level_m: 2.9 },
+    { between: ["landing_west", "park_pl_west"], by: "stairs" },
+    { between: ["landing_east", "park_pl_east"], by: "stairs" },
+  ],
+}

@@ -1,0 +1,86 @@
+// Delancey St-Essex St, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The J/M/Z crosses over the F, on two platforms: one at the side, to the north, and an island.
+// Floors at the F's level spread out from each F platform, under the J/M/Z's:
+// the west floor from the downtown F, and the east floor from the uptown F.
+//
+// The side platform's west stairs go down to the north mezzanine,
+// which has stairs down to the west floor and to the uptown F.
+// The island's west stairs go straight down to the west floor.
+// The island's other two stairs and the side platform's east stairs
+// go down to a passage under the tracks, with a few more steps down to the east floor.
+//
+// Heights are measured from the street.
+// ES328 rises 38 ft from the uptown F to the street,
+// and ES327 rises 27 ft from the mezzanine (`data/lifts.csv`).
+// The J/M/Z is at OSM's level -1, 15.0 ft down as in `data/station_access.csv`.
+{
+  station: "Delancey St-Essex St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    jmz_side: {
+      way: "w514021971",
+      start: "west",
+      ft: -15.0,
+      stairs: { side_west: 0.075, side_east: 0.275 },
+    },
+    jmz_island: {
+      way: "w514021970",
+      start: "west",
+      ft: -15.0,
+      stairs: { island_west: 0.095, island_middle: 0.275, island_east: 0.31 },
+    },
+    f_downtown: {
+      way: "w514021973",
+      start: "south",
+      ft: -38.0,
+      // Where the west floor meets the platform, straight across from the feet of its two stairs.
+      stairs: { downtown_from_island: 0.46, downtown_from_mezzanine: 0.51 },
+    },
+    f_uptown: {
+      way: "w514021972",
+      start: "south",
+      ft: -38.0,
+      // Where the east floor meets the platform, and the stairs from the north mezzanine.
+      stairs: { uptown_from_passage: 0.445, uptown_from_mezzanine: 0.525 },
+    },
+  },
+  points: {
+    // The north mezzanine, from ES327's rise.
+    mezzanine_side_west: { ft: -27.0, lat_lon: [40.718691, -73.988283] },
+    mezzanine_west: { ft: -27.0, lat_lon: [40.718681, -73.988313] },
+    mezzanine_east: { ft: -27.0, lat_lon: [40.718587, -73.988006] },
+    // The west floor, at the F's level.
+    west_floor_mezzanine: { ft: -38.0, lat_lon: [40.718666, -73.988326] },
+    west_floor_island: { ft: -38.0, lat_lon: [40.718555, -73.988234] },
+    // The passage under the J/M/Z. Assumed: 4.6 ft above the F,
+    // as the drawing has it a fifth of the way up from the F to the J/M/Z.
+    passage_side: { ft: -33.4, lat_lon: [40.71854, -73.987871] },
+    passage_island_middle: { ft: -33.4, lat_lon: [40.71845, -73.987898] },
+    passage_island_east: { ft: -33.4, lat_lon: [40.718482, -73.987901] },
+    passage_south: { ft: -33.4, lat_lon: [40.718438, -73.987898] },
+    // The east floor, at the F's level.
+    east_floor: { ft: -38.0, lat_lon: [40.718414, -73.987905] },
+  },
+  floors: {
+    north_mezzanine: ["mezzanine_side_west", "mezzanine_west", "mezzanine_east"],
+    west_floor: [
+      "west_floor_mezzanine",
+      "west_floor_island",
+      "downtown_from_island",
+      "downtown_from_mezzanine",
+    ],
+    passage: ["passage_side", "passage_island_middle", "passage_island_east", "passage_south"],
+    east_floor: ["east_floor", "uptown_from_passage"],
+  },
+  climbs: [
+    { between: ["side_west", "mezzanine_side_west"], by: "stairs" },
+    { between: ["mezzanine_west", "west_floor_mezzanine"], by: "stairs" },
+    { between: ["mezzanine_east", "uptown_from_mezzanine"], by: "stairs" },
+    { between: ["island_west", "west_floor_island"], by: "stairs" },
+    { between: ["island_middle", "passage_island_middle"], by: "stairs" },
+    { between: ["island_east", "passage_island_east"], by: "stairs" },
+    { between: ["side_east", "passage_side"], by: "stairs" },
+    { between: ["passage_south", "east_floor"], by: "stairs" },
+  ],
+}

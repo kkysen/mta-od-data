@@ -1,0 +1,126 @@
+// Broadway-Lafayette St/Bleecker St, read from Candy Chan's drawing of the complex
+// (Project Subway NYC), an oblique view.
+//
+// Heights are measured from the street.
+// The 6 is 15.0 ft down (OSM's level -1, as in `data/station_access.csv`).
+// The B/D/F/M is 23 ft 7 3/4 in below it,
+// the rise of the escalator between the uptown platforms (ES300 in `data/lifts.csv`).
+// The mezzanines are drawn level with the 6.
+// The passage over the B/D/F/M and the landing at its east end are assumed to be halfway:
+// OSM has no height for them, but the drawing puts them about halfway too.
+//
+// The drawing puts the B/D/F/M about 14 m farther east, relative to the 6, than OSM does.
+// The MTA's entrances near Lafayette St agree with the 6's position,
+// so the mezzanines are placed using the 6,
+// and every climb gives its level distance as drawn, not from its ends' positions.
+{
+  station: "Broadway-Lafayette St/Bleecker St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_bdfm: {
+      way: "w907565476",
+      start: "west",
+      ft: -38.6,
+      stairs: {
+        downtown_1: 0.065,
+        downtown_2: 0.34,
+        downtown_3: 0.47,
+        downtown_4: 0.65,
+        downtown_5: 0.985,
+      },
+    },
+    uptown_bdfm: {
+      way: "w907565477",
+      start: "west",
+      ft: -38.6,
+      stairs: {
+        uptown_1: 0.05,
+        // Mostly hidden: only its dashed outline is drawn.
+        uptown_3: 0.46,
+        uptown_4: 0.64,
+        // Partly hidden: where it lands is taken to match `downtown_5`.
+        uptown_5: 0.98,
+      },
+    },
+    // The 6's platforms are level with the floors at their south ends.
+    // These are the middles of the stretches along which they meet.
+    downtown_6: {
+      way: "w907565475",
+      start: "south",
+      ft: -15.0,
+      stairs: { downtown_6_south: 0.035 },
+    },
+    uptown_6: {
+      way: "w907565474",
+      start: "south",
+      ft: -15.0,
+      stairs: { uptown_6_south: 0.08 },
+    },
+  },
+  points: {
+    // The west mezzanine, inside its fare gates.
+    west_mezzanine_downtown: { ft: -15.0, lat_lon: [40.725396, -73.996838] },
+    west_mezzanine_uptown: { ft: -15.0, lat_lon: [40.72548, -73.99681] },
+    wide_stairs_top: { ft: -15.0, lat_lon: [40.725382, -73.996556] },
+    // The corridor from the west mezzanine to the downtown 6, above the passage.
+    corridor_west: { ft: -15.0, lat_lon: [40.725337, -73.996519] },
+    corridor_east: { ft: -15.0, lat_lon: [40.725159, -73.995788] },
+    // The passage over the B/D/F/M, halfway down (assumed).
+    passage_wide_stairs: { ft: -26.8, lat_lon: [40.725332, -73.996325] },
+    passage_downtown_2: { ft: -26.8, lat_lon: [40.725281, -73.996339] },
+    passage_downtown_3: { ft: -26.8, lat_lon: [40.725201, -73.996066] },
+    passage_uptown_3: { ft: -26.8, lat_lon: [40.725287, -73.996036] },
+    passage_downtown_4: { ft: -26.8, lat_lon: [40.725167, -73.995885] },
+    passage_uptown_4: { ft: -26.8, lat_lon: [40.725257, -73.995853] },
+    // By the stairs down from the downtown 6's mezzanine, between the two stairs below (assumed).
+    passage_east: { ft: -26.8, lat_lon: [40.725212, -73.995869] },
+    // The landing at the east end, halfway down (assumed), and the floor by the uptown 6.
+    landing_downtown: { ft: -26.8, lat_lon: [40.724987, -73.994982] },
+    landing_uptown: { ft: -26.8, lat_lon: [40.725073, -73.994954] },
+    landing_6: { ft: -26.8, lat_lon: [40.72501, -73.995006] },
+    uptown_6_floor: { ft: -15.0, lat_lon: [40.725018, -73.995161] },
+  },
+  floors: {
+    west_mezzanine: [
+      "west_mezzanine_downtown",
+      "west_mezzanine_uptown",
+      "wide_stairs_top",
+      "corridor_west",
+    ],
+    corridor: ["corridor_west", "corridor_east"],
+    downtown_6_mezzanine: ["corridor_east", "downtown_6_south"],
+    passage: [
+      "passage_wide_stairs",
+      "passage_downtown_2",
+      "passage_downtown_3",
+      "passage_uptown_3",
+      "passage_downtown_4",
+      "passage_uptown_4",
+      "passage_east",
+    ],
+    landing: ["landing_downtown", "landing_uptown", "landing_6"],
+    uptown_6_floor: ["uptown_6_floor", "uptown_6_south"],
+  },
+  climbs: [
+    // Three flights, with two landings, about 9 m of level walking as drawn.
+    { between: ["downtown_1", "west_mezzanine_downtown"], by: "stairs", level_m: 9 },
+    { between: ["uptown_1", "west_mezzanine_uptown"], by: "stairs", level_m: 9 },
+    // Two flights, with one landing about 5 m long as drawn.
+    { between: ["passage_wide_stairs", "wide_stairs_top"], by: "stairs", level_m: 5 },
+    { between: ["downtown_2", "passage_downtown_2"], by: "stairs", level_m: 0 },
+    { between: ["downtown_3", "passage_downtown_3"], by: "stairs", level_m: 0 },
+    { between: ["uptown_3", "passage_uptown_3"], by: "stairs", level_m: 0 },
+    { between: ["downtown_4", "passage_downtown_4"], by: "stairs", level_m: 0 },
+    { between: ["uptown_4", "passage_uptown_4"], by: "stairs", level_m: 0 },
+    // From the downtown 6's mezzanine down to the east end of the passage under it.
+    // The drawing only hints at it, with dashed lines,
+    // and a rider remembers it, though not for certain. Where it lands is assumed.
+    { between: ["passage_east", "corridor_east"], by: "stairs", level_m: 0 },
+    { between: ["downtown_5", "landing_downtown"], by: "stairs", level_m: 0 },
+    { between: ["uptown_5", "landing_uptown"], by: "stairs", level_m: 0 },
+    // The MTA's escalator here (ES300) runs up, by its description,
+    // from the uptown B/D/F/M to the uptown 6. The stairs beside it are assumed.
+    { between: ["landing_6", "uptown_6_floor"], by: "escalators", one_way: true, level_m: 0 },
+    { between: ["landing_6", "uptown_6_floor"], by: "stairs", level_m: 0 },
+  ],
+}

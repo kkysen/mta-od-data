@@ -1,0 +1,171 @@
+// Jackson Hts-Roosevelt Av/74 St-Broadway,
+// read from Candy Chan's drawing of the complex (Project Subway NYC),
+// an oblique view, fitted to OSM's platforms in `fit.py`.
+//
+// Heights are measured from the E/F/M/R's lower mezzanine,
+// using the MTA's elevators and escalators (`data/lifts.csv`):
+// 10 ft 7 in down to the E/F/M/R (EL422),
+// 32 ft 5 in up to the 7's upper mezzanine (ES452 and ES453),
+// 14 ft 9 in from there to the 7 (EL423),
+// and 31 ft up to the west passage under the 7 (ES449 and ES450).
+// The hall at the foot of EL420 is 19 ft 3 in (EL421) above the E/F/M/R, so 8.7 ft up.
+// EL420 climbs 39 ft 1 in from that hall to the 7,
+// which puts the 7 at 47.8 ft, against 47.2 ft by the escalators and EL423.
+//
+// The drawing puts the 7 about 33 m farther southeast of the E/F/M/R than OSM does,
+// so each level is placed by its own platforms,
+// and climbs between the two give their level distances, measured within the drawing.
+{
+  station: "Jackson Hts-Roosevelt Av/74 St-Broadway",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_efmr: {
+      way: "w515886158",
+      start: "west",
+      ft: -10.6,
+      stairs: {
+        manhattan_efmr_1: 0.274,
+        manhattan_efmr_2: 0.396,
+        manhattan_efmr_3: 0.462,
+        manhattan_efmr_4: 0.577,
+        manhattan_efmr_5: 0.654,
+        manhattan_efmr_6: 0.801,
+        manhattan_efmr_7: 0.881,
+      },
+    },
+    queens_efmr: {
+      way: "w515886157",
+      start: "west",
+      ft: -10.6,
+      stairs: {
+        queens_efmr_1: 0.318,
+        queens_efmr_2: 0.389,
+        queens_efmr_3: 0.455,
+        queens_efmr_4: 0.57,
+        queens_efmr_5: 0.722,
+        queens_efmr_6: 0.794,
+        queens_efmr_7: 0.875,
+        queens_efmr_8: 0.969,
+      },
+    },
+    manhattan_7: {
+      way: "w426103101",
+      start: "west",
+      ft: 47.2,
+      // The east stairs are hidden under the platform in the drawing.
+      // That they are one flight landing here is assumed from the wide part of the platform.
+      stairs: { manhattan_7_west: 0.0, manhattan_7_east: 0.47 },
+    },
+    flushing_7: {
+      way: "w426103100",
+      start: "west",
+      ft: 47.2,
+      stairs: { flushing_7_west: 0.0, flushing_7_east: 0.615 },
+    },
+  },
+  points: {
+    // The lower mezzanine's ends of the stairs to the E/F/M/R, west to east.
+    mezzanine_manhattan_1: { ft: 0, lat_lon: [40.746873, -73.891722] },
+    mezzanine_manhattan_2: { ft: 0, lat_lon: [40.746808, -73.891561] },
+    mezzanine_manhattan_3: { ft: 0, lat_lon: [40.746714, -73.891343] },
+    mezzanine_manhattan_4: { ft: 0, lat_lon: [40.746617, -73.891116] },
+    mezzanine_manhattan_5: { ft: 0, lat_lon: [40.746587, -73.89105] },
+    mezzanine_manhattan_6: { ft: 0, lat_lon: [40.746427, -73.890671] },
+    mezzanine_manhattan_7: { ft: 0, lat_lon: [40.746394, -73.890598] },
+    mezzanine_queens_1: { ft: 0, lat_lon: [40.746735, -73.891698] },
+    mezzanine_queens_2: { ft: 0, lat_lon: [40.74671, -73.891645] },
+    mezzanine_queens_3: { ft: 0, lat_lon: [40.746618, -73.891423] },
+    mezzanine_queens_4: { ft: 0, lat_lon: [40.74652, -73.891196] },
+    mezzanine_queens_5: { ft: 0, lat_lon: [40.746392, -73.890893] },
+    mezzanine_queens_6: { ft: 0, lat_lon: [40.74633, -73.890752] },
+    mezzanine_queens_7: { ft: 0, lat_lon: [40.746297, -73.89068] },
+    mezzanine_queens_8: { ft: 0, lat_lon: [40.746217, -73.890494] },
+    // The bottoms of the escalators to the two mezzanines of the 7,
+    // and of the wide stairs to the hall by EL420.
+    // ES451's.
+    west_up_bottom: { ft: 0, lat_lon: [40.746718, -73.892188] },
+    west_escalators_bottom: { ft: 0, lat_lon: [40.746897, -73.892253] },
+    east_escalators_bottom: { ft: 0, lat_lon: [40.746505, -73.890836] },
+    hall_stairs_bottom: { ft: 0, lat_lon: [40.746545, -73.890992] },
+    hall_stairs_top: { ft: 8.7, lat_lon: [40.746556, -73.890981] },
+    // The west passage under the 7.
+    west_escalators_top: { ft: 31, lat_lon: [40.746781, -73.892661] },
+    west_manhattan_7: { ft: 31, lat_lon: [40.746793, -73.89258] },
+    west_flushing_7: { ft: 31, lat_lon: [40.746644, -73.892568] },
+    // The upper mezzanine, by 74 St.
+    east_escalators_top: { ft: 32.4, lat_lon: [40.746723, -73.891333] },
+    upper_stairs_to_hall: { ft: 32.4, lat_lon: [40.746759, -73.891175] },
+    upper_flushing_7: { ft: 32.4, lat_lon: [40.74681, -73.891193] },
+    // Assumed, like the platform end of these stairs.
+    upper_manhattan_7: { ft: 32.4, lat_lon: [40.747001, -73.891429] },
+  },
+  floors: {
+    lower_mezzanine: [
+      "mezzanine_manhattan_1",
+      "mezzanine_manhattan_2",
+      "mezzanine_manhattan_3",
+      "mezzanine_manhattan_4",
+      "mezzanine_manhattan_5",
+      "mezzanine_manhattan_6",
+      "mezzanine_manhattan_7",
+      "mezzanine_queens_1",
+      "mezzanine_queens_2",
+      "mezzanine_queens_3",
+      "mezzanine_queens_4",
+      "mezzanine_queens_5",
+      "mezzanine_queens_6",
+      "mezzanine_queens_7",
+      "mezzanine_queens_8",
+      "west_escalators_bottom",
+      "west_up_bottom",
+      "east_escalators_bottom",
+      "hall_stairs_bottom",
+    ],
+    west_passage: ["west_escalators_top", "west_manhattan_7", "west_flushing_7"],
+    upper_mezzanine: [
+      "east_escalators_top",
+      "upper_stairs_to_hall",
+      "upper_flushing_7",
+      "upper_manhattan_7",
+    ],
+  },
+  climbs: [
+    { between: ["manhattan_efmr_1", "mezzanine_manhattan_1"], by: "stairs" },
+    { between: ["manhattan_efmr_2", "mezzanine_manhattan_2"], by: "stairs" },
+    { between: ["manhattan_efmr_3", "mezzanine_manhattan_3"], by: "stairs" },
+    { between: ["manhattan_efmr_4", "mezzanine_manhattan_4"], by: "stairs" },
+    { between: ["manhattan_efmr_5", "mezzanine_manhattan_5"], by: "stairs" },
+    { between: ["manhattan_efmr_6", "mezzanine_manhattan_6"], by: "stairs" },
+    { between: ["manhattan_efmr_7", "mezzanine_manhattan_7"], by: "stairs" },
+    { between: ["queens_efmr_1", "mezzanine_queens_1"], by: "stairs" },
+    { between: ["queens_efmr_2", "mezzanine_queens_2"], by: "stairs" },
+    { between: ["queens_efmr_3", "mezzanine_queens_3"], by: "stairs" },
+    { between: ["queens_efmr_4", "mezzanine_queens_4"], by: "stairs" },
+    { between: ["queens_efmr_5", "mezzanine_queens_5"], by: "stairs" },
+    { between: ["queens_efmr_6", "mezzanine_queens_6"], by: "stairs" },
+    { between: ["queens_efmr_7", "mezzanine_queens_7"], by: "stairs" },
+    { between: ["queens_efmr_8", "mezzanine_queens_8"], by: "stairs" },
+    // ES449 (down) and ES450 (up).
+    // The drawing puts the ends 35 m apart, 19 m more than the climb covers.
+    {
+      between: ["west_escalators_bottom", "west_escalators_top"],
+      by: "escalators",
+      level_m: 19,
+    },
+    // ES451, a third that only runs up.
+    { between: ["west_up_bottom", "west_escalators_top"], by: "escalators", one_way: true },
+    { between: ["west_manhattan_7", "manhattan_7_west"], by: "stairs" },
+    { between: ["west_flushing_7", "flushing_7_west"], by: "stairs" },
+    // ES452 (up) and ES453 (down), whose ends the drawing puts 17 m apart, as the climb covers.
+    {
+      between: ["east_escalators_bottom", "east_escalators_top"],
+      by: "escalators",
+      level_m: 0,
+    },
+    { between: ["hall_stairs_bottom", "hall_stairs_top"], by: "stairs", level_m: 0 },
+    // By way of a landing by the street, inside the fare gates, about 20 m across the hall.
+    { between: ["hall_stairs_top", "upper_stairs_to_hall"], by: "stairs", level_m: 20 },
+    { between: ["upper_flushing_7", "flushing_7_east"], by: "stairs", level_m: 0 },
+    { between: ["upper_manhattan_7", "manhattan_7_east"], by: "stairs", level_m: 0 },
+  ],
+}

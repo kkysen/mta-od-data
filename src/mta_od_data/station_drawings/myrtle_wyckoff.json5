@@ -1,0 +1,86 @@
+// Myrtle-Wyckoff Avs, read from Candy Chan's drawing of the complex (Project Subway NYC),
+// an oblique view.
+// One pair of stairs goes up from the L's platform to its mezzanine.
+// Escalators go from there past the street to the M's mezzanine,
+// and stairs go from there up to the M's platform.
+//
+// The M's two sides are one platform, split by three long gaps in its middle.
+// OSM draws each side as its own platform.
+//
+// Heights are measured from the L's mezzanine.
+// The MTA's escalators to the M's mezzanine rise 26 ft (ES332 and ES333 in `data/lifts.csv`).
+// Nothing gives the heights of the other two sets of stairs,
+// so each is assumed to be 3.3 m (10.8 ft), one level.
+//
+// The page was fitted to the ends of OSM's platforms and the MTA's street entrances,
+// within 2.6 m, with its own shift for each level.
+// But the drawing puts the L about 48 m northwest along its track from where OSM does.
+// The MTA's location for the L is off from OSM's by nearly the same (54 m),
+// and its street entrances fit the drawing too, so OSM's L is probably in the wrong place.
+// So the mezzanines are placed relative to the M and the street,
+// and the L's stairs give their level lengths.
+{
+  station: "Myrtle-Wyckoff Avs",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    l: {
+      way: "w906961067",
+      start: "west",
+      ft: -10.8, // Assumed: one level.
+      stairs: { l_west: 0.6, l_east: 0.84 },
+    },
+    // Toward Manhattan.
+    m_north: {
+      way: "w297834678",
+      start: "west",
+      ft: 36.8, // Assumed: one level above its mezzanine.
+      stairs: {
+        m_north_stairs: 0.695,
+        // Where riders can cross between the gaps, not stairs.
+        m_north_1: 0.04,
+        m_north_2: 0.12,
+        m_north_3: 0.57,
+        m_north_4: 0.83,
+      },
+    },
+    // Toward Middle Village.
+    m_south: {
+      way: "w297834677",
+      start: "west",
+      ft: 36.8, // Assumed, as for the other side.
+      stairs: {
+        m_south_stairs: 0.695,
+        m_south_1: 0.04,
+        m_south_2: 0.12,
+        m_south_3: 0.57,
+        m_south_4: 0.83,
+      },
+    },
+  },
+  points: {
+    l_mezzanine_west: { ft: 0, lat_lon: [40.69975, -73.911393] },
+    l_mezzanine_east: { ft: 0, lat_lon: [40.699562, -73.91106] },
+    escalators_bottom: { ft: 0, lat_lon: [40.699788, -73.911665] },
+    escalators_top: { ft: 26, lat_lon: [40.699682, -73.91179] },
+    m_mezzanine_stairs: { ft: 26, lat_lon: [40.699472, -73.911956] },
+  },
+  floors: {
+    // The side of the fare gates that has the stairs to the L.
+    l_mezzanine: ["l_mezzanine_west", "l_mezzanine_east", "escalators_bottom"],
+    m_mezzanine: ["escalators_top", "m_mezzanine_stairs"],
+    // The M's platform, where its two sides join.
+    m_platform_1: ["m_north_1", "m_south_1"],
+    m_platform_2: ["m_north_2", "m_south_2"],
+    m_platform_3: ["m_north_3", "m_south_3"],
+    m_platform_stairs: ["m_north_stairs", "m_south_stairs"],
+    m_platform_4: ["m_north_4", "m_south_4"],
+  },
+  climbs: [
+    { between: ["l_west", "l_mezzanine_west"], by: "stairs", level_m: 0 },
+    { between: ["l_east", "l_mezzanine_east"], by: "stairs", level_m: 0 },
+    { between: ["escalators_bottom", "escalators_top"], by: "escalators" },
+    // One staircase, which lands between the M's two sides.
+    { between: ["m_mezzanine_stairs", "m_north_stairs"], by: "stairs" },
+    { between: ["m_mezzanine_stairs", "m_south_stairs"], by: "stairs" },
+  ],
+}

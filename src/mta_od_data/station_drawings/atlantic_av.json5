@@ -1,0 +1,207 @@
+// Atlantic Av-Barclays Ctr, combining OSM, Candy Chan's drawing (Project Subway NYC),
+// and the MTA's heights.
+//
+// The drawing says which stairs connect, and which way each one runs down.
+// OSM says where they are: its flights' ends, as shares from each platform's north end,
+// and as locations. Numbers after "OSM" are its way ids.
+//
+// Heights are measured from the street, in feet.
+// From the MTA's elevators (`data/lifts.csv`):
+// - 12.5 down to the D/N/R mezzanine (EL301), and 19.85 more to its platforms (EL302 and EL303).
+// - 17.7 from the 2/3/4/5 down to the passage under them (EL304 to EL306, 17.2 to 17.9).
+// - 14.7 from the B/Q mezzanine down to its platform (EL307).
+// Assumed, since nothing gives them:
+// - The 2/3/4/5 is one level, 10.8 (3.3 m), below the street, as OSM's level -1.
+// - The passage under the 2/3/4/5 is level with the B/Q mezzanine: OSM has both at level -2.
+// - The south passage and the passage over the B/Q's south end are as deep as those two (also level -2).
+// - The Barclays Center hall is one level above the passage over the B/Q,
+//   because the drawing has stairs between them. OSM has them level.
+{
+  station: "Atlantic Av-Barclays Ctr",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_23: {
+      way: "w510502269",
+      start: "north",
+      ft: -10.8,
+      stairs: {
+        // OSM 510502251 then 510502249, down to the south.
+        downtown_1: 0.317,
+        // The two corners where the ramp from the D/N/R mezzanine meets the platform.
+        downtown_ramp_north: 0.391,
+        downtown_ramp_south: 0.46,
+        // OSM 510502253 then 510502258, down to the north.
+        downtown_2: 0.562,
+        // OSM 510502262.
+        downtown_south: 0.986,
+      },
+    },
+    express_45: {
+      way: "w510502265",
+      start: "north",
+      ft: -10.8,
+      stairs: {
+        // OSM 510502245 and 510502247, down to the south.
+        express_1: 0.287,
+        express_2: 0.427,
+        // OSM 510502256, down to the north.
+        express_3: 0.593,
+        // OSM 510502260.
+        express_south: 0.969,
+      },
+    },
+    uptown_23: {
+      way: "w510502236",
+      start: "north",
+      ft: -10.8,
+      stairs: {
+        // OSM 510502231 and 510502233, side by side, down to the south.
+        uptown_1: 0.418,
+        // OSM 510502229 then 510502211, down to the north.
+        uptown_2: 0.628,
+        // The start of the ramp to the Barclays Center hall: OSM 510502200 meets the platform here.
+        uptown_south: 0.96,
+      },
+    },
+    bq: {
+      way: "w510502224",
+      start: "north",
+      ft: -43.2,
+      stairs: {
+        // OSM 510502219, down to the south.
+        bq_1: 0.605,
+        // OSM 510502220. Taken to run down to the north, since it's drawn edge on.
+        bq_2: 0.461,
+        // OSM 510502218 and 510502217, down to the north from the passage over the south end.
+        bq_3: 0.696,
+        bq_4: 0.75,
+      },
+    },
+    // The western platform (`R31S` in `data/platform_edges.csv`).
+    bay_ridge_dnr: {
+      way: "w510502288",
+      start: "north",
+      ft: -32.35,
+      stairs: {
+        // OSM 510502314 then 510502276, down to the south.
+        bay_ridge_1: 0.344,
+        // OSM 510502309 then 510502304, down to the north.
+        bay_ridge_2: 0.193,
+        // OSM 510502286, down to the north. OSM draws only about half of its length.
+        bay_ridge_3: 0.155,
+      },
+    },
+    // The eastern platform (`R31N`).
+    manhattan_dnr: {
+      way: "w510502279",
+      start: "north",
+      ft: -32.35,
+      stairs: {
+        // OSM 510502317 then 510502274, down to the south.
+        manhattan_1: 0.35,
+        // OSM 510502312 then 510502307, down to the north.
+        manhattan_2: 0.193,
+        // OSM 510502283, down to the north. OSM draws only about half of its length.
+        manhattan_3: 0.156,
+      },
+    },
+  },
+  points: {
+    // The D/N/R mezzanine, inside the fare gates: the tops of the OSM flights above.
+    dnr_mezz_bay_ridge_1: { ft: -12.5, lat_lon: [40.683991, -73.978666] },
+    dnr_mezz_bay_ridge_2: { ft: -12.5, lat_lon: [40.68402, -73.978645] },
+    dnr_mezz_bay_ridge_3: { ft: -12.5, lat_lon: [40.684144, -73.978553] },
+    dnr_mezz_manhattan_1: { ft: -12.5, lat_lon: [40.683937, -73.978522] },
+    dnr_mezz_manhattan_2: { ft: -12.5, lat_lon: [40.683967, -73.978502] },
+    dnr_mezz_manhattan_3: { ft: -12.5, lat_lon: [40.684096, -73.978421] },
+    // Its passage to the 2/3/4/5: just inside the bend's inner corner (OSM 510502292),
+    // and the top of the stairs down (OSM 510502240), beside the ramp up.
+    passage_dnr: { ft: -12.5, lat_lon: [40.684285, -73.978215] },
+    passage_irt: { ft: -12.5, lat_lon: [40.68441, -73.978065] },
+    // The passage under the 2/3/4/5: the bottoms of the OSM flights above.
+    under_west: { ft: -28.5, lat_lon: [40.684442, -73.977983] },
+    under_downtown_1: { ft: -28.5, lat_lon: [40.684514, -73.977985] },
+    under_downtown_2: { ft: -28.5, lat_lon: [40.684369, -73.977882] },
+    under_express_1: { ft: -28.5, lat_lon: [40.684641, -73.977892] },
+    under_express_2: { ft: -28.5, lat_lon: [40.684451, -73.977759] },
+    under_express_3: { ft: -28.5, lat_lon: [40.684349, -73.977683] },
+    under_uptown_1: { ft: -28.5, lat_lon: [40.684515, -73.977587] },
+    under_uptown_2: { ft: -28.5, lat_lon: [40.684397, -73.977474] },
+    // The B/Q mezzanine (OSM 510502212): where the passage enters it, and the tops of its stairs.
+    bq_mezz_passage: { ft: -28.5, lat_lon: [40.68434, -73.977] },
+    bq_mezz_1: { ft: -28.5, lat_lon: [40.684254, -73.976918] },
+    bq_mezz_2: { ft: -28.5, lat_lon: [40.684404, -73.976928] },
+    // The south passage: the bottoms of the stairs from the downtown 2/3 and the 4/5 (OSM),
+    // and its bend, placed where OSM's hall has a corner 16 m east of the 4/5's stairs.
+    // OSM lacks the passage itself.
+    south_downtown: { ft: -28.5, lat_lon: [40.683682, -73.977389] },
+    south_express: { ft: -28.5, lat_lon: [40.683785, -73.977283] },
+    south_bend: { ft: -28.5, lat_lon: [40.683784, -73.977096] },
+    // The bend in the ramp from the uptown 2/3 (OSM 510502200).
+    uptown_bend: { ft: -10.8, lat_lon: [40.683776, -73.97701] },
+    // The Barclays Center hall, inside the fare gates (OSM 510502200):
+    // the bottoms of the two ramps, and the top of the stairs toward the B/Q.
+    hall_west: { ft: -17.7, lat_lon: [40.68361, -73.976958] },
+    hall_east: { ft: -17.7, lat_lon: [40.68361, -73.976912] },
+    hall_bq: { ft: -17.7, lat_lon: [40.68362, -73.976835] },
+    // The passage over the south end of the B/Q.
+    // The first is placed one flight north of `hall_bq`. The others are the tops of OSM's flights.
+    over_bq_south: { ft: -28.5, lat_lon: [40.683671, -73.97684] },
+    over_bq_3: { ft: -28.5, lat_lon: [40.683986, -73.97689] },
+    over_bq_4: { ft: -28.5, lat_lon: [40.683912, -73.976882] },
+  },
+  // Ramps count as level walking.
+  floors: {
+    dnr_mezzanine: [
+      "dnr_mezz_bay_ridge_1",
+      "dnr_mezz_bay_ridge_2",
+      "dnr_mezz_bay_ridge_3",
+      "dnr_mezz_manhattan_1",
+      "dnr_mezz_manhattan_2",
+      "dnr_mezz_manhattan_3",
+      "passage_dnr",
+    ],
+    dnr_passage: ["passage_dnr", "passage_irt", "downtown_ramp_north", "downtown_ramp_south"],
+    under_irt: [
+      "under_west",
+      "under_downtown_1",
+      "under_downtown_2",
+      "under_express_1",
+      "under_express_2",
+      "under_express_3",
+      "under_uptown_1",
+      "under_uptown_2",
+      "bq_mezz_passage",
+    ],
+    bq_mezzanine: ["bq_mezz_passage", "bq_mezz_1", "bq_mezz_2"],
+    south_passage: ["south_downtown", "south_express", "south_bend"],
+    south_ramp: ["south_bend", "hall_west"],
+    uptown_passage: ["uptown_south", "uptown_bend"],
+    uptown_ramp: ["uptown_bend", "hall_east"],
+    hall: ["hall_west", "hall_east", "hall_bq"],
+    over_bq: ["over_bq_south", "over_bq_3", "over_bq_4"],
+  },
+  climbs: [
+    { between: ["bay_ridge_1", "dnr_mezz_bay_ridge_1"], by: "stairs" },
+    { between: ["bay_ridge_2", "dnr_mezz_bay_ridge_2"], by: "stairs" },
+    { between: ["bay_ridge_3", "dnr_mezz_bay_ridge_3"], by: "stairs" },
+    { between: ["manhattan_1", "dnr_mezz_manhattan_1"], by: "stairs" },
+    { between: ["manhattan_2", "dnr_mezz_manhattan_2"], by: "stairs" },
+    { between: ["manhattan_3", "dnr_mezz_manhattan_3"], by: "stairs" },
+    { between: ["passage_irt", "under_west"], by: "stairs" },
+    { between: ["downtown_1", "under_downtown_1"], by: "stairs" },
+    { between: ["downtown_2", "under_downtown_2"], by: "stairs" },
+    { between: ["express_1", "under_express_1"], by: "stairs" },
+    { between: ["express_2", "under_express_2"], by: "stairs" },
+    { between: ["express_3", "under_express_3"], by: "stairs" },
+    { between: ["uptown_1", "under_uptown_1"], by: "stairs" },
+    { between: ["uptown_2", "under_uptown_2"], by: "stairs" },
+    { between: ["bq_1", "bq_mezz_1"], by: "stairs" },
+    { between: ["bq_2", "bq_mezz_2"], by: "stairs" },
+    { between: ["downtown_south", "south_downtown"], by: "stairs" },
+    { between: ["express_south", "south_express"], by: "stairs" },
+    { between: ["hall_bq", "over_bq_south"], by: "stairs", level_m: 0 },
+    { between: ["bq_3", "over_bq_3"], by: "stairs" },
+    { between: ["bq_4", "over_bq_4"], by: "stairs" },
+  ],
+}

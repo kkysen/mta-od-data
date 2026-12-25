@@ -1,0 +1,127 @@
+// Chambers St/Brooklyn Bridge-City Hall, read from Candy Chan's drawing of the complex (Project Subway NYC).
+// `fit.py` holds every spot read from the page, and works out the shares and locations here.
+//
+// The drawing is an oblique view, so its page isn't used here.
+// The page's scale and slant come from the MTA's nine street stairs.
+// Each platform is where OSM has it, and the tops of its stairs are placed from it.
+// The drawing has the J/Z about 24 m farther northeast, next to the 4/5/6, than OSM does.
+//
+// Heights are measured from the street, using OSM's levels at 15.0 ft each,
+// as in `data/station_access.csv`: all four platforms are at level -2.
+// Assumed: every mezzanine is one level up, at -15.0 ft.
+// The MTA gives no rise for any of the elevators here.
+{
+  station: "Chambers St/Brooklyn Bridge-City Hall",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    downtown_456: {
+      way: "w905647493",
+      start: "south",
+      ft: -29.9,
+      stairs: {
+        downtown_south: 0.356,
+        downtown_bridge_south: 0.524,
+        downtown_bridge_north: 0.654,
+        downtown_north: 1.0,
+      },
+    },
+    uptown_456: {
+      way: "w905647492",
+      start: "south",
+      ft: -29.9,
+      stairs: {
+        uptown_south: 0.348,
+        uptown_bridge_south: 0.512,
+        uptown_bridge_north: 0.638,
+        uptown_north: 1.0,
+      },
+    },
+    broad_st: {
+      way: "w905647491",
+      start: "south",
+      ft: -29.9,
+      stairs: {
+        // Drawn in dashed lines under the mezzanine, so less certain.
+        broad_st_1: 0.083,
+        broad_st_2: 0.209,
+        broad_st_3: 0.749,
+      },
+    },
+    jamaica: {
+      way: "w905647488",
+      start: "south",
+      ft: -29.9,
+      stairs: {
+        jamaica_1: 0.031,
+        jamaica_2: 0.21,
+        jamaica_3: 0.747,
+        jamaica_4: 0.876,
+      },
+    },
+  },
+  points: {
+    // The south mezzanine, inside its fare gates.
+    south_downtown: { ft: -15.0, lat_lon: [40.71263, -74.004613] },
+    south_uptown: { ft: -15.0, lat_lon: [40.712543, -74.004535] },
+    // The bridge over the 4/5/6, which opens onto the J/Z's south mezzanine.
+    bridge_downtown_south: { ft: -15.0, lat_lon: [40.712954, -74.004243] },
+    bridge_downtown_north: { ft: -15.0, lat_lon: [40.712997, -74.004213] },
+    bridge_uptown_south: { ft: -15.0, lat_lon: [40.712875, -74.004166] },
+    bridge_uptown_north: { ft: -15.0, lat_lon: [40.712943, -74.004155] },
+    mezzanine_broad_st_1: { ft: -15.0, lat_lon: [40.712615, -74.004175] },
+    mezzanine_broad_st_2: { ft: -15.0, lat_lon: [40.712741, -74.004042] },
+    mezzanine_jamaica_1: { ft: -15.0, lat_lon: [40.712538, -74.004032] },
+    mezzanine_jamaica_2: { ft: -15.0, lat_lon: [40.712657, -74.0039] },
+    // The hall at the north end of the 4/5/6, and its passage to the J/Z.
+    north_downtown: { ft: -15.0, lat_lon: [40.713555, -74.003656] },
+    north_uptown: { ft: -15.0, lat_lon: [40.713525, -74.00354] },
+    passage_south: { ft: -15.0, lat_lon: [40.713594, -74.003495] },
+    passage_north: { ft: -15.0, lat_lon: [40.713891, -74.003345] },
+    // The J/Z's north mezzanine.
+    north_passage: { ft: -15.0, lat_lon: [40.713594, -74.003489] },
+    north_broad_st_3: { ft: -15.0, lat_lon: [40.713506, -74.003498] },
+    north_jamaica_3: { ft: -15.0, lat_lon: [40.713425, -74.003354] },
+    north_jamaica_4: { ft: -15.0, lat_lon: [40.71349, -74.003308] },
+  },
+  floors: {
+    south_mezzanine: ["south_downtown", "south_uptown"],
+    bridge_and_mezzanine: [
+      "bridge_downtown_south",
+      "bridge_downtown_north",
+      "bridge_uptown_south",
+      "bridge_uptown_north",
+      "mezzanine_broad_st_1",
+      "mezzanine_broad_st_2",
+      "mezzanine_jamaica_1",
+      "mezzanine_jamaica_2",
+    ],
+    north_hall: ["north_downtown", "north_uptown", "passage_south"],
+    north_passage: ["passage_south", "passage_north"],
+    north_mezzanine: [
+      "north_passage",
+      "north_broad_st_3",
+      "north_jamaica_3",
+      "north_jamaica_4",
+    ],
+  },
+  climbs: [
+    { between: ["south_downtown", "downtown_south"], by: "stairs" },
+    { between: ["south_uptown", "uptown_south"], by: "stairs" },
+    { between: ["bridge_downtown_south", "downtown_bridge_south"], by: "stairs" },
+    { between: ["bridge_downtown_north", "downtown_bridge_north"], by: "stairs" },
+    { between: ["bridge_uptown_south", "uptown_bridge_south"], by: "stairs" },
+    { between: ["bridge_uptown_north", "uptown_bridge_north"], by: "stairs" },
+    { between: ["north_downtown", "downtown_north"], by: "stairs" },
+    { between: ["north_uptown", "uptown_north"], by: "stairs" },
+    { between: ["mezzanine_broad_st_1", "broad_st_1"], by: "stairs" },
+    { between: ["mezzanine_broad_st_2", "broad_st_2"], by: "stairs" },
+    { between: ["mezzanine_jamaica_1", "jamaica_1"], by: "stairs" },
+    { between: ["mezzanine_jamaica_2", "jamaica_2"], by: "stairs" },
+    { between: ["north_broad_st_3", "broad_st_3"], by: "stairs" },
+    { between: ["north_jamaica_3", "jamaica_3"], by: "stairs" },
+    { between: ["north_jamaica_4", "jamaica_4"], by: "stairs" },
+    // A few steps where the passage meets the J/Z's mezzanine, whose height isn't known, so taken as level.
+    // The length is the drawing's, since its J/Z is 24 m from OSM's.
+    { between: ["passage_north", "north_passage"], by: "stairs", level_m: 9.6 },
+  ],
+}

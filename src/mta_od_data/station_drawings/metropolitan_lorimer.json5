@@ -1,0 +1,118 @@
+// Metropolitan Av/Lorimer St, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The G has a mezzanine along its whole length, with five stairs to each platform.
+// From its north end, inside the fare gates, a passage runs east to the west end of the L.
+// It meets the Canarsie-bound platform on the level.
+// Stairs partway along it go down to an underpass below the L's tracks,
+// and more stairs go up from there to the west end of the Manhattan-bound platform.
+// The L also has a mezzanine at Lorimer St, with one stair to each platform inside the gates.
+//
+// The drawing is an oblique view, fitted to OSM's platforms within 2.6 m.
+//
+// Heights are measured from the L's platforms.
+// The L's mezzanine is 11.0 ft above them, by the MTA's elevators (EL777 and EL778),
+// and the G's mezzanine is 10.2 ft above the G's platforms (EL780 and EL781).
+// Assumed: the G's mezzanine and the passage are level with the L's platforms,
+// as the drawing shows no steps between them.
+// By the MTA's elevators from the street (EL776 and EL779), they would be 6 ft higher
+// if the street were level between Union Av and Lorimer St.
+// Assumed: the underpass is 10.8 ft (3.3 m) down, as no source gives its height.
+{
+  station: "Metropolitan Av/Lorimer St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    queens_g: {
+      way: "w514856522",
+      start: "south",
+      ft: -10.2,
+      stairs: { queens_1: 0.89, queens_2: 0.77, queens_3: 0.29, queens_4: 0.17, queens_5: 0.03 },
+    },
+    church_av_g: {
+      way: "w514856523",
+      start: "south",
+      ft: -10.2,
+      stairs: {
+        church_av_1: 0.89,
+        church_av_2: 0.77,
+        church_av_3: 0.29,
+        church_av_4: 0.17,
+        church_av_5: 0.03,
+      },
+    },
+    manhattan_l: {
+      way: "w514856529",
+      start: "west",
+      ft: 0,
+      stairs: { manhattan_west: 0, manhattan_east: 0.86 },
+    },
+    canarsie_l: {
+      way: "w514856528",
+      start: "west",
+      ft: 0,
+      // The west end is where the passage meets the platform, not stairs.
+      stairs: { canarsie_west: 0, canarsie_east: 0.86 },
+    },
+  },
+  points: {
+    // The mezzanine ends of the G's stairs.
+    mezzanine_queens_1: { ft: 0, lat_lon: [40.713733, -73.951503] },
+    mezzanine_queens_2: { ft: 0, lat_lon: [40.713504, -73.951466] },
+    mezzanine_queens_3: { ft: 0, lat_lon: [40.71252, -73.951305] },
+    mezzanine_queens_4: { ft: 0, lat_lon: [40.71229, -73.951266] },
+    mezzanine_queens_5: { ft: 0, lat_lon: [40.712106, -73.951237] },
+    mezzanine_church_av_1: { ft: 0, lat_lon: [40.713715, -73.951636] },
+    mezzanine_church_av_2: { ft: 0, lat_lon: [40.713488, -73.951599] },
+    mezzanine_church_av_3: { ft: 0, lat_lon: [40.712506, -73.951439] },
+    mezzanine_church_av_4: { ft: 0, lat_lon: [40.712279, -73.951401] },
+    mezzanine_church_av_5: { ft: 0, lat_lon: [40.712096, -73.951371] },
+    // The gap between the fare gates at the mezzanine's north end, and the passage's turns.
+    between_gates: { ft: 0, lat_lon: [40.713819, -73.951587] },
+    passage_turn: { ft: 0, lat_lon: [40.713916, -73.951569] },
+    passage_bend: { ft: 0, lat_lon: [40.713981, -73.951462] },
+    // The G's and the L's parts of the drawing put this 7 m apart, so it is halfway.
+    underpass_top: { ft: 0, lat_lon: [40.71398, -73.951266] },
+    underpass_south: { ft: -10.8, lat_lon: [40.713954, -73.951229] },
+    underpass_north: { ft: -10.8, lat_lon: [40.714093, -73.951197] },
+    // The mezzanine at Lorimer St.
+    lorimer_manhattan: { ft: 11.0, lat_lon: [40.714148, -73.949447] },
+    lorimer_canarsie: { ft: 11.0, lat_lon: [40.71399, -73.949384] },
+  },
+  floors: {
+    g_mezzanine: [
+      "mezzanine_queens_1",
+      "mezzanine_queens_2",
+      "mezzanine_queens_3",
+      "mezzanine_queens_4",
+      "mezzanine_queens_5",
+      "mezzanine_church_av_1",
+      "mezzanine_church_av_2",
+      "mezzanine_church_av_3",
+      "mezzanine_church_av_4",
+      "mezzanine_church_av_5",
+      "between_gates",
+    ],
+    passage_1: ["between_gates", "passage_turn"],
+    passage_2: ["passage_turn", "passage_bend"],
+    passage_3: ["passage_bend", "underpass_top"],
+    passage_4: ["underpass_top", "canarsie_west"],
+    underpass: ["underpass_south", "underpass_north"],
+    lorimer_mezzanine: ["lorimer_manhattan", "lorimer_canarsie"],
+  },
+  climbs: [
+    { between: ["queens_1", "mezzanine_queens_1"], by: "stairs" },
+    { between: ["queens_2", "mezzanine_queens_2"], by: "stairs" },
+    { between: ["queens_3", "mezzanine_queens_3"], by: "stairs" },
+    { between: ["queens_4", "mezzanine_queens_4"], by: "stairs" },
+    { between: ["queens_5", "mezzanine_queens_5"], by: "stairs" },
+    { between: ["church_av_1", "mezzanine_church_av_1"], by: "stairs" },
+    { between: ["church_av_2", "mezzanine_church_av_2"], by: "stairs" },
+    { between: ["church_av_3", "mezzanine_church_av_3"], by: "stairs" },
+    { between: ["church_av_4", "mezzanine_church_av_4"], by: "stairs" },
+    { between: ["church_av_5", "mezzanine_church_av_5"], by: "stairs" },
+    { between: ["underpass_top", "underpass_south"], by: "stairs" },
+    // Two flights with a landing between them.
+    { between: ["underpass_north", "manhattan_west"], by: "stairs" },
+    { between: ["manhattan_east", "lorimer_manhattan"], by: "stairs" },
+    { between: ["canarsie_east", "lorimer_canarsie"], by: "stairs" },
+  ],
+}

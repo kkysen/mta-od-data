@@ -1,0 +1,175 @@
+// W 4 St-Wash Sq, read from Candy Chan's drawing of the station (Project Subway NYC),
+// an oblique view 800 px wide.
+// The A/C/E platforms are straight above the B/D/F/M's,
+// with one mezzanine between them, inside the fare gates.
+//
+// The page was fitted to OSM's platforms by an affine map, with a page shift for each level,
+// within 2.8 m at every platform end.
+// The mezzanine has no platform to fit, so its shift is taken as halfway between the two.
+//
+// Heights are measured from the A/C/E platforms.
+// The B/D/F/M is 24.6 ft down:
+// the MTA's elevators from one to the other rise 24 ft 7 3/4 in (EL334)
+// and 24 ft 6 3/4 in (EL335), as in `data/lifts.csv`.
+// No source gives the mezzanine's height, so it is assumed to be halfway, 12.3 ft down.
+// The drawing also puts it about halfway.
+//
+// Left out:
+// - The elevators, which the drawing doesn't show.
+// - A crossing at the south end of the A/C/E platforms, which isn't clear in the drawing.
+{
+  station: "W 4 St-Wash Sq",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    southbound_ace: {
+      way: "w552742165",
+      start: "north",
+      ft: 0,
+      stairs: {
+        southbound_ace_1: 0.154,
+        southbound_ace_2: 0.262,
+        southbound_ace_escalator: 0.371,
+        southbound_ace_4: 0.461,
+        southbound_ace_5: 0.58,
+        southbound_ace_6: 0.7,
+        southbound_ace_7: 0.819,
+        southbound_ace_8: 0.94,
+      },
+    },
+    northbound_ace: {
+      way: "w552742166",
+      start: "north",
+      ft: 0,
+      stairs: {
+        // The only stairs that go down toward the south.
+        northbound_ace_0: 0.006,
+        northbound_ace_1: 0.156,
+        northbound_ace_2: 0.265,
+        northbound_ace_escalator: 0.373,
+        northbound_ace_4: 0.461,
+        northbound_ace_5: 0.582,
+        northbound_ace_6: 0.7,
+        northbound_ace_7: 0.82,
+        northbound_ace_8: 0.94,
+      },
+    },
+    southbound_bdfm: {
+      way: "w552495904",
+      start: "north",
+      ft: -24.6,
+      stairs: {
+        southbound_bdfm_1: 0.036,
+        southbound_bdfm_2: 0.143,
+        southbound_bdfm_escalator: 0.282,
+        southbound_bdfm_5: 0.514,
+        southbound_bdfm_7: 0.7,
+        southbound_bdfm_8: 0.821,
+      },
+    },
+    northbound_bdfm: {
+      way: "w552495905",
+      start: "north",
+      ft: -24.6,
+      stairs: {
+        northbound_bdfm_1: 0.036,
+        northbound_bdfm_2: 0.144,
+        northbound_bdfm_escalator: 0.288,
+        northbound_bdfm_5: 0.515,
+        northbound_bdfm_7: 0.7,
+        northbound_bdfm_8: 0.821,
+      },
+    },
+  },
+  points: {
+    // The bottoms of the stairs from the A/C/E.
+    below_southbound_ace_1: { ft: -12.3, lat_lon: [40.73285, -74.000158] },
+    below_southbound_ace_2: { ft: -12.3, lat_lon: [40.732688, -74.000269] },
+    below_southbound_ace_4: { ft: -12.3, lat_lon: [40.732388, -74.000488] },
+    below_southbound_ace_5: { ft: -12.3, lat_lon: [40.732206, -74.00062] },
+    below_southbound_ace_6: { ft: -12.3, lat_lon: [40.732026, -74.00075] },
+    below_southbound_ace_7: { ft: -12.3, lat_lon: [40.731844, -74.000877] },
+    below_southbound_ace_8: { ft: -12.3, lat_lon: [40.731662, -74.001007] },
+    // The northbound side is mostly hidden in the drawing,
+    // so apart from the northernmost stairs,
+    // its points are the southbound side's, moved across by the distance between the platforms.
+    below_northbound_ace_0: { ft: -12.3, lat_lon: [40.732912, -73.999954] },
+    below_northbound_ace_1: { ft: -12.3, lat_lon: [40.732801, -74.000031] },
+    below_northbound_ace_2: { ft: -12.3, lat_lon: [40.732638, -74.000143] },
+    below_northbound_ace_4: { ft: -12.3, lat_lon: [40.732338, -74.000361] },
+    below_northbound_ace_5: { ft: -12.3, lat_lon: [40.732157, -74.000493] },
+    below_northbound_ace_6: { ft: -12.3, lat_lon: [40.731977, -74.000623] },
+    below_northbound_ace_7: { ft: -12.3, lat_lon: [40.731795, -74.00075] },
+    below_northbound_ace_8: { ft: -12.3, lat_lon: [40.731612, -74.00088] },
+    // The tops of the stairs to the B/D/F/M.
+    above_southbound_bdfm_1: { ft: -12.3, lat_lon: [40.732874, -74.00014] },
+    above_southbound_bdfm_2: { ft: -12.3, lat_lon: [40.732711, -74.000262] },
+    above_southbound_bdfm_5: { ft: -12.3, lat_lon: [40.732149, -74.000662] },
+    above_southbound_bdfm_7: { ft: -12.3, lat_lon: [40.731865, -74.000873] },
+    above_southbound_bdfm_8: { ft: -12.3, lat_lon: [40.731687, -74.000999] },
+    above_northbound_bdfm_1: { ft: -12.3, lat_lon: [40.732825, -74.000013] },
+    above_northbound_bdfm_2: { ft: -12.3, lat_lon: [40.732661, -74.000135] },
+    above_northbound_bdfm_5: { ft: -12.3, lat_lon: [40.7321, -74.000535] },
+    above_northbound_bdfm_7: { ft: -12.3, lat_lon: [40.731816, -74.000746] },
+    above_northbound_bdfm_8: { ft: -12.3, lat_lon: [40.731638, -74.000872] },
+  },
+  floors: {
+    mezzanine: [
+      "below_southbound_ace_1",
+      "below_southbound_ace_2",
+      "below_southbound_ace_4",
+      "below_southbound_ace_5",
+      "below_southbound_ace_6",
+      "below_southbound_ace_7",
+      "below_southbound_ace_8",
+      "below_northbound_ace_0",
+      "below_northbound_ace_1",
+      "below_northbound_ace_2",
+      "below_northbound_ace_4",
+      "below_northbound_ace_5",
+      "below_northbound_ace_6",
+      "below_northbound_ace_7",
+      "below_northbound_ace_8",
+      "above_southbound_bdfm_1",
+      "above_southbound_bdfm_2",
+      "above_southbound_bdfm_5",
+      "above_southbound_bdfm_7",
+      "above_southbound_bdfm_8",
+      "above_northbound_bdfm_1",
+      "above_northbound_bdfm_2",
+      "above_northbound_bdfm_5",
+      "above_northbound_bdfm_7",
+      "above_northbound_bdfm_8",
+    ],
+  },
+  climbs: [
+    // ES326 and ES325, which only run up.
+    // The ends are drawn about 4 m farther apart than the climb covers.
+    { between: ["southbound_bdfm_escalator", "southbound_ace_escalator"], by: "escalators", one_way: true, level_m: 4 },
+    { between: ["northbound_bdfm_escalator", "northbound_ace_escalator"], by: "escalators", one_way: true, level_m: 4 },
+    { between: ["southbound_ace_1", "below_southbound_ace_1"], by: "stairs" },
+    { between: ["southbound_ace_2", "below_southbound_ace_2"], by: "stairs" },
+    { between: ["southbound_ace_4", "below_southbound_ace_4"], by: "stairs" },
+    { between: ["southbound_ace_5", "below_southbound_ace_5"], by: "stairs" },
+    { between: ["southbound_ace_6", "below_southbound_ace_6"], by: "stairs" },
+    { between: ["southbound_ace_7", "below_southbound_ace_7"], by: "stairs" },
+    { between: ["southbound_ace_8", "below_southbound_ace_8"], by: "stairs" },
+    { between: ["northbound_ace_0", "below_northbound_ace_0"], by: "stairs" },
+    { between: ["northbound_ace_1", "below_northbound_ace_1"], by: "stairs" },
+    { between: ["northbound_ace_2", "below_northbound_ace_2"], by: "stairs" },
+    { between: ["northbound_ace_4", "below_northbound_ace_4"], by: "stairs" },
+    { between: ["northbound_ace_5", "below_northbound_ace_5"], by: "stairs" },
+    { between: ["northbound_ace_6", "below_northbound_ace_6"], by: "stairs" },
+    { between: ["northbound_ace_7", "below_northbound_ace_7"], by: "stairs" },
+    { between: ["northbound_ace_8", "below_northbound_ace_8"], by: "stairs" },
+    { between: ["above_southbound_bdfm_1", "southbound_bdfm_1"], by: "stairs" },
+    { between: ["above_southbound_bdfm_2", "southbound_bdfm_2"], by: "stairs" },
+    { between: ["above_southbound_bdfm_5", "southbound_bdfm_5"], by: "stairs" },
+    { between: ["above_southbound_bdfm_7", "southbound_bdfm_7"], by: "stairs" },
+    { between: ["above_southbound_bdfm_8", "southbound_bdfm_8"], by: "stairs" },
+    { between: ["above_northbound_bdfm_1", "northbound_bdfm_1"], by: "stairs" },
+    { between: ["above_northbound_bdfm_2", "northbound_bdfm_2"], by: "stairs" },
+    { between: ["above_northbound_bdfm_5", "northbound_bdfm_5"], by: "stairs" },
+    { between: ["above_northbound_bdfm_7", "northbound_bdfm_7"], by: "stairs" },
+    { between: ["above_northbound_bdfm_8", "northbound_bdfm_8"], by: "stairs" },
+  ],
+}

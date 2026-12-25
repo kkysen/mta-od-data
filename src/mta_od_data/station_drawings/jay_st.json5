@@ -1,0 +1,108 @@
+// Jay St-MetroTech, read from Candy Chan's drawing of the complex (Project Subway NYC).
+// The A/C/F has two island platforms, and the R has one, running east from their north-south line.
+// The main mezzanine is over the middle and south of the A/C/F,
+// and has a passage east to the R.
+// Stairs and escalators go from the passage down to the R's west end:
+// one escalator from the start of the passage,
+// one from the end of a longer upper passage,
+// and stairs, in four flights, by way of a lower passage.
+// The north mezzanine is over the north end of the A/C/F only.
+// The R's two eastern mezzanines aren't joined to the rest except by the R's platform,
+// so no walk between platforms uses them, and they are left out.
+//
+// The drawing is an oblique view, so its spots were turned into locations separately,
+// by an affine map with a shift for each level, fitted to the ends of OSM's platforms.
+// It misses them by up to 3.6 m, since the A/C/F platforms are drawn 7 m too far apart.
+//
+// Heights are measured from the main mezzanine.
+// The R is 25 ft 10 in down by one escalator (ES356 in `data/lifts.csv`),
+// and 24 ft 4 in by the other (ES357),
+// so the top of ES357 is taken as 1.5 ft lower, down a gentle slope along its passage.
+// That slope is assumed, as is which escalator is which:
+// ES356 is taken as the western one, since the MTA lists it farther west.
+//
+// The MTA gives no height for the A/C/F's elevators (EL707 and EL708).
+// OSM has the A/C/F at level -2 and the R at level -3,
+// so with the mezzanine assumed to be at -1, the A/C/F is half as far down as the R: 12.9 ft.
+{
+  station: "Jay St-MetroTech",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    southbound_acf: {
+      way: "w904597216",
+      start: "south",
+      ft: -12.9,
+      stairs: { southbound_main: 0.302, southbound_north_1: 0.825, southbound_north_2: 0.907 },
+    },
+    northbound_acf: {
+      way: "w904597215",
+      start: "south",
+      ft: -12.9,
+      stairs: { northbound_main: 0.303, northbound_north_1: 0.825, northbound_north_2: 0.904 },
+    },
+    r: {
+      way: "w904597698",
+      start: "west",
+      ft: -25.9,
+      stairs: { r_escalator_west: 0.055, r_stairs: 0.172, r_escalator_east: 0.262 },
+    },
+  },
+  points: {
+    main_southbound: { ft: 0, lat_lon: [40.69224, -73.98742] },
+    main_northbound: { ft: 0, lat_lon: [40.69223, -73.987188] },
+    // Where the main mezzanine's edge meets the passage to the R.
+    main_corner: { ft: 0, lat_lon: [40.692347, -73.987222] },
+    north_southbound_1: { ft: 0, lat_lon: [40.693098, -73.987362] },
+    north_southbound_2: { ft: 0, lat_lon: [40.693231, -73.987356] },
+    north_northbound_1: { ft: 0, lat_lon: [40.693091, -73.987144] },
+    north_northbound_2: { ft: 0, lat_lon: [40.693223, -73.987135] },
+    passage_escalator_west: { ft: 0, lat_lon: [40.692351, -73.987111] },
+    passage_stairs: { ft: 0, lat_lon: [40.692407, -73.987105] },
+    passage_escalator_east: { ft: -1.5, lat_lon: [40.692352, -73.986666] },
+    // The four flights by way of the lower passage.
+    // Each is assumed to be a quarter of the way down, as they are drawn about equal.
+    upper_landing_west: { ft: -6.5, lat_lon: [40.692406, -73.987059] },
+    upper_landing_east: { ft: -6.5, lat_lon: [40.692399, -73.987034] },
+    lower_passage_west: { ft: -12.9, lat_lon: [40.692404, -73.987] },
+    lower_passage_circle: { ft: -12.9, lat_lon: [40.692377, -73.986905] },
+    lower_passage_east: { ft: -12.9, lat_lon: [40.692356, -73.986799] },
+    lower_landing_west: { ft: -19.4, lat_lon: [40.69235, -73.986755] },
+    lower_landing_east: { ft: -19.4, lat_lon: [40.692358, -73.986739] },
+  },
+  floors: {
+    main_mezzanine: ["main_southbound", "main_northbound", "main_corner"],
+    // The upper passage's gentle slope is counted as level walking.
+    passage: [
+      "main_corner",
+      "passage_escalator_west",
+      "passage_stairs",
+      "passage_escalator_east",
+    ],
+    north_mezzanine: [
+      "north_southbound_1",
+      "north_southbound_2",
+      "north_northbound_1",
+      "north_northbound_2",
+    ],
+    upper_landing: ["upper_landing_west", "upper_landing_east"],
+    lower_passage_1: ["lower_passage_west", "lower_passage_circle"],
+    lower_passage_2: ["lower_passage_circle", "lower_passage_east"],
+    lower_landing: ["lower_landing_west", "lower_landing_east"],
+  },
+  climbs: [
+    { between: ["main_southbound", "southbound_main"], by: "stairs" },
+    { between: ["main_northbound", "northbound_main"], by: "stairs" },
+    { between: ["north_southbound_1", "southbound_north_1"], by: "stairs" },
+    { between: ["north_southbound_2", "southbound_north_2"], by: "stairs" },
+    { between: ["north_northbound_1", "northbound_north_1"], by: "stairs" },
+    { between: ["north_northbound_2", "northbound_north_2"], by: "stairs" },
+    // The MTA says ES356 goes down and ES357 goes up,
+    // but this format can only say that escalators run both ways.
+    { between: ["passage_escalator_west", "r_escalator_west"], by: "escalators", one_way: true },
+    { between: ["r_escalator_east", "passage_escalator_east"], by: "escalators", one_way: true },
+    { between: ["passage_stairs", "upper_landing_west"], by: "stairs" },
+    { between: ["upper_landing_east", "lower_passage_west"], by: "stairs" },
+    { between: ["lower_passage_east", "lower_landing_west"], by: "stairs" },
+    { between: ["lower_landing_east", "r_stairs"], by: "stairs" },
+  ],
+}

@@ -1,0 +1,120 @@
+// 161 St-Yankee Stadium, read from Candy Chan's drawing of the complex (Project Subway NYC).
+//
+// The 4 is elevated, over an upper mezzanine, and the B/D is underground, under a lower mezzanine.
+// Each of the 4's platforms has two stairs down to the upper mezzanine.
+// Two escalators, one each way, and stairs beside them join the two mezzanines, inside the fare gates.
+// The lower mezzanine has stairs down to each of the B/D's platforms.
+// A separate mezzanine at the B/D's east end joins only its two platforms.
+//
+// Spots come from an affine fit of the page to the platforms' ends in OSM. The fit is bad:
+// up to 9.4 m off at the ends, 4.6 m rms, and it needs the B/D shifted 26 m sideways from the 4.
+// The drawing puts the B/D's platforms about 26 m too far east under the 4, compared with OSM.
+// So the mezzanines and the B/D's stairs near the 4 are placed from the 4 alone,
+// which puts the elevators and street stairs there up to 15 m from where the MTA lists them.
+// The far east mezzanine is placed by the B/D's platforms.
+//
+// Heights are measured from the street, from the rises in `data/lifts.csv`:
+// - EL131 falls 15' 11" from the street to the lower mezzanine.
+// - EL134 and EL135 fall 10' 3" and 10' 2" from there to the B/D's platforms.
+// - ES113 and ES114 rise 30' 9" from the lower mezzanine to the upper one.
+// - EL132 rises 38' 6" from the lower mezzanine to the Woodlawn-bound 4.
+//   OSM's level 2 would put the 4 at 29.9 ft.
+// - The Manhattan-bound 4 is assumed level with the Woodlawn-bound one.
+//   EL133, which serves it, rises 41' 4", but from which level is unclear.
+// - The east mezzanine is assumed level with the lower one.
+{
+  station: "161 St-Yankee Stadium",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    manhattan_4: {
+      way: "w425510319",
+      start: "south",
+      ft: 22.6,
+      stairs: { manhattan_4_south: 0.38, manhattan_4_north: 0.425 },
+    },
+    woodlawn_4: {
+      way: "w425510320",
+      start: "south",
+      ft: 22.6,
+      stairs: { woodlawn_4_south: 0.26, woodlawn_4_north: 0.366 },
+    },
+    manhattan_bd: {
+      way: "w676097001",
+      start: "west",
+      ft: -26.2,
+      stairs: { manhattan_bd_west: 0.579, manhattan_bd_middle: 0.628, manhattan_bd_east: 0.958 },
+    },
+    norwood_bd: {
+      way: "w676097000",
+      start: "west",
+      ft: -26.1,
+      stairs: { norwood_bd_west: 0.587, norwood_bd_east: 0.933 },
+    },
+  },
+  points: {
+    // Where the stairs from the 4 meet the upper mezzanine.
+    upper_woodlawn_4_north: { ft: 14.8, lat_lon: [40.827745, -73.925829] },
+    upper_woodlawn_4_south: { ft: 14.8, lat_lon: [40.827728, -73.925846] },
+    upper_manhattan_4_south: { ft: 14.8, lat_lon: [40.827753, -73.926116] },
+    upper_manhattan_4_north: { ft: 14.8, lat_lon: [40.827827, -73.926072] },
+    // The way to the escalators goes around the fare gates and the street stairs' opening.
+    gate_end: { ft: 14.8, lat_lon: [40.827692, -73.925854] },
+    opening_west: { ft: 14.8, lat_lon: [40.827657, -73.92586] },
+    opening_south: { ft: 14.8, lat_lon: [40.827649, -73.925835] },
+    escalators_top: { ft: 14.8, lat_lon: [40.827595, -73.925749] },
+    stairs_top: { ft: 14.8, lat_lon: [40.827612, -73.925739] },
+    // Where the escalators and the stairs beside them meet the lower mezzanine.
+    escalators_bottom: { ft: -15.9, lat_lon: [40.827537, -73.925539] },
+    stairs_bottom: { ft: -15.9, lat_lon: [40.82756, -73.925531] },
+    // Where the stairs from the B/D meet the lower mezzanine.
+    lower_norwood_bd: { ft: -15.9, lat_lon: [40.827642, -73.925427] },
+    lower_manhattan_bd_west: { ft: -15.9, lat_lon: [40.827872, -73.925373] },
+    lower_manhattan_bd_middle: { ft: -15.9, lat_lon: [40.827835, -73.925241] },
+    // Where the stairs from the B/D meet the east mezzanine.
+    east_norwood_bd: { ft: -15.9, lat_lon: [40.827367, -73.924571] },
+    east_manhattan_bd: { ft: -15.9, lat_lon: [40.827496, -73.924499] },
+  },
+  floors: {
+    // Under the 4, between its stairs and west of the fare gates.
+    under_4: [
+      "upper_manhattan_4_south",
+      "upper_manhattan_4_north",
+      "upper_woodlawn_4_north",
+      "upper_woodlawn_4_south",
+      "gate_end",
+    ],
+    upper_west: [
+      "upper_manhattan_4_south",
+      "upper_manhattan_4_north",
+      "gate_end",
+      "opening_west",
+    ],
+    around_opening: ["opening_west", "opening_south"],
+    upper_east: ["opening_south", "escalators_top", "stairs_top"],
+    lower: [
+      "escalators_bottom",
+      "stairs_bottom",
+      "lower_norwood_bd",
+      "lower_manhattan_bd_west",
+      "lower_manhattan_bd_middle",
+    ],
+    east: ["east_norwood_bd", "east_manhattan_bd"],
+  },
+  climbs: [
+    // Level distances are the stairs' drawn length, less what their climb covers,
+    // since the drawing puts the B/D's platforms in the wrong place.
+    // The Manhattan-bound 4's stairs are assumed as long as the Woodlawn-bound ones.
+    { between: ["manhattan_4_south", "upper_manhattan_4_south"], by: "stairs", level_m: 3.8 },
+    { between: ["manhattan_4_north", "upper_manhattan_4_north"], by: "stairs", level_m: 3.8 },
+    { between: ["woodlawn_4_south", "upper_woodlawn_4_south"], by: "stairs", level_m: 3.9 },
+    { between: ["woodlawn_4_north", "upper_woodlawn_4_north"], by: "stairs", level_m: 3.8 },
+    // ES113 runs up and ES114 down, by their notes in `data/lifts.csv`.
+    { between: ["escalators_bottom", "escalators_top"], by: "escalators" },
+    { between: ["stairs_bottom", "stairs_top"], by: "stairs" },
+    { between: ["lower_norwood_bd", "norwood_bd_west"], by: "stairs", level_m: 0.1 },
+    { between: ["lower_manhattan_bd_west", "manhattan_bd_west"], by: "stairs", level_m: 2.4 },
+    { between: ["lower_manhattan_bd_middle", "manhattan_bd_middle"], by: "stairs", level_m: 0.2 },
+    { between: ["east_norwood_bd", "norwood_bd_east"], by: "stairs", level_m: 0 },
+    { between: ["east_manhattan_bd", "manhattan_bd_east"], by: "stairs", level_m: 0 },
+  ],
+}

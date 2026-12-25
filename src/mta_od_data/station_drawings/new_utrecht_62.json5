@@ -1,0 +1,91 @@
+// New Utrecht Av/62 St, read from Candy Chan's drawing of the complex (Project Subway NYC):
+// the D is elevated over New Utrecht Av, and the N is in an open cut.
+// A mezzanine hangs under the south end of the D's platforms,
+// with stairs up to each of them.
+// A passage leads from it to stairs down to the N's station house, inside its fare gates,
+// and stairs lead from there down to each N platform.
+// A second house, at the N's south end, joins the two N platforms inside its gates.
+//
+// The page, fitted to OSM's platforms, is within 3.9 m of their ends (2.0 m rms),
+// leaving out the north end of the Manhattan-bound N platform:
+// OSM stops it about 40 m short of the other N platform,
+// though the MTA puts its elevator (EL738) past there, and the drawing has both ending together.
+// So its shares are of the platform as drawn, and its north stairs give their own level distance.
+//
+// Left out: the mezzanine at the D's north end.
+// It lies under both platforms, but the drawing doesn't show clearly
+// whether its fare gates let riders cross from one to the other. OSM says they can.
+//
+// Heights are measured from the street, using OSM's levels at 15.0 ft each,
+// as `data/station_access.csv` does for both stations.
+// The MTA gives no rises for the elevators here.
+{
+  station: "New Utrecht Av/62 St",
+  source: "https://www.projectsubwaynyc.com/",
+  platforms: {
+    coney_island_d: {
+      way: "w427044441",
+      start: "south",
+      // OSM level 2, as in `data/station_access.csv`.
+      ft: 29.9,
+      stairs: { coney_island_d_south: 0.147 },
+    },
+    manhattan_d: {
+      way: "w427044442",
+      start: "south",
+      ft: 29.9,
+      stairs: { manhattan_d_south: 0.148 },
+    },
+    coney_island_n: {
+      way: "w508250586",
+      start: "south",
+      // OSM level -1, as in `data/station_access.csv`.
+      ft: -15.0,
+      stairs: { coney_island_n_south: 0.08, coney_island_n_north: 0.878 },
+    },
+    manhattan_n: {
+      way: "w508250582",
+      start: "south",
+      ft: -15.0,
+      stairs: { manhattan_n_south: 0.08, manhattan_n_north: 0.876 },
+    },
+  },
+  points: {
+    // The bottoms of the D's stairs, which run down toward the south. OSM level 1.
+    mezzanine_coney_island: { ft: 15.0, lat_lon: [40.625829, -73.99713] },
+    mezzanine_manhattan: { ft: 15.0, lat_lon: [40.625815, -73.99704] },
+    // Where the passage leaves the mezzanine and turns.
+    passage_bend: { ft: 15.0, lat_lon: [40.625819, -73.997056] },
+    // The stairs from the passage to the house, where OSM has them,
+    // 6 and 7 m from where the drawing does.
+    passage_stairs_top: { ft: 15.0, lat_lon: [40.625667, -73.997005] },
+    passage_stairs_bottom: { ft: 0, lat_lon: [40.625565, -73.996888] },
+    // The tops of the N's north stairs: OSM's for the first, the drawing's for the second.
+    north_house_coney_island: { ft: 0, lat_lon: [40.62552, -73.996937] },
+    north_house_manhattan: { ft: 0, lat_lon: [40.625557, -73.996712] },
+    // The tops of the N's south stairs, where OSM has them.
+    south_house_coney_island: { ft: 0, lat_lon: [40.624096, -73.995964] },
+    south_house_manhattan: { ft: 0, lat_lon: [40.624224, -73.9957] },
+  },
+  floors: {
+    mezzanine: ["mezzanine_coney_island", "mezzanine_manhattan", "passage_bend"],
+    passage: ["passage_bend", "passage_stairs_top"],
+    north_house: [
+      "passage_stairs_bottom",
+      "north_house_coney_island",
+      "north_house_manhattan",
+    ],
+    south_house: ["south_house_coney_island", "south_house_manhattan"],
+  },
+  climbs: [
+    { between: ["mezzanine_coney_island", "coney_island_d_south"], by: "stairs" },
+    { between: ["mezzanine_manhattan", "manhattan_d_south"], by: "stairs" },
+    { between: ["passage_stairs_top", "passage_stairs_bottom"], by: "stairs" },
+    { between: ["north_house_coney_island", "coney_island_n_north"], by: "stairs" },
+    // OSM's platform is too short to place the bottom of these.
+    // The drawing has their ends closer than the stairs' own run.
+    { between: ["north_house_manhattan", "manhattan_n_north"], by: "stairs", level_m: 0 },
+    { between: ["south_house_coney_island", "coney_island_n_south"], by: "stairs" },
+    { between: ["south_house_manhattan", "manhattan_n_south"], by: "stairs" },
+  ],
+}
