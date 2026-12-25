@@ -1,6 +1,7 @@
 """Test walks derived from hand-read station drawings, on a small made-up station."""
 
 import csv
+from copy import deepcopy
 
 import numpy as np
 from shapely.geometry import box
@@ -14,6 +15,7 @@ from mta_od_data.drawn_walks import (
     load,
     to_ground,
 )
+from mta_od_data.lidar import ELEVATOR_SECS
 from mta_od_data.osm_walks import Platforms
 
 # Two platforms 100 m long, 20 m apart, and a mezzanine 11 ft over them.
@@ -76,6 +78,49 @@ def test_a_page_fits_the_ground() -> None:
     ground = np.array([(5, 5), (5, 10), (15, 10)])
     fit = fit_page(page, ground)
     assert np.allclose(to_ground(fit, (10, 20)), (15, 10))
+
+
+def test_a_one_way_escalator_is_only_ridden_its_way() -> None:
+    drawing = deepcopy(DRAWING)
+    drawing["climbs"][0]["by"] = "escalators"
+    drawing["climbs"][0]["one_way"] = True
+    walks = {(a, b) for a, b, _ in drawn_walks(drawing, platforms())}
+    assert walks == {("w1", "w2")}
+
+
+def test_an_elevator_counts_as_a_ride() -> None:
+    drawing = deepcopy(DRAWING)
+    drawing["climbs"][0]["by"] = "elevator"
+    for _, _, way in drawn_walks(drawing, platforms()):
+        assert way.walk.elevators == 1
+        assert way.walk.secs() > ELEVATOR_SECS
+
+
+def test_two_ways_that_take_the_same_time() -> None:
+    drawing = deepcopy(DRAWING)
+    drawing["climbs"] += drawing["climbs"]
+    assert len(drawn_walks(drawing, platforms())) == 2
+
+
+def test_a_walk_crosses_another_platform() -> None:
+    """A third platform, joined only to the north one, 50 m along it."""
+    drawing = deepcopy(DRAWING)
+    drawing["platforms"]["north"]["stairs"]["to_far"] = 0.25
+    drawing["platforms"]["far"] = {
+        "way": "w3",
+        "start": "west",
+        "ft": 0,
+        "stairs": {"far_stairs": 0.75},
+    }
+    drawing["climbs"].append(
+        {"between": ("to_far", "far_stairs"), "by": "stairs", "level_m": 5}
+    )
+    outlines = platforms()
+    outlines.outlines["w3"] = box(0, 23, 100, 27)
+    walks = {(a, b): w for a, b, w in drawn_walks(drawing, outlines)}
+    # 20 m across the mezzanine, 50 m along the north platform, and 5 m past it.
+    assert round(walks["w1", "w3"].walk.metres) == 75
+    assert ("w3", "w1") in walks
 
 
 def test_every_table_is_in_the_walks() -> None:
