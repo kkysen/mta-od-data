@@ -17,178 +17,182 @@ text {
 .s1 { fill: var(--s1); }
 .s2 { fill: var(--s2); }
 .s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Average Load by Route in Its Peak Hour, Peak Direction</text>
-<text x="16.0" y="51.0">Average Thursday with fare evaders, 2026-10-15; all, 47% and 31%</text>
+<text x="16" y="31" class="title">Average Load by Route in Its Peak Hour, Peak Direction</text>
+<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 47% and 31%</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
-<text x="34.0" y="74.0">Average rider&#x27;s train</text>
+<text x="34" y="74">Average rider&#x27;s train</text>
 <rect class="s1" x="184.2" y="64" width="12" height="12" rx="2"/>
-<text x="202.2" y="74.0">Average train</text>
-<text x="58.1" y="118.0" class="head" text-anchor="end">Route</text>
-<text x="169.7" y="118.0" class="head" text-anchor="end">Peak Hour</text>
-<text x="450.0" y="102.0" class="head" text-anchor="middle">% of AW2</text>
-<text x="450.0" y="1012.0" class="head" text-anchor="middle">% of AW2</text>
+<text x="202.2" y="74">Average train</text>
+<text x="58.1" y="118" class="head" text-anchor="end">Route</text>
+<text x="169.7" y="118" class="head" text-anchor="end">Peak Hour</text>
+<text x="450" y="102" class="head" text-anchor="middle">% of AW2</text>
+<text x="450" y="1012" class="head" text-anchor="middle">% of AW2</text>
 <line class="grid" x1="187.7" x2="187.7" y1="124" y2="978"/>
-<text x="187.7" y="118.0" text-anchor="middle">0%</text>
-<text x="187.7" y="994.0" text-anchor="middle">0%</text>
+<text x="187.7" y="118" text-anchor="middle">0%</text>
+<text x="187.7" y="994" text-anchor="middle">0%</text>
 <line class="grid" x1="362.6" x2="362.6" y1="124" y2="978"/>
-<text x="362.6" y="118.0" text-anchor="middle">20%</text>
-<text x="362.6" y="994.0" text-anchor="middle">20%</text>
+<text x="362.6" y="118" text-anchor="middle">20%</text>
+<text x="362.6" y="994" text-anchor="middle">20%</text>
 <line class="grid" x1="537.5" x2="537.5" y1="124" y2="978"/>
-<text x="537.5" y="118.0" text-anchor="middle">40%</text>
-<text x="537.5" y="994.0" text-anchor="middle">40%</text>
+<text x="537.5" y="118" text-anchor="middle">40%</text>
+<text x="537.5" y="994" text-anchor="middle">40%</text>
 <line class="grid" x1="712.4" x2="712.4" y1="124" y2="978"/>
-<text x="712.4" y="118.0" text-anchor="middle">60%</text>
-<text x="712.4" y="994.0" text-anchor="middle">60%</text>
-<circle cx="50.1" cy="145.0" r="7.5" fill="#799534"/><text x="50.1" y="148.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<text x="169.7" y="149.0" class="label" text-anchor="end">5:13 to 6:13 PM</text>
-<path class="s0" d="M187.7,132.0h520.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-520.7z"><title>G 5:13 to 6:13 PM, Average rider&#x27;s train: 60%</title></path>
-<text x="716.4" y="142.0">60%</text>
-<path class="s1" d="M187.7,146.0h407.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-407.0z"><title>G 5:13 to 6:13 PM, Average train: 47%</title></path>
-<text x="602.7" y="156.0">47%</text>
-<circle cx="50.1" cy="179.0" r="7.5" fill="#7c858c"/><text x="50.1" y="182.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<text x="169.7" y="183.0" class="label" text-anchor="end">8:08 to 9:08 AM</text>
-<path class="s0" d="M187.7,166.0h512.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-512.0z"><title>L 8:08 to 9:08 AM, Average rider&#x27;s train: 59%</title></path>
-<text x="707.7" y="176.0">59%</text>
-<path class="s1" d="M187.7,180.0h380.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-380.8z"><title>L 8:08 to 9:08 AM, Average train: 44%</title></path>
-<text x="576.5" y="190.0">44%</text>
-<circle cx="50.1" cy="213.0" r="7.5" fill="#eb6800"/><text x="50.1" y="216.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="169.7" y="217.0" class="label" text-anchor="end">8:05 to 9:05 AM</text>
-<path class="s0" d="M187.7,200.0h503.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-503.2z"><title>F 8:05 to 9:05 AM, Average rider&#x27;s train: 58%</title></path>
-<text x="698.9" y="210.0">58%</text>
-<path class="s1" d="M187.7,214.0h240.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-240.9z"><title>F 8:05 to 9:05 AM, Average train: 28%</title></path>
-<text x="436.6" y="224.0">28%</text>
-<circle cx="50.1" cy="247.0" r="7.5" fill="#d82233"/><text x="50.1" y="250.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<text x="169.7" y="251.0" class="label" text-anchor="end">8:10 to 9:10 AM</text>
-<path class="s0" d="M187.7,234.0h468.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-468.2z"><title>2 8:10 to 9:10 AM, Average rider&#x27;s train: 54%</title></path>
-<text x="663.9" y="244.0">54%</text>
-<path class="s1" d="M187.7,248.0h267.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.1z"><title>2 8:10 to 9:10 AM, Average train: 31%</title></path>
-<text x="462.8" y="258.0">31%</text>
-<circle cx="50.1" cy="281.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="284.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<text x="169.7" y="285.0" class="label" text-anchor="end">5:14 to 6:14 PM</text>
-<path class="s0" d="M187.7,268.0h468.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-468.2z"><title>Q 5:14 to 6:14 PM, Average rider&#x27;s train: 54%</title></path>
-<text x="663.9" y="278.0">54%</text>
-<path class="s1" d="M187.7,282.0h337.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-337.1z"><title>Q 5:14 to 6:14 PM, Average train: 39%</title></path>
-<text x="532.8" y="292.0">39%</text>
-<circle cx="50.1" cy="315.0" r="7.5" fill="#0062cf"/><text x="50.1" y="318.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<text x="169.7" y="319.0" class="label" text-anchor="end">7:36 to 8:36 AM</text>
-<path class="s0" d="M187.7,302.0h450.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-450.7z"><title>E 7:36 to 8:36 AM, Average rider&#x27;s train: 52%</title></path>
-<text x="646.4" y="312.0">52%</text>
-<path class="s1" d="M187.7,316.0h337.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-337.1z"><title>E 7:36 to 8:36 AM, Average train: 39%</title></path>
-<text x="532.8" y="326.0">39%</text>
-<circle cx="50.1" cy="349.0" r="7.5" fill="#009952"/><text x="50.1" y="352.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<text x="169.7" y="353.0" class="label" text-anchor="end">7:23 to 8:23 AM</text>
-<path class="s0" d="M187.7,336.0h433.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-433.3z"><title>4 7:23 to 8:23 AM, Average rider&#x27;s train: 50%</title></path>
-<text x="628.9" y="346.0">50%</text>
-<path class="s1" d="M187.7,350.0h310.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-310.8z"><title>4 7:23 to 8:23 AM, Average train: 36%</title></path>
-<text x="506.5" y="360.0">36%</text>
-<circle cx="50.1" cy="383.0" r="7.5" fill="#009952"/><text x="50.1" y="386.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<text x="169.7" y="387.0" class="label" text-anchor="end">7:27 to 8:27 AM</text>
-<path class="s0" d="M187.7,370.0h424.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-424.5z"><title>5 7:27 to 8:27 AM, Average rider&#x27;s train: 49%</title></path>
-<text x="620.2" y="380.0">49%</text>
-<path class="s1" d="M187.7,384.0h293.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-293.3z"><title>5 7:27 to 8:27 AM, Average train: 34%</title></path>
-<text x="489.0" y="394.0">34%</text>
-<circle cx="50.1" cy="417.0" r="7.5" fill="#7c858c"/><text x="50.1" y="420.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<text x="169.7" y="421.0" class="label" text-anchor="end">5:09 to 6:09 PM</text>
-<path class="s0" d="M187.7,404.0h424.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-424.5z"><title>GS 5:09 to 6:09 PM, Average rider&#x27;s train: 49%</title></path>
-<text x="620.2" y="414.0">49%</text>
-<path class="s1" d="M187.7,418.0h389.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-389.5z"><title>GS 5:09 to 6:09 PM, Average train: 45%</title></path>
-<text x="585.2" y="428.0">45%</text>
-<circle cx="50.1" cy="451.0" r="7.5" fill="#eb6800"/><text x="50.1" y="454.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<text x="169.7" y="455.0" class="label" text-anchor="end">8:05 to 9:05 AM</text>
-<path class="s0" d="M187.7,438.0h415.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-415.8z"><title>B 8:05 to 9:05 AM, Average rider&#x27;s train: 48%</title></path>
-<text x="611.5" y="448.0">48%</text>
-<path class="s1" d="M187.7,452.0h249.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-249.6z"><title>B 8:05 to 9:05 AM, Average train: 29%</title></path>
-<text x="445.3" y="462.0">29%</text>
-<circle cx="50.1" cy="485.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="488.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<text x="169.7" y="489.0" class="label" text-anchor="end">7:39 to 8:39 AM</text>
-<path class="s0" d="M187.7,472.0h407.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-407.0z"><title>N 7:39 to 8:39 AM, Average rider&#x27;s train: 47%</title></path>
-<text x="602.7" y="482.0">47%</text>
-<path class="s1" d="M187.7,486.0h275.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-275.8z"><title>N 7:39 to 8:39 AM, Average train: 32%</title></path>
-<text x="471.5" y="496.0">32%</text>
-<circle cx="50.1" cy="519.0" r="7.5" fill="#d82233"/><text x="50.1" y="522.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<text x="169.7" y="523.0" class="label" text-anchor="end">5:03 to 6:03 PM</text>
-<path class="s0" d="M187.7,506.0h407.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-407.0z"><title>3 5:03 to 6:03 PM, Average rider&#x27;s train: 47%</title></path>
-<text x="602.7" y="516.0">47%</text>
-<path class="s1" d="M187.7,520.0h205.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.9z"><title>3 5:03 to 6:03 PM, Average train: 24%</title></path>
-<text x="401.6" y="530.0">24%</text>
-<circle cx="50.1" cy="553.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="556.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<text x="169.7" y="557.0" class="label" text-anchor="end">5:06 to 6:06 PM</text>
-<path class="s0" d="M187.7,540.0h398.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-398.3z"><title>7 5:06 to 6:06 PM, Average rider&#x27;s train: 46%</title></path>
-<text x="594.0" y="550.0">46%</text>
-<path class="s1" d="M187.7,554.0h328.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-328.3z"><title>7 5:06 to 6:06 PM, Average train: 38%</title></path>
-<text x="524.0" y="564.0">38%</text>
-<circle cx="50.1" cy="587.0" r="7.5" fill="#009952"/><text x="50.1" y="590.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<text x="169.7" y="591.0" class="label" text-anchor="end">8:04 to 9:04 AM</text>
-<path class="s0" d="M187.7,574.0h380.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-380.8z"><title>6 8:04 to 9:04 AM, Average rider&#x27;s train: 44%</title></path>
-<text x="576.5" y="584.0">44%</text>
-<path class="s1" d="M187.7,588.0h284.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-284.6z"><title>6 8:04 to 9:04 AM, Average train: 33%</title></path>
-<text x="480.3" y="598.0">33%</text>
-<circle cx="50.1" cy="621.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="624.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<text x="169.7" y="625.0" class="label" text-anchor="end">8:12 to 9:12 AM</text>
-<path class="s0" d="M187.7,608.0h363.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-363.3z"><title>W 8:12 to 9:12 AM, Average rider&#x27;s train: 42%</title></path>
-<text x="559.0" y="618.0">42%</text>
-<path class="s1" d="M187.7,622.0h258.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-258.4z"><title>W 8:12 to 9:12 AM, Average train: 30%</title></path>
-<text x="454.0" y="632.0">30%</text>
-<circle cx="50.1" cy="655.0" r="7.5" fill="#eb6800"/><text x="50.1" y="658.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<text x="169.7" y="659.0" class="label" text-anchor="end">8:09 to 9:09 AM</text>
-<path class="s0" d="M187.7,642.0h363.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-363.3z"><title>M 8:09 to 9:09 AM, Average rider&#x27;s train: 42%</title></path>
-<text x="559.0" y="652.0">42%</text>
-<path class="s1" d="M187.7,656.0h240.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-240.9z"><title>M 8:09 to 9:09 AM, Average train: 28%</title></path>
-<text x="436.6" y="666.0">28%</text>
-<circle cx="50.1" cy="689.0" r="7.5" fill="#d82233"/><text x="50.1" y="692.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<text x="169.7" y="693.0" class="label" text-anchor="end">5:10 to 6:10 PM</text>
-<path class="s0" d="M187.7,676.0h354.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-354.6z"><title>1 5:10 to 6:10 PM, Average rider&#x27;s train: 41%</title></path>
-<text x="550.2" y="686.0">41%</text>
-<path class="s1" d="M187.7,690.0h302.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-302.1z"><title>1 5:10 to 6:10 PM, Average train: 35%</title></path>
-<text x="497.8" y="700.0">35%</text>
-<circle cx="50.1" cy="723.0" r="7.5" fill="#eb6800"/><text x="50.1" y="726.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<text x="169.7" y="727.0" class="label" text-anchor="end">8:02 to 9:02 AM</text>
-<path class="s0" d="M187.7,710.0h354.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-354.6z"><title>D 8:02 to 9:02 AM, Average rider&#x27;s train: 41%</title></path>
-<text x="550.2" y="720.0">41%</text>
-<path class="s1" d="M187.7,724.0h240.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-240.9z"><title>D 8:02 to 9:02 AM, Average train: 28%</title></path>
-<text x="436.6" y="734.0">28%</text>
-<circle cx="50.1" cy="757.0" r="7.5" fill="#0062cf"/><text x="50.1" y="760.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<text x="169.7" y="761.0" class="label" text-anchor="end">7:44 to 8:44 AM</text>
-<path class="s0" d="M187.7,744.0h328.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-328.3z"><title>A 7:44 to 8:44 AM, Average rider&#x27;s train: 38%</title></path>
-<text x="524.0" y="754.0">38%</text>
-<path class="s1" d="M187.7,758.0h232.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-232.1z"><title>A 7:44 to 8:44 AM, Average train: 27%</title></path>
-<text x="427.8" y="768.0">27%</text>
-<circle cx="50.1" cy="791.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="794.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<text x="169.7" y="795.0" class="label" text-anchor="end">8:39 to 9:39 AM</text>
-<path class="s0" d="M187.7,778.0h302.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-302.1z"><title>J 8:39 to 9:39 AM, Average rider&#x27;s train: 35%</title></path>
-<text x="497.8" y="788.0">35%</text>
-<path class="s1" d="M187.7,792.0h232.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-232.1z"><title>J 8:39 to 9:39 AM, Average train: 27%</title></path>
-<text x="427.8" y="802.0">27%</text>
-<circle cx="50.1" cy="825.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="828.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<text x="169.7" y="829.0" class="label" text-anchor="end">7:46 to 8:46 AM</text>
-<path class="s0" d="M187.7,812.0h275.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-275.8z"><title>Z 7:46 to 8:46 AM, Average rider&#x27;s train: 32%</title></path>
-<text x="471.5" y="822.0">32%</text>
-<path class="s1" d="M187.7,826.0h249.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-249.6z"><title>Z 7:46 to 8:46 AM, Average train: 29%</title></path>
-<text x="445.3" y="836.0">29%</text>
-<circle cx="50.1" cy="859.0" r="7.5" fill="#0062cf"/><text x="50.1" y="862.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<text x="169.7" y="863.0" class="label" text-anchor="end">5:42 to 6:42 PM</text>
-<path class="s0" d="M187.7,846.0h267.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-267.1z"><title>C 5:42 to 6:42 PM, Average rider&#x27;s train: 31%</title></path>
-<text x="462.8" y="856.0">31%</text>
-<path class="s1" d="M187.7,860.0h188.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-188.4z"><title>C 5:42 to 6:42 PM, Average train: 22%</title></path>
-<text x="384.1" y="870.0">22%</text>
-<circle cx="50.1" cy="893.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="896.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<text x="169.7" y="897.0" class="label" text-anchor="end">5:02 to 6:02 PM</text>
-<path class="s0" d="M187.7,880.0h223.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-223.4z"><title>R 5:02 to 6:02 PM, Average rider&#x27;s train: 26%</title></path>
-<text x="419.1" y="890.0">26%</text>
-<path class="s1" d="M187.7,894.0h170.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-170.9z"><title>R 5:02 to 6:02 PM, Average train: 20%</title></path>
-<text x="366.6" y="904.0">20%</text>
-<circle cx="50.1" cy="927.0" r="7.5" fill="#7c858c"/><text x="48.3" y="930.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="927.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<text x="169.7" y="931.0" class="label" text-anchor="end">7:31 to 8:31 AM</text>
-<path class="s0" d="M187.7,914.0h205.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-205.9z"><title>FS 7:31 to 8:31 AM, Average rider&#x27;s train: 24%</title></path>
-<text x="401.6" y="924.0">24%</text>
-<path class="s1" d="M187.7,928.0h197.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.1z"><title>FS 7:31 to 8:31 AM, Average train: 23%</title></path>
-<text x="392.8" y="938.0">23%</text>
-<circle cx="50.1" cy="961.0" r="7.5" fill="#7c858c"/><text x="48.3" y="964.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="961.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<text x="169.7" y="965.0" class="label" text-anchor="end">4:06 to 5:06 PM</text>
-<path class="s0" d="M187.7,948.0h31.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-31.0z"><title>H 4:06 to 5:06 PM, Average rider&#x27;s train: 4%</title></path>
-<text x="226.7" y="958.0">4%</text>
-<path class="s1" d="M187.7,962.0h31.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-31.0z"><title>H 4:06 to 5:06 PM, Average train: 4%</title></path>
-<text x="226.7" y="972.0">4%</text>
+<text x="712.4" y="118" text-anchor="middle">60%</text>
+<text x="712.4" y="994" text-anchor="middle">60%</text>
+<circle cx="50.1" cy="145" r="7.5" fill="#799534"/><text x="50.1" y="148.8" class="b0">G</text>
+<text x="169.7" y="149" class="label" text-anchor="end">5:13 to 6:13 PM</text>
+<path class="s0" d="M187.7,132h520.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="716.4" y="142">60%</text>
+<path class="s1" d="M187.7,146h407a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="602.7" y="156">47%</text>
+<circle cx="50.1" cy="179" r="7.5" fill="#7c858c"/><text x="50.1" y="182.8" class="b0">L</text>
+<text x="169.7" y="183" class="label" text-anchor="end">8:08 to 9:08 AM</text>
+<path class="s0" d="M187.7,166h512a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="707.7" y="176">59%</text>
+<path class="s1" d="M187.7,180h380.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="576.5" y="190">44%</text>
+<circle cx="50.1" cy="213" r="7.5" fill="#eb6800"/><text x="50.1" y="216.8" class="b0">F</text>
+<text x="169.7" y="217" class="label" text-anchor="end">8:05 to 9:05 AM</text>
+<path class="s0" d="M187.7,200h503.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="698.9" y="210">58%</text>
+<path class="s1" d="M187.7,214h240.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="436.6" y="224">28%</text>
+<circle cx="50.1" cy="247" r="7.5" fill="#d82233"/><text x="50.1" y="250.8" class="b0">2</text>
+<text x="169.7" y="251" class="label" text-anchor="end">8:10 to 9:10 AM</text>
+<path class="s0" d="M187.7,234h468.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="663.9" y="244">54%</text>
+<path class="s1" d="M187.7,248h267.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="462.8" y="258">31%</text>
+<circle cx="50.1" cy="281" r="7.5" fill="#f6bc26"/><text x="50.1" y="284.8" class="b3">Q</text>
+<text x="169.7" y="285" class="label" text-anchor="end">5:14 to 6:14 PM</text>
+<path class="s0" d="M187.7,268h468.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="663.9" y="278">54%</text>
+<path class="s1" d="M187.7,282h337.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="532.8" y="292">39%</text>
+<circle cx="50.1" cy="315" r="7.5" fill="#0062cf"/><text x="50.1" y="318.8" class="b0">E</text>
+<text x="169.7" y="319" class="label" text-anchor="end">7:36 to 8:36 AM</text>
+<path class="s0" d="M187.7,302h450.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="646.4" y="312">52%</text>
+<path class="s1" d="M187.7,316h337.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="532.8" y="326">39%</text>
+<circle cx="50.1" cy="349" r="7.5" fill="#009952"/><text x="50.1" y="352.8" class="b0">4</text>
+<text x="169.7" y="353" class="label" text-anchor="end">7:23 to 8:23 AM</text>
+<path class="s0" d="M187.7,336h433.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="628.9" y="346">50%</text>
+<path class="s1" d="M187.7,350h310.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="506.5" y="360">36%</text>
+<circle cx="50.1" cy="383" r="7.5" fill="#009952"/><text x="50.1" y="386.8" class="b0">5</text>
+<text x="169.7" y="387" class="label" text-anchor="end">7:27 to 8:27 AM</text>
+<path class="s0" d="M187.7,370h424.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="620.2" y="380">49%</text>
+<path class="s1" d="M187.7,384h293.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="489" y="394">34%</text>
+<circle cx="50.1" cy="417" r="7.5" fill="#7c858c"/><text x="50.1" y="420.8" class="b0">S</text>
+<text x="169.7" y="421" class="label" text-anchor="end">5:09 to 6:09 PM</text>
+<path class="s0" d="M187.7,404h424.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="620.2" y="414">49%</text>
+<path class="s1" d="M187.7,418h389.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="585.2" y="428">45%</text>
+<circle cx="50.1" cy="451" r="7.5" fill="#eb6800"/><text x="50.1" y="454.8" class="b0">B</text>
+<text x="169.7" y="455" class="label" text-anchor="end">8:05 to 9:05 AM</text>
+<path class="s0" d="M187.7,438h415.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="611.5" y="448">48%</text>
+<path class="s1" d="M187.7,452h249.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="445.3" y="462">29%</text>
+<circle cx="50.1" cy="485" r="7.5" fill="#f6bc26"/><text x="50.1" y="488.8" class="b3">N</text>
+<text x="169.7" y="489" class="label" text-anchor="end">7:39 to 8:39 AM</text>
+<path class="s0" d="M187.7,472h407a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="602.7" y="482">47%</text>
+<path class="s1" d="M187.7,486h275.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="471.5" y="496">32%</text>
+<circle cx="50.1" cy="519" r="7.5" fill="#d82233"/><text x="50.1" y="522.8" class="b0">3</text>
+<text x="169.7" y="523" class="label" text-anchor="end">5:03 to 6:03 PM</text>
+<path class="s0" d="M187.7,506h407a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="602.7" y="516">47%</text>
+<path class="s1" d="M187.7,520h205.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="401.6" y="530">24%</text>
+<circle cx="50.1" cy="553" r="7.5" fill="#9a38a1"/><text x="50.1" y="556.8" class="b0">7</text>
+<text x="169.7" y="557" class="label" text-anchor="end">5:06 to 6:06 PM</text>
+<path class="s0" d="M187.7,540h398.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="594" y="550">46%</text>
+<path class="s1" d="M187.7,554h328.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="524" y="564">38%</text>
+<circle cx="50.1" cy="587" r="7.5" fill="#009952"/><text x="50.1" y="590.8" class="b0">6</text>
+<text x="169.7" y="591" class="label" text-anchor="end">8:04 to 9:04 AM</text>
+<path class="s0" d="M187.7,574h380.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="576.5" y="584">44%</text>
+<path class="s1" d="M187.7,588h284.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="480.3" y="598">33%</text>
+<circle cx="50.1" cy="621" r="7.5" fill="#f6bc26"/><text x="50.1" y="624.8" class="b3">W</text>
+<text x="169.7" y="625" class="label" text-anchor="end">8:12 to 9:12 AM</text>
+<path class="s0" d="M187.7,608h363.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="559" y="618">42%</text>
+<path class="s1" d="M187.7,622h258.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="454" y="632">30%</text>
+<circle cx="50.1" cy="655" r="7.5" fill="#eb6800"/><text x="50.1" y="658.8" class="b0">M</text>
+<text x="169.7" y="659" class="label" text-anchor="end">8:09 to 9:09 AM</text>
+<path class="s0" d="M187.7,642h363.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="559" y="652">42%</text>
+<path class="s1" d="M187.7,656h240.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="436.6" y="666">28%</text>
+<circle cx="50.1" cy="689" r="7.5" fill="#d82233"/><text x="50.1" y="692.8" class="b0">1</text>
+<text x="169.7" y="693" class="label" text-anchor="end">5:10 to 6:10 PM</text>
+<path class="s0" d="M187.7,676h354.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="550.2" y="686">41%</text>
+<path class="s1" d="M187.7,690h302.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="497.8" y="700">35%</text>
+<circle cx="50.1" cy="723" r="7.5" fill="#eb6800"/><text x="50.1" y="726.8" class="b0">D</text>
+<text x="169.7" y="727" class="label" text-anchor="end">8:02 to 9:02 AM</text>
+<path class="s0" d="M187.7,710h354.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="550.2" y="720">41%</text>
+<path class="s1" d="M187.7,724h240.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="436.6" y="734">28%</text>
+<circle cx="50.1" cy="757" r="7.5" fill="#0062cf"/><text x="50.1" y="760.8" class="b0">A</text>
+<text x="169.7" y="761" class="label" text-anchor="end">7:44 to 8:44 AM</text>
+<path class="s0" d="M187.7,744h328.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="524" y="754">38%</text>
+<path class="s1" d="M187.7,758h232.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="427.8" y="768">27%</text>
+<circle cx="50.1" cy="791" r="7.5" fill="#8e5c33"/><text x="50.1" y="794.8" class="b0">J</text>
+<text x="169.7" y="795" class="label" text-anchor="end">8:39 to 9:39 AM</text>
+<path class="s0" d="M187.7,778h302.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="497.8" y="788">35%</text>
+<path class="s1" d="M187.7,792h232.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="427.8" y="802">27%</text>
+<circle cx="50.1" cy="825" r="7.5" fill="#8e5c33"/><text x="50.1" y="828.8" class="b0">Z</text>
+<text x="169.7" y="829" class="label" text-anchor="end">7:46 to 8:46 AM</text>
+<path class="s0" d="M187.7,812h275.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="471.5" y="822">32%</text>
+<path class="s1" d="M187.7,826h249.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="445.3" y="836">29%</text>
+<circle cx="50.1" cy="859" r="7.5" fill="#0062cf"/><text x="50.1" y="862.8" class="b0">C</text>
+<text x="169.7" y="863" class="label" text-anchor="end">5:42 to 6:42 PM</text>
+<path class="s0" d="M187.7,846h267.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="462.8" y="856">31%</text>
+<path class="s1" d="M187.7,860h188.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="384.1" y="870">22%</text>
+<circle cx="50.1" cy="893" r="7.5" fill="#f6bc26"/><text x="50.1" y="896.8" class="b3">R</text>
+<text x="169.7" y="897" class="label" text-anchor="end">5:02 to 6:02 PM</text>
+<path class="s0" d="M187.7,880h223.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="419.1" y="890">26%</text>
+<path class="s1" d="M187.7,894h170.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="366.6" y="904">20%</text>
+<circle cx="50.1" cy="927" r="7.5" fill="#7c858c"/><text x="48.3" y="930.8" class="b0">S</text><text x="53.7" y="927" class="b2">F</text>
+<text x="169.7" y="931" class="label" text-anchor="end">7:31 to 8:31 AM</text>
+<path class="s0" d="M187.7,914h205.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="401.6" y="924">24%</text>
+<path class="s1" d="M187.7,928h197.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="392.8" y="938">23%</text>
+<circle cx="50.1" cy="961" r="7.5" fill="#7c858c"/><text x="48.3" y="964.8" class="b0">S</text><text x="53.7" y="961" class="b2">R</text>
+<text x="169.7" y="965" class="label" text-anchor="end">4:06 to 5:06 PM</text>
+<path class="s0" d="M187.7,948h31a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="226.7" y="958">4%</text>
+<path class="s1" d="M187.7,962h31a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="226.7" y="972">4%</text>
 </svg>

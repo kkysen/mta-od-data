@@ -51,9 +51,11 @@ It compares these numbers with how many riders the trains there can hold.
 
 In `peak_loads.md`, each row is from whichever of an average weekday, Saturday, or Sunday
 it's highest on.
-[October 2026's](../src/mta_od_data/ridership/2026-10/peak_loads.md) also has a report for each kind of day,
-in folders beside it and linked from it: weekdays, weekends, and each day of the week,
-all from one run (`--each-day`).
+It and [October 2026's](../src/mta_od_data/ridership/2026-10/peak_loads.md) also have a report for each kind of day,
+in folders beside them and linked from them: weekdays, weekends, and each day of the week,
+each period's all from one run (`--each-day`).
+The reports for each kind of day have the interstation tables, but not their charts, which are large.
+They link to those of the report they're beside instead.
 On a weekend, every hour is compared with the off-peak guideline.
 
 Each section has two tables: **by Ridership**, of the hour with the most riders,

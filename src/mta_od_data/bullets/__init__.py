@@ -12,7 +12,7 @@ Its alt text is the route, which is what you get when you copy it as text.
 """
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,6 +20,11 @@ HERE = Path(__file__).resolve().parent
 # A path from the repository's root, which GitHub accepts,
 # so the same URL works from any folder.
 URL = "/src/mta_od_data/bullets"
+
+
+def coord(x: float) -> str:
+    """A number in an SVG, to one decimal: `7.5`, but `564`, not `564.0`."""
+    return f"{x:.1f}".removesuffix(".0")
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,36 +48,53 @@ class Bullet:
     def markdown(self) -> str:
         return f"![{self.alt or self.route}]({URL}/{self.route}.svg)"
 
-    def shapes(self, x: float, y: float, size: float) -> str:
+    def shapes(
+        self,
+        x: float,
+        y: float,
+        size: float,
+        classes: Mapping[str, str] | None = None,
+    ) -> str:
         """The bullet's SVG elements,
-        `size` across, with its top left corner at (`x`, `y`)."""
+        `size` across, with its top left corner at (`x`, `y`).
+        An SVG with many bullets can define each of its letters' styles once,
+        as `classes`, from `letter_classes`."""
         r = size / 2
         cx, cy = x + r, y + r
         if self.express:
-            points = f"{cx:.1f},{y:.1f} {x + size:.1f},{cy:.1f} "
-            points += f"{cx:.1f},{y + size:.1f} {x:.1f},{cy:.1f}"
+            points = f"{coord(cx)},{coord(y)} {coord(x + size)},{coord(cy)} "
+            points += f"{coord(cx)},{coord(y + size)} {coord(x)},{coord(cy)}"
             shape = f'<polygon points="{points}" fill="{self.color}"/>'
         else:
-            shape = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" '
+            shape = f'<circle cx="{coord(cx)}" cy="{coord(cy)}" r="{coord(r)}" '
             shape += f'fill="{self.color}"/>'
-        # A smaller font in a diamond, which has less room,
-        # and for more than one letter.
-        font = size * (0.42 if len(self.letter) > 1 else 0.6 if self.express else 0.7)
+        font = self.letter_font(size)
         left = cx - (size * 0.12 if self.raised else 0)
 
         def letters(s: str, x: float, baseline: float, font: float) -> str:
-            # The font is set in `style`,
-            # as a chart's own styles would override attributes.
-            return (
-                f'<text x="{x:.1f}" y="{baseline:.1f}" text-anchor="middle" '
-                f'style="font:700 {font:.1f}px Helvetica,Arial,sans-serif;'
-                f'fill:{self.text_color}">{s}</text>'
-            )
+            style = self.letter_style(font)
+            attr = f'class="{classes[style]}"' if classes else f'style="{style}"'
+            return f'<text x="{coord(x)}" y="{coord(baseline)}" {attr}>{s}</text>'
 
         out = shape + letters(self.letter, left, cy + font * 0.36, font)
         if self.raised:
-            out += letters(self.raised, cx + size * 0.24, cy, size * 0.42)
+            out += letters(self.raised, cx + size * 0.24, cy, self.raised_font(size))
         return out
+
+    def letter_font(self, size: float) -> float:
+        # A smaller font in a diamond, which has less room,
+        # and for more than one letter.
+        return size * (0.42 if len(self.letter) > 1 else 0.6 if self.express else 0.7)
+
+    def raised_font(self, size: float) -> float:
+        return size * 0.42
+
+    def letter_style(self, font: float) -> str:
+        # The font is set in CSS, as a chart's own styles would override attributes.
+        return (
+            f"font:700 {coord(font)}px Helvetica,Arial,sans-serif;"
+            f"fill:{self.text_color};text-anchor:middle"
+        )
 
 
 def bullets() -> Iterator[Bullet]:
@@ -107,6 +129,18 @@ def bullets() -> Iterator[Bullet]:
 
 
 BULLETS = {b.route: b for b in bullets()}
+
+
+def letter_classes(size: float) -> dict[str, str]:
+    """A class name for each style of the letters in bullets of `size`,
+    keyed by the style, for `Bullet.shapes`."""
+    styles = {
+        b.letter_style(font): None
+        for b in BULLETS.values()
+        for font in (b.letter_font(size), *([b.raised_font(size)] if b.raised else []))
+    }
+    return {style: f"b{i}" for i, style in enumerate(styles)}
+
 
 ROUTE = f"(?:{'|'.join(sorted(BULLETS, key=len, reverse=True))})"
 SEPARATOR = r"(?:, (?:and |or )?|,|/| and )"

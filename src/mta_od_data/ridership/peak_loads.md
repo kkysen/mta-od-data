@@ -1,5 +1,9 @@
 # Peak Loads
 
+**Aug-Dec 2025** | [Sep 2025](2025-09/peak_loads.md) | [Oct 2026](2026-10/peak_loads.md)
+
+**Highest** | [Weekday](weekday/peak_loads.md) | [Monday](monday/peak_loads.md) | [Tuesday](tuesday/peak_loads.md) | [Wednesday](wednesday/peak_loads.md) | [Thursday](thursday/peak_loads.md) | [Friday](friday/peak_loads.md) | [Weekend](weekend/peak_loads.md) | [Saturday](saturday/peak_loads.md) | [Sunday](sunday/peak_loads.md)
+
 Riders per hour, in one direction, on the busiest stretch of each route and track, compared with the trains' capacity. Each number is the highest of the weekday, Saturday, and Sunday averages for 2025-08-19 to 2025-12-22, including fare evaders. [How to read this](#how-to-read-this).
 
 ## Highlights
@@ -3619,4 +3623,4 @@ and for later changes made by the dates of this report (`peak_loads.json5`).
 
 (0.0%) 0 of the 206,675 daily train runs between two stops are on no track in `lines.json5`, for example because of reroutes. The track, interstation, and line numbers leave them out.
 
-Produced by `mta-od-data peak-loads --markdown-out src/mta_od_data/ridership/peak_loads.md`.
+Produced by `mta-od-data peak-loads --each-day --markdown-out src/mta_od_data/ridership/peak_loads.md`.

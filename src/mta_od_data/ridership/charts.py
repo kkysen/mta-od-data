@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from html import escape
 from math import ceil, floor, log10
 
-from mta_od_data.bullets import Bullet, pieces
+from mta_od_data.bullets import Bullet, coord, letter_classes, pieces
 
 # Categorical colors (blue, orange, aqua, violet): light, then dark.
 # The first two, and the last three, are validated together for both modes
@@ -71,6 +71,7 @@ SPACE = 4
 # The size of a route bullet, and the space around each.
 BULLET = 15
 BULLET_GAP = 1
+BULLET_CLASSES = letter_classes(BULLET)
 # Extra space before a train count between bullets,
 # so it's grouped with the bullet after it.
 COUNT_GAP = 7
@@ -101,6 +102,7 @@ text {
 .head { font-weight: 600; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 %(series)s
+%(bullets)s
 """
 
 
@@ -244,6 +246,12 @@ def nice_ticks(top: float) -> list[float]:
     return [i * step for i in range(ceil(top / step) + 1)]
 
 
+def tick_label(tick: float) -> str:
+    """`1,200,000` or `0.3`.
+    `g` alone has only 6 digits, so it would write a million as `1e+06`."""
+    return f"{tick:,.12g}"
+
+
 def style() -> str:
     return STYLE % {
         "light": "".join(f"--s{i}:{c[0]};" for i, c in enumerate(SERIES)),
@@ -253,20 +261,29 @@ def style() -> str:
         "series": "\n".join(
             f".s{i} {{ fill: var(--s{i}); }}" for i in range(len(SERIES))
         ),
+        "bullets": "\n".join(f".{c} {{ {s} }}" for s, c in BULLET_CLASSES.items()),
     }
 
 
 def bar_path(x: float, y: float, w: float, h: float, r: float = 4) -> str:
     """A bar starting at the baseline `x`, rounded at its far end."""
-    r = min(r, w, h / 2)
+    r = round(min(r, w, h / 2), 1)
+    left, radius = coord(x), coord(r)
+    corner = f"a{radius},{radius} 0 0 1"
     return (
-        f"M{x:.1f},{y:.1f}h{w - r:.1f}a{r},{r} 0 0 1 {r},{r}"
-        f"v{h - 2 * r:.1f}a{r},{r} 0 0 1 {-r},{r}h{-(w - r):.1f}z"
+        f"M{left},{coord(y)}h{coord(w - r)}{corner} {radius},{radius}"
+        f"v{coord(h - 2 * r)}{corner} -{radius},{radius}H{left}z"
     )
 
 
 def text(x: float, y: float, s: str, attrs: str = "") -> str:
-    return f'<text x="{x:.1f}" y="{y:.1f}"{attrs}>{escape(s)}</text>'
+    return f'<text x="{coord(x)}" y="{coord(y)}"{attrs}>{escape(s)}</text>'
+
+
+def anchored(anchor: str) -> str:
+    """The attribute for where text is relative to its `x`,
+    or nothing for `start`, the default."""
+    return "" if anchor == "start" else f' text-anchor="{anchor}"'
 
 
 def piece_widths(found: Sequence[str | Bullet]) -> list[float]:
@@ -307,7 +324,7 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
     with its routes drawn as bullets."""
     found = pieces(part)
     if len(found) == 1 and isinstance(found[0], str):
-        return [text(x, y + 4, part, f' class="label" text-anchor="{anchor}"')]
+        return [text(x, y + 4, part, f' class="label"{anchored(anchor)}')]
     widths = piece_widths(found)
     width = sum(widths)
     # Draw from the right end, which right-aligned columns are lined up by.
@@ -317,7 +334,7 @@ def label(x: float, y: float, part: str, anchor: str) -> list[str]:
     for piece, w in zip(reversed(found), reversed(widths), strict=True):
         if isinstance(piece, Bullet):
             left = x - BULLET - BULLET_GAP / 2
-            out.append(piece.shapes(left, y - BULLET / 2, BULLET))
+            out.append(piece.shapes(left, y - BULLET / 2, BULLET, BULLET_CLASSES))
         else:
             # Leave a space before the bullet that follows, unless at the label's end.
             end = x if x == right else x - SPACE
@@ -384,7 +401,7 @@ def bar_chart(
     ticks = nice_ticks(vmax)
     # How far past the last tick the bars' texts, or half its number, reach.
     past = max(
-        text_width(f"{ticks[-1]:,g}%") / 2,
+        text_width(f"{tick_label(ticks[-1])}%") / 2,
         *(
             4 + text_width(t) - (1 - v / ticks[-1]) * MIN_PLOT_W
             for b in bars
@@ -422,24 +439,24 @@ def bar_chart(
     for i, s in enumerate(series if n > 1 else []):
         y = PAD + TITLE_H
         out.append(
-            f'<rect class="s{colors[i]}" x="{x}" y="{y}" '
+            f'<rect class="s{colors[i]}" x="{coord(x)}" y="{coord(y)}" '
             'width="12" height="12" rx="2"/>'
         )
         out.append(text(x + 18, y + 10, s))
         x += 18 + text_width(s) + 20
     for (ax, anchor), h in zip(anchors, heads, strict=True):
-        out.append(text(ax, top - 10, h, f' class="head" text-anchor="{anchor}"'))
+        out.append(text(ax, top - 10, h, f' class="head"{anchored(anchor)}'))
     for y in (top - 26, bottom + 34):
         middle = plot_x + plot_w / 2
         out.append(text(middle, y, axis, ' class="head" text-anchor="middle"'))
     for t in ticks:
         x = plot_x + t * scale
         out.append(
-            f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" '
-            f'y1="{top - 4}" y2="{bottom}"/>'
+            f'<line class="grid" x1="{coord(x)}" x2="{coord(x)}" '
+            f'y1="{coord(top - 4)}" y2="{coord(bottom)}"/>'
         )
         for y in (top - 10, bottom + 16):
-            out.append(text(x, y, f"{t:,g}{unit}", ' text-anchor="middle"'))
+            out.append(text(x, y, f"{tick_label(t)}{unit}", ' text-anchor="middle"'))
     y0 = top + ROW_GAP / 2
     for b, row_h in zip(bars, row_hs, strict=True):
         for (ax, anchor), part in zip(anchors, b.label, strict=True):
@@ -452,12 +469,8 @@ def bar_chart(
                 continue
             y = y0 + (row_h - bars_h) / 2 + i * (BAR_H + BAR_GAP)
             w = max(v * scale, 1)
-            tip = escape(
-                f"{' '.join(map(one_line, b.label))}, {series[i]}: {b.texts[i]}"
-            )
             out.append(
-                f'<path class="s{colors[i]}" d="{bar_path(plot_x, y, w, BAR_H)}">'
-                f"<title>{tip}</title></path>"
+                f'<path class="s{colors[i]}" d="{bar_path(plot_x, y, w, BAR_H)}"/>'
             )
             out.append(text(plot_x + w + 4, y + BAR_H - 2, b.texts[i]))
         y0 += row_h + ROW_GAP

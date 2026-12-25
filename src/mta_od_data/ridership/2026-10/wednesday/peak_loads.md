@@ -1,5 +1,7 @@
 # Peak Loads on Wednesdays
 
+[Aug-Dec 2025](../../wednesday/peak_loads.md) | [Sep 2025](../../2025-09/peak_loads.md) | **Oct 2026**
+
 [Highest](../peak_loads.md) | [Weekday](../weekday/peak_loads.md) | [Monday](../monday/peak_loads.md) | [Tuesday](../tuesday/peak_loads.md) | **Wednesday** | [Thursday](../thursday/peak_loads.md) | [Friday](../friday/peak_loads.md) | [Weekend](../weekend/peak_loads.md) | [Saturday](../saturday/peak_loads.md) | [Sunday](../sunday/peak_loads.md)
 
 Riders per hour, in one direction, on the busiest stretch of each route and track, compared with the trains' capacity. Numbers are for an average Wednesday for 2026-10-21, including fare evaders. [How to read this](#how-to-read-this).
@@ -596,19 +598,7 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 <details>
 <summary><h2>By Interstation</h2></summary>
 
-<details open>
-<summary>Chart by Ridership</summary>
-
-![Each Interstation's Peak Load, Each Way](peak_loads-interstations.svg)
-
-</details>
-
-<details>
-<summary>Chart by Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by Capacity](peak_loads-interstations-capacity.svg)
-
-</details>
+The charts are only in the [main report](../peak_loads.md#by-interstation), for the highest of the weekday, Saturday, and Sunday averages.
 
 <details>
 <summary>Table by Ridership</summary>
@@ -1698,13 +1688,6 @@ Riders per hour, in one direction, on the busiest stretch of each route and trac
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Rockaway Park-Beach 116 St | Beach 105 St | 6:58 AM to 7:58 AM | 4 ![A](/src/mta_od_data/bullets/A.svg) 3 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 7.0 | 109 | 2% | 6,325 | 1% | 7,975 | 1% | 11,138 |
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 98 St | Beach 105 St | 5:10 PM to 6:10 PM | 4 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) 3 ![A](/src/mta_od_data/bullets/A.svg) | 7.0 | 104 | 2% | 5,750 | 1% | 7,250 | 1% | 10,125 |
 | Rockaway: Broad Channel to Rockaway Park-Beach 116 St | Beach 105 St | Rockaway Park-Beach 116 St | 5:11 PM to 6:11 PM | 4 ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) 3 ![A](/src/mta_od_data/bullets/A.svg) | 7.0 | 74 | 1% | 5,750 | 1% | 7,250 | 1% | 10,125 |
-
-</details>
-
-<details open>
-<summary>Chart by % of Capacity</summary>
-
-![Each Interstation's Peak Load, Each Way, by % of Capacity](peak_loads-interstations-full.svg)
 
 </details>
 

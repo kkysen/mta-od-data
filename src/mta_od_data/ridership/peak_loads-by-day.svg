@@ -17,195 +17,199 @@ text {
 .s1 { fill: var(--s1); }
 .s2 { fill: var(--s2); }
 .s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
-<text x="16.0" y="31.0" class="title">Each Route&#x27;s Peak Load by Day</text>
-<text x="16.0" y="51.0">Average weekday, Saturday, and Sunday with fare evaders, 2025-08-19 to 2025-12-22</text>
+<text x="16" y="31" class="title">Each Route&#x27;s Peak Load by Day</text>
+<text x="16" y="51">Average weekday, Saturday, and Sunday with fare evaders, 2025-08-19 to 2025-12-22</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
-<text x="34.0" y="74.0">Weekday</text>
+<text x="34" y="74">Weekday</text>
 <rect class="s1" x="111.6" y="64" width="12" height="12" rx="2"/>
-<text x="129.6" y="74.0">Saturday</text>
-<rect class="s2" x="206.0" y="64" width="12" height="12" rx="2"/>
-<text x="224.0" y="74.0">Sunday</text>
-<text x="58.1" y="118.0" class="head" text-anchor="end">Route</text>
-<text x="396.2" y="102.0" class="head" text-anchor="middle">Riders per Hour</text>
-<text x="396.2" y="1362.0" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="129.6" y="74">Saturday</text>
+<rect class="s2" x="206" y="64" width="12" height="12" rx="2"/>
+<text x="224" y="74">Sunday</text>
+<text x="58.1" y="118" class="head" text-anchor="end">Route</text>
+<text x="396.2" y="102" class="head" text-anchor="middle">Riders per Hour</text>
+<text x="396.2" y="1362" class="head" text-anchor="middle">Riders per Hour</text>
 <line class="grid" x1="76.1" x2="76.1" y1="124" y2="1328"/>
-<text x="76.1" y="118.0" text-anchor="middle">0</text>
-<text x="76.1" y="1344.0" text-anchor="middle">0</text>
+<text x="76.1" y="118" text-anchor="middle">0</text>
+<text x="76.1" y="1344" text-anchor="middle">0</text>
 <line class="grid" x1="236.2" x2="236.2" y1="124" y2="1328"/>
-<text x="236.2" y="118.0" text-anchor="middle">5,000</text>
-<text x="236.2" y="1344.0" text-anchor="middle">5,000</text>
+<text x="236.2" y="118" text-anchor="middle">5,000</text>
+<text x="236.2" y="1344" text-anchor="middle">5,000</text>
 <line class="grid" x1="396.2" x2="396.2" y1="124" y2="1328"/>
-<text x="396.2" y="118.0" text-anchor="middle">10,000</text>
-<text x="396.2" y="1344.0" text-anchor="middle">10,000</text>
+<text x="396.2" y="118" text-anchor="middle">10,000</text>
+<text x="396.2" y="1344" text-anchor="middle">10,000</text>
 <line class="grid" x1="556.3" x2="556.3" y1="124" y2="1328"/>
-<text x="556.3" y="118.0" text-anchor="middle">15,000</text>
-<text x="556.3" y="1344.0" text-anchor="middle">15,000</text>
+<text x="556.3" y="118" text-anchor="middle">15,000</text>
+<text x="556.3" y="1344" text-anchor="middle">15,000</text>
 <line class="grid" x1="716.4" x2="716.4" y1="124" y2="1328"/>
-<text x="716.4" y="118.0" text-anchor="middle">20,000</text>
-<text x="716.4" y="1344.0" text-anchor="middle">20,000</text>
-<circle cx="50.1" cy="152.0" r="7.5" fill="#7c858c"/><text x="50.1" y="155.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">L</text>
-<path class="s0" d="M76.1,132.0h531.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-531.2z"><title>L, Weekday: 16,716</title></path>
-<text x="615.3" y="142.0">16,716</text>
-<path class="s1" d="M76.1,146.0h278.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-278.5z"><title>L, Saturday: 8,824</title></path>
-<text x="362.6" y="156.0">8,824</text>
-<path class="s2" d="M76.1,160.0h216.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-216.6z"><title>L, Sunday: 6,889</title></path>
-<text x="300.6" y="170.0">6,889</text>
-<circle cx="50.1" cy="200.0" r="7.5" fill="#0062cf"/><text x="50.1" y="203.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">E</text>
-<path class="s0" d="M76.1,180.0h468.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-468.5z"><title>E, Weekday: 14,760</title></path>
-<text x="552.6" y="190.0">14,760</text>
-<path class="s1" d="M76.1,194.0h144.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.1z"><title>E, Saturday: 4,625</title></path>
-<text x="228.2" y="204.0">4,625</text>
-<path class="s2" d="M76.1,208.0h143.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-143.8z"><title>E, Sunday: 4,618</title></path>
-<text x="227.9" y="218.0">4,618</text>
-<circle cx="50.1" cy="248.0" r="7.5" fill="#9a38a1"/><text x="50.1" y="251.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">7</text>
-<path class="s0" d="M76.1,228.0h461.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-461.8z"><title>7, Weekday: 14,549</title></path>
-<text x="545.9" y="238.0">14,549</text>
-<path class="s1" d="M76.1,242.0h217.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-217.7z"><title>7, Saturday: 6,924</title></path>
-<text x="301.8" y="252.0">6,924</text>
-<path class="s2" d="M76.1,256.0h164.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-164.4z"><title>7, Sunday: 5,260</title></path>
-<text x="248.5" y="266.0">5,260</text>
-<circle cx="50.1" cy="296.0" r="7.5" fill="#0062cf"/><text x="50.1" y="299.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">A</text>
-<path class="s0" d="M76.1,276.0h350.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-350.1z"><title>A, Weekday: 11,061</title></path>
-<text x="434.2" y="286.0">11,061</text>
-<path class="s1" d="M76.1,290.0h117.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-117.9z"><title>A, Saturday: 3,809</title></path>
-<text x="202.0" y="300.0">3,809</text>
-<path class="s2" d="M76.1,304.0h96.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-96.7z"><title>A, Sunday: 3,144</title></path>
-<text x="180.7" y="314.0">3,144</text>
-<circle cx="50.1" cy="344.0" r="7.5" fill="#eb6800"/><text x="50.1" y="347.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,324.0h329.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-329.3z"><title>F, Weekday: 10,412</title></path>
-<text x="413.4" y="334.0">10,412</text>
-<path class="s1" d="M76.1,338.0h175.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.9z"><title>F, Saturday: 5,620</title></path>
-<text x="260.0" y="348.0">5,620</text>
-<path class="s2" d="M76.1,352.0h175.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-175.4z"><title>F, Sunday: 5,602</title></path>
-<text x="259.4" y="362.0">5,602</text>
-<circle cx="50.1" cy="392.0" r="7.5" fill="#009952"/><text x="50.1" y="395.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">6</text>
-<path class="s0" d="M76.1,372.0h318.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-318.5z"><title>6, Weekday: 10,074</title></path>
-<text x="402.6" y="382.0">10,074</text>
-<path class="s1" d="M76.1,386.0h150.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-150.1z"><title>6, Saturday: 4,813</title></path>
-<text x="234.2" y="396.0">4,813</text>
-<path class="s2" d="M76.1,400.0h131.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-131.6z"><title>6, Sunday: 4,235</title></path>
-<text x="215.7" y="410.0">4,235</text>
-<circle cx="50.1" cy="440.0" r="7.5" fill="#009952"/><text x="50.1" y="443.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">4</text>
-<path class="s0" d="M76.1,420.0h295.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-295.0z"><title>4, Weekday: 9,339</title></path>
-<text x="379.1" y="430.0">9,339</text>
-<path class="s1" d="M76.1,434.0h158.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-158.8z"><title>4, Saturday: 5,084</title></path>
-<text x="242.9" y="444.0">5,084</text>
-<path class="s2" d="M76.1,448.0h104.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-104.3z"><title>4, Sunday: 3,383</title></path>
-<text x="188.4" y="458.0">3,383</text>
-<circle cx="50.1" cy="488.0" r="7.5" fill="#d82233"/><text x="50.1" y="491.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">1</text>
-<path class="s0" d="M76.1,468.0h279.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-279.4z"><title>1, Weekday: 8,853</title></path>
-<text x="363.5" y="478.0">8,853</text>
-<path class="s1" d="M76.1,482.0h183.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-183.3z"><title>1, Saturday: 5,850</title></path>
-<text x="267.4" y="492.0">5,850</text>
-<path class="s2" d="M76.1,496.0h172.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-172.0z"><title>1, Sunday: 5,497</title></path>
-<text x="256.1" y="506.0">5,497</text>
-<circle cx="50.1" cy="536.0" r="7.5" fill="#009952"/><text x="50.1" y="539.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">5</text>
-<path class="s0" d="M76.1,516.0h268.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-268.6z"><title>5, Weekday: 8,515</title></path>
-<text x="352.7" y="526.0">8,515</text>
-<path class="s1" d="M76.1,530.0h91.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-91.8z"><title>5, Saturday: 2,993</title></path>
-<text x="175.9" y="540.0">2,993</text>
-<path class="s2" d="M76.1,544.0h66.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-66.8z"><title>5, Sunday: 2,210</title></path>
-<text x="150.8" y="554.0">2,210</text>
-<circle cx="50.1" cy="584.0" r="7.5" fill="#d82233"/><text x="50.1" y="587.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">2</text>
-<path class="s0" d="M76.1,564.0h252.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-252.4z"><title>2, Weekday: 8,008</title></path>
-<text x="336.5" y="574.0">8,008</text>
-<path class="s1" d="M76.1,578.0h144.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.4z"><title>2, Saturday: 4,634</title></path>
-<text x="228.4" y="588.0">4,634</text>
-<path class="s2" d="M76.1,592.0h117.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-117.3z"><title>2, Sunday: 3,788</title></path>
-<text x="201.4" y="602.0">3,788</text>
-<circle cx="50.1" cy="632.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="635.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">Q</text>
-<path class="s0" d="M76.1,612.0h250.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-250.2z"><title>Q, Weekday: 7,941</title></path>
-<text x="334.3" y="622.0">7,941</text>
-<path class="s1" d="M76.1,626.0h182.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.6z"><title>Q, Saturday: 5,827</title></path>
-<text x="266.6" y="636.0">5,827</text>
-<path class="s2" d="M76.1,640.0h182.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.7z"><title>Q, Sunday: 5,831</title></path>
-<text x="266.8" y="650.0">5,831</text>
-<circle cx="50.1" cy="680.0" r="7.5" fill="#d82233"/><text x="50.1" y="683.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">3</text>
-<path class="s0" d="M76.1,660.0h235.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-235.9z"><title>3, Weekday: 7,494</title></path>
-<text x="320.0" y="670.0">7,494</text>
-<path class="s1" d="M76.1,674.0h112.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-112.2z"><title>3, Saturday: 3,631</title></path>
-<text x="196.3" y="684.0">3,631</text>
-<path class="s2" d="M76.1,688.0h90.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-90.5z"><title>3, Sunday: 2,952</title></path>
-<text x="174.6" y="698.0">2,952</text>
-<circle cx="50.1" cy="728.0" r="7.5" fill="#eb6800"/><text x="50.1" y="731.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">B</text>
-<path class="s0" d="M76.1,708.0h211.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-211.2z"><title>B, Weekday: 6,722</title></path>
-<text x="295.3" y="718.0">6,722</text>
-<circle cx="50.1" cy="776.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="779.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">N</text>
-<path class="s0" d="M76.1,756.0h197.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-197.5z"><title>N, Weekday: 6,295</title></path>
-<text x="281.6" y="766.0">6,295</text>
-<path class="s1" d="M76.1,770.0h144.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-144.5z"><title>N, Saturday: 4,637</title></path>
-<text x="228.5" y="780.0">4,637</text>
-<path class="s2" d="M76.1,784.0h106.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-106.2z"><title>N, Sunday: 3,441</title></path>
-<text x="190.3" y="794.0">3,441</text>
-<circle cx="50.1" cy="824.0" r="7.5" fill="#eb6800"/><text x="50.1" y="827.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">D</text>
-<path class="s0" d="M76.1,804.0h196.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-196.6z"><title>D, Weekday: 6,267</title></path>
-<text x="280.7" y="814.0">6,267</text>
-<path class="s1" d="M76.1,818.0h134.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-134.0z"><title>D, Saturday: 4,310</title></path>
-<text x="218.1" y="828.0">4,310</text>
-<path class="s2" d="M76.1,832.0h99.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-99.5z"><title>D, Sunday: 3,234</title></path>
-<text x="183.6" y="842.0">3,234</text>
-<circle cx="50.1" cy="872.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="875.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">R</text>
-<path class="s0" d="M76.1,852.0h194.9a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-194.9z"><title>R, Weekday: 6,214</title></path>
-<text x="279.0" y="862.0">6,214</text>
-<path class="s1" d="M76.1,866.0h119.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-119.6z"><title>R, Saturday: 3,862</title></path>
-<text x="203.7" y="876.0">3,862</text>
-<path class="s2" d="M76.1,880.0h79.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-79.7z"><title>R, Sunday: 2,614</title></path>
-<text x="163.8" y="890.0">2,614</text>
-<circle cx="50.1" cy="920.0" r="7.5" fill="#f6bc26"/><text x="50.1" y="923.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000">W</text>
-<path class="s0" d="M76.1,900.0h182.7a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-182.7z"><title>W, Weekday: 5,830</title></path>
-<text x="266.7" y="910.0">5,830</text>
-<circle cx="50.1" cy="968.0" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">M</text>
-<path class="s0" d="M76.1,948.0h142.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-142.6z"><title>M, Weekday: 4,580</title></path>
-<text x="226.7" y="958.0">4,580</text>
-<path class="s1" d="M76.1,962.0h21.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-21.4z"><title>M, Saturday: 793</title></path>
-<text x="105.5" y="972.0">793</text>
-<path class="s2" d="M76.1,976.0h22.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-22.2z"><title>M, Sunday: 818</title></path>
-<text x="106.3" y="986.0">818</text>
-<circle cx="50.1" cy="1016.0" r="7.5" fill="#7c858c"/><text x="50.1" y="1019.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text>
-<path class="s0" d="M76.1,996.0h138.3a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-138.3z"><title>GS, Weekday: 4,445</title></path>
-<text x="222.4" y="1006.0">4,445</text>
-<path class="s1" d="M76.1,1010.0h51.2a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-51.2z"><title>GS, Saturday: 1,725</title></path>
-<text x="135.3" y="1020.0">1,725</text>
-<path class="s2" d="M76.1,1024.0h53.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-53.8z"><title>GS, Sunday: 1,806</title></path>
-<text x="137.9" y="1034.0">1,806</text>
-<circle cx="50.1" cy="1064.0" r="7.5" fill="#0062cf"/><text x="50.1" y="1067.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">C</text>
-<path class="s0" d="M76.1,1044.0h128.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-128.6z"><title>C, Weekday: 4,142</title></path>
-<text x="212.7" y="1054.0">4,142</text>
-<path class="s1" d="M76.1,1058.0h140.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-140.0z"><title>C, Saturday: 4,498</title></path>
-<text x="224.1" y="1068.0">4,498</text>
-<path class="s2" d="M76.1,1072.0h101.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-101.0z"><title>C, Sunday: 3,280</title></path>
-<text x="185.1" y="1082.0">3,280</text>
-<circle cx="50.1" cy="1112.0" r="7.5" fill="#799534"/><text x="50.1" y="1115.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">G</text>
-<path class="s0" d="M76.1,1092.0h112.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-112.6z"><title>G, Weekday: 3,643</title></path>
-<text x="196.7" y="1102.0">3,643</text>
-<path class="s1" d="M76.1,1106.0h57.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-57.1z"><title>G, Saturday: 1,909</title></path>
-<text x="141.2" y="1116.0">1,909</text>
-<path class="s2" d="M76.1,1120.0h47.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-47.6z"><title>G, Sunday: 1,611</title></path>
-<text x="131.7" y="1130.0">1,611</text>
-<circle cx="50.1" cy="1160.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1163.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">J</text>
-<path class="s0" d="M76.1,1140.0h111.6a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-111.6z"><title>J, Weekday: 3,612</title></path>
-<text x="195.7" y="1150.0">3,612</text>
-<path class="s1" d="M76.1,1154.0h74.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-74.4z"><title>J, Saturday: 2,450</title></path>
-<text x="158.5" y="1164.0">2,450</text>
-<path class="s2" d="M76.1,1168.0h60.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-60.8z"><title>J, Sunday: 2,023</title></path>
-<text x="144.9" y="1178.0">2,023</text>
-<circle cx="50.1" cy="1208.0" r="7.5" fill="#8e5c33"/><text x="50.1" y="1211.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">Z</text>
-<path class="s0" d="M76.1,1188.0h72.5a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-72.5z"><title>Z, Weekday: 2,391</title></path>
-<text x="156.6" y="1198.0">2,391</text>
-<circle cx="50.1" cy="1256.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1259.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1256.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">F</text>
-<path class="s0" d="M76.1,1236.0h12.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-12.0z"><title>FS, Weekday: 499</title></path>
-<text x="96.1" y="1246.0">499</text>
-<path class="s1" d="M76.1,1250.0h7.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-7.1z"><title>FS, Saturday: 346</title></path>
-<text x="91.2" y="1260.0">346</text>
-<path class="s2" d="M76.1,1264.0h6.4a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-6.4z"><title>FS, Sunday: 325</title></path>
-<text x="90.5" y="1274.0">325</text>
-<circle cx="50.1" cy="1304.0" r="7.5" fill="#7c858c"/><text x="48.3" y="1307.8" text-anchor="middle" style="font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff">S</text><text x="53.7" y="1304.0" text-anchor="middle" style="font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff">R</text>
-<path class="s0" d="M76.1,1284.0h0.8a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-0.8z"><title>H, Weekday: 151</title></path>
-<text x="84.9" y="1294.0">151</text>
-<path class="s1" d="M76.1,1298.0h1.1a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.1z"><title>H, Saturday: 159</title></path>
-<text x="85.2" y="1308.0">159</text>
-<path class="s2" d="M76.1,1312.0h1.0a4,4 0 0 1 4,4v4.0a4,4 0 0 1 -4,4h-1.0z"><title>H, Sunday: 157</title></path>
-<text x="85.1" y="1322.0">157</text>
+<text x="716.4" y="118" text-anchor="middle">20,000</text>
+<text x="716.4" y="1344" text-anchor="middle">20,000</text>
+<circle cx="50.1" cy="152" r="7.5" fill="#7c858c"/><text x="50.1" y="155.8" class="b0">L</text>
+<path class="s0" d="M76.1,132h531.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="615.3" y="142">16,716</text>
+<path class="s1" d="M76.1,146h278.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="362.6" y="156">8,824</text>
+<path class="s2" d="M76.1,160h216.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="300.6" y="170">6,889</text>
+<circle cx="50.1" cy="200" r="7.5" fill="#0062cf"/><text x="50.1" y="203.8" class="b0">E</text>
+<path class="s0" d="M76.1,180h468.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="552.6" y="190">14,760</text>
+<path class="s1" d="M76.1,194h144.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="228.2" y="204">4,625</text>
+<path class="s2" d="M76.1,208h143.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="227.9" y="218">4,618</text>
+<circle cx="50.1" cy="248" r="7.5" fill="#9a38a1"/><text x="50.1" y="251.8" class="b0">7</text>
+<path class="s0" d="M76.1,228h461.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="545.9" y="238">14,549</text>
+<path class="s1" d="M76.1,242h217.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="301.8" y="252">6,924</text>
+<path class="s2" d="M76.1,256h164.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="248.5" y="266">5,260</text>
+<circle cx="50.1" cy="296" r="7.5" fill="#0062cf"/><text x="50.1" y="299.8" class="b0">A</text>
+<path class="s0" d="M76.1,276h350.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="434.2" y="286">11,061</text>
+<path class="s1" d="M76.1,290h117.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="202" y="300">3,809</text>
+<path class="s2" d="M76.1,304h96.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="180.7" y="314">3,144</text>
+<circle cx="50.1" cy="344" r="7.5" fill="#eb6800"/><text x="50.1" y="347.8" class="b0">F</text>
+<path class="s0" d="M76.1,324h329.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="413.4" y="334">10,412</text>
+<path class="s1" d="M76.1,338h175.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="260" y="348">5,620</text>
+<path class="s2" d="M76.1,352h175.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="259.4" y="362">5,602</text>
+<circle cx="50.1" cy="392" r="7.5" fill="#009952"/><text x="50.1" y="395.8" class="b0">6</text>
+<path class="s0" d="M76.1,372h318.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="402.6" y="382">10,074</text>
+<path class="s1" d="M76.1,386h150.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="234.2" y="396">4,813</text>
+<path class="s2" d="M76.1,400h131.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="215.7" y="410">4,235</text>
+<circle cx="50.1" cy="440" r="7.5" fill="#009952"/><text x="50.1" y="443.8" class="b0">4</text>
+<path class="s0" d="M76.1,420h295a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="379.1" y="430">9,339</text>
+<path class="s1" d="M76.1,434h158.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="242.9" y="444">5,084</text>
+<path class="s2" d="M76.1,448h104.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="188.4" y="458">3,383</text>
+<circle cx="50.1" cy="488" r="7.5" fill="#d82233"/><text x="50.1" y="491.8" class="b0">1</text>
+<path class="s0" d="M76.1,468h279.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="363.5" y="478">8,853</text>
+<path class="s1" d="M76.1,482h183.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="267.4" y="492">5,850</text>
+<path class="s2" d="M76.1,496h172a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="256.1" y="506">5,497</text>
+<circle cx="50.1" cy="536" r="7.5" fill="#009952"/><text x="50.1" y="539.8" class="b0">5</text>
+<path class="s0" d="M76.1,516h268.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="352.7" y="526">8,515</text>
+<path class="s1" d="M76.1,530h91.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="175.9" y="540">2,993</text>
+<path class="s2" d="M76.1,544h66.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="150.8" y="554">2,210</text>
+<circle cx="50.1" cy="584" r="7.5" fill="#d82233"/><text x="50.1" y="587.8" class="b0">2</text>
+<path class="s0" d="M76.1,564h252.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="336.5" y="574">8,008</text>
+<path class="s1" d="M76.1,578h144.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="228.4" y="588">4,634</text>
+<path class="s2" d="M76.1,592h117.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="201.4" y="602">3,788</text>
+<circle cx="50.1" cy="632" r="7.5" fill="#f6bc26"/><text x="50.1" y="635.8" class="b3">Q</text>
+<path class="s0" d="M76.1,612h250.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="334.3" y="622">7,941</text>
+<path class="s1" d="M76.1,626h182.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="266.6" y="636">5,827</text>
+<path class="s2" d="M76.1,640h182.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="266.8" y="650">5,831</text>
+<circle cx="50.1" cy="680" r="7.5" fill="#d82233"/><text x="50.1" y="683.8" class="b0">3</text>
+<path class="s0" d="M76.1,660h235.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="320" y="670">7,494</text>
+<path class="s1" d="M76.1,674h112.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="196.3" y="684">3,631</text>
+<path class="s2" d="M76.1,688h90.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="174.6" y="698">2,952</text>
+<circle cx="50.1" cy="728" r="7.5" fill="#eb6800"/><text x="50.1" y="731.8" class="b0">B</text>
+<path class="s0" d="M76.1,708h211.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="295.3" y="718">6,722</text>
+<circle cx="50.1" cy="776" r="7.5" fill="#f6bc26"/><text x="50.1" y="779.8" class="b3">N</text>
+<path class="s0" d="M76.1,756h197.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="281.6" y="766">6,295</text>
+<path class="s1" d="M76.1,770h144.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="228.5" y="780">4,637</text>
+<path class="s2" d="M76.1,784h106.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="190.3" y="794">3,441</text>
+<circle cx="50.1" cy="824" r="7.5" fill="#eb6800"/><text x="50.1" y="827.8" class="b0">D</text>
+<path class="s0" d="M76.1,804h196.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="280.7" y="814">6,267</text>
+<path class="s1" d="M76.1,818h134a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="218.1" y="828">4,310</text>
+<path class="s2" d="M76.1,832h99.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="183.6" y="842">3,234</text>
+<circle cx="50.1" cy="872" r="7.5" fill="#f6bc26"/><text x="50.1" y="875.8" class="b3">R</text>
+<path class="s0" d="M76.1,852h194.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="279" y="862">6,214</text>
+<path class="s1" d="M76.1,866h119.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="203.7" y="876">3,862</text>
+<path class="s2" d="M76.1,880h79.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="163.8" y="890">2,614</text>
+<circle cx="50.1" cy="920" r="7.5" fill="#f6bc26"/><text x="50.1" y="923.8" class="b3">W</text>
+<path class="s0" d="M76.1,900h182.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="266.7" y="910">5,830</text>
+<circle cx="50.1" cy="968" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" class="b0">M</text>
+<path class="s0" d="M76.1,948h142.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="226.7" y="958">4,580</text>
+<path class="s1" d="M76.1,962h21.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="105.5" y="972">793</text>
+<path class="s2" d="M76.1,976h22.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="106.3" y="986">818</text>
+<circle cx="50.1" cy="1016" r="7.5" fill="#7c858c"/><text x="50.1" y="1019.8" class="b0">S</text>
+<path class="s0" d="M76.1,996h138.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="222.4" y="1006">4,445</text>
+<path class="s1" d="M76.1,1010h51.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="135.3" y="1020">1,725</text>
+<path class="s2" d="M76.1,1024h53.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="137.9" y="1034">1,806</text>
+<circle cx="50.1" cy="1064" r="7.5" fill="#0062cf"/><text x="50.1" y="1067.8" class="b0">C</text>
+<path class="s0" d="M76.1,1044h128.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="212.7" y="1054">4,142</text>
+<path class="s1" d="M76.1,1058h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="224.1" y="1068">4,498</text>
+<path class="s2" d="M76.1,1072h101a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="185.1" y="1082">3,280</text>
+<circle cx="50.1" cy="1112" r="7.5" fill="#799534"/><text x="50.1" y="1115.8" class="b0">G</text>
+<path class="s0" d="M76.1,1092h112.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="196.7" y="1102">3,643</text>
+<path class="s1" d="M76.1,1106h57.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="141.2" y="1116">1,909</text>
+<path class="s2" d="M76.1,1120h47.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="131.7" y="1130">1,611</text>
+<circle cx="50.1" cy="1160" r="7.5" fill="#8e5c33"/><text x="50.1" y="1163.8" class="b0">J</text>
+<path class="s0" d="M76.1,1140h111.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="195.7" y="1150">3,612</text>
+<path class="s1" d="M76.1,1154h74.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="158.5" y="1164">2,450</text>
+<path class="s2" d="M76.1,1168h60.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="144.9" y="1178">2,023</text>
+<circle cx="50.1" cy="1208" r="7.5" fill="#8e5c33"/><text x="50.1" y="1211.8" class="b0">Z</text>
+<path class="s0" d="M76.1,1188h72.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="156.6" y="1198">2,391</text>
+<circle cx="50.1" cy="1256" r="7.5" fill="#7c858c"/><text x="48.3" y="1259.8" class="b0">S</text><text x="53.7" y="1256" class="b2">F</text>
+<path class="s0" d="M76.1,1236h12a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="96.1" y="1246">499</text>
+<path class="s1" d="M76.1,1250h7.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="91.2" y="1260">346</text>
+<path class="s2" d="M76.1,1264h6.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="90.5" y="1274">325</text>
+<circle cx="50.1" cy="1304" r="7.5" fill="#7c858c"/><text x="48.3" y="1307.8" class="b0">S</text><text x="53.7" y="1304" class="b2">R</text>
+<path class="s0" d="M76.1,1284h0.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="84.9" y="1294">151</text>
+<path class="s1" d="M76.1,1298h1.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="85.2" y="1308">159</text>
+<path class="s2" d="M76.1,1312h1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="85.1" y="1322">157</text>
 </svg>

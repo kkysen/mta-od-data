@@ -312,7 +312,7 @@ def tables_by(measure: Measure, got: PeakLoads, layout: Layout) -> dict[str, lis
     out = {
         "By Route": layout.table("Route", pairs(got.routes, layout.of, measure)),
         "By Track": layout.table("Track", pairs(got.tracks, layout.of, measure)),
-        "By Interstation": layout.table("Track", ranked(got.interstations)),
+        BY_INTERSTATION: layout.table("Track", ranked(got.interstations)),
     }
     for area in got.areas:
         way = "Into" if area.entering else "Out of"
@@ -338,6 +338,42 @@ TABLE_SUMMARIES = {
 }
 
 
+@dataclass(frozen=True, slots=True)
+class Period:
+    """The dates of a committed report, which the others link to."""
+
+    title: str
+    # Its `--month`, which names its folder.
+    # The main report has neither, and its folder has the other reports' folders.
+    month: str | None
+    # Whether it has a report for each kind of day.
+    each_day: bool
+
+
+PERIODS = [
+    Period("Aug-Dec 2025", None, each_day=True),
+    Period("Sep 2025", "2025-09", each_day=False),
+    Period("Oct 2026", "2026-10", each_day=True),
+]
+
+
+def period_links(month: str | None, day: DayType | None, name: str) -> str | None:
+    """The links to the other periods' reports, as shown in `month`'s report for `day`:
+    to the same kind of day if they have it, and otherwise to their main report.
+    There are none if `month` has no committed report."""
+    if month not in [p.month for p in PERIODS]:
+        return None
+    up = "../" * ((month is not None) + (day is not None))
+
+    def link(p: Period) -> str:
+        if p.month == month:
+            return f"**{p.title}**"
+        folders = [p.month, day.slug if day and p.each_day else None]
+        return f"[{p.title}]({up}{''.join(f'{x}/' for x in folders if x)}{name})"
+
+    return " | ".join(map(link, PERIODS))
+
+
 # Less important than the other charts, so it starts out collapsed.
 BY_CAPACITY = "Chart by Capacity"
 
@@ -351,13 +387,31 @@ class Shown:
     file: str
 
 
+BY_INTERSTATION = "By Interstation"
+
+
+def interstation_charts_link(name: str) -> str:
+    """What a kind of day's report has in place of its interstation charts.
+    They have a row for every interstation,
+    so they're much larger than the other charts,
+    and only the main report, `name` in the folder above, has them."""
+    return (
+        f"The charts are only in the [main report](../{name}#by-interstation), "
+        f"for the highest of the {listed([d.name for d in HIGHEST_OF])} averages."
+    )
+
+
 def section_body(
-    tables: Tables, charts: Mapping[Measure, Sequence[Shown]], *, opened: bool
+    tables: Tables,
+    charts: Mapping[Measure, Sequence[Shown]],
+    note: str = "",
+    *,
+    opened: bool,
 ) -> str:
-    """Each table, with its charts above it."""
-    lines: list[str] = []
+    """The `note`, if any, then each table, with its charts above it."""
+    lines = [note]
     for measure, table in tables.items():
-        for c in charts[measure]:
+        for c in charts.get(measure, ()):
             opened_chart = c.summary != BY_CAPACITY
             lines += [
                 "",
@@ -526,7 +580,7 @@ def section_charts(
     slug, title = {
         "By Route": ("routes", "Each Route's Peak Load Point, Each Way"),
         "By Track": ("tracks", "Each Track's Peak Load Point, Each Way"),
-        "By Interstation": (
+        BY_INTERSTATION: (
             "interstations",
             "Each Interstation's Peak Load, Each Way",
         ),
@@ -707,11 +761,12 @@ def section(
     tables: Tables,
     charts: Mapping[Measure, Sequence[Shown]],
     out: Path | None,
+    note: str = "",
 ) -> list[str]:
     """A section of the report.
     In a file, only `By Route` starts open, and every table starts closed.
     Printed, everything is open, since there are no charts to show."""
-    body = section_body(tables, charts, opened=not out)
+    body = section_body(tables, charts, note, opened=not out)
     lines = collapsible_section(title, body, opened=not out)
     if title == "By Route":
         lines[0] = details(opened=True)
@@ -728,6 +783,8 @@ class Pages:
     manifest: Sequence[Mapping[str, str]]
     fare_evasion: bool
     produced_by: str
+    # The `--month` it's for, if any.
+    month: str | None
     # Whether there are reports for each kind of day to link to.
     each_day: bool
 
@@ -766,9 +823,13 @@ class Pages:
         } | {
             section: section_charts(out, section, table, subtitle, layout.peak_label)
             for section, table in peaks.items()
+            if not (day and section == BY_INTERSTATION)
         }
+        notes: dict[str, str] = {}
+        if day and out:
+            notes[BY_INTERSTATION] = interstation_charts_link(out.name)
         # The averages go between the system-wide peaks and the area sections.
-        system = ("By Route", "By Track", "By Interstation")
+        system = ("By Route", "By Track", BY_INTERSTATION)
         sections = {s: peaks[s] for s in system} | averaged
         if day is None:
             sections[BY_DAY] = {m: by_day_table(by_day, m) for m in TABLE_SUMMARIES}
@@ -791,11 +852,7 @@ class Pages:
         report = [
             f"# Peak Loads{f' on {title_case(day.several)}' if day else ''}",
             "",
-            *(
-                [day_links(day, markdown_out.name), ""]
-                if self.each_day and markdown_out
-                else []
-            ),
+            *(line for links in self.links(day, markdown_out) for line in (links, "")),
             "Riders per hour, in one direction, on the busiest stretch "
             "of each route and track, compared with the trains' capacity. "
             f"{which} for {span}{counted}. "
@@ -807,7 +864,12 @@ class Pages:
             *(
                 line
                 for title, tables in sections.items()
-                for line in ("", *section(title, tables, charts[title], out))
+                for line in (
+                    "",
+                    *section(
+                        title, tables, charts.get(title, {}), out, notes.get(title, "")
+                    ),
+                )
             ),
             "",
             "## How to Read This",
@@ -826,6 +888,17 @@ class Pages:
             f"Produced by `{self.produced_by}`.",
         ]
         write("\n".join(report) + "\n", out)
+
+    def links(self, day: DayType | None, markdown_out: Path | None) -> list[str]:
+        """The links to the reports for other dates, then for other kinds of day."""
+        if markdown_out is None:
+            return []
+        name = markdown_out.name
+        periods = period_links(self.month, day, name)
+        return [
+            *([periods] if periods else []),
+            *([day_links(day, name)] if self.each_day else []),
+        ]
 
     def per_car(self) -> list[str]:
         lines = [
@@ -896,6 +969,7 @@ def peak_loads(
         dates,
         fare_evasion,
         str(produced_by(ctx)),
+        month,
         each_day,
     )
     compared = {day: found[day] for day in HIGHEST_OF}
