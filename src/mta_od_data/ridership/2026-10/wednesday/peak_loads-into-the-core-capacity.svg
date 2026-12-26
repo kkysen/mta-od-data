@@ -168,12 +168,12 @@ text {
 <text x="273" y="508" class="label">59 St-</text>
 <text x="273" y="524" class="label">Columbus Circle</text>
 <text x="486" y="516" class="label" text-anchor="end">7:52 to 8:52 AM</text>
-<path class="s2" d="M504,492h150.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="662.2" y="502">25,700 (59%)</text>
-<path class="s1" d="M504,506h126.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="638.7" y="516">21,780 (69%)</text>
-<path class="s3" d="M504,520h204.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="716.5" y="530">34,746 (43%)</text>
+<path class="s2" d="M504,492h151a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="663" y="502">25,838 (58%)</text>
+<path class="s1" d="M504,506h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="638.5" y="516">21,752 (69%)</text>
+<path class="s3" d="M504,520h208a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="720" y="530">35,334 (43%)</text>
 <text x="16" y="564" class="label">Manhattan Bridge</text>
 <text x="213.4" y="556" class="label" text-anchor="end">DeKalb Av</text>
 <text x="213.4" y="572" class="label" text-anchor="end">Atlantic Av</text>
@@ -183,12 +183,12 @@ text {
 <text x="241" y="572" class="label" text-anchor="end">9</text>
 <text x="273" y="564" class="label">Grand St</text>
 <text x="486" y="564" class="label" text-anchor="end">8:22 to 9:22 AM</text>
-<path class="s2" d="M504,540h149.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="661.9" y="550">25,650 (53%)</text>
-<path class="s1" d="M504,554h126.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="638.1" y="564">21,690 (63%)</text>
-<path class="s3" d="M504,568h203.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="715.2" y="578">34,533 (39%)</text>
+<path class="s2" d="M504,540h150.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="662.8" y="550">25,805 (53%)</text>
+<path class="s1" d="M504,554h126.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="638.2" y="564">21,693 (63%)</text>
+<path class="s3" d="M504,568h207.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="719.2" y="578">35,194 (39%)</text>
 <text x="16" y="612" class="label">Canarsie</text>
 <text x="213.4" y="612" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="253" cy="608" r="7.5" fill="#7c858c"/><text x="253" y="611.8" class="b0">L</text>

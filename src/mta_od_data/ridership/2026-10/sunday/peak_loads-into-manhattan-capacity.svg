@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by Capacity</text>
-<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 10:32 to 11:32 AM: 48,921 (25% of AW2, 57% of guideline)</text>
+<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 10:32 to 11:32 AM: 48,921 (25% of AW2, 58% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -247,12 +247,12 @@ text {
 <text x="245.8" y="852" class="label" text-anchor="end">6</text>
 <text x="277.8" y="852" class="label">Grand St</text>
 <text x="498" y="852" class="label" text-anchor="end">9:48 to 10:48 AM</text>
-<path class="s2" d="M516,828h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="620.8" y="838">8,400 (25%)</text>
-<path class="s1" d="M516,842h47.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="571.8" y="852">4,320 (49%)</text>
-<path class="s3" d="M516,856h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="650.5" y="866">10,872 (20%)</text>
+<path class="s2" d="M516,828h98a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="622" y="838">8,503 (25%)</text>
+<path class="s1" d="M516,842h43.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="567.6" y="852">3,968 (54%)</text>
+<path class="s3" d="M516,856h131.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="655.8" y="866">11,313 (19%)</text>
 <text x="16" y="892" class="label">Concourse</text>
 <text x="16" y="908" class="label">local</text>
 <text x="218.2" y="892" class="label" text-anchor="end">161 St-</text>
@@ -261,12 +261,12 @@ text {
 <text x="245.8" y="900" class="label" text-anchor="end">6</text>
 <text x="277.8" y="900" class="label">155 St</text>
 <text x="498" y="900" class="label" text-anchor="end">9:48 to 10:48 AM</text>
-<path class="s2" d="M516,876h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="620.8" y="886">8,400 (25%)</text>
-<path class="s1" d="M516,890h47.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="571.8" y="900">4,320 (49%)</text>
-<path class="s3" d="M516,904h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="650.5" y="914">10,872 (19%)</text>
+<path class="s2" d="M516,876h98a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="622" y="886">8,503 (25%)</text>
+<path class="s1" d="M516,890h43.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="567.6" y="900">3,968 (53%)</text>
+<path class="s3" d="M516,904h131.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="655.8" y="914">11,313 (19%)</text>
 <text x="16" y="948" class="label">6 Av</text>
 <text x="218.2" y="948" class="label" text-anchor="end">York St</text>
 <circle cx="257.8" cy="944" r="7.5" fill="#eb6800"/><text x="257.8" y="947.8" class="b0">F</text>

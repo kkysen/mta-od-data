@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Midtown (34 St to 60 St), by Track</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 3:22 to 4:22 PM: 93,499 (38% of AW2, 86% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 3:22 to 4:22 PM: 93,499 (38% of AW2, 87% of guideline)</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -174,10 +174,10 @@ text {
 <text x="498" y="516" class="label" text-anchor="end">1:55 to 2:55 PM</text>
 <path class="s0" d="M516,492h86.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="610.6" y="502">5,034</text>
-<path class="s2" d="M516,506h278.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="802.6" y="516">15,700 (32%)</text>
-<path class="s1" d="M516,520h120.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="644.2" y="530">6,900 (73%)</text>
+<path class="s2" d="M516,506h280.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="804.1" y="516">15,786 (32%)</text>
+<path class="s1" d="M516,520h114.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="638.9" y="530">6,607 (76%)</text>
 <text x="16" y="556" class="label">Broadway-7 Av</text>
 <text x="16" y="572" class="label">local</text>
 <text x="213.4" y="556" class="label" text-anchor="end">66 St-</text>
@@ -337,10 +337,10 @@ text {
 <text x="498" y="1092" class="label" text-anchor="end">4:13 to 5:13 PM</text>
 <path class="s0" d="M516,1068h57.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="581.6" y="1078">3,420</text>
-<path class="s2" d="M516,1082h136a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="660" y="1092">7,778 (44%)</text>
-<path class="s1" d="M516,1096h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="592" y="1106">4,000 (86%)</text>
+<path class="s2" d="M516,1082h137.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="661.7" y="1092">7,874 (43%)</text>
+<path class="s1" d="M516,1096h62.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="586.1" y="1106">3,674 (93%)</text>
 <text x="16" y="1132" class="label">8 Av</text>
 <text x="16" y="1148" class="label">express</text>
 <text x="213.4" y="1140" class="label" text-anchor="end">14 St</text>

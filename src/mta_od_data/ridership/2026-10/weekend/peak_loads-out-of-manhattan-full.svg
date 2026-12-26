@@ -197,12 +197,12 @@ text {
 <text x="265.2" y="652" class="label">161 St-</text>
 <text x="265.2" y="668" class="label">Yankee Stadium</text>
 <text x="484.8" y="660" class="label" text-anchor="end">5:26 to 6:26 PM</text>
-<path class="s2" d="M502.8,636h51.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
-<text x="562.6" y="646">31%</text>
-<path class="s1" d="M502.8,650h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
-<text x="614.8" y="660">60%</text>
-<path class="s3" d="M502.8,664h39.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
-<text x="550" y="674">24%</text>
+<path class="s2" d="M502.8,636h50a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
+<text x="560.8" y="646">30%</text>
+<path class="s1" d="M502.8,650h113a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
+<text x="623.8" y="660">65%</text>
+<path class="s3" d="M502.8,664h37.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
+<text x="548.2" y="674">23%</text>
 <text x="16" y="708" class="label">Manhattan Bridge</text>
 <text x="201.4" y="708" class="label" text-anchor="end">Grand St</text>
 <circle cx="245.2" cy="704" r="7.5" fill="#eb6800"/><text x="245.2" y="707.8" class="b0">D</text>
@@ -211,10 +211,10 @@ text {
 <text x="484.8" y="708" class="label" text-anchor="end">4:41 to 5:41 PM</text>
 <path class="s2" d="M502.8,684h48.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
 <text x="559" y="694">29%</text>
-<path class="s1" d="M502.8,698h98.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
-<text x="609.4" y="708">57%</text>
-<path class="s3" d="M502.8,712h37.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
-<text x="548.2" y="722">23%</text>
+<path class="s1" d="M502.8,698h107.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
+<text x="618.4" y="708">62%</text>
+<path class="s3" d="M502.8,712h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H502.8z"/>
+<text x="546.4" y="722">22%</text>
 <text x="16" y="756" class="label">Eastern Pkwy</text>
 <text x="201.4" y="756" class="label" text-anchor="end">Wall St</text>
 <circle cx="245.2" cy="744" r="7.5" fill="#d82233"/><text x="245.2" y="747.8" class="b0">2</text>

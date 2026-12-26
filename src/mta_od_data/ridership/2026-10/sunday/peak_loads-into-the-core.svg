@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track</text>
-<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 1:25 to 2:25 PM: 68,470 (29% of AW2, 66% of guideline)</text>
+<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 1:25 to 2:25 PM: 68,470 (29% of AW2, 67% of guideline)</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -126,10 +126,10 @@ text {
 <text x="501.6" y="372" class="label" text-anchor="end">10:56 to 11:56 AM</text>
 <path class="s0" d="M519.6,348h80.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="608.3" y="358">4,707</text>
-<path class="s2" d="M519.6,362h304.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="832.3" y="372">17,150 (27%)</text>
-<path class="s1" d="M519.6,376h130.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="657.7" y="386">7,450 (63%)</text>
+<path class="s2" d="M519.6,362h306.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="833.8" y="372">17,236 (27%)</text>
+<path class="s1" d="M519.6,376h124.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="652.4" y="386">7,157 (66%)</text>
 <text x="16" y="412" class="label">Broadway-7 Av</text>
 <text x="16" y="428" class="label">local</text>
 <text x="213.4" y="412" class="label" text-anchor="end">66 St-</text>
@@ -302,10 +302,10 @@ text {
 <text x="501.6" y="996" class="label" text-anchor="end">9:48 to 10:48 AM</text>
 <path class="s0" d="M519.6,972h34.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="562" y="982">2,131</text>
-<path class="s2" d="M519.6,986h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="674.8" y="996">8,400 (25%)</text>
-<path class="s1" d="M519.6,1000h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="601.4" y="1010">4,320 (49%)</text>
+<path class="s2" d="M519.6,986h149.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="676.7" y="996">8,503 (25%)</text>
+<path class="s1" d="M519.6,1000h67.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="595" y="1010">3,968 (54%)</text>
 <text x="16" y="1044" class="label">Lexington Av</text>
 <text x="213.4" y="1044" class="label" text-anchor="end">Borough Hall</text>
 <circle cx="253" cy="1040" r="7.5" fill="#009952"/><text x="253" y="1043.8" class="b0">4</text>

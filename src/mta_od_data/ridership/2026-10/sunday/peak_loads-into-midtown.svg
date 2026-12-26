@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="933" height="1218" viewBox="0 0 933 1218" role="img" aria-label="Into Midtown (34 St to 60 St), by Track">
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="1218" viewBox="0 0 934 1218" role="img" aria-label="Into Midtown (34 St to 60 St), by Track">
 <style>
 svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
 @media (prefers-color-scheme: dark) {
@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Midtown (34 St to 60 St), by Track</text>
-<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 2:16 to 3:16 PM: 78,652 (33% of AW2, 74% of guideline)</text>
+<text x="16" y="51">Average Sunday with fare evaders, 2026-10-18; all, 2:16 to 3:16 PM: 78,652 (33% of AW2, 75% of guideline)</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -160,10 +160,10 @@ text {
 <text x="501.6" y="468" class="label" text-anchor="end">10:56 to 11:56 AM</text>
 <path class="s0" d="M519.6,444h80.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="608.3" y="454">4,707</text>
-<path class="s2" d="M519.6,458h304.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="832.3" y="468">17,150 (27%)</text>
-<path class="s1" d="M519.6,472h130.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="657.7" y="482">7,450 (63%)</text>
+<path class="s2" d="M519.6,458h306.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="833.8" y="468">17,236 (27%)</text>
+<path class="s1" d="M519.6,472h124.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="652.4" y="482">7,157 (66%)</text>
 <text x="16" y="508" class="label">Broadway-7 Av</text>
 <text x="16" y="524" class="label">local</text>
 <text x="213.4" y="508" class="label" text-anchor="end">66 St-</text>
@@ -324,10 +324,10 @@ text {
 <text x="501.6" y="1044" class="label" text-anchor="end">3:39 to 4:39 PM</text>
 <path class="s0" d="M519.6,1020h53.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="581.3" y="1030">3,205</text>
-<path class="s2" d="M519.6,1034h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="674.8" y="1044">8,400 (38%)</text>
-<path class="s1" d="M519.6,1048h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="601.4" y="1058">4,320 (74%)</text>
+<path class="s2" d="M519.6,1034h149.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="676.7" y="1044">8,503 (38%)</text>
+<path class="s1" d="M519.6,1048h67.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="595" y="1058">3,968 (81%)</text>
 <text x="16" y="1092" class="label">53 St</text>
 <text x="213.4" y="1092" class="label" text-anchor="end">Court Sq-23 St</text>
 <circle cx="253" cy="1088" r="7.5" fill="#0062cf"/><text x="253" y="1091.8" class="b0">E</text>

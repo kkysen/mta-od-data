@@ -414,29 +414,29 @@ text {
 <text x="537.8" y="1596">74%</text>
 <path class="s3" d="M427.2,1600h63.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="498.9" y="1610">47%</text>
-<text x="125.8" y="1644" class="label" text-anchor="end">36 St</text>
-<circle cx="165.4" cy="1640" r="7.5" fill="#eb6800"/><text x="165.4" y="1643.8" class="b0">D</text>
-<text x="153.4" y="1644" class="label" text-anchor="end">7</text>
-<text x="185.4" y="1644" class="label">Atlantic Av</text>
-<text x="409.2" y="1644" class="label" text-anchor="end">8:33 to 9:33 AM</text>
+<text x="125.8" y="1644" class="label" text-anchor="end">51 St</text>
+<polygon points="165.4,1624.5 172.9,1632 165.4,1639.5 157.9,1632" fill="#009952"/><text x="165.4" y="1635.2" class="b1">6</text>
+<text x="153.4" y="1636" class="label" text-anchor="end">10</text>
+<circle cx="165.4" cy="1648" r="7.5" fill="#009952"/><text x="165.4" y="1651.8" class="b0">6</text>
+<text x="153.4" y="1652" class="label" text-anchor="end">9</text>
+<text x="185.4" y="1636" class="label">Grand Central-</text>
+<text x="185.4" y="1652" class="label">42 St</text>
+<text x="409.2" y="1644" class="label" text-anchor="end">8:05 to 9:05 AM</text>
 <path class="s2" d="M427.2,1620h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="517.6" y="1630">60%</text>
-<path class="s1" d="M427.2,1634h102.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="537.8" y="1644">74%</text>
-<path class="s3" d="M427.2,1648h63.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="498.9" y="1658">47%</text>
-<text x="125.8" y="1692" class="label" text-anchor="end">51 St</text>
-<polygon points="165.4,1672.5 172.9,1680 165.4,1687.5 157.9,1680" fill="#009952"/><text x="165.4" y="1683.2" class="b1">6</text>
-<text x="153.4" y="1684" class="label" text-anchor="end">10</text>
-<circle cx="165.4" cy="1696" r="7.5" fill="#009952"/><text x="165.4" y="1699.8" class="b0">6</text>
-<text x="153.4" y="1700" class="label" text-anchor="end">9</text>
-<text x="185.4" y="1684" class="label">Grand Central-</text>
-<text x="185.4" y="1700" class="label">42 St</text>
-<text x="409.2" y="1692" class="label" text-anchor="end">8:05 to 9:05 AM</text>
+<path class="s1" d="M427.2,1634h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="517.6" y="1644">60%</text>
+<path class="s3" d="M427.2,1648h60.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="496" y="1658">45%</text>
+<text x="125.8" y="1692" class="label" text-anchor="end">36 St</text>
+<circle cx="165.4" cy="1688" r="7.5" fill="#eb6800"/><text x="165.4" y="1691.8" class="b0">D</text>
+<text x="153.4" y="1692" class="label" text-anchor="end">7</text>
+<text x="185.4" y="1692" class="label">Atlantic Av</text>
+<text x="409.2" y="1692" class="label" text-anchor="end">8:33 to 9:33 AM</text>
 <path class="s2" d="M427.2,1668h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="517.6" y="1678">60%</text>
-<path class="s1" d="M427.2,1682h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="517.6" y="1692">60%</text>
+<path class="s1" d="M427.2,1682h102.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="537.8" y="1692">74%</text>
 <path class="s3" d="M427.2,1696h60.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="496" y="1706">45%</text>
 <text x="125.8" y="1740" class="label" text-anchor="end">59 St</text>
@@ -502,12 +502,12 @@ text {
 <text x="153.4" y="1980" class="label" text-anchor="end">8</text>
 <text x="185.4" y="1980" class="label">34 St-Herald Sq</text>
 <text x="409.2" y="1980" class="label" text-anchor="end">5:12 to 6:12 PM</text>
-<path class="s2" d="M427.2,1956h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="509" y="1966">54%</text>
+<path class="s2" d="M427.2,1956h72.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="507.5" y="1966">53%</text>
 <path class="s1" d="M427.2,1970h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="524.8" y="1980">65%</text>
-<path class="s3" d="M427.2,1984h56.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="491.7" y="1994">42%</text>
+<path class="s3" d="M427.2,1984h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="488.8" y="1994">40%</text>
 <text x="125.8" y="2028" class="label" text-anchor="end">Jay St-MetroTech</text>
 <circle cx="165.4" cy="2024" r="7.5" fill="#0062cf"/><text x="165.4" y="2027.8" class="b0">C</text>
 <text x="153.4" y="2028" class="label" text-anchor="end">5</text>
