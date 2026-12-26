@@ -147,6 +147,8 @@ def report(uses: Sequence[Use], ntd: Ntd, command: str, span: str) -> str:
         "so a journey with a transfer has two.",
         "- **Passenger-miles** are how far all the riders ride, "
         "and **train-miles** how far all the trains run.",
+        "- Train-miles come only from the timetable, not from any riders, "
+        "so they check our GTFS and track lengths, not our routing.",
         "- Ours include fare evaders, and leave out the Staten Island Railway, "
         "which the NTD counts separately.",
         "- Our trains run the regular timetable, "
