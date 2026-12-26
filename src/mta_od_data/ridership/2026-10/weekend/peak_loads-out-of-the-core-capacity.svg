@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:19 to 5:19 PM: 85,624 (35% of AW2, 80% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:19 to 5:19 PM: 85,676 (35% of AW2, 80% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -213,9 +213,9 @@ text {
 <path class="s2" d="M519,636h157.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
 <text x="684.3" y="646">11,200 (32%)</text>
 <path class="s1" d="M519,650h78.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="605.9" y="660">5,760 (61%)</text>
+<text x="605.9" y="660">5,760 (62%)</text>
 <path class="s3" d="M519,664h204.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="731.7" y="674">14,496 (24%)</text>
+<text x="731.7" y="674">14,496 (25%)</text>
 <text x="16" y="700" class="label">Broadway-7 Av</text>
 <text x="16" y="716" class="label">local</text>
 <text x="224.2" y="700" class="label" text-anchor="end">59 St-</text>
@@ -262,7 +262,7 @@ text {
 <circle cx="275.8" cy="848" r="7.5" fill="#eb6800"/><text x="275.8" y="851.8" class="b0">D</text>
 <text x="263.8" y="852" class="label" text-anchor="end">6</text>
 <text x="295.8" y="852" class="label">Atlantic Av</text>
-<text x="501" y="852" class="label" text-anchor="end">4:54 to 5:54 PM</text>
+<text x="501" y="852" class="label" text-anchor="end">4:29 to 5:29 PM</text>
 <path class="s2" d="M519,828h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
 <text x="644" y="838">8,400 (29%)</text>
 <path class="s1" d="M519,842h58.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
@@ -304,7 +304,7 @@ text {
 <path class="s2" d="M519,972h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
 <text x="627.4" y="982">7,250 (58%)</text>
 <path class="s1" d="M519,986h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="562.6" y="996">2,750 (152%)</text>
+<text x="562.6" y="996">2,750 (153%)</text>
 <path class="s3" d="M519,1000h137.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
 <text x="664.5" y="1010">9,825 (43%)</text>
 <text x="16" y="1044" class="label">Broadway</text>

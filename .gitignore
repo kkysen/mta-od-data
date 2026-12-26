@@ -42,6 +42,8 @@ data/*
 !src/mta_od_data/ridership/platform_areas.csv
 !src/mta_od_data/ridership/stacked_platforms.csv
 !src/mta_od_data/ridership/platform_levels.csv
+# Read from the MTA's platform screen door study, partly by hand, so checked in.
+!src/mta_od_data/platform_plans/*.csv
 
 # Contains useful settings for JSON schemas.
 !.vscode/

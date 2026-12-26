@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2025-08-22 to 2025-12-19; all, 7:52 to 8:52 AM: 138,482 (32% of AW2, 33% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2025-08-22 to 2025-12-19; all, 7:52 to 8:52 AM: 138,465 (32% of AW2, 33% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -70,7 +70,7 @@ text {
 <text x="289.8" y="176" class="label">59 St</text>
 <text x="495" y="168" class="label" text-anchor="end">7:59 to 8:59 AM</text>
 <path class="s2" d="M513,144h251.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
-<text x="772.6" y="154">35,500 (33%)</text>
+<text x="772.6" y="154">35,500 (32%)</text>
 <path class="s1" d="M513,158h237.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
 <text x="758.2" y="168">33,500 (34%)</text>
 <path class="s3" d="M513,172h333.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
@@ -191,9 +191,9 @@ text {
 <text x="289.8" y="580" class="label">1 Av</text>
 <text x="495" y="580" class="label" text-anchor="end">8:03 to 9:03 AM</text>
 <path class="s2" d="M513,556h166.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
-<text x="687.4" y="566">23,664 (48%)</text>
+<text x="687.4" y="566">23,664 (49%)</text>
 <path class="s1" d="M513,570h166.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
-<text x="687.4" y="580">23,664 (48%)</text>
+<text x="687.4" y="580">23,664 (49%)</text>
 <path class="s3" d="M513,584h226.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
 <text x="747.9" y="594">32,069 (36%)</text>
 <text x="16" y="628" class="label">Lexington Av</text>
@@ -246,7 +246,7 @@ text {
 <text x="257.8" y="780" class="label" text-anchor="end">2</text>
 <text x="289.8" y="764" class="label">Lexington Av/</text>
 <text x="289.8" y="780" class="label">63 St</text>
-<text x="495" y="772" class="label" text-anchor="end">7:48 to 8:48 AM</text>
+<text x="495" y="772" class="label" text-anchor="end">7:43 to 8:43 AM</text>
 <path class="s2" d="M513,748h138a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
 <text x="659" y="758">19,720 (56%)</text>
 <path class="s1" d="M513,762h125.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>

@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Wednesday with fare evaders, 2026-10-21; all, 5:07 to 6:07 PM: 241,384 (50% of AW2, 50% of guideline)</text>
+<text x="16" y="51">Average Wednesday with fare evaders, 2026-10-21; all, 5:07 to 6:07 PM: 241,211 (50% of AW2, 50% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -64,7 +64,7 @@ text {
 <path class="s1" d="M512.4,146h257a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="777.4" y="156">43,500 (64%)</text>
 <path class="s3" d="M512.4,160h349.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="870.1" y="170">58,950 (48%)</text>
+<text x="870.1" y="170">58,950 (47%)</text>
 <text x="16" y="216" class="label">Broadway</text>
 <text x="224.2" y="208" class="label" text-anchor="end">Lexington Av/</text>
 <text x="224.2" y="224" class="label" text-anchor="end">59 St</text>
@@ -79,7 +79,7 @@ text {
 <text x="283.8" y="224" class="label">Queens Plaza</text>
 <text x="494.4" y="216" class="label" text-anchor="end">5:23 to 6:23 PM</text>
 <path class="s2" d="M512.4,192h191.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="712" y="202">32,600 (53%)</text>
+<text x="712" y="202">32,600 (52%)</text>
 <path class="s1" d="M512.4,206h177.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="697.6" y="216">30,200 (57%)</text>
 <path class="s3" d="M512.4,220h253.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
@@ -371,5 +371,5 @@ text {
 <path class="s1" d="M512.4,1138h48.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="568.5" y="1148">8,680 (48%)</text>
 <path class="s3" d="M512.4,1152h80.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="601.3" y="1162">14,148 (29%)</text>
+<text x="601.3" y="1162">14,148 (30%)</text>
 </svg>

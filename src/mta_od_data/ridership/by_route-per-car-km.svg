@@ -41,11 +41,11 @@ text {
 <text x="730.2" y="94" text-anchor="middle">30</text>
 <text x="730.2" y="740" text-anchor="middle">30</text>
 <circle cx="50.1" cy="114" r="7.5" fill="#7c858c"/><text x="50.1" y="117.8" class="b0">S</text>
-<path class="s0" d="M76.1,108h582.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="666.6" y="118">26.90</text>
+<path class="s0" d="M76.1,108h581.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="665.5" y="118">26.85</text>
 <circle cx="50.1" cy="134" r="7.5" fill="#7c858c"/><text x="48.3" y="137.8" class="b0">S</text><text x="53.7" y="134" class="b2">F</text>
-<path class="s0" d="M76.1,128h244.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="328.9" y="138">11.41</text>
+<path class="s0" d="M76.1,128h246.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="330.4" y="138">11.48</text>
 <polygon points="50.1,146.5 57.6,154 50.1,161.5 42.6,154" fill="#009952"/><text x="50.1" y="157.2" class="b1">6</text>
 <path class="s0" d="M76.1,148h130.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="214.4" y="158">6.16</text>
@@ -53,15 +53,15 @@ text {
 <path class="s0" d="M76.1,168h130.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="214.4" y="178">6.16</text>
 <circle cx="50.1" cy="194" r="7.5" fill="#799534"/><text x="50.1" y="197.8" class="b0">G</text>
-<path class="s0" d="M76.1,188h126.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="210.7" y="198">5.99</text>
+<path class="s0" d="M76.1,188h126.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="210.5" y="198">5.98</text>
 <circle cx="50.1" cy="214" r="7.5" fill="#d82233"/><text x="50.1" y="217.8" class="b0">1</text>
 <path class="s0" d="M76.1,208h120.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="205" y="218">5.73</text>
-<circle cx="50.1" cy="234" r="7.5" fill="#9a38a1"/><text x="50.1" y="237.8" class="b0">7</text>
-<path class="s0" d="M76.1,228h112a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="196.1" y="238">5.32</text>
-<circle cx="50.1" cy="254" r="7.5" fill="#7c858c"/><text x="50.1" y="257.8" class="b0">L</text>
+<circle cx="50.1" cy="234" r="7.5" fill="#7c858c"/><text x="50.1" y="237.8" class="b0">L</text>
+<path class="s0" d="M76.1,228h112.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="196.5" y="238">5.34</text>
+<circle cx="50.1" cy="254" r="7.5" fill="#9a38a1"/><text x="50.1" y="257.8" class="b0">7</text>
 <path class="s0" d="M76.1,248h112a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="196.1" y="258">5.32</text>
 <circle cx="50.1" cy="274" r="7.5" fill="#009952"/><text x="50.1" y="277.8" class="b0">6</text>
@@ -71,8 +71,8 @@ text {
 <path class="s0" d="M76.1,288h110.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="194.3" y="298">5.24</text>
 <circle cx="50.1" cy="314" r="7.5" fill="#9a38a1"/><text x="48.3" y="317.8" class="b0">7</text><text x="53.7" y="314" class="b2">L</text>
-<path class="s0" d="M76.1,308h109.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="193.7" y="318">5.21</text>
+<path class="s0" d="M76.1,308h109.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="193.5" y="318">5.20</text>
 <circle cx="50.1" cy="334" r="7.5" fill="#f6bc26"/><text x="50.1" y="337.8" class="b3">W</text>
 <path class="s0" d="M76.1,328h108.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="192.6" y="338">5.16</text>
@@ -82,12 +82,12 @@ text {
 <circle cx="50.1" cy="374" r="7.5" fill="#eb6800"/><text x="50.1" y="377.8" class="b0">M</text>
 <path class="s0" d="M76.1,368h88.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="172.5" y="378">4.24</text>
-<circle cx="50.1" cy="394" r="7.5" fill="#f6bc26"/><text x="50.1" y="397.8" class="b3">Q</text>
+<circle cx="50.1" cy="394" r="7.5" fill="#009952"/><text x="50.1" y="397.8" class="b0">4</text>
 <path class="s0" d="M76.1,388h85.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="169.9" y="398">4.12</text>
-<circle cx="50.1" cy="414" r="7.5" fill="#009952"/><text x="50.1" y="417.8" class="b0">4</text>
-<path class="s0" d="M76.1,408h85.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="169.7" y="418">4.11</text>
+<circle cx="50.1" cy="414" r="7.5" fill="#f6bc26"/><text x="50.1" y="417.8" class="b3">Q</text>
+<path class="s0" d="M76.1,408h85.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="169.9" y="418">4.12</text>
 <circle cx="50.1" cy="434" r="7.5" fill="#f6bc26"/><text x="50.1" y="437.8" class="b3">R</text>
 <path class="s0" d="M76.1,428h85.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="169.3" y="438">4.09</text>
@@ -95,8 +95,8 @@ text {
 <path class="s0" d="M76.1,448h81.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="165.3" y="458">3.91</text>
 <polygon points="50.1,466.5 57.6,474 50.1,481.5 42.6,474" fill="#eb6800"/><text x="50.1" y="477.2" class="b1">F</text>
-<path class="s0" d="M76.1,468h81a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="165.1" y="478">3.90</text>
+<path class="s0" d="M76.1,468h80.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="164.9" y="478">3.89</text>
 <circle cx="50.1" cy="494" r="7.5" fill="#d82233"/><text x="50.1" y="497.8" class="b0">3</text>
 <path class="s0" d="M76.1,488h78a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="162.1" y="498">3.76</text>
@@ -107,8 +107,8 @@ text {
 <path class="s0" d="M76.1,528h69.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="153.4" y="538">3.36</text>
 <circle cx="50.1" cy="554" r="7.5" fill="#eb6800"/><text x="50.1" y="557.8" class="b0">B</text>
-<path class="s0" d="M76.1,548h69.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="153.4" y="558">3.36</text>
+<path class="s0" d="M76.1,548h69a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="153.1" y="558">3.35</text>
 <circle cx="50.1" cy="574" r="7.5" fill="#8e5c33"/><text x="50.1" y="577.8" class="b0">J</text>
 <path class="s0" d="M76.1,568h68.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="152.3" y="578">3.31</text>

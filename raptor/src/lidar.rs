@@ -34,9 +34,10 @@ use std::collections::HashMap;
 use anyhow::{Context, Result};
 use serde::Deserialize;
 
-use crate::cars::{Cars, Path};
+use crate::cars::{Cars, Path, Train};
 use crate::gtfs::Secs;
 use crate::pathways::{ELEVATOR_SECS, GATE_SECS};
+use crate::plans::Plans;
 use crate::speeds::{Speeds, m_per_s};
 use crate::timetable::{StopIdx, Timetable};
 use crate::walks::Entrance;
@@ -129,15 +130,20 @@ impl LidarWalk {
 
 /// The time to change trains using any of `paths` off one platform.
 /// If it's known where each path leaves the platform,
-/// this is the average over riders' positions along the train.
+/// this is the average over riders' positions along `trains`.
 /// Otherwise it's the time of the quickest path, from where it leaves the platform.
-pub fn transfer_secs(paths: &[LidarWalk], speeds: &Speeds, cars: &Cars) -> Secs {
+pub fn transfer_secs(paths: &[LidarWalk], trains: &[Train], speeds: &Speeds, cars: &Cars) -> Secs {
     let timed: Vec<(&LidarWalk, f64)> = paths.iter().map(|w| (w, w.secs(speeds))).collect();
-    expected_secs(&timed, speeds, cars).round() as Secs
+    expected_secs(&timed, trains, speeds, cars).round() as Secs
 }
 
 /// Like `transfer_secs`, but each of `paths` has already been timed.
-fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f64 {
+fn expected_secs(
+    paths: &[(&LidarWalk, f64)],
+    trains: &[Train],
+    speeds: &Speeds,
+    cars: &Cars,
+) -> f64 {
     let placed: Option<Vec<Path>> = paths
         .iter()
         .map(|&(w, secs)| {
@@ -148,7 +154,7 @@ fn expected_secs(paths: &[(&LidarWalk, f64)], speeds: &Speeds, cars: &Cars) -> f
         })
         .collect();
     match (placed, paths.first().and_then(|(w, _)| w.platform_m)) {
-        (Some(placed), Some(platform_m)) => cars.expected_secs(platform_m, &placed, speeds),
+        (Some(placed), Some(platform_m)) => cars.expected_secs(platform_m, trains, &placed, speeds),
         _ => paths
             .iter()
             .map(|&(_, secs)| secs)
@@ -216,12 +222,22 @@ pub struct PlatformAccess {
 /// The time in is the quickest walk to anywhere on the platform,
 /// since riders can board where they arrive.
 /// The time out is the average over riders' positions along the train (`cars`),
-/// as for a transfer off a platform.
-pub fn access(dir: &std::path::Path, speeds: &Speeds, cars: &Cars) -> Result<Vec<PlatformAccess>> {
-    parse_access(&read(dir, "lidar_access.csv")?, speeds, cars)
+/// where `plans` show it stopped, as for a transfer off a platform.
+pub fn access(
+    dir: &std::path::Path,
+    plans: &Plans,
+    speeds: &Speeds,
+    cars: &Cars,
+) -> Result<Vec<PlatformAccess>> {
+    parse_access(&read(dir, "lidar_access.csv")?, plans, speeds, cars)
 }
 
-fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<PlatformAccess>> {
+fn parse_access(
+    text: &str,
+    plans: &Plans,
+    speeds: &Speeds,
+    cars: &Cars,
+) -> Result<Vec<PlatformAccess>> {
     let mut reader = csv::Reader::from_reader(text.as_bytes());
     let rows: Vec<AccessRow> = reader
         .deserialize()
@@ -252,7 +268,7 @@ fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<Platform
                 .iter()
                 .map(|(w, gates)| (w, w.secs(speeds) + f64::from(gates * GATE_SECS)))
                 .collect();
-            expected_secs(&timed, speeds, cars).round() as Secs
+            expected_secs(&timed, plans.trains(&row.platform), speeds, cars).round() as Secs
         };
         let entrance = Entrance {
             lat: row.lat,
@@ -276,11 +292,12 @@ fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<Platform
 }
 
 impl Timetable {
-    /// Applies `walks` between every two stops whose platforms they connect.
+    /// Applies `walks` between every two stops whose platforms they connect,
+    /// with riders along the trains where `plans` show them stopped.
     /// Each replaces the existing footpath.
     /// No footpath is added where there wasn't one.
     /// The stops must already have their platforms from `split_platforms`.
-    pub fn use_walks(&mut self, walks: &LidarWalks, speeds: &Speeds, cars: &Cars) {
+    pub fn use_walks(&mut self, walks: &LidarWalks, plans: &Plans, speeds: &Speeds, cars: &Cars) {
         let on_mapped: Vec<(StopIdx, &str)> = self
             .stops
             .iter()
@@ -302,7 +319,7 @@ impl Timetable {
                 // OSM doesn't map fare gates, so a walk it finds between complexes
                 // may cross an unpaid mezzanine and not be a free transfer.
                 if let Some((_, t)) = self.footpaths[a as usize].iter_mut().find(|(s, _)| *s == b) {
-                    *t = transfer_secs(walk, speeds, cars);
+                    *t = transfer_secs(walk, plans.trains(pa), speeds, cars);
                 }
             }
         }
@@ -341,7 +358,7 @@ mod tests {
             plan_share: 0.0,
             plan_sigma_m: 18.0,
         };
-        let access = parse_access(text, &Speeds::default(), &cars).unwrap();
+        let access = parse_access(text, &Plans::default(), &Speeds::default(), &cars).unwrap();
         // In: 10s at 3 mph, then 3s for the gate, and the rider boards right there.
         // Out: riders walk 50 m on average from along the train to the stairs at its end,
         // which is 37s, plus the gate.
@@ -363,7 +380,13 @@ mod tests {
     #[test]
     fn union_sq_entrances_reach_the_l() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        let access = access(dir, &Speeds::default(), &Cars::default()).unwrap();
+        let access = access(
+            dir,
+            &Plans::load(dir).unwrap(),
+            &Speeds::default(),
+            &Cars::default(),
+        )
+        .unwrap();
         let l = access.iter().find(|p| p.station == "L03").unwrap();
         assert_eq!(l.entrances.len(), 12);
         assert!(l.entrances.iter().all(|e| e.in_secs < e.out_secs));

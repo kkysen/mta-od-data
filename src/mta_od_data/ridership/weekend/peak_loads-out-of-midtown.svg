@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 4:14 to 5:14 PM: 91,166 (37% of AW2, 84% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 4:14 to 5:14 PM: 91,222 (37% of AW2, 84% of guideline)</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">Riders per hour</text>
 <rect class="s2" x="151.8" y="64" width="12" height="12" rx="2"/>
@@ -63,8 +63,8 @@ text {
 <text x="263.8" y="164" class="label" text-anchor="end">6</text>
 <text x="295.8" y="156" class="label">14 St-Union Sq</text>
 <text x="506.4" y="156" class="label" text-anchor="end">4:30 to 5:30 PM</text>
-<path class="s0" d="M524.4,132h104.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="636.8" y="142">6,020</text>
+<path class="s0" d="M524.4,132h104.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="636.7" y="142">6,017</text>
 <path class="s2" d="M524.4,146h273.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="805.6" y="156">15,400 (39%)</text>
 <path class="s1" d="M524.4,160h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -76,8 +76,8 @@ text {
 <text x="263.8" y="204" class="label" text-anchor="end">8</text>
 <text x="295.8" y="204" class="label">14 St-Union Sq</text>
 <text x="506.4" y="204" class="label" text-anchor="end">5:02 to 6:02 PM</text>
-<path class="s0" d="M524.4,180h102.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="635" y="190">5,920</text>
+<path class="s0" d="M524.4,180h102.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="635.1" y="190">5,929</text>
 <path class="s2" d="M524.4,194h197.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="730" y="204">11,200 (53%)</text>
 <path class="s1" d="M524.4,208h99.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -152,8 +152,8 @@ text {
 <text x="263.8" y="468" class="label" text-anchor="end">5.5</text>
 <text x="295.8" y="468" class="label">23 St</text>
 <text x="506.4" y="468" class="label" text-anchor="end">4:42 to 5:42 PM</text>
-<path class="s0" d="M524.4,444h93.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="625.8" y="454">5,410</text>
+<path class="s0" d="M524.4,444h93.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="625.7" y="454">5,406</text>
 <path class="s2" d="M524.4,458h139.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="671.9" y="468">7,975 (68%)</text>
 <path class="s1" d="M524.4,472h50.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -167,8 +167,8 @@ text {
 <text x="263.8" y="524" class="label" text-anchor="end">6</text>
 <text x="295.8" y="516" class="label">86 St</text>
 <text x="506.4" y="516" class="label" text-anchor="end">4:33 to 5:33 PM</text>
-<path class="s0" d="M524.4,492h92.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="625.1" y="502">5,370</text>
+<path class="s0" d="M524.4,492h92.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="625" y="502">5,364</text>
 <path class="s2" d="M524.4,506h273.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="805.6" y="516">15,400 (35%)</text>
 <path class="s1" d="M524.4,520h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -182,7 +182,7 @@ text {
 <text x="295.8" y="572" class="label">Jackson Av</text>
 <text x="506.4" y="564" class="label" text-anchor="end">4:44 to 5:44 PM</text>
 <path class="s0" d="M524.4,540h88.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="621" y="550">5,144</text>
+<text x="621" y="550">5,145</text>
 <path class="s2" d="M524.4,554h290a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="822.4" y="564">16,335 (31%)</text>
 <path class="s1" d="M524.4,568h129.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -241,8 +241,8 @@ text {
 <text x="263.8" y="764" class="label" text-anchor="end">5</text>
 <text x="295.8" y="756" class="label">23 St</text>
 <text x="506.4" y="756" class="label" text-anchor="end">4:19 to 5:19 PM</text>
-<path class="s0" d="M524.4,732h70.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="603" y="742">4,145</text>
+<path class="s0" d="M524.4,732h70.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="603.1" y="742">4,148</text>
 <path class="s2" d="M524.4,746h244.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="777" y="756">13,813 (30%)</text>
 <path class="s1" d="M524.4,760h90.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -255,7 +255,7 @@ text {
 <text x="295.8" y="804" class="label">28 St</text>
 <text x="506.4" y="804" class="label" text-anchor="end">2:40 to 3:40 PM</text>
 <path class="s0" d="M524.4,780h69.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="602.1" y="790">4,096</text>
+<text x="602.1" y="790">4,093</text>
 <path class="s2" d="M524.4,794h194a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="726.4" y="804">11,000 (37%)</text>
 <path class="s1" d="M524.4,808h86a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -267,8 +267,8 @@ text {
 <text x="295.8" y="844" class="label">Lexington Av/</text>
 <text x="295.8" y="860" class="label">63 St</text>
 <text x="506.4" y="852" class="label" text-anchor="end">5:06 to 6:06 PM</text>
-<path class="s0" d="M524.4,828h63.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="596.1" y="838">3,760</text>
+<path class="s0" d="M524.4,828h64a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="596.4" y="838">3,779</text>
 <path class="s2" d="M524.4,842h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="658.9" y="852">7,250 (52%)</text>
 <path class="s1" d="M524.4,856h45.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -281,12 +281,12 @@ text {
 <text x="263.8" y="900" class="label" text-anchor="end">6</text>
 <text x="295.8" y="900" class="label">14 St</text>
 <text x="506.4" y="900" class="label" text-anchor="end">4:16 to 5:16 PM</text>
-<path class="s0" d="M524.4,876h58.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="591.1" y="886">3,482</text>
+<path class="s0" d="M524.4,876h58.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="591" y="886">3,479</text>
 <path class="s2" d="M524.4,890h152.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="685" y="900">8,700 (40%)</text>
 <path class="s1" d="M524.4,904h55.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="587.8" y="914">3,300 (106%)</text>
+<text x="587.8" y="914">3,300 (105%)</text>
 <text x="16" y="940" class="label">Lexington Av</text>
 <text x="16" y="956" class="label">local</text>
 <text x="224.2" y="948" class="label" text-anchor="end">59 St</text>
@@ -295,8 +295,8 @@ text {
 <text x="295.8" y="940" class="label">68 St-</text>
 <text x="295.8" y="956" class="label">Hunter College</text>
 <text x="506.4" y="948" class="label" text-anchor="end">4:10 to 5:10 PM</text>
-<path class="s0" d="M524.4,924h56a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="588.4" y="934">3,336</text>
+<path class="s0" d="M524.4,924h56.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="588.6" y="934">3,345</text>
 <path class="s2" d="M524.4,938h194a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="726.4" y="948">11,000 (30%)</text>
 <path class="s1" d="M524.4,952h86a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -308,8 +308,8 @@ text {
 <text x="295.8" y="988" class="label">Lexington Av/</text>
 <text x="295.8" y="1004" class="label">63 St</text>
 <text x="506.4" y="996" class="label" text-anchor="end">3:39 to 4:39 PM</text>
-<path class="s0" d="M524.4,972h51.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="584.1" y="982">3,093</text>
+<path class="s0" d="M524.4,972h52.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="584.6" y="982">3,122</text>
 <path class="s2" d="M524.4,986h197.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="730" y="996">11,200 (28%)</text>
 <path class="s1" d="M524.4,1000h99.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
@@ -335,8 +335,8 @@ text {
 <text x="263.8" y="1092" class="label" text-anchor="end">5</text>
 <text x="295.8" y="1092" class="label">W 4 St-Wash Sq</text>
 <text x="506.4" y="1092" class="label" text-anchor="end">4:08 to 5:08 PM</text>
-<path class="s0" d="M524.4,1068h48.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="581.2" y="1078">2,936</text>
+<path class="s0" d="M524.4,1068h48.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
+<text x="581.3" y="1078">2,937</text>
 <path class="s2" d="M524.4,1082h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="654.4" y="1092">7,000 (42%)</text>
 <path class="s1" d="M524.4,1096h60.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>

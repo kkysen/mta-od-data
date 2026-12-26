@@ -20,9 +20,10 @@ use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIter
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use streets::{Graph, Mm, Search, Split};
 
-use crate::cars::{Cars, Path};
+use crate::cars::{Cars, Path, Train};
 use crate::gtfs::Secs;
 use crate::lidar;
+use crate::plans::Plans;
 use crate::speeds::Speeds;
 use crate::timetable::{StopIdx, Timetable};
 
@@ -277,7 +278,7 @@ impl AccessRow {
                     along: half + from_middle.min(half),
                     secs: to_end,
                 };
-                let out = cars.expected_secs(length, &[stairs], speeds);
+                let out = cars.expected_secs(length, &[Train::WHOLE_PLATFORM], &[stairs], speeds);
                 (to_end.round() as Secs, out.round() as Secs)
             }
         };
@@ -306,6 +307,7 @@ impl AccessRow {
 pub fn load_stations(
     path: &std::path::Path,
     dir: &std::path::Path,
+    plans: &Plans,
     speeds: &Speeds,
     cars: &Cars,
 ) -> anyhow::Result<Vec<Station>> {
@@ -346,7 +348,7 @@ pub fn load_stations(
         .iter()
         .map(|(id, _)| station(id, None, None, None))
         .collect();
-    let modeled: Vec<lidar::PlatformAccess> = lidar::access(dir, speeds, cars)?;
+    let modeled: Vec<lidar::PlatformAccess> = lidar::access(dir, plans, speeds, cars)?;
     let is_modeled: HashSet<(&str, &str)> = modeled
         .iter()
         .map(|m| (m.station.as_str(), m.platform.as_str()))

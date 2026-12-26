@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Tuesday with fare evaders, 2026-10-20; all, 8:17 to 9:17 AM: 212,575 (54% of AW2, 55% of guideline)</text>
+<text x="16" y="51">Average Tuesday with fare evaders, 2026-10-20; all, 8:17 to 9:17 AM: 212,493 (54% of AW2, 55% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -145,11 +145,11 @@ text {
 <text x="245.8" y="444" class="label" text-anchor="end">7</text>
 <text x="277.8" y="436" class="label">Lexington Av/</text>
 <text x="277.8" y="452" class="label">63 St</text>
-<text x="483" y="444" class="label" text-anchor="end">8:30 to 9:30 AM</text>
+<text x="483" y="444" class="label" text-anchor="end">8:38 to 9:38 AM</text>
 <path class="s2" d="M501,420h151.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="660.5" y="430">54%</text>
-<path class="s1" d="M501,434h191.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="700.8" y="444">68%</text>
+<path class="s1" d="M501,434h194.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="703.7" y="444">69%</text>
 <path class="s3" d="M501,448h111.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="620.2" y="458">40%</text>
 <text x="16" y="504" class="label">Broadway</text>
@@ -196,8 +196,8 @@ text {
 <text x="277.8" y="612" class="label">Grand Central-</text>
 <text x="277.8" y="628" class="label">42 St</text>
 <text x="483" y="620" class="label" text-anchor="end">5:02 to 6:02 AM</text>
-<path class="s2" d="M501,596h145.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="654.8" y="606">52%</text>
+<path class="s2" d="M501,596h142.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="651.9" y="606">51%</text>
 <path class="s1" d="M501,610h321.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="830.4" y="620">113%</text>
 <path class="s3" d="M501,624h108.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>

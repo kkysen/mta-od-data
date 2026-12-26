@@ -10,6 +10,7 @@ pub mod lidar;
 pub mod od;
 pub mod passages;
 pub mod pathways;
+pub mod plans;
 pub mod platform_walks;
 pub mod platforms;
 pub mod raptor;
@@ -37,6 +38,7 @@ use crate::assign::{
 use crate::batch::{Version, load_versions, pick_dates};
 use crate::gtfs::{Feed, Secs, parse_time};
 use crate::od::{Complexes, OdRow, load_service_day, load_service_days};
+use crate::plans::Plans;
 use crate::platform_walks::PlatformWalks;
 use crate::platforms::Platforms;
 use crate::raptor::Router;
@@ -86,8 +88,8 @@ impl Streets<'_> {
     /// The walks measured inside stations are timed with `config`'s speeds and cars,
     /// so they're always the same ones routing uses.
     /// The modeled stations' files are read from `dir`, the config's directory.
-    fn walk(&self, config: &Config, dir: &Path) -> Result<StreetWalks> {
-        let stations = walks::load_stations(self.access, dir, &config.speeds, &config.cars)?;
+    fn walk(&self, config: &Config, dir: &Path, plans: &Plans) -> Result<StreetWalks> {
+        let stations = walks::load_stations(self.access, dir, plans, &config.speeds, &config.cars)?;
         let osm = streets::osm::Osm::read(self.osm)?;
         let graph = streets::Graph::build(&osm);
         drop(osm);
@@ -228,8 +230,10 @@ pub fn assign_dates(
         Transfers::Gtfs => None,
     };
 
+    let plans = Plans::load(dir)?;
     let platform_walks = PlatformWalks::load(
         &stations.with_file_name(PLATFORM_EDGES),
+        &plans,
         &config.speeds,
         &config.cars,
     )?;
@@ -237,7 +241,7 @@ pub fn assign_dates(
     let lidar_walks = lidar::load(dir)?;
     let osm_walks = lidar::load_osm(dir)?;
     let drawn_walks = lidar::load_drawn(dir)?;
-    let street_walks = streets.map(|s| s.walk(&config, dir)).transpose()?;
+    let street_walks = streets.map(|s| s.walk(&config, dir, &plans)).transpose()?;
     let start = Instant::now();
     let timetables: Vec<(Timetable, Complexes)> = jobs
         .par_iter()
@@ -257,9 +261,9 @@ pub fn assign_dates(
                 ),
             }
             // Walks along OSM's indoor ways, where OSM has any, override the estimates for OSM transfers.
-            tt.use_walks(&osm_walks, &config.speeds, &config.cars);
+            tt.use_walks(&osm_walks, &plans, &config.speeds, &config.cars);
             // Walks read off station drawings override those.
-            tt.use_walks(&drawn_walks, &config.speeds, &config.cars);
+            tt.use_walks(&drawn_walks, &plans, &config.speeds, &config.cars);
             // Pathways, where a feed has them, override both.
             if !job.version.feed.pathways.is_empty() {
                 let gate_penalty = (config.fare_gate_penalty_min * 60.0).round() as Secs;
@@ -269,7 +273,7 @@ pub fn assign_dates(
             }
             // Walks from LiDAR maps override any other walk inside the fare gates.
             // They're applied before passages, whose walks are computed from them.
-            tt.use_walks(&lidar_walks, &config.speeds, &config.cars);
+            tt.use_walks(&lidar_walks, &plans, &config.speeds, &config.cars);
             tt.use_passages(&passages, &complexes, &platform_walks, &config.speeds);
             // Street transfers go last, so that they don't replace any existing walk.
             if let Some(all) = &street_walks {

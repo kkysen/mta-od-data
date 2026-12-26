@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Saturday with fare evaders, 2026-10-17; all, 4:14 to 5:14 PM: 112,709 (46% of AW2, 103% of guideline)</text>
+<text x="16" y="51">Average Saturday with fare evaders, 2026-10-17; all, 4:14 to 5:14 PM: 112,705 (46% of AW2, 103% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -116,7 +116,7 @@ text {
 <path class="s1" d="M512.4,290h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="624.4" y="300">7,500 (77%)</text>
 <path class="s3" d="M512.4,304h309.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="829.6" y="314">21,750 (27%)</text>
+<text x="829.6" y="314">21,750 (26%)</text>
 <text x="16" y="344" class="label">8 Av</text>
 <text x="16" y="360" class="label">local</text>
 <text x="224.2" y="344" class="label" text-anchor="end">34 St-</text>

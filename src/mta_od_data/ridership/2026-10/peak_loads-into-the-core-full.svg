@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2026-10-15 to 2026-10-21; all, 8:12 to 9:12 AM: 231,015 (50% of AW2, 50% of guideline)</text>
+<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2026-10-15 to 2026-10-21; all, 8:12 to 9:12 AM: 230,957 (50% of AW2, 50% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -282,10 +282,10 @@ text {
 <text x="486" y="876" class="label" text-anchor="end">5:02 to 6:02 AM</text>
 <path class="s2" d="M504,852h138.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="650.8" y="862">49%</text>
-<path class="s1" d="M504,866h313.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="825.6" y="876">109%</text>
-<path class="s3" d="M504,880h106.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="618.7" y="890">38%</text>
+<path class="s1" d="M504,866h310.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="822.7" y="876">108%</text>
+<path class="s3" d="M504,880h103.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="615.8" y="890">37%</text>
 <text x="16" y="936" class="label">Broadway</text>
 <text x="213.4" y="912" class="label" text-anchor="end">Queens Plaza</text>
 <text x="213.4" y="944" class="label" text-anchor="end">Queensboro</text>
@@ -301,8 +301,8 @@ text {
 <text x="486" y="936" class="label" text-anchor="end">7:25 to 8:25 AM</text>
 <path class="s2" d="M504,912h138.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="650.8" y="922">49%</text>
-<path class="s1" d="M504,926h156.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="668.2" y="936">55%</text>
+<path class="s1" d="M504,926h153.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="665.3" y="936">54%</text>
 <path class="s3" d="M504,940h103.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="615.8" y="950">37%</text>
 <text x="16" y="1000" class="label">Jamaica</text>
@@ -316,8 +316,8 @@ text {
 <text x="273" y="992" class="label">Delancey St-</text>
 <text x="273" y="1008" class="label">Essex St</text>
 <text x="486" y="1000" class="label" text-anchor="end">8:15 to 9:15 AM</text>
-<path class="s2" d="M504,976h130a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="642" y="986">46%</text>
+<path class="s2" d="M504,976h127.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="639.1" y="986">45%</text>
 <path class="s1" d="M504,990h156.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="668.2" y="1000">55%</text>
 <path class="s3" d="M504,1004h95.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>

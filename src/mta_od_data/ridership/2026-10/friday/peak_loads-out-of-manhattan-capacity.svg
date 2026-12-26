@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 5:09 to 6:09 PM: 143,011 (35% of AW2, 36% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 5:09 to 6:09 PM: 143,030 (35% of AW2, 36% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -83,7 +83,7 @@ text {
 <path class="s1" d="M501,206h177.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="686.2" y="216">30,200 (42%)</text>
 <path class="s3" d="M501,220h253.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="762.4" y="230">42,900 (30%)</text>
+<text x="762.4" y="230">42,900 (29%)</text>
 <text x="16" y="276" class="label">Flushing</text>
 <text x="201.4" y="268" class="label" text-anchor="end">Grand Central-</text>
 <text x="201.4" y="284" class="label" text-anchor="end">42 St</text>
@@ -239,9 +239,9 @@ text {
 <text x="261" y="764" class="label">York St</text>
 <text x="483" y="764" class="label" text-anchor="end">5:15 to 6:15 PM</text>
 <path class="s2" d="M501,740h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="609.4" y="750">17,400 (41%)</text>
+<text x="609.4" y="750">17,400 (42%)</text>
 <path class="s1" d="M501,754h93.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="602.2" y="764">16,200 (44%)</text>
+<text x="602.2" y="764">16,200 (45%)</text>
 <path class="s3" d="M501,768h137.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="646.5" y="778">23,580 (31%)</text>
 <text x="16" y="804" class="label">Concourse</text>
@@ -296,7 +296,7 @@ text {
 <path class="s2" d="M501,932h74.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="583.3" y="942">13,050 (35%)</text>
 <path class="s1" d="M501,946h25.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="534.7" y="956">4,950 (92%)</text>
+<text x="534.7" y="956">4,950 (93%)</text>
 <path class="s3" d="M501,960h102.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="611.1" y="970">17,685 (26%)</text>
 <text x="16" y="996" class="label">Concourse</text>
@@ -321,7 +321,7 @@ text {
 <path class="s2" d="M501,1028h62a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="571" y="1038">11,000 (40%)</text>
 <path class="s1" d="M501,1042h56a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="565" y="1052">10,000 (44%)</text>
+<text x="565" y="1052">10,000 (43%)</text>
 <path class="s3" d="M501,1056h83a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="592" y="1066">14,500 (30%)</text>
 </svg>

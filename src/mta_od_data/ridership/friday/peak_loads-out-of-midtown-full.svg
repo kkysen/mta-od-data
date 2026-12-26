@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2025-08-22 to 2025-12-19; all, 3:29 to 4:29 PM: 135,751 (34% of AW2, 78% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2025-08-22 to 2025-12-19; all, 3:29 to 4:29 PM: 135,717 (34% of AW2, 78% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -144,8 +144,8 @@ text {
 <text x="498.6" y="400" class="label" text-anchor="end">4:22 to 5:22 PM</text>
 <path class="s2" d="M516.6,376h131.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="656" y="386">47%</text>
-<path class="s1" d="M516.6,390h142.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
-<text x="667.5" y="400">51%</text>
+<path class="s1" d="M516.6,390h145.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
+<text x="670.4" y="400">52%</text>
 <path class="s3" d="M516.6,404h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="621.4" y="414">35%</text>
 <text x="16" y="444" class="label">Broadway</text>
@@ -245,21 +245,23 @@ text {
 <text x="498.6" y="740" class="label" text-anchor="end">7:27 to 8:27 AM</text>
 <path class="s2" d="M516.6,716h105.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="630" y="726">38%</text>
-<path class="s1" d="M516.6,730h137.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
-<text x="661.7" y="740">49%</text>
+<path class="s1" d="M516.6,730h134.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
+<text x="658.8" y="740">48%</text>
 <path class="s3" d="M516.6,744h76.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="601.2" y="754">28%</text>
 <text x="16" y="788" class="label">63 St</text>
 <text x="224.2" y="788" class="label" text-anchor="end">57 St-7 Av</text>
-<circle cx="268" cy="784" r="7.5" fill="#f6bc26"/><text x="268" y="787.8" class="b3">Q</text>
-<text x="256" y="788" class="label" text-anchor="end">7</text>
+<circle cx="268" cy="776" r="7.5" fill="#f6bc26"/><text x="268" y="779.8" class="b3">Q</text>
+<text x="256" y="780" class="label" text-anchor="end">8</text>
+<circle cx="268" cy="792" r="7.5" fill="#f6bc26"/><text x="268" y="795.8" class="b3">N</text>
+<text x="256" y="796" class="label" text-anchor="end">1</text>
 <text x="288" y="780" class="label">Lexington Av/</text>
 <text x="288" y="796" class="label">63 St</text>
-<text x="498.6" y="788" class="label" text-anchor="end">6:54 to 7:54 AM</text>
+<text x="498.6" y="788" class="label" text-anchor="end">5:08 to 6:08 PM</text>
 <path class="s2" d="M516.6,764h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="621.4" y="774">35%</text>
-<path class="s1" d="M516.6,778h119.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
-<text x="644.4" y="788">43%</text>
+<path class="s1" d="M516.6,778h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
+<text x="641.6" y="788">42%</text>
 <path class="s3" d="M516.6,792h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="598.4" y="802">27%</text>
 <text x="16" y="828" class="label">8 Av</text>
@@ -272,12 +274,12 @@ text {
 <text x="256" y="844" class="label" text-anchor="end">7</text>
 <text x="288" y="836" class="label">125 St</text>
 <text x="498.6" y="836" class="label" text-anchor="end">5:26 to 6:26 PM</text>
-<path class="s2" d="M516.6,812h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
-<text x="621.4" y="822">35%</text>
+<path class="s2" d="M516.6,812h93.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
+<text x="618.5" y="822">34%</text>
 <path class="s1" d="M516.6,826h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
 <text x="641.6" y="836">42%</text>
-<path class="s3" d="M516.6,840h70.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
-<text x="595.5" y="850">26%</text>
+<path class="s3" d="M516.6,840h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516.6z"/>
+<text x="592.6" y="850">25%</text>
 <text x="16" y="876" class="label">Lexington Av</text>
 <text x="16" y="892" class="label">local</text>
 <text x="224.2" y="884" class="label" text-anchor="end">33 St</text>

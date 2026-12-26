@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Saturday with fare evaders, 2025-08-23 to 2025-12-20; all, 2:33 to 3:33 PM: 76,428 (32% of AW2, 74% of guideline)</text>
+<text x="16" y="51">Average Saturday with fare evaders, 2025-08-23 to 2025-12-20; all, 2:33 to 3:33 PM: 76,436 (32% of AW2, 74% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -165,13 +165,14 @@ text {
 <text x="16" y="540" class="label">Canarsie</text>
 <text x="213.4" y="540" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="257.2" cy="536" r="7.5" fill="#7c858c"/><text x="257.2" y="539.8" class="b0">L</text>
-<text x="245.2" y="540" class="label" text-anchor="end">6.9</text>
+<text x="245.2" y="540" class="label" text-anchor="end">6.5</text>
 <text x="277.2" y="540" class="label">1 Av</text>
-<text x="489.6" y="540" class="label" text-anchor="end">10:44 to 11:44 PM</text>
+<text x="489.6" y="532" class="label" text-anchor="end">11:09 PM to</text>
+<text x="489.6" y="548" class="label" text-anchor="end">12:09 AM</text>
 <path class="s2" d="M507.6,516h64.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="580" y="526">38%</text>
-<path class="s1" d="M507.6,530h174.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="689.8" y="540">99%</text>
+<path class="s1" d="M507.6,530h176a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="691.6" y="540">100%</text>
 <path class="s3" d="M507.6,544h46.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="562" y="554">28%</text>
 <text x="16" y="588" class="label">Flushing</text>
@@ -326,8 +327,8 @@ text {
 <text x="489.6" y="1092" class="label" text-anchor="end">1:32 to 2:32 PM</text>
 <path class="s2" d="M507.6,1068h21.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="536.8" y="1078">14%</text>
-<path class="s1" d="M507.6,1082h62.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="578.2" y="1092">37%</text>
+<path class="s1" d="M507.6,1082h60.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="576.4" y="1092">36%</text>
 <path class="s3" d="M507.6,1096h14a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="529.6" y="1106">10%</text>
 <text x="16" y="1140" class="label">Broadway</text>

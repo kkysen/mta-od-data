@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 5:16 to 6:16 PM: 178,474 (38% of AW2, 38% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 5:16 to 6:16 PM: 178,312 (38% of AW2, 38% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -137,8 +137,8 @@ text {
 <text x="494.4" y="396" class="label" text-anchor="end">6:42 to 7:42 AM</text>
 <path class="s2" d="M512.4,372h120.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="641.2" y="382">52%</text>
-<path class="s1" d="M512.4,386h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="655.6" y="396">58%</text>
+<path class="s1" d="M512.4,386h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
+<text x="653.2" y="396">57%</text>
 <path class="s3" d="M512.4,400h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="612.4" y="410">40%</text>
 <text x="16" y="444" class="label">Flushing</text>
@@ -149,8 +149,8 @@ text {
 <text x="283.8" y="436" class="label">Vernon Blvd-</text>
 <text x="283.8" y="452" class="label">Jackson Av</text>
 <text x="494.4" y="444" class="label" text-anchor="end">1:02 to 2:02 AM</text>
-<path class="s2" d="M512.4,420h120.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="641.2" y="430">52%</text>
+<path class="s2" d="M512.4,420h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
+<text x="638.8" y="430">51%</text>
 <path class="s1" d="M512.4,434h267.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="787.6" y="444">113%</text>
 <path class="s3" d="M512.4,448h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
@@ -257,8 +257,8 @@ text {
 <text x="494.4" y="792" class="label" text-anchor="end">5:09 to 6:09 PM</text>
 <path class="s2" d="M512.4,768h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="612.4" y="778">40%</text>
-<path class="s1" d="M512.4,782h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="624.4" y="792">45%</text>
+<path class="s1" d="M512.4,782h101.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
+<text x="622" y="792">44%</text>
 <path class="s3" d="M512.4,796h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="588.4" y="806">30%</text>
 <text x="16" y="852" class="label">63 St</text>
@@ -334,18 +334,17 @@ text {
 <text x="578.8" y="1058">26%</text>
 <text x="16" y="1092" class="label">63 St</text>
 <text x="224.2" y="1092" class="label" text-anchor="end">57 St</text>
-<circle cx="263.8" cy="1088" r="7.5" fill="#eb6800"/><text x="263.8" y="1091.8" class="b0">F</text>
-<text x="251.8" y="1092" class="label" text-anchor="end">5</text>
+<circle cx="263.8" cy="1088" r="7.5" fill="#eb6800"/><text x="263.8" y="1091.8" class="b0">M</text>
+<text x="251.8" y="1092" class="label" text-anchor="end">7</text>
 <text x="283.8" y="1084" class="label">Lexington Av/</text>
 <text x="283.8" y="1100" class="label">63 St</text>
-<text x="494.4" y="1084" class="label" text-anchor="end">11:37 PM to</text>
-<text x="494.4" y="1100" class="label" text-anchor="end">12:37 AM</text>
+<text x="494.4" y="1092" class="label" text-anchor="end">5:00 to 6:00 PM</text>
 <path class="s2" d="M512.4,1068h72.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
 <text x="593.2" y="1078">32%</text>
-<path class="s1" d="M512.4,1082h197.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="718" y="1092">84%</text>
-<path class="s3" d="M512.4,1096h51.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
-<text x="571.6" y="1106">23%</text>
+<path class="s1" d="M512.4,1082h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
+<text x="612.4" y="1092">40%</text>
+<path class="s3" d="M512.4,1096h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H512.4z"/>
+<text x="574" y="1106">24%</text>
 <text x="16" y="1132" class="label">8 Av</text>
 <text x="16" y="1148" class="label">local</text>
 <text x="224.2" y="1132" class="label" text-anchor="end">34 St-</text>

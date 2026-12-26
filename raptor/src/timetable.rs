@@ -1115,7 +1115,12 @@ mod tests {
                 }],
             ),
         ]);
-        tt.use_walks(&walks, &Speeds::default(), &crate::cars::Cars::default());
+        tt.use_walks(
+            &walks,
+            &crate::plans::Plans::default(),
+            &Speeds::default(),
+            &crate::cars::Cars::default(),
+        );
 
         let walk = |x: usize, y: usize| {
             tt.footpaths[x]

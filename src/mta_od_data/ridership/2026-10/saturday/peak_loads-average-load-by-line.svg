@@ -315,7 +315,7 @@ text {
 <text x="479" y="1284">20%</text>
 <text x="198.4" y="1311" class="label" text-anchor="end">Jerome Av local</text>
 <circle cx="218.4" cy="1307" r="7.5" fill="#009952"/><text x="218.4" y="1310.8" class="b0">4</text>
-<text x="385" y="1311" class="label" text-anchor="end">4:11 to 5:11 PM</text>
+<text x="385" y="1311" class="label" text-anchor="end">4:35 to 5:35 PM</text>
 <path class="s0" d="M403,1294h93.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="504.2" y="1304">27%</text>
 <path class="s1" d="M403,1308h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
@@ -411,8 +411,8 @@ text {
 <text x="198.4" y="1753" class="label" text-anchor="end">Franklin Av Shuttle</text>
 <circle cx="218.4" cy="1749" r="7.5" fill="#7c858c"/><text x="216.6" y="1752.8" class="b0">S</text><text x="222" y="1749" class="b2">F</text>
 <text x="385" y="1753" class="label" text-anchor="end">5:04 to 6:04 PM</text>
-<path class="s0" d="M403,1736h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="479" y="1746">20%</text>
+<path class="s0" d="M403,1736h64.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="475.4" y="1746">19%</text>
 <path class="s1" d="M403,1750h57.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="468.2" y="1760">17%</text>
 <text x="198.4" y="1787" class="label" text-anchor="end">Jamaica, other tracks</text>
@@ -438,22 +438,22 @@ text {
 <text x="468.2" y="1848">17%</text>
 <path class="s1" d="M403,1852h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="464.6" y="1862">16%</text>
-<text x="198.4" y="1889" class="label" text-anchor="end">Jamaica local</text>
-<circle cx="234.4" cy="1885" r="7.5" fill="#eb6800"/><text x="234.4" y="1888.8" class="b0">M</text>
-<circle cx="218.4" cy="1885" r="7.5" fill="#8e5c33"/><text x="218.4" y="1888.8" class="b0">J</text>
-<text x="385" y="1889" class="label" text-anchor="end">5:59 to 6:59 PM</text>
+<text x="198.4" y="1889" class="label" text-anchor="end">Culver, other tracks</text>
+<circle cx="234.4" cy="1885" r="7.5" fill="#799534"/><text x="234.4" y="1888.8" class="b0">G</text>
+<circle cx="218.4" cy="1885" r="7.5" fill="#eb6800"/><text x="218.4" y="1888.8" class="b0">F</text>
+<text x="385" y="1889" class="label" text-anchor="end">4:11 to 5:11 PM</text>
 <path class="s0" d="M403,1872h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="464.6" y="1882">16%</text>
-<path class="s1" d="M403,1886h46.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="457.4" y="1896">14%</text>
-<text x="198.4" y="1923" class="label" text-anchor="end">Culver, other tracks</text>
-<circle cx="234.4" cy="1919" r="7.5" fill="#799534"/><text x="234.4" y="1922.8" class="b0">G</text>
-<circle cx="218.4" cy="1919" r="7.5" fill="#eb6800"/><text x="218.4" y="1922.8" class="b0">F</text>
-<text x="385" y="1923" class="label" text-anchor="end">4:11 to 5:11 PM</text>
+<path class="s1" d="M403,1886h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="446.6" y="1896">11%</text>
+<text x="198.4" y="1923" class="label" text-anchor="end">Jamaica local</text>
+<circle cx="234.4" cy="1919" r="7.5" fill="#eb6800"/><text x="234.4" y="1922.8" class="b0">M</text>
+<circle cx="218.4" cy="1919" r="7.5" fill="#8e5c33"/><text x="218.4" y="1922.8" class="b0">J</text>
+<text x="385" y="1923" class="label" text-anchor="end">5:59 to 6:59 PM</text>
 <path class="s0" d="M403,1906h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="464.6" y="1916">16%</text>
-<path class="s1" d="M403,1920h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="446.6" y="1930">11%</text>
+<path class="s1" d="M403,1920h46.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="457.4" y="1930">14%</text>
 <text x="198.4" y="1957" class="label" text-anchor="end">Pelham local</text>
 <circle cx="218.4" cy="1953" r="7.5" fill="#009952"/><text x="218.4" y="1956.8" class="b0">6</text>
 <text x="385" y="1957" class="label" text-anchor="end">4:32 to 5:32 PM</text>

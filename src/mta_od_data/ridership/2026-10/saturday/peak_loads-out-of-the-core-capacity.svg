@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Saturday with fare evaders, 2026-10-17; all, 4:43 to 5:43 PM: 94,668 (38% of AW2, 88% of guideline)</text>
+<text x="16" y="51">Average Saturday with fare evaders, 2026-10-17; all, 4:43 to 5:43 PM: 94,671 (38% of AW2, 88% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -136,7 +136,7 @@ text {
 <path class="s1" d="M507,386h86a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507z"/>
 <text x="601" y="396">7,500 (77%)</text>
 <path class="s3" d="M507,400h257a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507z"/>
-<text x="772" y="410">21,750 (27%)</text>
+<text x="772" y="410">21,750 (26%)</text>
 <text x="16" y="436" class="label">Broadway-7 Av</text>
 <text x="16" y="452" class="label">express</text>
 <text x="224.2" y="444" class="label" text-anchor="end">Times Sq-42 St</text>

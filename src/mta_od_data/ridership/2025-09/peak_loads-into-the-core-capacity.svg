@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22; all, 8:08 to 9:08 AM: 218,920 (46% of AW2, 47% of guideline)</text>
+<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22; all, 8:08 to 9:08 AM: 219,044 (46% of AW2, 47% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -226,7 +226,7 @@ text {
 <path class="s1" d="M504,654h226.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="738.6" y="664">21,640 (43%)</text>
 <path class="s3" d="M504,668h347.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="859.7" y="678">33,012 (29%)</text>
+<text x="859.7" y="678">33,012 (28%)</text>
 <text x="16" y="716" class="label">Canarsie</text>
 <text x="213.4" y="716" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="253" cy="712" r="7.5" fill="#7c858c"/><text x="253" y="715.8" class="b0">L</text>
@@ -234,9 +234,9 @@ text {
 <text x="273" y="716" class="label">1 Av</text>
 <text x="486" y="716" class="label" text-anchor="end">8:10 to 9:10 AM</text>
 <path class="s2" d="M504,692h243.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="755.2" y="702">23,200 (77%)</text>
+<text x="755.2" y="702">23,200 (78%)</text>
 <path class="s1" d="M504,706h243.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="755.2" y="716">23,200 (77%)</text>
+<text x="755.2" y="716">23,200 (78%)</text>
 <path class="s3" d="M504,720h331a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="843" y="730">31,440 (57%)</text>
 <text x="16" y="756" class="label">Lexington Av</text>
@@ -337,7 +337,7 @@ text {
 <path class="s2" d="M504,1028h160.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="672.1" y="1038">15,400 (57%)</text>
 <path class="s1" d="M504,1042h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="652" y="1052">13,520 (64%)</text>
+<text x="652" y="1052">13,520 (65%)</text>
 <path class="s3" d="M504,1056h208.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="720.4" y="1066">19,932 (44%)</text>
 <text x="16" y="1100" class="label">Broadway</text>

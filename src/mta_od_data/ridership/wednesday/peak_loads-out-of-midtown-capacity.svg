@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Midtown (34 St to 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:07 to 6:07 PM: 208,850 (44% of AW2, 44% of guideline)</text>
+<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:07 to 6:07 PM: 208,881 (44% of AW2, 44% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -143,18 +143,18 @@ text {
 <text x="16" y="420" class="label">Lexington Av</text>
 <text x="16" y="436" class="label">express</text>
 <text x="224.2" y="428" class="label" text-anchor="end">59 St</text>
-<circle cx="275.8" cy="416" r="7.5" fill="#009952"/><text x="275.8" y="419.8" class="b0">5</text>
-<text x="263.8" y="420" class="label" text-anchor="end">14</text>
-<circle cx="275.8" cy="432" r="7.5" fill="#009952"/><text x="275.8" y="435.8" class="b0">4</text>
-<text x="263.8" y="436" class="label" text-anchor="end">12</text>
+<circle cx="275.8" cy="416" r="7.5" fill="#009952"/><text x="275.8" y="419.8" class="b0">4</text>
+<text x="263.8" y="420" class="label" text-anchor="end">13</text>
+<circle cx="275.8" cy="432" r="7.5" fill="#009952"/><text x="275.8" y="435.8" class="b0">5</text>
+<text x="263.8" y="436" class="label" text-anchor="end">13</text>
 <text x="295.8" y="428" class="label">86 St</text>
-<text x="506.4" y="428" class="label" text-anchor="end">5:01 to 6:01 PM</text>
+<text x="506.4" y="428" class="label" text-anchor="end">5:07 to 6:07 PM</text>
 <path class="s2" d="M524.4,404h201.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="734.3" y="414">28,600 (52%)</text>
 <path class="s1" d="M524.4,418h196.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
 <text x="728.6" y="428">27,800 (54%)</text>
 <path class="s3" d="M524.4,432h267.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H524.4z"/>
-<text x="799.8" y="442">37,700 (39%)</text>
+<text x="799.8" y="442">37,700 (40%)</text>
 <text x="16" y="468" class="label">8 Av</text>
 <text x="16" y="484" class="label">express</text>
 <text x="224.2" y="468" class="label" text-anchor="end">59 St-</text>

@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:25 to 2:25 PM: 76,941 (32% of AW2, 74% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:25 to 2:25 PM: 76,998 (32% of AW2, 74% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -76,7 +76,7 @@ text {
 <circle cx="265" cy="200" r="7.5" fill="#7c858c"/><text x="265" y="203.8" class="b0">L</text>
 <text x="253" y="204" class="label" text-anchor="end">15</text>
 <text x="285" y="204" class="label">1 Av</text>
-<text x="498" y="204" class="label" text-anchor="end">2:01 to 3:01 PM</text>
+<text x="498" y="204" class="label" text-anchor="end">2:09 to 3:09 PM</text>
 <path class="s2" d="M516,180h246.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="770.6" y="190">17,400 (30%)</text>
 <path class="s1" d="M516,194h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
@@ -124,7 +124,7 @@ text {
 <path class="s2" d="M516,324h225.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="749.1" y="334">15,908 (32%)</text>
 <path class="s1" d="M516,338h82.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="606.9" y="348">6,034 (84%)</text>
+<text x="606.9" y="348">6,034 (83%)</text>
 <path class="s3" d="M516,352h314.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="838.3" y="362">22,102 (23%)</text>
 <text x="16" y="388" class="label">8 Av</text>
@@ -213,7 +213,7 @@ text {
 <path class="s2" d="M516,636h157.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="681.3" y="646">11,200 (33%)</text>
 <path class="s1" d="M516,650h78.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="602.9" y="660">5,760 (63%)</text>
+<text x="602.9" y="660">5,760 (64%)</text>
 <path class="s3" d="M516,664h204.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="728.7" y="674">14,496 (25%)</text>
 <text x="16" y="700" class="label">Broadway-7 Av</text>
@@ -292,7 +292,7 @@ text {
 <path class="s2" d="M516,924h109.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="633.7" y="934">7,894 (55%)</text>
 <path class="s1" d="M516,938h39.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="563.1" y="948">2,994 (145%)</text>
+<text x="563.1" y="948">2,994 (146%)</text>
 <path class="s3" d="M516,952h150.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="674.1" y="962">10,698 (41%)</text>
 <text x="16" y="996" class="label">Broadway</text>

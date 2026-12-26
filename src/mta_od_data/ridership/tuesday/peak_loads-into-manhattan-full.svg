@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Tuesday with fare evaders, 2025-08-19 to 2025-12-16; all, 8:18 to 9:18 AM: 183,999 (47% of AW2, 47% of guideline)</text>
+<text x="16" y="51">Average Tuesday with fare evaders, 2025-08-19 to 2025-12-16; all, 8:18 to 9:18 AM: 183,995 (47% of AW2, 47% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -59,9 +59,9 @@ text {
 <text x="16" y="156" class="label">Canarsie</text>
 <text x="218.2" y="156" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="269.8" cy="152" r="7.5" fill="#7c858c"/><text x="269.8" y="155.8" class="b0">L</text>
-<text x="257.8" y="156" class="label" text-anchor="end">20</text>
+<text x="257.8" y="156" class="label" text-anchor="end">19.4</text>
 <text x="289.8" y="156" class="label">1 Av</text>
-<text x="495" y="156" class="label" text-anchor="end">8:10 to 9:10 AM</text>
+<text x="495" y="156" class="label" text-anchor="end">8:16 to 9:16 AM</text>
 <path class="s2" d="M513,132h223.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
 <text x="744.5" y="142">79%</text>
 <path class="s1" d="M513,146h223.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
@@ -172,8 +172,8 @@ text {
 <text x="652.4" y="498">47%</text>
 <path class="s1" d="M513,502h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
 <text x="661" y="512">50%</text>
-<path class="s3" d="M513,516h99.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
-<text x="620.7" y="526">36%</text>
+<path class="s3" d="M513,516h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513z"/>
+<text x="617.8" y="526">35%</text>
 <text x="16" y="572" class="label">Eastern Pkwy</text>
 <text x="218.2" y="572" class="label" text-anchor="end">Clark St</text>
 <circle cx="269.8" cy="560" r="7.5" fill="#d82233"/><text x="269.8" y="563.8" class="b0">2</text>

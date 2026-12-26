@@ -229,7 +229,7 @@ text {
 <path class="s2" d="M557.4,708h194a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="759.4" y="718">16,500 (46%)</text>
 <path class="s1" d="M557.4,722h86a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
-<text x="651.4" y="732">7,500 (102%)</text>
+<text x="651.4" y="732">7,500 (101%)</text>
 <path class="s3" d="M557.4,736h257a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="822.4" y="746">21,750 (35%)</text>
 <text x="16" y="772" class="label">Lexington Av</text>
@@ -737,7 +737,7 @@ text {
 <path class="s2" d="M557.4,2348h179.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="744.6" y="2358">15,263 (32%)</text>
 <path class="s1" d="M557.4,2362h65.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
-<text x="630.9" y="2372">5,789 (86%)</text>
+<text x="630.9" y="2372">5,789 (85%)</text>
 <path class="s3" d="M557.4,2376h250.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="815.8" y="2386">21,202 (23%)</text>
 <text x="16" y="2412" class="label">Flushing</text>
@@ -2358,11 +2358,11 @@ text {
 <path class="s3" d="M557.4,8424h43.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="608.6" y="8434">3,930 (4%)</text>
 <text x="16" y="8468" class="label">Franklin Av Shuttle</text>
-<text x="244" y="8468" class="label" text-anchor="end">Botanic Garden</text>
+<text x="244" y="8468" class="label" text-anchor="end">Park Pl</text>
 <circle cx="287.8" cy="8464" r="7.5" fill="#7c858c"/><text x="286" y="8467.8" class="b0">S</text><text x="291.4" y="8464" class="b2">F</text>
 <text x="275.8" y="8468" class="label" text-anchor="end">6</text>
-<text x="307.8" y="8468" class="label">Park Pl</text>
-<text x="539.4" y="8468" class="label" text-anchor="end">3:54 to 4:54 PM</text>
+<text x="307.8" y="8468" class="label">Botanic Garden</text>
+<text x="539.4" y="8468" class="label" text-anchor="end">4:33 to 5:33 PM</text>
 <path class="s2" d="M557.4,8444h21.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="586.6" y="8454">2,100 (16%)</text>
 <path class="s1" d="M557.4,8458h9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
@@ -2370,15 +2370,15 @@ text {
 <path class="s3" d="M557.4,8472h28.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="594" y="8482">2,718 (13%)</text>
 <text x="16" y="8516" class="label">Franklin Av Shuttle</text>
-<text x="244" y="8516" class="label" text-anchor="end">Park Pl</text>
+<text x="244" y="8516" class="label" text-anchor="end">Botanic Garden</text>
 <circle cx="287.8" cy="8512" r="7.5" fill="#7c858c"/><text x="286" y="8515.8" class="b0">S</text><text x="291.4" y="8512" class="b2">F</text>
 <text x="275.8" y="8516" class="label" text-anchor="end">6</text>
-<text x="307.8" y="8516" class="label">Botanic Garden</text>
-<text x="539.4" y="8516" class="label" text-anchor="end">4:33 to 5:33 PM</text>
+<text x="307.8" y="8516" class="label">Park Pl</text>
+<text x="539.4" y="8516" class="label" text-anchor="end">3:54 to 4:54 PM</text>
 <path class="s2" d="M557.4,8492h21.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
 <text x="586.6" y="8502">2,100 (16%)</text>
 <path class="s1" d="M557.4,8506h9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
-<text x="574.4" y="8516">1,080 (32%)</text>
+<text x="574.4" y="8516">1,080 (31%)</text>
 <path class="s3" d="M557.4,8520h28.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H557.4z"/>
-<text x="594" y="8530">2,718 (13%)</text>
+<text x="594" y="8530">2,718 (12%)</text>
 </svg>

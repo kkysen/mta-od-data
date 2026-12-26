@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 3:51 to 4:51 PM: 122,997 (37% of AW2, 39% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 3:51 to 4:51 PM: 123,003 (37% of AW2, 39% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -100,8 +100,8 @@ text {
 <text x="261" y="292" class="label">Vernon Blvd-</text>
 <text x="261" y="308" class="label">Jackson Av</text>
 <text x="480.6" y="300" class="label" text-anchor="end">1:02 to 2:02 AM</text>
-<path class="s2" d="M498.6,276h120.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="627.4" y="286">52%</text>
+<path class="s2" d="M498.6,276h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="625" y="286">51%</text>
 <path class="s1" d="M498.6,290h267.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="773.8" y="300">113%</text>
 <path class="s3" d="M498.6,304h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
@@ -142,12 +142,12 @@ text {
 <text x="229" y="444" class="label" text-anchor="end">7</text>
 <text x="261" y="444" class="label">Roosevelt Island</text>
 <text x="480.6" y="444" class="label" text-anchor="end">4:58 to 5:58 PM</text>
-<path class="s2" d="M498.6,420h106.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="613" y="430">46%</text>
-<path class="s1" d="M498.6,434h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="639.4" y="444">57%</text>
-<path class="s3" d="M498.6,448h77.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="584.2" y="458">34%</text>
+<path class="s2" d="M498.6,420h108.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="615.4" y="430">47%</text>
+<path class="s1" d="M498.6,434h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="646.6" y="444">60%</text>
+<path class="s3" d="M498.6,448h80a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="586.6" y="458">35%</text>
 <text x="16" y="492" class="label">6 Av</text>
 <text x="201.4" y="492" class="label" text-anchor="end">East Broadway</text>
 <circle cx="241" cy="488" r="7.5" fill="#eb6800"/><text x="241" y="491.8" class="b0">F</text>
@@ -163,15 +163,15 @@ text {
 <text x="16" y="540" class="label">8 Av</text>
 <text x="201.4" y="540" class="label" text-anchor="end">Fulton St</text>
 <circle cx="241" cy="528" r="7.5" fill="#0062cf"/><text x="241" y="531.8" class="b0">A</text>
-<text x="229" y="532" class="label" text-anchor="end">9</text>
+<text x="229" y="532" class="label" text-anchor="end">8</text>
 <circle cx="241" cy="544" r="7.5" fill="#0062cf"/><text x="241" y="547.8" class="b0">C</text>
 <text x="229" y="548" class="label" text-anchor="end">6</text>
 <text x="261" y="540" class="label">High St</text>
-<text x="480.6" y="540" class="label" text-anchor="end">3:44 to 4:44 PM</text>
+<text x="480.6" y="540" class="label" text-anchor="end">3:29 to 4:29 PM</text>
 <path class="s2" d="M498.6,516h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="603.4" y="526">42%</text>
-<path class="s1" d="M498.6,530h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="625" y="540">51%</text>
+<path class="s1" d="M498.6,530h262.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="769" y="540">111%</text>
 <path class="s3" d="M498.6,544h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="574.6" y="554">30%</text>
 <text x="16" y="588" class="label">Lenox Av</text>
@@ -201,8 +201,8 @@ text {
 <text x="480.6" y="648" class="label" text-anchor="end">5:09 to 6:09 PM</text>
 <path class="s2" d="M498.6,624h92a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="598.6" y="634">40%</text>
-<path class="s1" d="M498.6,638h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="610.6" y="648">45%</text>
+<path class="s1" d="M498.6,638h101.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="608.2" y="648">44%</text>
 <path class="s3" d="M498.6,652h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="574.6" y="662">30%</text>
 <text x="16" y="708" class="label">Manhattan Bridge</text>

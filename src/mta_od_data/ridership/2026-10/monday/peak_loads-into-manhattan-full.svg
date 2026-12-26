@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Monday with fare evaders, 2026-10-19; all, 8:17 to 9:17 AM: 167,260 (42% of AW2, 43% of guideline)</text>
+<text x="16" y="51">Average Monday with fare evaders, 2026-10-19; all, 8:17 to 9:17 AM: 167,203 (42% of AW2, 43% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -132,13 +132,13 @@ text {
 <text x="245.8" y="396" class="label" text-anchor="end">7</text>
 <text x="277.8" y="388" class="label">Lexington Av/</text>
 <text x="277.8" y="404" class="label">63 St</text>
-<text x="483" y="396" class="label" text-anchor="end">8:30 to 9:30 AM</text>
-<path class="s2" d="M501,372h128.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="637.5" y="382">46%</text>
-<path class="s1" d="M501,386h163a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="672" y="396">58%</text>
-<path class="s3" d="M501,400h93.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="602.9" y="410">34%</text>
+<text x="483" y="396" class="label" text-anchor="end">8:38 to 9:38 AM</text>
+<path class="s2" d="M501,372h131.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="640.4" y="382">47%</text>
+<path class="s1" d="M501,386h165.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="674.9" y="396">59%</text>
+<path class="s3" d="M501,400h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="605.8" y="410">35%</text>
 <text x="16" y="444" class="label">Manhattan Bridge</text>
 <text x="218.2" y="436" class="label" text-anchor="end">DeKalb Av</text>
 <text x="218.2" y="452" class="label" text-anchor="end">Atlantic Av</text>
@@ -182,8 +182,8 @@ text {
 <text x="277.8" y="544" class="label">Lexington Av/</text>
 <text x="277.8" y="560" class="label">59 St</text>
 <text x="483" y="552" class="label" text-anchor="end">7:25 to 8:25 AM</text>
-<path class="s2" d="M501,528h122.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="631.7" y="538">44%</text>
+<path class="s2" d="M501,528h119.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="628.8" y="538">43%</text>
 <path class="s1" d="M501,542h137.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="646.1" y="552">49%</text>
 <path class="s3" d="M501,556h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>

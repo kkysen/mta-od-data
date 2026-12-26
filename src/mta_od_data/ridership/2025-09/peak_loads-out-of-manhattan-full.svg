@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22; all, 5:16 to 6:16 PM: 164,841 (41% of AW2, 42% of guideline)</text>
+<text x="16" y="51">The highest of an average weekday&#x27;s, Saturday&#x27;s, and Sunday&#x27;s with fare evaders, 2025-09-16 to 2025-09-22; all, 5:16 to 6:16 PM: 164,872 (41% of AW2, 42% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -120,10 +120,10 @@ text {
 <text x="480.6" y="356" class="label" text-anchor="end">Saturday</text>
 <path class="s2" d="M498.6,324h147.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="653.9" y="334">52%</text>
-<path class="s1" d="M498.6,338h327.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="834.3" y="348">114%</text>
-<path class="s3" d="M498.6,352h109.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="616.1" y="362">39%</text>
+<path class="s1" d="M498.6,338h330.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="837.3" y="348">115%</text>
+<path class="s3" d="M498.6,352h112.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="619" y="362">40%</text>
 <text x="16" y="396" class="label">Lexington Av</text>
 <text x="201.4" y="396" class="label" text-anchor="end">125 St</text>
 <circle cx="241" cy="384" r="7.5" fill="#009952"/><text x="241" y="387.8" class="b0">4</text>

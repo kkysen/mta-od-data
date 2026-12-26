@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:55 to 5:55 PM: 83,302 (35% of AW2, 81% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:55 to 5:55 PM: 83,337 (35% of AW2, 81% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -75,8 +75,8 @@ text {
 <text x="495.6" y="204" class="label" text-anchor="end">5:06 to 6:06 PM</text>
 <path class="s2" d="M513.6,180h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
 <text x="622" y="190">58%</text>
-<path class="s1" d="M513.6,194h269.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
-<text x="791.2" y="204">152%</text>
+<path class="s1" d="M513.6,194h271.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
+<text x="793" y="204">153%</text>
 <path class="s3" d="M513.6,208h73.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
 <text x="595" y="218">43%</text>
 <text x="16" y="252" class="label">Flushing</text>
@@ -274,10 +274,10 @@ text {
 <text x="495.6" y="900" class="label" text-anchor="end">4:23 to 5:23 PM</text>
 <path class="s2" d="M513.6,876h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
 <text x="575.2" y="886">32%</text>
-<path class="s1" d="M513.6,890h105.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
-<text x="627.4" y="900">61%</text>
-<path class="s3" d="M513.6,904h39.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
-<text x="560.8" y="914">24%</text>
+<path class="s1" d="M513.6,890h107.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
+<text x="629.2" y="900">62%</text>
+<path class="s3" d="M513.6,904h41a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H513.6z"/>
+<text x="562.6" y="914">25%</text>
 <text x="16" y="948" class="label">Manhattan Bridge</text>
 <text x="224.2" y="948" class="label" text-anchor="end">Grand St</text>
 <circle cx="268" cy="944" r="7.5" fill="#eb6800"/><text x="268" y="947.8" class="b0">D</text>

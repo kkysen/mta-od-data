@@ -1,6 +1,8 @@
 """Walks between a station's platforms,
 read by hand from Candy Chan's station drawings
-(Project Subway NYC, https://www.projectsubwaynyc.com/).
+(Project Subway NYC, https://www.projectsubwaynyc.com/),
+or, for Nostrand Av (A/C), from the plan
+in the MTA's platform screen door study (`platform_plans`).
 
 These walks are written to `raptor/drawn_walks.csv`.
 `raptor` uses them for transfers at stations that no LiDAR map covers,
