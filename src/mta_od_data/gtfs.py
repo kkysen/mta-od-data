@@ -36,7 +36,8 @@ def load_versions(path: Path) -> dict[str, str]:
 
 
 class ArchivedFeed(TypedDict):
-    """Where a feed in `gtfs_archived.json5` is, and its zip's sha256."""
+    """Where a feed in `gtfs_archived.json5` came from, and its zip's sha256.
+    It's downloaded from a release (`downloads.archived_feeds`), not from `url`."""
 
     url: str
     sha256: str

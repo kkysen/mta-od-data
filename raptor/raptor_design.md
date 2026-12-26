@@ -864,6 +864,7 @@ The OD data is for 2025.
 - **Internet Archive**, copies of the MTA's own downloads (regular feed):
   used for January 1 to August 10, 2025,
   only by `mta-od-data ntd --full-year` (`src/mta_od_data/gtfs_archived.json5`).
+  We keep copies on the `mta-gtfs-archive` release, which it downloads from.
   It has no regular feed for January 18 to March 22,
   but a supplemented one saved on February 15 has the regular timetable too,
   outside the week or so of planned work it adds.

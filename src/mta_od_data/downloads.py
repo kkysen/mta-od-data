@@ -24,7 +24,6 @@ from mta_od_data.gtfs import (
     DEFAULT_GTFS_DIR,
     VERSIONS_FILE,
     check_sha256,
-    download,
     fetch_version,
     load_archived,
     load_versions,
@@ -49,6 +48,8 @@ from mta_od_data.retry import run_download
 
 # The release that holds the OD Parquets (see `README.md`).
 OD_RELEASE = "od-data"
+# The release that holds the feeds in `gtfs_archived.json5`, as `<name>.zip`.
+ARCHIVED_RELEASE = "mta-gtfs-archive"
 
 
 def release_asset(release: str, asset: str, path: Path) -> Path:
@@ -131,7 +132,7 @@ def gtfs_feeds(gtfs_dir: Path = DEFAULT_GTFS_DIR) -> Path:
 def archived_feeds(gtfs_dir: Path = ARCHIVED_GTFS_DIR) -> Path:
     """A folder of the feeds in `gtfs_archived.json5`,
     with the trains that a feed has `replaced`.
-    Each feed that's missing from `gtfs_dir` is fetched into it,
+    Each feed that's missing from `gtfs_dir` is downloaded into it from the release,
     and each is checked against its pinned sha256."""
     gtfs_dir.mkdir(parents=True, exist_ok=True)
     archived = load_archived()
@@ -140,7 +141,11 @@ def archived_feeds(gtfs_dir: Path = ARCHIVED_GTFS_DIR) -> Path:
         if saved[name].exists():
             check_sha256(saved[name], feed["sha256"])
         else:
-            download(feed["url"], feed["sha256"], saved[name])
+            # A bad download is left as `.zip.part`, never as the zip.
+            part = saved[name].with_suffix(".zip.part")
+            release_asset(ARCHIVED_RELEASE, saved[name].name, part)
+            check_sha256(part, feed["sha256"])
+            part.replace(saved[name])
 
     def build(tmp: Path) -> None:
         tmp.mkdir()
