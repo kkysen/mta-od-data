@@ -14,7 +14,7 @@ from datetime import date, timedelta
 from enum import StrEnum
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, TypedDict
 
 import json5
 from typer import BadParameter
@@ -61,10 +61,26 @@ CAR_FT = 60
 PLATFORMS = HERE / "platforms.csv"
 
 
+class TrainLength(TypedDict):
+    """One of the lengths of train that a route runs, and how many it runs of it."""
+
+    feet: float
+    trains: int
+
+
 def load_train_lengths(path: Path = TRAIN_LENGTHS) -> dict[str, float]:
-    """Each GTFS route's train length, in feet."""
-    lengths = json5.loads(path.read_text(), allow_duplicate_keys=False)
-    return {route: float(feet) for route, feet in lengths.items()}
+    """Each GTFS route's train length, in feet,
+    averaged over its trains if they're of different lengths."""
+    lengths: dict[str, float | list[TrainLength]] = json5.loads(
+        path.read_text(), allow_duplicate_keys=False
+    )
+    return {
+        route: sum(t["feet"] * t["trains"] for t in feet)
+        / sum(t["trains"] for t in feet)
+        if isinstance(feet, list)
+        else float(feet)
+        for route, feet in lengths.items()
+    }
 
 
 class By(StrEnum):
