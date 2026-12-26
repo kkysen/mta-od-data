@@ -153,14 +153,15 @@ def platform_rows(platforms: Path) -> list[tuple[str, ...]]:
 
 
 def picked_dates(
-    start: date, end: date, weekends: bool = False
+    start: date, end: date, weekends: bool = False, feeds: Path | None = None
 ) -> list[tuple[date, Path, int]]:
     """The dates that `pick_dates` chooses from `start` to `end`,
     each with its feed version's zip and the number of days it stands for.
+    The versions are those in `feeds`, or by default `gtfs_versions.json5`'s.
     Cached, because working this out means reading every feed version,
     which takes seconds,
     while routing needs the versions only for the dates it actually routes."""
-    gtfs = gtfs_feeds().resolve()
+    gtfs = (feeds or gtfs_feeds()).resolve()
     zips = sorted(gtfs.glob("*.zip"))
     entry = key(
         [*modules("mta_od_data.routing", extensions()), *zips],
@@ -203,18 +204,20 @@ def routed(
     zstd_level: str = "fast",
     hourly: bool = True,
     weekends: bool = False,
+    feeds: Path | None = None,
 ) -> Path:
     """The manifest from `raptor assign-range --from start --to end`,
     with `--street-walks` if `street_walks` is set,
     on the OD data of `start`'s year.
     The dates are routed first if they haven't been routed with the current inputs yet.
     With `weekends`, Saturdays and Sundays are included too.
+    `feeds` has the feed versions to route on, if not `gtfs_versions.json5`'s.
     Without `hourly`, the run has no paths by hour, which are most of its size.
     Use that only for dates whose hourly paths no report reads (`free_transfers`),
     because a date needed both with and without them is routed twice."""
-    picked = picked_dates(start, end, weekends)
-    feeds = {feed: corrected(feed) for feed in {feed for _, feed, _ in picked}}
-    picks = [(day, feeds[feed], days) for day, feed, days in picked]
+    picked = picked_dates(start, end, weekends, feeds)
+    right = {feed: corrected(feed) for feed in {feed for _, feed, _ in picked}}
+    picks = [(day, right[feed], days) for day, feed, days in picked]
     od = od_parquet(year_parquet(start.year)).resolve()
     stations = DEFAULT_STATIONS.resolve()
     platforms = DEFAULT_PLATFORMS.resolve()

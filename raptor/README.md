@@ -8,10 +8,12 @@ This crate (a Rust package) assigns them to trains with the RAPTOR routing algor
 ## The reports, in [`src/mta_od_data/ridership/`](../src/mta_od_data/ridership/)
 
 `mta-od-data ridership` generates these reports, except `peak_loads.md`,
-which `mta-od-data peak-loads` generates.
+which `mta-od-data peak-loads` generates,
+and `ntd.md`, which `mta-od-data ntd` generates.
 They're never edited by hand.
 A report's `Produced by` line is the exact command that made it,
-and `tests/test_analyze_snapshots.py` checks that every commit leaves it up to date.
+and `tests/test_analyze_snapshots.py` checks that every commit leaves it up to date,
+except `2025/ntd.md`, which covers the whole year and is only rebuilt occasionally.
 Each report's charts are beside it, as `<report>-<chart>.svg`, and shown above its table.
 They rank the report's rows by each of its measures, with every row included,
 and label each bar with its number in the table.

@@ -18,10 +18,13 @@ don't import everything that routing does.
 from pathlib import Path
 
 from mta_od_data.gtfs import (
+    ARCHIVED_GTFS_DIR,
     DEFAULT_GTFS_DIR,
     VERSIONS_FILE,
     check_sha256,
+    download,
     fetch_version,
+    load_archived,
     load_versions,
 )
 from mta_od_data.prepare import (
@@ -119,4 +122,18 @@ def gtfs_feeds(gtfs_dir: Path = DEFAULT_GTFS_DIR) -> Path:
             check_sha256(zip_path, digest)
         else:
             fetch_version(dataset_id, digest, gtfs_dir, force=False)
+    return gtfs_dir
+
+
+def archived_feeds(gtfs_dir: Path = ARCHIVED_GTFS_DIR) -> Path:
+    """Returns `gtfs_dir`, after fetching into it
+    every feed in `gtfs_archived.json5` that's missing,
+    and checking each against its pinned sha256."""
+    gtfs_dir.mkdir(parents=True, exist_ok=True)
+    for name, feed in load_archived().items():
+        zip_path = gtfs_dir / f"{name}.zip"
+        if zip_path.exists():
+            check_sha256(zip_path, feed["sha256"])
+        else:
+            download(feed["url"], feed["sha256"], zip_path)
     return gtfs_dir
