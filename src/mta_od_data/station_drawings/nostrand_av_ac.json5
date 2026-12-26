@@ -1,0 +1,97 @@
+// Nostrand Av (A/C), read from the plan in the MTA's platform screen door study
+// (page 1235 of https://www.mta.info/document/73241), and OSM's outline of its mezzanine.
+//
+// The A stops on the upper level, and the C right under it.
+// Each side has its own stairs between its two platforms, all along the outer wall.
+// The plan draws them at the upper level.
+// They're taken to go down away from the end where the plan shows riders stepping on.
+//
+// The two sides don't meet at the platforms, or at the entrances on Nostrand Av.
+// Riders changing direction go through the mezzanine at Bedford Av, which reopened in February 2021.
+// A ramp leads there from the west end of each upper platform.
+// The ramps meet 90 m west of the platforms, where OSM's outline of the mezzanine (w905249733) joins.
+// They're walked as if level.
+//
+// The lower level is assumed to be 10.8 ft (3.3 m) under the upper, one OSM level.
+// The mezzanine is assumed to be open at all hours.
+{
+  station: "Nostrand Av",
+  source: "https://www.mta.info/document/73241",
+  platforms: {
+    manhattan_a: {
+      way: "w904344141",
+      start: "west",
+      ft: 0,
+      stairs: {
+        manhattan_a_ramp: 0.0,
+        manhattan_a_1: 0.03,
+        manhattan_a_2: 0.169,
+        manhattan_a_3: 0.498,
+        manhattan_a_4: 0.752,
+        manhattan_a_5: 0.817,
+        manhattan_a_6: 0.944,
+      },
+    },
+    euclid_a: {
+      way: "w904344142",
+      start: "west",
+      ft: 0,
+      stairs: {
+        euclid_a_ramp: 0.0,
+        euclid_a_1: 0.041,
+        euclid_a_2: 0.165,
+        euclid_a_3: 0.48,
+        euclid_a_4: 0.765,
+        euclid_a_5: 0.843,
+      },
+    },
+    manhattan_c: {
+      way: "w904344150",
+      start: "west",
+      ft: -10.8,
+      stairs: {
+        manhattan_c_1: 0.059,
+        manhattan_c_2: 0.199,
+        manhattan_c_3: 0.468,
+        manhattan_c_4: 0.722,
+        manhattan_c_5: 0.847,
+        manhattan_c_6: 0.944,
+      },
+    },
+    euclid_c: {
+      way: "w904344149",
+      start: "west",
+      ft: -10.8,
+      stairs: {
+        euclid_c_1: 0.041,
+        euclid_c_2: 0.194,
+        euclid_c_3: 0.451,
+        euclid_c_4: 0.736,
+        euclid_c_5: 0.872,
+      },
+    },
+  },
+  points: {
+    // The middle of each ramp's top, where it joins the mezzanine.
+    mezzanine_manhattan: { ft: 0, lat_lon: [40.680601, -73.95254] },
+    mezzanine_euclid: { ft: 0, lat_lon: [40.680479, -73.95254] },
+  },
+  floors: {
+    manhattan_ramp: ["manhattan_a_ramp", "mezzanine_manhattan"],
+    euclid_ramp: ["euclid_a_ramp", "mezzanine_euclid"],
+    mezzanine: ["mezzanine_manhattan", "mezzanine_euclid"],
+  },
+  climbs: [
+    { between: ["manhattan_a_1", "manhattan_c_1"], by: "stairs" },
+    { between: ["manhattan_a_2", "manhattan_c_2"], by: "stairs" },
+    { between: ["manhattan_a_3", "manhattan_c_3"], by: "stairs" },
+    { between: ["manhattan_a_4", "manhattan_c_4"], by: "stairs" },
+    { between: ["manhattan_a_5", "manhattan_c_5"], by: "stairs" },
+    { between: ["manhattan_a_6", "manhattan_c_6"], by: "stairs" },
+    { between: ["euclid_a_1", "euclid_c_1"], by: "stairs" },
+    { between: ["euclid_a_2", "euclid_c_2"], by: "stairs" },
+    { between: ["euclid_a_3", "euclid_c_3"], by: "stairs" },
+    { between: ["euclid_a_4", "euclid_c_4"], by: "stairs" },
+    { between: ["euclid_a_5", "euclid_c_5"], by: "stairs" },
+  ],
+}

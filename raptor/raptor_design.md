@@ -294,7 +294,10 @@ Walks read by hand off Candy Chan's station drawings
 (`raptor/drawn_walks.csv`, `mta-od-data drawn-walks`) take precedence over OSM's.
 For each station, a table records where along each platform its stairs land,
 what they join, and how high each level is (`src/mta_od_data/station_drawings/`).
-29 stations have such tables.
+30 stations have such tables.
+Nostrand Av's (A/C) is read from the MTA's platform screen door study instead.
+Changing direction there goes through the mezzanine at Bedford Av,
+which is 90 m past the end of the platforms.
 The comments at the top of each say where its heights come from, what is assumed, and what is left out.
 Most heights are the MTA's, for its elevators and escalators.
 Where nothing gives one, a level is assumed to be 10.8 ft (3.3 m).
@@ -348,8 +351,8 @@ They start with an average walk along the platform, 0.3 of its length for riders
 unless the study's plan shows which stairs lead to the other platforms
 (`raptor/platform_stairs.csv`).
 Then riders walk to the nearest of those stairs.
-That's so at six stations, where it takes 5 to 21 s off each transfer:
-34 St-Penn Station (A/C/E), Nostrand Av (A/C), Lexington Av/63 St, Coney Island-Stillwell Av,
+That's so at five stations, where it takes 5 to 19 s off each transfer:
+34 St-Penn Station (A/C/E), Lexington Av/63 St, Coney Island-Stillwell Av,
 and the stacked platforms at Nostrand Av (3) and Kingston Av.
 The nearest stairs of any kind would be too short a walk:
 at 5 Av, the 7's platform has six stairs, and only one leads to the measured transfer.
