@@ -5,9 +5,16 @@ How many millions of riders pass an average point of each route and track in a y
 ## By Route
 
 <details open>
-<summary>Riders Passing an Average Point, by Route</summary>
+<summary>Riders Passing an Average Point, by Route, Ranked by Core</summary>
 
-![Riders Passing an Average Point, by Route](intensity-by-route-core.svg)
+![Riders Passing an Average Point, by Route, Ranked by Core](intensity-by-route-core.svg)
+
+</details>
+
+<details open>
+<summary>Riders Passing an Average Point, by Route, Ranked by Whole Length</summary>
+
+![Riders Passing an Average Point, by Route, Ranked by Whole Length](intensity-by-route-whole.svg)
 
 </details>
 
@@ -54,9 +61,16 @@ How many millions of riders pass an average point of each route and track in a y
 ## By Track
 
 <details open>
-<summary>Riders Passing an Average Point, by Track</summary>
+<summary>Riders Passing an Average Point, by Track, Ranked by Core</summary>
 
-![Riders Passing an Average Point, by Track](intensity-by-track-core.svg)
+![Riders Passing an Average Point, by Track, Ranked by Core](intensity-by-track-core.svg)
+
+</details>
+
+<details open>
+<summary>Riders Passing an Average Point, by Track, Ranked by Whole Length</summary>
+
+![Riders Passing an Average Point, by Track, Ranked by Whole Length](intensity-by-track-whole.svg)
 
 </details>
 

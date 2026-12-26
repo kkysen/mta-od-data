@@ -154,11 +154,21 @@ def charts(head: str, slug: str) -> list[Chart]:
     return [
         Chart(
             f"{slug}-core",
-            f"Riders Passing an Average Point, by {head}",
+            f"Riders Passing an Average Point, by {head}, Ranked by Core",
             [CORE, WHOLE],
             ["Core", "Whole length"],
             "Millions of Riders per Year",
             label=label,
+        ),
+        Chart(
+            f"{slug}-whole",
+            f"Riders Passing an Average Point, by {head}, Ranked by Whole Length",
+            [WHOLE, CORE],
+            ["Whole length", "Core"],
+            "Millions of Riders per Year",
+            label=label,
+            # The same colors as in the other chart.
+            colors=(1, 0),
         ),
         Chart(
             f"{slug}-passenger-miles",
