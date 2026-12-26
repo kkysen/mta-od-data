@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Monday with fare evaders, 2026-10-19; all, 5:12 to 6:12 PM: 159,966 (40% of AW2, 40% of guideline)</text>
+<text x="16" y="51">Average Monday with fare evaders, 2026-10-19; all, 5:12 to 6:12 PM: 160,003 (40% of AW2, 40% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -105,12 +105,12 @@ text {
 <text x="229" y="300" class="label" text-anchor="end">7</text>
 <text x="261" y="300" class="label">Roosevelt Island</text>
 <text x="480.6" y="300" class="label" text-anchor="end">4:58 to 5:58 PM</text>
-<path class="s2" d="M498.6,276h172.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="679" y="286">49%</text>
-<path class="s1" d="M498.6,290h219.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="725.8" y="300">62%</text>
-<path class="s3" d="M498.6,304h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="632.2" y="314">36%</text>
+<path class="s2" d="M498.6,276h179.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="686.2" y="286">51%</text>
+<path class="s1" d="M498.6,290h226.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="733" y="300">64%</text>
+<path class="s3" d="M498.6,304h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="639.4" y="314">38%</text>
 <text x="16" y="348" class="label">6 Av</text>
 <text x="201.4" y="348" class="label" text-anchor="end">East Broadway</text>
 <circle cx="241" cy="336" r="7.5" fill="#eb6800"/><text x="241" y="339.8" class="b0">F</text>
@@ -153,8 +153,8 @@ text {
 <text x="261" y="464" class="label">Queensboro</text>
 <text x="261" y="480" class="label">Plaza</text>
 <text x="480.6" y="456" class="label" text-anchor="end">5:09 to 6:09 PM</text>
-<path class="s2" d="M498.6,432h165.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="671.8" y="442">47%</text>
+<path class="s2" d="M498.6,432h161.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="668.2" y="442">46%</text>
 <path class="s1" d="M498.6,446h183.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="689.8" y="456">52%</text>
 <path class="s3" d="M498.6,460h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
@@ -212,8 +212,8 @@ text {
 <text x="480.6" y="660" class="label" text-anchor="end">4:00 to 5:00 PM</text>
 <path class="s2" d="M498.6,636h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="639.4" y="646">38%</text>
-<path class="s1" d="M498.6,650h158a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="664.6" y="660">45%</text>
+<path class="s1" d="M498.6,650h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="661" y="660">44%</text>
 <path class="s3" d="M498.6,664h100.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="607" y="674">29%</text>
 <text x="16" y="712" class="label">Jamaica</text>

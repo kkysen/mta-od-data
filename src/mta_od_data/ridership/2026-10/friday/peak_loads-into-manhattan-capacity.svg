@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by Capacity</text>
-<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 7:49 to 8:49 AM: 154,433 (36% of AW2, 36% of guideline)</text>
+<text x="16" y="51">Average Friday with fare evaders, 2026-10-16; all, 7:49 to 8:49 AM: 154,438 (36% of AW2, 36% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -79,7 +79,7 @@ text {
 <text x="277.8" y="224" class="label">59 St</text>
 <text x="483" y="216" class="label" text-anchor="end">7:38 to 8:38 AM</text>
 <path class="s2" d="M501,192h209.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="718.3" y="202">35,550 (39%)</text>
+<text x="718.3" y="202">35,550 (38%)</text>
 <path class="s1" d="M501,206h197.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="706.8" y="216">33,630 (41%)</text>
 <path class="s3" d="M501,220h277.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
@@ -306,9 +306,9 @@ text {
 <text x="277.8" y="1012" class="label">63 St</text>
 <text x="483" y="1004" class="label" text-anchor="end">8:17 to 9:17 AM</text>
 <path class="s2" d="M501,980h58.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="567.6" y="990">10,440 (43%)</text>
+<text x="567.6" y="990">10,440 (44%)</text>
 <path class="s1" d="M501,994h48.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="557.1" y="1004">8,680 (52%)</text>
+<text x="557.1" y="1004">8,680 (53%)</text>
 <path class="s3" d="M501,1008h80.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="589.9" y="1018">14,148 (32%)</text>
 <text x="16" y="1044" class="label">Concourse</text>

@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 1:18 to 2:18 PM: 72,361 (30% of AW2, 69% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 1:18 to 2:18 PM: 72,406 (30% of AW2, 69% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -216,7 +216,7 @@ text {
 <path class="s1" d="M515.4,650h78.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H515.4z"/>
 <text x="602.3" y="660">5,760 (57%)</text>
 <path class="s3" d="M515.4,664h204.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H515.4z"/>
-<text x="728.1" y="674">14,496 (22%)</text>
+<text x="728.1" y="674">14,496 (23%)</text>
 <text x="16" y="700" class="label">Broadway-7 Av</text>
 <text x="16" y="716" class="label">local</text>
 <text x="213.4" y="700" class="label" text-anchor="end">66 St-</text>
@@ -268,7 +268,7 @@ text {
 <path class="s2" d="M515.4,828h110.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H515.4z"/>
 <text x="634.2" y="838">7,975 (50%)</text>
 <path class="s1" d="M515.4,842h39.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H515.4z"/>
-<text x="563" y="852">3,025 (132%)</text>
+<text x="563" y="852">3,025 (133%)</text>
 <path class="s3" d="M515.4,856h151.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H515.4z"/>
 <text x="675" y="866">10,808 (37%)</text>
 <text x="16" y="900" class="label">Broadway</text>

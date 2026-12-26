@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Midtown (34 St to 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average weekday with fare evaders, 2025-08-19 to 2025-12-22; all, 8:05 to 9:05 AM: 188,913 (37% of AW2, 37% of guideline)</text>
+<text x="16" y="51">Average weekday with fare evaders, 2025-08-19 to 2025-12-22; all, 8:05 to 9:05 AM: 188,874 (37% of AW2, 37% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -72,7 +72,7 @@ text {
 <path class="s2" d="M516,144h251.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="775.6" y="154">35,500 (39%)</text>
 <path class="s1" d="M516,158h237.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="761.2" y="168">33,500 (42%)</text>
+<text x="761.2" y="168">33,500 (41%)</text>
 <path class="s3" d="M516,172h333.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="857.2" y="182">46,830 (30%)</text>
 <text x="16" y="232" class="label">53 St</text>
@@ -134,7 +134,7 @@ text {
 <text x="285" y="388" class="label">42 St</text>
 <text x="498" y="380" class="label" text-anchor="end">5:01 to 6:01 PM</text>
 <path class="s2" d="M516,356h201.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="725.9" y="366">28,600 (59%)</text>
+<text x="725.9" y="366">28,600 (60%)</text>
 <path class="s1" d="M516,370h196.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="720.2" y="380">27,800 (61%)</text>
 <path class="s3" d="M516,384h267.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
@@ -166,7 +166,7 @@ text {
 <path class="s2" d="M516,452h194.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="718.6" y="462">27,581 (32%)</text>
 <path class="s1" d="M516,466h173a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="697" y="476">24,585 (36%)</text>
+<text x="697" y="476">24,585 (35%)</text>
 <path class="s3" d="M516,480h265.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="789.1" y="490">37,377 (23%)</text>
 <text x="16" y="516" class="label">8 Av</text>
@@ -381,5 +381,5 @@ text {
 <path class="s1" d="M516,1138h91.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="615.6" y="1148">13,272 (42%)</text>
 <path class="s3" d="M516,1152h147.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="671.9" y="1162">21,095 (27%)</text>
+<text x="671.9" y="1162">21,095 (26%)</text>
 </svg>

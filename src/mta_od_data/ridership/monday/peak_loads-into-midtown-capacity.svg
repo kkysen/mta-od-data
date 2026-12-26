@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Midtown (34 St to 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Monday with fare evaders, 2025-08-25 to 2025-12-22; all, 8:05 to 9:05 AM: 180,361 (36% of AW2, 36% of guideline)</text>
+<text x="16" y="51">Average Monday with fare evaders, 2025-08-25 to 2025-12-22; all, 8:05 to 9:05 AM: 180,317 (36% of AW2, 36% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -134,9 +134,9 @@ text {
 <text x="285" y="388" class="label">42 St</text>
 <text x="498" y="380" class="label" text-anchor="end">5:01 to 6:01 PM</text>
 <path class="s2" d="M516,356h201.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="725.9" y="366">28,600 (56%)</text>
+<text x="725.9" y="366">28,600 (57%)</text>
 <path class="s1" d="M516,370h196.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="720.2" y="380">27,800 (58%)</text>
+<text x="720.2" y="380">27,800 (59%)</text>
 <path class="s3" d="M516,384h267.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="791.4" y="394">37,700 (43%)</text>
 <text x="16" y="420" class="label">Broadway</text>
@@ -153,7 +153,7 @@ text {
 <path class="s1" d="M516,418h174.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="698.6" y="428">24,800 (43%)</text>
 <path class="s3" d="M516,432h256.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="780.9" y="442">36,240 (30%)</text>
+<text x="780.9" y="442">36,240 (29%)</text>
 <text x="16" y="468" class="label">6 Av</text>
 <text x="16" y="484" class="label">local</text>
 <text x="213.4" y="476" class="label" text-anchor="end">23 St</text>
@@ -365,7 +365,7 @@ text {
 <path class="s2" d="M516,1076h106.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="630.9" y="1086">15,400 (47%)</text>
 <path class="s1" d="M516,1090h93.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="617.3" y="1100">13,520 (53%)</text>
+<text x="617.3" y="1100">13,520 (54%)</text>
 <path class="s3" d="M516,1104h139.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="663.5" y="1114">19,932 (36%)</text>
 <text x="16" y="1140" class="label">8 Av</text>

@@ -67,8 +67,8 @@ text {
 <circle cx="234.4" cy="213" r="7.5" fill="#f6bc26"/><text x="234.4" y="216.8" class="b3">Q</text>
 <circle cx="218.4" cy="213" r="7.5" fill="#eb6800"/><text x="218.4" y="216.8" class="b0">F</text>
 <text x="385" y="217" class="label" text-anchor="end">10:32 to 11:32 AM</text>
-<path class="s0" d="M403,200h212a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="623" y="210">48%</text>
+<path class="s0" d="M403,200h216.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="627.5" y="210">49%</text>
 <path class="s1" d="M403,214h198.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="609.5" y="224">45%</text>
 <text x="198.4" y="251" class="label" text-anchor="end">6 Av, other tracks</text>
@@ -97,8 +97,8 @@ text {
 <text x="198.4" y="353" class="label" text-anchor="end">6 Av express</text>
 <circle cx="218.4" cy="349" r="7.5" fill="#eb6800"/><text x="218.4" y="352.8" class="b0">D</text>
 <text x="385" y="353" class="label" text-anchor="end">4:03 to 5:03 PM</text>
-<path class="s0" d="M403,336h180.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="591.5" y="346">41%</text>
+<path class="s0" d="M403,336h176a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="587" y="346">40%</text>
 <path class="s1" d="M403,350h171.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="582.5" y="360">39%</text>
 <text x="198.4" y="387" class="label" text-anchor="end">Broadway-7 Av express</text>

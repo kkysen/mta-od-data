@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:16 to 6:16 PM: 166,920 (42% of AW2, 43% of guideline)</text>
+<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:16 to 6:16 PM: 166,943 (42% of AW2, 43% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -130,11 +130,11 @@ text {
 <text x="16" y="404" class="label">8 Av</text>
 <text x="201.4" y="404" class="label" text-anchor="end">Fulton St</text>
 <circle cx="253" cy="392" r="7.5" fill="#0062cf"/><text x="253" y="395.8" class="b0">A</text>
-<text x="241" y="396" class="label" text-anchor="end">14.4</text>
+<text x="241" y="396" class="label" text-anchor="end">15</text>
 <circle cx="253" cy="408" r="7.5" fill="#0062cf"/><text x="253" y="411.8" class="b0">C</text>
 <text x="241" y="412" class="label" text-anchor="end">6</text>
 <text x="273" y="404" class="label">High St</text>
-<text x="492.6" y="404" class="label" text-anchor="end">5:19 to 6:19 PM</text>
+<text x="492.6" y="404" class="label" text-anchor="end">5:17 to 6:17 PM</text>
 <path class="s2" d="M510.6,380h207.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H510.6z"/>
 <text x="726.1" y="390">47%</text>
 <path class="s1" d="M510.6,394h221a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H510.6z"/>

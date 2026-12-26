@@ -89,8 +89,8 @@ text {
 <circle cx="208" cy="254" r="7.5" fill="#d82233"/><text x="208" y="257.8" class="b0">2</text>
 <text x="241.1" y="258" class="label">Times Sq-42 St</text>
 <text x="449.9" y="258" class="label" text-anchor="end">6:39 PM</text>
-<path class="s0" d="M467.9,248h279.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
-<text x="755.1" y="258">118</text>
+<path class="s0" d="M467.9,248h276.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="752.7" y="258">117</text>
 <text x="175" y="278" class="label" text-anchor="end">Queensboro Plaza</text>
 <polygon points="208,266.5 215.5,274 208,281.5 200.5,274" fill="#9a38a1"/><text x="208" y="277.2" class="b1">7</text>
 <text x="241.1" y="278" class="label">33 St-Rawson St</text>
@@ -101,8 +101,8 @@ text {
 <circle cx="208" cy="294" r="7.5" fill="#f6bc26"/><text x="208" y="297.8" class="b3">N</text>
 <text x="241.1" y="298" class="label">Queensboro Plaza</text>
 <text x="449.9" y="298" class="label" text-anchor="end">5:23 PM</text>
-<path class="s0" d="M467.9,288h264.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
-<text x="740.7" y="298">112</text>
+<path class="s0" d="M467.9,288h260a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="735.9" y="298">110</text>
 <text x="175" y="318" class="label" text-anchor="end">Lexington Av/59 St</text>
 <circle cx="208" cy="314" r="7.5" fill="#f6bc26"/><text x="208" y="317.8" class="b3">W</text>
 <text x="241.1" y="318" class="label">Queensboro Plaza</text>
@@ -163,12 +163,12 @@ text {
 <text x="449.9" y="498" class="label" text-anchor="end">8:55 AM</text>
 <path class="s0" d="M467.9,488h214.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
 <text x="690.3" y="498">91</text>
-<text x="175" y="518" class="label" text-anchor="end">Roosevelt Island</text>
+<text x="175" y="518" class="label" text-anchor="end">Lexington Av/63 St</text>
 <circle cx="208" cy="514" r="7.5" fill="#eb6800"/><text x="208" y="517.8" class="b0">M</text>
-<text x="241.1" y="518" class="label">Lexington Av/63 St</text>
-<text x="449.9" y="518" class="label" text-anchor="end">9:13 AM</text>
-<path class="s0" d="M467.9,508h207.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
-<text x="683.1" y="518">88</text>
+<text x="241.1" y="518" class="label">Roosevelt Island</text>
+<text x="449.9" y="518" class="label" text-anchor="end">5:18 PM</text>
+<path class="s0" d="M467.9,508h212a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H467.9z"/>
+<text x="687.9" y="518">90</text>
 <text x="175" y="538" class="label" text-anchor="end">34 St-Herald Sq</text>
 <circle cx="208" cy="534" r="7.5" fill="#eb6800"/><text x="208" y="537.8" class="b0">B</text>
 <text x="241.1" y="538" class="label">W 4 St-Wash Sq</text>

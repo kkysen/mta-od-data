@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Average Load by Route in Its Peak Hour, Peak Direction</text>
-<text x="16" y="51">Average weekday with fare evaders, 2025-08-19 to 2025-12-22; all, 39% and 26%</text>
+<text x="16" y="51">Average weekday with fare evaders, 2025-08-19 to 2025-12-22; all, 39% and 27%</text>
 <rect class="s0" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">Average rider&#x27;s train</text>
 <rect class="s1" x="184.2" y="64" width="12" height="12" rx="2"/>
@@ -47,8 +47,8 @@ text {
 <text x="730.2" y="994" text-anchor="middle">60%</text>
 <circle cx="50.1" cy="145" r="7.5" fill="#009952"/><text x="50.1" y="148.8" class="b0">4</text>
 <text x="169.7" y="149" class="label" text-anchor="end">4:59 to 5:59 PM</text>
-<path class="s0" d="M187.7,132h457.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
-<text x="652.8" y="142">51%</text>
+<path class="s0" d="M187.7,132h466.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="661.9" y="142">52%</text>
 <path class="s1" d="M187.7,146h312.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
 <text x="508.2" y="156">35%</text>
 <circle cx="50.1" cy="179" r="7.5" fill="#7c858c"/><text x="50.1" y="182.8" class="b0">L</text>
@@ -177,18 +177,18 @@ text {
 <text x="472" y="856">31%</text>
 <path class="s1" d="M187.7,860h158.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
 <text x="354.4" y="870">18%</text>
-<circle cx="50.1" cy="893" r="7.5" fill="#f6bc26"/><text x="50.1" y="896.8" class="b3">R</text>
-<text x="169.7" y="897" class="label" text-anchor="end">4:52 to 5:52 PM</text>
+<circle cx="50.1" cy="893" r="7.5" fill="#7c858c"/><text x="48.3" y="896.8" class="b0">S</text><text x="53.7" y="893" class="b2">F</text>
+<text x="169.7" y="897" class="label" text-anchor="end">5:11 to 6:11 PM</text>
 <path class="s0" d="M187.7,880h194.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
 <text x="390.6" y="890">22%</text>
-<path class="s1" d="M187.7,894h140.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
-<text x="336.4" y="904">16%</text>
-<circle cx="50.1" cy="927" r="7.5" fill="#7c858c"/><text x="48.3" y="930.8" class="b0">S</text><text x="53.7" y="927" class="b2">F</text>
-<text x="169.7" y="931" class="label" text-anchor="end">7:31 to 8:31 AM</text>
-<path class="s0" d="M187.7,914h185.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
-<text x="381.6" y="924">21%</text>
-<path class="s1" d="M187.7,928h176.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
-<text x="372.5" y="938">20%</text>
+<path class="s1" d="M187.7,894h185.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="381.6" y="904">21%</text>
+<circle cx="50.1" cy="927" r="7.5" fill="#f6bc26"/><text x="50.1" y="930.8" class="b3">R</text>
+<text x="169.7" y="931" class="label" text-anchor="end">4:52 to 5:52 PM</text>
+<path class="s0" d="M187.7,914h194.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="390.6" y="924">22%</text>
+<path class="s1" d="M187.7,928h140.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>
+<text x="336.4" y="938">16%</text>
 <circle cx="50.1" cy="961" r="7.5" fill="#7c858c"/><text x="48.3" y="964.8" class="b0">S</text><text x="53.7" y="961" class="b2">R</text>
 <text x="169.7" y="965" class="label" text-anchor="end">4:17 to 5:17 PM</text>
 <path class="s0" d="M187.7,948h32.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H187.7z"/>

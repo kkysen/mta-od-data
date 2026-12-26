@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 8:07 to 9:07 AM: 256,683 (54% of AW2, 55% of guideline)</text>
+<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 8:07 to 9:07 AM: 256,616 (54% of AW2, 55% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -316,7 +316,7 @@ text {
 <text x="273" y="1004" class="label">57 St-7 Av</text>
 <text x="486" y="1004" class="label" text-anchor="end">8:14 to 9:14 AM</text>
 <path class="s2" d="M504,980h88.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="600.4" y="990">15,400 (67%)</text>
+<text x="600.4" y="990">15,400 (66%)</text>
 <path class="s1" d="M504,994h77.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="589.1" y="1004">13,520 (76%)</text>
 <path class="s3" d="M504,1008h115.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>

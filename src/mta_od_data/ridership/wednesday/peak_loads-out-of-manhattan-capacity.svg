@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of Manhattan, by Track, by Capacity</text>
-<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:08 to 6:08 PM: 167,926 (41% of AW2, 42% of guideline)</text>
+<text x="16" y="51">Average Wednesday with fare evaders, 2025-08-20 to 2025-12-10; all, 5:08 to 6:08 PM: 167,937 (41% of AW2, 42% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -207,7 +207,7 @@ text {
 <text x="273" y="628" class="label">Borough Hall</text>
 <text x="492.6" y="628" class="label" text-anchor="end">5:52 to 6:52 PM</text>
 <path class="s2" d="M510.6,604h146.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H510.6z"/>
-<text x="665.1" y="614">20,900 (33%)</text>
+<text x="665.1" y="614">20,900 (32%)</text>
 <path class="s1" d="M510.6,618h132.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H510.6z"/>
 <text x="650.7" y="628">18,900 (36%)</text>
 <path class="s3" d="M510.6,632h194.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H510.6z"/>

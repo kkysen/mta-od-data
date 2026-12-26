@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Manhattan, by Track, by % of Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 1:23 to 2:23 PM: 52,600 (26% of AW2, 60% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2025-08-23 to 2025-12-21; all, 1:23 to 2:23 PM: 52,602 (26% of AW2, 60% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -172,8 +172,8 @@ text {
 <text x="257.8" y="572" class="label" text-anchor="end">5</text>
 <text x="289.8" y="564" class="label">Fulton St</text>
 <text x="502.8" y="564" class="label" text-anchor="end">12:47 to 1:47 PM</text>
-<path class="s2" d="M520.8,540h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H520.8z"/>
-<text x="582.4" y="550">32%</text>
+<path class="s2" d="M520.8,540h51.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H520.8z"/>
+<text x="580.6" y="550">31%</text>
 <path class="s1" d="M520.8,554h145.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H520.8z"/>
 <text x="674.2" y="564">83%</text>
 <path class="s3" d="M520.8,568h37.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H520.8z"/>

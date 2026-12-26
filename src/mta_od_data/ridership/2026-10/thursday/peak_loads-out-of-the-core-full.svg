@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 5:17 to 6:17 PM: 217,958 (49% of AW2, 49% of guideline)</text>
+<text x="16" y="51">Average Thursday with fare evaders, 2026-10-15; all, 5:17 to 6:17 PM: 217,789 (49% of AW2, 49% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -159,8 +159,8 @@ text {
 <text x="283.8" y="484" class="label">68 St-</text>
 <text x="283.8" y="500" class="label">Hunter College</text>
 <text x="489.6" y="492" class="label" text-anchor="end">7:14 to 8:14 AM</text>
-<path class="s2" d="M507.6,468h132.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="648.4" y="478">57%</text>
+<path class="s2" d="M507.6,468h135.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="650.8" y="478">58%</text>
 <path class="s1" d="M507.6,482h137.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
 <text x="653.2" y="492">59%</text>
 <path class="s3" d="M507.6,496h101.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>

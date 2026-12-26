@@ -219,11 +219,11 @@ text {
 <text x="188.4" y="836" class="label">42 St</text>
 <text x="409.2" y="828" class="label" text-anchor="end">4:19 to 5:19 PM</text>
 <path class="s2" d="M427.2,804h122.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="557.9" y="814">8,800 (59%)</text>
+<text x="557.9" y="814">8,800 (58%)</text>
 <path class="s1" d="M427.2,818h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="488.8" y="828">4,000 (129%)</text>
+<text x="488.8" y="828">4,000 (128%)</text>
 <path class="s3" d="M427.2,832h163a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="598.2" y="842">11,600 (45%)</text>
+<text x="598.2" y="842">11,600 (44%)</text>
 <text x="128.8" y="876" class="label" text-anchor="end">59 St</text>
 <circle cx="168.4" cy="872" r="7.5" fill="#009952"/><text x="168.4" y="875.8" class="b0">4</text>
 <text x="156.4" y="876" class="label" text-anchor="end">8</text>
@@ -418,9 +418,9 @@ text {
 <text x="188.4" y="1652" class="label">42 St</text>
 <text x="409.2" y="1644" class="label" text-anchor="end">3:35 to 4:35 PM</text>
 <path class="s2" d="M427.2,1620h106.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="542.1" y="1630">7,700 (39%)</text>
+<text x="542.1" y="1630">7,700 (38%)</text>
 <path class="s1" d="M427.2,1634h46.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="481.6" y="1644">3,500 (86%)</text>
+<text x="481.6" y="1644">3,500 (84%)</text>
 <path class="s3" d="M427.2,1648h142.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="577.4" y="1658">10,150 (29%)</text>
 <text x="128.8" y="1684" class="label" text-anchor="end">Broadway-</text>
@@ -487,7 +487,7 @@ text {
 <path class="s2" d="M427.2,1908h90.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="525.7" y="1918">6,563 (70%)</text>
 <path class="s1" d="M427.2,1922h31.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="467" y="1932">2,489 (185%)</text>
+<text x="467" y="1932">2,489 (184%)</text>
 <path class="s3" d="M427.2,1936h126.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="561.5" y="1946">9,052 (51%)</text>
 <text x="128.8" y="1972" class="label" text-anchor="end">Hoyt-</text>
@@ -535,26 +535,26 @@ text {
 <text x="447" y="2124">1,100 (13%)</text>
 <path class="s3" d="M427.2,2128h52.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="487.8" y="2138">3,930 (4%)</text>
-<text x="128.8" y="2172" class="label" text-anchor="end">Botanic Garden</text>
+<text x="128.8" y="2172" class="label" text-anchor="end">Park Pl</text>
 <circle cx="168.4" cy="2168" r="7.5" fill="#7c858c"/><text x="166.6" y="2171.8" class="b0">S</text><text x="172" y="2168" class="b2">F</text>
 <text x="156.4" y="2172" class="label" text-anchor="end">6</text>
-<text x="188.4" y="2172" class="label">Park Pl</text>
-<text x="409.2" y="2172" class="label" text-anchor="end">3:54 to 4:54 PM</text>
+<text x="188.4" y="2172" class="label">Botanic Garden</text>
+<text x="409.2" y="2172" class="label" text-anchor="end">4:33 to 5:33 PM</text>
 <path class="s2" d="M427.2,2148h26.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="461.4" y="2158">2,100 (16%)</text>
 <path class="s1" d="M427.2,2162h11.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="446.8" y="2172">1,080 (32%)</text>
 <path class="s3" d="M427.2,2176h35.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="470.3" y="2186">2,718 (13%)</text>
-<text x="128.8" y="2220" class="label" text-anchor="end">Park Pl</text>
+<text x="128.8" y="2220" class="label" text-anchor="end">Botanic Garden</text>
 <circle cx="168.4" cy="2216" r="7.5" fill="#7c858c"/><text x="166.6" y="2219.8" class="b0">S</text><text x="172" y="2216" class="b2">F</text>
 <text x="156.4" y="2220" class="label" text-anchor="end">6</text>
-<text x="188.4" y="2220" class="label">Botanic Garden</text>
-<text x="409.2" y="2220" class="label" text-anchor="end">4:33 to 5:33 PM</text>
+<text x="188.4" y="2220" class="label">Park Pl</text>
+<text x="409.2" y="2220" class="label" text-anchor="end">3:54 to 4:54 PM</text>
 <path class="s2" d="M427.2,2196h26.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="461.4" y="2206">2,100 (16%)</text>
 <path class="s1" d="M427.2,2210h11.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="446.8" y="2220">1,080 (32%)</text>
+<text x="446.8" y="2220">1,080 (31%)</text>
 <path class="s3" d="M427.2,2224h35.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="470.3" y="2234">2,718 (13%)</text>
+<text x="470.3" y="2234">2,718 (12%)</text>
 </svg>

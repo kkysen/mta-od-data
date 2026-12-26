@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into Midtown (34 St to 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Thursday with fare evaders, 2025-08-21 to 2025-12-11; all, 8:10 to 9:10 AM: 190,276 (38% of AW2, 38% of guideline)</text>
+<text x="16" y="51">Average Thursday with fare evaders, 2025-08-21 to 2025-12-11; all, 8:10 to 9:10 AM: 190,259 (38% of AW2, 38% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -66,10 +66,10 @@ text {
 <text x="285" y="148" class="label">Grand Central-</text>
 <text x="285" y="164" class="label">42 St</text>
 <text x="498" y="156" class="label" text-anchor="end">8:02 to 9:02 AM</text>
-<path class="s2" d="M516,132h183.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="707.2" y="142">65%</text>
-<path class="s1" d="M516,146h200.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="724.5" y="156">71%</text>
+<path class="s2" d="M516,132h186.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="710.1" y="142">66%</text>
+<path class="s1" d="M516,146h203.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="727.4" y="156">72%</text>
 <path class="s3" d="M516,160h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="664" y="170">50%</text>
 <text x="16" y="208" class="label">53 St</text>
@@ -249,8 +249,8 @@ text {
 <text x="498" y="740" class="label" text-anchor="end">8:37 to 9:37 AM</text>
 <path class="s2" d="M516,716h119.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="643.8" y="726">43%</text>
-<path class="s1" d="M516,730h142.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="666.9" y="740">51%</text>
+<path class="s1" d="M516,730h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="664" y="740">50%</text>
 <path class="s3" d="M516,744h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="615" y="754">33%</text>
 <text x="16" y="780" class="label">8 Av</text>
@@ -323,8 +323,8 @@ text {
 <text x="253" y="1012" class="label" text-anchor="end">9</text>
 <text x="285" y="1004" class="label">34 St-Herald Sq</text>
 <text x="498" y="1004" class="label" text-anchor="end">8:30 to 9:30 AM</text>
-<path class="s2" d="M516,980h93.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="617.9" y="990">34%</text>
+<path class="s2" d="M516,980h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="615" y="990">33%</text>
 <path class="s1" d="M516,994h105.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
 <text x="629.4" y="1004">38%</text>
 <path class="s3" d="M516,1008h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
@@ -336,12 +336,12 @@ text {
 <text x="253" y="1052" class="label" text-anchor="end">11</text>
 <text x="285" y="1052" class="label">33 St</text>
 <text x="498" y="1052" class="label" text-anchor="end">6:48 to 7:48 AM</text>
-<path class="s2" d="M516,1028h88.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="612.2" y="1038">32%</text>
-<path class="s1" d="M516,1042h93.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="617.9" y="1052">34%</text>
-<path class="s3" d="M516,1056h65.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
-<text x="589.1" y="1066">24%</text>
+<path class="s2" d="M516,1028h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="615" y="1038">33%</text>
+<path class="s1" d="M516,1042h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="620.8" y="1052">35%</text>
+<path class="s3" d="M516,1056h68a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H516z"/>
+<text x="592" y="1066">25%</text>
 <text x="16" y="1092" class="label">8 Av</text>
 <text x="16" y="1108" class="label">local</text>
 <text x="213.4" y="1100" class="label" text-anchor="end">72 St</text>

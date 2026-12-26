@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average Monday with fare evaders, 2025-08-25 to 2025-12-22; all, 5:07 to 6:07 PM: 179,778 (40% of AW2, 40% of guideline)</text>
+<text x="16" y="51">Average Monday with fare evaders, 2025-08-25 to 2025-12-22; all, 5:07 to 6:07 PM: 179,796 (40% of AW2, 40% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -193,7 +193,7 @@ text {
 <text x="295.8" y="572" class="label">72 St</text>
 <text x="501.6" y="572" class="label" text-anchor="end">5:05 to 6:05 PM</text>
 <path class="s2" d="M519.6,548h162.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="689.9" y="558">23,100 (51%)</text>
+<text x="689.9" y="558">23,100 (50%)</text>
 <path class="s1" d="M519.6,562h149.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="677" y="572">21,300 (55%)</text>
 <path class="s3" d="M519.6,576h215.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
@@ -224,7 +224,7 @@ text {
 <text x="295.8" y="676" class="label">Clark St</text>
 <text x="501.6" y="676" class="label" text-anchor="end">5:06 to 6:06 PM</text>
 <path class="s2" d="M519.6,652h146.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="674.1" y="662">20,900 (31%)</text>
+<text x="674.1" y="662">20,900 (30%)</text>
 <path class="s1" d="M519.6,666h132.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="659.7" y="676">18,900 (34%)</text>
 <path class="s3" d="M519.6,680h194.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>

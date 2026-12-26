@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Tuesday with fare evaders, 2025-08-19 to 2025-12-16; all, 5:16 to 6:16 PM: 205,170 (46% of AW2, 46% of guideline)</text>
+<text x="16" y="51">Average Tuesday with fare evaders, 2025-08-19 to 2025-12-16; all, 5:16 to 6:16 PM: 205,199 (46% of AW2, 46% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -177,15 +177,15 @@ text {
 <text x="16" y="548" class="label">8 Av</text>
 <text x="224.2" y="548" class="label" text-anchor="end">Fulton St</text>
 <circle cx="275.8" cy="536" r="7.5" fill="#0062cf"/><text x="275.8" y="539.8" class="b0">A</text>
-<text x="263.8" y="540" class="label" text-anchor="end">14.4</text>
+<text x="263.8" y="540" class="label" text-anchor="end">15</text>
 <circle cx="275.8" cy="552" r="7.5" fill="#0062cf"/><text x="275.8" y="555.8" class="b0">C</text>
 <text x="263.8" y="556" class="label" text-anchor="end">6</text>
 <text x="295.8" y="548" class="label">High St</text>
-<text x="501.6" y="548" class="label" text-anchor="end">5:19 to 6:19 PM</text>
+<text x="501.6" y="548" class="label" text-anchor="end">5:17 to 6:17 PM</text>
 <path class="s2" d="M519.6,524h134.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="661.8" y="534">48%</text>
-<path class="s1" d="M519.6,538h145.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="673.4" y="548">52%</text>
+<path class="s1" d="M519.6,538h142.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="670.5" y="548">51%</text>
 <path class="s3" d="M519.6,552h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="624.4" y="562">35%</text>
 <text x="16" y="596" class="label">6 Av</text>
@@ -211,8 +211,8 @@ text {
 <text x="295.8" y="636" class="label">Lexington Av/</text>
 <text x="295.8" y="652" class="label">63 St</text>
 <text x="501.6" y="644" class="label" text-anchor="end">5:43 to 6:43 PM</text>
-<path class="s2" d="M519.6,620h134.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
-<text x="661.8" y="630">48%</text>
+<path class="s2" d="M519.6,620h131.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
+<text x="659" y="630">47%</text>
 <path class="s1" d="M519.6,634h157.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>
 <text x="684.9" y="644">56%</text>
 <path class="s3" d="M519.6,648h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519.6z"/>

@@ -68,8 +68,8 @@ text {
 <circle cx="196" cy="174" r="7.5" fill="#009952"/><text x="196" y="177.8" class="b0">5</text>
 <text x="229.1" y="178" class="label">14 St-Union Sq</text>
 <text x="438.5" y="178" class="label" text-anchor="end">5:53 PM</text>
-<path class="s0" d="M456.5,168h264.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
-<text x="728.7" y="178">149</text>
+<path class="s0" d="M456.5,168h266a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
+<text x="730.5" y="178">150</text>
 <text x="163" y="198" class="label" text-anchor="end">74 St-Broadway</text>
 <circle cx="196" cy="194" r="7.5" fill="#9a38a1"/><text x="196" y="197.8" class="b0">7</text>
 <text x="229.1" y="198" class="label">82 St-Jackson Hts</text>
@@ -92,8 +92,8 @@ text {
 <circle cx="196" cy="254" r="7.5" fill="#f6bc26"/><text x="196" y="257.8" class="b3">N</text>
 <text x="229.1" y="258" class="label">Queensboro Plaza</text>
 <text x="438.5" y="258" class="label" text-anchor="end">5:23 PM</text>
-<path class="s0" d="M456.5,248h240.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
-<text x="705.3" y="258">136</text>
+<path class="s0" d="M456.5,248h239a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
+<text x="703.5" y="258">135</text>
 <text x="163" y="278" class="label" text-anchor="end">34 St-Herald Sq</text>
 <circle cx="196" cy="274" r="7.5" fill="#f6bc26"/><text x="196" y="277.8" class="b3">Q</text>
 <text x="229.1" y="278" class="label">14 St-Union Sq</text>
@@ -116,8 +116,8 @@ text {
 <circle cx="196" cy="334" r="7.5" fill="#0062cf"/><text x="196" y="337.8" class="b0">A</text>
 <text x="229.1" y="338" class="label">Hoyt-Schermerhorn Sts</text>
 <text x="438.5" y="338" class="label" text-anchor="end">6:12 PM</text>
-<path class="s0" d="M456.5,328h206.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
-<text x="671.1" y="338">117</text>
+<path class="s0" d="M456.5,328h213.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
+<text x="678.3" y="338">121</text>
 <text x="163" y="358" class="label" text-anchor="end">Atlantic Av</text>
 <circle cx="196" cy="354" r="7.5" fill="#eb6800"/><text x="196" y="357.8" class="b0">D</text>
 <text x="229.1" y="358" class="label">36 St</text>
@@ -166,18 +166,18 @@ text {
 <text x="438.5" y="498" class="label" text-anchor="end">5:43 PM</text>
 <path class="s0" d="M456.5,488h179.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
 <text x="644.1" y="498">102</text>
-<text x="163" y="518" class="label" text-anchor="end">59 St</text>
-<circle cx="196" cy="514" r="7.5" fill="#009952"/><text x="196" y="517.8" class="b0">6</text>
-<text x="229.1" y="518" class="label">68 St-Hunter College</text>
-<text x="438.5" y="518" class="label" text-anchor="end">7:38 AM</text>
-<path class="s0" d="M456.5,508h177.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
-<text x="642.3" y="518">101</text>
-<text x="163" y="538" class="label" text-anchor="end">Lexington Av/63 St</text>
-<circle cx="196" cy="534" r="7.5" fill="#eb6800"/><text x="196" y="537.8" class="b0">M</text>
-<text x="229.1" y="538" class="label">Roosevelt Island</text>
-<text x="438.5" y="538" class="label" text-anchor="end">5:42 PM</text>
-<path class="s0" d="M456.5,528h176a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
-<text x="640.5" y="538">100</text>
+<text x="163" y="518" class="label" text-anchor="end">Lexington Av/63 St</text>
+<circle cx="196" cy="514" r="7.5" fill="#eb6800"/><text x="196" y="517.8" class="b0">M</text>
+<text x="229.1" y="518" class="label">Roosevelt Island</text>
+<text x="438.5" y="518" class="label" text-anchor="end">5:18 PM</text>
+<path class="s0" d="M456.5,508h179.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
+<text x="644.1" y="518">102</text>
+<text x="163" y="538" class="label" text-anchor="end">59 St</text>
+<circle cx="196" cy="534" r="7.5" fill="#009952"/><text x="196" y="537.8" class="b0">6</text>
+<text x="229.1" y="538" class="label">68 St-Hunter College</text>
+<text x="438.5" y="538" class="label" text-anchor="end">7:38 AM</text>
+<path class="s0" d="M456.5,528h177.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H456.5z"/>
+<text x="642.3" y="538">101</text>
 <text x="163" y="558" class="label" text-anchor="end">Queens Plaza</text>
 <circle cx="196" cy="554" r="7.5" fill="#f6bc26"/><text x="196" y="557.8" class="b3">R</text>
 <text x="229.1" y="558" class="label">Lexington Av/59 St</text>

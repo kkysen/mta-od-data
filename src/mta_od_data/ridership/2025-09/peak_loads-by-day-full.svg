@@ -74,10 +74,10 @@ text {
 <path class="s2" d="M76.1,256h349.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="434" y="266">55%</text>
 <circle cx="50.1" cy="296" r="7.5" fill="#009952"/><text x="50.1" y="299.8" class="b0">5</text>
-<path class="s0" d="M76.1,276h510.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="594.9" y="286">80%</text>
-<path class="s1" d="M76.1,290h266.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="350.4" y="300">42%</text>
+<path class="s0" d="M76.1,276h497.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="582" y="286">78%</text>
+<path class="s1" d="M76.1,290h259.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="343.9" y="300">41%</text>
 <path class="s2" d="M76.1,304h201.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="286" y="314">32%</text>
 <circle cx="50.1" cy="344" r="7.5" fill="#0062cf"/><text x="50.1" y="347.8" class="b0">E</text>
@@ -102,8 +102,8 @@ text {
 <path class="s2" d="M76.1,448h208.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="292.4" y="458">33%</text>
 <circle cx="50.1" cy="488" r="7.5" fill="#d82233"/><text x="50.1" y="491.8" class="b0">2</text>
-<path class="s0" d="M76.1,468h433.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="517.7" y="478">68%</text>
+<path class="s0" d="M76.1,468h427.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="511.2" y="478">67%</text>
 <path class="s1" d="M76.1,482h337.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="421.2" y="492">53%</text>
 <path class="s2" d="M76.1,496h272.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
@@ -146,16 +146,20 @@ text {
 <circle cx="50.1" cy="776" r="7.5" fill="#f6bc26"/><text x="50.1" y="779.8" class="b3">W</text>
 <path class="s0" d="M76.1,756h362.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="446.9" y="766">57%</text>
-<circle cx="50.1" cy="824" r="7.5" fill="#eb6800"/><text x="50.1" y="827.8" class="b0">D</text>
+<circle cx="50.1" cy="824" r="7.5" fill="#0062cf"/><text x="50.1" y="827.8" class="b0">C</text>
 <path class="s0" d="M76.1,804h349.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="434" y="814">55%</text>
-<path class="s1" d="M76.1,818h395a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="479.1" y="828">62%</text>
-<path class="s2" d="M76.1,832h266.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="350.4" y="842">42%</text>
-<circle cx="50.1" cy="872" r="7.5" fill="#eb6800"/><text x="50.1" y="875.8" class="b0">B</text>
+<path class="s1" d="M76.1,818h465.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="549.9" y="828">73%</text>
+<path class="s2" d="M76.1,832h324.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="408.3" y="842">51%</text>
+<circle cx="50.1" cy="872" r="7.5" fill="#eb6800"/><text x="50.1" y="875.8" class="b0">D</text>
 <path class="s0" d="M76.1,852h349.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="434" y="862">55%</text>
+<path class="s1" d="M76.1,866h395a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="479.1" y="876">62%</text>
+<path class="s2" d="M76.1,880h266.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="350.4" y="890">42%</text>
 <circle cx="50.1" cy="920" r="7.5" fill="#009952"/><text x="50.1" y="923.8" class="b0">6</text>
 <path class="s0" d="M76.1,900h349.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="434" y="910">55%</text>
@@ -163,13 +167,9 @@ text {
 <text x="363.2" y="924">44%</text>
 <path class="s2" d="M76.1,928h227.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="311.8" y="938">36%</text>
-<circle cx="50.1" cy="968" r="7.5" fill="#0062cf"/><text x="50.1" y="971.8" class="b0">C</text>
-<path class="s0" d="M76.1,948h343.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="427.6" y="958">54%</text>
-<path class="s1" d="M76.1,962h465.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="549.9" y="972">73%</text>
-<path class="s2" d="M76.1,976h324.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
-<text x="408.3" y="986">51%</text>
+<circle cx="50.1" cy="968" r="7.5" fill="#eb6800"/><text x="50.1" y="971.8" class="b0">B</text>
+<path class="s0" d="M76.1,948h349.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="434" y="958">55%</text>
 <circle cx="50.1" cy="1016" r="7.5" fill="#8e5c33"/><text x="50.1" y="1019.8" class="b0">J</text>
 <path class="s0" d="M76.1,996h324.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
 <text x="408.3" y="1006">51%</text>

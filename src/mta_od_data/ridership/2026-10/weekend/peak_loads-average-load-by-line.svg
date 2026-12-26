@@ -124,22 +124,22 @@ text {
 <text x="587" y="448">40%</text>
 <path class="s1" d="M403,452h162.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="573.5" y="462">37%</text>
-<text x="198.4" y="489" class="label" text-anchor="end">Lexington Av express</text>
-<circle cx="234.4" cy="485" r="7.5" fill="#009952"/><text x="234.4" y="488.8" class="b0">5</text>
-<circle cx="218.4" cy="485" r="7.5" fill="#009952"/><text x="218.4" y="488.8" class="b0">4</text>
-<text x="385" y="489" class="label" text-anchor="end">3:49 to 4:49 PM</text>
+<text x="198.4" y="489" class="label" text-anchor="end">8 Av local</text>
+<circle cx="234.4" cy="485" r="7.5" fill="#0062cf"/><text x="234.4" y="488.8" class="b0">E</text>
+<circle cx="218.4" cy="485" r="7.5" fill="#0062cf"/><text x="218.4" y="488.8" class="b0">C</text>
+<text x="385" y="489" class="label" text-anchor="end">4:03 to 5:03 PM</text>
 <path class="s0" d="M403,472h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="578" y="482">38%</text>
-<path class="s1" d="M403,486h144.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="555.5" y="496">33%</text>
-<text x="198.4" y="523" class="label" text-anchor="end">8 Av local</text>
-<circle cx="234.4" cy="519" r="7.5" fill="#0062cf"/><text x="234.4" y="522.8" class="b0">E</text>
-<circle cx="218.4" cy="519" r="7.5" fill="#0062cf"/><text x="218.4" y="522.8" class="b0">C</text>
-<text x="385" y="523" class="label" text-anchor="end">4:03 to 5:03 PM</text>
+<path class="s1" d="M403,486h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="533" y="496">28%</text>
+<text x="198.4" y="523" class="label" text-anchor="end">Lexington Av express</text>
+<circle cx="234.4" cy="519" r="7.5" fill="#009952"/><text x="234.4" y="522.8" class="b0">5</text>
+<circle cx="218.4" cy="519" r="7.5" fill="#009952"/><text x="218.4" y="522.8" class="b0">4</text>
+<text x="385" y="523" class="label" text-anchor="end">3:49 to 4:49 PM</text>
 <path class="s0" d="M403,506h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="578" y="516">38%</text>
-<path class="s1" d="M403,520h122a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="533" y="530">28%</text>
+<path class="s1" d="M403,520h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="551" y="530">32%</text>
 <text x="198.4" y="557" class="label" text-anchor="end">Broadway local</text>
 <circle cx="234.4" cy="553" r="7.5" fill="#f6bc26"/><text x="234.4" y="556.8" class="b3">N</text>
 <circle cx="218.4" cy="553" r="7.5" fill="#f6bc26"/><text x="218.4" y="556.8" class="b3">R</text>
@@ -275,8 +275,8 @@ text {
 <text x="385" y="1141" class="label" text-anchor="end">4:29 to 5:29 PM</text>
 <path class="s0" d="M403,1124h117.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="528.5" y="1134">27%</text>
-<path class="s1" d="M403,1138h113a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="524" y="1148">26%</text>
+<path class="s1" d="M403,1138h108.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="519.5" y="1148">25%</text>
 <text x="198.4" y="1175" class="label" text-anchor="end">Broadway-7 Av, other tracks</text>
 <circle cx="250.4" cy="1171" r="7.5" fill="#d82233"/><text x="250.4" y="1174.8" class="b0">3</text>
 <circle cx="234.4" cy="1171" r="7.5" fill="#d82233"/><text x="234.4" y="1174.8" class="b0">2</text>
@@ -393,7 +393,7 @@ text {
 <text x="470" y="1658">14%</text>
 <text x="198.4" y="1685" class="label" text-anchor="end">Eastern Pkwy express</text>
 <circle cx="218.4" cy="1681" r="7.5" fill="#009952"/><text x="218.4" y="1684.8" class="b0">4</text>
-<text x="385" y="1685" class="label" text-anchor="end">1:32 to 2:32 PM</text>
+<text x="385" y="1685" class="label" text-anchor="end">1:40 to 2:40 PM</text>
 <path class="s0" d="M403,1668h86a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="497" y="1678">20%</text>
 <path class="s1" d="M403,1682h77a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
