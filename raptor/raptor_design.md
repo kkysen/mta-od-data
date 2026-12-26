@@ -867,6 +867,9 @@ The OD data is for 2025.
   It has no regular feed for January 18 to March 22,
   but a supplemented one saved on February 15 has the regular timetable too,
   outside the week or so of planned work it adds.
+  That timetable still has the usual A and Rockaway Park shuttle,
+  though the Rockaways were cut off from January 17 to May 19,
+  so `gtfs_replaced.py` replaces them with the March 29 feed's.
 - **Mobility Database** `mdb-511` (supplemented):
   daily snapshots, but only the most recent ones are visible.
 

@@ -66,7 +66,11 @@ def date_uses(manifest: Path, feeds: Path) -> list[Use]:
         for d, row in enumerate(rows):
             day = date.fromisoformat(row["date"])
             feed = load_feed(feeds / Path(row["feed"]).name)
-            lengths = segment_lengths(feed.patterns_on(day))
+            # Trains after midnight run the next day's timetable,
+            # which can go over other track, as when a closure starts.
+            lengths = segment_lengths(
+                feed.patterns_on(day + timedelta(days=1))
+            ) | segment_lengths(feed.patterns_on(day))
             passenger_m = train_m = 0.0
             for a, b, riders, trains in hops[d]:
                 length = lengths[frozenset((a, b))]

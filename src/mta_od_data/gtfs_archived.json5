@@ -9,11 +9,17 @@
   // No regular feed was archived between December 11 and March 29,
   // so this supplemented one, saved on February 15, fills in January 18 to March 22.
   // Away from February 14 to 22, it's only the regular timetable, without planned work.
-  // That still has A trains to the Rockaways,
-  // though the tracks there were closed for work, as the March 29 feed has them.
-  "early-0": { // 2024-12-15 to 2025-06-07
+  "early-0": { // 2024-12-15 to 2025-06-07, but only used to 2025-05-18
     url: "https://web.archive.org/web/20250215162952id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_supplemented.zip",
     sha256: "ac5980e6fdd4c23a4fea4573838a1be1a27f58399f06ff8920ca8e39d0a0d7bd",
+    // The Rockaways were cut off from the rest of the subway from January 17
+    // until service came back at 5 AM on May 19.
+    // The A ended at Howard Beach, and the shuttle ran from Far Rockaway to Rockaway Park:
+    // https://www.mta.info/article/service-changes-line-and-rockaway-park-shuttle-2025
+    // This feed's regular timetable still has the usual A and shuttle,
+    // so the March 29 feed's are used instead, starting where the December feed ends.
+    // The other routes stay as they are, since the 3, E, and F changed in between too.
+    replaced: {routes: ["A", "H"], feed: "early-2", from: "2025-01-18", to: "2025-05-18"},
   },
   "early-1": { // 2024-12-15 to 2025-01-17
     url: "https://web.archive.org/web/20241211172705id_/http://web.mta.info/developers/data/nyct/subway/google_transit.zip",

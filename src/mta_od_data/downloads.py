@@ -17,7 +17,9 @@ don't import everything that routing does.
 
 from pathlib import Path
 
+from mta_od_data.artifacts import CACHE, cached, key, modules
 from mta_od_data.gtfs import (
+    ARCHIVED_FILE,
     ARCHIVED_GTFS_DIR,
     DEFAULT_GTFS_DIR,
     VERSIONS_FILE,
@@ -27,6 +29,7 @@ from mta_od_data.gtfs import (
     load_archived,
     load_versions,
 )
+from mta_od_data.gtfs_replaced import write_replaced
 from mta_od_data.prepare import (
     COMPLEXES_URL,
     DEFAULT_COMPLEXES_CSV,
@@ -126,14 +129,29 @@ def gtfs_feeds(gtfs_dir: Path = DEFAULT_GTFS_DIR) -> Path:
 
 
 def archived_feeds(gtfs_dir: Path = ARCHIVED_GTFS_DIR) -> Path:
-    """Returns `gtfs_dir`, after fetching into it
-    every feed in `gtfs_archived.json5` that's missing,
-    and checking each against its pinned sha256."""
+    """A folder of the feeds in `gtfs_archived.json5`,
+    with the trains that a feed has `replaced`.
+    Each feed that's missing from `gtfs_dir` is fetched into it,
+    and each is checked against its pinned sha256."""
     gtfs_dir.mkdir(parents=True, exist_ok=True)
-    for name, feed in load_archived().items():
-        zip_path = gtfs_dir / f"{name}.zip"
-        if zip_path.exists():
-            check_sha256(zip_path, feed["sha256"])
+    archived = load_archived()
+    saved = {name: gtfs_dir.resolve() / f"{name}.zip" for name in archived}
+    for name, feed in archived.items():
+        if saved[name].exists():
+            check_sha256(saved[name], feed["sha256"])
         else:
-            download(feed["url"], feed["sha256"], zip_path)
-    return gtfs_dir
+            download(feed["url"], feed["sha256"], saved[name])
+
+    def build(tmp: Path) -> None:
+        tmp.mkdir()
+        for name, feed in archived.items():
+            out = tmp / saved[name].name
+            if replaced := feed.get("replaced"):
+                write_replaced(saved[name], saved[replaced["feed"]], out, replaced)
+            else:
+                out.symlink_to(saved[name])
+
+    entry = key(
+        [*modules("mta_od_data.gtfs_replaced"), ARCHIVED_FILE, *saved.values()], [], ()
+    )
+    return cached(CACHE / "gtfs-archived" / entry, build)

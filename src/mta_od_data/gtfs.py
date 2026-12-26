@@ -4,13 +4,14 @@ from csv import DictReader
 from hashlib import sha256
 from io import TextIOWrapper
 from pathlib import Path
-from typing import Annotated, TypedDict
+from typing import Annotated, NotRequired, TypedDict
 from zipfile import ZipFile
 
 import json5
 from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
+from mta_od_data.gtfs_replaced import Replaced
 from mta_od_data.retry import retrieve
 
 app = Typer()
@@ -39,6 +40,8 @@ class ArchivedFeed(TypedDict):
 
     url: str
     sha256: str
+    # The trains it's missing a long closure's changes to, and where to get them.
+    replaced: NotRequired[Replaced]
 
 
 def load_archived(path: Path = ARCHIVED_FILE) -> dict[str, ArchivedFeed]:
