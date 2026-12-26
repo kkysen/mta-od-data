@@ -61,10 +61,10 @@ CAR_FT = 60
 PLATFORMS = HERE / "platforms.csv"
 
 
-def load_train_lengths(path: Path = TRAIN_LENGTHS) -> dict[str, int]:
+def load_train_lengths(path: Path = TRAIN_LENGTHS) -> dict[str, float]:
     """Each GTFS route's train length, in feet."""
     lengths = json5.loads(path.read_text(), allow_duplicate_keys=False)
-    return {route: int(feet) for route, feet in lengths.items()}
+    return {route: float(feet) for route, feet in lengths.items()}
 
 
 class By(StrEnum):
