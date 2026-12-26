@@ -31,34 +31,34 @@ The most crowded trains of each route on an average Wednesday, 2026-10-21, inclu
 
 | Route | Train | Peak Load, Oct 2026 | Train Length (ft) | Peak per Car\* | Peak Between | Leaving At | Days Run |
 | --- | --- | ---: | ---: | ---: | --- | --- | ---: |
-| ![F](/src/mta_od_data/bullets/F.svg) | 8:43 AM Jamaica-179 St to Coney Island-Stillwell Av | 2,032 | 600 | 203 | Court Sq-23 St to Lexington Av/53 St | 9:10 AM | 4 |
-| ![L](/src/mta_od_data/bullets/L.svg) | 5:45 PM 8 Av to Canarsie-Rockaway Pkwy | 1,563 | 480 | 195 | 14 St-Union Sq to 3 Av | 5:48 PM | 4 |
-| ![E](/src/mta_od_data/bullets/E.svg) | 7:50 AM Jamaica-179 St to World Trade Center | 1,546 | 600 | 155 | Court Sq-23 St to Lexington Av/53 St | 8:14 AM | 4 |
-| ![N](/src/mta_od_data/bullets/N.svg) | 4:23 PM Coney Island-Stillwell Av to Astoria-Ditmars Blvd | 1,492 | 600 | 149 | Lexington Av/59 St to Queensboro Plaza | 5:23 PM | 4 |
-| ![5](/src/mta_od_data/bullets/5.svg) | 8:14 AM Flatbush Av to Gun Hill Rd | 1,436 | 510 | 169 | 14 St-Union Sq to Grand Central-42 St | 8:53 AM | 4 |
-| ![Q](/src/mta_od_data/bullets/Q.svg) | 5:37 PM 96 St to Coney Island-Stillwell Av | 1,428 | 600 | 143 | 34 St-Herald Sq to 14 St-Union Sq | 5:51 PM | 4 |
-| ![4](/src/mta_od_data/bullets/4.svg) | 5:35 PM Woodlawn to Crown Hts-Utica Av | 1,426 | 510 | 168 | Grand Central-42 St to 14 St-Union Sq | 6:12 PM | 4 |
-| ![7](/src/mta_od_data/bullets/7.svg) | 4:04 PM 34 St-Hudson Yards to Flushing-Main St | 1,356 | 561 | 145 | 74 St-Broadway to 82 St-Jackson Hts | 4:30 PM | 4 |
-| ![A](/src/mta_od_data/bullets/A.svg) | 5:24 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 1,350 | 600 | 135 | Jay St-MetroTech to Hoyt-Schermerhorn Sts | 6:12 PM | 4 |
-| ![2](/src/mta_od_data/bullets/2.svg) | 8:10 AM Wakefield-241 St to Flatbush Av | 1,336 | 510 | 157 | 72 St to Times Sq-42 St | 9:02 AM | 4 |
-| ![B](/src/mta_od_data/bullets/B.svg) | 8:40 AM Brighton Beach to Bedford Park Blvd | 1,267 | 600 | 127 | 7 Av to Atlantic Av | 8:58 AM | 4 |
-| ![W](/src/mta_od_data/bullets/W.svg) | 5:36 PM Whitehall St-South Ferry to Astoria-Ditmars Blvd | 1,261 | 600 | 126 | Lexington Av/59 St to Queensboro Plaza | 6:07 PM | 4 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,210 | 600 | 121 | Atlantic Av to 36 St | 5:59 PM | 4 |
-| ![J](/src/mta_od_data/bullets/J.svg) | 8:21 AM Jamaica Center to Broad St | 1,151 | 480 | 144 | Marcy Av to Delancey St-Essex St | 8:59 AM | 4 |
-| ![FX](/src/mta_od_data/bullets/FX.svg) | 4:58 PM Jamaica-179 St to Coney Island-Stillwell Av | 1,118 | 600 | 112 | Broadway-Lafayette St to 2 Av | 5:43 PM | 4 |
-| ![7X](/src/mta_od_data/bullets/7X.svg) | 4:38 PM 34 St-Hudson Yards to Flushing-Main St | 1,087 | 561 | 116 | 33 St-Rawson St to 40 St-Lowery St | 4:56 PM | 4 |
+| ![F](/src/mta_od_data/bullets/F.svg) | 8:43 AM Jamaica-179 St to Coney Island-Stillwell Av | 2,032 | 602 | 202 | Court Sq-23 St to Lexington Av/53 St | 9:10 AM | 4 |
+| ![L](/src/mta_od_data/bullets/L.svg) | 5:45 PM 8 Av to Canarsie-Rockaway Pkwy | 1,563 | 482 | 195 | 14 St-Union Sq to 3 Av | 5:48 PM | 4 |
+| ![E](/src/mta_od_data/bullets/E.svg) | 7:50 AM Jamaica-179 St to World Trade Center | 1,546 | 602 | 154 | Court Sq-23 St to Lexington Av/53 St | 8:14 AM | 4 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 4:23 PM Coney Island-Stillwell Av to Astoria-Ditmars Blvd | 1,492 | 598 | 150 | Lexington Av/59 St to Queensboro Plaza | 5:23 PM | 4 |
+| ![5](/src/mta_od_data/bullets/5.svg) | 8:14 AM Flatbush Av to Gun Hill Rd | 1,436 | 513 | 168 | 14 St-Union Sq to Grand Central-42 St | 8:53 AM | 4 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 5:37 PM 96 St to Coney Island-Stillwell Av | 1,428 | 598 | 143 | 34 St-Herald Sq to 14 St-Union Sq | 5:51 PM | 4 |
+| ![4](/src/mta_od_data/bullets/4.svg) | 5:35 PM Woodlawn to Crown Hts-Utica Av | 1,426 | 513 | 167 | Grand Central-42 St to 14 St-Union Sq | 6:12 PM | 4 |
+| ![7](/src/mta_od_data/bullets/7.svg) | 4:04 PM 34 St-Hudson Yards to Flushing-Main St | 1,356 | 565 | 144 | 74 St-Broadway to 82 St-Jackson Hts | 4:30 PM | 4 |
+| ![A](/src/mta_od_data/bullets/A.svg) | 5:24 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 1,350 | 602 | 134 | Jay St-MetroTech to Hoyt-Schermerhorn Sts | 6:12 PM | 4 |
+| ![2](/src/mta_od_data/bullets/2.svg) | 8:10 AM Wakefield-241 St to Flatbush Av | 1,336 | 513 | 156 | 72 St to Times Sq-42 St | 9:02 AM | 4 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 8:40 AM Brighton Beach to Bedford Park Blvd | 1,267 | 602 | 126 | 7 Av to Atlantic Av | 8:58 AM | 4 |
+| ![W](/src/mta_od_data/bullets/W.svg) | 5:36 PM Whitehall St-South Ferry to Astoria-Ditmars Blvd | 1,261 | 598 | 127 | Lexington Av/59 St to Queensboro Plaza | 6:07 PM | 4 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,210 | 598 | 122 | Atlantic Av to 36 St | 5:59 PM | 4 |
+| ![J](/src/mta_od_data/bullets/J.svg) | 8:21 AM Jamaica Center to Broad St | 1,151 | 484 | 143 | Marcy Av to Delancey St-Essex St | 8:59 AM | 4 |
+| ![FX](/src/mta_od_data/bullets/FX.svg) | 4:58 PM Jamaica-179 St to Coney Island-Stillwell Av | 1,118 | 602 | 111 | Broadway-Lafayette St to 2 Av | 5:43 PM | 4 |
+| ![7X](/src/mta_od_data/bullets/7X.svg) | 4:38 PM 34 St-Hudson Yards to Flushing-Main St | 1,087 | 565 | 116 | 33 St-Rawson St to 40 St-Lowery St | 4:56 PM | 4 |
 | ![3](/src/mta_od_data/bullets/3.svg) | 4:50 PM New Lots Av to Harlem-148 St | 1,052 | 510 | 124 | 34 St-Penn Station to Times Sq-42 St | 5:40 PM | 4 |
-| ![R](/src/mta_od_data/bullets/R.svg) | 7:09 AM Forest Hills-71 Av to Bay Ridge-95 St | 1,019 | 600 | 102 | Queens Plaza to Lexington Av/59 St | 7:30 AM | 4 |
+| ![R](/src/mta_od_data/bullets/R.svg) | 7:09 AM Forest Hills-71 Av to Bay Ridge-95 St | 1,019 | 602 | 102 | Queens Plaza to Lexington Av/59 St | 7:30 AM | 4 |
 | ![6X](/src/mta_od_data/bullets/6X.svg) | 8:46 AM Pelham Bay Park to Brooklyn Bridge-City Hall | 994 | 510 | 117 | 3 Av-138 St to 125 St | 9:11 AM | 4 |
-| ![C](/src/mta_od_data/bullets/C.svg) | 8:29 AM Euclid Av to 168 St | 974 | 600 | 97 | Hoyt-Schermerhorn Sts to Jay St-MetroTech | 8:52 AM | 4 |
+| ![C](/src/mta_od_data/bullets/C.svg) | 8:29 AM Euclid Av to 168 St | 974 | 602 | 97 | Hoyt-Schermerhorn Sts to Jay St-MetroTech | 8:52 AM | 4 |
 | ![1](/src/mta_od_data/bullets/1.svg) | 5:03 PM South Ferry to Van Cortlandt Park-242 St | 957 | 510 | 113 | 96 St to 103 St | 5:34 PM | 4 |
 | ![6](/src/mta_od_data/bullets/6.svg) | 8:17 AM Parkchester to Brooklyn Bridge-City Hall | 921 | 510 | 108 | 77 St to 68 St-Hunter College | 8:49 AM | 4 |
-| ![M](/src/mta_od_data/bullets/M.svg) | 4:32 PM Middle Village-Metropolitan Av to Forest Hills-71 Av | 876 | 480 | 109 | Lexington Av/63 St to Roosevelt Island | 5:18 PM | 4 |
-| ![G](/src/mta_od_data/bullets/G.svg) | 5:38 PM Church Av to Court Sq | 686 | 300 | 137 | Hoyt-Schermerhorn Sts to Fulton St | 5:54 PM | 4 |
-| ![Z](/src/mta_od_data/bullets/Z.svg) | 8:01 AM Jamaica Center to Broad St | 556 | 480 | 70 | Delancey St-Essex St to Bowery | 8:42 AM | 4 |
+| ![M](/src/mta_od_data/bullets/M.svg) | 4:32 PM Middle Village-Metropolitan Av to Forest Hills-71 Av | 876 | 482 | 109 | Lexington Av/63 St to Roosevelt Island | 5:18 PM | 4 |
+| ![G](/src/mta_od_data/bullets/G.svg) | 5:38 PM Church Av to Court Sq | 686 | 301 | 137 | Hoyt-Schermerhorn Sts to Fulton St | 5:54 PM | 4 |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | 8:01 AM Jamaica Center to Broad St | 556 | 484 | 69 | Delancey St-Essex St to Bowery | 8:42 AM | 4 |
 | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 5:41 PM Grand Central-42 St to Times Sq-42 St | 435 | 306 | 85 | Grand Central-42 St to Times Sq-42 St | 5:41 PM | 4 |
-| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 7:21 AM Prospect Park to Franklin Av | 151 | 150 | 60 | Botanic Garden to Park Pl | 7:24 AM | 4 |
-| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 6:20 AM Rockaway Park-Beach 116 St to Broad Channel | 64 | 300 | 13 | Beach 90 St to Broad Channel | 6:26 AM | 4 |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 7:21 AM Prospect Park to Franklin Av | 151 | 149 | 60 | Botanic Garden to Park Pl | 7:24 AM | 4 |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 6:20 AM Rockaway Park-Beach 116 St to Broad Channel | 64 | 301 | 13 | Beach 90 St to Broad Channel | 6:26 AM | 4 |
 
 \* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`.
 

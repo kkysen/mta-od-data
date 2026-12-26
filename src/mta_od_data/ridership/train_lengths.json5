@@ -1,45 +1,72 @@
 // Each route's train length in feet, used to compute loads per length of train.
 // Lengths are used instead of car counts,
-// because a route can run both 8 75-ft cars and 10 60-ft cars (both 600 ft),
+// because a route can run both 8 75-ft cars and 10 60-ft cars,
 // and cars of different lengths hold different numbers of riders.
-// Car models and lengths from Wikipedia's "New York City Subway rolling stock"
-// and its `NYCS const` template, citing NYCT's car assignments of November 2, 2025;
-// trains are as long as their routes' platforms allow.
+//
+// Which cars each route runs is from NYCT's car assignments of November 2, 2025
+// (Electric Railroaders' Association Bulletin, November 2025,
+// cited by Wikipedia's `NYCS const` template),
+// except those marked "newer", which have changed since.
+//
+// A train's length is its number of cars times their exact length,
+// from Wikipedia's article on each model:
+// - R62, R62A: 51.04 ft
+// - R142, R142A, R188: 51 ft 4 in
+// - R143, R160, R211: 60.21 ft
+// - R179: 60.5 ft
+// - R46, R68, R68A: 74 ft 8.5 in
+//
+// A route that runs trains of different lengths has its longest here,
+// except the H.
 {
-  // A Division: 51-ft cars, 10 a train.
-  "1": 510,
-  "2": 510,
-  "3": 510,
-  "4": 510,
-  "5": 510,
-  "6": 510,
-  "6X": 510,
-  // 11 cars (R188).
-  "7": 561,
-  "7X": 561,
-  // 6 R62A cars since the shuttle's 2021 rebuild: to confirm.
-  "GS": 306,
-  // B Division: 600-ft platforms, 10 60-ft or 8 75-ft cars.
-  "A": 600,
-  "B": 600,
-  "C": 600,
-  "D": 600,
-  "E": 600,
-  "F": 600,
-  "FX": 600,
-  "N": 600,
-  "Q": 600,
-  "R": 600,
-  "W": 600,
-  // Eastern Division platforms: 8 60-ft cars.
-  "J": 480,
-  "Z": 480,
-  "L": 480,
-  "M": 480,
-  // 5 60-ft cars, or 4 75-ft.
-  "G": 300,
-  // 2 75-ft R68 cars.
-  "FS": 150,
-  // Rockaway Park Shuttle, R211A: to confirm.
-  "H": 300,
+  // 10 R62A.
+  "1": 510.4,
+  // 10 R142.
+  "2": 513.333333,
+  // 10 R62.
+  "3": 510.4,
+  // 10 R142 or R142A.
+  "4": 513.333333,
+  // 10 R142.
+  "5": 513.333333,
+  // 10 R62 or R62A.
+  "6": 510.4,
+  "6X": 510.4,
+  // 11 R188.
+  "7": 564.666667,
+  "7X": 564.666667,
+  // 6 R62A.
+  "GS": 306.24,
+  // 10 R211, newer. A few trains are other models.
+  "A": 602.1,
+  "B": 602.1,
+  // 10 R211, or 8 R179 (484 ft).
+  "C": 602.1,
+  // 8 R68.
+  "D": 597.666667,
+  // 10 R160.
+  "E": 602.1,
+  "F": 602.1,
+  "FX": 602.1,
+  "R": 602.1,
+  // 8 R46, R68, or R68A.
+  "N": 597.666667,
+  "Q": 597.666667,
+  "W": 597.666667,
+  // 8 R179, or 8 R160 (481.68 ft).
+  "J": 484,
+  "Z": 484,
+  // 8 R143 or R160.
+  "L": 481.68,
+  // 8 R160.
+  "M": 481.68,
+  // 5 R211.
+  "G": 301.05,
+  // 2 R68.
+  "FS": 149.416667,
+  // 5 R211.
+  // It runs 10 in summer, and whenever it's extended to Rockaway Blvd, newer.
+  "H": 301.05,
+  // 5 R211S, newer.
+  "SI": 301.05,
 }
