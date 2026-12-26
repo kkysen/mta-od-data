@@ -46,6 +46,7 @@ How our routed riders compare with what the MTA reports to the National Transit 
 
 | Day | Ours | NTD | Difference |
 | --- | ---: | ---: | ---: |
+| All Days | 6,331,142 | 6,343,039 | −0.2% |
 | Weekday | 7,158,102 | 7,289,288 | −1.8% |
 | Saturday | 4,812,153 | 4,745,101 | +1.4% |
 | Sunday | 3,699,430 | 3,640,261 | +1.6% |
@@ -59,6 +60,7 @@ How our routed riders compare with what the MTA reports to the National Transit 
 
 | Day | Ours | NTD | Difference |
 | --- | ---: | ---: | ---: |
+| All Days | 21,999,951 | 22,223,877 | −1.0% |
 | Weekday | 24,955,084 | 25,713,866 | −3.0% |
 | Saturday | 16,366,852 | 16,132,129 | +1.5% |
 | Sunday | 12,800,554 | 12,443,127 | +2.9% |
@@ -72,6 +74,7 @@ How our routed riders compare with what the MTA reports to the National Transit 
 
 | Day | Ours | NTD | Difference |
 | --- | ---: | ---: | ---: |
+| All Days | 115,502 | 107,521 | +7.4% |
 | Weekday | 127,834 | 121,863 | +4.9% |
 | Saturday | 88,291 | 77,364 | +14.1% |
 | Sunday | 80,818 | 72,183 | +12.0% |
