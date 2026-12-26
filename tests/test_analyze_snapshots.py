@@ -222,6 +222,7 @@ SNAPSHOTS = [
         path=RIDERSHIP_DIR / "2026-10" / "by_trip.md",
         each_day=True,
     ),
+    *routed_snapshots("ntd", ["mta-od-data", "ntd"], RIDERSHIP_DIR / "ntd.md"),
     *(
         snapshot
         for by in [

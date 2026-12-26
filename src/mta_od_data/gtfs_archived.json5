@@ -1,0 +1,44 @@
+// The regular NYC Subway GTFS feed from before `gtfs_versions.json5`'s first version,
+// for January 1 to August 10, 2025, from the Internet Archive's copies of the MTA's.
+// Only `mta-od-data ntd --full-year` uses them.
+// They're in a folder of their own, so they don't change what the other reports route.
+//
+// If two versions cover a date, the later one here is used, as they're in name order.
+// The comment on each line is the version's service range, inclusive.
+{
+  // No regular feed was archived between December 11 and March 29,
+  // so this supplemented one, saved on February 15, fills in January 18 to March 22.
+  // Away from February 14 to 22, it's only the regular timetable, without planned work.
+  "early-0": { // 2024-12-15 to 2025-06-07, but only used to 2025-05-18
+    url: "https://web.archive.org/web/20250215162952id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_supplemented.zip",
+    sha256: "ac5980e6fdd4c23a4fea4573838a1be1a27f58399f06ff8920ca8e39d0a0d7bd",
+    // The Rockaways were cut off from the rest of the subway from January 17
+    // until service came back at 5 AM on May 19.
+    // The A ended at Howard Beach, and the shuttle ran from Far Rockaway to Rockaway Park:
+    // https://www.mta.info/article/service-changes-line-and-rockaway-park-shuttle-2025
+    // This feed's regular timetable still has the usual A and shuttle,
+    // so the March 29 feed's are used instead, starting where the December feed ends.
+    // The other routes stay as they are, since the 3, E, and F changed in between too.
+    replaced: {routes: ["A", "H"], feed: "early-2", from: "2025-01-18", to: "2025-05-18"},
+  },
+  "early-1": { // 2024-12-15 to 2025-01-17
+    url: "https://web.archive.org/web/20241211172705id_/http://web.mta.info/developers/data/nyct/subway/google_transit.zip",
+    sha256: "1b622f8d1e37e47d8f1dce7f999086b752608107379b3cab6c0ed96a5e478724",
+  },
+  "early-2": { // 2025-03-23 to 2025-05-18
+    url: "https://web.archive.org/web/20250329180121id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    sha256: "728b6ed458f561db3d453b83a80af6612e9290c127850d34d90c1bffee242e82",
+  },
+  "early-3": { // 2025-05-19 to 2025-06-07
+    url: "https://web.archive.org/web/20250523165010id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    sha256: "d195422e318b55c81c471711994702f7cb5f56c685b22e22ada6495984ff5807",
+  },
+  "early-4": { // 2025-06-08 to 2025-11-01
+    url: "https://web.archive.org/web/20250615221051id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    sha256: "764ea85ab6caabbc27e4f7c59aa421576a3616d4be26ad1b13ee78c7d7277d25",
+  },
+  "early-5": { // 2025-06-23 to 2025-11-01
+    url: "https://web.archive.org/web/20250625000529id_/https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    sha256: "9a7304b5ee2199db5e7d62fcecd30f5b0491598526b026bfe0215d9aa570f4bb",
+  },
+}

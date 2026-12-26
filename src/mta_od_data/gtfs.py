@@ -4,19 +4,23 @@ from csv import DictReader
 from hashlib import sha256
 from io import TextIOWrapper
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, NotRequired, TypedDict
 from zipfile import ZipFile
 
 import json5
 from typer import Option, Typer
 
 from mta_od_data import DATA, ROOT
+from mta_od_data.gtfs_replaced import Replaced
 from mta_od_data.retry import retrieve
 
 app = Typer()
 
 VERSIONS_FILE = ROOT / "src" / "mta_od_data" / "gtfs_versions.json5"
 DEFAULT_GTFS_DIR = DATA / "gtfs"
+# Older versions, from the Internet Archive.
+ARCHIVED_FILE = ROOT / "src" / "mta_od_data" / "gtfs_archived.json5"
+ARCHIVED_GTFS_DIR = DATA / "gtfs-archived"
 MOBILITY_DATABASE_FILES = "https://files.mobilitydatabase.org"
 
 
@@ -29,6 +33,20 @@ def load_versions(path: Path) -> dict[str, str]:
     ):
         raise ValueError(f"{path}: expected dataset IDs mapped to sha256 strings")
     return versions
+
+
+class ArchivedFeed(TypedDict):
+    """Where a feed in `gtfs_archived.json5` is, and its zip's sha256."""
+
+    url: str
+    sha256: str
+    # The trains it's missing a long closure's changes to, and where to get them.
+    replaced: NotRequired[Replaced]
+
+
+def load_archived(path: Path = ARCHIVED_FILE) -> dict[str, ArchivedFeed]:
+    """Each feed in `path`, by the name to save it under."""
+    return json5.loads(path.read_text(), allow_duplicate_keys=False)
 
 
 def check_sha256(zip_path: Path, expected: str) -> None:
@@ -53,6 +71,18 @@ def service_range(zip_path: Path) -> tuple[str, str]:
     return min(r["start_date"] for r in rows), max(r["end_date"] for r in rows)
 
 
+def download(url: str, expected_sha256: str, out: Path) -> None:
+    """Downloads the zip at `url` to `out`, and checks it against `expected_sha256`."""
+    print(f"fetching {url}")
+    # Download next to `out` and rename into place,
+    # so an interrupted fetch never leaves a truncated zip that looks complete.
+    part = out.with_suffix(".zip.part")
+    retrieve(url, part)
+    # A bad download is left as `.zip.part`, never as the zip.
+    check_sha256(part, expected_sha256)
+    part.replace(out)
+
+
 def fetch_version(
     dataset_id: str, expected_sha256: str, out_dir: Path, *, force: bool
 ) -> None:
@@ -63,15 +93,7 @@ def fetch_version(
         print(f"skip: {out} already exists (use --force to refetch)")
         check_sha256(out, expected_sha256)
     else:
-        url = dataset_url(dataset_id)
-        print(f"fetching {url}")
-        # Download next to `out` and rename into place,
-        # so an interrupted fetch never leaves a truncated zip that looks complete.
-        part = out.with_suffix(".zip.part")
-        retrieve(url, part)
-        # A bad download is left as `.zip.part`, never as the zip.
-        check_sha256(part, expected_sha256)
-        part.replace(out)
+        download(dataset_url(dataset_id), expected_sha256, out)
     start, end = service_range(out)
     print(f"{out}: service {start} to {end}")
 

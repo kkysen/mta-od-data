@@ -854,14 +854,22 @@ The OD data is for 2025.
   so the versions are listed by hand in `src/mta_od_data/gtfs_versions.json5`.
   History starts with the 2025-10-18 snapshot,
   whose service starts 2025-08-11,
-  so only the August (partial) through December 2025 OD months
-  are routable until older feeds are found.
+  so the reports cover only August (partial) through December 2025.
   Older versions also lack `feed_info.txt`,
   so service ranges come from `calendar.txt`.
 - **Transitland** `f-dr5r-nyctsubway` (regular feed):
   77 versions back to 2016, covering all of 2025,
-  via the REST API (`/api/v2/rest/feed_versions/<sha1>/download`)
-  with a free API key. It's the next source to try for January through early August 2025.
+  via the REST API (`/api/v2/rest/feed_versions/<sha1>/download`).
+  Not used, as downloading them isn't free.
+- **Internet Archive**, copies of the MTA's own downloads (regular feed):
+  used for January 1 to August 10, 2025,
+  only by `mta-od-data ntd --full-year` (`src/mta_od_data/gtfs_archived.json5`).
+  It has no regular feed for January 18 to March 22,
+  but a supplemented one saved on February 15 has the regular timetable too,
+  outside the week or so of planned work it adds.
+  That timetable still has the usual A and Rockaway Park shuttle,
+  though the Rockaways were cut off from January 17 to May 19,
+  so `gtfs_replaced.py` replaces them with the March 29 feed's.
 - **Mobility Database** `mdb-511` (supplemented):
   daily snapshots, but only the most recent ones are visible.
 
@@ -883,7 +891,6 @@ Phase 1 uses the regular feed and one representative date per
 
 ## Open questions
 
-- **Transitland API key**: needed for January through early August 2025.
 - **Representative date** rule per (month, day of week).
 - **Initial cost weights** and the logit `theta`.
 - **Crowding**: out of scope initially; revisit if assignments
