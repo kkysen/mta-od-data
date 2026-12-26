@@ -41,7 +41,7 @@ The most crowded trains of each route on an average weekday, 2026-10-15 to 2026-
 | ![5](/src/mta_od_data/bullets/5.svg) | 5:07 PM Eastchester-Dyre Av to Flatbush Av | 1,274 | 513 | 149 | Grand Central-42 St to 14 St-Union Sq | 5:53 PM | 22 |
 | ![A](/src/mta_od_data/bullets/A.svg) | 5:24 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 1,211 | 603 | 121 | Jay St-MetroTech to Hoyt-Schermerhorn Sts | 6:12 PM | 22 |
 | ![2](/src/mta_od_data/bullets/2.svg) | 8:10 AM Wakefield-241 St to Flatbush Av | 1,170 | 513 | 137 | 72 St to Times Sq-42 St | 9:02 AM | 22 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,115 | 598 | 112 | Atlantic Av to 36 St | 5:59 PM | 22 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,115 | 599 | 112 | Atlantic Av to 36 St | 5:59 PM | 22 |
 | ![W](/src/mta_od_data/bullets/W.svg) | 5:36 PM Whitehall St-South Ferry to Astoria-Ditmars Blvd | 1,114 | 598 | 112 | Lexington Av/59 St to Queensboro Plaza | 6:07 PM | 22 |
 | ![B](/src/mta_od_data/bullets/B.svg) | 8:40 AM Brighton Beach to Bedford Park Blvd | 1,110 | 601 | 111 | 7 Av to Atlantic Av | 8:58 AM | 22 |
 | ![7X](/src/mta_od_data/bullets/7X.svg) | 4:38 PM 34 St-Hudson Yards to Flushing-Main St | 1,044 | 565 | 111 | 33 St-Rawson St to 40 St-Lowery St | 4:56 PM | 22 |

@@ -54,8 +54,14 @@
     { feet: 602.1, trains: 18 },
     { feet: 484, trains: 18 },
   ],
-  // 8 R68.
-  "D": 597.666667,
+  // 10 R211, or 8 R68.
+  // R211s started on July 1, 2026, after the car assignments, which have 29 trains in each peak, all R68s.
+  // How many there are now is an estimate for mid-October 2026,
+  // the newest month reported: about 3 new trains a month makes 10 of the 29.
+  "D": [
+    { feet: 602.1, trains: 20 },
+    { feet: 597.666667, trains: 38 },
+  ],
   // 10 R160.
   "E": 602.1,
   "F": 602.1,

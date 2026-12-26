@@ -34,7 +34,7 @@ The most crowded trains of each route on an average Sunday, 2026-10-18, includin
 | ![F](/src/mta_od_data/bullets/F.svg) | 3:39 PM Jamaica-179 St to Coney Island-Stillwell Av | 1,137 | 602 | 113 | 34 St-Herald Sq to 23 St | 4:17 PM | 4 |
 | ![E](/src/mta_od_data/bullets/E.svg) | 5:33 PM World Trade Center to Jamaica Center | 999 | 602 | 100 | Lexington Av/53 St to Court Sq-23 St | 5:51 PM | 4 |
 | ![Q](/src/mta_od_data/bullets/Q.svg) | 5:13 PM 96 St to Coney Island-Stillwell Av | 891 | 598 | 89 | 34 St-Herald Sq to 14 St-Union Sq | 5:26 PM | 4 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:00 PM Coney Island-Stillwell Av to Norwood-205 St | 853 | 598 | 86 | 47-50 Sts-Rockefeller Ctr to 7 Av | 4:57 PM | 4 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:00 PM Coney Island-Stillwell Av to Norwood-205 St | 853 | 599 | 85 | 47-50 Sts-Rockefeller Ctr to 7 Av | 4:57 PM | 4 |
 | ![A](/src/mta_od_data/bullets/A.svg) | 3:59 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 830 | 603 | 83 | 34 St-Penn Station to 14 St | 4:26 PM | 4 |
 | ![C](/src/mta_od_data/bullets/C.svg) | 1:36 PM Euclid Av to 168 St | 793 | 543 | 88 | 14 St to 23 St | 2:11 PM | 4 |
 | ![N](/src/mta_od_data/bullets/N.svg) | 5:59 PM Coney Island-Stillwell Av to Astoria-Ditmars Blvd | 748 | 598 | 75 | 34 St-Herald Sq to Times Sq-42 St | 6:50 PM | 4 |

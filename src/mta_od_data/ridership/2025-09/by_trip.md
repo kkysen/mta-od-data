@@ -40,7 +40,7 @@ The most crowded trains of each route on an average weekday, Saturday, or Sunday
 | ![A](/src/mta_od_data/bullets/A.svg) | 7:33 AM Ozone Park-Lefferts Blvd to Inwood-207 St | 1,148 | 603 | 114 | Nostrand Av to Hoyt-Schermerhorn Sts | Weekday | 7:57 AM | 22 |
 | ![W](/src/mta_od_data/bullets/W.svg) | 8:50 AM Astoria-Ditmars Blvd to Whitehall St-South Ferry | 1,143 | 598 | 115 | Queensboro Plaza to Lexington Av/59 St | Weekday | 9:01 AM | 22 |
 | ![N](/src/mta_od_data/bullets/N.svg) | 8:17 AM Coney Island-Stillwell Av to 96 St | 1,104 | 598 | 111 | Atlantic Av to Canal St | Weekday | 8:51 AM | 22 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 7:43 AM Norwood-205 St to Coney Island-Stillwell Av | 1,054 | 598 | 106 | 7 Av to 47-50 Sts-Rockefeller Ctr | Weekday | 8:17 AM | 22 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 7:43 AM Norwood-205 St to Coney Island-Stillwell Av | 1,054 | 599 | 106 | 7 Av to 47-50 Sts-Rockefeller Ctr | Weekday | 8:17 AM | 22 |
 | ![C](/src/mta_od_data/bullets/C.svg) | 4:32 PM 168 St to Euclid Av | 1,025 | 543 | 113 | 42 St-PABT to 34 St-Penn Station | Saturday | 4:54 PM | 4 |
 | ![FX](/src/mta_od_data/bullets/FX.svg) | 4:58 PM Jamaica-179 St to Coney Island-Stillwell Av | 1,006 | 602 | 100 | Broadway-Lafayette St to 2 Av | Weekday | 5:45 PM | 22 |
 | ![3](/src/mta_od_data/bullets/3.svg) | 8:01 AM 145 St to New Lots Av | 954 | 510 | 112 | 34 St-Penn Station to 14 St | Weekday | 8:21 AM | 22 |

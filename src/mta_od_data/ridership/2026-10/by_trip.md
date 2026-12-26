@@ -42,7 +42,7 @@ The most crowded trains of each route on an average weekday, Saturday, or Sunday
 | ![A](/src/mta_od_data/bullets/A.svg) | 5:24 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 1,211 | 603 | 121 | Jay St-MetroTech to Hoyt-Schermerhorn Sts | Weekday | 6:12 PM | 22 |
 | ![2](/src/mta_od_data/bullets/2.svg) | 8:10 AM Wakefield-241 St to Flatbush Av | 1,170 | 513 | 137 | 72 St to Times Sq-42 St | Weekday | 9:02 AM | 22 |
 | ![C](/src/mta_od_data/bullets/C.svg) | 4:32 PM 168 St to Euclid Av | 1,130 | 543 | 125 | 42 St-PABT to 34 St-Penn Station | Saturday | 4:54 PM | 5 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,115 | 598 | 112 | Atlantic Av to 36 St | Weekday | 5:59 PM | 22 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,115 | 599 | 112 | Atlantic Av to 36 St | Weekday | 5:59 PM | 22 |
 | ![W](/src/mta_od_data/bullets/W.svg) | 5:36 PM Whitehall St-South Ferry to Astoria-Ditmars Blvd | 1,114 | 598 | 112 | Lexington Av/59 St to Queensboro Plaza | Weekday | 6:07 PM | 22 |
 | ![B](/src/mta_od_data/bullets/B.svg) | 8:40 AM Brighton Beach to Bedford Park Blvd | 1,110 | 601 | 111 | 7 Av to Atlantic Av | Weekday | 8:58 AM | 22 |
 | ![R](/src/mta_od_data/bullets/R.svg) | 5:55 PM Bay Ridge-95 St to Forest Hills-71 Av | 1,049 | 602 | 105 | 34 St-Herald Sq to Times Sq-42 St | Saturday | 6:45 PM | 5 |

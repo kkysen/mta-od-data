@@ -43,7 +43,7 @@ The most crowded trains of each route on an average Friday, 2026-10-16, includin
 | ![A](/src/mta_od_data/bullets/A.svg) | 7:44 AM Inwood-207 St to Far Rockaway-Mott Av | 1,028 | 603 | 102 | 125 St to 59 St-Columbus Circle | 8:01 AM | 5 |
 | ![5](/src/mta_od_data/bullets/5.svg) | 5:07 PM Eastchester-Dyre Av to Flatbush Av | 1,024 | 513 | 120 | Grand Central-42 St to 14 St-Union Sq | 5:53 PM | 5 |
 | ![2](/src/mta_od_data/bullets/2.svg) | 5:56 PM Flatbush Av to Wakefield-241 St | 995 | 513 | 116 | 34 St-Penn Station to Times Sq-42 St | 6:39 PM | 5 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 960 | 598 | 96 | Atlantic Av to 36 St | 5:59 PM | 5 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 960 | 599 | 96 | Atlantic Av to 36 St | 5:59 PM | 5 |
 | ![R](/src/mta_od_data/bullets/R.svg) | 7:09 AM Forest Hills-71 Av to Bay Ridge-95 St | 912 | 602 | 91 | Queens Plaza to Lexington Av/59 St | 7:30 AM | 5 |
 | ![B](/src/mta_od_data/bullets/B.svg) | 3:54 PM Bedford Park Blvd to Brighton Beach | 872 | 601 | 87 | 34 St-Herald Sq to W 4 St-Wash Sq | 4:38 PM | 5 |
 | ![FX](/src/mta_od_data/bullets/FX.svg) | 4:58 PM Jamaica-179 St to Coney Island-Stillwell Av | 859 | 602 | 86 | Broadway-Lafayette St to 2 Av | 5:43 PM | 5 |

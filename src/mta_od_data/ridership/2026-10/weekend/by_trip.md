@@ -41,7 +41,7 @@ The most crowded trains of each route on an average weekend day, 2026-10-17 to 2
 | ![N](/src/mta_od_data/bullets/N.svg) | 4:12 PM Astoria-Ditmars Blvd to Coney Island-Stillwell Av | 890 | 598 | 89 | 34 St-Herald Sq to 28 St | 4:35 PM | 9 |
 | ![A](/src/mta_od_data/bullets/A.svg) | 10:42 PM Inwood-207 St to Ozone Park-Lefferts Blvd | 888 | 603 | 88 | 34 St-Penn Station to 23 St | 11:14 PM | 5 |
 | ![L](/src/mta_od_data/bullets/L.svg) | 5:14 PM 8 Av to Canarsie-Rockaway Pkwy | 870 | 482 | 108 | 14 St-Union Sq to 3 Av | 5:17 PM | 5 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:00 PM Coney Island-Stillwell Av to Norwood-205 St | 853 | 598 | 86 | 47-50 Sts-Rockefeller Ctr to 7 Av | 4:57 PM | 4 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:00 PM Coney Island-Stillwell Av to Norwood-205 St | 853 | 599 | 85 | 47-50 Sts-Rockefeller Ctr to 7 Av | 4:57 PM | 4 |
 | ![3](/src/mta_od_data/bullets/3.svg) | 7:34 PM Harlem-148 St to New Lots Av | 851 | 510 | 100 | Times Sq-42 St to 34 St-Penn Station | 7:53 PM | 5 |
 | ![6](/src/mta_od_data/bullets/6.svg) | 1:55 PM Pelham Bay Park to Brooklyn Bridge-City Hall | 755 | 510 | 89 | 14 St-Union Sq to Astor Pl | 2:48 PM | 5 |
 | ![1](/src/mta_od_data/bullets/1.svg) | 4:52 PM Van Cortlandt Park-242 St to South Ferry | 745 | 510 | 88 | 50 St to Times Sq-42 St | 5:28 PM | 4 |

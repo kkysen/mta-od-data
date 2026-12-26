@@ -43,7 +43,7 @@ The most crowded trains of each route on an average Tuesday, 2026-10-20, includi
 | ![2](/src/mta_od_data/bullets/2.svg) | 8:10 AM Wakefield-241 St to Flatbush Av | 1,323 | 513 | 155 | 72 St to Times Sq-42 St | 9:02 AM | 4 |
 | ![W](/src/mta_od_data/bullets/W.svg) | 5:36 PM Whitehall St-South Ferry to Astoria-Ditmars Blvd | 1,272 | 598 | 128 | Lexington Av/59 St to Queensboro Plaza | 6:07 PM | 4 |
 | ![B](/src/mta_od_data/bullets/B.svg) | 8:40 AM Brighton Beach to Bedford Park Blvd | 1,268 | 601 | 127 | 7 Av to Atlantic Av | 8:58 AM | 4 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,222 | 598 | 123 | Atlantic Av to 36 St | 5:59 PM | 4 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 4:55 PM Norwood-205 St to Coney Island-Stillwell Av | 1,222 | 599 | 122 | Atlantic Av to 36 St | 5:59 PM | 4 |
 | ![FX](/src/mta_od_data/bullets/FX.svg) | 4:58 PM Jamaica-179 St to Coney Island-Stillwell Av | 1,136 | 602 | 113 | Broadway-Lafayette St to 2 Av | 5:43 PM | 4 |
 | ![J](/src/mta_od_data/bullets/J.svg) | 8:21 AM Jamaica Center to Broad St | 1,124 | 483 | 140 | Marcy Av to Delancey St-Essex St | 8:59 AM | 4 |
 | ![7X](/src/mta_od_data/bullets/7X.svg) | 5:12 PM 34 St-Hudson Yards to Flushing-Main St | 1,078 | 565 | 115 | Queensboro Plaza to 33 St-Rawson St | 5:28 PM | 4 |
