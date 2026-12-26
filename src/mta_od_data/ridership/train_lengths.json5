@@ -88,14 +88,11 @@
   "G": 301.05,
   // 2 R68.
   "FS": 149.416667,
-  // 5 R211, 5 R179, or 4 R46.
+  // 5 R211, for all its trains since June 2026, after the car assignments
+  // (https://railway-news.com/new-york-mta-introduces-r211-train-cars-on-rockaway-park-shuttle/).
   // It runs 10 cars when it's extended to Rockaway Blvd, traditionally in summer,
   // which isn't counted here.
-  "H": [
-    { feet: 301.05, trains: 2 },
-    { feet: 302.5, trains: 2 },
-    { feet: 298.833333, trains: 2 },
-  ],
+  "H": 301.05,
   // 5 R211S.
   "SI": 301.05,
 }
