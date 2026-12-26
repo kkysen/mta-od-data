@@ -62,6 +62,9 @@ def test_unconnected_parts_of_a_track_get_their_own_rows() -> None:
             "Two express": passing(BC=1),
         },
         {},
+        {},
+        {},
+        {},
         LENGTHS,
     )
     rows = track_rows(run, frozenset("AB"), NAMES)

@@ -1,4 +1,4 @@
-// The subway's figures in the National Transit Database (NTD), for `mta-od-data ntd`:
+// The subway's figures in the National Transit Database (NTD), for `mta-od-data ntd` and `operating-cost`:
 // MTA New York City Transit (20008), heavy rail, which leaves out the Staten Island Railway.
 // The MTA reports them to the Federal Transit Administration.
 {
@@ -38,6 +38,16 @@
       weekday: {trips: 7289288, passenger_miles: 25713866, train_miles: 121863},
       saturday: {trips: 4745101, passenger_miles: 16132129, train_miles: 77364},
       sunday: {trips: 3640261, passenger_miles: 12443127, train_miles: 72183},
+    },
+  },
+  // Operating expenses in dollars, by function, from "2022 - 2025 NTD Annual Data - Operating Expenses
+  // (by Function)" (https://data.transportation.gov/resource/dkxx-zjd6).
+  costs: {
+    "2025": {
+      vehicle_operations: 1839390944,
+      vehicle_maintenance: 1050032568,
+      facility_maintenance: 2390697122,
+      general_administration: 1396693571,
     },
   },
 }

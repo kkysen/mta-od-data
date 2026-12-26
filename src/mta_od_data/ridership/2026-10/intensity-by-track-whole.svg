@@ -1,0 +1,538 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="791" height="3742" viewBox="0 0 791 3742" role="img" aria-label="Riders Passing an Average Point, by Track, Ranked by Whole Length">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.head { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16" y="31" class="title">Riders Passing an Average Point, by Track, Ranked by Whole Length</text>
+<text x="16" y="51">Both directions, 2026-10-01 to 2026-10-31, scaled to a year</text>
+<rect class="s1" x="16" y="64" width="12" height="12" rx="2"/>
+<text x="34" y="74">Whole length</text>
+<rect class="s0" x="136.8" y="64" width="12" height="12" rx="2"/>
+<text x="154.8" y="74">Core</text>
+<text x="379" y="118" class="head" text-anchor="end">Track</text>
+<text x="577" y="102" class="head" text-anchor="middle">Millions of Riders per Year</text>
+<text x="577" y="3718" class="head" text-anchor="middle">Millions of Riders per Year</text>
+<line class="grid" x1="397" x2="397" y1="124" y2="3684"/>
+<text x="397" y="118" text-anchor="middle">0</text>
+<text x="397" y="3700" text-anchor="middle">0</text>
+<line class="grid" x1="469" x2="469" y1="124" y2="3684"/>
+<text x="469" y="118" text-anchor="middle">20</text>
+<text x="469" y="3700" text-anchor="middle">20</text>
+<line class="grid" x1="541" x2="541" y1="124" y2="3684"/>
+<text x="541" y="118" text-anchor="middle">40</text>
+<text x="541" y="3700" text-anchor="middle">40</text>
+<line class="grid" x1="613" x2="613" y1="124" y2="3684"/>
+<text x="613" y="118" text-anchor="middle">60</text>
+<text x="613" y="3700" text-anchor="middle">60</text>
+<line class="grid" x1="685" x2="685" y1="124" y2="3684"/>
+<text x="685" y="118" text-anchor="middle">80</text>
+<text x="685" y="3700" text-anchor="middle">80</text>
+<line class="grid" x1="757" x2="757" y1="124" y2="3684"/>
+<text x="757" y="118" text-anchor="middle">100</text>
+<text x="757" y="3700" text-anchor="middle">100</text>
+<text x="379" y="149" class="label" text-anchor="end">53 St</text>
+<path class="s1" d="M397,132h310.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="715.3" y="142">87.3</text>
+<path class="s0" d="M397,146h328.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="733.3" y="156">92.3</text>
+<text x="379" y="183" class="label" text-anchor="end">Lexington Av express</text>
+<path class="s1" d="M397,166h277.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="682.9" y="176">78.3</text>
+<path class="s0" d="M397,180h277.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="682.9" y="190">78.3</text>
+<text x="379" y="217" class="label" text-anchor="end">Queens Blvd express</text>
+<path class="s1" d="M397,200h249.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="654.8" y="210">70.5</text>
+<path class="s0" d="M397,214h275.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="680.4" y="224">77.6</text>
+<text x="379" y="251" class="label" text-anchor="end">Broadway-7 Av express</text>
+<path class="s1" d="M397,234h240.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="645.1" y="244">67.8</text>
+<path class="s0" d="M397,248h240.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="645.1" y="258">67.8</text>
+<text x="379" y="280" class="label" text-anchor="end">Fulton St:</text>
+<text x="379" y="296" class="label" text-anchor="end">Jay St-MetroTech to</text>
+<text x="379" y="312" class="label" text-anchor="end">Hoyt-Schermerhorn Sts</text>
+<path class="s1" d="M397,279h235.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="640.4" y="289">66.5</text>
+<path class="s0" d="M397,293h235.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="640.4" y="303">66.5</text>
+<text x="379" y="336" class="label" text-anchor="end">8 Av:</text>
+<text x="379" y="352" class="label" text-anchor="end">Chambers St to</text>
+<text x="379" y="368" class="label" text-anchor="end">Jay St-MetroTech</text>
+<path class="s1" d="M397,335h226a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="631" y="345">63.9</text>
+<path class="s0" d="M397,349h226a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="631" y="359">63.9</text>
+<text x="379" y="392" class="label" text-anchor="end">Broadway:</text>
+<text x="379" y="408" class="label" text-anchor="end">Queensboro Plaza to</text>
+<text x="379" y="424" class="label" text-anchor="end">Lexington Av/59 St</text>
+<path class="s1" d="M397,391h225a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="630" y="401">63.6</text>
+<path class="s0" d="M397,405h225a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="630" y="415">63.6</text>
+<text x="379" y="453" class="label" text-anchor="end">6 Av local</text>
+<path class="s1" d="M397,436h218.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="623.8" y="446">61.9</text>
+<path class="s0" d="M397,450h218.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="623.8" y="460">61.9</text>
+<text x="379" y="482" class="label" text-anchor="end">Lexington Av:</text>
+<text x="379" y="498" class="label" text-anchor="end">138 St-Grand Concourse to</text>
+<text x="379" y="514" class="label" text-anchor="end">125 St</text>
+<path class="s1" d="M397,481h207.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="612.3" y="491">58.7</text>
+<path class="s0" d="M397,495h207.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="612.3" y="505">58.7</text>
+<text x="379" y="543" class="label" text-anchor="end">Broadway express</text>
+<path class="s1" d="M397,526h197.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="602.2" y="536">55.9</text>
+<path class="s0" d="M397,540h197.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="602.2" y="550">55.9</text>
+<text x="379" y="577" class="label" text-anchor="end">6 Av express</text>
+<path class="s1" d="M397,560h193.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="598.3" y="570">54.8</text>
+<path class="s0" d="M397,574h193.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="598.3" y="584">54.8</text>
+<text x="379" y="611" class="label" text-anchor="end">Manhattan Bridge</text>
+<path class="s1" d="M397,594h187.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="592.2" y="604">53.1</text>
+<path class="s0" d="M397,608h187.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="592.2" y="618">53.1</text>
+<text x="379" y="640" class="label" text-anchor="end">Flushing:</text>
+<text x="379" y="656" class="label" text-anchor="end">61 St-Woodside to</text>
+<text x="379" y="672" class="label" text-anchor="end">34 St-Hudson Yards</text>
+<path class="s1" d="M397,639h184.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="589.6" y="649">52.4</text>
+<path class="s0" d="M397,653h205.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="610.5" y="663">58.2</text>
+<text x="379" y="696" class="label" text-anchor="end">Brighton:</text>
+<text x="379" y="712" class="label" text-anchor="end">Prospect Park to</text>
+<text x="379" y="728" class="label" text-anchor="end">DeKalb Av</text>
+<path class="s1" d="M397,695h178.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="583.9" y="705">50.8</text>
+<path class="s0" d="M397,709h178.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="583.9" y="719">50.8</text>
+<text x="379" y="757" class="label" text-anchor="end">Flushing local</text>
+<path class="s1" d="M397,740h162.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="567.7" y="750">46.3</text>
+<path class="s0" d="M397,754h175.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="580.6" y="764">49.9</text>
+<text x="379" y="791" class="label" text-anchor="end">8 Av express</text>
+<path class="s1" d="M397,774h159.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="564.4" y="784">45.4</text>
+<path class="s0" d="M397,788h184.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="589.6" y="798">52.4</text>
+<text x="379" y="825" class="label" text-anchor="end">Broadway-7 Av local</text>
+<path class="s1" d="M397,808h152.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="557.6" y="818">43.5</text>
+<path class="s0" d="M397,822h172a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="577" y="832">48.9</text>
+<text x="379" y="854" class="label" text-anchor="end">6 Av:</text>
+<text x="379" y="870" class="label" text-anchor="end">59 St-Columbus Circle, 57 St, and 5 Av/53 St</text>
+<path class="s1" d="M397,845h152.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="557.2" y="855">43.4</text>
+<path class="s0" d="M397,859h152.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="557.2" y="869">43.4</text>
+<text x="379" y="894" class="label" text-anchor="end">Lexington Av:</text>
+<text x="379" y="910" class="label" text-anchor="end">Borough Hall to</text>
+<text x="379" y="926" class="label" text-anchor="end">Brooklyn Bridge-City Hall</text>
+<path class="s1" d="M397,893h149.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="554.7" y="903">42.7</text>
+<path class="s0" d="M397,907h203a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="608" y="917">57.5</text>
+<text x="379" y="955" class="label" text-anchor="end">Lexington Av local</text>
+<path class="s1" d="M397,938h146.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="551.1" y="948">41.7</text>
+<path class="s0" d="M397,952h183.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="588.6" y="962">52.1</text>
+<text x="379" y="989" class="label" text-anchor="end">4 Av express</text>
+<path class="s1" d="M397,972h145a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="550" y="982">41.4</text>
+<path class="s0" d="M397,986h179.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="584.2" y="996">50.9</text>
+<text x="379" y="1023" class="label" text-anchor="end">Canarsie</text>
+<path class="s1" d="M397,1006h140.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="545.7" y="1016">40.2</text>
+<path class="s0" d="M397,1020h221.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="626.7" y="1030">62.7</text>
+<text x="379" y="1052" class="label" text-anchor="end">6 Av:</text>
+<text x="379" y="1068" class="label" text-anchor="end">Jay St-MetroTech, Grand St, and Delancey St-Essex St</text>
+<path class="s1" d="M397,1043h140a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="545" y="1053">40.0</text>
+<path class="s0" d="M397,1057h161.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="566.6" y="1067">46.0</text>
+<text x="379" y="1092" class="label" text-anchor="end">Jamaica:</text>
+<text x="379" y="1108" class="label" text-anchor="end">Marcy Av to</text>
+<text x="379" y="1124" class="label" text-anchor="end">Delancey St-Essex St</text>
+<path class="s1" d="M397,1091h127a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="532" y="1101">36.4</text>
+<path class="s0" d="M397,1105h127a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="532" y="1115">36.4</text>
+<text x="379" y="1153" class="label" text-anchor="end">Broadway local</text>
+<path class="s1" d="M397,1136h123.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="528.8" y="1146">35.5</text>
+<path class="s0" d="M397,1150h166.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="571.6" y="1160">47.4</text>
+<text x="379" y="1182" class="label" text-anchor="end">Eastern Pkwy:</text>
+<text x="379" y="1198" class="label" text-anchor="end">Wall St to</text>
+<text x="379" y="1214" class="label" text-anchor="end">Borough Hall</text>
+<path class="s1" d="M397,1181h120.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="525.6" y="1191">34.6</text>
+<path class="s0" d="M397,1195h120.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="525.6" y="1205">34.6</text>
+<text x="379" y="1238" class="label" text-anchor="end">Flushing:</text>
+<text x="379" y="1254" class="label" text-anchor="end">Flushing-Main St to</text>
+<text x="379" y="1270" class="label" text-anchor="end">Mets-Willets Point</text>
+<path class="s1" d="M397,1237h118a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="523" y="1247">33.9</text>
+<path class="s0" d="M397,1251h118a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="523" y="1261">33.9</text>
+<text x="379" y="1294" class="label" text-anchor="end">White Plains Rd:</text>
+<text x="379" y="1310" class="label" text-anchor="end">3 Av-149 St to</text>
+<text x="379" y="1326" class="label" text-anchor="end">138 St-Grand Concourse</text>
+<path class="s1" d="M397,1293h117.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="522.3" y="1303">33.7</text>
+<path class="s0" d="M397,1307h166.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="571.3" y="1317">47.3</text>
+<text x="379" y="1355" class="label" text-anchor="end">63 St</text>
+<path class="s1" d="M397,1338h113.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="518.7" y="1348">32.7</text>
+<path class="s0" d="M397,1352h113.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="518.7" y="1362">32.7</text>
+<text x="379" y="1384" class="label" text-anchor="end">Pelham:</text>
+<text x="379" y="1400" class="label" text-anchor="end">3 Av-138 St to</text>
+<text x="379" y="1416" class="label" text-anchor="end">125 St</text>
+<path class="s1" d="M397,1383h110.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="515.1" y="1393">31.7</text>
+<path class="s0" d="M397,1397h110.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="515.1" y="1407">31.7</text>
+<text x="379" y="1445" class="label" text-anchor="end">Fulton St express</text>
+<path class="s1" d="M397,1428h107.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="512.6" y="1438">31.0</text>
+<path class="s0" d="M397,1442h107.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="512.6" y="1452">31.0</text>
+<text x="379" y="1474" class="label" text-anchor="end">Broadway-7 Av:</text>
+<text x="379" y="1490" class="label" text-anchor="end">South Ferry to</text>
+<text x="379" y="1506" class="label" text-anchor="end">Wall St</text>
+<path class="s1" d="M397,1473h102.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="507.6" y="1483">29.6</text>
+<path class="s0" d="M397,1487h171.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="576.3" y="1497">48.7</text>
+<text x="379" y="1530" class="label" text-anchor="end">Eastern Pkwy:</text>
+<text x="379" y="1546" class="label" text-anchor="end">Franklin Av to</text>
+<text x="379" y="1562" class="label" text-anchor="end">President St</text>
+<path class="s1" d="M397,1529h101.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="506.8" y="1539">29.4</text>
+<path class="s0" d="M397,1543h101.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="506.8" y="1553">29.4</text>
+<text x="379" y="1591" class="label" text-anchor="end">Lenox Av</text>
+<path class="s1" d="M397,1574h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="501.8" y="1584">28.0</text>
+<path class="s0" d="M397,1588h117.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="522.7" y="1598">33.8</text>
+<text x="379" y="1625" class="label" text-anchor="end">SAS Phase 1</text>
+<path class="s1" d="M397,1608h96.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="501.1" y="1618">27.8</text>
+<path class="s0" d="M397,1622h119.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="524.8" y="1632">34.4</text>
+<text x="379" y="1654" class="label" text-anchor="end">4 Av:</text>
+<text x="379" y="1670" class="label" text-anchor="end">DeKalb Av to</text>
+<text x="379" y="1686" class="label" text-anchor="end">Atlantic Av</text>
+<path class="s1" d="M397,1653h96.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="501.1" y="1663">27.8</text>
+<path class="s0" d="M397,1667h96.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="501.1" y="1677">27.8</text>
+<text x="379" y="1710" class="label" text-anchor="end">Broadway-7 Av:</text>
+<text x="379" y="1726" class="label" text-anchor="end">Van Cortlandt Park-242 St to</text>
+<text x="379" y="1742" class="label" text-anchor="end">96 St</text>
+<path class="s1" d="M397,1709h91.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="496.8" y="1719">26.6</text>
+<path class="s0" d="M397,1723h139.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="544.3" y="1733">39.8</text>
+<text x="379" y="1771" class="label" text-anchor="end">4 Av local</text>
+<path class="s1" d="M397,1754h90.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="495.7" y="1764">26.3</text>
+<path class="s0" d="M397,1768h90.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="495.7" y="1778">26.3</text>
+<text x="379" y="1805" class="label" text-anchor="end">Eastern Pkwy express</text>
+<path class="s1" d="M397,1788h88.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="493.2" y="1798">25.6</text>
+<path class="s0" d="M397,1802h115.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="520.5" y="1812">33.2</text>
+<text x="379" y="1834" class="label" text-anchor="end">Queens Blvd:</text>
+<text x="379" y="1850" class="label" text-anchor="end">21 St-Queensbridge to</text>
+<text x="379" y="1866" class="label" text-anchor="end">Jackson Hts-Roosevelt Av</text>
+<path class="s1" d="M397,1833h86.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="491.7" y="1843">25.2</text>
+<path class="s0" d="M397,1847h86.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="491.7" y="1857">25.2</text>
+<text x="379" y="1895" class="label" text-anchor="end">8 Av local</text>
+<path class="s1" d="M397,1878h86.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="491.4" y="1888">25.1</text>
+<path class="s0" d="M397,1892h151.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="556.5" y="1902">43.2</text>
+<text x="379" y="1929" class="label" text-anchor="end">Queens Blvd local</text>
+<path class="s1" d="M397,1912h85.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="490.6" y="1922">24.9</text>
+<path class="s0" d="M397,1926h109a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="514" y="1936">31.4</text>
+<text x="379" y="1963" class="label" text-anchor="end">Eastern Pkwy local</text>
+<path class="s1" d="M397,1946h85.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="490.3" y="1956">24.8</text>
+<path class="s0" d="M397,1960h105.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="510.1" y="1970">30.3</text>
+<text x="379" y="1997" class="label" text-anchor="end">Astoria</text>
+<path class="s1" d="M397,1980h82a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="487" y="1990">23.9</text>
+<path class="s0" d="M397,1994h102.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="507.9" y="2004">29.7</text>
+<text x="379" y="2031" class="label" text-anchor="end">White Plains Rd local</text>
+<path class="s1" d="M397,2014h74.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="479.5" y="2024">21.8</text>
+<path class="s0" d="M397,2028h99a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="504" y="2038">28.6</text>
+<text x="379" y="2065" class="label" text-anchor="end">Jerome Av local</text>
+<path class="s1" d="M397,2048h73a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="478" y="2058">21.4</text>
+<path class="s0" d="M397,2062h102.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="507.2" y="2072">29.5</text>
+<text x="379" y="2099" class="label" text-anchor="end">Crosstown</text>
+<path class="s1" d="M397,2082h72.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="477.7" y="2092">21.3</text>
+<path class="s0" d="M397,2096h72.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="477.7" y="2106">21.3</text>
+<text x="379" y="2133" class="label" text-anchor="end">Culver local</text>
+<path class="s1" d="M397,2116h65.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="470.8" y="2126">19.4</text>
+<path class="s0" d="M397,2130h106.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="511.2" y="2140">30.6</text>
+<text x="379" y="2167" class="label" text-anchor="end">Nostrand Av</text>
+<path class="s1" d="M397,2150h61.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="466.9" y="2160">18.3</text>
+<path class="s0" d="M397,2164h75.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="480.6" y="2174">22.1</text>
+<text x="379" y="2201" class="label" text-anchor="end">Jamaica local</text>
+<path class="s1" d="M397,2184h60.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="465.4" y="2194">17.9</text>
+<path class="s0" d="M397,2198h66.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="471.9" y="2208">19.7</text>
+<text x="379" y="2235" class="label" text-anchor="end">Concourse local</text>
+<path class="s1" d="M397,2218h59a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="464" y="2228">17.5</text>
+<path class="s0" d="M397,2232h74.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="479.8" y="2242">21.9</text>
+<text x="379" y="2264" class="label" text-anchor="end">Queens Blvd:</text>
+<text x="379" y="2280" class="label" text-anchor="end">Briarwood, Kew Gardens-Union Tpke, and Jamaica Center</text>
+<path class="s1" d="M397,2255h59a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="464" y="2265">17.5</text>
+<path class="s0" d="M397,2269h71.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="476.2" y="2279">20.9</text>
+<text x="379" y="2309" class="label" text-anchor="end">42 St Shuttle</text>
+<path class="s1" d="M397,2292h57.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="462.2" y="2302">17.0</text>
+<path class="s0" d="M397,2306h57.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="462.2" y="2316">17.0</text>
+<text x="379" y="2343" class="label" text-anchor="end">Brighton local</text>
+<path class="s1" d="M397,2326h55.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="460.8" y="2336">16.6</text>
+<path class="s0" d="M397,2340h68.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="473.4" y="2350">20.1</text>
+<text x="379" y="2372" class="label" text-anchor="end">Culver:</text>
+<text x="379" y="2388" class="label" text-anchor="end">Hoyt-Schermerhorn Sts to</text>
+<text x="379" y="2404" class="label" text-anchor="end">Bergen St</text>
+<path class="s1" d="M397,2371h50.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="455.7" y="2381">15.2</text>
+<path class="s0" d="M397,2385h50.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="455.7" y="2395">15.2</text>
+<text x="379" y="2428" class="label" text-anchor="end">Broadway:</text>
+<text x="379" y="2444" class="label" text-anchor="end">Whitehall St-South Ferry to</text>
+<text x="379" y="2460" class="label" text-anchor="end">DeKalb Av</text>
+<path class="s1" d="M397,2427h50.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="455.4" y="2437">15.1</text>
+<path class="s0" d="M397,2441h50.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="455.4" y="2451">15.1</text>
+<text x="379" y="2489" class="label" text-anchor="end">Pelham local</text>
+<path class="s1" d="M397,2472h48.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="453.2" y="2482">14.5</text>
+<path class="s0" d="M397,2486h52.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="457.5" y="2496">15.7</text>
+<text x="379" y="2523" class="label" text-anchor="end">Nassau St</text>
+<path class="s1" d="M397,2506h46a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="451" y="2516">13.9</text>
+<path class="s0" d="M397,2520h54a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="459" y="2530">16.1</text>
+<text x="379" y="2552" class="label" text-anchor="end">Jamaica:</text>
+<text x="379" y="2568" class="label" text-anchor="end">Jamaica Center to</text>
+<text x="379" y="2584" class="label" text-anchor="end">Broadway Junction</text>
+<path class="s1" d="M397,2551h45.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="450.3" y="2561">13.7</text>
+<path class="s0" d="M397,2565h46.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="451.8" y="2575">14.1</text>
+<text x="379" y="2613" class="label" text-anchor="end">West End</text>
+<path class="s1" d="M397,2596h43.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="448.9" y="2606">13.3</text>
+<path class="s0" d="M397,2610h64.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="469.8" y="2620">19.1</text>
+<text x="379" y="2647" class="label" text-anchor="end">Brighton express</text>
+<path class="s1" d="M397,2630h43.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="448.9" y="2640">13.3</text>
+<path class="s0" d="M397,2644h51.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="456.8" y="2654">15.5</text>
+<text x="379" y="2676" class="label" text-anchor="end">Fulton St:</text>
+<text x="379" y="2692" class="label" text-anchor="end">Euclid Av to</text>
+<text x="379" y="2708" class="label" text-anchor="end">Ozone Park-Lefferts Blvd</text>
+<path class="s1" d="M397,2675h43.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="448.2" y="2685">13.1</text>
+<path class="s0" d="M397,2689h64.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="469.8" y="2699">19.1</text>
+<text x="379" y="2737" class="label" text-anchor="end">Fulton St local</text>
+<path class="s1" d="M397,2720h42.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="447.1" y="2730">12.8</text>
+<path class="s0" d="M397,2734h61.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="466.2" y="2744">18.1</text>
+<text x="379" y="2766" class="label" text-anchor="end">8 Av:</text>
+<text x="379" y="2782" class="label" text-anchor="end">Inwood-207 St to</text>
+<text x="379" y="2798" class="label" text-anchor="end">168 St</text>
+<path class="s1" d="M397,2765h41a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="446" y="2775">12.5</text>
+<path class="s0" d="M397,2779h55.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="460.4" y="2789">16.5</text>
+<text x="379" y="2827" class="label" text-anchor="end">Sea Beach</text>
+<path class="s1" d="M397,2810h39.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="444.2" y="2820">12.0</text>
+<path class="s0" d="M397,2824h57.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="462.9" y="2834">17.2</text>
+<text x="379" y="2856" class="label" text-anchor="end">4 Av:</text>
+<text x="379" y="2872" class="label" text-anchor="end">59 St to</text>
+<text x="379" y="2888" class="label" text-anchor="end">Bay Ridge-95 St</text>
+<path class="s1" d="M397,2855h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="440.6" y="2865">11.0</text>
+<path class="s0" d="M397,2869h44.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="449.2" y="2879">13.4</text>
+<text x="379" y="2917" class="label" text-anchor="end">Flushing express</text>
+<path class="s1" d="M397,2900h29.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="434.8" y="2910">9.4</text>
+<path class="s0" d="M397,2914h29.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="434.8" y="2924">9.4</text>
+<text x="379" y="2946" class="label" text-anchor="end">Eastern Pkwy:</text>
+<text x="379" y="2962" class="label" text-anchor="end">Crown Hts-Utica Av to</text>
+<text x="379" y="2978" class="label" text-anchor="end">New Lots Av</text>
+<path class="s1" d="M397,2945h28.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="433.8" y="2955">9.1</text>
+<path class="s0" d="M397,2959h37a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="442" y="2969">11.4</text>
+<text x="379" y="3002" class="label" text-anchor="end">Brighton:</text>
+<text x="379" y="3018" class="label" text-anchor="end">Sheepshead Bay to</text>
+<text x="379" y="3034" class="label" text-anchor="end">Coney Island-Stillwell Av</text>
+<path class="s1" d="M397,3001h28a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="433" y="3011">8.9</text>
+<path class="s0" d="M397,3015h30.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="435.6" y="3025">9.6</text>
+<text x="379" y="3063" class="label" text-anchor="end">Pelham express</text>
+<path class="s1" d="M397,3046h28a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="433" y="3056">8.9</text>
+<path class="s0" d="M397,3060h28a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="433" y="3070">8.9</text>
+<text x="379" y="3097" class="label" text-anchor="end">Myrtle Av</text>
+<path class="s1" d="M397,3080h25.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="430.2" y="3090">8.1</text>
+<path class="s0" d="M397,3094h32.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="437.7" y="3104">10.2</text>
+<text x="379" y="3131" class="label" text-anchor="end">Jamaica express</text>
+<path class="s1" d="M397,3114h23.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428.4" y="3124">7.6</text>
+<path class="s0" d="M397,3128h23.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428.4" y="3138">7.6</text>
+<text x="379" y="3160" class="label" text-anchor="end">Broadway:</text>
+<text x="379" y="3176" class="label" text-anchor="end">Canal St to</text>
+<text x="379" y="3192" class="label" text-anchor="end">Prince St</text>
+<path class="s1" d="M397,3159h23.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428.4" y="3169">7.6</text>
+<path class="s0" d="M397,3173h23.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428.4" y="3183">7.6</text>
+<text x="379" y="3216" class="label" text-anchor="end">8 Av:</text>
+<text x="379" y="3232" class="label" text-anchor="end">Canal St to</text>
+<text x="379" y="3248" class="label" text-anchor="end">World Trade Center</text>
+<path class="s1" d="M397,3215h23a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428" y="3225">7.5</text>
+<path class="s0" d="M397,3229h23a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428" y="3239">7.5</text>
+<text x="379" y="3272" class="label" text-anchor="end">Pelham:</text>
+<text x="379" y="3288" class="label" text-anchor="end">Pelham Bay Park to</text>
+<text x="379" y="3304" class="label" text-anchor="end">Parkchester</text>
+<path class="s1" d="M397,3271h18.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="423.3" y="3281">6.2</text>
+<path class="s0" d="M397,3285h23.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="428.7" y="3295">7.7</text>
+<text x="379" y="3333" class="label" text-anchor="end">White Plains Rd express</text>
+<path class="s1" d="M397,3316h16.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="421.9" y="3326">5.8</text>
+<path class="s0" d="M397,3330h16.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="421.9" y="3340">5.8</text>
+<text x="379" y="3367" class="label" text-anchor="end">Dyre Av</text>
+<path class="s1" d="M397,3350h15.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="420.8" y="3360">5.5</text>
+<path class="s0" d="M397,3364h21.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="426.9" y="3374">7.2</text>
+<text x="379" y="3396" class="label" text-anchor="end">White Plains Rd:</text>
+<text x="379" y="3412" class="label" text-anchor="end">Wakefield-241 St to</text>
+<text x="379" y="3428" class="label" text-anchor="end">Gun Hill Rd</text>
+<path class="s1" d="M397,3395h14.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="419.4" y="3405">5.1</text>
+<path class="s0" d="M397,3409h19.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="424.8" y="3419">6.6</text>
+<text x="379" y="3457" class="label" text-anchor="end">Rockaway</text>
+<path class="s1" d="M397,3440h12.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="417.9" y="3450">4.7</text>
+<path class="s0" d="M397,3454h19.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="424.4" y="3464">6.5</text>
+<text x="379" y="3486" class="label" text-anchor="end">Culver:</text>
+<text x="379" y="3502" class="label" text-anchor="end">Coney Island-Stillwell Av to</text>
+<text x="379" y="3518" class="label" text-anchor="end">Kings Hwy</text>
+<path class="s1" d="M397,3485h9.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="414.7" y="3495">3.8</text>
+<path class="s0" d="M397,3499h10.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="415.8" y="3509">4.1</text>
+<text x="379" y="3547" class="label" text-anchor="end">Concourse express</text>
+<path class="s1" d="M397,3530h9.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="414.7" y="3540">3.8</text>
+<path class="s0" d="M397,3544h9.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="414.7" y="3554">3.8</text>
+<text x="379" y="3581" class="label" text-anchor="end">Franklin Av Shuttle</text>
+<path class="s1" d="M397,3564h8.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="413.6" y="3574">3.5</text>
+<path class="s0" d="M397,3578h8.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="413.6" y="3588">3.5</text>
+<text x="379" y="3610" class="label" text-anchor="end">Concourse:</text>
+<text x="379" y="3626" class="label" text-anchor="end">Norwood-205 St to</text>
+<text x="379" y="3642" class="label" text-anchor="end">Bedford Park Blvd</text>
+<path class="s1" d="M397,3609h7.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="412.9" y="3619">3.3</text>
+<path class="s0" d="M397,3623h7.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H397z"/>
+<text x="412.9" y="3633">3.3</text>
+<text x="379" y="3671" class="label" text-anchor="end">Culver express</text>
+<path class="s1" d="M397,3654h-0a2.2,2.2 0 0 1 2.2,2.2v7.6a2.2,2.2 0 0 1 -2.2,2.2H397z"/>
+<text x="403.2" y="3664">0.6</text>
+<path class="s0" d="M397,3668h-0a2.2,2.2 0 0 1 2.2,2.2v7.6a2.2,2.2 0 0 1 -2.2,2.2H397z"/>
+<text x="403.2" y="3678">0.6</text>
+</svg>

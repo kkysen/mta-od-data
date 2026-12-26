@@ -225,7 +225,20 @@ SNAPSHOTS = [
     *routed_snapshots(
         "intensity", ["mta-od-data", "intensity"], RIDERSHIP_DIR / "intensity.md"
     ),
+    *routed_snapshots(
+        "operating-cost",
+        ["mta-od-data", "operating-cost"],
+        RIDERSHIP_DIR / "operating_cost.md",
+    ),
     *routed_snapshots("ntd", ["mta-od-data", "ntd"], RIDERSHIP_DIR / "ntd.md"),
+    *(
+        Snapshot(
+            name=f"{command}-2026-10",
+            cmd=["mta-od-data", command, "--month", "2026-10"],
+            path=RIDERSHIP_DIR / "2026-10" / f"{command.replace('-', '_')}.md",
+        )
+        for command in ["intensity", "operating-cost", "ntd"]
+    ),
     *(
         snapshot
         for by in [
