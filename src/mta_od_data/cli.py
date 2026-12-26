@@ -9,6 +9,7 @@ from mta_od_data import (
     lidar_model,
     mbta,
     osm_walks,
+    platform_plans,
     platforms,
     prepare,
     raptor,
@@ -37,6 +38,7 @@ app.add_typer(lidar.app)
 app.add_typer(lidar_model.app)
 app.add_typer(osm_walks.app)
 app.add_typer(drawn_walks.app)
+app.add_typer(platform_plans.app)
 app.add_typer(scale_od.app)
 app.add_typer(ridership.app)
 app.add_typer(peak_loads.app)
