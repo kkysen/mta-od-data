@@ -2,6 +2,15 @@
 
 How many millions of riders pass an average point of each route and track in a year, scaled up from 2025-08-11 to 2025-12-31. Passenger-miles and passenger-km are in millions a year too. [How to read this](#how-to-read-this).
 
+## Map
+
+<details open>
+<summary>Map</summary>
+
+![Riders on Each Track in a Year](intensity-map.svg)
+
+</details>
+
 ## By Route
 
 <details open>
@@ -176,6 +185,9 @@ How many millions of riders pass an average point of each route and track in a y
 
 ## How to Read This
 
+- **Map**: each line is as wide as the riders on it in a year,
+  in both directions together.
+  Express and local tracks, and routes of different colors, are beside each other.
 - **Riders passing an average point**: passenger-miles divided by length.
   If you stood somewhere random along the route or track for a year,
   it's how many riders would pass you, on average, in both directions together.

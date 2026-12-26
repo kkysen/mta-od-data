@@ -17,6 +17,7 @@ from mta_od_data.analyze.markdown import (
     table_row,
     table_rule,
 )
+from mta_od_data.analyze.path_riders import read_manifest
 from mta_od_data.downloads import gtfs_feeds
 from mta_od_data.invocation import produced_by
 from mta_od_data.ridership import (
@@ -36,10 +37,14 @@ from mta_od_data.ridership.intensity_compute import (
     regular,
     stretch,
 )
+from mta_od_data.ridership.intensity_map import intensity_map, terminals
 from mta_od_data.ridership.peak_loads_compute import load_config
-from mta_od_data.ridership.service import Segment
+from mta_od_data.ridership.segment_shapes import segment_shapes
+from mta_od_data.ridership.service import Segment, load_feed
 
 app = Typer()
+
+MAP_TITLE = "Riders on Each Track in a Year"
 
 KM_PER_MILE = 1.609344
 BELOW_60 = "The core (Manhattan below 60 St)"
@@ -182,6 +187,9 @@ def charts(head: str, slug: str) -> list[Chart]:
 
 
 HOW_TO_READ = """\
+- **Map**: each line is as wide as the riders on it in a year,
+  in both directions together.
+  Express and local tracks, and routes of different colors, are beside each other.
 - **Riders passing an average point**: passenger-miles divided by length.
   If you stood somewhere random along the route or track for a year,
   it's how many riders would pass you, on average, in both directions together.
@@ -204,6 +212,7 @@ The Staten Island Railway is left out."""
 
 def report(
     run: Passed,
+    feeds: Sequence[Path],
     area: frozenset[str],
     names: Names,
     command: str,
@@ -225,6 +234,12 @@ def report(
         "[How to read this](#how-to-read-this).",
         "",
     ]
+    if out:
+        shapes = segment_shapes(feeds)
+        ends = terminals(load_feed(feeds[-1]).patterns)
+        file = out.with_name(f"{out.stem}-map.svg")
+        file.write_text(intensity_map(run, shapes, ends, per_year, names, subtitle))
+        lines += ["## Map", "", *collapsible_chart(MAP_TITLE, file.name, "Map"), ""]
     for head, rows in tables.items():
         lines += [f"## By {head}", ""]
         for title, file in save_charts(
@@ -262,11 +277,12 @@ def report_intensity(
     from mta_od_data.builds import report_dates, routed
 
     start, end = report_dates(month)
-    run = passed(
-        routed(start=start, end=end, weekends=True), gtfs_feeds(), DEFAULT_LINES
-    )
+    feeds = gtfs_feeds()
+    manifest = routed(start=start, end=end, weekends=True)
+    run = passed(manifest, feeds, DEFAULT_LINES)
     text = report(
         run,
+        sorted({feeds / Path(row["feed"]).name for row in read_manifest(manifest)}),
         load_config(on=end).areas[BELOW_60],
         load_names(DEFAULT_STATIONS, DEFAULT_COMPLEXES),
         str(produced_by(ctx)),

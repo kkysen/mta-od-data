@@ -13,7 +13,7 @@ Lengths are measured along the feed's shapes.
 """
 
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from csv import DictReader
 from dataclasses import dataclass
 from datetime import date
@@ -50,23 +50,30 @@ class Pattern:
         return (frozenset(pair) for pair in pairwise(self.stops))
 
 
-def along_shape(shape: list[Coord], stops: list[Coord]) -> list[float]:
-    """Metres along `shape` between consecutive `stops`.
-    Each stop is placed at the nearest shape point
-    at or after the previous stop's point.
-    If there's no shape, distances are straight lines."""
-    if not shape:
-        return [haversine(a, b) for a, b in pairwise(stops)]
-    cumulative = [0.0]
-    for a, b in pairwise(shape):
-        cumulative.append(cumulative[-1] + haversine(a, b))
+def stop_points(shape: Sequence[Coord], stops: Sequence[Coord]) -> list[int]:
+    """The index in `shape` of each of `stops`:
+    the nearest shape point at or after the previous stop's point."""
     indices: list[int] = []
     start = 0
     for stop in stops:
         distances = [haversine(point, stop) for point in shape[start:]]
         start += distances.index(min(distances))
         indices.append(start)
-    return [cumulative[j] - cumulative[i] for i, j in pairwise(indices)]
+    return indices
+
+
+def along_shape(shape: list[Coord], stops: list[Coord]) -> list[float]:
+    """Metres along `shape` between consecutive `stops`.
+    Each stop is placed at its `stop_points`.
+    If there's no shape, distances are straight lines."""
+    if not shape:
+        return [haversine(a, b) for a, b in pairwise(stops)]
+    cumulative = [0.0]
+    for a, b in pairwise(shape):
+        cumulative.append(cumulative[-1] + haversine(a, b))
+    return [
+        cumulative[j] - cumulative[i] for i, j in pairwise(stop_points(shape, stops))
+    ]
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,17 +161,26 @@ def load_feed(path: Path) -> Feed:
     return cached_value(CACHE / "feeds" / f"{entry}.pickle", lambda: parse_feed(path))
 
 
+def parse_stops(z: ZipFile) -> dict[str, Coord]:
+    """Where each stop in the feed is."""
+    return {
+        r["stop_id"]: Coord(float(r["stop_lat"]), float(r["stop_lon"]))
+        for r in rows(z, "stops.txt")
+    }
+
+
+def parse_shapes(z: ZipFile) -> dict[str, list[Coord]]:
+    """The points along each of the feed's shapes, in order."""
+    points: defaultdict[str, list[tuple[int, Coord]]] = defaultdict(list)
+    for r in rows(z, "shapes.txt"):
+        coord = Coord(float(r["shape_pt_lat"]), float(r["shape_pt_lon"]))
+        points[r["shape_id"]].append((int(r["shape_pt_sequence"]), coord))
+    return {s: [c for _, c in sorted(ps)] for s, ps in points.items()}
+
+
 def parse_feed(path: Path) -> Feed:
     with ZipFile(path) as z:
-        coords = {
-            r["stop_id"]: Coord(float(r["stop_lat"]), float(r["stop_lon"]))
-            for r in rows(z, "stops.txt")
-        }
-        points: defaultdict[str, list[tuple[int, Coord]]] = defaultdict(list)
-        for r in rows(z, "shapes.txt"):
-            coord = Coord(float(r["shape_pt_lat"]), float(r["shape_pt_lon"]))
-            points[r["shape_id"]].append((int(r["shape_pt_sequence"]), coord))
-        shapes = {s: [c for _, c in sorted(ps)] for s, ps in points.items()}
+        coords, shapes = parse_stops(z), parse_shapes(z)
         keys = trip_stops(z)
         calendar = [
             (
