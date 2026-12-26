@@ -102,7 +102,11 @@ CAR_NOTE = (
     f"\\* A car here means {CAR_FT} ft of train, "
     "about the length of one B Division car. "
     "This lets routes with different train lengths be compared. "
-    "Train lengths are in `train_lengths.json5`."
+    "Train lengths are in `train_lengths.json5`. "
+    "A route that runs trains of different lengths has their average: "
+    "the C's are half 602 ft and half 484 ft, "
+    "so its riders per car are too high for its longer trains "
+    "and too low for its shorter ones."
 )
 # The rest of each report's explanations.
 METHOD_LINK = (

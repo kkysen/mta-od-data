@@ -3,10 +3,11 @@
 // because a route can run both 8 75-ft cars and 10 60-ft cars,
 // and cars of different lengths hold different numbers of riders.
 //
-// Which cars each route runs is from NYCT's car assignments of November 2, 2025
-// (Electric Railroaders' Association Bulletin, November 2025,
-// cited by Wikipedia's `NYCS const` template),
-// except those marked "newer", which have changed since.
+// Which cars each route runs is from NYCT's car assignments of May 2026
+// (Electric Railroaders' Association Bulletin, June 2026,
+// https://erausa.org/pdf/bulletin/2020s/2026/2026-06-bulletin.pdf,
+// which the Internet Archive has a copy of).
+// The Staten Island Railway isn't in them.
 //
 // A train's length is its number of cars times their exact length,
 // from Wikipedia's article on each model:
@@ -16,8 +17,9 @@
 // - R179: 60.5 ft
 // - R46, R68, R68A: 74 ft 8.5 in
 //
-// A route that runs trains of different lengths has its longest here,
-// except the H.
+// A route that runs trains of different lengths lists each one,
+// with how many trains the AM and PM peaks need of it in total.
+// Loads use their average.
 {
   // 10 R62A.
   "1": 510.4,
@@ -37,13 +39,29 @@
   "7X": 564.666667,
   // 6 R62A.
   "GS": 306.24,
-  // 10 R211, newer. A few trains are other models.
-  "A": 602.1,
-  "B": 602.1,
-  // 10 R211, or 8 R179 (484 ft).
-  "C": 602.1,
-  // 8 R68.
-  "D": 597.666667,
+  // 10 R211, or 10 R179.
+  "A": [
+    { feet: 602.1, trains: 66 },
+    { feet: 605, trains: 12 },
+  ],
+  // 10 R211, or 8 R68 or R68A.
+  "B": [
+    { feet: 602.1, trains: 32 },
+    { feet: 597.666667, trains: 17 },
+  ],
+  // 10 R211, or 8 R179.
+  "C": [
+    { feet: 602.1, trains: 18 },
+    { feet: 484, trains: 18 },
+  ],
+  // 10 R211, or 8 R68.
+  // R211s started on July 1, 2026, after the car assignments, which have 29 trains in each peak, all R68s.
+  // How many there are now is an estimate for mid-October 2026,
+  // the newest month reported: about 3 new trains a month makes 10 of the 29.
+  "D": [
+    { feet: 602.1, trains: 20 },
+    { feet: 597.666667, trains: 38 },
+  ],
   // 10 R160.
   "E": 602.1,
   "F": 602.1,
@@ -53,9 +71,15 @@
   "N": 597.666667,
   "Q": 597.666667,
   "W": 597.666667,
-  // 8 R179, or 8 R160 (481.68 ft).
-  "J": 484,
-  "Z": 484,
+  // 8 R160, or 8 R179.
+  "J": [
+    { feet: 481.68, trains: 21 },
+    { feet: 484, trains: 18 },
+  ],
+  "Z": [
+    { feet: 481.68, trains: 21 },
+    { feet: 484, trains: 18 },
+  ],
   // 8 R143 or R160.
   "L": 481.68,
   // 8 R160.
@@ -64,9 +88,11 @@
   "G": 301.05,
   // 2 R68.
   "FS": 149.416667,
-  // 5 R211.
-  // It runs 10 in summer, and whenever it's extended to Rockaway Blvd, newer.
+  // 5 R211, for all its trains since June 2026, after the car assignments
+  // (https://railway-news.com/new-york-mta-introduces-r211-train-cars-on-rockaway-park-shuttle/).
+  // It runs 10 cars when it's extended to Rockaway Blvd, traditionally in summer,
+  // which isn't counted here.
   "H": 301.05,
-  // 5 R211S, newer.
+  // 5 R211S.
   "SI": 301.05,
 }

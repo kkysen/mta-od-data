@@ -125,9 +125,14 @@ def share(metres: float, plan: dict[str, str], axis: PlatformAxis) -> float:
 
 
 def todays_trains() -> dict[str, set[float]]:
-    """The lengths in feet of the trains that stop at each platform."""
+    """The lengths in feet of the trains that stop at each platform,
+    each route's longest if it runs more than one,
+    since the study draws full-length trains."""
     with TRAIN_LENGTHS.open() as f:
-        lengths: dict[str, float] = json5.load(f)
+        lengths = {
+            route: max(t["feet"] for t in feet) if isinstance(feet, list) else feet
+            for route, feet in json5.load(f).items()
+        }
     out: defaultdict[str, set[float]] = defaultdict(set)
     with STOPS.open(newline="") as f:
         for row in csv.DictReader(f):

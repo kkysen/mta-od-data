@@ -434,12 +434,12 @@ text {
 <text x="153.4" y="1692" class="label" text-anchor="end">7</text>
 <text x="185.4" y="1692" class="label">Atlantic Av</text>
 <text x="409.2" y="1692" class="label" text-anchor="end">8:33 to 9:33 AM</text>
-<path class="s2" d="M427.2,1668h82.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="517.6" y="1678">60%</text>
+<path class="s2" d="M427.2,1668h81a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="516.2" y="1678">59%</text>
 <path class="s1" d="M427.2,1682h101.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="536.3" y="1692">73%</text>
-<path class="s3" d="M427.2,1696h62.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="497.4" y="1706">46%</text>
+<path class="s3" d="M427.2,1696h59.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="494.6" y="1706">44%</text>
 <text x="125.8" y="1740" class="label" text-anchor="end">42 St-Bryant Pk</text>
 <circle cx="165.4" cy="1736" r="7.5" fill="#eb6800"/><text x="165.4" y="1739.8" class="b0">M</text>
 <text x="153.4" y="1740" class="label" text-anchor="end">7</text>
@@ -505,10 +505,10 @@ text {
 <text x="409.2" y="1980" class="label" text-anchor="end">5:12 to 6:12 PM</text>
 <path class="s2" d="M427.2,1956h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
 <text x="509" y="1966">54%</text>
-<path class="s1" d="M427.2,1970h89.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="524.8" y="1980">65%</text>
-<path class="s3" d="M427.2,1984h56.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
-<text x="491.7" y="1994">42%</text>
+<path class="s1" d="M427.2,1970h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="526.2" y="1980">66%</text>
+<path class="s3" d="M427.2,1984h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H427.2z"/>
+<text x="488.8" y="1994">40%</text>
 <text x="125.8" y="2028" class="label" text-anchor="end">Jay St-MetroTech</text>
 <circle cx="165.4" cy="2024" r="7.5" fill="#0062cf"/><text x="165.4" y="2027.8" class="b0">C</text>
 <text x="153.4" y="2028" class="label" text-anchor="end">5</text>

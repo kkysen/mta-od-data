@@ -79,13 +79,16 @@
     "H": [[5, "R143, R160, or R179"]],
   },
   // Changes to routes' trains, keyed by the date they changed.
-  // The D has had some R211s since July 1, 2026, but how many isn't published,
-  // so it's still all R68s here.
-  // At AW2, 10 R211s hold 1,450 riders, and 8 R68s hold 1,400.
   trains_since: {
     // https://railway-news.com/new-york-mta-introduces-r211-train-cars-on-rockaway-park-shuttle/
     "2026-06-22": {
       "H": [[5, "R211"]],
+    },
+    // The D has had some R211s since July 1, 2026, but how many isn't published.
+    // This is an estimate for mid-October: about 3 new trains a month makes 10 of its 29,
+    // as in `train_lengths.json5`.
+    "2026-10-01": {
+      "D": [[8, "R46, R68, or R68A", 19], [10, "R211", 10]],
     },
   },
   // Routes that share a schedule. For the guidelines, their trains count as one route's,

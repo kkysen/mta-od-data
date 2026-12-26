@@ -117,8 +117,8 @@ text {
 <circle cx="234.4" cy="417" r="7.5" fill="#f6bc26"/><text x="234.4" y="420.8" class="b3">N</text>
 <circle cx="218.4" cy="417" r="7.5" fill="#eb6800"/><text x="218.4" y="420.8" class="b0">D</text>
 <text x="386" y="421" class="label" text-anchor="end">8:07 to 9:07 AM</text>
-<path class="s0" d="M404,404h248a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
-<text x="660" y="414">56%</text>
+<path class="s0" d="M404,404h243.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
+<text x="655.5" y="414">55%</text>
 <path class="s1" d="M404,418h225.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="637.5" y="428">51%</text>
 <text x="198.4" y="455" class="label" text-anchor="end">SAS Phase 1</text>
@@ -179,17 +179,17 @@ text {
 <text x="637.5" y="652">51%</text>
 <path class="s1" d="M404,656h203a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="615" y="666">46%</text>
-<text x="198.4" y="693" class="label" text-anchor="end">8 Av express</text>
-<circle cx="234.4" cy="689" r="7.5" fill="#eb6800"/><text x="234.4" y="692.8" class="b0">D</text>
-<circle cx="218.4" cy="689" r="7.5" fill="#0062cf"/><text x="218.4" y="692.8" class="b0">A</text>
-<text x="386" y="693" class="label" text-anchor="end">8:12 to 9:12 AM</text>
+<text x="198.4" y="693" class="label" text-anchor="end">Flushing express</text>
+<polygon points="218.4,681.5 225.9,689 218.4,696.5 210.9,689" fill="#9a38a1"/><text x="218.4" y="692.2" class="b1">7</text>
+<text x="386" y="693" class="label" text-anchor="end">5:01 to 6:01 PM</text>
 <path class="s0" d="M404,676h216.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="628.5" y="686">49%</text>
 <path class="s1" d="M404,690h203a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="615" y="700">46%</text>
-<text x="198.4" y="727" class="label" text-anchor="end">Flushing express</text>
-<polygon points="218.4,715.5 225.9,723 218.4,730.5 210.9,723" fill="#9a38a1"/><text x="218.4" y="726.2" class="b1">7</text>
-<text x="386" y="727" class="label" text-anchor="end">5:01 to 6:01 PM</text>
+<text x="198.4" y="727" class="label" text-anchor="end">8 Av express</text>
+<circle cx="234.4" cy="723" r="7.5" fill="#eb6800"/><text x="234.4" y="726.8" class="b0">D</text>
+<circle cx="218.4" cy="723" r="7.5" fill="#0062cf"/><text x="218.4" y="726.8" class="b0">A</text>
+<text x="386" y="727" class="label" text-anchor="end">8:12 to 9:12 AM</text>
 <path class="s0" d="M404,710h216.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="628.5" y="720">49%</text>
 <path class="s1" d="M404,724h203a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
@@ -327,10 +327,10 @@ text {
 <text x="198.4" y="1339" class="label" text-anchor="end">Concourse express</text>
 <circle cx="218.4" cy="1335" r="7.5" fill="#eb6800"/><text x="218.4" y="1338.8" class="b0">D</text>
 <text x="386" y="1339" class="label" text-anchor="end">7:12 to 8:12 AM</text>
-<path class="s0" d="M404,1322h171.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
-<text x="583.5" y="1332">39%</text>
-<path class="s1" d="M404,1336h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
-<text x="579" y="1346">38%</text>
+<path class="s0" d="M404,1322h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
+<text x="579" y="1332">38%</text>
+<path class="s1" d="M404,1336h162.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
+<text x="574.5" y="1346">37%</text>
 <text x="198.4" y="1373" class="label" text-anchor="end">Pelham, other tracks</text>
 <circle cx="234.4" cy="1369" r="7.5" fill="#009952"/><text x="234.4" y="1372.8" class="b0">6</text>
 <polygon points="218.4,1361.5 225.9,1369 218.4,1376.5 210.9,1369" fill="#009952"/><text x="218.4" y="1372.2" class="b1">6</text>
@@ -348,22 +348,22 @@ text {
 <text x="574.5" y="1400">37%</text>
 <path class="s1" d="M404,1404h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="538.5" y="1414">29%</text>
-<text x="198.4" y="1441" class="label" text-anchor="end">West End</text>
-<circle cx="218.4" cy="1437" r="7.5" fill="#eb6800"/><text x="218.4" y="1440.8" class="b0">D</text>
-<text x="386" y="1441" class="label" text-anchor="end">7:12 to 8:12 AM</text>
+<text x="198.4" y="1441" class="label" text-anchor="end">Broadway-7 Av, other tracks</text>
+<circle cx="250.4" cy="1437" r="7.5" fill="#d82233"/><text x="250.4" y="1440.8" class="b0">3</text>
+<circle cx="234.4" cy="1437" r="7.5" fill="#d82233"/><text x="234.4" y="1440.8" class="b0">2</text>
+<circle cx="218.4" cy="1437" r="7.5" fill="#d82233"/><text x="218.4" y="1440.8" class="b0">1</text>
+<text x="386" y="1441" class="label" text-anchor="end">5:02 to 6:02 PM</text>
 <path class="s0" d="M404,1424h162.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="574.5" y="1434">37%</text>
-<path class="s1" d="M404,1438h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
-<text x="538.5" y="1448">29%</text>
-<text x="198.4" y="1475" class="label" text-anchor="end">Broadway-7 Av, other tracks</text>
-<circle cx="250.4" cy="1471" r="7.5" fill="#d82233"/><text x="250.4" y="1474.8" class="b0">3</text>
-<circle cx="234.4" cy="1471" r="7.5" fill="#d82233"/><text x="234.4" y="1474.8" class="b0">2</text>
-<circle cx="218.4" cy="1471" r="7.5" fill="#d82233"/><text x="218.4" y="1474.8" class="b0">1</text>
-<text x="386" y="1475" class="label" text-anchor="end">5:02 to 6:02 PM</text>
+<path class="s1" d="M404,1438h131a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
+<text x="543" y="1448">30%</text>
+<text x="198.4" y="1475" class="label" text-anchor="end">West End</text>
+<circle cx="218.4" cy="1471" r="7.5" fill="#eb6800"/><text x="218.4" y="1474.8" class="b0">D</text>
+<text x="386" y="1475" class="label" text-anchor="end">7:12 to 8:12 AM</text>
 <path class="s0" d="M404,1458h162.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
 <text x="574.5" y="1468">37%</text>
-<path class="s1" d="M404,1472h131a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
-<text x="543" y="1482">30%</text>
+<path class="s1" d="M404,1472h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H404z"/>
+<text x="538.5" y="1482">29%</text>
 <text x="198.4" y="1509" class="label" text-anchor="end">Jamaica local</text>
 <circle cx="250.4" cy="1505" r="7.5" fill="#8e5c33"/><text x="250.4" y="1508.8" class="b0">Z</text>
 <circle cx="234.4" cy="1505" r="7.5" fill="#eb6800"/><text x="234.4" y="1508.8" class="b0">M</text>

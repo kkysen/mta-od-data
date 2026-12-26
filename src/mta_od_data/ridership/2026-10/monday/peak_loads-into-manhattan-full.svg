@@ -148,12 +148,12 @@ text {
 <text x="245.8" y="452" class="label" text-anchor="end">7</text>
 <text x="277.8" y="444" class="label">Grand St</text>
 <text x="483" y="444" class="label" text-anchor="end">8:38 to 9:38 AM</text>
-<path class="s2" d="M501,420h128.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="637.5" y="430">46%</text>
+<path class="s2" d="M501,420h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="634.6" y="430">45%</text>
 <path class="s1" d="M501,434h160.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="669.2" y="444">57%</text>
-<path class="s3" d="M501,448h93.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="602.9" y="458">34%</text>
+<path class="s3" d="M501,448h91a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="600" y="458">33%</text>
 <text x="16" y="492" class="label">Lexington Av</text>
 <text x="218.2" y="484" class="label" text-anchor="end">138 St-</text>
 <text x="218.2" y="500" class="label" text-anchor="end">Grand Concourse</text>
@@ -252,8 +252,8 @@ text {
 <text x="608.7" y="798">36%</text>
 <path class="s1" d="M501,802h125.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="634.6" y="812">45%</text>
-<path class="s3" d="M501,816h76.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="585.6" y="826">28%</text>
+<path class="s3" d="M501,816h73.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="582.8" y="826">27%</text>
 <text x="16" y="860" class="label">Lexington Av</text>
 <text x="218.2" y="860" class="label" text-anchor="end">Borough Hall</text>
 <circle cx="257.8" cy="848" r="7.5" fill="#009952"/><text x="257.8" y="851.8" class="b0">5</text>
@@ -292,10 +292,10 @@ text {
 <text x="483" y="956" class="label" text-anchor="end">4:40 to 5:40 AM</text>
 <path class="s2" d="M501,932h76.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
 <text x="585.6" y="942">28%</text>
-<path class="s1" d="M501,946h154.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="663.4" y="956">55%</text>
-<path class="s3" d="M501,960h59.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="568.4" y="970">22%</text>
+<path class="s1" d="M501,946h165.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="674.9" y="956">59%</text>
+<path class="s3" d="M501,960h56.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="565.5" y="970">21%</text>
 <text x="16" y="1004" class="label">Broadway</text>
 <text x="218.2" y="1004" class="label" text-anchor="end">Court St</text>
 <circle cx="257.8" cy="1000" r="7.5" fill="#f6bc26"/><text x="257.8" y="1003.8" class="b3">R</text>

@@ -53,8 +53,8 @@ text {
 <circle cx="196" cy="134" r="7.5" fill="#0062cf"/><text x="196" y="137.8" class="b0">C</text>
 <text x="229.1" y="138" class="label">34 St-Penn Station</text>
 <text x="435.5" y="138" class="label" text-anchor="end">4:54 PM</text>
-<path class="s0" d="M453.5,128h267.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H453.5z"/>
-<text x="728.7" y="138">113</text>
+<path class="s0" d="M453.5,128h296a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H453.5z"/>
+<text x="757.5" y="138">125</text>
 <text x="163" y="158" class="label" text-anchor="end">Times Sq-42 St</text>
 <circle cx="196" cy="154" r="7.5" fill="#d82233"/><text x="196" y="157.8" class="b0">2</text>
 <text x="229.1" y="158" class="label">72 St</text>

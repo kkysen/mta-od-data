@@ -111,6 +111,11 @@ def test_trains_as_they_were_on_a_date(config: Config) -> None:
     after = load_config(on=date(2026, 10, 1)).capacity({"H": 1}, 8 * 60)
     assert before.aw2 == after.aw2
     assert after.aw3 > before.aw3
+    # The D's 29 trains were all R68s until R211s came in July 2026.
+    before = config.capacity({"D": 29}, 8 * 60)
+    after = load_config(on=date(2026, 10, 31)).capacity({"D": 29}, 8 * 60)
+    assert before.aw2 == pytest.approx(29 * 8 * 175)
+    assert after.aw2 == pytest.approx(19 * 8 * 175 + 10 * 10 * 145)
 
 
 def test_express_and_local_trains_are_on_their_own_tracks(tracks: Tracks) -> None:

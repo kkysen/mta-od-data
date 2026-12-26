@@ -152,12 +152,12 @@ text {
 <text x="283.8" y="460" class="label">DeKalb Av</text>
 <text x="283.8" y="476" class="label">Atlantic Av</text>
 <text x="489.6" y="468" class="label" text-anchor="end">5:07 to 6:07 PM</text>
-<path class="s2" d="M507.6,444h150.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="665.8" y="454">25,700 (40%)</text>
-<path class="s1" d="M507.6,458h126.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="642.3" y="468">21,780 (48%)</text>
-<path class="s3" d="M507.6,472h204.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="720.1" y="482">34,746 (30%)</text>
+<path class="s2" d="M507.6,444h151a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="666.6" y="454">25,838 (40%)</text>
+<path class="s1" d="M507.6,458h126.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="642.1" y="468">21,752 (48%)</text>
+<path class="s3" d="M507.6,472h208a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="723.6" y="482">35,334 (29%)</text>
 <text x="16" y="508" class="label">8 Av</text>
 <text x="16" y="524" class="label">express</text>
 <text x="224.2" y="508" class="label" text-anchor="end">59 St-</text>
@@ -168,12 +168,12 @@ text {
 <text x="251.8" y="524" class="label" text-anchor="end">9</text>
 <text x="283.8" y="516" class="label">125 St</text>
 <text x="489.6" y="516" class="label" text-anchor="end">5:17 to 6:17 PM</text>
-<path class="s2" d="M507.6,492h149.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="665.5" y="502">25,650 (42%)</text>
-<path class="s1" d="M507.6,506h126.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="641.7" y="516">21,690 (49%)</text>
-<path class="s3" d="M507.6,520h203.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
-<text x="718.8" y="530">34,533 (31%)</text>
+<path class="s2" d="M507.6,492h150.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="666.4" y="502">25,805 (42%)</text>
+<path class="s1" d="M507.6,506h126.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="641.8" y="516">21,693 (49%)</text>
+<path class="s3" d="M507.6,520h207.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H507.6z"/>
+<text x="722.8" y="530">35,194 (31%)</text>
 <text x="16" y="564" class="label">Manhattan Bridge</text>
 <text x="224.2" y="564" class="label" text-anchor="end">Canal St</text>
 <circle cx="263.8" cy="552" r="7.5" fill="#f6bc26"/><text x="263.8" y="555.8" class="b3">N</text>

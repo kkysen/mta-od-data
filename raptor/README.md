@@ -200,6 +200,7 @@ but an ![E](/src/mta_od_data/bullets/E.svg) to Jamaica-179 St that's fullest on 
 - **Train**: its first departure and its terminals.
 - **Peak Load**: riders on board when it's fullest, averaged over the days it runs.
 - **Train Length (ft)**, **Peak per Car\***: its length, and that load per 60 ft of its length.
+  Which cars a train has isn't known, so a route that runs more than one length has their average.
 - **Peak Between**, **Leaving At**: where and when it's that full.
 - **Days Run**: how many of the range's days of its kind it ran on.
 

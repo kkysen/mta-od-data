@@ -138,12 +138,12 @@ text {
 <text x="245.8" y="428" class="label" text-anchor="end">10</text>
 <text x="277.8" y="420" class="label">Grand St</text>
 <text x="483" y="420" class="label" text-anchor="end">7:52 to 8:52 AM</text>
-<path class="s2" d="M501,396h167a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="676" y="406">28,500 (32%)</text>
-<path class="s1" d="M501,410h145.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="654.4" y="420">24,900 (37%)</text>
-<path class="s3" d="M501,424h226.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="735.2" y="434">38,370 (24%)</text>
+<path class="s2" d="M501,396h168a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="677" y="406">28,672 (32%)</text>
+<path class="s1" d="M501,410h145.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="654.6" y="420">24,934 (37%)</text>
+<path class="s3" d="M501,424h230.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="739.6" y="434">39,104 (23%)</text>
 <text x="16" y="468" class="label">Manhattan Bridge</text>
 <text x="218.2" y="460" class="label" text-anchor="end">Atlantic Av</text>
 <text x="218.2" y="476" class="label" text-anchor="end">DeKalb Av</text>
@@ -212,12 +212,12 @@ text {
 <text x="245.8" y="676" class="label" text-anchor="end">7</text>
 <text x="277.8" y="668" class="label">155 St</text>
 <text x="483" y="668" class="label" text-anchor="end">4:04 to 5:04 PM</text>
-<path class="s2" d="M501,644h140.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="649.9" y="654">24,150 (14%)</text>
-<path class="s1" d="M501,658h118.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="627.7" y="668">20,450 (17%)</text>
-<path class="s3" d="M501,672h189.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="698.8" y="682">32,295 (11%)</text>
+<path class="s2" d="M501,644h141.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="650.9" y="654">24,322 (14%)</text>
+<path class="s1" d="M501,658h118.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="627.9" y="668">20,484 (17%)</text>
+<path class="s3" d="M501,672h194.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="703.2" y="682">33,029 (11%)</text>
 <text x="16" y="716" class="label">Pelham</text>
 <text x="218.2" y="716" class="label" text-anchor="end">3 Av-138 St</text>
 <polygon points="257.8,696.5 265.3,704 257.8,711.5 250.3,704" fill="#009952"/><text x="257.8" y="707.2" class="b1">6</text>
@@ -318,10 +318,10 @@ text {
 <text x="245.8" y="1052" class="label" text-anchor="end">7</text>
 <text x="277.8" y="1052" class="label">145 St</text>
 <text x="483" y="1052" class="label" text-anchor="end">7:14 to 8:14 AM</text>
-<path class="s2" d="M501,1028h54.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="563.8" y="1038">9,800 (39%)</text>
-<path class="s1" d="M501,1042h44a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="553" y="1052">8,000 (47%)</text>
-<path class="s3" d="M501,1056h72.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
-<text x="581.1" y="1066">12,684 (30%)</text>
+<path class="s2" d="M501,1028h55.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="564.5" y="1038">9,921 (38%)</text>
+<path class="s1" d="M501,1042h44.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="553.1" y="1052">8,017 (47%)</text>
+<path class="s3" d="M501,1056h75.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H501z"/>
+<text x="584.2" y="1066">13,198 (29%)</text>
 </svg>

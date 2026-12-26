@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Out of the Core (Manhattan Below 60 St), by Track, by Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:19 to 5:19 PM: 85,676 (35% of AW2, 80% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 4:19 to 5:19 PM: 85,676 (35% of AW2, 81% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">AW2 capacity (% full)</text>
 <rect class="s1" x="188.4" y="64" width="12" height="12" rx="2"/>
@@ -98,36 +98,36 @@ text {
 <text x="615.9" y="252">6,453 (47%)</text>
 <path class="s3" d="M519,256h328a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
 <text x="855" y="266">23,056 (13%)</text>
-<text x="16" y="300" class="label">Flushing</text>
-<text x="224.2" y="292" class="label" text-anchor="end">Grand Central-</text>
-<text x="224.2" y="308" class="label" text-anchor="end">42 St</text>
-<circle cx="275.8" cy="296" r="7.5" fill="#9a38a1"/><text x="275.8" y="299.8" class="b0">7</text>
-<text x="263.8" y="300" class="label" text-anchor="end">13.7</text>
-<text x="295.8" y="292" class="label">Vernon Blvd-</text>
-<text x="295.8" y="308" class="label">Jackson Av</text>
-<text x="501" y="300" class="label" text-anchor="end">4:44 to 5:44 PM</text>
-<path class="s2" d="M519,276h234.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="761.1" y="286">16,537 (36%)</text>
-<path class="s1" d="M519,290h104.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="631.2" y="300">7,517 (80%)</text>
-<path class="s3" d="M519,304h309.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="836.9" y="314">21,798 (27%)</text>
-<text x="16" y="340" class="label">8 Av</text>
-<text x="16" y="356" class="label">express</text>
-<text x="224.2" y="340" class="label" text-anchor="end">59 St-</text>
-<text x="224.2" y="356" class="label" text-anchor="end">Columbus Circle</text>
-<circle cx="275.8" cy="336" r="7.5" fill="#0062cf"/><text x="275.8" y="339.8" class="b0">A</text>
-<text x="263.8" y="340" class="label" text-anchor="end">6</text>
-<circle cx="275.8" cy="352" r="7.5" fill="#eb6800"/><text x="275.8" y="355.8" class="b0">D</text>
-<text x="263.8" y="356" class="label" text-anchor="end">5.6</text>
-<text x="295.8" y="348" class="label">125 St</text>
-<text x="501" y="348" class="label" text-anchor="end">4:47 to 5:47 PM</text>
-<path class="s2" d="M519,324h233.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="760.3" y="334">16,478 (33%)</text>
-<path class="s1" d="M519,338h101.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="628.1" y="348">7,300 (74%)</text>
-<path class="s3" d="M519,352h315.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="842.9" y="362">22,217 (24%)</text>
+<text x="16" y="292" class="label">8 Av</text>
+<text x="16" y="308" class="label">express</text>
+<text x="224.2" y="292" class="label" text-anchor="end">59 St-</text>
+<text x="224.2" y="308" class="label" text-anchor="end">Columbus Circle</text>
+<circle cx="275.8" cy="288" r="7.5" fill="#0062cf"/><text x="275.8" y="291.8" class="b0">A</text>
+<text x="263.8" y="292" class="label" text-anchor="end">6</text>
+<circle cx="275.8" cy="304" r="7.5" fill="#eb6800"/><text x="275.8" y="307.8" class="b0">D</text>
+<text x="263.8" y="308" class="label" text-anchor="end">5.6</text>
+<text x="295.8" y="300" class="label">125 St</text>
+<text x="501" y="300" class="label" text-anchor="end">4:47 to 5:47 PM</text>
+<path class="s2" d="M519,276h234.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="761.7" y="286">16,574 (33%)</text>
+<path class="s1" d="M519,290h96.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="623.4" y="300">6,974 (77%)</text>
+<path class="s3" d="M519,304h321.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="848.8" y="314">22,625 (24%)</text>
+<text x="16" y="348" class="label">Flushing</text>
+<text x="224.2" y="340" class="label" text-anchor="end">Grand Central-</text>
+<text x="224.2" y="356" class="label" text-anchor="end">42 St</text>
+<circle cx="275.8" cy="344" r="7.5" fill="#9a38a1"/><text x="275.8" y="347.8" class="b0">7</text>
+<text x="263.8" y="348" class="label" text-anchor="end">13.7</text>
+<text x="295.8" y="340" class="label">Vernon Blvd-</text>
+<text x="295.8" y="356" class="label">Jackson Av</text>
+<text x="501" y="348" class="label" text-anchor="end">4:44 to 5:44 PM</text>
+<path class="s2" d="M519,324h234.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="761.1" y="334">16,537 (36%)</text>
+<path class="s1" d="M519,338h104.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="631.2" y="348">7,517 (80%)</text>
+<path class="s3" d="M519,352h309.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="836.9" y="362">21,798 (27%)</text>
 <text x="16" y="388" class="label">Broadway-7 Av</text>
 <text x="16" y="404" class="label">express</text>
 <text x="224.2" y="396" class="label" text-anchor="end">Times Sq-42 St</text>
@@ -263,12 +263,12 @@ text {
 <text x="263.8" y="852" class="label" text-anchor="end">6</text>
 <text x="295.8" y="852" class="label">Atlantic Av</text>
 <text x="501" y="852" class="label" text-anchor="end">4:29 to 5:29 PM</text>
-<path class="s2" d="M519,828h117a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="644" y="838">8,400 (29%)</text>
-<path class="s1" d="M519,842h58.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="585.2" y="852">4,320 (56%)</text>
-<path class="s3" d="M519,856h152.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
-<text x="679.6" y="866">10,872 (22%)</text>
+<path class="s2" d="M519,828h118.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="645.4" y="838">8,503 (29%)</text>
+<path class="s1" d="M519,842h53.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="580.1" y="852">3,968 (61%)</text>
+<path class="s3" d="M519,856h158.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H519z"/>
+<text x="685.9" y="866">11,313 (22%)</text>
 <text x="16" y="900" class="label">6 Av</text>
 <text x="224.2" y="900" class="label" text-anchor="end">East Broadway</text>
 <circle cx="275.8" cy="896" r="7.5" fill="#eb6800"/><text x="275.8" y="899.8" class="b0">F</text>

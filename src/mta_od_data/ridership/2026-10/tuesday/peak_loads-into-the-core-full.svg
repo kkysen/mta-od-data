@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average Tuesday with fare evaders, 2026-10-20; all, 8:12 to 9:12 AM: 265,198 (58% of AW2, 58% of guideline)</text>
+<text x="16" y="51">Average Tuesday with fare evaders, 2026-10-20; all, 8:12 to 9:12 AM: 265,198 (57% of AW2, 58% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -178,8 +178,8 @@ text {
 <text x="656.8" y="526">62%</text>
 <path class="s1" d="M504,530h178.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="690.4" y="540">76%</text>
-<path class="s3" d="M504,544h106.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="618.4" y="554">46%</text>
+<path class="s3" d="M504,544h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="616" y="554">45%</text>
 <text x="16" y="580" class="label">Lexington Av</text>
 <text x="16" y="596" class="label">local</text>
 <text x="213.4" y="580" class="label" text-anchor="end">68 St-</text>
@@ -221,8 +221,8 @@ text {
 <text x="642.4" y="670">56%</text>
 <path class="s1" d="M504,674h164a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
 <text x="676" y="684">70%</text>
-<path class="s3" d="M504,688h96.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
-<text x="608.8" y="698">42%</text>
+<path class="s3" d="M504,688h94.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H504z"/>
+<text x="606.4" y="698">41%</text>
 <text x="16" y="744" class="label">Broadway</text>
 <text x="213.4" y="720" class="label" text-anchor="end">Queens Plaza</text>
 <text x="213.4" y="752" class="label" text-anchor="end">Queensboro</text>

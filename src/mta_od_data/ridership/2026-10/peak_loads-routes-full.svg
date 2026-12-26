@@ -304,12 +304,12 @@ text {
 <text x="185.4" y="1164" class="label">34 St-Herald Sq</text>
 <text x="406.2" y="1156" class="label" text-anchor="end">4:20 to 5:20 PM</text>
 <text x="406.2" y="1172" class="label" text-anchor="end">Saturday</text>
-<path class="s2" d="M424.2,1140h74a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
-<text x="506.2" y="1150">65%</text>
-<path class="s1" d="M424.2,1154h147.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
-<text x="579.4" y="1164">126%</text>
-<path class="s3" d="M424.2,1168h56a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
-<text x="488.2" y="1178">50%</text>
+<path class="s2" d="M424.2,1140h72.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
+<text x="505" y="1150">64%</text>
+<path class="s1" d="M424.2,1154h160.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
+<text x="592.6" y="1164">137%</text>
+<path class="s3" d="M424.2,1168h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
+<text x="485.8" y="1178">48%</text>
 <text x="125.8" y="1212" class="label" text-anchor="end">125 St</text>
 <circle cx="165.4" cy="1208" r="7.5" fill="#0062cf"/><text x="165.4" y="1211.8" class="b0">A</text>
 <text x="153.4" y="1212" class="label" text-anchor="end">7</text>
@@ -461,8 +461,8 @@ text {
 <text x="494.2" y="1774">55%</text>
 <path class="s1" d="M424.2,1778h77.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
 <text x="509.8" y="1788">68%</text>
-<path class="s3" d="M424.2,1792h47.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
-<text x="479.8" y="1802">43%</text>
+<path class="s3" d="M424.2,1792h45.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H424.2z"/>
+<text x="477.4" y="1802">41%</text>
 <text x="125.8" y="1836" class="label" text-anchor="end">59 St</text>
 <circle cx="165.4" cy="1832" r="7.5" fill="#009952"/><text x="165.4" y="1835.8" class="b0">6</text>
 <text x="153.4" y="1836" class="label" text-anchor="end">10</text>

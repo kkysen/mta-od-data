@@ -474,7 +474,9 @@ Capacity:
 
 Each route's cars are mostly from NYCT's November 2025 assignments,
 updated for the R211s on the A, B, and C
-and for later changes made by the dates of this report (`peak_loads.json5`)."""
+and for later changes made by the dates of this report (`peak_loads.json5`).
+From October 2026, about a third of the D's trains count as R211s,
+which is an estimate."""
 
 
 # The kinds of capacity in an average table, in column order.

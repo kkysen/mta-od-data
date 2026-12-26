@@ -211,12 +211,12 @@ text {
 <text x="261" y="660" class="label">DeKalb Av</text>
 <text x="261" y="676" class="label">Atlantic Av</text>
 <text x="480.6" y="668" class="label" text-anchor="end">5:24 to 6:24 PM</text>
-<path class="s2" d="M498.6,644h101.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="608.4" y="654">45%</text>
+<path class="s2" d="M498.6,644h99.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="606" y="654">44%</text>
 <path class="s1" d="M498.6,658h120.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="627.2" y="668">53%</text>
-<path class="s3" d="M498.6,672h73.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="580.2" y="682">33%</text>
+<path class="s3" d="M498.6,672h71.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="577.8" y="682">32%</text>
 <text x="16" y="720" class="label">Lenox Av</text>
 <text x="201.4" y="720" class="label" text-anchor="end">135 St</text>
 <circle cx="241" cy="716" r="7.5" fill="#d82233"/><text x="241" y="719.8" class="b0">2</text>
@@ -270,10 +270,10 @@ text {
 <text x="480.6" y="876" class="label" text-anchor="end">Saturday</text>
 <path class="s2" d="M498.6,844h75.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
 <text x="582.5" y="854">34%</text>
-<path class="s1" d="M498.6,858h153.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="660.1" y="868">67%</text>
-<path class="s3" d="M498.6,872h57.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
-<text x="563.7" y="882">26%</text>
+<path class="s1" d="M498.6,858h167.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="674.2" y="868">73%</text>
+<path class="s3" d="M498.6,872h54.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H498.6z"/>
+<text x="561.4" y="882">25%</text>
 <text x="16" y="916" class="label">Lexington Av</text>
 <text x="201.4" y="916" class="label" text-anchor="end">Bowling Green</text>
 <circle cx="241" cy="904" r="7.5" fill="#009952"/><text x="241" y="907.8" class="b0">4</text>

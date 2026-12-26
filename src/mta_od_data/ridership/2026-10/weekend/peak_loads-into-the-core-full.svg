@@ -24,7 +24,7 @@ text {
 </style>
 <rect width="100%" height="100%" fill="var(--bg)"/>
 <text x="16" y="31" class="title">Into the Core (Manhattan Below 60 St), by Track, by % of Capacity</text>
-<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:21 to 2:21 PM: 75,403 (32% of AW2, 74% of guideline)</text>
+<text x="16" y="51">Average weekend day with fare evaders, 2026-10-17 to 2026-10-18; all, 1:23 to 2:23 PM: 75,669 (32% of AW2, 75% of guideline)</text>
 <rect class="s2" x="16" y="64" width="12" height="12" rx="2"/>
 <text x="34" y="74">% of AW2</text>
 <rect class="s1" x="115.2" y="64" width="12" height="12" rx="2"/>
@@ -235,10 +235,10 @@ text {
 <text x="505.2" y="756" class="label" text-anchor="end">12:54 to 1:54 PM</text>
 <path class="s2" d="M523.2,732h53.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
 <text x="584.8" y="742">32%</text>
-<path class="s1" d="M523.2,746h129.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
-<text x="660.4" y="756">74%</text>
-<path class="s3" d="M523.2,760h39.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
-<text x="570.4" y="770">24%</text>
+<path class="s1" d="M523.2,746h134.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
+<text x="665.8" y="756">77%</text>
+<path class="s3" d="M523.2,760h37.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
+<text x="568.6" y="770">23%</text>
 <text x="16" y="804" class="label">Canarsie</text>
 <text x="213.4" y="804" class="label" text-anchor="end">Bedford Av</text>
 <circle cx="265" cy="800" r="7.5" fill="#7c858c"/><text x="265" y="803.8" class="b0">L</text>
@@ -274,10 +274,10 @@ text {
 <text x="505.2" y="900" class="label" text-anchor="end">9:33 to 10:33 AM</text>
 <path class="s2" d="M523.2,876h46.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
 <text x="577.6" y="886">28%</text>
-<path class="s1" d="M523.2,890h95a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
-<text x="626.2" y="900">55%</text>
-<path class="s3" d="M523.2,904h35.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
-<text x="566.8" y="914">22%</text>
+<path class="s1" d="M523.2,890h104a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
+<text x="635.2" y="900">60%</text>
+<path class="s3" d="M523.2,904h33.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H523.2z"/>
+<text x="565" y="914">21%</text>
 <text x="16" y="948" class="label">Eastern Pkwy</text>
 <text x="213.4" y="948" class="label" text-anchor="end">Clark St</text>
 <circle cx="265" cy="936" r="7.5" fill="#d82233"/><text x="265" y="939.8" class="b0">2</text>

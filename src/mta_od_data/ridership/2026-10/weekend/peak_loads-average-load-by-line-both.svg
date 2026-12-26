@@ -82,8 +82,8 @@ text {
 <text x="198.4" y="285" class="label" text-anchor="end">6 Av express</text>
 <circle cx="218.4" cy="281" r="7.5" fill="#eb6800"/><text x="218.4" y="284.8" class="b0">D</text>
 <text x="385" y="285" class="label" text-anchor="end">4:25 to 5:25 PM</text>
-<path class="s0" d="M403,268h212a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="623" y="278">48%</text>
+<path class="s0" d="M403,268h207.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="618.5" y="278">47%</text>
 <path class="s1" d="M403,282h198.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="609.5" y="292">45%</text>
 <text x="198.4" y="319" class="label" text-anchor="end">Queens Blvd, other tracks</text>
@@ -359,8 +359,8 @@ text {
 <text x="385" y="1515" class="label" text-anchor="end">8:37 to 9:37 AM</text>
 <path class="s0" d="M403,1498h81.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
 <text x="492.5" y="1508">19%</text>
-<path class="s1" d="M403,1512h45.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
-<text x="456.5" y="1522">11%</text>
+<path class="s1" d="M403,1512h41a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H403z"/>
+<text x="452" y="1522">10%</text>
 <text x="198.4" y="1549" class="label" text-anchor="end">Brighton local</text>
 <circle cx="218.4" cy="1545" r="7.5" fill="#f6bc26"/><text x="218.4" y="1548.8" class="b3">Q</text>
 <text x="385" y="1549" class="label" text-anchor="end">5:43 to 6:43 PM</text>

@@ -65,21 +65,21 @@ Riders on each subway route on an average weekday from 2025-09-16 to 2025-09-22,
 | ![Q](/src/mta_od_data/bullets/Q.svg) | 378,702 | 495,022 | 27.9 | 13,580 | 315 | 8,772 | 43.2 | 4.33 | 5:10 PM | 37,760 |
 | ![2](/src/mta_od_data/bullets/2.svg) | 372,605 | 523,310 | 32.1 | 11,625 | 324 | 13,264 | 28.1 | 3.28 | 8:01 AM | 35,770 |
 | ![5](/src/mta_od_data/bullets/5.svg) | 315,802 | 431,509 | 38.8 | 8,146 | 329 | 10,471 | 30.2 | 3.53 | 7:36 AM | 34,688 |
-| ![D](/src/mta_od_data/bullets/D.svg) | 313,166 | 431,285 | 40.3 | 7,776 | 296 | 12,133 | 25.8 | 2.59 | 8:00 AM | 27,872 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 313,166 | 431,285 | 40.3 | 7,776 | 296 | 12,133 | 25.8 | 2.58 | 8:00 AM | 27,872 |
 | ![N](/src/mta_od_data/bullets/N.svg) | 304,133 | 364,682 | 34.4 | 8,853 | 285 | 9,327 | 32.6 | 3.27 | 4:36 PM | 28,900 |
-| ![B](/src/mta_od_data/bullets/B.svg) | 265,974 | 357,365 | 37.6 | 7,066 | 220 | 7,566 | 35.2 | 3.50 | 4:57 PM | 31,047 |
-| ![C](/src/mta_od_data/bullets/C.svg) | 259,437 | 336,789 | 29.9 | 8,674 | 222 | 6,635 | 39.1 | 3.90 | 5:51 PM | 22,214 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 265,974 | 357,365 | 37.6 | 7,066 | 220 | 7,566 | 35.2 | 3.51 | 4:57 PM | 31,047 |
+| ![C](/src/mta_od_data/bullets/C.svg) | 259,437 | 336,789 | 29.9 | 8,674 | 222 | 6,635 | 39.1 | 4.32 | 5:51 PM | 22,214 |
 | ![3](/src/mta_od_data/bullets/3.svg) | 257,009 | 355,758 | 29.2 | 8,795 | 294 | 7,776 | 33.1 | 3.89 | 7:58 AM | 27,944 |
 | ![M](/src/mta_od_data/bullets/M.svg) | 235,259 | 312,384 | 29.0 | 8,110 | 292 | 6,952 | 33.8 | 4.22 | 8:04 AM | 23,769 |
-| ![J](/src/mta_od_data/bullets/J.svg) | 166,525 | 225,311 | 21.4 | 7,781 | 285 | 6,025 | 27.6 | 3.43 | 4:07 PM | 13,500 |
+| ![J](/src/mta_od_data/bullets/J.svg) | 166,525 | 225,311 | 21.4 | 7,781 | 285 | 6,025 | 27.6 | 3.44 | 4:07 PM | 13,500 |
 | ![G](/src/mta_od_data/bullets/G.svg) | 159,640 | 186,927 | 16.4 | 9,727 | 298 | 5,037 | 31.7 | 6.32 | 5:19 PM | 15,599 |
 | ![W](/src/mta_od_data/bullets/W.svg) | 155,341 | 200,382 | 15.6 | 9,954 | 187 | 2,996 | 51.8 | 5.21 | 5:06 PM | 16,135 |
 | ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 48,185 | 64,672 | 0.7 | 69,035 | 508 | 355 | 135.9 | 26.63 | 5:02 PM | 5,897 |
 | ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 16,132 | 21,442 | 2.2 | 7,384 | 238 | 520 | 31.0 | 12.46 | 5:16 PM | 1,450 |
-| ![Z](/src/mta_od_data/bullets/Z.svg) | 11,443 | 15,561 | 21.4 | 535 | 12 | 257 | 44.6 | 5.52 | 7:40 AM | 4,863 |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | 11,443 | 15,561 | 21.4 | 535 | 12 | 257 | 44.6 | 5.54 | 7:40 AM | 4,863 |
 | ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 3,263 | 6,448 | 4.5 | 719 | 168 | 763 | 4.3 | 0.85 | 4:17 PM | 328 |
 
-\* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`.
+\* A car here means 60 ft of train, about the length of one B Division car. This lets routes with different train lengths be compared. Train lengths are in `train_lengths.json5`. A route that runs trains of different lengths has their average: the C's are half 602 ft and half 484 ft, so its riders per car are too high for its longer trains and too low for its shorter ones.
 
 </details>
 
