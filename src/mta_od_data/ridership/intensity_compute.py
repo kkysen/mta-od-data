@@ -60,6 +60,8 @@ class Passed:
     days: int
     routes: Passings
     tracks: Passings
+    # The riders of each route on each track it uses.
+    route_tracks: dict[tuple[str, str], dict[Segment, float]]
     # In miles.
     lengths: dict[Segment, float]
 
@@ -151,10 +153,14 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
             )
             for route in {base_route(hop[0]) for hop in hops}
         }
+        route_tracks: defaultdict[tuple[str, str], defaultdict[Segment, float]]
+        route_tracks = defaultdict(lambda: defaultdict(float))
         for route, a, b, riders, trains in hops:
             own = on_route[base_route(route)].over(route, a, b)
             if not own:
                 raise ValueError(f"no line has {route} trains from {a} to {b}")
+            for track, segment in own:
+                route_tracks[base_route(route), track][segment] += riders
             passing = [routes[base_route(route)][segment] for _, segment in own]
             passing += [
                 by_track[track][segment]
@@ -172,6 +178,7 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
             sum(int(row["days"]) for row in rows),
             {r: dict(s) for r, s in routes.items()},
             {n: dict(s) for n, s in by_track.items()},
+            {rt: dict(s) for rt, s in route_tracks.items()},
             lengths,
         )
 
