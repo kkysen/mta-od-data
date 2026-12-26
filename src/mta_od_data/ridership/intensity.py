@@ -1,10 +1,11 @@
 """`mta-od-data intensity`: reports how many riders pass an average point
-of each route and track in a year, and their passenger-miles
-(`intensity_compute.py`)."""
+of each route and track in a year, their passenger-miles,
+and each route's unlinked trips per day (`intensity_compute.py`)."""
 
 from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Annotated
 
@@ -38,6 +39,7 @@ from mta_od_data.ridership.intensity_compute import (
     stretch,
 )
 from mta_od_data.ridership.intensity_map import intensity_map, terminals
+from mta_od_data.ridership.ntd import KINDS, kind_of
 from mta_od_data.ridership.peak_loads_compute import load_config
 from mta_od_data.ridership.segment_shapes import segment_shapes
 from mta_od_data.ridership.service import Segment, load_feed
@@ -63,6 +65,9 @@ HEADS = [
     "Core Miles",
     "Core Between",
 ]
+
+TRIPS = "Unlinked Trips per Day"
+ALL_DAYS = "All Days"
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,6 +157,36 @@ def table(head: str, rows: Sequence[Row], per_year: float, names: Names) -> list
     ]
 
 
+def trips_table(run: Passed) -> list[str]:
+    """Each route's unlinked trips on an average day, and on each kind of day,
+    then all the routes' together."""
+
+    def cells(name: str, routes: Collection[str]) -> list[str]:
+        def average(dates: Collection[date]) -> str:
+            trips = sum(run.trips[r].get(day, 0) for r in routes for day in dates)
+            return f"{trips / sum(run.dates[day] for day in dates):,.0f}"
+
+        kinds = [[day for day in run.dates if kind_of(day) == kind] for kind in KINDS]
+        return [name, *(average(dates) for dates in [run.dates, *kinds])]
+
+    ranked = sorted(run.trips, key=lambda r: (-sum(run.trips[r].values()), r))
+    return [
+        table_row("Route", ALL_DAYS, *(kind.capitalize() for kind in KINDS)),
+        table_rule("lrrrr"),
+        *(table_row(*cells(route, [route])) for route in ranked),
+        table_row(*cells("All", ranked)),
+    ]
+
+
+TRIPS_CHART = Chart(
+    "trips-by-route",
+    f"{TRIPS}, by Route",
+    [ALL_DAYS],
+    ["Unlinked trips"],
+    TRIPS,
+)
+
+
 def charts(head: str, slug: str) -> list[Chart]:
     def label(cells: Mapping[str, str]) -> dict[str, str]:
         return {head: cells[head].replace(": ", ": \n").replace(" to ", " to \n")}
@@ -205,6 +240,15 @@ HOW_TO_READ = """\
   Where a line has only one kind of track, each connected stretch gets its own row,
   named by the stations at its ends.
 - **Passenger-Miles**: how far all the riders ride in total.
+- **Unlinked Trips per Day**: how many rides on a train each route carries
+  on an average day.
+  A journey with a transfer counts as two trips,
+  and a route's trips include riders who transfer to it from other routes.
+  So the routes add up to all the rides on trains,
+  which is more than the number of journeys.
+  Unlike the rest of the report, these are plain daily averages,
+  not scaled to a year or given in millions,
+  and the weekday average includes holidays that fall on weekdays.
 
 Riders include fare evaders.
 The Staten Island Railway is left out."""
@@ -231,6 +275,7 @@ def report(
         "How many millions of riders pass an average point of each route and track "
         f"in a year, scaled up from {span}. "
         "Passenger-miles and passenger-km are in millions a year too. "
+        "It also shows each route's unlinked trips on an average day. "
         "[How to read this](#how-to-read-this).",
         "",
     ]
@@ -247,6 +292,14 @@ def report(
         ):
             lines += [*collapsible_chart(title, file, title), ""]
         lines += [*rows, ""]
+    trips = trips_table(run)
+    lines += [f"## {TRIPS}", ""]
+    # Without the last row, which is all the routes together.
+    for title, file in save_charts(
+        out, trips[:-1], 1, f"{span}, average day", [TRIPS_CHART]
+    ):
+        lines += [*collapsible_chart(title, file, title), ""]
+    lines += [*trips, ""]
     lines += [
         "## How to Read This",
         "",
@@ -271,7 +324,7 @@ def report_intensity(
     ] = None,
 ) -> None:
     """Report how many riders pass an average point of each route and track in a year,
-    and their passenger-miles."""
+    their passenger-miles, and each route's unlinked trips per day."""
     # Imported here, not at the top, because `builds` imports `platforms`,
     # which imports this package.
     from mta_od_data.builds import report_dates, routed

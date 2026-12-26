@@ -1,6 +1,6 @@
 # Intensity
 
-How many millions of riders pass an average point of each route and track in a year, scaled up from 2026-10-01 to 2026-10-31. Passenger-miles and passenger-km are in millions a year too. [How to read this](#how-to-read-this).
+How many millions of riders pass an average point of each route and track in a year, scaled up from 2026-10-01 to 2026-10-31. Passenger-miles and passenger-km are in millions a year too. It also shows each route's unlinked trips on an average day. [How to read this](#how-to-read-this).
 
 ## Map
 
@@ -182,6 +182,49 @@ How many millions of riders pass an average point of each route and track in a y
 
 </details>
 
+## Unlinked Trips per Day
+
+<details open>
+<summary>Unlinked Trips per Day, by Route</summary>
+
+![Unlinked Trips per Day, by Route](intensity-trips-by-route.svg)
+
+</details>
+
+<details>
+<summary>Table</summary>
+
+| Route | All Days | Weekday | Saturday | Sunday |
+| --- | ---: | ---: | ---: | ---: |
+| ![6](/src/mta_od_data/bullets/6.svg) | 553,848 | 637,798 | 413,060 | 268,106 |
+| ![1](/src/mta_od_data/bullets/1.svg) | 544,785 | 600,894 | 476,734 | 321,248 |
+| ![F](/src/mta_od_data/bullets/F.svg) | 543,293 | 591,581 | 502,622 | 328,545 |
+| ![7](/src/mta_od_data/bullets/7.svg) | 512,791 | 575,527 | 419,505 | 284,346 |
+| ![A](/src/mta_od_data/bullets/A.svg) | 436,395 | 497,578 | 331,230 | 231,346 |
+| ![R](/src/mta_od_data/bullets/R.svg) | 423,585 | 457,152 | 388,724 | 282,543 |
+| ![4](/src/mta_od_data/bullets/4.svg) | 394,296 | 453,259 | 294,369 | 194,909 |
+| ![L](/src/mta_od_data/bullets/L.svg) | 386,749 | 424,998 | 348,466 | 224,233 |
+| ![2](/src/mta_od_data/bullets/2.svg) | 379,724 | 409,105 | 358,433 | 244,740 |
+| ![Q](/src/mta_od_data/bullets/Q.svg) | 369,238 | 393,903 | 351,860 | 255,300 |
+| ![E](/src/mta_od_data/bullets/E.svg) | 363,412 | 424,774 | 235,246 | 186,129 |
+| ![D](/src/mta_od_data/bullets/D.svg) | 324,009 | 349,294 | 298,023 | 217,422 |
+| ![N](/src/mta_od_data/bullets/N.svg) | 308,367 | 320,458 | 318,658 | 229,004 |
+| ![5](/src/mta_od_data/bullets/5.svg) | 270,924 | 336,692 | 127,258 | 88,785 |
+| ![3](/src/mta_od_data/bullets/3.svg) | 253,017 | 282,532 | 207,625 | 147,423 |
+| ![C](/src/mta_od_data/bullets/C.svg) | 252,040 | 251,371 | 296,458 | 200,199 |
+| ![M](/src/mta_od_data/bullets/M.svg) | 217,678 | 290,072 | 47,205 | 32,600 |
+| ![B](/src/mta_od_data/bullets/B.svg) | 202,660 | 285,566 | 0 | 0 |
+| ![J](/src/mta_od_data/bullets/J.svg) | 158,194 | 169,108 | 153,399 | 104,160 |
+| ![G](/src/mta_od_data/bullets/G.svg) | 157,936 | 176,322 | 132,337 | 88,814 |
+| ![W](/src/mta_od_data/bullets/W.svg) | 120,577 | 169,905 | 0 | 0 |
+| ![S (42 St)](/src/mta_od_data/bullets/GS.svg) | 46,690 | 53,316 | 33,796 | 26,366 |
+| ![S (Franklin Av)](/src/mta_od_data/bullets/FS.svg) | 15,218 | 16,806 | 12,647 | 9,703 |
+| ![Z](/src/mta_od_data/bullets/Z.svg) | 7,938 | 11,186 | 0 | 0 |
+| ![S (Rockaway Park)](/src/mta_od_data/bullets/H.svg) | 2,831 | 2,859 | 3,091 | 2,355 |
+| All | 7,246,195 | 8,182,055 | 5,750,746 | 3,968,275 |
+
+</details>
+
 ## How to Read This
 
 - **Map**: each line is as wide as the riders on it in a year,
@@ -202,6 +245,15 @@ How many millions of riders pass an average point of each route and track in a y
   Where a line has only one kind of track, each connected stretch gets its own row,
   named by the stations at its ends.
 - **Passenger-Miles**: how far all the riders ride in total.
+- **Unlinked Trips per Day**: how many rides on a train each route carries
+  on an average day.
+  A journey with a transfer counts as two trips,
+  and a route's trips include riders who transfer to it from other routes.
+  So the routes add up to all the rides on trains,
+  which is more than the number of journeys.
+  Unlike the rest of the report, these are plain daily averages,
+  not scaled to a year or given in millions,
+  and the weekday average includes holidays that fall on weekdays.
 
 Riders include fare evaders.
 The Staten Island Railway is left out.

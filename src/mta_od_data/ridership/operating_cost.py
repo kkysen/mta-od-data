@@ -96,7 +96,7 @@ def uses(run: Passed, train_lengths: Mapping[str, float]) -> dict[str, Use]:
     for route, passing in run.routes.items():
         train_miles = sum(p.trains * run.lengths[s] for s, p in passing.items())
         out[route] = Use(
-            run.trips[route],
+            sum(run.trips[route].values()),
             sum(p.riders * run.lengths[s] for s, p in passing.items()),
             train_miles,
             run.train_minutes[route],

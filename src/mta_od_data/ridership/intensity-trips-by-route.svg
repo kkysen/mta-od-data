@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="662" viewBox="0 0 760 662" role="img" aria-label="Unlinked Trips per Day, by Route">
+<style>
+svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s0:#2a78d6;--s1:#eb6834;--s2:#00b894;--s3:#6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#3a3936; --s0:#3987e5;--s1:#d95926;--s2:#00a888;--s3:#9887ef; }
+}
+text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  fill: var(--ink2);
+}
+.title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.label { fill: var(--ink); }
+.head { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.s0 { fill: var(--s0); }
+.s1 { fill: var(--s1); }
+.s2 { fill: var(--s2); }
+.s3 { fill: var(--s3); }
+.b0 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b1 { font:700 9px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b2 { font:700 6.3px Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle }
+.b3 { font:700 10.5px Helvetica,Arial,sans-serif;fill:#000000;text-anchor:middle }
+</style>
+<rect width="100%" height="100%" fill="var(--bg)"/>
+<text x="16" y="31" class="title">Unlinked Trips per Day, by Route</text>
+<text x="16" y="51">2025-08-11 to 2025-12-31, average day</text>
+<text x="58.1" y="94" class="head" text-anchor="end">Route</text>
+<text x="384.4" y="78" class="head" text-anchor="middle">Unlinked Trips per Day</text>
+<text x="384.4" y="638" class="head" text-anchor="middle">Unlinked Trips per Day</text>
+<line class="grid" x1="76.1" x2="76.1" y1="100" y2="604"/>
+<text x="76.1" y="94" text-anchor="middle">0</text>
+<text x="76.1" y="620" text-anchor="middle">0</text>
+<line class="grid" x1="199.4" x2="199.4" y1="100" y2="604"/>
+<text x="199.4" y="94" text-anchor="middle">100,000</text>
+<text x="199.4" y="620" text-anchor="middle">100,000</text>
+<line class="grid" x1="322.7" x2="322.7" y1="100" y2="604"/>
+<text x="322.7" y="94" text-anchor="middle">200,000</text>
+<text x="322.7" y="620" text-anchor="middle">200,000</text>
+<line class="grid" x1="446" x2="446" y1="100" y2="604"/>
+<text x="446" y="94" text-anchor="middle">300,000</text>
+<text x="446" y="620" text-anchor="middle">300,000</text>
+<line class="grid" x1="569.4" x2="569.4" y1="100" y2="604"/>
+<text x="569.4" y="94" text-anchor="middle">400,000</text>
+<text x="569.4" y="620" text-anchor="middle">400,000</text>
+<line class="grid" x1="692.7" x2="692.7" y1="100" y2="604"/>
+<text x="692.7" y="94" text-anchor="middle">500,000</text>
+<text x="692.7" y="620" text-anchor="middle">500,000</text>
+<circle cx="50.1" cy="114" r="7.5" fill="#009952"/><text x="50.1" y="117.8" class="b0">6</text>
+<path class="s0" d="M76.1,108h606.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="690.4" y="118">494,892</text>
+<circle cx="50.1" cy="134" r="7.5" fill="#d82233"/><text x="50.1" y="137.8" class="b0">1</text>
+<path class="s0" d="M76.1,128h593.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="677.7" y="138">484,573</text>
+<circle cx="50.1" cy="154" r="7.5" fill="#eb6800"/><text x="50.1" y="157.8" class="b0">F</text>
+<path class="s0" d="M76.1,148h590.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="674.8" y="158">482,273</text>
+<circle cx="50.1" cy="174" r="7.5" fill="#9a38a1"/><text x="50.1" y="177.8" class="b0">7</text>
+<path class="s0" d="M76.1,168h580.2a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="664.3" y="178">473,714</text>
+<circle cx="50.1" cy="194" r="7.5" fill="#0062cf"/><text x="50.1" y="197.8" class="b0">A</text>
+<path class="s0" d="M76.1,188h467.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="551.6" y="198">382,317</text>
+<circle cx="50.1" cy="214" r="7.5" fill="#009952"/><text x="50.1" y="217.8" class="b0">4</text>
+<path class="s0" d="M76.1,208h455.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="539.4" y="218">372,448</text>
+<circle cx="50.1" cy="234" r="7.5" fill="#f6bc26"/><text x="50.1" y="237.8" class="b3">R</text>
+<path class="s0" d="M76.1,228h444.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="528.9" y="238">363,936</text>
+<circle cx="50.1" cy="254" r="7.5" fill="#7c858c"/><text x="50.1" y="257.8" class="b0">L</text>
+<path class="s0" d="M76.1,248h431.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="515.7" y="258">353,243</text>
+<circle cx="50.1" cy="274" r="7.5" fill="#0062cf"/><text x="50.1" y="277.8" class="b0">E</text>
+<path class="s0" d="M76.1,268h419a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="503.1" y="278">343,048</text>
+<circle cx="50.1" cy="294" r="7.5" fill="#f6bc26"/><text x="50.1" y="297.8" class="b3">Q</text>
+<path class="s0" d="M76.1,288h416.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="500.5" y="298">340,957</text>
+<circle cx="50.1" cy="314" r="7.5" fill="#d82233"/><text x="50.1" y="317.8" class="b0">2</text>
+<path class="s0" d="M76.1,308h405.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="489.9" y="318">332,312</text>
+<circle cx="50.1" cy="334" r="7.5" fill="#eb6800"/><text x="50.1" y="337.8" class="b0">D</text>
+<path class="s0" d="M76.1,328h352.8a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="436.8" y="338">289,300</text>
+<circle cx="50.1" cy="354" r="7.5" fill="#f6bc26"/><text x="50.1" y="357.8" class="b3">N</text>
+<path class="s0" d="M76.1,348h349.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="433.4" y="358">286,531</text>
+<circle cx="50.1" cy="374" r="7.5" fill="#009952"/><text x="50.1" y="377.8" class="b0">5</text>
+<path class="s0" d="M76.1,368h296.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="381" y="378">244,031</text>
+<circle cx="50.1" cy="394" r="7.5" fill="#0062cf"/><text x="50.1" y="397.8" class="b0">C</text>
+<path class="s0" d="M76.1,388h285.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="369.7" y="398">234,818</text>
+<circle cx="50.1" cy="414" r="7.5" fill="#d82233"/><text x="50.1" y="417.8" class="b0">3</text>
+<path class="s0" d="M76.1,408h269.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="353.4" y="418">221,640</text>
+<circle cx="50.1" cy="434" r="7.5" fill="#eb6800"/><text x="50.1" y="437.8" class="b0">B</text>
+<path class="s0" d="M76.1,428h223.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="307.4" y="438">184,345</text>
+<circle cx="50.1" cy="454" r="7.5" fill="#eb6800"/><text x="50.1" y="457.8" class="b0">M</text>
+<path class="s0" d="M76.1,448h218.5a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="302.6" y="458">180,416</text>
+<circle cx="50.1" cy="474" r="7.5" fill="#8e5c33"/><text x="50.1" y="477.8" class="b0">J</text>
+<path class="s0" d="M76.1,468h180.1a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="264.1" y="478">149,250</text>
+<circle cx="50.1" cy="494" r="7.5" fill="#799534"/><text x="50.1" y="497.8" class="b0">G</text>
+<path class="s0" d="M76.1,488h163.4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="247.5" y="498">135,765</text>
+<circle cx="50.1" cy="514" r="7.5" fill="#f6bc26"/><text x="50.1" y="517.8" class="b3">W</text>
+<path class="s0" d="M76.1,508h133.3a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="217.4" y="518">111,313</text>
+<circle cx="50.1" cy="534" r="7.5" fill="#7c858c"/><text x="50.1" y="537.8" class="b0">S</text>
+<path class="s0" d="M76.1,528h48.9a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="133" y="538">42,866</text>
+<circle cx="50.1" cy="554" r="7.5" fill="#7c858c"/><text x="48.3" y="557.8" class="b0">S</text><text x="53.7" y="554" class="b2">F</text>
+<path class="s0" d="M76.1,548h12.7a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="96.8" y="558">13,539</text>
+<circle cx="50.1" cy="574" r="7.5" fill="#8e5c33"/><text x="50.1" y="577.8" class="b0">Z</text>
+<path class="s0" d="M76.1,568h5.6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H76.1z"/>
+<text x="89.6" y="578">7,749</text>
+<circle cx="50.1" cy="594" r="7.5" fill="#7c858c"/><text x="48.3" y="597.8" class="b0">S</text><text x="53.7" y="594" class="b2">R</text>
+<path class="s0" d="M76.1,588h0a3.4,3.4 0 0 1 3.4,3.4v5.2a3.4,3.4 0 0 1 -3.4,3.4H76.1z"/>
+<text x="83.5" y="598">2,761</text>
+</svg>

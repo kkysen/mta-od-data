@@ -1,3 +1,4 @@
+from datetime import date
 from math import isclose
 
 from mta_od_data.ridership.intensity_compute import Passed, Passing
@@ -25,8 +26,9 @@ def test_each_cost_is_divided_by_what_drives_it() -> None:
 
 
 def test_routes_share_a_track_by_their_trains() -> None:
+    day = date(2025, 9, 3)
     run = Passed(
-        1,
+        {day: 1},
         {
             "1": {AB: Passing(10, 3), BC: Passing(10, 3)},
             "2": {AB: Passing(20, 1)},
@@ -34,7 +36,7 @@ def test_routes_share_a_track_by_their_trains() -> None:
         {},
         {},
         {"Line": {AB: {"1": 3, "2": 1}, BC: {"1": 3}}},
-        {"1": 5, "2": 6},
+        {"1": {day: 5}, "2": {day: 6}},
         {"1": 7, "2": 8},
         {AB: 4.0, BC: 1.0},
     )
