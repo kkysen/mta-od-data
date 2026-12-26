@@ -191,7 +191,12 @@ def parse_feed(path: Path) -> Feed:
         ]
         exceptions = {
             (r["service_id"], parse_date(r["date"])): r["exception_type"] == "1"
-            for r in rows(z, "calendar_dates.txt")
+            # It's optional, and the feed of March 2025 has none.
+            for r in (
+                rows(z, "calendar_dates.txt")
+                if "calendar_dates.txt" in z.namelist()
+                else ()
+            )
         }
 
     patterns: Counter[Pattern] = Counter()

@@ -26,6 +26,7 @@ These count riders from August to December 2025, with fare evaders added back
 | [`by_station_direction.md`](src/mta_od_data/ridership/by_station_direction.md) | station and direction | [Sep 2025](src/mta_od_data/ridership/2025-09/by_station_direction.md) |
 | [`by_line_and_route.md`](src/mta_od_data/ridership/by_line_and_route.md) | line, split by route | [Sep 2025](src/mta_od_data/ridership/2025-09/by_line_and_route.md) |
 | [`by_trip.md`](src/mta_od_data/ridership/by_trip.md) | train, with each train's peak load | [Sep 2025](src/mta_od_data/ridership/2025-09/by_trip.md), [Oct 2026](src/mta_od_data/ridership/2026-10/by_trip.md), and [each kind of day](src/mta_od_data/ridership/2026-10/weekday/by_trip.md) |
+| [`ntd.md`](src/mta_od_data/ridership/ntd.md) | month, compared with the National Transit Database | [Sep 2025](src/mta_od_data/ridership/2025-09/ntd.md) and [all of 2025](src/mta_od_data/ridership/2025/ntd.md) |
 
 </details>
 

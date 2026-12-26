@@ -1,0 +1,43 @@
+// The subway's figures in the National Transit Database (NTD), for `mta-od-data ntd`:
+// MTA New York City Transit (20008), heavy rail, which leaves out the Staten Island Railway.
+// The MTA reports them to the Federal Transit Administration.
+{
+  // Unlinked trips in each month, `upt` in "Monthly Modal Time Series"
+  // (https://data.transportation.gov/resource/8bui-9xvu), as of December 2026.
+  monthly_trips: {
+    "2025-01": 178831194,
+    "2025-02": 169430889,
+    "2025-03": 194298269,
+    "2025-04": 197133664,
+    "2025-05": 204151128,
+    "2025-06": 192235896,
+    "2025-07": 184399096,
+    "2025-08": 186859140,
+    "2025-09": 202495480,
+    "2025-10": 211953701,
+    "2025-11": 192922925,
+    "2025-12": 200497987,
+    "2026-01": 181831645,
+    "2026-02": 171458155,
+    "2026-03": 208440915,
+    "2026-04": 203733018,
+    "2026-05": 206956733,
+    "2026-06": 209184530,
+    "2026-07": 198383803,
+    "2026-08": 186696021,
+    "2026-09": 203646360,
+    "2026-10": 224997012,
+  },
+  // From "NTD Annual Data - Service (by Mode and Time Period)"
+  // (https://data.transportation.gov/resource/wwdp-t4re).
+  // An average day is a typical one, which leaves out holidays.
+  // Train-miles are those in revenue service.
+  annual: {
+    "2025": {
+      total: {trips: 2315209369, passenger_miles: 8111715207, train_miles: 39245139},
+      weekday: {trips: 7289288, passenger_miles: 25713866, train_miles: 121863},
+      saturday: {trips: 4745101, passenger_miles: 16132129, train_miles: 77364},
+      sunday: {trips: 3640261, passenger_miles: 12443127, train_miles: 72183},
+    },
+  },
+}
