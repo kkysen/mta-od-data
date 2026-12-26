@@ -9,6 +9,7 @@ This crate (a Rust package) assigns them to trains with the RAPTOR routing algor
 
 `mta-od-data ridership` generates these reports, except `peak_loads.md`,
 which `mta-od-data peak-loads` generates,
+`intensity.md`, which `mta-od-data intensity` generates,
 and `ntd.md`, which `mta-od-data ntd` generates.
 They're never edited by hand.
 A report's `Produced by` line is the exact command that made it,
