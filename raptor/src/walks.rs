@@ -23,6 +23,7 @@ use streets::{Graph, Mm, Search, Split};
 use crate::cars::{Cars, Path, Train};
 use crate::gtfs::Secs;
 use crate::lidar;
+use crate::plans::Plans;
 use crate::speeds::Speeds;
 use crate::timetable::{StopIdx, Timetable};
 
@@ -306,6 +307,7 @@ impl AccessRow {
 pub fn load_stations(
     path: &std::path::Path,
     dir: &std::path::Path,
+    plans: &Plans,
     speeds: &Speeds,
     cars: &Cars,
 ) -> anyhow::Result<Vec<Station>> {
@@ -346,7 +348,7 @@ pub fn load_stations(
         .iter()
         .map(|(id, _)| station(id, None, None, None))
         .collect();
-    let modeled: Vec<lidar::PlatformAccess> = lidar::access(dir, speeds, cars)?;
+    let modeled: Vec<lidar::PlatformAccess> = lidar::access(dir, plans, speeds, cars)?;
     let is_modeled: HashSet<(&str, &str)> = modeled
         .iter()
         .map(|m| (m.station.as_str(), m.platform.as_str()))

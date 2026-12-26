@@ -337,9 +337,9 @@ The MTA's platform screen door study draws where trains stop
 (`raptor/platform_trains.csv`, `mta-od-data platform-plans`),
 and riders are spread along those trains at the 158 platforms where
 the drawn train is as long as today's.
-At other platforms, and for walks from LiDAR maps,
-which may measure a platform from its other end,
-the train is taken to fill the platform.
+At other platforms, the train is taken to fill the platform.
+Every source measures along a platform from its west end,
+so that its stairs and trains are at the same end in all of them.
 Platforms are rarely more than 20 m longer than their trains,
 so this changes transfers by 3 s at most.
 

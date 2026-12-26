@@ -37,8 +37,8 @@ Lifts added since the drawings aren't in the tables:
 `changes` lists them, from their installation dates in `data/lifts.csv`.
 New stairs aren't in any list the MTA publishes, so they'd be missed.
 
-These are written for `raptor` as shares of each platform's length,
-in the direction that `lidar.PlatformAxis` measures OSM's outline:
+These are written for `raptor` as shares of each platform's length from its west end,
+as `lidar.PlatformAxis` measures OSM's outline:
 
 - `raptor/platform_trains.csv`: where trains stop.
   The plans draw the longest trains the study designed for,

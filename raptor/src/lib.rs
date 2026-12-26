@@ -88,8 +88,8 @@ impl Streets<'_> {
     /// The walks measured inside stations are timed with `config`'s speeds and cars,
     /// so they're always the same ones routing uses.
     /// The modeled stations' files are read from `dir`, the config's directory.
-    fn walk(&self, config: &Config, dir: &Path) -> Result<StreetWalks> {
-        let stations = walks::load_stations(self.access, dir, &config.speeds, &config.cars)?;
+    fn walk(&self, config: &Config, dir: &Path, plans: &Plans) -> Result<StreetWalks> {
+        let stations = walks::load_stations(self.access, dir, plans, &config.speeds, &config.cars)?;
         let osm = streets::osm::Osm::read(self.osm)?;
         let graph = streets::Graph::build(&osm);
         drop(osm);
@@ -241,7 +241,7 @@ pub fn assign_dates(
     let lidar_walks = lidar::load(dir)?;
     let osm_walks = lidar::load_osm(dir)?;
     let drawn_walks = lidar::load_drawn(dir)?;
-    let street_walks = streets.map(|s| s.walk(&config, dir)).transpose()?;
+    let street_walks = streets.map(|s| s.walk(&config, dir, &plans)).transpose()?;
     let start = Instant::now();
     let timetables: Vec<(Timetable, Complexes)> = jobs
         .par_iter()
@@ -273,13 +273,7 @@ pub fn assign_dates(
             }
             // Walks from LiDAR maps override any other walk inside the fare gates.
             // They're applied before passages, whose walks are computed from them.
-            // The maps may measure a platform from its other end, so they don't use the plans.
-            tt.use_walks(
-                &lidar_walks,
-                &Plans::default(),
-                &config.speeds,
-                &config.cars,
-            );
+            tt.use_walks(&lidar_walks, &plans, &config.speeds, &config.cars);
             tt.use_passages(&passages, &complexes, &platform_walks, &config.speeds);
             // Street transfers go last, so that they don't replace any existing walk.
             if let Some(all) = &street_walks {

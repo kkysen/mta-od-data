@@ -3,10 +3,8 @@
 //! `mta-od-data platform-plans` writes both files from the tables read off the plans
 //! (`src/mta_od_data/platform_plans/`).
 //!
-//! Positions are shares of a platform's length, measured the way its outline in OSM is.
-//! That's also how the walks in `osm_walks.csv` and `drawn_walks.csv` are measured.
-//! The LiDAR maps may measure a platform from its other end,
-//! so their walks still take trains to fill the platform.
+//! Positions are shares of a platform's length from its west end.
+//! That's also how the walks in `lidar_walks.csv`, `osm_walks.csv`, and `drawn_walks.csv` are measured.
 
 use std::collections::HashMap;
 use std::path::Path;

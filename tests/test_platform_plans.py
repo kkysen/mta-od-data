@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from shapely.geometry import Polygon
 
 from mta_od_data.lidar import PlatformAxis
 from mta_od_data.platform_plans import (
@@ -26,6 +27,17 @@ EASTWARD = PlatformAxis(np.array([0.0, 0.0]), np.array([1.0, 0.0]), 200.0)
 def test_measured_from_the_end_the_plan_starts_at(start: str, expected: float) -> None:
     plan = {"length_m": "200", "start": start}
     assert share(50, plan, EASTWARD) == expected
+
+
+@pytest.mark.parametrize("turn", range(4))
+def test_platforms_are_measured_from_their_west_end(turn: int) -> None:
+    # Wherever its outline starts, and whichever way around it's drawn.
+    corners = [(0.0, 0.0), (-90.0, 180.0), (-86.0, 182.0), (4.0, 2.0)]
+    corners = corners[turn:] + corners[:turn]
+    for ring in (corners, corners[::-1]):
+        axis = PlatformAxis.of(Polygon(ring))
+        assert axis.unit[0] > 0
+        assert axis.along(np.array([-90.0, 180.0])) == pytest.approx(0, abs=0.1)
 
 
 def test_past_the_end_of_the_platform_is_its_end() -> None:

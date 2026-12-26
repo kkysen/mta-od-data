@@ -1062,7 +1062,7 @@ def as_polygon(shape: BaseGeometry) -> Polygon:
 @dataclass(frozen=True, slots=True)
 class PlatformAxis:
     """A platform's length in metres, measured along the longest side of its outline,
-    from its end at `start` in the direction `unit`."""
+    from its west end, at `start`, in the direction `unit`."""
 
     start: np.ndarray
     unit: np.ndarray
@@ -1075,6 +1075,11 @@ class PlatformAxis:
         sides = np.diff(np.vstack([corners, corners[:1]]), axis=0)
         side = sides[np.argmax(np.linalg.norm(sides, axis=1))]
         unit = side / np.linalg.norm(side)
+        # Which way the box's sides run depends on rounding,
+        # even on where the origin is,
+        # so pick a direction for every source to agree on which end is which.
+        if unit[0] < 0:
+            unit = -unit
         t = np.asarray(outline.exterior.coords) @ unit
         return PlatformAxis(unit * t.min(), unit, float(t.max() - t.min()))
 

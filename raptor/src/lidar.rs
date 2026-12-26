@@ -222,12 +222,22 @@ pub struct PlatformAccess {
 /// The time in is the quickest walk to anywhere on the platform,
 /// since riders can board where they arrive.
 /// The time out is the average over riders' positions along the train (`cars`),
-/// as for a transfer off a platform.
-pub fn access(dir: &std::path::Path, speeds: &Speeds, cars: &Cars) -> Result<Vec<PlatformAccess>> {
-    parse_access(&read(dir, "lidar_access.csv")?, speeds, cars)
+/// where `plans` show it stopped, as for a transfer off a platform.
+pub fn access(
+    dir: &std::path::Path,
+    plans: &Plans,
+    speeds: &Speeds,
+    cars: &Cars,
+) -> Result<Vec<PlatformAccess>> {
+    parse_access(&read(dir, "lidar_access.csv")?, plans, speeds, cars)
 }
 
-fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<PlatformAccess>> {
+fn parse_access(
+    text: &str,
+    plans: &Plans,
+    speeds: &Speeds,
+    cars: &Cars,
+) -> Result<Vec<PlatformAccess>> {
     let mut reader = csv::Reader::from_reader(text.as_bytes());
     let rows: Vec<AccessRow> = reader
         .deserialize()
@@ -258,7 +268,7 @@ fn parse_access(text: &str, speeds: &Speeds, cars: &Cars) -> Result<Vec<Platform
                 .iter()
                 .map(|(w, gates)| (w, w.secs(speeds) + f64::from(gates * GATE_SECS)))
                 .collect();
-            expected_secs(&timed, &[Train::WHOLE_PLATFORM], speeds, cars).round() as Secs
+            expected_secs(&timed, plans.trains(&row.platform), speeds, cars).round() as Secs
         };
         let entrance = Entrance {
             lat: row.lat,
@@ -348,7 +358,7 @@ mod tests {
             plan_share: 0.0,
             plan_sigma_m: 18.0,
         };
-        let access = parse_access(text, &Speeds::default(), &cars).unwrap();
+        let access = parse_access(text, &Plans::default(), &Speeds::default(), &cars).unwrap();
         // In: 10s at 3 mph, then 3s for the gate, and the rider boards right there.
         // Out: riders walk 50 m on average from along the train to the stairs at its end,
         // which is 37s, plus the gate.
@@ -370,7 +380,13 @@ mod tests {
     #[test]
     fn union_sq_entrances_reach_the_l() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        let access = access(dir, &Speeds::default(), &Cars::default()).unwrap();
+        let access = access(
+            dir,
+            &Plans::load(dir).unwrap(),
+            &Speeds::default(),
+            &Cars::default(),
+        )
+        .unwrap();
         let l = access.iter().find(|p| p.station == "L03").unwrap();
         assert_eq!(l.entrances.len(), 12);
         assert!(l.entrances.iter().all(|e| e.in_secs < e.out_secs));
