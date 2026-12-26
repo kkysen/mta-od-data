@@ -20,7 +20,11 @@ def use(day: date, days: int) -> Use:
 
 
 def test_only_whole_months_are_compared() -> None:
-    ntd: Ntd = {"monthly_trips": {"2025-08": 1, "2025-09": 250}, "annual": {}}
+    ntd: Ntd = {
+        "monthly_trips": {"2025-08": 1, "2025-09": 250},
+        "annual": {},
+        "costs": {},
+    }
     uses = [use(date(2025, 8, 20), 21), use(date(2025, 9, 3), 30)]
     assert month_rows(uses, ntd) == [("September 2025", 300.0, 250)]
 
@@ -56,6 +60,7 @@ def test_yearly_numbers_are_only_shown_for_a_whole_year(months: int) -> None:
     ntd: Ntd = {
         "monthly_trips": {f"2025-{m:02}": 300 for m in range(1, 13)},
         "annual": {"2025": annual},
+        "costs": {},
     }
     text = report(uses, ntd, "ntd", "2025")
     assert ("## Average Day" in text) == (months == 12)

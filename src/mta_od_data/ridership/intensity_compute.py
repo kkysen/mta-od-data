@@ -62,6 +62,11 @@ class Passed:
     tracks: Passings
     # The riders of each route on each track it uses.
     route_tracks: dict[tuple[str, str], dict[Segment, float]]
+    # Each route's trains on each track.
+    track_trains: dict[str, dict[Segment, dict[str, float]]]
+    # Each route's unlinked trips, and the minutes its trains run.
+    trips: dict[str, float]
+    train_minutes: dict[str, float]
     # In miles.
     lengths: dict[Segment, float]
 
@@ -103,6 +108,15 @@ class Stations:
                         stops = way
             found += [(s.track.line, frozenset(pair)) for pair in pairwise(stops)]
         return found
+
+
+def by_base_route(query: str) -> dict[str, float]:
+    """The totals that `query` selects by route,
+    with a route's express trains added to its others."""
+    out: defaultdict[str, float] = defaultdict(float)
+    for route, n in connection().execute(f"{query} GROUP BY 1 ORDER BY 1").fetchall():
+        out[base_route(route)] += n
+    return dict(out)
 
 
 def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
@@ -155,6 +169,9 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
         }
         route_tracks: defaultdict[tuple[str, str], defaultdict[Segment, float]]
         route_tracks = defaultdict(lambda: defaultdict(float))
+        track_trains: defaultdict[
+            str, defaultdict[Segment, defaultdict[str, float]]
+        ] = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
         for route, a, b, riders, trains in hops:
             own = on_route[base_route(route)].over(route, a, b)
             if not own:
@@ -162,10 +179,9 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
             for track, segment in own:
                 route_tracks[base_route(route), track][segment] += riders
             passing = [routes[base_route(route)][segment] for _, segment in own]
-            passing += [
-                by_track[track][segment]
-                for track, segment in on_tracks.over(route, a, b)
-            ]
+            for track, segment in on_tracks.over(route, a, b):
+                passing.append(by_track[track][segment])
+                track_trains[track][segment][base_route(route)] += trains
             for p in passing:
                 p.riders += riders
                 p.trains += trains
@@ -179,6 +195,12 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
             {r: dict(s) for r, s in routes.items()},
             {n: dict(s) for n, s in by_track.items()},
             {rt: dict(s) for rt, s in route_tracks.items()},
+            {
+                t: {s: dict(trains) for s, trains in segments.items()}
+                for t, segments in track_trains.items()
+            },
+            by_base_route("SELECT route_id, sum(boardings * w) FROM trip_stops"),
+            by_base_route("SELECT route, sum(minutes) FROM hops"),
             lengths,
         )
 

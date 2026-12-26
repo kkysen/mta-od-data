@@ -43,11 +43,21 @@ class Annual(TypedDict):
     sunday: Amounts
 
 
+class Costs(TypedDict):
+    """A year's operating expenses, in dollars, by the NTD's functions."""
+
+    vehicle_operations: int
+    vehicle_maintenance: int
+    facility_maintenance: int
+    general_administration: int
+
+
 class Ntd(TypedDict):
     # Keyed by month, `YYYY-MM`.
     monthly_trips: dict[str, int]
     # Keyed by year.
     annual: dict[str, Annual]
+    costs: dict[str, Costs]
 
 
 def load_ntd(path: Path = NTD) -> Ntd:
