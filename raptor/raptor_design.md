@@ -329,10 +329,33 @@ A share of them, half, plan their car,
 in a bell curve around where the quickest path leaves.
 In a survey of Seoul's morning peak,
 53.4% did so for the walk where they get off.
-The rest are anywhere along the train, which is taken to fill the platform.
+The rest are anywhere along the train.
 From each spot, a rider walks along the platform to whichever path is quickest from there,
 and the transfer takes the average,
 so there is no need to track which car each rider is in.
+The MTA's platform screen door study draws where trains stop
+(`raptor/platform_trains.csv`, `mta-od-data platform-plans`),
+and riders are spread along those trains at the 158 platforms where
+the drawn train is as long as today's.
+At other platforms, and for walks from LiDAR maps,
+which may measure a platform from its other end,
+the train is taken to fill the platform.
+Platforms are rarely more than 20 m longer than their trains,
+so this changes transfers by 3 s at most.
+
+Some transfers have no walk from any of these sources, only OSM's levels.
+They start with an average walk along the platform, 0.3 of its length for riders who don't plan their car,
+unless the study's plan shows which stairs lead to the other platforms
+(`raptor/platform_stairs.csv`).
+Then riders walk to the nearest of those stairs.
+That's so at six stations, where it takes 5 to 21 s off each transfer:
+34 St-Penn Station (A/C/E), Nostrand Av (A/C), Lexington Av/63 St, Coney Island-Stillwell Av,
+and the stacked platforms at Nostrand Av (3) and Kingston Av.
+The nearest stairs of any kind would be too short a walk:
+at 5 Av, the 7's platform has six stairs, and only one leads to the measured transfer.
+So the stairs at the other platforms in the study aren't used, though they're in the tables
+(`src/mta_od_data/platform_plans/`).
+
 A walk with no record of where it leaves the platform takes the quickest path's time,
 as if riders were already there.
 

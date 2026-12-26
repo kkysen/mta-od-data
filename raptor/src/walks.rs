@@ -20,7 +20,7 @@ use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIter
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use streets::{Graph, Mm, Search, Split};
 
-use crate::cars::{Cars, Path};
+use crate::cars::{Cars, Path, Train};
 use crate::gtfs::Secs;
 use crate::lidar;
 use crate::speeds::Speeds;
@@ -277,7 +277,7 @@ impl AccessRow {
                     along: half + from_middle.min(half),
                     secs: to_end,
                 };
-                let out = cars.expected_secs(length, &[stairs], speeds);
+                let out = cars.expected_secs(length, &[Train::WHOLE_PLATFORM], &[stairs], speeds);
                 (to_end.round() as Secs, out.round() as Secs)
             }
         };

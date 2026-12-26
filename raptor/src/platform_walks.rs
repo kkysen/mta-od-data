@@ -1,11 +1,14 @@
-//! The walk along a platform to its stairs or escalator, when nothing says where they are.
+//! The walk along a platform to its stairs or escalator,
+//! when nothing gives the whole walk to another platform.
 //! It depends on the length of the platform edge where a stop's trains stop
 //! (from `data/platform_edges.csv`, written by `mta-od-data build station-access`).
 //!
 //! Transfers measured from LiDAR maps, 3D models, or OSM's indoor ways
 //! know where the stairs are along the platform,
 //! and they average over riders' positions along the train themselves (`lidar.rs`).
-//! All other transfers use the average computed here (`Cars::unknown_stairs_secs`).
+//! All other transfers use the walk computed here.
+//! It's to the nearest stairs that lead to other platforms, where a plan shows them (`plans.rs`),
+//! or an average walk otherwise (`Cars::unknown_stairs_secs`).
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -14,6 +17,7 @@ use anyhow::{Context, Result};
 use serde::Deserialize;
 
 use crate::cars::Cars;
+use crate::plans::Plans;
 use crate::speeds::Speeds;
 use crate::timetable::Stop;
 use crate::walks::METRES_PER_FOOT;
@@ -39,18 +43,23 @@ pub struct PlatformWalks {
 
 impl PlatformWalks {
     /// Loads the platforms in `platform_edges.csv`,
-    /// walked at `speeds` by riders spread along the train as `cars` describes.
-    pub fn load(path: &Path, speeds: &Speeds, cars: &Cars) -> Result<Self> {
+    /// walked at `speeds` by riders spread along the train as `cars` describes,
+    /// to the stairs in `plans`, if they show any.
+    pub fn load(path: &Path, plans: &Plans, speeds: &Speeds, cars: &Cars) -> Result<Self> {
         let mut reader =
             csv::Reader::from_path(path).with_context(|| format!("opening {}", path.display()))?;
         let mut walks = Self::default();
         for row in reader.deserialize() {
             let row: Row = row.with_context(|| format!("reading {}", path.display()))?;
-            walks.add(
-                row.stop,
-                row.platform,
-                cars.unknown_stairs_secs(row.length_ft * METRES_PER_FOOT, speeds),
-            );
+            let platform_m = row.length_ft * METRES_PER_FOOT;
+            let secs = match plans.stairs(&row.platform) {
+                Some(stairs) => {
+                    let trains = plans.trains(&row.platform);
+                    cars.known_stairs_secs(platform_m, trains, stairs, speeds)
+                }
+                None => cars.unknown_stairs_secs(platform_m, speeds),
+            };
+            walks.add(row.stop, row.platform, secs);
         }
         Ok(walks)
     }
