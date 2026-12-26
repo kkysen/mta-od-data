@@ -12,10 +12,12 @@ Its drawings date from 2017 to 2019, and were read once, into these tables:
   `start` is the compass direction of the end that distances are measured from,
   and `direction_from` is what settles it:
   the plan's north arrow or labels, how the track curves,
-  where the station's stairs and street entrances are,
-  or the other plans of the same line, which are all drawn the same way around.
-  Both are blank where nothing settles it.
-  The platform is blank too if it's then unknown which of two platforms is which.
+  where the station's stairs, street entrances, or bumper blocks are,
+  Candy Chan's drawing of the station,
+  the other plans of the same line, which are all drawn the same way around,
+  or the study's text, which says which end or side its equipment room is at.
+  The text alone settles only stations where nothing contradicts it,
+  since it's wrong at Atlantic Av-Barclays Ctr, DeKalb Av, and WTC Cortlandt.
 - `ways_off.csv`: its stairs, escalators, elevators, and openings to other areas,
   whether or not riders changing trains can use them.
   `foot_m` is where they meet the platform.
@@ -33,7 +35,7 @@ Positions are in metres along the drawn platform.
 Stairs are within about 4 m of where Candy Chan's drawings (`drawn_walks`) have them,
 and 2 to 7 m of where LiDAR maps do.
 
-Lifts added since the drawings aren't in the tables:
+Elevators added since the drawings aren't in the tables:
 `changes` lists them, from their installation dates in `data/lifts.csv`.
 New stairs aren't in any list the MTA publishes, so they'd be missed.
 
@@ -168,8 +170,8 @@ def stair_shares(axes: dict[str, PlatformAxis]) -> list[tuple[str, float]]:
 
 
 def changes() -> list[tuple[str, str, str]]:
-    """Lifts to a drawn station's platforms that were first installed
-    after the drawings: `(station, lift, date)`."""
+    """Elevators to a drawn station's platforms that were first installed
+    after the drawings: `(station, elevator, date)`."""
     names = {r["stop"]: r["station"] for r in rows("platforms.csv")}
     with (REPO / "data" / "stations.csv").open(newline="") as f:
         stops = {
@@ -208,5 +210,5 @@ def write_platform_plans(
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["platform", "along"])
         w.writerows(stair_shares(axes))
-    for station, lift, when in changes():
-        print(f"{station}: {lift} was added on {when}, after the plan was drawn")
+    for station, elevator, when in changes():
+        print(f"{station}: {elevator} was added on {when}, after the plan was drawn")

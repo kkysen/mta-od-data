@@ -15,12 +15,12 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 70,1,w907110754,138,WTC Cortlandt,side,,N,track curve,164.3,157.6,trains
 73,0,w907111836,139,Rector St,side,,S,line,156.5,156.5,OSM length
 73,1,w907111837,139,Rector St,side,,S,line,156.7,156.7,OSM length
-215,0,,236,Bergen St,side,,,,157.9,156.6,trains
-215,1,,236,Bergen St,side,,,,159.1,156.6,trains
-224,0,,242,Sterling St,side,,,,157.4,156.4,trains
-224,1,,242,Sterling St,side,,,,161.2,156.4,trains
-228,0,,244,Church Av,side,,,,156.5,156.5,OSM length
-228,1,,244,Church Av,side,,,,156.5,156.5,OSM length
+215,0,w907167212,236,Bergen St,side,,NW,text,157.9,156.6,trains
+215,1,w907167211,236,Bergen St,side,,NW,text,159.1,157.5,trains
+224,0,w907190196,242,Sterling St,side,,S,street stairs,157.4,156.4,trains
+224,1,w907190197,242,Sterling St,side,,S,street stairs,161.2,156.4,trains
+228,0,w907189292,244,Church Av,side,,S,label,156.5,156.5,OSM length
+228,1,w907189291,244,Church Av,side,,S,label,156.6,156.6,OSM length
 372,0,w907161631,248,Nostrand Av,side,UPPER PLATFORM PLAN,E,street stairs,156.6,156.6,OSM length
 372,1,w907161630,248,Nostrand Av,side,LOWER PLATFORM PLAN,E,street stairs,156.6,156.6,OSM length
 373,0,w907160668,249,Kingston Av,side,PLAN OF UPPER LEVEL PLATFORM,E,street stairs,156.0,156.0,OSM length
@@ -39,8 +39,8 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 531,2,w907570434,420,Bowling Green,side,PLATFORM PLAN,SW,line,154.2,155.5,trains
 697,0,w425601278,502,Baychester Av,side,PLATFORM PLAN,SW,street stairs,158.1,160.2,trains
 697,1,w425601277,502,Baychester Av,side,PLATFORM PLAN,SW,street stairs,160.7,160.7,trains
-704,0,,505,Morris Park,side,PLATFORM PLAN,,,165.2,49.3,trains
-704,1,,505,Morris Park,side,PLATFORM PLAN,,,165.0,49.3,trains
+704,0,w425601336,505,Morris Park,side,PLATFORM PLAN,SW,street stairs,165.2,49.3,trains
+704,1,w813524042,505,Morris Park,side,PLATFORM PLAN,SW,street stairs,165.0,36.8,trains
 820,0,w904902059,615,E 149 St,side,PLATFORM PLAN,SW,track curve,157.0,156.2,trains
 820,1,w904902058,615,E 149 St,side,PLATFORM PLAN,SW,track curve,157.7,151.3,trains
 824,0,w905260134,616,E 143 St-St Mary's St,side,,S,street stairs,155.6,155.6,OSM length
@@ -66,7 +66,7 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 1003,0,w903249947,723,Grand Central-42 St,island,,NW,north arrow,197.1,192.7,trains
 1008,0,w903249946,724,5 Av,island,PLATFORM PLAN,NW,north arrow,171.6,174.2,trains
 1010,0,w513706084,725,Times Sq-42 St,island,PLATFORM PLAN,NW,north arrow,173.5,172.2,trains
-1014,0,w903239818,726,34 St-Hudson Yards,island,PLATFORM PLAN,,,181.2,179.2,trains
+1014,0,w903239818,726,34 St-Hudson Yards,island,PLATFORM PLAN,SW,street stairs,181.2,179.2,trains
 1128,0,w711202089,A03,Dyckman St,side,PLATFORM PLAN,SW,track curve,203.5,188.2,trains
 1128,1,w711202088,A03,Dyckman St,side,PLATFORM PLAN,SW,track curve,190.4,184.6,trains
 1133,0,w711202087,A05,190 St,side,PLATFORM PLAN,SW,line,189.5,185.6,trains
@@ -129,11 +129,11 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 1303,1,w426287749,H04,Broad Channel,side,,N,track curve,209.3,211.1,trains
 1308,0,w426287742,H12,Beach 90 St,side,,SW,street stairs,191.4,191.4,OSM length
 1308,1,w426287741,H12,Beach 90 St,side,,SW,street stairs,195.8,195.8,OSM length
-1313,0,,H13,Beach 98 St,side,,,,255.1,255.1,OSM length
-1313,1,,H13,Beach 98 St,side,,,,255.1,255.1,OSM length
-1318,0,,H14,Beach 105 St,side,,,,194.6,192.3,trains
-1318,1,,H14,Beach 105 St,side,,,,189.8,192.3,trains
-1323,0,w426287766,H15,Rockaway Park-Beach 116 St,island,,,,222.6,211.9,trains
+1313,0,w426287744,H13,Beach 98 St,side,,SW,street stairs,255.1,255.1,OSM length
+1313,1,w426287743,H13,Beach 98 St,side,,SW,street stairs,185.1,185.1,OSM length
+1318,0,w426287729,H14,Beach 105 St,side,,W,street stairs,194.6,192.3,trains
+1318,1,w426287730,H14,Beach 105 St,side,,W,street stairs,189.8,185.4,trains
+1323,0,w426287766,H15,Rockaway Park-Beach 116 St,island,,W,text,222.6,211.9,trains
 1328,0,w426287739,H06,Beach 67 St,side,,W,OSM stairs,201.3,200.6,trains
 1328,1,w426287740,H06,Beach 67 St,side,,W,OSM stairs,201.3,200.0,trains
 1333,0,w426287737,H07,Beach 60 St,side,,W,track curve,204.4,198.0,trains
@@ -147,9 +147,9 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 1353,0,w291384445,H11,Far Rockaway-Mott Av,island,,SW,line,207.4,204.0,trains
 1666,0,w719086617,A25,50 St,side,LOWER LEVEL,SW,line,206.2,190.6,trains
 1666,1,w719086612,A25,50 St,side,LOWER LEVEL,SW,line,206.2,191.0,trains
-1705,0,w515665874,E01,World Trade Center,island,PLATFORM,,,200.2,187.0,trains
-1713,0,w908244829,D14,7 Av,island,UPPER LEVEL,,,192.1,189.9,trains
-1713,1,w908244828,D14,7 Av,island,LOWER LEVEL,,,184.8,189.8,trains
+1705,0,w515665874,E01,World Trade Center,island,PLATFORM,SW,bumper blocks,200.2,187.0,trains
+1713,0,w908244829,D14,7 Av,island,UPPER LEVEL,NW,text,192.1,189.9,trains
+1713,1,w908244828,D14,7 Av,island,LOWER LEVEL,NW,text,184.8,189.8,trains
 1719,0,w906412443,G05,Jamaica Center-Parsons/Archer,island,UPPER LEVEL,W,line,198.5,187.3,trains
 1724,0,w906412444,G06,Sutphin Blvd-Archer Av-JFK Airport,island,UPPER LEVEL,W,track curve,188.6,185.0,trains
 1729,0,w906714031,G07,Jamaica-Van Wyck,island,LOWER LEVEL,N,line,194.6,185.8,trains
@@ -200,7 +200,7 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 2758,1,w512131404,M22,Fulton St,side,UPPER LEVEL PLATFORM,SW,north arrow,166.4,172.6,trains
 2763,0,w905639639,M23,Broad St,side,,SW,north arrow,157.6,153.6,trains
 2763,1,w905639638,M23,Broad St,side,,SW,north arrow,156.5,151.5,trains
-2767,0,w514538879,G05,Jamaica Center-Parsons/Archer,island,LOWER LEVEL PLATFORM,,,212.0,187.3,trains
+2767,0,w514538879,G05,Jamaica Center-Parsons/Archer,island,LOWER LEVEL PLATFORM,W,OSM stairs,212.0,187.3,trains
 2772,0,w906412445,G06,Sutphin Blvd-Archer Av-JFK Airport,island,LOWER LEVEL PLATFORM,W,line,188.1,185.0,trains
 2875,0,w906963744,L11,Graham Av,side,,W,north arrow,160.1,149.2,trains
 2875,1,w906963745,L11,Graham Av,side,,W,north arrow,157.5,149.2,trains
@@ -239,8 +239,8 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 3144,1,w907181919,R35,25 St,side,,NE,line,183.8,183.8,OSM length
 3150,0,w905665588,R23,Canal St,side,PLATFORM,NE,line,183.5,183.5,OSM length
 3150,1,w905665587,R23,Canal St,side,PLATFORM,NE,line,183.5,183.5,OSM length
-3158,0,,R30,DeKalb Av,island,PLATFORM,,,198.7,186.4,trains
-3158,1,,R30,DeKalb Av,island,PLATFORM,,,201.3,186.4,trains
+3158,0,w907179275,R30,DeKalb Av,island,PLATFORM,N,Chan's drawing,198.7,186.4,trains
+3158,1,w907179276,R30,DeKalb Av,island,PLATFORM,N,Chan's drawing,201.3,187.2,trains
 3177,0,w792754814,D43,Coney Island-Stillwell Av,island,PLATFORM,N,line,189.5,196.5,trains
 3177,1,w792754806,D43,Coney Island-Stillwell Av,island,PLATFORM,N,line,189.7,195.9,trains
 3177,2,w427044488,D43,Coney Island-Stillwell Av,island,PLATFORM,N,line,190.5,197.0,trains
@@ -257,19 +257,19 @@ page,drawn,platform,stop,station,type,level,start,direction_from,length_m,osm_le
 3203,1,w797189484,N09,Avenue U,side,,N,line,185.7,183.4,trains
 3340,0,w907580786,R18,28 St,side,,S,label,184.0,184.0,OSM length
 3340,1,w907580785,R18,28 St,side,,S,label,183.9,183.9,OSM length
-3357,0,,D33,Avenue J,side,,,,190.2,183.7,trains
-3357,1,,D33,Avenue J,side,,,,194.5,183.7,trains
-3365,0,,D38,Neck Rd,side,,,,189.1,187.7,trains
-3365,1,,D38,Neck Rd,side,,,,197.5,187.7,trains
+3357,0,w427044420,D33,Avenue J,side,,N,street stairs,190.2,183.7,trains
+3357,1,w427044425,D33,Avenue J,side,,N,street stairs,194.5,184.9,trains
+3365,0,w427044422,D38,Neck Rd,side,,N,street stairs,189.1,187.7,trains
+3365,1,w427044427,D38,Neck Rd,side,,N,street stairs,197.5,187.8,trains
 3374,0,w792754814,D43,Coney Island-Stillwell Av,island,,N,line,189.5,196.5,trains
 3374,1,w792754806,D43,Coney Island-Stillwell Av,island,,N,line,190.7,195.9,trains
 3374,2,w427044488,D43,Coney Island-Stillwell Av,island,,N,line,190.5,197.0,trains
 3374,3,w427044493,D43,Coney Island-Stillwell Av,island,,N,line,167.7,190.8,trains
 3380,0,w907193902,B08,Lexington Av/63 St,island,UPPER PLATFORM PLAN,NW,label,189.6,186.9,trains
 3380,1,w907193903,B08,Lexington Av/63 St,island,LOWER PLATFORM PLAN,NW,label,206.8,186.9,trains
-3385,0,w907191896,Q05,96 St,island,,,,188.3,186.1,trains
-3389,0,w907191897,Q04,86 St,island,,,,189.0,186.8,trains
-3393,0,w907192926,Q03,72 St,island,,,,188.4,186.4,trains
+3385,0,w907191896,Q05,96 St,island,,SW,text,188.3,186.1,trains
+3389,0,w907191897,Q04,86 St,island,,SW,text,189.0,186.8,trains
+3393,0,w907192926,Q03,72 St,island,,SW,text,188.4,186.4,trains
 3831,0,w426452974,S01,Franklin Av,side,,S,street stairs,62.5,62.5,OSM length
 3836,0,w426452981,S03,Park Pl,side,,S,line,51.5,51.5,OSM length
 3841,0,w426452973,S04,Botanic Garden,side,,S,line,65.1,65.1,OSM length

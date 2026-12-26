@@ -42,7 +42,7 @@ page,drawn,way_off,kind,from_m,to_m,foot_m,foot_known
 224,1,0,stairs,119.3,124.4,119.3,yes
 224,1,1,stairs,129.0,134.1,134.1,yes
 228,0,0,opening,64.8,77.4,71.1,yes
-228,1,0,opening,64.8,77.4,71.1,yes
+228,1,0,opening,64.8,77.5,71.1,yes
 372,0,0,stairs,71.3,75.6,75.6,yes
 372,0,1,opening,71.0,86.1,78.6,yes
 372,0,2,stairs,81.4,86.0,81.4,yes
@@ -425,8 +425,8 @@ page,drawn,way_off,kind,from_m,to_m,foot_m,foot_known
 1313,0,0,stairs,147.3,153.4,147.3,yes
 1313,0,1,stairs,164.6,171.0,171.0,yes
 1313,0,2,stairs,249.3,252.0,250.6,yes
-1313,1,0,stairs,115.7,124.2,115.7,yes
-1313,1,1,stairs,138.7,146.9,146.9,yes
+1313,1,0,stairs,83.9,90.1,83.9,yes
+1313,1,1,stairs,100.6,106.5,106.5,yes
 1318,0,0,stairs,95.4,101.2,95.4,yes
 1318,0,1,stairs,112.0,118.3,118.3,yes
 1318,0,2,stairs,180.8,183.3,182.1,yes
