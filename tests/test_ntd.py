@@ -63,7 +63,9 @@ def test_yearly_numbers_are_only_shown_for_a_whole_year(months: int) -> None:
         "costs": {},
     }
     text = report(uses, ntd, "ntd", "2025")
-    assert ("## Average Day" in text) == (months == 12)
+    # Ours are shown alone if the NTD's aren't.
+    assert ("| Weekday | 10 | 10 | +0.0% |" in text) == (months == 12)
+    assert ("| Weekday | 10 | 40 | 0 |" in text) == (months == 11)
     assert ("| Passenger-Miles | 14,600 | 12,000 |" in text) == (months == 12)
 
 

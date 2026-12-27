@@ -110,6 +110,30 @@ def month_rows(uses: Sequence[Use], ntd: Ntd) -> list[tuple[str, float, float]]:
     return rows
 
 
+def per_day(uses: Sequence[Use], measure: Measure) -> float:
+    return amount(uses, measure) / sum(u.days for u in uses)
+
+
+def day_kinds(uses: Sequence[Use]) -> dict[Kind, list[Use]]:
+    return {kind: [u for u in uses if kind_of(u.day) == kind] for kind in KINDS}
+
+
+def average_days(uses: Sequence[Use]) -> list[str]:
+    """Our average days alone, as the NTD only has them for whole years."""
+    rows = {"All Days": uses} | {
+        kind.capitalize(): of for kind, of in day_kinds(uses).items()
+    }
+    return [
+        table_row("Day", *MEASURES.values()),
+        table_rule("lrrr"),
+        *(
+            table_row(name, *(f"{per_day(of, m):,.0f}" for m in MEASURES))
+            for name, of in rows.items()
+        ),
+        "",
+    ]
+
+
 def report(uses: Sequence[Use], ntd: Ntd, command: str, span: str) -> str:
     months = month_rows(uses, ntd)
     ours = sum(row[1] for row in months)
@@ -141,15 +165,16 @@ def report(uses: Sequence[Use], ntd: Ntd, command: str, span: str) -> str:
             ),
         ]
     lines += ["## Unlinked Trips by Month", "", *table("Month", months)]
+    lines += ["## Average Day", ""]
     if annual and whole_year:
-        lines += ["## Average Day", ""]
+        days = sum(u.days for u in uses)
         for m, name in MEASURES.items():
-            rows = []
-            for kind in KINDS:
-                of = [u for u in uses if kind_of(u.day) == kind]
-                average = amount(of, m) / sum(u.days for u in of)
-                rows.append((kind.capitalize(), average, annual[kind][m]))
+            rows = [("All Days", per_day(uses, m), annual["total"][m] / days)]
+            for kind, of in day_kinds(uses).items():
+                rows.append((kind.capitalize(), per_day(of, m), annual[kind][m]))
             lines += [f"### {name}", "", *table("Day", rows)]
+    else:
+        lines += average_days(uses)
     lines += [
         "## How to Read This",
         "",
@@ -166,7 +191,12 @@ def report(uses: Sequence[Use], ntd: Ntd, command: str, span: str) -> str:
         *(
             ["- The NTD's average weekday leaves out holidays. Ours doesn't."]
             if annual and whole_year
-            else []
+            else [
+                "- The NTD only publishes averages by kind of day for whole years, "
+                'so the "Average Day" table has nothing to compare with '
+                "and shows only our numbers. "
+                "Our weekday average includes holidays."
+            ]
         ),
         "- The two aren't fully independent. "
         "The NTD's numbers, the OD data, and the fare evasion rates "

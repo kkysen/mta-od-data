@@ -1,9 +1,10 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from mta_od_data.analyze.common import Names
-from mta_od_data.ridership.intensity import between, track_rows
+from mta_od_data.ridership.intensity import between, track_rows, trips_table
 from mta_od_data.ridership.intensity_compute import (
     Passed,
     Passing,
@@ -54,7 +55,7 @@ def test_connected_parts_and_their_ends() -> None:
 
 def test_unconnected_parts_of_a_track_get_their_own_rows() -> None:
     run = Passed(
-        1,
+        {},
         {},
         {
             "One": passing(AB=1, XY=1),
@@ -76,6 +77,29 @@ def test_unconnected_parts_of_a_track_get_their_own_rows() -> None:
     }
     inside = {r.name for r in rows if r.below_60}
     assert inside == {"One: A St to B St", "Two: A St to B St"}
+
+
+def test_trips_are_averaged_over_the_days_each_date_stands_for() -> None:
+    friday, saturday, sunday = (date(2025, 9, d) for d in (5, 6, 7))
+    run = Passed(
+        {friday: 5, saturday: 1, sunday: 1},
+        {},
+        {},
+        {},
+        {},
+        # The 2 doesn't run on Sunday.
+        {
+            "1": {friday: 500, saturday: 50, sunday: 10},
+            "2": {friday: 1000, saturday: 120},
+        },
+        {},
+        {},
+    )
+    assert trips_table(run)[2:] == [
+        "| 2 | 160 | 200 | 120 | 0 |",
+        "| 1 | 80 | 100 | 50 | 10 |",
+        "| All | 240 | 300 | 170 | 10 |",
+    ]
 
 
 def test_express_and_local_tracks_are_separate(tmp_path: Path) -> None:

@@ -57,18 +57,24 @@ type Passings = dict[str, dict[Segment, Passing]]
 class Passed:
     """Totals over a routing run."""
 
-    days: int
+    # How many days each routed date stands for.
+    dates: dict[date, int]
     routes: Passings
     tracks: Passings
     # The riders of each route on each track it uses.
     route_tracks: dict[tuple[str, str], dict[Segment, float]]
     # Each route's trains on each track.
     track_trains: dict[str, dict[Segment, dict[str, float]]]
-    # Each route's unlinked trips, and the minutes its trains run.
-    trips: dict[str, float]
+    # Each route's unlinked trips on each routed date, over the days it stands for.
+    trips: dict[str, dict[date, float]]
+    # The minutes each route's trains run.
     train_minutes: dict[str, float]
     # In miles.
     lengths: dict[Segment, float]
+
+    @property
+    def days(self) -> int:
+        return sum(self.dates.values())
 
 
 @dataclass(frozen=True, slots=True)
@@ -190,8 +196,21 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
             feed = load_feed(feeds / Path(row["feed"]).name)
             on = segment_lengths(feed.patterns_on(date.fromisoformat(row["date"])))
             lengths |= {s: m / M_PER_MILE for s, m in on.items()}
+        dates = [date.fromisoformat(row["date"]) for row in rows]
+        trips: defaultdict[str, defaultdict[date, float]] = defaultdict(
+            lambda: defaultdict(float)
+        )
+        for route, d, n in (
+            connection()
+            .execute(
+                "SELECT route_id, d, sum(boardings * w) FROM trip_stops "
+                "WHERE route_id != 'SI' GROUP BY ALL ORDER BY ALL"
+            )
+            .fetchall()
+        ):
+            trips[base_route(route)][dates[d]] += n
         return Passed(
-            sum(int(row["days"]) for row in rows),
+            {day: int(row["days"]) for day, row in zip(dates, rows, strict=True)},
             {r: dict(s) for r, s in routes.items()},
             {n: dict(s) for n, s in by_track.items()},
             {rt: dict(s) for rt, s in route_tracks.items()},
@@ -199,7 +218,7 @@ def passed(manifest: Path, feeds: Path, lines: Path) -> Passed:
                 t: {s: dict(trains) for s, trains in segments.items()}
                 for t, segments in track_trains.items()
             },
-            by_base_route("SELECT route_id, sum(boardings * w) FROM trip_stops"),
+            {r: dict(by_date) for r, by_date in trips.items()},
             by_base_route("SELECT route, sum(minutes) FROM hops"),
             lengths,
         )
